@@ -7,7 +7,7 @@ This repo is used to allow developers to skip the Rust code generation step.
 
 What are some examples game with this Rust code?
 
-https://allbinary.itch.io (The downloads with "-ts" in the filename are Rust only builds. Currently that only includes nothing. Also the Rust builds are not available on Google Play or other stores.)
+https://allbinary.itch.io (The downloads with "-rust" in the filename are Rust only builds. Currently that only includes nothing. Also the Rust builds are not available on Google Play or other stores.)
 
 What is the License?
 
