@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.ai.path
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -98,7 +98,7 @@ impl BasicAIProcessor {
         let mut keyDirection: i32 = -1;
         let mut goToGeographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = jcall!(self.geographicMapCellPathHistoryInfo).getNextChosenOnPathGeographicMapCellPosition();
         let mut geographicMapDirectionData: Option<Rc<RefCell<Direction>>> = jcall!(self.geographicMapDirectionUtil).getDirectionFromCellPositionToAdjacentCellPosition(currentGeographicMapCellPosition.clone(), goToGeographicMapCellPosition.clone());
-        if match (&geographicMapDirectionData, &{ let java_field = jcall!(DirectionFactory::getInstance()).NOT_BORDERED_WITH.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&geographicMapDirectionData, &({ let java_field = jcall!(DirectionFactory::getInstance()).NOT_BORDERED_WITH.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             geographicMapDirectionData = { let java_value = (jcall!(self.geographicMapDirectionUtil).getDirectionFromCellPositionToCellPosition(currentGeographicMapCellPosition.clone(), goToGeographicMapCellPosition.clone())).clone(); java_value };
         }
         keyDirection = { let java_value = (jcall!(self.basicAI).getAIKeyPressedFromDirection(geographicMapDirectionData.clone())).clone(); java_value };

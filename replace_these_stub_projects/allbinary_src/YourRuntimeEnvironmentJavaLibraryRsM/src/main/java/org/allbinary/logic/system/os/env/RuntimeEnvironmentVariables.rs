@@ -1,18 +1,20 @@
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.os.env
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
 use crate::java::io::BufferedReader::BufferedReader;
 use crate::java::io::InputStreamReader::InputStreamReader;
-// use crate::java::util::Properties::Properties;
+use crate::java::util::Properties::Properties;
 use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::allbinary::logic::system::os::GenericOperatingSystem::GenericOperatingSystem;
 use crate::org::allbinary::logic::system::os::OperatingSystemFactory::OperatingSystemFactory;
 use crate::org::allbinary::logic::system::os::OperatingSystems::OperatingSystems;
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Runtime::*;
 use crate::java::lang::Exception::*;
 use super::Process::Process;
@@ -53,7 +55,7 @@ impl RuntimeEnvironmentVariables {
     
 
     pub fn getTest1(&mut self) -> String {
-        return match String::from("java.java.home").as_str() { "os.name" => std::env::consts::OS.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), _ => String::new() };
+        return match String::from("java.java.home").as_str() { "os.name" => std::env::consts::OS.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), java_other => crate::java::lang::SystemProperties::java_system_get_property(java_other).unwrap_or_default() };
     }
     
 
@@ -73,11 +75,11 @@ impl RuntimeEnvironmentVariables {
             let mut windowsCommand: String = String::from("cmd.exe /c set");
             let mut solarisCommand: String = linuxCommand.clone();
             let mut operatingSystems: Option<Rc<RefCell<OperatingSystems>>> = OperatingSystems::getInstance();
-            if (osName.cmp(&{ let java_field = jcall!(operatingSystems).LINUX.clone(); java_field }.clone()) as i32) == 0 {
+            if (osName.cmp(&({ let java_field = jcall!(operatingSystems).LINUX.clone(); java_field }).clone()) as i32) == 0 {
                 process = { let java_value = (jcall!(Runtime::getRuntime()).exec(linuxCommand.clone())).clone(); java_value };
-            } else if osName.find(&{ let java_field = jcall!(operatingSystems).WINDOWS.clone(); java_field }.clone()).map(|index| index as i32).unwrap_or(-1) >= 0 {
+            } else if osName.find(&({ let java_field = jcall!(operatingSystems).WINDOWS.clone(); java_field }).clone()).map(|index| index as i32).unwrap_or(-1) >= 0 {
                 process = { let java_value = (jcall!(Runtime::getRuntime()).exec(windowsCommand.clone())).clone(); java_value };
-            } else if (osName.cmp(&{ let java_field = jcall!(operatingSystems).SOLARIS.clone(); java_field }.clone()) as i32) == 0 {
+            } else if (osName.cmp(&({ let java_field = jcall!(operatingSystems).SOLARIS.clone(); java_field }).clone()) as i32) == 0 {
                 process = { let java_value = (jcall!(Runtime::getRuntime()).exec(solarisCommand.clone())).clone(); java_value };
             } else {
                 panic!("{:?}", format!("{}: {:?}", "Exception", ()));
@@ -89,7 +91,7 @@ impl RuntimeEnvironmentVariables {
                 let mut index: i32 = keyValuePair.find('=').map(|index| index as i32).unwrap_or(-1);
                 let mut key: String = keyValuePair[(0) as usize..(index) as usize].to_string();
                 let mut value: String = keyValuePair[(index + 1) as usize..].to_string();
-                jcall!(environmentVariables).put(key.clone(), value.clone());
+                jcall!(environmentVariables).put(crate::java_into_object(key.clone()), crate::java_into_object(value.clone()));
             }
             return Some(environmentVariables.clone());
         })) {
@@ -97,8 +99,8 @@ impl RuntimeEnvironmentVariables {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).OSERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("get()"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).OSERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("get()"), crate::java_into_object(e.clone()));
             }
             return None;
             None
@@ -109,16 +111,16 @@ impl RuntimeEnvironmentVariables {
 
     pub fn getTempDir(&mut self) -> String {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            return Some(match String::from("java.io.tmpdir").as_str() { "os.name" => std::env::consts::OS.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), _ => String::new() });
+            return Some(match String::from("java.io.tmpdir").as_str() { "os.name" => std::env::consts::OS.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), java_other => crate::java::lang::SystemProperties::java_system_get_property(java_other).unwrap_or_default() });
         })) {
             Ok(java_return) => java_return,
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).OSERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getTempDir()"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).OSERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getTempDir()"), crate::java_into_object(e.clone()));
             }
-            return None;
+            return String::new();
             None
             }
         };if let Some(java_return) = java_try_result { return java_return; }unreachable!("try statement")
@@ -127,16 +129,16 @@ impl RuntimeEnvironmentVariables {
 
     pub fn getLibraryPath(&mut self) -> String {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            return Some(match String::from("java.library.path").as_str() { "os.name" => std::env::consts::OS.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), _ => String::new() });
+            return Some(match String::from("java.library.path").as_str() { "os.name" => std::env::consts::OS.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), java_other => crate::java::lang::SystemProperties::java_system_get_property(java_other).unwrap_or_default() });
         })) {
             Ok(java_return) => java_return,
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).OSERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getLibraryPath()"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).OSERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getLibraryPath()"), crate::java_into_object(e.clone()));
             }
-            return None;
+            return String::new();
             None
             }
         };if let Some(java_return) = java_try_result { return java_return; }unreachable!("try statement")
@@ -145,16 +147,16 @@ impl RuntimeEnvironmentVariables {
 
     pub fn getClassPath(&mut self) -> String {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            return Some(match String::from("java.class.path").as_str() { "os.name" => std::env::consts::OS.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), _ => String::new() });
+            return Some(match String::from("java.class.path").as_str() { "os.name" => std::env::consts::OS.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), java_other => crate::java::lang::SystemProperties::java_system_get_property(java_other).unwrap_or_default() });
         })) {
             Ok(java_return) => java_return,
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).OSERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getClassPath()"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).OSERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getClassPath()"), crate::java_into_object(e.clone()));
             }
-            return None;
+            return String::new();
             None
             }
         };if let Some(java_return) = java_try_result { return java_return; }unreachable!("try statement")
@@ -164,14 +166,14 @@ impl RuntimeEnvironmentVariables {
     pub fn updateLibraryPath(&mut self, mut libPath: String) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut existingPath: String = self.getLibraryPath();
-            System::System::setProperty(String::from("java.library.path"), format!("{}{}", format!("{}{}", libPath, String::from(":")), existingPath));
+            crate::java::lang::SystemProperties::java_system_set_property(String::from("java.library.path"), format!("{}{}", format!("{}{}", libPath, String::from(":")), existingPath));
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).OSERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updateLibraryPath()"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).OSERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updateLibraryPath()"), crate::java_into_object(e.clone()));
             }
             }
         }
@@ -180,16 +182,16 @@ impl RuntimeEnvironmentVariables {
 
     pub fn getUserHome(&mut self) -> String {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            return Some(match String::from("user.home").as_str() { "os.name" => std::env::consts::OS.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), _ => String::new() });
+            return Some(match String::from("user.home").as_str() { "os.name" => std::env::consts::OS.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), java_other => crate::java::lang::SystemProperties::java_system_get_property(java_other).unwrap_or_default() });
         })) {
             Ok(java_return) => java_return,
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).OSERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getUserHome()"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).OSERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getUserHome()"), crate::java_into_object(e.clone()));
             }
-            return None;
+            return String::new();
             None
             }
         };if let Some(java_return) = java_try_result { return java_return; }unreachable!("try statement")
@@ -198,16 +200,16 @@ impl RuntimeEnvironmentVariables {
 
     pub fn getUserDir(&mut self) -> String {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            return Some(match String::from("user.dir").as_str() { "os.name" => std::env::consts::OS.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), _ => String::new() });
+            return Some(match String::from("user.dir").as_str() { "os.name" => std::env::consts::OS.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), java_other => crate::java::lang::SystemProperties::java_system_get_property(java_other).unwrap_or_default() });
         })) {
             Ok(java_return) => java_return,
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).OSERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getUserDir()"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).OSERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getUserDir()"), crate::java_into_object(e.clone()));
             }
-            return None;
+            return String::new();
             None
             }
         };if let Some(java_return) = java_try_result { return java_return; }unreachable!("try statement")
@@ -221,8 +223,8 @@ impl RuntimeEnvironmentVariables {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).OSERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("get()"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).OSERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("get()"), crate::java_into_object(e.clone()));
             }
             }
         }
@@ -236,11 +238,11 @@ impl RuntimeEnvironmentVariables {
             let mut operatingSystems: Option<Rc<RefCell<OperatingSystems>>> = OperatingSystems::getInstance();
             let mut osName: String = jcall!(operatingSystemInterface).as_GenericOperatingSystem_mut().getName();
             let mut windowsCommand: String = format!("{}{}", format!("{}{}", format!("{}{}", String::from("cmd.exe /c set"), var), String::from("=")), val);
-            if (osName.cmp(&{ let java_field = jcall!(operatingSystems).LINUX.clone(); java_field }.clone()) as i32) == 0 {
+            if (osName.cmp(&({ let java_field = jcall!(operatingSystems).LINUX.clone(); java_field }).clone()) as i32) == 0 {
                 panic!("{:?}", format!("{}: {:?}", "Exception", ()));
-            } else if osName.find(&{ let java_field = jcall!(operatingSystems).WINDOWS.clone(); java_field }.clone()).map(|index| index as i32).unwrap_or(-1) >= 0 {
+            } else if osName.find(&({ let java_field = jcall!(operatingSystems).WINDOWS.clone(); java_field }).clone()).map(|index| index as i32).unwrap_or(-1) >= 0 {
                 process = { let java_value = (jcall!(Runtime::getRuntime()).exec(windowsCommand.clone())).clone(); java_value };
-            } else if (osName.cmp(&{ let java_field = jcall!(operatingSystems).SOLARIS.clone(); java_field }.clone()) as i32) == 0 {
+            } else if (osName.cmp(&({ let java_field = jcall!(operatingSystems).SOLARIS.clone(); java_field }).clone()) as i32) == 0 {
                 panic!("{:?}", format!("{}: {:?}", "Exception", ()));
             } else {
                 panic!("{:?}", format!("{}: {:?}", "Exception", ()));
@@ -250,8 +252,8 @@ impl RuntimeEnvironmentVariables {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).OSERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setVariable()"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).OSERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setVariable()"), crate::java_into_object(e.clone()));
             }
             }
         }

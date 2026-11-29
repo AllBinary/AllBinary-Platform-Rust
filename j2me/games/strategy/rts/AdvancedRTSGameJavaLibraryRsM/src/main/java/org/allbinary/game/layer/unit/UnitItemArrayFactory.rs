@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.unit
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -49,7 +49,7 @@ pub struct UnitItemArrayFactory {
     pub resources: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::resources::BasicGameResources::BasicGameResourcesDyn>>>>,
 }
 
-pub static UnitItemArrayFactory_ITEMS: crate::JavaStatic<Vec<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>>> = crate::JavaStatic::new(|| { let java_field = jcall!(CustomItemUtil::getInstance()).CUSTOM_ITEM_ARRAY.clone(); java_field }.clone());
+pub static UnitItemArrayFactory_ITEMS: crate::JavaStatic<Vec<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>>> = crate::JavaStatic::new(|| ({ let java_field = jcall!(CustomItemUtil::getInstance()).CUSTOM_ITEM_ARRAY.clone(); java_field }).clone());
 impl ItemArraySingletonFactoryInterface for UnitItemArrayFactory {
     fn getItems(&mut self) -> Vec<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>> { Self::getItems(self) }
 }
@@ -68,7 +68,7 @@ impl UnitItemArrayFactory {
             resources: Vec::new(),
         };
         this.commonSeps = CommonSeps::getInstance();
-        this.basicColor = { let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }.clone();
+        this.basicColor = ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone();
         this.resources = resources.clone();
         this
     }
@@ -80,8 +80,8 @@ impl UnitItemArrayFactory {
 
     // throws Exception
     pub fn createFlagItem(&mut self, mut flagResources: Option<Rc<RefCell<FlagGameResources>>>, mut layerInterfaceFactoryInterface: Option<Rc<RefCell<dyn LayerInterfaceFactoryInterface>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>> {
-        let mut name: String = { let java_field = jcall!(flagResources).NAME.clone(); java_field }.clone();
-        let mut index: i32 = name.find(&{ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }.clone()).map(|index| index as i32).unwrap_or(-1);
+        let mut name: String = ({ let java_field = jcall!(flagResources).NAME.clone(); java_field }).clone();
+        let mut index: i32 = name.find(&({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }).clone()).map(|index| index as i32).unwrap_or(-1);
         if index >= 0 {
             name = { let java_value = (name[(index.clone()) as usize..].to_string()).clone(); java_value };
         }
@@ -92,8 +92,8 @@ impl UnitItemArrayFactory {
     // throws Exception
     pub fn createNamedFlagItem(&mut self, mut flagResources: Option<Rc<RefCell<FlagGameResources>>>, mut name: String, mut layerInterfaceFactoryInterface: Option<Rc<RefCell<dyn LayerInterfaceFactoryInterface>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>> {
         let mut IMAGE_CACHE: Option<Rc<RefCell<dyn crate::org::allbinary::image::ImageCache::ImageCacheDyn>>> = GameFeatureImageCacheFactory::getInstance();
-        let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = jcall!(IMAGE_CACHE).getWithKey(crate::java_into_object({ let java_field = jcall!(flagResources).RESOURCE_ICON.clone(); java_field }.clone()));
-        let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>> = LayerInterfaceFactoryImageItem::new(name.clone(), image.clone(), crate::javax::microedition::lcdui::ImageItem::ImageItem_LAYOUT_DEFAULT.with(Clone::clone).clone(), { let java_field = jcall!(flagResources).NAME.clone(); java_field }.clone(), self.basicColor.clone(), vec![RTSLayerTextAnimation::new({ let java_field = jcall!(RTSGameStrings::getInstance()).DRAGGABLE.clone(); java_field }.clone(), image.clone())], layerInterfaceFactoryInterface.clone());
+        let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = jcall!(IMAGE_CACHE).getWithKey(crate::java_into_object(({ let java_field = jcall!(flagResources).RESOURCE_ICON.clone(); java_field }).clone()));
+        let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>> = LayerInterfaceFactoryImageItem::new(name.clone(), image.clone(), crate::javax::microedition::lcdui::ImageItem::ImageItem_LAYOUT_DEFAULT.with(Clone::clone).clone(), ({ let java_field = jcall!(flagResources).NAME.clone(); java_field }).clone(), self.basicColor.clone(), vec![RTSLayerTextAnimation::new(({ let java_field = jcall!(RTSGameStrings::getInstance()).DRAGGABLE.clone(); java_field }).clone(), image.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>)], layerInterfaceFactoryInterface.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>);
         return item.clone();
     }
     

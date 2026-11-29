@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.configuration
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -49,13 +49,13 @@ impl GameSpeed {
     
 
     pub fn getSpeed(&mut self) -> i32 {
-        let mut speedGameConfiguration: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>> = { let java_field = jcall!(GameConfigurationCentral::GameConfigurationCentral::getInstance()).SPEED.clone(); java_field }.clone();
+        let mut speedGameConfiguration: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>> = ({ let java_field = jcall!(GameConfigurationCentral::GameConfigurationCentral::getInstance()).SPEED.clone(); java_field }).clone();
         return (((jcall!(speedGameConfiguration).getMaxValue()).unwrap() as i32) - ((jcall!(speedGameConfiguration).getValue()).unwrap() as i32) + 1);
     }
     
 
     pub fn getDelay(&mut self) -> i32 {
-        let mut speedGameConfiguration: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>> = { let java_field = jcall!(GameConfigurationCentral::GameConfigurationCentral::getInstance()).SPEED.clone(); java_field }.clone();
+        let mut speedGameConfiguration: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>> = ({ let java_field = jcall!(GameConfigurationCentral::GameConfigurationCentral::getInstance()).SPEED.clone(); java_field }).clone();
         return 19 * (((jcall!(speedGameConfiguration).getMaxValue()).unwrap() as i32) - ((jcall!(speedGameConfiguration).getValue()).unwrap() as i32));
     }
     

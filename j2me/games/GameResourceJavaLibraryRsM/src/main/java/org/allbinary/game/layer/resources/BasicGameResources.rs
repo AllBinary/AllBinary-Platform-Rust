@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.resources
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -53,8 +53,8 @@ impl BasicGameResources {
             RESOURCE_DESTROY: String::new(),
         };
         this.logUtil = LogUtil::getInstance();
-        this.RESOURCE = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
-        this.RESOURCE_DESTROY = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        this.RESOURCE = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
+        this.RESOURCE_DESTROY = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         this
     }
 
@@ -65,7 +65,7 @@ impl BasicGameResources {
 
     pub fn init(&mut self, mut ROOT: String, mut SIZE: Vec<String>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut scale: i32 = ((jcall!({ let java_field = jcall!(GameConfigurationCentral::getInstance()).SCALE.clone(); java_field }).getValue()).unwrap() as i32);
+            let mut scale: i32 = ((jcall!(({ let java_field = jcall!(GameConfigurationCentral::getInstance()).SCALE.clone(); java_field })).getValue()).unwrap() as i32);
             if scale > 1 && scale - 1 < (SIZE.len() as i32) {
                 self.append(ROOT.clone(), SIZE[(scale - 1) as usize].clone());
             } else {
@@ -77,7 +77,7 @@ impl BasicGameResources {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(self.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).INIT.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).INIT.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }

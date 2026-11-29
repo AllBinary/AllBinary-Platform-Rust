@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.logic.io.file.directory
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -53,7 +53,7 @@ impl DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor {
         this.trackedStrings = TrackedStrings::getInstance();
         this.gitProcessHelper = GitProcessHelper::getInstance();
         // super(...) is in the struct literal above
-        this.includesString = None;
+        this.includesString = String::new();
         this
     }
 
@@ -97,8 +97,8 @@ impl DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor {
     pub fn visit2(&mut self, mut file: Option<Rc<RefCell<AbFile>>>, mut fileNameString: String) -> Option<bool> {
         let mut filePath: String = jcall!(file).getPath();
         if { let java_arguments = (file.clone(), fileNameString.clone(),); self.base.visit2(java_arguments.0, java_arguments.1) } {
-            if !(filePath.contains(&{ let java_field = jcall!(self.trackedStrings).APPLICATION.clone(); java_field }.clone()) || filePath.contains(&{ let java_field = jcall!(self.trackedStrings).APP.clone(); java_field }.clone()) || filePath.contains(&{ let java_field = jcall!(self.trackedStrings).HTML_TEMP.clone(); java_field }.clone())) {
-                if !(filePath.contains(&{ let java_field = jcall!(self.trackedStrings).TARGET_PATH_WINDOWS.clone(); java_field }.clone()) || filePath.contains(&{ let java_field = jcall!(self.trackedStrings).TARGET_PATH_UNIX.clone(); java_field }.clone())) {
+            if !(filePath.contains(&({ let java_field = jcall!(self.trackedStrings).APPLICATION.clone(); java_field }).clone()) || filePath.contains(&({ let java_field = jcall!(self.trackedStrings).APP.clone(); java_field }).clone()) || filePath.contains(&({ let java_field = jcall!(self.trackedStrings).HTML_TEMP.clone(); java_field }).clone())) {
+                if !(filePath.contains(&({ let java_field = jcall!(self.trackedStrings).TARGET_PATH_WINDOWS.clone(); java_field }).clone()) || filePath.contains(&({ let java_field = jcall!(self.trackedStrings).TARGET_PATH_UNIX.clone(); java_field }).clone())) {
                     if jcall!(self.gitProcessHelper).isTracked(file.clone()) {
                         return true;
                     } else {
@@ -115,9 +115,9 @@ impl DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor {
     pub fn main(mut args: Vec<String>) {
         let mut commonFileStrings: Option<Rc<RefCell<CommonDataFileStrings>>> = CommonDataFileStrings::getInstance();
         let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
-        jcall!(list).add(crate::java_into_object({ let java_field = jcall!(commonFileStrings).JAVA.clone(); java_field }.clone()));
+        jcall!(list).add(crate::java_into_object(({ let java_field = jcall!(commonFileStrings).JAVA.clone(); java_field }).clone()));
         let mut filePath: String = String::from("G:\\mnt\\bc\\mydev\\games\\ZeptoRacer\\platform\\j2se\\ZeptoRacerStaticPathsJ2SEM\\target\\dependency\\org\\allbinary\\logic\\system\\security\\licensing\\ZeptoRacerPCClientInformation.java");
-        let mut result: bool = jcall!(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor::new1(list.clone())).visit(AbFile::createAbFileFromRawPath(filePath.clone()));
+        let mut result: bool = jcall!(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor::new1(list.clone())).visit_AbFile(AbFile::createAbFileFromRawPath(filePath.clone()));
         println!("{}", format!("{}{}", format!("{}{}", filePath, String::from(" is Tracked: ")), result));
     }
 }

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.image.comparison
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -27,6 +27,8 @@ use crate::org::allbinary::logic::string::StringUtil::StringUtil;
 use crate::org::allbinary::logic::util::cache::AutomaticCacheInterface::AutomaticCacheInterface;
 use crate::org::allbinary::media::image::comparison::pixel::PixelDeltaFactory::PixelDeltaFactory;
 use crate::java::lang::Exception::*;
+use super::ImageComparatorConstraintsInterface::ImageComparatorConstraintsInterface;
+use super::ImageComparisonResult::ImageComparisonResult;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -88,7 +90,7 @@ impl ImageComparator {
 
     // throws Exception
     pub fn compare(&mut self, mut bufferedImage1: Option<Rc<RefCell<BufferedImage>>>, mut bufferedImage2: Option<Rc<RefCell<BufferedImage>>>, mut frameOne: Option<i64>, mut frameTwo: Option<i64>, mut tolerance: i32) -> Option<Rc<RefCell<ImageComparisonResult>>> {
-        return { let java_arguments = (bufferedImage1.clone(), bufferedImage2.clone(), frameOne.clone(), frameTwo.clone(), tolerance.clone(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(),); self.compare6(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5) };
+        return { let java_arguments = (bufferedImage1.clone(), bufferedImage2.clone(), frameOne.clone(), frameTwo.clone(), tolerance.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(),); self.compare6(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5) };
     }
     
 
@@ -99,8 +101,8 @@ impl ImageComparator {
             panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("Input images must not be null."))));
         }
         let mut imageComparisonInfo: Option<Rc<RefCell<ImageComparisonResult>>> = ImageComparisonResult::new(name.clone(), bufferedImage1.clone(), bufferedImage2.clone(), frameOne.clone(), frameTwo.clone(), tolerance.clone());
-        for indexY in (0..{ let java_bound = { let java_field = jcall!(imageComparisonInfo).imageHeight.clone(); java_field }; java_bound }) {
-            for indexX in (0..{ let java_bound = { let java_field = jcall!(imageComparisonInfo).imageWidth.clone(); java_field }; java_bound }) {
+        for indexY in (0..{ let java_bound = ({ let java_field = jcall!(imageComparisonInfo).imageHeight.clone(); java_field }); java_bound }) {
+            for indexX in (0..{ let java_bound = ({ let java_field = jcall!(imageComparisonInfo).imageWidth.clone(); java_field }); java_bound }) {
                 { let java_arguments = (imageComparisonInfo.clone(), jcall!(PointFactory::getInstance()).createXY(indexX.clone(), indexY.clone()),); self.process(java_arguments.0, java_arguments.1) };
                 if jcall!(jcall!(imageComparisonInfo).getNonMatchingPixelVector()).size() > jcall!(self.imageComparatorConstraintsInterface).getMaxNonMatchingPixelDeltas() {
                     break;

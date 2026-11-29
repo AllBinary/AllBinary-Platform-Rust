@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.ai.tactical
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -79,11 +79,11 @@ impl BasicRandomAI {
 
     // throws Exception
     pub fn processAI(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) {
-        if jcall!(jcall!(self.inputProbability).getTimeDelayHelper()).isTime({ let java_field = jcall!(GameTickTimeDelayHelperFactory::getInstance()).startTime.clone(); java_field }.clone()) {
+        if jcall!(jcall!(self.inputProbability).getTimeDelayHelper()).isTime(({ let java_field = jcall!(GameTickTimeDelayHelperFactory::getInstance()).startTime.clone(); java_field }).clone()) {
             self.i_random = { let java_value = ({ let java_receiver = self.myRandomFactory.clone(); let java_arguments = (jcall!(self.inputProbability).getMax(),); let java_result = jcall!(java_receiver).getAbsoluteNextInt(java_arguments.0); java_result }).clone(); java_value };
             let mut repeat: bool = false;
             let mut repeatLikelyhoodIntegerArray: Vec<Option<i32>> = jcall!(self.inputProbability).getRepeatLikelyhoodIntegerArray();
-            if self.getLastKey() != -1 && { let java_value = (({ let java_index = self.getLastKey(); repeatLikelyhoodIntegerArray[(java_index) as usize].clone() }).unwrap() as i32); java_value } >= self.i_random {
+            if self.getLastKey() != -1 && ({ let java_value = (({ let java_index = self.getLastKey(); repeatLikelyhoodIntegerArray[(java_index) as usize].clone() }).unwrap() as i32); java_value }) >= self.i_random {
                 repeat = true;
             }
             if !repeat {

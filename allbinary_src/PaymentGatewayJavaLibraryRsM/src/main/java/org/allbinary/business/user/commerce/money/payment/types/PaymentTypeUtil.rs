@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.commerce.money.payment.types
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -38,6 +38,8 @@ use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::org::w3c::dom::Document::Document;
 use crate::org::w3c::dom::Node::Node;
 use crate::org::w3c::dom::NodeList::NodeList;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::PaymentType::PaymentType;
 
@@ -91,7 +93,7 @@ impl PaymentTypeUtil {
         this.defaultName = String::new();
         this.paymentTypeVector = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        let mut sep: String = { let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone();
+        let mut sep: String = ({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone();
         jcall!(stringBuffer).append(sep.clone());
         jcall!(stringBuffer).append(String::from("generic"));
         jcall!(stringBuffer).append(sep.clone());
@@ -134,25 +136,25 @@ impl PaymentTypeUtil {
 
     // throws Exception
     pub fn initDefault(&mut self, mut storeName: String) {
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).PAYMENT.clone(); java_field }.clone()) {
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PAYMENT.clone(); java_field }).clone())) {
             jcall!(self.logUtil).putF(format!("{}{}", String::from("initDefault Payment: "), self.defaultName), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("initDefault"));
         }
         if jcall!(StringValidationUtil::getInstance()).isEmpty(self.defaultName.clone()) {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             jcall!(stringBuffer).append(URLGLOBALS::getMainPath());
-            jcall!(stringBuffer).append({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).XSLPATH.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).XSLPATH.clone(); java_field }).clone());
             jcall!(stringBuffer).append(storeName.clone());
-            jcall!(stringBuffer).append({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone());
             jcall!(stringBuffer).append(self.PAYMENTGATEWAYFILEPATHSTRING.clone());
-            let mut abPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = (AbPath::new(jcall!(stringBuffer).toString(), self.SHIPPINGMETHODSFILENAME.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone() /* as AbPath */;
-            let mut data: String = jcall!(CryptFileReader::new({ let java_field = jcall!(TransformInfoObjectConfigData::getInstance()).UNCRYPTED_EXTENSION.clone(); java_field }.clone(), { let java_field = jcall!(TransformInfoObjectConfigData::getInstance()).ENCRYPTED_EXTENSION.clone(); java_field }.clone())).get(abPath.clone());
+            let mut abPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = (AbPath::new(jcall!(stringBuffer).toString(), self.SHIPPINGMETHODSFILENAME.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone();
+            let mut data: String = jcall!(CryptFileReader::new(({ let java_field = jcall!(TransformInfoObjectConfigData::getInstance()).UNCRYPTED_EXTENSION.clone(); java_field }).clone(), ({ let java_field = jcall!(TransformInfoObjectConfigData::getInstance()).ENCRYPTED_EXTENSION.clone(); java_field }).clone())).get(abPath.clone());
             let mut document: Option<Rc<RefCell<Document>>> = DomDocumentHelper::create1_String(data.clone());
             let mut nodeList: Option<Rc<RefCell<NodeList>>> = jcall!(document).getElementsByTagName(unsafe { crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewaysData::PaymentGatewaysData_NAME.clone() }.clone());
             for index in (0..{ let java_bound = jcall!(nodeList).getLength(); java_bound }) {
                 let mut node: Option<Rc<RefCell<Node>>> = jcall!(nodeList).item(index.clone());
-                let mut defaultPaymentGatewayNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode({ let java_field = jcall!(EntryData::getInstance()).DEFAULT.clone(); java_field }.clone(), jcall!(node).getChildNodes());
+                let mut defaultPaymentGatewayNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(({ let java_field = jcall!(EntryData::getInstance()).DEFAULT.clone(); java_field }).clone(), jcall!(node).getChildNodes());
                 let mut defaultPaymentGatewayNodeValue: String = DomNodeHelper::getTextNodeValue(defaultPaymentGatewayNode.clone());
-                if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).PAYMENT.clone(); java_field }.clone()) {
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PAYMENT.clone(); java_field }).clone())) {
                     jcall!(self.logUtil).putF(format!("{}{}", String::from("DefaultPaymentGatewayNodeValue: "), defaultPaymentGatewayNodeValue), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("initDefault"));
                 }
                 if !jcall!(StringValidationUtil::getInstance()).isEmpty(defaultPaymentGatewayNodeValue.clone()) {
@@ -165,8 +167,8 @@ impl PaymentTypeUtil {
 
     // throws Exception
     pub fn getDefault(&mut self, mut storeName: String) -> Option<Rc<RefCell<PaymentType>>> {
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).PAYMENT.clone(); java_field }.clone()) {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getDefault"));
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PAYMENT.clone(); java_field }).clone())) {
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getDefault"));
         }
         self.initDefault(storeName.clone());
         if !jcall!(StringValidationUtil::getInstance()).isEmpty(self.defaultName.clone()) {
@@ -191,6 +193,13 @@ impl PaymentTypeUtil {
             }
         }
         return diff.clone();
+    }
+
+    // Java class initialization: the static initializers, once
+    pub fn java_class_init() {
+        thread_local! { static JAVA_CLASS_INITIALIZED: std::cell::Cell<bool> = std::cell::Cell::new(false); }
+        if JAVA_CLASS_INITIALIZED.with(|initialized| initialized.replace(true)) { return; }
+        Self::static_init();
     }
 }
 

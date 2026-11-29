@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.http.file.upload.media
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -26,6 +26,8 @@ use crate::org::allbinary::logic::visual::media::MediaData::MediaData;
 use crate::org::allbinary::logic::visual::media::MediaIOUtil::MediaIOUtil;
 use crate::org::allbinary::logic::visual::media::MediaTypeData::MediaTypeData;
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -62,7 +64,7 @@ impl UploadMediaSingleton {
         this.readerFileTypesHashMap = { let java_value = (jcall!(StdUtil::getInstance()).createHashMap()).clone(); java_value };
         this.writerFileTypesHashMap = { let java_value = (jcall!(StdUtil::getInstance()).createHashMap()).clone(); java_value };
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = MediaData::toHashMap();
-        let mut set: Option<Rc<RefCell<dyn Set>>> = jcall!(hashMap).keySet();
+        let mut set: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(hashMap).keySet();
         let mut mediaDataNameArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(set).toArray();
         let mut size: i32 = (mediaDataNameArray.len() as i32).clone();
         for index in (0..size) {
@@ -71,7 +73,7 @@ impl UploadMediaSingleton {
             { let java_receiver = this.readerFileTypesHashMap.clone(); let java_arguments = (crate::java_into_object(jcall!(mediaData).getName()), crate::java_into_object(jcall!(mediaData).getType()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
         }
         let mut mediaIOUtil: Option<Rc<RefCell<MediaIOUtil>>> = MediaIOUtil::getInstance();
-        let mut RESIZABLE_MEDIA: String = { let java_field = jcall!(MediaTypeData::getInstance()).RESIZABLE_MEDIA.clone(); java_field }.clone();
+        let mut RESIZABLE_MEDIA: String = ({ let java_field = jcall!(MediaTypeData::getInstance()).RESIZABLE_MEDIA.clone(); java_field }).clone();
         let mut readerFileTypes: Vec<String> = jcall!(mediaIOUtil).getReaderFormatNames();
         for index in (0..(readerFileTypes.len() as i32)) {
             jcall!(this.readerFileTypesHashMap).put(crate::java_into_object(readerFileTypes[(index) as usize].clone()), crate::java_into_object(RESIZABLE_MEDIA.clone()));
@@ -80,13 +82,13 @@ impl UploadMediaSingleton {
         for index in (0..(writerFileTypes.len() as i32)) {
             jcall!(this.writerFileTypesHashMap).put(crate::java_into_object(writerFileTypes[(index) as usize].clone()), crate::java_into_object(RESIZABLE_MEDIA.clone()));
         }
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).HTTPREQUEST.clone(); java_field }.clone()) {
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).HTTPREQUEST.clone(); java_field }).clone())) {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             jcall!(stringBuffer).append(String::from("Supported Media Readers: "));
             jcall!(stringBuffer).append(jcall!(this.readerFileTypesHashMap).toString());
             jcall!(stringBuffer).append(String::from(" Writers: "));
             jcall!(stringBuffer).append(jcall!(this.writerFileTypesHashMap).toString());
-            { let java_receiver = this.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            { let java_receiver = this.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         }
         this
     }

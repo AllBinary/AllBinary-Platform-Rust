@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.os.android
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -62,67 +62,67 @@ impl AndroidSystemProperties {
     
 
     pub fn getDeviceId(&mut self) -> String {
-        return { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
     }
     
 
     pub fn getDeviceSoftwareVersion(&mut self) -> String {
-        return { let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }).clone();
     }
     
 
     pub fn getLine1Number(&mut self) -> String {
-        return { let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }).clone();
     }
     
 
     pub fn getNetworkCountryIso(&mut self) -> String {
-        return { let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }).clone();
     }
     
 
     pub fn getNetworkOperator(&mut self) -> String {
-        return { let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }).clone();
     }
     
 
     pub fn getNetworkOperatorName(&mut self) -> String {
-        return { let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }).clone();
     }
     
 
     pub fn getSimCountryIso(&mut self) -> String {
-        return { let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }).clone();
     }
     
 
     pub fn getSimOperator(&mut self) -> String {
-        return { let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }).clone();
     }
     
 
     pub fn getSimOperatorName(&mut self) -> String {
-        return { let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }).clone();
     }
     
 
     pub fn getSimSerialNumber(&mut self) -> String {
-        return { let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }).clone();
     }
     
 
     pub fn getSubscriberId(&mut self) -> String {
-        return { let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }).clone();
     }
     
 
     pub fn getVoiceMailAlphaTag(&mut self) -> String {
-        return { let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }).clone();
     }
     
 
     pub fn getVoiceMailNumber(&mut self) -> String {
-        return { let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(self.commonStrings).DISABLE.clone(); java_field }).clone();
     }
     
 

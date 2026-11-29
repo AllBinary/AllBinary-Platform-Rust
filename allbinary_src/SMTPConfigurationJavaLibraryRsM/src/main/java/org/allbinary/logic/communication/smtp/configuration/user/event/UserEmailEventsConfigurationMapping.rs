@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.smtp.configuration.user.event
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -70,7 +70,7 @@ impl UserEmailEventsConfigurationMapping {
 
     // throws Exception
     pub fn getKey(&mut self) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
-        return crate::java_into_object(UserEmailEventsConfigurationData_NAME.with(Clone::clone).clone());
+        return crate::java_into_object(crate::org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationData::UserEmailEventsConfigurationData_NAME.with(Clone::clone).clone());
     }
     
 

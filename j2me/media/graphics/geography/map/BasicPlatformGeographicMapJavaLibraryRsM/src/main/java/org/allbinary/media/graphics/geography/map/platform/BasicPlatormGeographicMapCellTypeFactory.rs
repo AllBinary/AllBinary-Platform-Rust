@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.media.graphics.geography.map.platform
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -58,7 +58,7 @@ impl BasicPlatormGeographicMapCellTypeFactory {
         };
         this.enumerationUtil = EnumerationUtil::getInstance();
         let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-        jcall!(this.logUtil).putF({ let java_field = jcall!(commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).INIT.clone(); java_field }.clone());
+        jcall!(this.logUtil).putF(({ let java_field = jcall!(commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).INIT.clone(); java_field }).clone());
         this.maxTileId = maxTileId.clone();
         GeographicMapCellType::new(0, 0).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellTypeDyn>>);
         let mut BLOCK_CELL_TYPE: Option<Rc<RefCell<BasicPlatormGeographicMapCellType>>> = BasicPlatormGeographicMapCellType::createType(1);
@@ -73,7 +73,7 @@ impl BasicPlatormGeographicMapCellTypeFactory {
         let mut basicPlatormGeographicMapCellType: Option<Rc<RefCell<BasicPlatormGeographicMapCellType>>> = None;
         while jcall!(this.enumerationUtil).hasMoreElements(enumeration.clone()) {
             key = { let java_value = ({ let java_object = (jcall!(this.enumerationUtil).nextElement(enumeration.clone())).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-            jcall!(this.logUtil).putF(key.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).INIT.clone(); java_field }.clone());
+            jcall!(this.logUtil).putF(key.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).INIT.clone(); java_field }).clone());
             idsWithTypeList = { let java_value = ({ let java_object = (jcall!(tileTypeToTileIdsMap).get(crate::java_into_object(key.clone()))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
             basicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType::new(idsWithTypeList.clone());
             if (key == PLATFORM.clone()) {

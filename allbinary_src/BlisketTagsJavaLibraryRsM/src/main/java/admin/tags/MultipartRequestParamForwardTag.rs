@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package admin.tags
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -83,7 +83,7 @@ impl MultipartRequestParamForwardTag {
             let mut parentTag: Option<Rc<RefCell<dyn crate::tags::HelperTag::HelperTagDyn>>> = (self.getParent()).clone();
             jcall!(ParentInventoryTagHelper::ParentInventoryTagHelper::getInstance()).isValid(None /* Java this: a &mut self method has no Rc of itself */, parentTag.clone());
             let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-            jcall!(hashMap).put(crate::java_into_object(AbTagData_PARENT.with(Clone::clone).clone()), crate::java_into_object(parentTag.clone()));
+            jcall!(hashMap).put(crate::java_into_object(crate::admin::tags::AbTagData::AbTagData_PARENT.with(Clone::clone).clone()), crate::java_into_object(parentTag.clone()));
             let mut multipartRequestParamForwardHelper: Option<Rc<RefCell<MultipartRequestParamForwardHelper>>> = MultipartRequestParamForwardHelper::new(parentTag.clone(), self.page.clone(), self.command.clone(), self.paramVector.clone(), self.pageContext.clone());
             jcall!(multipartRequestParamForwardHelper).forward();
             return Some(unsafe { crate::javax::servlet::jsp::tagext::Tag::Tag_SKIP_BODY.clone() }.clone());

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.resources
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -72,12 +72,12 @@ impl OnDemandLoader {
     // throws Exception
     pub fn init(&mut self, mut imageCache: Option<Rc<RefCell<dyn crate::org::allbinary::image::ImageCache::ImageCacheDyn>>>, mut level: i32, mut loadingString: String) {
         let mut resourceLoadingLevelFactory: Option<Rc<RefCell<ResourceLoadingLevelFactory>>> = ResourceLoadingLevelFactory::getInstance();
-        if jcall!(Features::getInstance()).isFeature({ let java_field = jcall!(MainFeatureFactory::getInstance()).LOAD_ALL.clone(); java_field }.clone()) {
+        if jcall!(Features::getInstance()).isFeature(({ let java_field = jcall!(MainFeatureFactory::getInstance()).LOAD_ALL.clone(); java_field }).clone()) {
             if jcall!(self.resourceAnimationInterfaceFactoryInterfaceFactory).isInitialized() {
                 return;
             }
             self.initAll(imageCache.clone(), loadingString.clone());
-        } else if level != jcall!({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_ALL.clone(); java_field }).getLevel() {
+        } else if level != jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_ALL.clone(); java_field })).getLevel() {
             let mut layerPlacementInterfaceBasicArrayListFactoryInterface: Option<Rc<RefCell<dyn LayerPlacementInterfaceBasicArrayListFactoryInterface>>> = jcall!(self.gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory).getInstance(level.clone());
             self.initLevel(layerPlacementInterfaceBasicArrayListFactoryInterface.clone(), imageCache.clone(), level.clone(), loadingString.clone());
         }
@@ -93,7 +93,7 @@ impl OnDemandLoader {
             let mut onDemandIndex: i32 = jcall!(self.onDemandResourcesFactory).size();
             while { onDemandIndex -= 1; onDemandIndex } >= 0 {
             onDemandResources = { let java_value = (jcall!(self.onDemandResourcesFactory).remove(onDemandIndex.clone())).clone(); java_value };
-            if !match (&onDemandResources, &OnDemandResources_NULL_ON_DEMAND_RESOURCES.with(Clone::clone)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if !match (&onDemandResources, &crate::org::allbinary::game::layer::resources::OnDemandResources::OnDemandResources_NULL_ON_DEMAND_RESOURCES.with(Clone::clone)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 index = { let java_value = (jcall!(onDemandResources).initAt(imageCache.clone(), self.resourceAnimationInterfaceFactoryInterfaceFactory.clone(), portion.clone(), loadingString.clone(), index.clone())).clone(); java_value };
             }
             }
@@ -107,13 +107,13 @@ impl OnDemandLoader {
         let mut portion: i32 = 120;
         let mut index: i32 = 0;
         let mut onDemandArray: Vec<i32> = jcall!(layerPlacementInterfaceBasicArrayListFactoryInterface).getOnDemandResources();
-        PreLogUtil::put(jcall!(StringMaker::new()).append({ let java_field = jcall!(commonStrings).START.clone(); java_field }.clone()).appendint((onDemandArray.len() as i32).clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("initLevel"));
+        PreLogUtil::put(jcall!(StringMaker::new()).append(({ let java_field = jcall!(commonStrings).START.clone(); java_field }).clone()).appendint((onDemandArray.len() as i32).clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("initLevel"));
         let mut onDemandResources: Option<Rc<RefCell<OnDemandResources>>> = None;
         {
             let mut onDemandIndex: i32 = (onDemandArray.len() as i32).clone();
             while { onDemandIndex -= 1; onDemandIndex } >= 0 {
             onDemandResources = { let java_value = (jcall!(self.onDemandResourcesFactory).remove(onDemandArray[(onDemandIndex) as usize].clone())).clone(); java_value };
-            if !match (&onDemandResources, &OnDemandResources_NULL_ON_DEMAND_RESOURCES.with(Clone::clone)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if !match (&onDemandResources, &crate::org::allbinary::game::layer::resources::OnDemandResources::OnDemandResources_NULL_ON_DEMAND_RESOURCES.with(Clone::clone)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 index = { let java_value = (jcall!(onDemandResources).initAt(imageCache.clone(), self.resourceAnimationInterfaceFactoryInterfaceFactory.clone(), portion.clone(), loadingString.clone(), index.clone())).clone(); java_value };
             }
             }

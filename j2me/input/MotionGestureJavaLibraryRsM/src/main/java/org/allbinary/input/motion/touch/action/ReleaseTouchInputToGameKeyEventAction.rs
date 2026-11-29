@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.motion.touch.action
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -39,7 +39,7 @@ pub struct ReleaseTouchInputToGameKeyEventAction {
     pub NONE: Option<Rc<RefCell<GameKey>>>,
 }
 
-pub static mut ReleaseTouchInputToGameKeyEventAction_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone());
+pub static mut ReleaseTouchInputToGameKeyEventAction_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 impl crate::org::allbinary::game::input::CompleteMotionGestureInputInterface::CompleteMotionGestureInputInterface for ReleaseTouchInputToGameKeyEventAction {
 }
 impl crate::org::allbinary::layer::NamedInterface::NamedInterface for ReleaseTouchInputToGameKeyEventAction {
@@ -50,7 +50,7 @@ impl ReleaseTouchInputToGameKeyEventAction {
     
 
     pub fn getInstance() -> Option<Rc<RefCell<dyn crate::org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEvent::GameKeyCompleteMotionGestureInputEventDyn>>> {
-        if match (&unsafe { ReleaseTouchInputToGameKeyEventAction_instance.clone() }, &{ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&unsafe { ReleaseTouchInputToGameKeyEventAction_instance.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             unsafe { *ReleaseTouchInputToGameKeyEventAction_instance = crate::java_into_object(ReleaseTouchInputToGameKeyEventAction::new()) };
         }
         return { let java_object = (unsafe { ReleaseTouchInputToGameKeyEventAction_instance.clone() }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEvent::GameKeyCompleteMotionGestureInputEventDyn>>>>().expect("ClassCastException").clone()) };
@@ -59,10 +59,10 @@ impl ReleaseTouchInputToGameKeyEventAction {
 
     pub fn new_struct() -> Self {
         let mut this = Self {
-            base: GameKeyCompleteMotionGestureInputEvent::new_struct(String::from("Release Action"), { let java_field = jcall!(TouchMotionGestureFactory::getInstance()).RELEASED.clone(); java_field }.clone(), jcall!(jcall!(PlatformInputMappingFactory::getInstance()).getPersistentInputMappingInstance()).getInputMapping()),
+            base: GameKeyCompleteMotionGestureInputEvent::new_struct(String::from("Release Action"), ({ let java_field = jcall!(TouchMotionGestureFactory::getInstance()).RELEASED.clone(); java_field }).clone(), jcall!(jcall!(PlatformInputMappingFactory::getInstance()).getPersistentInputMappingInstance()).getInputMapping()),
             NONE: None,
         };
-        this.NONE = { let java_field = jcall!(GameKeyFactory::getInstance()).NONE.clone(); java_field }.clone();
+        this.NONE = ({ let java_field = jcall!(GameKeyFactory::getInstance()).NONE.clone(); java_field }).clone();
         // super(...) is in the struct literal above
         this
     }
@@ -78,7 +78,7 @@ impl ReleaseTouchInputToGameKeyEventAction {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(jcall!(this).logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(jcall!(this).logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
         this

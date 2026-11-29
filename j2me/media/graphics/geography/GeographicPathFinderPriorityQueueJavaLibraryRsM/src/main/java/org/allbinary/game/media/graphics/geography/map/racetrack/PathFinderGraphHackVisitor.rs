@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.media.graphics.geography.map.racetrack
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -53,9 +53,9 @@ impl PathFinderGraphHackVisitor {
 
     // throws Exception
     pub fn visit(&mut self, mut graph: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut startPathFindingNodeList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut endPathFindingNodeList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) {
-        self.fixStart(graph.clone(), startPathFindingNodeList.clone());
-        self.fixEnd(graph.clone(), endPathFindingNodeList.clone());
-        self.fixOverPassEdges(graph.clone());
+        self.fixStart(crate::java_into_object(graph.clone()), startPathFindingNodeList.clone());
+        self.fixEnd(crate::java_into_object(graph.clone()), endPathFindingNodeList.clone());
+        self.fixOverPassEdges(crate::java_into_object(graph.clone()));
     }
     
 

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.animation.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -60,7 +60,7 @@ impl AllBinaryScreenRelationalImageAnimationInterfaceFactory {
         this.lastImage = crate::javax::microedition::lcdui::NullImage::NullImage_NULL_IMAGE.with(Clone::clone).clone();
         // super(...) is in the struct literal above
         if !match (&this.lastImage, &crate::javax::microedition::lcdui::NullImage::NullImage_NULL_IMAGE.with(Clone::clone)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            let mut androidImageInterface: Option<Rc<RefCell<dyn AndroidImageInterface>>> = (|| -> Option<Rc<RefCell<dyn AndroidImageInterface>>> { panic!("ClassCastException: a Rust dyn Image cannot be cast to AndroidImageInterface") })();
+            let mut androidImageInterface: Option<Rc<RefCell<dyn AndroidImageInterface>>> = panic!("ClassCastException: a Rust dyn Image cannot be cast to AndroidImageInterface");
             jcall!(jcall!(androidImageInterface).getBitmap()).recycle();
         }
         let mut scale: f32 = jcall!(ScreenRelationalUtil::getInstance()).getScaleImage(image.clone());

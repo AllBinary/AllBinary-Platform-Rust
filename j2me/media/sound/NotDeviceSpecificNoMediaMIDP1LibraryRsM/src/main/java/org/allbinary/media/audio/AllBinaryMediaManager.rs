@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.media.audio
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -77,7 +77,7 @@ impl AllBinaryMediaManager {
     pub fn init(mut soundsFactoryInterface: Option<Rc<RefCell<dyn SoundsFactoryInterface>>>) {
         let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
         let mut commonString: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-        jcall!(logUtil).putF({ let java_field = jcall!(commonString).START.clone(); java_field }.clone(), crate::java_into_object(AllBinaryMediaManager_THIS.with(Clone::clone).clone()), { let java_field = jcall!(commonString).INIT.clone(); java_field }.clone());
+        jcall!(logUtil).putF(({ let java_field = jcall!(commonString).START.clone(); java_field }).clone(), crate::java_into_object(AllBinaryMediaManager_THIS.with(Clone::clone).clone()), ({ let java_field = jcall!(commonString).INIT.clone(); java_field }).clone());
         jcall!(ProgressCanvasFactory::getInstance()).addNormalPortion(50, String::from("Media Manager"));
         jcall!(Sounds::new(soundsFactoryInterface.clone())).init();
     }
@@ -94,16 +94,16 @@ impl AllBinaryMediaManager {
     pub fn createPlayerFromInputStream(mut stream: Option<Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>>, mut r#type: String) -> Option<Rc<RefCell<dyn Player>>> {
         let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
         let mut commonString: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-        jcall!(logUtil).putF({ let java_field = jcall!(commonString).START.clone(); java_field }.clone(), crate::java_into_object(AllBinaryMediaManager_THIS.with(Clone::clone).clone()), String::from("creatPlayer(InputStream)"));
-        return (NoPlayer_NO_PLAYER.with(Clone::clone)).clone().map(|reference| reference as Rc<RefCell<dyn Player>>);
+        jcall!(logUtil).putF(({ let java_field = jcall!(commonString).START.clone(); java_field }).clone(), crate::java_into_object(AllBinaryMediaManager_THIS.with(Clone::clone).clone()), String::from("creatPlayer(InputStream)"));
+        return (crate::org::allbinary::media::audio::NoPlayer::NoPlayer_NO_PLAYER.with(Clone::clone)).clone().map(|reference| reference as Rc<RefCell<dyn Player>>);
     }
     
 
     pub fn createPlayer(mut locator: String) -> Option<Rc<RefCell<dyn Player>>> {
         let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
         let mut commonString: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-        jcall!(logUtil).putF({ let java_field = jcall!(commonString).START.clone(); java_field }.clone(), crate::java_into_object(AllBinaryMediaManager_THIS.with(Clone::clone).clone()), String::from("creatPlayer(locator)"));
-        return (NoPlayer_NO_PLAYER.with(Clone::clone)).clone().map(|reference| reference as Rc<RefCell<dyn Player>>);
+        jcall!(logUtil).putF(({ let java_field = jcall!(commonString).START.clone(); java_field }).clone(), crate::java_into_object(AllBinaryMediaManager_THIS.with(Clone::clone).clone()), String::from("creatPlayer(locator)"));
+        return (crate::org::allbinary::media::audio::NoPlayer::NoPlayer_NO_PLAYER.with(Clone::clone)).clone().map(|reference| reference as Rc<RefCell<dyn Player>>);
     }
     
 

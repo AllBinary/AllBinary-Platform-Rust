@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.io.file.directory
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -63,13 +63,13 @@ impl Directory {
     
 
     pub fn create(&mut self, mut directoryAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>>) -> bool {
-        return { let java_arguments = (jcall!(directoryAbPath).toFileSystemString(),); self.create(java_arguments.0) };
+        return { let java_arguments = (jcall!(directoryAbPath).toFileSystemString(),); self.create_String(java_arguments.0) };
     }
     
 
     // throws Exception
     pub fn remove(&mut self, mut existingDirectoryAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>>) {
-        { let java_arguments = (jcall!(existingDirectoryAbPath).toFileSystemString(),); self.remove(java_arguments.0) };
+        { let java_arguments = (jcall!(existingDirectoryAbPath).toFileSystemString(),); self.remove_String(java_arguments.0) };
     }
     
 
@@ -166,7 +166,7 @@ impl Directory {
             for index in (0..(files.len() as i32)) {
                 jcall!(fileList).add(crate::java_into_object(files[(index) as usize].clone()));
                 if isRecursiveSearch {
-                    recursiveFileList = self.search2(files[(index) as usize].clone(), isRecursiveSearch.clone());
+                    recursiveFileList = self.search2_AbFile_boolean(files[(index) as usize].clone(), isRecursiveSearch.clone());
                     jcall!(fileList).addAllList(recursiveFileList.clone());
                 }
             }
@@ -199,7 +199,7 @@ impl Directory {
                     jcall!(fileList).add(crate::java_into_object(files[(index) as usize].clone()));
                 }
                 if isRecursiveSearch {
-                    recursiveFileList = self.search3(searchValue.clone(), files[(index) as usize].clone(), isRecursiveSearch.clone());
+                    recursiveFileList = self.search3_String_AbFile_boolean(searchValue.clone(), files[(index) as usize].clone(), isRecursiveSearch.clone());
                     jcall!(fileList).addAllList(recursiveFileList.clone());
                 }
             }
@@ -232,7 +232,7 @@ impl Directory {
                 if level <= 0 {
                     return fileList.clone();
                 }
-                recursiveFileList = self.search3(level - 1, files[(index) as usize].clone(), isRecursiveSearch.clone());
+                recursiveFileList = self.search3_int_AbFile_boolean(level - 1, files[(index) as usize].clone(), isRecursiveSearch.clone());
                 jcall!(fileList).addAllList(recursiveFileList.clone());
             }
         }

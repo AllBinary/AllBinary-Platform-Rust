@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.ai.scroller
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -69,7 +69,7 @@ impl TerrainPatrolAI {
             CLIFF: None,
         };
         this.terrainEventListener = TerrainEventListener::new();
-        this.DOWN = { let java_field = jcall!(AngleFactory::getInstance()).DOWN.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>);
+        this.DOWN = ({ let java_field = jcall!(AngleFactory::getInstance()).DOWN.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>);
         this.CLIFF = BasicTerrainInfo::new(this.DOWN.clone());
         // super(...) is in the struct literal above
         jcall!(TerrainEventHandler::getInstance(crate::java_into_object(ownerLayerInterface.clone()))).addListener(this.terrainEventListener.clone());

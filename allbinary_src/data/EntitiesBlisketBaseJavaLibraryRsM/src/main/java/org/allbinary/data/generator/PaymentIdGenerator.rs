@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.data.generator
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -47,9 +47,9 @@ impl PaymentIdGenerator {
         this.IDFILE = String::from("paymentId");
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(URLGLOBALS::getMainPath());
-        jcall!(stringBuffer).append({ let java_field = jcall!(PATH_GLOBALS::getInstance()).INIT_PATH.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(PATH_GLOBALS::getInstance()).INIT_PATH.clone(); java_field }).clone());
         jcall!(stringBuffer).append(this.IDFILE.clone());
-        jcall!(stringBuffer).append(UniqueIdGenerator_EXT.with(Clone::clone).clone());
+        jcall!(stringBuffer).append(crate::org::allbinary::data::generator::UniqueIdGenerator::UniqueIdGenerator_EXT.with(Clone::clone).clone());
         { let java_arguments = (jcall!(stringBuffer).toString(), this.IDFILE.clone(),); this.base.setFile(java_arguments.0, java_arguments.1) };
         this
     }

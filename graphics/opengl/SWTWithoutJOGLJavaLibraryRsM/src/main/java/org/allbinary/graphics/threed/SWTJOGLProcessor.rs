@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.threed
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -51,17 +51,13 @@ impl SWTJOGLProcessor {
         let mut this = Self {
             glHolder: None,
         };
-        this.glHolder = GLHolder::new() /* Java anonymous class body: implement it as a named type
-        
-
-        pub fn run(&mut self, mut renderer: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) {
-        }
-*/;
         this
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        { let this = Some(Rc::new(RefCell::new(Self::new_struct())));
+        jcall!(this).glHolder = SWTJOGLProcessorAnonymous1::new(Option::as_ref(&this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
+        this }
     }
     
 
@@ -75,7 +71,7 @@ impl SWTJOGLProcessor {
     
 
     pub fn isHolderCreated(&mut self) -> bool {
-        return { let java_field = jcall!(self.glHolder).isCreated.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(self.glHolder).isCreated.clone(); java_field }).clone();
     }
     
 
@@ -151,4 +147,40 @@ impl SWTJOGLProcessor {
         panic!("{:?}", format!("{}: {:?}", "RuntimeException", ()));
     }
 }
+
+pub struct SWTJOGLProcessorAnonymous1 {
+    pub base: GLHolder,
+    pub jouter: *mut SWTJOGLProcessor,
+    pub jouter_rc: Option<Rc<RefCell<SWTJOGLProcessor>>>,
+}
+
+
+impl SWTJOGLProcessorAnonymous1 {
+
+    pub fn new_struct(jouter: *mut SWTJOGLProcessor, jouter_rc: Option<Rc<RefCell<SWTJOGLProcessor>>>) -> Self {
+        let mut this = Self {
+            base: GLHolder::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut SWTJOGLProcessor, jouter_rc: Option<Rc<RefCell<SWTJOGLProcessor>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn run(&mut self, mut renderer: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) {
+        }
+}
+impl std::ops::Deref for SWTJOGLProcessorAnonymous1 {
+    type Target = GLHolder;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for SWTJOGLProcessorAnonymous1 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
 

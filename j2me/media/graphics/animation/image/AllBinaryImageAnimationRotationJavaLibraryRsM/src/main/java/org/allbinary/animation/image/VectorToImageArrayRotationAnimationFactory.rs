@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.animation.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -78,17 +78,17 @@ impl VectorToImageArrayRotationAnimationFactory {
     // throws Exception
     pub fn init(&mut self) {
         let mut angleFactory: Option<Rc<RefCell<AngleFactory>>> = AngleFactory::getInstance();
-        self.angleIncrement = { let java_value = ((({ let java_field = jcall!(angleFactory).TOTAL_ANGLE.clone(); java_field }) as i32) / jcall!(GameConfigurationCentral::getInstance()).getGameControlFidelity()).clone(); java_value };
-        self.imageArray = { let java_value = (jcall!(ImageToRotationImageArrayUtil::getInstance()).generate(self.getImage(), self.getAngleIncrement(), (({ let java_field = jcall!(angleFactory).TOTAL_ANGLE.clone(); java_field }) as i32))).clone(); java_value };
+        self.angleIncrement = { let java_value = (((({ let java_field = jcall!(angleFactory).TOTAL_ANGLE.clone(); java_field })) as i32) / jcall!(GameConfigurationCentral::getInstance()).getGameControlFidelity()).clone(); java_value };
+        self.imageArray = { let java_value = (jcall!(ImageToRotationImageArrayUtil::getInstance()).generate(self.getImage(), self.getAngleIncrement(), ((({ let java_field = jcall!(angleFactory).TOTAL_ANGLE.clone(); java_field })) as i32))).clone(); java_value };
     }
     
 
     // throws Exception
     pub fn getInstance(&mut self, mut instanceId: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> {
-        if { let java_field = jcall!(self.animationFactoryInitializationVisitor).dx.clone(); java_field } != 0 || { let java_field = jcall!(self.animationFactoryInitializationVisitor).dy.clone(); java_field } != 0 {
-            return AdjustedImageArrayRotationAnimation::new(self.imageArray.clone(), { let java_argument = AngleInfo::getInstance(((self.getAngleIncrement()) as i16)); java_argument }, (({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field }) as i32), { let java_field = jcall!(self.animationFactoryInitializationVisitor).dx.clone(); java_field }.clone(), { let java_field = jcall!(self.animationFactoryInitializationVisitor).dy.clone(); java_field }.clone(), { let java_argument = jcall!(self.animationBehaviorFactory).getOrCreateInstance(); java_argument }).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
+        if ({ let java_field = jcall!(self.animationFactoryInitializationVisitor).dx.clone(); java_field }) != 0 || ({ let java_field = jcall!(self.animationFactoryInitializationVisitor).dy.clone(); java_field }) != 0 {
+            return AdjustedImageArrayRotationAnimation::new(self.imageArray.clone(), { let java_argument = AngleInfo::getInstance(((self.getAngleIncrement()) as i16)); java_argument }, ((({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field })) as i32), ({ let java_field = jcall!(self.animationFactoryInitializationVisitor).dx.clone(); java_field }).clone(), ({ let java_field = jcall!(self.animationFactoryInitializationVisitor).dy.clone(); java_field }).clone(), { let java_argument = jcall!(self.animationBehaviorFactory).getOrCreateInstance(); java_argument }).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
         } else {
-            return AdjustedImageArrayRotationAnimation::createAnimation(self.imageArray.clone(), AngleInfo::getInstance(((self.angleIncrement) as i16)), (({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field }) as i32), jcall!(self.animationBehaviorFactory).getOrCreateInstance()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
+            return AdjustedImageArrayRotationAnimation::createAnimation(self.imageArray.clone(), AngleInfo::getInstance(((self.angleIncrement) as i16)), ((({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field })) as i32), jcall!(self.animationBehaviorFactory).getOrCreateInstance()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
         }
     }
     

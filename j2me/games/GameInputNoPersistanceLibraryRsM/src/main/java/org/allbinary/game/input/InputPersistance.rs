@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.input
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -77,7 +77,7 @@ impl InputPersistance {
         while jcall!(recordEnum).hasNextElement() {
             id = { let java_value = (jcall!(recordEnum).nextRecordId()).clone(); java_value };
             jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).append({ let java_field = jcall!(self.persistanceStrings).LOADING_ID.clone(); java_field }.clone()).appendint(id.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.persistanceStrings).LOAD_ALL.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).append(({ let java_field = jcall!(self.persistanceStrings).LOADING_ID.clone(); java_field }).clone()).appendint(id.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.persistanceStrings).LOAD_ALL.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             hashtable = { let java_value = (jcall!(StdUtil::getInstance()).createHashtable()).clone(); java_value };
             jcall!(self.valueList).add(crate::java_into_object(hashtable.clone()));
             { let java_receiver = self.idList.clone(); let java_arguments = (crate::java_into_object(jcall!(smallIntegerSingletonFactory).getAt(id.clone())),); jcall!(java_receiver).add(java_arguments.0); };
@@ -88,7 +88,7 @@ impl InputPersistance {
 
     // throws Exception
     pub fn save(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>) {
-        PreLogUtil::put(jcall!(StringMaker::new()).append({ let java_field = jcall!(self.persistanceStrings).NOT_SAVING.clone(); java_field }.clone()).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(hashtable.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).SAVE.clone(); java_field }.clone());
+        PreLogUtil::put(jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.persistanceStrings).NOT_SAVING.clone(); java_field }).clone()).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(hashtable.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).SAVE.clone(); java_field }).clone());
         let mut recordStore: Option<Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>> = RecordStore::openRecordStore(self.getRecordId(abeClientInformation.clone()), true);
         let mut gameActionInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>> = None;
         let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = None;

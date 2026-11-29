@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package views.generic.inventory
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -72,7 +72,7 @@ impl InventoryColumnUtil {
         let mut size: i32 = jcall!(vectorOfHashMaps).size();
         for index in (0..size) {
             let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = { let java_object = (jcall!(vectorOfHashMaps).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>>().expect("ClassCastException").clone()) };
-            let mut categoryName: String = { let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(self.basicItemData).CATEGORY.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+            let mut categoryName: String = { let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(self.basicItemData).CATEGORY.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
             if !jcall!(StringValidationUtil::getInstance()).isEmpty(categoryName.clone()) && categoryName.starts_with(&category.clone()) {
                 jcall!(keywords).add(crate::java_into_object(jcall!(hashMap).get(crate::java_into_object(column.clone()))));
             }

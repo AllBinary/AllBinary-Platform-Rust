@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.modules.configuration
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -64,7 +64,7 @@ impl UserConfigurationInterfaceFactory {
 
     // throws Exception
     pub fn getInstance1(mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<dyn UserConfigurationInterface>>> {
-        let mut configurationNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(UserConfigurationData_NAME.with(Clone::clone).clone(), jcall!(document).getChildNodes());
+        let mut configurationNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(crate::org::allbinary::business::user::modules::configuration::UserConfigurationData::UserConfigurationData_NAME.with(Clone::clone).clone(), jcall!(document).getChildNodes());
         return (jcall!(UserConfigurationView::new1(configurationNode.clone())).getUserConfigurationInterface()).clone();
     }
     
@@ -72,8 +72,8 @@ impl UserConfigurationInterfaceFactory {
     // throws Exception
     // Java overloaded method: Rust needs a different name
     pub fn getInstance1_UserRole(mut userRole: Option<Rc<RefCell<dyn crate::org::allbinary::business::user::role::UserRole::UserRoleDyn>>>) -> Option<Rc<RefCell<dyn UserConfigurationInterface>>> {
-        let mut abPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(format!("{}{}", URLGLOBALS::getMainPath(), { let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).USERCONFIGURATIONPATH.clone(); java_field }), format!("{}{}", format!("{}{}", format!("{}{}", UserConfigurationInterfaceFactory_configurationName.with(Clone::clone), jcall!(userRole).toString()), { let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }), UserConfigurationData_UNCRYPTED_EXTENSION.with(Clone::clone))).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
-        let mut documentString: String = jcall!(CryptFileReader::new(UserConfigurationData_UNCRYPTED_EXTENSION.with(Clone::clone).clone(), UserConfigurationData_ENCRYPTED_EXTENSION.with(Clone::clone).clone())).get(abPath.clone());
+        let mut abPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(format!("{}{}", URLGLOBALS::getMainPath(), ({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).USERCONFIGURATIONPATH.clone(); java_field })), format!("{}{}", format!("{}{}", format!("{}{}", UserConfigurationInterfaceFactory_configurationName.with(Clone::clone), jcall!(userRole).toString()), ({ let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field })), crate::org::allbinary::business::user::modules::configuration::UserConfigurationData::UserConfigurationData_UNCRYPTED_EXTENSION.with(Clone::clone))).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+        let mut documentString: String = jcall!(CryptFileReader::new(crate::org::allbinary::business::user::modules::configuration::UserConfigurationData::UserConfigurationData_UNCRYPTED_EXTENSION.with(Clone::clone).clone(), crate::org::allbinary::business::user::modules::configuration::UserConfigurationData::UserConfigurationData_ENCRYPTED_EXTENSION.with(Clone::clone).clone())).get(abPath.clone());
         let mut document: Option<Rc<RefCell<Document>>> = DomDocumentHelper::create1_String(documentString.clone());
         return UserConfigurationInterfaceFactory::getInstance1(document.clone());
     }

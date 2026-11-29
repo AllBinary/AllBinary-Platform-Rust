@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -65,6 +65,16 @@ impl TsUtil {
     }
     
 
+    pub fn longBitsToDouble(&mut self, mut bits: i64) -> f64 {
+        return f64::from_bits((bits.clone()) as u64);
+    }
+    
+
+    pub fn intBitsToFloat(&mut self, mut bits: i32) -> f32 {
+        return f32::from_bits((bits.clone()) as u32);
+    }
+    
+
     pub fn hashCode(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> i32 {
         return (Rc::as_ptr(anyType.as_ref().expect("null reference")) as usize as i32);
     }
@@ -84,7 +94,7 @@ impl TsUtil {
             data = { let java_value = (vec![0; (jcall!(recordStore).getRecordSize(recordId.clone())) as usize]).clone(); java_value };
             jcall!(recordStore).getRecord(recordId.clone(), data.clone(), 0);
         }
-        return (if (data.len() as i32) < 1 { { let java_field = jcall!(NullUtil::getInstance()).NULL_BYTE_ARRAY.clone(); java_field }.clone() } else { data.clone() });
+        return (if (data.len() as i32) < 1 { ({ let java_field = jcall!(NullUtil::getInstance()).NULL_BYTE_ARRAY.clone(); java_field }).clone() } else { data.clone() });
     }
     
 
@@ -99,7 +109,7 @@ impl TsUtil {
     
 
     pub fn equalsNotstring(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut object2: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> bool {
-        return { let java_receiver = (anyType).clone(); let java_argument = object2.clone(); assert!(java_receiver.is_some(), "NullPointerException"); crate::java_object_equals(&java_receiver, &java_argument) };
+        return { let java_receiver = (anyType).clone(); let java_argument: crate::JavaObject = crate::java_into_object(object2.clone()); assert!(java_receiver.is_some(), "NullPointerException"); crate::java_object_equals(&java_receiver, &java_argument) };
     }
     
 

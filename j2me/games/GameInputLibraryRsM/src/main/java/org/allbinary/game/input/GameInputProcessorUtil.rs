@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.input
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -49,7 +49,7 @@ impl GameInputProcessorUtil {
 
     pub fn init(mut inputProcessorArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>>>) {
         let mut noInputProcessor: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>> = GameInputProcessor::getInstance();
-        let mut total: i32 = { let java_field = jcall!(InputFactory::InputFactory::getInstance()).MAX.clone(); java_field }.clone();
+        let mut total: i32 = ({ let java_field = jcall!(InputFactory::InputFactory::getInstance()).MAX.clone(); java_field }).clone();
         for index in (0..total) {
             let mut inputProcessorCanBeNull: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>> = inputProcessorArray[(index) as usize].clone();
             if inputProcessorCanBeNull.is_none() {

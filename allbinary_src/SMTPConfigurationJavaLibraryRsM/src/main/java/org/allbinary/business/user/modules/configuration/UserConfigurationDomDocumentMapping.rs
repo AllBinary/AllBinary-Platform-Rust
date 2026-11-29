@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.modules.configuration
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -64,7 +64,7 @@ impl UserConfigurationDomDocumentMapping {
     // throws Exception
     pub fn toXmlDoc(&mut self) -> Option<Rc<RefCell<Document>>> {
         let mut document: Option<Rc<RefCell<Document>>> = DomDocumentHelper::create();
-        let mut node: Option<Rc<RefCell<Node>>> = jcall!(UserConfigurationView::new1(self.userConfigurationInterface.clone())).toXmlNode(document.clone());
+        let mut node: Option<Rc<RefCell<Node>>> = jcall!(UserConfigurationView::new1_UserConfigurationInterface(self.userConfigurationInterface.clone())).toXmlNode(document.clone());
         jcall!(document).appendChild(node.clone());
         return document.clone();
     }

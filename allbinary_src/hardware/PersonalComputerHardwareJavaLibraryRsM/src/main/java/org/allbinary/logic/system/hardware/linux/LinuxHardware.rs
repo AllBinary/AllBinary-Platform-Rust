@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.hardware.linux
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -149,8 +149,8 @@ impl LinuxHardware {
             jcall!(this.cpuInterfaceVector).add(crate::java_into_object(cpu.clone()));
             jcall!(this.componentInterfaceVector).add(crate::java_into_object(cpu.clone()));
         }
-        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).OS.clone(); java_field }.clone())) {
-            { let java_receiver = this.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Hardware Data: "), this.toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).OS.clone(); java_field }).clone())) {
+            { let java_receiver = this.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Hardware Data: "), this.toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         }
         this
     }
@@ -170,8 +170,8 @@ impl LinuxHardware {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).OS.clone(); java_field }.clone())) {
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Hardware Data: "), self.toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).CONSTRUCTOR.clone(); java_field }.clone(), crate::java_into_object(e.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).OS.clone(); java_field }).clone())) {
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Hardware Data: "), self.toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(e.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
             }
             panic!("{:?}", e);
             }
@@ -198,7 +198,7 @@ impl LinuxHardware {
             let mut pciFile: Option<Rc<RefCell<FileReader>>> = FileReader::new(filePath.clone());
             lineNumberReader = LineNumberReader::new(pciFile.clone());
             if lineNumberReader.is_none() {
-                let mut fileVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(SubDirectory::getInstance()).search2_String_AbFile(filePath.clone(), AbFile::createAbFile({ let java_field = jcall!(FilePathData::getInstance()).PATH_START.clone(); java_field }.clone()));
+                let mut fileVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(SubDirectory::getInstance()).search2_String_AbFile(filePath.clone(), AbFile::createAbFile(({ let java_field = jcall!(FilePathData::getInstance()).PATH_START.clone(); java_field }).clone()));
                 if !jcall!(fileVector).isEmpty() {
                     let mut file: Option<Rc<RefCell<AbFile>>> = { let java_object = (jcall!(fileVector).get(0)).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<AbFile>>>>().expect("ClassCastException").clone()) };
                     lineNumberReader = { let java_value = (LineNumberReader::new(FileReader::new(jcall!(file).getPath()))).clone(); java_value };
@@ -208,11 +208,11 @@ impl LinuxHardware {
                 }
             }
             if lineNumberReader.is_some() {
-                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).OS.clone(); java_field }.clone())) {
-                    jcall!(self.logUtil).putF(String::from("PCI File Found"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).OS.clone(); java_field }).clone())) {
+                    jcall!(self.logUtil).putF(String::from("PCI File Found"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
                 }
                 let mut nextLine: String = jcall!(lineNumberReader).readLine();
-                while lineNumberReader.is_some() && true {
+                while true {
                     if self.isNextHardware(nextLine.clone()) {
                         break;
                     }
@@ -220,16 +220,16 @@ impl LinuxHardware {
                 }
                 while self.isNextHardware(nextLine.clone()) {
                     let mut componentData: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-                    if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).OS.clone(); java_field }.clone())) {
-                        { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Found Hardware Device: "), jcall!(self.componentInterfaceVector).size()), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).CONSTRUCTOR.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                    if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).OS.clone(); java_field }).clone())) {
+                        { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Found Hardware Device: "), jcall!(self.componentInterfaceVector).size()), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                     }
                     jcall!(componentData).append(nextLine.clone());
-                    jcall!(componentData).append({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }.clone());
+                    jcall!(componentData).append(({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }).clone());
                     nextLine = { let java_value = (jcall!(lineNumberReader).readLine()).clone(); java_value };
                     let mut componentType: String = jcall!(PCComponentFactory::PCComponentFactory::getInstance()).getComponentType(nextLine.clone());
-                    while lineNumberReader.is_some() {
+                    loop {
                         jcall!(componentData).append(nextLine.clone());
-                        jcall!(componentData).append({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }.clone());
+                        jcall!(componentData).append(({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }).clone());
                         nextLine = { let java_value = (jcall!(lineNumberReader).readLine()).clone(); java_value };
                         if false || self.isNextHardware(nextLine.clone()) {
                             break;
@@ -241,8 +241,8 @@ impl LinuxHardware {
                     }
                 }
             } else {
-                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).OS.clone(); java_field }.clone())) {
-                    jcall!(self.logUtil).putF(String::from("Could not load PCI File"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).OS.clone(); java_field }).clone())) {
+                    jcall!(self.logUtil).putF(String::from("Could not load PCI File"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
                 }
             }
             jcall!(lineNumberReader).close();
@@ -327,7 +327,7 @@ impl LinuxHardware {
             jcall!(hardwareBuffer).appendint(index.clone());
             jcall!(hardwareBuffer).append(String::from(": \n"));
             jcall!(hardwareBuffer).append(jcall!(componentInterface).toString());
-            jcall!(hardwareBuffer).append({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }.clone());
+            jcall!(hardwareBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }).clone());
         }
         return jcall!(hardwareBuffer).toString();
     }
@@ -339,7 +339,7 @@ impl LinuxHardware {
     
 
     pub fn difference(&mut self, mut hardwareInterface: Option<Rc<RefCell<dyn HardwareInterface>>>) -> Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> {
-        return { let java_field = jcall!(StdUtil::getInstance()).NULL_TABLE.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(StdUtil::getInstance()).NULL_TABLE.clone(); java_field }).clone();
     }
     
 

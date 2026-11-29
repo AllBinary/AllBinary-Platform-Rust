@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.emulator.device
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -90,18 +90,18 @@ impl TrueTypeFontUtil {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
             let mut file: Option<Rc<RefCell<File>>> = jcall!(jcall!(ResourceUtil::getInstance()).getContext()).getFilesDir();
-            let mut path: String = format!("{}{}", jcall!(file).getAbsolutePath(), { let java_field = jcall!(CanvasStrings::getInstance()).FONT_ATLAS.clone(); java_field });
-            jcall!(self.logUtil).putF(path.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+            let mut path: String = format!("{}{}", jcall!(file).getAbsolutePath(), ({ let java_field = jcall!(CanvasStrings::getInstance()).FONT_ATLAS.clone(); java_field }));
+            jcall!(self.logUtil).putF(path.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
             let mut fos: Option<Rc<RefCell<dyn crate::java::io::FileOutputStream::FileOutputStreamDyn>>> = FileOutputStream::new1(path.clone()).map(|reference| reference as Rc<RefCell<dyn crate::java::io::FileOutputStream::FileOutputStreamDyn>>);
             let mut bitmap: Option<Rc<RefCell<Bitmap>>> = jcall!(((|| -> Option<Rc<RefCell<dyn AndroidImageInterface>>> { panic!("ClassCastException: a Rust dyn Image cannot be cast to AndroidImageInterface") })())).getBitmap();
-            jcall!(bitmap).compress({ let java_field = jcall!(unsafe { crate::android::graphics::Bitmap::Bitmap_CompressFormat.clone() }).PNG.clone(); java_field }.clone(), 100, fos.clone());
+            jcall!(bitmap).compress(({ let java_field = jcall!(unsafe { crate::android::graphics::Bitmap::Bitmap_CompressFormat.clone() }).PNG.clone(); java_field }).clone(), 100, fos.clone());
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            PreLogUtil::putOE({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            PreLogUtil::putOE(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -117,12 +117,12 @@ impl TrueTypeFontUtil {
             let mut cellsPerRow7: i32 = self.CELLS_PER_ROW * 7;
             let mut typeface: Option<Rc<RefCell<Typeface>>> = unsafe { crate::android::graphics::Typeface::Typeface_DEFAULT.clone() }.clone();
             let mut textureSize: i32 = { let java_arguments = (self.CELLS_PER_ROW * cellSize,); self.getAsTextureSize(java_arguments.0) };
-            let mut bitmap: Option<Rc<RefCell<Bitmap>>> = Bitmap::createBitmap(textureSize.clone(), textureSize.clone(), { let java_field = jcall!(unsafe { crate::android::graphics::Bitmap::Bitmap_Config.clone() }).ARGB_8888.clone(); java_field }.clone());
+            let mut bitmap: Option<Rc<RefCell<Bitmap>>> = Bitmap::createBitmap(textureSize.clone(), textureSize.clone(), ({ let java_field = jcall!(unsafe { crate::android::graphics::Bitmap::Bitmap_Config.clone() }).ARGB_8888.clone(); java_field }).clone());
             let mut canvas: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>> = Canvas::new(bitmap.clone()).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>);
             let mut paint: Option<Rc<RefCell<Paint>>> = Paint::new();
             jcall!(paint).setTypeface(typeface.clone());
             jcall!(paint).setTextSize(((self.realFontSize) as f32));
-            jcall!(paint).setAlpha((({ let java_field = jcall!(basicColor).alpha.clone(); java_field }) as i32));
+            jcall!(paint).setAlpha(((({ let java_field = jcall!(basicColor).alpha.clone(); java_field })) as i32));
             jcall!(paint).setColor(jcall!(basicColor).intValue());
             let mut biggestHeight: i32 = 0;
             let mut bounds: Option<Rc<RefCell<Rect>>> = Rect::new();
@@ -131,9 +131,9 @@ impl TrueTypeFontUtil {
             for index in (0..self.size) {
                 self.characterArray[(0) as usize] = self.pattern.chars().nth((index.clone()) as usize).unwrap();
                 jcall!(paint).getTextBounds(self.characterArray.clone(), 0, 1, bounds.clone());
-                { let java_index = (index) as usize; self._characterWidth[java_index] = { let java_field = jcall!(bounds).right.clone(); java_field }.clone(); };
-                if { let java_field = jcall!(bounds).bottom.clone(); java_field } - { let java_field = jcall!(bounds).top.clone(); java_field } > biggestHeight {
-                    biggestHeight = { let java_value = ({ let java_field = jcall!(bounds).bottom.clone(); java_field } - { let java_field = jcall!(bounds).top.clone(); java_field }).clone(); java_value };
+                { let java_index = (index) as usize; self._characterWidth[java_index] = { let java_value = (({ let java_field = jcall!(bounds).right.clone(); java_field })).clone(); java_value }.clone(); };
+                if ({ let java_field = jcall!(bounds).bottom.clone(); java_field }) - ({ let java_field = jcall!(bounds).top.clone(); java_field }) > biggestHeight {
+                    biggestHeight = { let java_value = (({ let java_field = jcall!(bounds).bottom.clone(); java_field }) - ({ let java_field = jcall!(bounds).top.clone(); java_field })).clone(); java_value };
                 }
                 x = (index % self.CELLS_PER_ROW) * cellSize;
                 x += (cellSize >> 1);
@@ -166,7 +166,7 @@ impl TrueTypeFontUtil {
             }
             jcall!(canvas).as_Canvas_mut().save();
             let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = AndroidImmutableImage::create(bitmap.clone());
-            self.fontImage = { let java_value = ((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImage::OpenGLESImageDyn>>> { panic!("ClassCastException: a Rust dyn Image cannot be cast to OpenGLESImage") })()).clone(); java_value };
+            self.fontImage = { let java_value = (panic!("ClassCastException: a Rust dyn Image cannot be cast to OpenGLESImage")).clone(); java_value };
             return self.fontImage.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>);
         } else {
             return self.fontImage.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>);
@@ -186,39 +186,39 @@ impl TrueTypeFontUtil {
             jcall!(paint).getTextBounds(self.characterArray.clone(), 0, 1, bounds.clone());
             if index < self.lastCapIndex {
                 if self.characterArray[(0) as usize] == '1' {
-                    { let java_index = (index) as usize; self._characterWidth[java_index] = { let java_field = jcall!(bounds).right.clone(); java_field } + 3; };
+                    { let java_index = (index) as usize; self._characterWidth[java_index] = ({ let java_field = jcall!(bounds).right.clone(); java_field }) + 3; };
                 } else if self.characterArray[(0) as usize] == 'J' || self.characterArray[(0) as usize] == 'V' || self.characterArray[(0) as usize] == '2' || self.characterArray[(0) as usize] == '9' || self.characterArray[(0) as usize] == 'I' || self.characterArray[(0) as usize] == 'N' || self.characterArray[(0) as usize] == 'U' {
-                    { let java_index = (index) as usize; self._characterWidth[java_index] = { let java_field = jcall!(bounds).right.clone(); java_field } + 1; };
+                    { let java_index = (index) as usize; self._characterWidth[java_index] = ({ let java_field = jcall!(bounds).right.clone(); java_field }) + 1; };
                 } else if self.characterArray[(0) as usize] == '4' || self.characterArray[(0) as usize] == 'C' || self.characterArray[(0) as usize] == 'E' || self.characterArray[(0) as usize] == 'O' {
-                    { let java_index = (index) as usize; self._characterWidth[java_index] = { let java_field = jcall!(bounds).right.clone(); java_field } - 2; };
+                    { let java_index = (index) as usize; self._characterWidth[java_index] = ({ let java_field = jcall!(bounds).right.clone(); java_field }) - 2; };
                 } else if self.characterArray[(0) as usize] == 'B' || self.characterArray[(0) as usize] == 'D' || self.characterArray[(0) as usize] == 'G' || self.characterArray[(0) as usize] == 'H' || self.characterArray[(0) as usize] == 'T' || self.characterArray[(0) as usize] == 'W' {
-                    { let java_index = (index) as usize; self._characterWidth[java_index] = { let java_field = jcall!(bounds).right.clone(); java_field } - 3; };
+                    { let java_index = (index) as usize; self._characterWidth[java_index] = ({ let java_field = jcall!(bounds).right.clone(); java_field }) - 3; };
                 } else if self.characterArray[(0) as usize] == 'A' || self.characterArray[(0) as usize] == 'Q' || self.characterArray[(0) as usize] == 'R' {
-                    { let java_index = (index) as usize; self._characterWidth[java_index] = { let java_field = jcall!(bounds).right.clone(); java_field } - 5; };
+                    { let java_index = (index) as usize; self._characterWidth[java_index] = ({ let java_field = jcall!(bounds).right.clone(); java_field }) - 5; };
                 } else if self.characterArray[(0) as usize] == 'M' {
-                    { let java_index = (index) as usize; self._characterWidth[java_index] = { let java_field = jcall!(bounds).right.clone(); java_field } - 6; };
+                    { let java_index = (index) as usize; self._characterWidth[java_index] = ({ let java_field = jcall!(bounds).right.clone(); java_field }) - 6; };
                 } else if self.characterArray[(0) as usize] == 'm' {
-                    { let java_index = (index) as usize; self._characterWidth[java_index] = { let java_field = jcall!(bounds).right.clone(); java_field } - 8; };
+                    { let java_index = (index) as usize; self._characterWidth[java_index] = ({ let java_field = jcall!(bounds).right.clone(); java_field }) - 8; };
                 } else {
-                    { let java_index = (index) as usize; self._characterWidth[java_index] = { let java_field = jcall!(bounds).right.clone(); java_field }.clone(); };
+                    { let java_index = (index) as usize; self._characterWidth[java_index] = { let java_value = (({ let java_field = jcall!(bounds).right.clone(); java_field })).clone(); java_value }.clone(); };
                 }
             } else {
                 if self.characterArray[(0) as usize] == ' ' {
-                    { let java_index = (index) as usize; self._characterWidth[java_index] = { let java_field = jcall!(bounds).right.clone(); java_field } + 10; };
+                    { let java_index = (index) as usize; self._characterWidth[java_index] = ({ let java_field = jcall!(bounds).right.clone(); java_field }) + 10; };
                 } else if self.characterArray[(0) as usize] == 'l' || self.characterArray[(0) as usize] == 'i' || self.characterArray[(0) as usize] == 'j' || self.characterArray[(0) as usize] == '.' || self.characterArray[(0) as usize] == '!' || self.characterArray[(0) as usize] == '|' {
-                    { let java_index = (index) as usize; self._characterWidth[java_index] = { let java_field = jcall!(bounds).right.clone(); java_field } + 6; };
+                    { let java_index = (index) as usize; self._characterWidth[java_index] = ({ let java_field = jcall!(bounds).right.clone(); java_field }) + 6; };
                 } else if self.characterArray[(0) as usize] == 'f' || self.characterArray[(0) as usize] == 't' || self.characterArray[(0) as usize] == 'u' || self.characterArray[(0) as usize] == 'v' {
-                    { let java_index = (index) as usize; self._characterWidth[java_index] = { let java_field = jcall!(bounds).right.clone(); java_field } + 1; };
+                    { let java_index = (index) as usize; self._characterWidth[java_index] = ({ let java_field = jcall!(bounds).right.clone(); java_field }) + 1; };
                 } else if self.characterArray[(0) as usize] == 'r' {
-                    { let java_index = (index) as usize; self._characterWidth[java_index] = { let java_field = jcall!(bounds).right.clone(); java_field } + 2; };
+                    { let java_index = (index) as usize; self._characterWidth[java_index] = ({ let java_field = jcall!(bounds).right.clone(); java_field }) + 2; };
                 } else if self.characterArray[(0) as usize] == 'a' || self.characterArray[(0) as usize] == 'b' || self.characterArray[(0) as usize] == 'g' || self.characterArray[(0) as usize] == 'u' {
-                    { let java_index = (index) as usize; self._characterWidth[java_index] = { let java_field = jcall!(bounds).right.clone(); java_field } - 1; };
+                    { let java_index = (index) as usize; self._characterWidth[java_index] = ({ let java_field = jcall!(bounds).right.clone(); java_field }) - 1; };
                 } else if self.characterArray[(0) as usize] == 'o' || self.characterArray[(0) as usize] == 'e' {
-                    { let java_index = (index) as usize; self._characterWidth[java_index] = { let java_field = jcall!(bounds).right.clone(); java_field } - 2; };
+                    { let java_index = (index) as usize; self._characterWidth[java_index] = ({ let java_field = jcall!(bounds).right.clone(); java_field }) - 2; };
                 } else if self.characterArray[(0) as usize] == 'm' {
-                    { let java_index = (index) as usize; self._characterWidth[java_index] = { let java_field = jcall!(bounds).right.clone(); java_field } - 7; };
+                    { let java_index = (index) as usize; self._characterWidth[java_index] = ({ let java_field = jcall!(bounds).right.clone(); java_field }) - 7; };
                 } else {
-                    { let java_index = (index) as usize; self._characterWidth[java_index] = { let java_field = jcall!(bounds).right.clone(); java_field }.clone(); };
+                    { let java_index = (index) as usize; self._characterWidth[java_index] = { let java_value = (({ let java_field = jcall!(bounds).right.clone(); java_field })).clone(); java_value }.clone(); };
                 }
             }
         }

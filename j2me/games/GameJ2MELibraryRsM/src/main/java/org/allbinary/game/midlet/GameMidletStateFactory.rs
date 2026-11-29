@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.midlet
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -39,7 +39,7 @@ impl GameMidletStateFactory {
             currentGameState: None,
         };
         this.logUtil = LogUtil::getInstance();
-        this.currentGameState = { let java_field = jcall!(GameStateFactory::getInstance()).NO_GAME_STATE.clone(); java_field }.clone();
+        this.currentGameState = ({ let java_field = jcall!(GameStateFactory::getInstance()).NO_GAME_STATE.clone(); java_field }).clone();
         this
     }
 
@@ -59,7 +59,7 @@ impl GameMidletStateFactory {
     
 
     pub fn setCurrentGameState(&mut self, mut currentGameState: Option<Rc<RefCell<GameState>>>) {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append({ let java_field = jcall!(CommonLabels::getInstance()).CURRENT.clone(); java_field }.clone()).append(String::from(" GameState: ")).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(currentGameState.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setCurrentGameState"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonLabels::getInstance()).CURRENT.clone(); java_field }).clone()).append(String::from(" GameState: ")).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(currentGameState.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setCurrentGameState"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         self.currentGameState = currentGameState.clone();
     }
 }

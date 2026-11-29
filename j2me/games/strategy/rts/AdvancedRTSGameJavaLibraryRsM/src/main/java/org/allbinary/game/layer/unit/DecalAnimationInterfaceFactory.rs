@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.unit
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -62,8 +62,8 @@ impl DecalAnimationInterfaceFactory {
     // throws Exception
     pub fn getAnimationFactory(&mut self, mut basicGameResources: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::resources::BasicGameResources::BasicGameResourcesDyn>>>, mut basicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>> {
         let mut animationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>> = None;
-        if match (&basicColor, &{ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            animationInterfaceFactoryInterface = { let java_value = (jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).get({ let java_field = jcall!(basicGameResources).as_BasicGameResources_mut().RESOURCE.clone(); java_field }.clone())).clone(); java_value };
+        if match (&basicColor, &({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            animationInterfaceFactoryInterface = { let java_value = (jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).get(({ let java_field = jcall!(basicGameResources).as_BasicGameResources_mut().RESOURCE.clone(); java_field }).clone())).clone(); java_value };
         } else {
             animationInterfaceFactoryInterface = { let java_value = (NullRotationAnimationFactory::getFactoryInstance()).clone(); java_value }.map(|reference| reference as Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>);
         }

@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.animation.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -54,7 +54,7 @@ impl AlphaProcessor {
     
 
     pub fn setAlpha(&mut self, mut imageModifierUtil: Option<Rc<RefCell<ImageModifierUtil>>>, mut originalImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut imageToShow: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut alpha: i32) {
-        jcall!(imageModifierUtil).setAlpha3(imageToShow.clone(), alpha.clone());
+        jcall!(imageModifierUtil).setAlpha3(imageToShow.clone(), ((alpha) as f32).clone());
     }
 }
 impl std::ops::Deref for AlphaProcessor {

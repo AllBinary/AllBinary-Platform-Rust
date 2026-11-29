@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.media.graphics.geography.map.racetrack
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -78,7 +78,7 @@ impl CustomMapGenerator {
         let mut startIndex2: i32 = (mapArray[(0) as usize].len() as i32) - 1;
         for index in (0..=(mapArray.len() as i32) - 1).rev() {
             for index2 in (0..=startIndex2).rev() {
-                { let java_index = (index2) as usize; self.customMapArray[(index) as usize][java_index] = self.getCustomType(index2.clone(), index.clone(), mapArray[(index) as usize][(index2) as usize].clone()); };
+                { let java_index0 = (index) as usize; { let java_index = (index2) as usize; self.customMapArray[java_index0][java_index] = self.getCustomType(index2.clone(), index.clone(), mapArray[(index) as usize][(index2) as usize].clone()); } };
             }
         }
     }
@@ -94,7 +94,7 @@ impl CustomMapGenerator {
             if match (&layer, &crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer_NULL_ALLBINARY_LAYER.with(Clone::clone)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 return emptyType.clone();
             }
-            let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> { panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to AdvancedRTSGameLayer") })();
+            let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to AdvancedRTSGameLayer");
             if !(jcall!(rtsLayer).getType() == WaypointLayer::getStaticType()) {
                 return emptyType.clone();
             }

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.advertisement.area
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -70,13 +70,13 @@ impl AdvertisementArea {
             advertisementAreaConstraintsInterface: None,
             campaign: String::new(),
         };
-        this.name = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(AdvertisementAreaData::AdvertisementAreaData::getInstance()).NAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.storeName = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.description = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(AdvertisementAreaData::AdvertisementAreaData::getInstance()).DESCRIPTION.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        let mut constraintsDomString: String = { let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(AdvertisementAreaData::AdvertisementAreaData::getInstance()).CONSTRAINTS.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        this.name = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(AdvertisementAreaData::AdvertisementAreaData::getInstance()).NAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.storeName = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.description = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(AdvertisementAreaData::AdvertisementAreaData::getInstance()).DESCRIPTION.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        let mut constraintsDomString: String = { let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(AdvertisementAreaData::AdvertisementAreaData::getInstance()).CONSTRAINTS.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
         let mut document: Option<Rc<RefCell<Document>>> = DomDocumentHelper::create1_String(constraintsDomString.clone());
         this.advertisementAreaConstraintsInterface = AdvertisementAreaConstraints::new(document.clone()).map(|reference| reference as Rc<RefCell<dyn AdvertisementAreaConstraintsInterface>>);
-        this.campaign = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(AdvertisementCampaignData::getInstance()).NAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.campaign = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(AdvertisementCampaignData::getInstance()).NAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         this
     }
 

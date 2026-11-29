@@ -12,7 +12,7 @@
 // 
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.displayable.screen
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -52,7 +52,7 @@ impl AboutPaintableFactory {
             paintableArray: Vec::new(),
         };
         this.paintableArray = vec![NullPaintable::getInstance()];
-        let mut INFO: Vec<String> = vec![String::from("Built with the"), String::from("AllBinary Platform"), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(), String::from("Comments or Questions:"), String::from("support@allbinary.com")];
+        let mut INFO: Vec<String> = vec![String::from("Built with the"), String::from("AllBinary Platform"), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), String::from("Comments or Questions:"), String::from("support@allbinary.com")];
         let mut DEVELOPERS: Vec<String> = vec![String::from("Developed By:"), String::from("Travis Berthelot")];
         this.paintableArray = { let java_value = (jcall!(AboutPaintable::getInstance(INFO.clone(), DEVELOPERS.clone())).getPaintableArrayInstance()).clone(); java_value };
         this

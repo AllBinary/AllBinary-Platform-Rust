@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.j2me.workarea.tools
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -24,8 +24,8 @@ use crate::org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::CanvasDo
 use crate::org::allbinary::math::PositionStrings::PositionStrings;
 use crate::org::allbinary::util::BasicArrayList::BasicArrayList;
 use crate::org::w3c::dom::Node::Node;
+use crate::org::w3c::dom::Document::Document;
 use crate::java::lang::Exception::*;
-use super::Document::Document;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -118,10 +118,10 @@ impl PointsDomUtil {
     pub fn getPointNode(&mut self, mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>, mut pointName: String) -> Option<Rc<RefCell<Node>>> {
         let mut document: Option<Rc<RefCell<Document>>> = WorkAreaJPanel::getDocument();
         let mut pointNode: Option<Rc<RefCell<Node>>> = (jcall!(document).createElement(pointName.clone())).clone() /* as Node */;
-        let mut xNode: Option<Rc<RefCell<Node>>> = (jcall!(document).createElement({ let java_field = jcall!(PositionStrings::getInstance()).X.clone(); java_field }.clone())).clone() /* as Node */;
+        let mut xNode: Option<Rc<RefCell<Node>>> = (jcall!(document).createElement(({ let java_field = jcall!(PositionStrings::getInstance()).X.clone(); java_field }).clone())).clone() /* as Node */;
         let mut xTextNode: Option<Rc<RefCell<Node>>> = (jcall!(document).createTextNode((jcall!(point).getX()).to_string())).clone() /* as Node */;
         jcall!(xNode).appendChild(xTextNode.clone());
-        let mut yNode: Option<Rc<RefCell<Node>>> = (jcall!(document).createElement({ let java_field = jcall!(PositionStrings::getInstance()).Y.clone(); java_field }.clone())).clone() /* as Node */;
+        let mut yNode: Option<Rc<RefCell<Node>>> = (jcall!(document).createElement(({ let java_field = jcall!(PositionStrings::getInstance()).Y.clone(); java_field }).clone())).clone() /* as Node */;
         let mut yTextNode: Option<Rc<RefCell<Node>>> = (jcall!(document).createTextNode((jcall!(point).getY()).to_string())).clone() /* as Node */;
         jcall!(yNode).appendChild(yTextNode.clone());
         jcall!(pointNode).appendChild(xNode.clone());

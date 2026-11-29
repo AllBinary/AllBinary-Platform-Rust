@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.category.properties
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -34,6 +34,8 @@ use crate::org::allbinary::util::BasicArrayList::BasicArrayList;
 use crate::org::allbinary::util::BasicArrayListD::BasicArrayListD;
 use crate::org::w3c::dom::Document::Document;
 use crate::org::w3c::dom::Node::Node;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::CategoryPropertiesInterface::CategoryPropertiesInterface;
 
@@ -114,7 +116,7 @@ impl CategoryProperties {
             category: String::new(),
         };
         this.logUtil = LogUtil::getInstance();
-        this.category = { let java_value = ({ let java_object = (jcall!(categoryPropertiesHashMap).get(crate::java_into_object({ let java_field = jcall!(CategoryData::getInstance()).NAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }.clone()).clone(); java_value };
+        this.category = { let java_value = ({ let java_object = (jcall!(categoryPropertiesHashMap).get(crate::java_into_object(({ let java_field = jcall!(CategoryData::getInstance()).NAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }.clone()).clone(); java_value };
         this
     }
 
@@ -159,7 +161,7 @@ impl CategoryProperties {
                     jcall!(list).addAt(0, crate::java_into_object(jcall!(jcall!(nextParentCategoryInterface).getPath()).toString()));
                 } else {
                     jcall!(pathStringBuffer).delete(0, jcall!(pathStringBuffer).length());
-                    jcall!(list).addAt(0, crate::java_into_object(jcall!(pathStringBuffer).append({ let java_field = jcall!(abPathData).SEPARATOR.clone(); java_field }.clone()).append(jcall!(jcall!(nextParentCategoryInterface).getProperties()).getValue()).toString()));
+                    jcall!(list).addAt(0, crate::java_into_object(jcall!(pathStringBuffer).append(({ let java_field = jcall!(abPathData).SEPARATOR.clone(); java_field }).clone()).append(jcall!(jcall!(nextParentCategoryInterface).getProperties()).getValue()).toString()));
                 }
                 if match (&nextParentCategoryInterface, &jcall!(jcall!(nextParentCategoryInterface).getHierarchy()).getParent()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                     break;
@@ -172,21 +174,21 @@ impl CategoryProperties {
             }
         }
         jcall!(pathStringBuffer).delete(0, jcall!(pathStringBuffer).length());
-        jcall!(pathStringBuffer).append({ let java_field = jcall!(abPathData).SEPARATOR.clone(); java_field }.clone()).append(self.getValue());
+        jcall!(pathStringBuffer).append(({ let java_field = jcall!(abPathData).SEPARATOR.clone(); java_field }).clone()).append(self.getValue());
         let mut size: i32 = jcall!(list).size();
         for index in (0..size) {
             jcall!(pathStringBuffer).append({ let java_object = (jcall!(list).get(index.clone())).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() });
         }
-        jcall!(pathStringBuffer).append({ let java_field = jcall!(abPathData).SEPARATOR.clone(); java_field }.clone());
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).CATEGORY.clone(); java_field }.clone()) {
+        jcall!(pathStringBuffer).append(({ let java_field = jcall!(abPathData).SEPARATOR.clone(); java_field }).clone());
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).CATEGORY.clone(); java_field }).clone())) {
             { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("path = "), jcall!(pathStringBuffer).toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getPath"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         }
-        return AbPath::new(jcall!(pathStringBuffer).toString(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+        return AbPath::new(jcall!(pathStringBuffer).toString(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
     }
     
 
     pub fn getFileName(&mut self) -> String {
-        return format!("{}{}", format!("{}{}", self.getValue(), { let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }), { let java_field = jcall!(CategoryData::getInstance()).UNCRYPTED_EXTENSION.clone(); java_field });
+        return format!("{}{}", format!("{}{}", self.getValue(), ({ let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field })), ({ let java_field = jcall!(CategoryData::getInstance()).UNCRYPTED_EXTENSION.clone(); java_field }));
     }
     
 
@@ -212,7 +214,7 @@ impl CategoryProperties {
 
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut categoryHashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        jcall!(categoryHashMap).put(crate::java_into_object({ let java_field = jcall!(CategoryData::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object(self.category.clone()));
+        jcall!(categoryHashMap).put(crate::java_into_object(({ let java_field = jcall!(CategoryData::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(self.category.clone()));
         return categoryHashMap.clone();
     }
     
@@ -238,7 +240,7 @@ impl CategoryProperties {
 
     // throws Exception
     pub fn validationInfo(&mut self) -> String {
-        return None;
+        return String::new();
     }
 }
 

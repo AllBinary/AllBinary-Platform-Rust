@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.j2me
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -43,6 +43,28 @@ use crate::org::allbinary::math::AngleFactory::AngleFactory;
 use crate::org::allbinary::string::CommonLabels::CommonLabels;
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::org::w3c::dom::Document::Document;
+// use crate::java::awt::BorderLayout::BorderLayout;
+// use crate::java::awt::Dimension::Dimension;
+// use crate::java::awt::GridLayout::GridLayout;
+// use crate::java::awt::event::ActionEvent::ActionEvent;
+// use crate::java::awt::event::ActionListener::ActionListener;
+use crate::java::awt::event::KeyEvent::KeyEvent;
+// use crate::java::awt::event::KeyListener::KeyListener;
+// use crate::java::awt::event::MouseAdapter::MouseAdapter;
+// use crate::java::awt::event::MouseEvent::MouseEvent;
+// use crate::java::awt::event::WindowAdapter::WindowAdapter;
+// use crate::java::awt::event::WindowEvent::WindowEvent;
+// use crate::javax::swing::JButton::JButton;
+// use crate::javax::swing::JFrame::JFrame;
+// use crate::javax::swing::JLabel::JLabel;
+// use crate::javax::swing::JMenu::JMenu;
+// use crate::javax::swing::JMenuBar::JMenuBar;
+// use crate::javax::swing::JMenuItem::JMenuItem;
+// use crate::javax::swing::JPanel::JPanel;
+// use crate::javax::swing::JTabbedPane::JTabbedPane;
+// use crate::javax::swing::JToolBar::JToolBar;
+// use crate::javax::swing::event::ChangeEvent::ChangeEvent;
+// use crate::javax::swing::event::ChangeListener::ChangeListener;
 use crate::java::lang::Thread::*;
 use crate::java::lang::Exception::*;
 
@@ -259,48 +281,18 @@ impl MyFrame {
         self.autoSheildMenuItem = JMenuItem::new();
         self.autoShrinkJMenuItem = JMenuItem::new();
         self.jMenu1 = JMenu::new();
-        { let java_arguments = (WindowAdapter::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn windowClosing(&mut self, mut evt: Option<Rc<RefCell<WindowEvent>>>) {
-                self.exitForm(evt.clone());
-            }
-*/,); self.addWindowListener(java_arguments.0) };
+        self.addWindowListener(MyFrameAnonymous22::new(self as *const Self as *mut Self, None));
         jcall!(self.jButton2).setText(String::from("New"));
-        { let java_receiver = self.jButton2.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.jButton2ActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.jButton2).addActionListener(MyFrameAnonymous21::new(self as *const Self as *mut Self, None));
         jcall!(self.jToolBar1).add(self.jButton2.clone());
         jcall!(self.saveJButton).setText(String::from("Save"));
-        { let java_receiver = self.saveJButton.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.saveJButtonActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.saveJButton).addActionListener(MyFrameAnonymous20::new(self as *const Self as *mut Self, None));
         jcall!(self.jToolBar1).add(self.saveJButton.clone());
         jcall!(self.jButton1).setText(String::from("Export"));
-        { let java_receiver = self.jButton1.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.jButton1ActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.jButton1).addActionListener(MyFrameAnonymous19::new(self as *const Self as *mut Self, None));
         jcall!(self.jToolBar1).add(self.jButton1.clone());
         jcall!(self.openJButton).setText(String::from("Open"));
-        { let java_receiver = self.openJButton.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.openJButtonActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.openJButton).addActionListener(MyFrameAnonymous18::new(self as *const Self as *mut Self, None));
         jcall!(self.jToolBar1).add(self.openJButton.clone());
         jcall!(self.jButton3).setText(String::from("Copy"));
         jcall!(self.jToolBar1).add(self.jButton3.clone());
@@ -313,139 +305,61 @@ impl MyFrame {
         jcall!(self.animateJButton).setText(String::from("AnimateEdit"));
         jcall!(self.jToolBar1).add(self.animateJButton.clone());
         jcall!(self.playJButton).setText(String::from("Play"));
-        { let java_receiver = self.playJButton.clone(); let java_arguments = (MouseAdapter::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
-                self.playJButtonMousePressed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addMouseListener(java_arguments.0); };
+        jcall!(self.playJButton).addMouseListener(MyFrameAnonymous17::new(self as *const Self as *mut Self, None));
         jcall!(self.jToolBar1).add(self.playJButton.clone());
         jcall!(self.stopJjButton).setText(String::from("Stop"));
-        { let java_receiver = self.stopJjButton.clone(); let java_arguments = (MouseAdapter::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
-                self.stopJjButtonMousePressed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addMouseListener(java_arguments.0); };
+        jcall!(self.stopJjButton).addMouseListener(MyFrameAnonymous16::new(self as *const Self as *mut Self, None));
         jcall!(self.jToolBar1).add(self.stopJjButton.clone());
-        jcall!(self.getContentPane()).add(self.jToolBar1.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { java_awt.clone() }).BorderLayout.clone(); java_field }).NORTH.clone(); java_field }.clone());
+        jcall!(self.getContentPane()).add(self.jToolBar1.clone(), unsafe { crate::java::awt::BorderLayout::BorderLayout_NORTH.clone() }.clone());
         jcall!(self.jPanel1).setLayout(GridLayout::new(1, 0));
         jcall!(self.mainJPanel).setLayout(GridLayout::new(1, 0));
         jcall!(self.jTabbedPane).setMinimumSize(Dimension::new(550, 400));
-        { let java_receiver = self.jTabbedPane.clone(); let java_arguments = (ChangeListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn stateChanged(&mut self, mut evt: Option<Rc<RefCell<ChangeEvent>>>) {
-                self.jTabbedPaneStateChanged(evt.clone());
-            }
-*/,); jcall!(java_receiver).addChangeListener(java_arguments.0); };
+        jcall!(self.jTabbedPane).addChangeListener(MyFrameAnonymous15::new(self as *const Self as *mut Self, None));
         jcall!(self.mainJPanel).add(self.jTabbedPane.clone());
         jcall!(self.jPanel1).add(self.mainJPanel.clone());
-        jcall!(self.getContentPane()).add(self.jPanel1.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { java_awt.clone() }).BorderLayout.clone(); java_field }).CENTER.clone(); java_field }.clone());
+        jcall!(self.getContentPane()).add(self.jPanel1.clone(), unsafe { crate::java::awt::BorderLayout::BorderLayout_CENTER.clone() }.clone());
         jcall!(self.statusJPanel).setLayout(GridLayout::new(1, 0));
         jcall!(unsafe { MyFrame_statusJLabel.clone() }).setText(String::from("Status Bar"));
         jcall!(self.statusJPanel).add(unsafe { MyFrame_statusJLabel.clone() }.clone());
-        jcall!(self.getContentPane()).add(self.statusJPanel.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { java_awt.clone() }).BorderLayout.clone(); java_field }).SOUTH.clone(); java_field }.clone());
+        jcall!(self.getContentPane()).add(self.statusJPanel.clone(), unsafe { crate::java::awt::BorderLayout::BorderLayout_SOUTH.clone() }.clone());
         jcall!(self.fileJMenu).setText(String::from("File"));
-        { let java_receiver = self.fileJMenu.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.fileJMenuActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.fileJMenu).addActionListener(MyFrameAnonymous14::new(self as *const Self as *mut Self, None));
         jcall!(self.newJMenuItem).setText(String::from("New"));
-        { let java_receiver = self.newJMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.newJMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.newJMenuItem).addActionListener(MyFrameAnonymous13::new(self as *const Self as *mut Self, None));
         jcall!(self.fileJMenu).add(self.newJMenuItem.clone());
         jcall!(self.openJMenuItem).setText(String::from("Open"));
-        { let java_receiver = self.openJMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.openJMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.openJMenuItem).addActionListener(MyFrameAnonymous12::new(self as *const Self as *mut Self, None));
         jcall!(self.fileJMenu).add(self.openJMenuItem.clone());
         jcall!(self.saveJMenuItem).setText(String::from("Save"));
-        { let java_receiver = self.saveJMenuItem.clone(); let java_arguments = (MouseAdapter::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
-                self.saveJMenuItemMousePressed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addMouseListener(java_arguments.0); };
+        jcall!(self.saveJMenuItem).addMouseListener(MyFrameAnonymous11::new(self as *const Self as *mut Self, None));
         jcall!(self.fileJMenu).add(self.saveJMenuItem.clone());
         jcall!(self.saveAsJMenuItem).setText(String::from("SaveAs"));
         jcall!(self.fileJMenu).add(self.saveAsJMenuItem.clone());
         jcall!(self.exportJMenuItem1).setText(String::from("Export"));
-        { let java_receiver = self.exportJMenuItem1.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.exportJMenuItem1ActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.exportJMenuItem1).addActionListener(MyFrameAnonymous10::new(self as *const Self as *mut Self, None));
         jcall!(self.fileJMenu).add(self.exportJMenuItem1.clone());
         jcall!(self.exitJMenuItem).setText(String::from("Exit"));
-        { let java_receiver = self.exitJMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.exitJMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.exitJMenuItem).addActionListener(MyFrameAnonymous9::new(self as *const Self as *mut Self, None));
         jcall!(self.fileJMenu).add(self.exitJMenuItem.clone());
         jcall!(self.menuJMenuBar).add(self.fileJMenu.clone());
         jcall!(self.viewJMenu).setText(String::from("View"));
         jcall!(self.zoomInJMenuItem).setText(String::from("Zoom In"));
-        { let java_receiver = self.zoomInJMenuItem.clone(); let java_arguments = (MouseAdapter::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
-                self.zoomInJMenuItemMousePressed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addMouseListener(java_arguments.0); };
+        jcall!(self.zoomInJMenuItem).addMouseListener(MyFrameAnonymous8::new(self as *const Self as *mut Self, None));
         jcall!(self.viewJMenu).add(self.zoomInJMenuItem.clone());
         jcall!(self.zoomOutJMenuItem).setText(String::from("Zoom Out"));
-        { let java_receiver = self.zoomOutJMenuItem.clone(); let java_arguments = (MouseAdapter::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
-                self.zoomOutJMenuItemMousePressed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addMouseListener(java_arguments.0); };
+        jcall!(self.zoomOutJMenuItem).addMouseListener(MyFrameAnonymous7::new(self as *const Self as *mut Self, None));
         jcall!(self.viewJMenu).add(self.zoomOutJMenuItem.clone());
         jcall!(self.menuJMenuBar).add(self.viewJMenu.clone());
         jcall!(self.objectJMenu).setText(String::from("Objects"));
         jcall!(self.explodeAllJMenuItem).setText(String::from("Explode All"));
-        { let java_receiver = self.explodeAllJMenuItem.clone(); let java_arguments = (MouseAdapter::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
-                self.explodeAllJMenuItemMousePressed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addMouseListener(java_arguments.0); };
+        jcall!(self.explodeAllJMenuItem).addMouseListener(MyFrameAnonymous6::new(self as *const Self as *mut Self, None));
         jcall!(self.objectJMenu).add(self.explodeAllJMenuItem.clone());
         jcall!(self.menuJMenuBar).add(self.objectJMenu.clone());
         jcall!(self.frameJMenu).setText(String::from("Frame"));
-        { let java_receiver = self.frameJMenu.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.frameJMenuActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.frameJMenu).addActionListener(MyFrameAnonymous5::new(self as *const Self as *mut Self, None));
         jcall!(self.previousFrameJMenuItem).setText(String::from("Previous"));
         jcall!(self.frameJMenu).add(self.previousFrameJMenuItem.clone());
-        { let java_receiver = self.nextFrameJMenuItem.clone(); let java_arguments = ({ let java_field = jcall!(CommonLabels::getInstance()).NEXT.clone(); java_field }.clone(),); jcall!(java_receiver).setText(java_arguments.0); };
+        { let java_receiver = self.nextFrameJMenuItem.clone(); let java_arguments = (({ let java_field = jcall!(CommonLabels::getInstance()).NEXT.clone(); java_field }).clone(),); jcall!(java_receiver).setText(java_arguments.0); };
         jcall!(self.frameJMenu).add(self.nextFrameJMenuItem.clone());
         jcall!(self.removeJMenuItem).setText(String::from("Remove"));
         jcall!(self.frameJMenu).add(self.removeJMenuItem.clone());
@@ -458,44 +372,20 @@ impl MyFrame {
         jcall!(self.menuJMenuBar).add(self.frameJMenu.clone());
         jcall!(self.generateJMenu).setText(String::from("Generate"));
         jcall!(self.centerJMenuItem).setText(String::from("Center"));
-        { let java_receiver = self.centerJMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.centerJMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.centerJMenuItem).addActionListener(MyFrameAnonymous4::new(self as *const Self as *mut Self, None));
         jcall!(self.generateJMenu).add(self.centerJMenuItem.clone());
         jcall!(self.autoDamageJMenuItem).setText(String::from("Damage"));
         jcall!(self.generateJMenu).add(self.autoDamageJMenuItem.clone());
         jcall!(self.autoExplodeJMenuItem).setText(String::from("Explode"));
-        { let java_receiver = self.autoExplodeJMenuItem.clone(); let java_arguments = (MouseAdapter::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
-                self.autoExplodeJMenuItemMousePressed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addMouseListener(java_arguments.0); };
+        jcall!(self.autoExplodeJMenuItem).addMouseListener(MyFrameAnonymous3::new(self as *const Self as *mut Self, None));
         jcall!(self.generateJMenu).add(self.autoExplodeJMenuItem.clone());
         jcall!(self.autoGrowJMenuItem).setText(String::from("Grow"));
         jcall!(self.generateJMenu).add(self.autoGrowJMenuItem.clone());
         jcall!(self.jMenuItem1).setText(String::from("Mirror"));
-        { let java_receiver = self.jMenuItem1.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.jMenuItem1ActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.jMenuItem1).addActionListener(MyFrameAnonymous2::new(self as *const Self as *mut Self, None));
         jcall!(self.generateJMenu).add(self.jMenuItem1.clone());
         jcall!(self.autoRotateGenerationJMenuItem).setText(String::from("Rotate"));
-        { let java_receiver = self.autoRotateGenerationJMenuItem.clone(); let java_arguments = (MouseAdapter::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
-                self.autoRotateGenerationJMenuItemMousePressed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addMouseListener(java_arguments.0); };
+        jcall!(self.autoRotateGenerationJMenuItem).addMouseListener(MyFrameAnonymous1::new(self as *const Self as *mut Self, None));
         jcall!(self.generateJMenu).add(self.autoRotateGenerationJMenuItem.clone());
         jcall!(self.autoSheildMenuItem).setText(String::from("Shield"));
         jcall!(self.generateJMenu).add(self.autoSheildMenuItem.clone());
@@ -517,7 +407,7 @@ impl MyFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("explodeAllJMenuItemMousePressed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("explodeAllJMenuItemMousePressed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -531,7 +421,7 @@ impl MyFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("autoExplodeJMenuItemMousePressed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("autoExplodeJMenuItemMousePressed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -623,7 +513,7 @@ impl MyFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("centerJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("centerJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -647,7 +537,7 @@ impl MyFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("centerJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("centerJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -668,7 +558,7 @@ impl MyFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onFiles"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onFiles"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -685,7 +575,7 @@ impl MyFrame {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             if LOGGING::contains(crate::org::allbinary::log::LOGGING::LOGGING_MENUEVENT.with(Clone::clone).clone()) {
-                jcall!(self.guiLog).put4_String_String_String_Exception({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), None /* Java this: a &mut self method has no Rc of itself */, String::from("newJMenuItemActionPerformed"), e.clone());
+                jcall!(self.guiLog).put4_String_String_String_Exception(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), None /* Java this: a &mut self method has no Rc of itself */, String::from("newJMenuItemActionPerformed"), e.clone());
             }
             }
         }
@@ -702,7 +592,7 @@ impl MyFrame {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             if LOGGING::contains(crate::org::allbinary::log::LOGGING::LOGGING_MENUEVENT.with(Clone::clone).clone()) {
-                jcall!(self.guiLog).put4_String_String_String_Exception({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), None /* Java this: a &mut self method has no Rc of itself */, String::from("open"), e.clone());
+                jcall!(self.guiLog).put4_String_String_String_Exception(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), None /* Java this: a &mut self method has no Rc of itself */, String::from("open"), e.clone());
             }
             }
         }
@@ -722,7 +612,7 @@ impl MyFrame {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             if LOGGING::contains(crate::org::allbinary::log::LOGGING::LOGGING_MENUEVENT.with(Clone::clone).clone()) {
-                jcall!(self.guiLog).put4_String_String_String_Exception({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), None /* Java this: a &mut self method has no Rc of itself */, String::from("export"), e.clone());
+                jcall!(self.guiLog).put4_String_String_String_Exception(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), None /* Java this: a &mut self method has no Rc of itself */, String::from("export"), e.clone());
             }
             }
         }
@@ -739,7 +629,7 @@ impl MyFrame {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             if LOGGING::contains(crate::org::allbinary::log::LOGGING::LOGGING_MENUEVENT.with(Clone::clone).clone()) {
-                jcall!(self.guiLog).put4({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), None /* Java this: a &mut self method has no Rc of itself */, { let java_field = jcall!(self.commonStrings).SAVE.clone(); java_field }.clone(), e.clone());
+                jcall!(self.guiLog).put4_String_String_String_Exception(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), None /* Java this: a &mut self method has no Rc of itself */, ({ let java_field = jcall!(self.commonStrings).SAVE.clone(); java_field }).clone(), e.clone());
             }
             }
         }
@@ -790,7 +680,7 @@ impl MyFrame {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             if LOGGING::contains(crate::org::allbinary::log::LOGGING::LOGGING_GRAPHICSCREATION.with(Clone::clone).clone()) {
-                jcall!(self.guiLog).put4_String_String_String_Exception({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), None /* Java this: a &mut self method has no Rc of itself */, String::from("addNewCanvas"), e.clone());
+                jcall!(self.guiLog).put4_String_String_String_Exception(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), None /* Java this: a &mut self method has no Rc of itself */, String::from("addNewCanvas"), e.clone());
             }
             }
         }
@@ -821,7 +711,7 @@ impl MyFrame {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
-            jcall!(logUtil).put({ let java_field = jcall!(CommonStrings::getInstance()).EXCEPTION.clone(); java_field }.clone(), None, String::from("main"), crate::java_into_object(e.clone()));
+            jcall!(logUtil).put(({ let java_field = jcall!(CommonStrings::getInstance()).EXCEPTION.clone(); java_field }).clone(), None, String::from("main"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -831,6 +721,820 @@ impl std::ops::Deref for MyFrame {
     fn deref(&self) -> &Self::Target { &self.base }
 }
 impl std::ops::DerefMut for MyFrame {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct MyFrameAnonymous1 {
+    pub base: MouseAdapter,
+    pub jouter: *mut MyFrame,
+    pub jouter_rc: Option<Rc<RefCell<MyFrame>>>,
+}
+
+
+impl MyFrameAnonymous1 {
+
+    pub fn new_struct(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Self {
+        let mut this = Self {
+            base: MouseAdapter::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
+            (unsafe { &mut *self.jouter }).autoRotateGenerationJMenuItemMousePressed(evt.clone());
+        }
+}
+impl std::ops::Deref for MyFrameAnonymous1 {
+    type Target = MouseAdapter;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MyFrameAnonymous1 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct MyFrameAnonymous2 {
+    pub base: ActionListener,
+    pub jouter: *mut MyFrame,
+    pub jouter_rc: Option<Rc<RefCell<MyFrame>>>,
+}
+
+
+impl MyFrameAnonymous2 {
+
+    pub fn new_struct(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).jMenuItem1ActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for MyFrameAnonymous2 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MyFrameAnonymous2 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct MyFrameAnonymous3 {
+    pub base: MouseAdapter,
+    pub jouter: *mut MyFrame,
+    pub jouter_rc: Option<Rc<RefCell<MyFrame>>>,
+}
+
+
+impl MyFrameAnonymous3 {
+
+    pub fn new_struct(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Self {
+        let mut this = Self {
+            base: MouseAdapter::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
+            (unsafe { &mut *self.jouter }).autoExplodeJMenuItemMousePressed(evt.clone());
+        }
+}
+impl std::ops::Deref for MyFrameAnonymous3 {
+    type Target = MouseAdapter;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MyFrameAnonymous3 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct MyFrameAnonymous4 {
+    pub base: ActionListener,
+    pub jouter: *mut MyFrame,
+    pub jouter_rc: Option<Rc<RefCell<MyFrame>>>,
+}
+
+
+impl MyFrameAnonymous4 {
+
+    pub fn new_struct(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).centerJMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for MyFrameAnonymous4 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MyFrameAnonymous4 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct MyFrameAnonymous5 {
+    pub base: ActionListener,
+    pub jouter: *mut MyFrame,
+    pub jouter_rc: Option<Rc<RefCell<MyFrame>>>,
+}
+
+
+impl MyFrameAnonymous5 {
+
+    pub fn new_struct(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).frameJMenuActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for MyFrameAnonymous5 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MyFrameAnonymous5 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct MyFrameAnonymous6 {
+    pub base: MouseAdapter,
+    pub jouter: *mut MyFrame,
+    pub jouter_rc: Option<Rc<RefCell<MyFrame>>>,
+}
+
+
+impl MyFrameAnonymous6 {
+
+    pub fn new_struct(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Self {
+        let mut this = Self {
+            base: MouseAdapter::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
+            (unsafe { &mut *self.jouter }).explodeAllJMenuItemMousePressed(evt.clone());
+        }
+}
+impl std::ops::Deref for MyFrameAnonymous6 {
+    type Target = MouseAdapter;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MyFrameAnonymous6 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct MyFrameAnonymous7 {
+    pub base: MouseAdapter,
+    pub jouter: *mut MyFrame,
+    pub jouter_rc: Option<Rc<RefCell<MyFrame>>>,
+}
+
+
+impl MyFrameAnonymous7 {
+
+    pub fn new_struct(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Self {
+        let mut this = Self {
+            base: MouseAdapter::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
+            (unsafe { &mut *self.jouter }).zoomOutJMenuItemMousePressed(evt.clone());
+        }
+}
+impl std::ops::Deref for MyFrameAnonymous7 {
+    type Target = MouseAdapter;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MyFrameAnonymous7 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct MyFrameAnonymous8 {
+    pub base: MouseAdapter,
+    pub jouter: *mut MyFrame,
+    pub jouter_rc: Option<Rc<RefCell<MyFrame>>>,
+}
+
+
+impl MyFrameAnonymous8 {
+
+    pub fn new_struct(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Self {
+        let mut this = Self {
+            base: MouseAdapter::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
+            (unsafe { &mut *self.jouter }).zoomInJMenuItemMousePressed(evt.clone());
+        }
+}
+impl std::ops::Deref for MyFrameAnonymous8 {
+    type Target = MouseAdapter;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MyFrameAnonymous8 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct MyFrameAnonymous9 {
+    pub base: ActionListener,
+    pub jouter: *mut MyFrame,
+    pub jouter_rc: Option<Rc<RefCell<MyFrame>>>,
+}
+
+
+impl MyFrameAnonymous9 {
+
+    pub fn new_struct(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).exitJMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for MyFrameAnonymous9 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MyFrameAnonymous9 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct MyFrameAnonymous10 {
+    pub base: ActionListener,
+    pub jouter: *mut MyFrame,
+    pub jouter_rc: Option<Rc<RefCell<MyFrame>>>,
+}
+
+
+impl MyFrameAnonymous10 {
+
+    pub fn new_struct(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).exportJMenuItem1ActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for MyFrameAnonymous10 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MyFrameAnonymous10 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct MyFrameAnonymous11 {
+    pub base: MouseAdapter,
+    pub jouter: *mut MyFrame,
+    pub jouter_rc: Option<Rc<RefCell<MyFrame>>>,
+}
+
+
+impl MyFrameAnonymous11 {
+
+    pub fn new_struct(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Self {
+        let mut this = Self {
+            base: MouseAdapter::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
+            (unsafe { &mut *self.jouter }).saveJMenuItemMousePressed(evt.clone());
+        }
+}
+impl std::ops::Deref for MyFrameAnonymous11 {
+    type Target = MouseAdapter;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MyFrameAnonymous11 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct MyFrameAnonymous12 {
+    pub base: ActionListener,
+    pub jouter: *mut MyFrame,
+    pub jouter_rc: Option<Rc<RefCell<MyFrame>>>,
+}
+
+
+impl MyFrameAnonymous12 {
+
+    pub fn new_struct(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).openJMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for MyFrameAnonymous12 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MyFrameAnonymous12 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct MyFrameAnonymous13 {
+    pub base: ActionListener,
+    pub jouter: *mut MyFrame,
+    pub jouter_rc: Option<Rc<RefCell<MyFrame>>>,
+}
+
+
+impl MyFrameAnonymous13 {
+
+    pub fn new_struct(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).newJMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for MyFrameAnonymous13 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MyFrameAnonymous13 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct MyFrameAnonymous14 {
+    pub base: ActionListener,
+    pub jouter: *mut MyFrame,
+    pub jouter_rc: Option<Rc<RefCell<MyFrame>>>,
+}
+
+
+impl MyFrameAnonymous14 {
+
+    pub fn new_struct(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).fileJMenuActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for MyFrameAnonymous14 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MyFrameAnonymous14 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct MyFrameAnonymous15 {
+    pub base: ChangeListener,
+    pub jouter: *mut MyFrame,
+    pub jouter_rc: Option<Rc<RefCell<MyFrame>>>,
+}
+
+
+impl MyFrameAnonymous15 {
+
+    pub fn new_struct(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Self {
+        let mut this = Self {
+            base: ChangeListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn stateChanged(&mut self, mut evt: Option<Rc<RefCell<ChangeEvent>>>) {
+            (unsafe { &mut *self.jouter }).jTabbedPaneStateChanged(evt.clone());
+        }
+}
+impl std::ops::Deref for MyFrameAnonymous15 {
+    type Target = ChangeListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MyFrameAnonymous15 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct MyFrameAnonymous16 {
+    pub base: MouseAdapter,
+    pub jouter: *mut MyFrame,
+    pub jouter_rc: Option<Rc<RefCell<MyFrame>>>,
+}
+
+
+impl MyFrameAnonymous16 {
+
+    pub fn new_struct(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Self {
+        let mut this = Self {
+            base: MouseAdapter::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
+            (unsafe { &mut *self.jouter }).stopJjButtonMousePressed(evt.clone());
+        }
+}
+impl std::ops::Deref for MyFrameAnonymous16 {
+    type Target = MouseAdapter;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MyFrameAnonymous16 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct MyFrameAnonymous17 {
+    pub base: MouseAdapter,
+    pub jouter: *mut MyFrame,
+    pub jouter_rc: Option<Rc<RefCell<MyFrame>>>,
+}
+
+
+impl MyFrameAnonymous17 {
+
+    pub fn new_struct(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Self {
+        let mut this = Self {
+            base: MouseAdapter::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
+            (unsafe { &mut *self.jouter }).playJButtonMousePressed(evt.clone());
+        }
+}
+impl std::ops::Deref for MyFrameAnonymous17 {
+    type Target = MouseAdapter;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MyFrameAnonymous17 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct MyFrameAnonymous18 {
+    pub base: ActionListener,
+    pub jouter: *mut MyFrame,
+    pub jouter_rc: Option<Rc<RefCell<MyFrame>>>,
+}
+
+
+impl MyFrameAnonymous18 {
+
+    pub fn new_struct(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).openJButtonActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for MyFrameAnonymous18 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MyFrameAnonymous18 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct MyFrameAnonymous19 {
+    pub base: ActionListener,
+    pub jouter: *mut MyFrame,
+    pub jouter_rc: Option<Rc<RefCell<MyFrame>>>,
+}
+
+
+impl MyFrameAnonymous19 {
+
+    pub fn new_struct(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).jButton1ActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for MyFrameAnonymous19 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MyFrameAnonymous19 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct MyFrameAnonymous20 {
+    pub base: ActionListener,
+    pub jouter: *mut MyFrame,
+    pub jouter_rc: Option<Rc<RefCell<MyFrame>>>,
+}
+
+
+impl MyFrameAnonymous20 {
+
+    pub fn new_struct(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).saveJButtonActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for MyFrameAnonymous20 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MyFrameAnonymous20 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct MyFrameAnonymous21 {
+    pub base: ActionListener,
+    pub jouter: *mut MyFrame,
+    pub jouter_rc: Option<Rc<RefCell<MyFrame>>>,
+}
+
+
+impl MyFrameAnonymous21 {
+
+    pub fn new_struct(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).jButton2ActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for MyFrameAnonymous21 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MyFrameAnonymous21 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct MyFrameAnonymous22 {
+    pub base: WindowAdapter,
+    pub jouter: *mut MyFrame,
+    pub jouter_rc: Option<Rc<RefCell<MyFrame>>>,
+}
+
+
+impl MyFrameAnonymous22 {
+
+    pub fn new_struct(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Self {
+        let mut this = Self {
+            base: WindowAdapter::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MyFrame, jouter_rc: Option<Rc<RefCell<MyFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn windowClosing(&mut self, mut evt: Option<Rc<RefCell<WindowEvent>>>) {
+            (unsafe { &mut *self.jouter }).exitForm(evt.clone());
+        }
+}
+impl std::ops::Deref for MyFrameAnonymous22 {
+    type Target = WindowAdapter;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MyFrameAnonymous22 {
     fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
 }
 

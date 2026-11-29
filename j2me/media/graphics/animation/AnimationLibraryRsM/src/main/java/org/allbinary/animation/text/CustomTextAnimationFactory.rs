@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.animation.text
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -83,13 +83,13 @@ impl CustomTextAnimationFactory {
             scaleProperties: None,
         };
         this.logUtil = LogUtil::getInstance();
-        this.basicColor = { let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }.clone();
+        this.basicColor = ({ let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }).clone();
         this.dx = 0;
         this.dy = 0;
         this.scaleProperties = ScaleProperties::new();
         this.text = text.clone();
         jcall!(this.scaleProperties).scaleHeight = fontSize - (fontSize / 4);
-        this.initScaleHeight = { let java_value = ({ let java_field = jcall!(this.scaleProperties).scaleHeight.clone(); java_field }).clone(); java_value }.clone();
+        this.initScaleHeight = { let java_value = (({ let java_field = jcall!(this.scaleProperties).scaleHeight.clone(); java_field })).clone(); java_value }.clone();
         this.animationBehaviorFactory = animationBehaviorFactory.clone();
         this.font = { let java_value = (Font::getFont(crate::javax::microedition::lcdui::Font::Font_FACE_SYSTEM.with(Clone::clone).clone(), crate::javax::microedition::lcdui::Font::Font_STYLE_PLAIN.with(Clone::clone).clone(), this.initScaleHeight.clone())).clone(); java_value };
         this
@@ -104,9 +104,9 @@ impl CustomTextAnimationFactory {
     pub fn getInstance(&mut self, mut instanceId: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> {
         let mut customTextAnimation: Option<Rc<RefCell<dyn crate::org::allbinary::animation::text::CustomTextAnimation::CustomTextAnimationDyn>>> = None;
         if self.dx != 0 || self.dy != 0 {
-            customTextAnimation = { let java_value = (AdjustCustomTextAnimation::new(self.text.clone(), { let java_field = jcall!(self.scaleProperties).scaleHeight.clone(); java_field }.clone(), self.dx.clone(), self.dy.clone(), jcall!(self.animationBehaviorFactory).getOrCreateInstance()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::text::CustomTextAnimation::CustomTextAnimationDyn>>)).clone(); java_value };
+            customTextAnimation = { let java_value = (AdjustCustomTextAnimation::new(self.text.clone(), ({ let java_field = jcall!(self.scaleProperties).scaleHeight.clone(); java_field }).clone(), self.dx.clone(), self.dy.clone(), jcall!(self.animationBehaviorFactory).getOrCreateInstance()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::text::CustomTextAnimation::CustomTextAnimationDyn>>)).clone(); java_value };
         } else {
-            customTextAnimation = { let java_value = (CustomTextAnimation::new(self.text.clone(), { let java_field = jcall!(self.scaleProperties).scaleHeight.clone(); java_field }.clone(), jcall!(self.animationBehaviorFactory).getOrCreateInstance()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::text::CustomTextAnimation::CustomTextAnimationDyn>>)).clone(); java_value };
+            customTextAnimation = { let java_value = (CustomTextAnimation::new(self.text.clone(), ({ let java_field = jcall!(self.scaleProperties).scaleHeight.clone(); java_field }).clone(), jcall!(self.animationBehaviorFactory).getOrCreateInstance()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::text::CustomTextAnimation::CustomTextAnimationDyn>>)).clone(); java_value };
         }
         jcall!(customTextAnimation).setBasicColorP(self.basicColor.clone());
         return customTextAnimation.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);

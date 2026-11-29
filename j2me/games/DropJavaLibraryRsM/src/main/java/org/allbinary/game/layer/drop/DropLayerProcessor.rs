@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.drop
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -65,8 +65,8 @@ impl DropLayerProcessor {
         let mut dropLayerInterface: Option<Rc<RefCell<dyn DropLayerInterface>>> = None;
         for index in (0..size) {
             layerInterface = { let java_value = ({ let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
-            dropLayerInterface = (|| -> Option<Rc<RefCell<dyn DropLayerInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to DropLayerInterface") })();
-            layerInterface = { let java_value = ((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> { panic!("ClassCastException: a Rust dyn PickedUpLayerInterface cannot be cast to AllBinaryLayer") })()).clone(); java_value };
+            dropLayerInterface = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to DropLayerInterface");
+            layerInterface = { let java_value = (panic!("ClassCastException: a Rust dyn PickedUpLayerInterface cannot be cast to AllBinaryLayer")).clone(); java_value };
             jcall!(allBinaryLayerManager).append(layerInterface.clone());
         }
         jcall!(list).clear();

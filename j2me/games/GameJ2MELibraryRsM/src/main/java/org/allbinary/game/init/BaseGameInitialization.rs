@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.init
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -102,10 +102,10 @@ impl BaseGameInitialization {
 
     // throws Exception
     pub fn initKeyMapping(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut portion: i32) {
-        if jcall!(ChangedGameFeatureListener::getInstance()).isChangedFeature({ let java_field = jcall!(InputFeatureFactory::getInstance()).INPUT_MAPPING.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+        if jcall!(ChangedGameFeatureListener::getInstance()).isChangedFeature(({ let java_field = jcall!(InputFeatureFactory::getInstance()).INPUT_MAPPING.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
             jcall!(jcall!(PlatformInputMappingFactory::getInstance()).getPersistentInputMappingInstance()).init(abeClientInformation.clone());
             jcall!(ProgressCanvasFactory::getInstance()).addNormalPortion(50, String::from("Game Keys"));
-            jcall!(ChangedGameFeatureListener::getInstance()).remove({ let java_field = jcall!(InputFeatureFactory::getInstance()).INPUT_MAPPING.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>));
+            jcall!(ChangedGameFeatureListener::getInstance()).remove(({ let java_field = jcall!(InputFeatureFactory::getInstance()).INPUT_MAPPING.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>));
         }
     }
     
@@ -113,9 +113,9 @@ impl BaseGameInitialization {
     // throws Exception
     pub fn init(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>, mut level: i32) {
         let mut resourceLoadingLevelFactory: Option<Rc<RefCell<ResourceLoadingLevelFactory>>> = ResourceLoadingLevelFactory::getInstance();
-        if !self.isInitialized() && (level == jcall!({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_ALL.clone(); java_field }).getLevel() || level == jcall!({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_EARLY.clone(); java_field }).getLevel()) {
+        if !self.isInitialized() && (level == jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_ALL.clone(); java_field })).getLevel() || level == jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_EARLY.clone(); java_field })).getLevel()) {
             let mut localPortion: i32 = 40;
-            if level == jcall!({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_EARLY.clone(); java_field }).getLevel() {
+            if level == jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_EARLY.clone(); java_field })).getLevel() {
                 localPortion = 8;
             }
             self.setInitialized(true);
@@ -139,11 +139,11 @@ impl BaseGameInitialization {
     // throws Exception
     pub fn resourceInitialization(&mut self, mut level: i32) {
         let mut resourceLoadingLevelFactory: Option<Rc<RefCell<ResourceLoadingLevelFactory>>> = ResourceLoadingLevelFactory::getInstance();
-        if self.resourceAnimationChange() && level == jcall!({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_EARLY.clone(); java_field }).getLevel() {
+        if self.resourceAnimationChange() && level == jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_EARLY.clone(); java_field })).getLevel() {
             self.clearResources();
             jcall!(self.resourceInitializationArray[(self.EARLY_CHANGABLE_RESOURCES) as usize]).init();
         }
-        if self.resourceAnimationChange() && level == jcall!({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_ALL.clone(); java_field }).getLevel() {
+        if self.resourceAnimationChange() && level == jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_ALL.clone(); java_field })).getLevel() {
             if self.allLoaded {
                 self.clearResources();
             }
@@ -159,10 +159,10 @@ impl BaseGameInitialization {
     pub fn resourceAnimationChange(&mut self) -> bool {
         let mut changedGameFeatureListener: Option<Rc<RefCell<ChangedGameFeatureListener>>> = ChangedGameFeatureListener::getInstance();
         let mut gameConfigurationCentral: Option<Rc<RefCell<GameConfigurationCentral>>> = GameConfigurationCentral::getInstance();
-        if jcall!(changedGameFeatureListener).isChangedGameConfiguration({ let java_field = jcall!(gameConfigurationCentral).SCALE.clone(); java_field }.clone()) {
+        if jcall!(changedGameFeatureListener).isChangedGameConfiguration(({ let java_field = jcall!(gameConfigurationCentral).SCALE.clone(); java_field }).clone()) {
             return true;
         }
-        if jcall!(ChangedGameFeatureListener::getInstance()).isChangedFeature({ let java_field = jcall!(MainFeatureFactory::getInstance()).STATIC.clone(); java_field }.clone()) {
+        if jcall!(ChangedGameFeatureListener::getInstance()).isChangedFeature(({ let java_field = jcall!(MainFeatureFactory::getInstance()).STATIC.clone(); java_field }).clone()) {
             return true;
         }
         return false;

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.robot.osgi
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -38,7 +38,12 @@ pub struct InputAutomationRobotOSGIServiceVisitor {
     pub commonStrings: Option<Rc<RefCell<CommonStrings>>>,
 }
 
-// impl OSGIServiceVisitorInterface for InputAutomationRobotOSGIServiceVisitor with the methods of the trait
+impl OSGIServiceVisitorInterface for InputAutomationRobotOSGIServiceVisitor {
+    fn visit(&mut self, mut osgiServiceInterface: Option<Rc<RefCell<dyn OSGIServiceInterface>>>) -> Option<bool> { Self::visit_OSGIServiceInterface(self, osgiServiceInterface) }
+}
+impl crate::org::allbinary::logic::util::visitor::VisitorInterface::VisitorInterface for InputAutomationRobotOSGIServiceVisitor {
+    fn visit(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> { Self::visit(self, anyType) }
+}
 
 impl InputAutomationRobotOSGIServiceVisitor {
 
@@ -70,7 +75,7 @@ impl InputAutomationRobotOSGIServiceVisitor {
     // Java overloaded method: Rust needs a different name
     pub fn visit_OSGIServiceInterface(&mut self, mut osgiServiceInterface: Option<Rc<RefCell<dyn OSGIServiceInterface>>>) -> Option<bool> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("visit"));
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("visit"));
             let mut inputAutomationRobotServiceInterface: Option<Rc<RefCell<dyn InputAutomationRobotServiceInterface>>> = (|| -> Option<Rc<RefCell<dyn InputAutomationRobotServiceInterface>>> { panic!("ClassCastException: a Rust dyn OSGIServiceInterface cannot be cast to dyn InputAutomationRobotServiceInterface") })();
             let mut inputRobotInterfaceArray: Vec<Option<Rc<RefCell<dyn InputRobotInterface>>>> = jcall!(inputAutomationRobotServiceInterface).getInputRobotInterfaceArray();
             for index in (0..(inputRobotInterfaceArray.len() as i32)) {
@@ -83,7 +88,7 @@ impl InputAutomationRobotOSGIServiceVisitor {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("visit"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("visit"), crate::java_into_object(e.clone()));
             return false;
             None
             }

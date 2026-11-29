@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.motion.button
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -36,16 +36,6 @@ impl TouchScreenTypeFactory {
     pub fn toString(&mut self) -> String {
         String::from(std::any::type_name::<Self>())
     }
-
-    pub fn new_struct() -> Self {
-        let mut this = Self {
-        };
-        this
-    }
-
-    pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
-    }
     
 
     pub fn getInstance() -> Option<Rc<RefCell<TouchScreenTypeFactory>>> {
@@ -53,9 +43,16 @@ impl TouchScreenTypeFactory {
     }
     
 
-    pub fn TouchScreenTypeFactory(&mut self) {
+    pub fn new_struct() -> Self {
+        let mut this = Self {
+        };
         let mut touchScreenFactory: Option<Rc<RefCell<TouchScreenFactory>>> = TouchScreenFactory::getInstance();
         jcall!(touchScreenFactory).setTouch(false);
+        this
+    }
+
+    pub fn new() -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct())))
     }
 }
 

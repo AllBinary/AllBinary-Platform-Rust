@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -51,28 +51,30 @@ use crate::org::allbinary::logic::system::loader::WebappClassLoaderInfo::WebappC
 use crate::org::allbinary::logic::system::security::licensing::InputAutomationClientInformationFactory::InputAutomationClientInformationFactory;
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::org::allbinary::thread::RunnableInterface::RunnableInterface;
+// use crate::java::awt::Dimension::Dimension;
+// use crate::java::awt::EventQueue::EventQueue;
+// use crate::java::awt::event::ActionEvent::ActionEvent;
+// use crate::java::awt::event::ActionListener::ActionListener;
+// use crate::java::awt::event::FocusAdapter::FocusAdapter;
+// use crate::java::awt::event::FocusEvent::FocusEvent;
+// use crate::java::awt::event::WindowEvent::WindowEvent;
+// use crate::java::awt::event::WindowFocusListener::WindowFocusListener;
+// use crate::javax::swing::GroupLayout::GroupLayout;
+// use crate::javax::swing::JCheckBoxMenuItem::JCheckBoxMenuItem;
+// use crate::javax::swing::JFrame::JFrame;
+// use crate::javax::swing::JLabel::JLabel;
+// use crate::javax::swing::JList::JList;
+// use crate::javax::swing::JMenu::JMenu;
+// use crate::javax::swing::JMenuBar::JMenuBar;
+// use crate::javax::swing::JMenuItem::JMenuItem;
+// use crate::javax::swing::JPanel::JPanel;
+// use crate::javax::swing::JScrollPane::JScrollPane;
+// use crate::javax::swing::JTabbedPane::JTabbedPane;
+// use crate::javax::swing::WindowConstants::WindowConstants;
+// use crate::javax::swing::event::ListSelectionEvent::ListSelectionEvent;
+// use crate::javax::swing::event::ListSelectionListener::ListSelectionListener;
 use crate::java::lang::Thread::*;
 use crate::java::lang::Exception::*;
-use super::JFrame::JFrame;
-use super::JLabel::JLabel;
-use super::JTabbedPane::JTabbedPane;
-use super::JPanel::JPanel;
-use super::JScrollPane::JScrollPane;
-use super::JList::JList;
-use super::JMenuBar::JMenuBar;
-use super::JMenu::JMenu;
-use super::JMenuItem::JMenuItem;
-use super::JCheckBoxMenuItem::JCheckBoxMenuItem;
-use super::Dimension::Dimension;
-use super::GroupLayout::GroupLayout;
-use super::WindowFocusListener::WindowFocusListener;
-use super::WindowEvent::WindowEvent;
-use super::FocusAdapter::FocusAdapter;
-use super::FocusEvent::FocusEvent;
-use super::ListSelectionListener::ListSelectionListener;
-use super::ListSelectionEvent::ListSelectionEvent;
-use super::ActionListener::ActionListener;
-use super::ActionEvent::ActionEvent;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -114,8 +116,14 @@ pub struct InputAutomationJFrame {
 }
 
 pub static mut InputAutomationJFrame_INPUTAUTOMATION_JFRAME: std::cell::LazyCell<Option<Rc<RefCell<InputAutomationJFrame>>>> = std::cell::LazyCell::new(|| None);
-// impl InputAutomationConfigurationModuleChangeListener for InputAutomationJFrame with the methods of the trait
-// impl InputAutomationRobotChangeListener for InputAutomationJFrame with the methods of the trait
+impl InputAutomationConfigurationModuleChangeListener for InputAutomationJFrame {
+    fn onAdd(&mut self, mut inputAutomationConfigurationChangeEvent: Option<Rc<RefCell<InputAutomationConfigurationModuleChangeEvent>>>) { Self::onAdd_InputAutomationConfigurationModuleChangeEvent(self, inputAutomationConfigurationChangeEvent) }
+    fn onRemove(&mut self, mut inputAutomationConfigurationChangeEvent: Option<Rc<RefCell<InputAutomationConfigurationModuleChangeEvent>>>) { Self::onRemove_InputAutomationConfigurationModuleChangeEvent(self, inputAutomationConfigurationChangeEvent) }
+}
+impl InputAutomationRobotChangeListener for InputAutomationJFrame {
+    fn onAdd(&mut self, mut inputAutomationRobotChangeEvent: Option<Rc<RefCell<InputAutomationRobotChangeEvent>>>) { Self::onAdd(self, inputAutomationRobotChangeEvent) }
+    fn onRemove(&mut self, mut inputAutomationRobotChangeEvent: Option<Rc<RefCell<InputAutomationRobotChangeEvent>>>) { Self::onRemove(self, inputAutomationRobotChangeEvent) }
+}
 // impl HelpSetListener for InputAutomationJFrame with the methods of the trait
 
 impl InputAutomationJFrame {
@@ -158,10 +166,10 @@ impl InputAutomationJFrame {
         this.inputAutomationModuleConfigurations = InputAutomationModuleConfigurations::new();
         this.uri = URI::new(String::from("http://geocities.com/allbinary/"));
         this.initComponents();
-        let mut url: Option<Rc<RefCell<URL>>> = jcall!(std::any::type_name_of_val(&this)).getResource(String::from("/help/Help.hs"));
-        jcall!(this.logUtil).putF(format!("{}{}", String::from("URL: "), url), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+        let mut url: Option<Rc<RefCell<URL>>> = jcall!(std::any::type_name::<Self>()).getResource(String::from("/help/Help.hs"));
+        jcall!(this.logUtil).putF(format!("{}{}", String::from("URL: "), { match (url).clone() { Some(java_reference) => java_reference.borrow_mut().toString(), None => String::from("null") } }), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         this.helpSet = { let java_value = (jcall!(JavaHelpUtil::getInstance()).getHelpSet_URL(url.clone())).clone(); java_value };
-        url = { let java_value = (jcall!(std::any::type_name_of_val(&this)).getResource(String::from("/resources/allbinaryicon8bit.jpg"))).clone(); java_value };
+        url = { let java_value = (jcall!(std::any::type_name::<Self>()).getResource(String::from("/resources/allbinaryicon8bit.jpg"))).clone(); java_value };
         let mut imageIcon: Option<Rc<RefCell<ImageIcon>>> = ImageIcon::new(url.clone());
         { let java_arguments = (jcall!(imageIcon).getImage(),); this.setIconImage(java_arguments.0) };
         this.init();
@@ -187,7 +195,7 @@ impl InputAutomationJFrame {
     pub fn init(&mut self) {
         let mut inputAutomationConfigurationFactory: Option<Rc<RefCell<InputAutomationConfigurationFactory>>> = InputAutomationConfigurationFactory::getInstance();
         jcall!(inputAutomationConfigurationFactory).init(InputAutomationClientInformationFactory::getInstance().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::system::security::licensing::AbeClientInformationInterface::AbeClientInformationInterface>>));
-        let mut inputAutomationModuleConfigurationList: Option<Rc<RefCell<dyn List<Option<Rc<RefCell<InputAutomationModuleConfiguration>>>>>>> = jcall!({ let java_field = jcall!(inputAutomationConfigurationFactory).inputAutomationConfiguration.clone(); java_field }).getInputAutomationModuleConfigurationList();
+        let mut inputAutomationModuleConfigurationList: Option<Rc<RefCell<dyn List<Option<Rc<RefCell<InputAutomationModuleConfiguration>>>>>>> = jcall!(({ let java_field = jcall!(inputAutomationConfigurationFactory).inputAutomationConfiguration.clone(); java_field })).getInputAutomationModuleConfigurationList();
         if inputAutomationModuleConfigurationList.is_none() {
         } else {
             self.inputAutomationModuleConfigurations = InputAutomationModuleConfigurations::new1(inputAutomationModuleConfigurationList.clone());
@@ -223,148 +231,66 @@ impl InputAutomationJFrame {
         jcall!(self.noModuleSelectedJLabel).setText(String::from("Please Select A Module"));
         let mut noModuleSelectedJDialogLayout: Option<Rc<RefCell<GroupLayout>>> = GroupLayout::new(jcall!(self.noModuleSelectedJDialog).getContentPane());
         jcall!(jcall!(self.noModuleSelectedJDialog).getContentPane()).setLayout(noModuleSelectedJDialogLayout.clone());
-        jcall!(noModuleSelectedJDialogLayout).setHorizontalGroup(jcall!(jcall!(noModuleSelectedJDialogLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addGroup(jcall!(jcall!(jcall!(jcall!(noModuleSelectedJDialogLayout).createSequentialGroup()).addContainerGap()).addComponent(self.noModuleSelectedJLabel.clone())).addContainerGap({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), i16::MAX.clone())));
-        jcall!(noModuleSelectedJDialogLayout).setVerticalGroup(jcall!(jcall!(noModuleSelectedJDialogLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addComponent(self.noModuleSelectedJLabel.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).TRAILING.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), 48, i16::MAX.clone()));
-        { let java_arguments = ({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).WindowConstants.clone(); java_field }).EXIT_ON_CLOSE.clone(); java_field }.clone(),); self.setDefaultCloseOperation(java_arguments.0) };
+        jcall!(noModuleSelectedJDialogLayout).setHorizontalGroup(jcall!(jcall!(noModuleSelectedJDialogLayout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addGroup(jcall!(jcall!(jcall!(jcall!(noModuleSelectedJDialogLayout).createSequentialGroup()).addContainerGap()).addComponent(self.noModuleSelectedJLabel.clone())).addContainerGap(unsafe { crate::javax::swing::GroupLayout::GroupLayout_DEFAULT_SIZE.clone() }.clone(), i16::MAX.clone())));
+        jcall!(noModuleSelectedJDialogLayout).setVerticalGroup(jcall!(jcall!(noModuleSelectedJDialogLayout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addComponent(self.noModuleSelectedJLabel.clone(), ({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).TRAILING.clone(); java_field }).clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_DEFAULT_SIZE.clone() }.clone(), 48, i16::MAX.clone()));
+        { let java_arguments = (unsafe { crate::javax::swing::WindowConstants::WindowConstants_EXIT_ON_CLOSE.clone() }.clone(),); self.setDefaultCloseOperation(java_arguments.0) };
         self.setMinimumSize(Dimension::new(325, 215));
         self.setResizable(false);
-        { let java_arguments = (WindowFocusListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn windowGainedFocus(&mut self, mut evt: Option<Rc<RefCell<WindowEvent>>>) {
-                self.formWindowGainedFocus(evt.clone());
-            }
-            
-
-            pub fn windowLostFocus(&mut self, mut evt: Option<Rc<RefCell<WindowEvent>>>) {
-                self.formWindowLostFocus(evt.clone());
-            }
-*/,); self.addWindowFocusListener(java_arguments.0) };
-        { let java_arguments = (FocusAdapter::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn focusGained(&mut self, mut evt: Option<Rc<RefCell<FocusEvent>>>) {
-                self.formFocusGained(evt.clone());
-            }
-            
-
-            pub fn focusLost(&mut self, mut evt: Option<Rc<RefCell<FocusEvent>>>) {
-                self.formFocusLost(evt.clone());
-            }
-*/,); self.addFocusListener(java_arguments.0) };
+        self.addWindowFocusListener(InputAutomationJFrameAnonymous13::new(self as *const Self as *mut Self, None));
+        self.addFocusListener(InputAutomationJFrameAnonymous12::new(self as *const Self as *mut Self, None));
         jcall!(self.gameRobotJTabbedPane).setMinimumSize(Dimension::new(320, 200));
         jcall!(self.inputAutomationModuleJList).setMinimumSize(Dimension::new(200, 0));
-        { let java_receiver = self.inputAutomationModuleJList.clone(); let java_arguments = (ListSelectionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn valueChanged(&mut self, mut evt: Option<Rc<RefCell<ListSelectionEvent>>>) {
-                self.inputAutomationModuleJListValueChanged(evt.clone());
-            }
-*/,); jcall!(java_receiver).addListSelectionListener(java_arguments.0); };
+        jcall!(self.inputAutomationModuleJList).addListSelectionListener(InputAutomationJFrameAnonymous11::new(self as *const Self as *mut Self, None));
         jcall!(self.jScrollPane1).setViewportView(self.inputAutomationModuleJList.clone());
         let mut inputAutomationModuleJPanelLayout: Option<Rc<RefCell<GroupLayout>>> = GroupLayout::new(self.inputAutomationModuleJPanel.clone());
         jcall!(self.inputAutomationModuleJPanel).setLayout(inputAutomationModuleJPanelLayout.clone());
-        jcall!(inputAutomationModuleJPanelLayout).setHorizontalGroup(jcall!(jcall!(inputAutomationModuleJPanelLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addGroup(jcall!(jcall!(jcall!(inputAutomationModuleJPanelLayout).createSequentialGroup()).addComponent(self.jScrollPane1.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone(), 199, { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone())).addContainerGap(367, i16::MAX.clone())));
-        jcall!(inputAutomationModuleJPanelLayout).setVerticalGroup(jcall!(jcall!(inputAutomationModuleJPanelLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addGroup(jcall!(jcall!(jcall!(inputAutomationModuleJPanelLayout).createSequentialGroup()).addComponent(self.jScrollPane1.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone(), 330, { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone())).addContainerGap({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), i16::MAX.clone())));
+        jcall!(inputAutomationModuleJPanelLayout).setHorizontalGroup(jcall!(jcall!(inputAutomationModuleJPanelLayout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addGroup(jcall!(jcall!(jcall!(inputAutomationModuleJPanelLayout).createSequentialGroup()).addComponent(self.jScrollPane1.clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_PREFERRED_SIZE.clone() }.clone(), 199, unsafe { crate::javax::swing::GroupLayout::GroupLayout_PREFERRED_SIZE.clone() }.clone())).addContainerGap(367, i16::MAX.clone())));
+        jcall!(inputAutomationModuleJPanelLayout).setVerticalGroup(jcall!(jcall!(inputAutomationModuleJPanelLayout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addGroup(jcall!(jcall!(jcall!(inputAutomationModuleJPanelLayout).createSequentialGroup()).addComponent(self.jScrollPane1.clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_PREFERRED_SIZE.clone() }.clone(), 330, unsafe { crate::javax::swing::GroupLayout::GroupLayout_PREFERRED_SIZE.clone() }.clone())).addContainerGap(unsafe { crate::javax::swing::GroupLayout::GroupLayout_DEFAULT_SIZE.clone() }.clone(), i16::MAX.clone())));
         jcall!(self.gameRobotJTabbedPane).addTab(String::from("Modules"), self.inputAutomationModuleJPanel.clone());
         let mut automationModuleConfigurationJPanelLayout: Option<Rc<RefCell<GroupLayout>>> = GroupLayout::new(self.automationModuleConfigurationJPanel.clone());
         jcall!(self.automationModuleConfigurationJPanel).setLayout(automationModuleConfigurationJPanelLayout.clone());
-        jcall!(automationModuleConfigurationJPanelLayout).setHorizontalGroup(jcall!(jcall!(automationModuleConfigurationJPanelLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addGap(0, 566, i16::MAX.clone()));
-        jcall!(automationModuleConfigurationJPanelLayout).setVerticalGroup(jcall!(jcall!(automationModuleConfigurationJPanelLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addGap(0, 334, i16::MAX.clone()));
+        jcall!(automationModuleConfigurationJPanelLayout).setHorizontalGroup(jcall!(jcall!(automationModuleConfigurationJPanelLayout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addGap(0, 566, i16::MAX.clone()));
+        jcall!(automationModuleConfigurationJPanelLayout).setVerticalGroup(jcall!(jcall!(automationModuleConfigurationJPanelLayout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addGap(0, 334, i16::MAX.clone()));
         jcall!(self.gameRobotJTabbedPane).addTab(String::from("Configuration"), self.automationModuleConfigurationJPanel.clone());
         jcall!(self.processingJMenu).setText(String::from("Processing"));
         jcall!(self.processingJMenu).setToolTipText(String::from("Set module processing state"));
-        jcall!(self.startJMenuItem).setText({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone());
-        { let java_receiver = self.startJMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.startJMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.startJMenuItem).setText(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone());
+        jcall!(self.startJMenuItem).addActionListener(InputAutomationJFrameAnonymous10::new(self as *const Self as *mut Self, None));
         jcall!(self.processingJMenu).add(self.startJMenuItem.clone());
         jcall!(self.stopJMenuItem).setText(String::from("Stop"));
-        { let java_receiver = self.stopJMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.stopJMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.stopJMenuItem).addActionListener(InputAutomationJFrameAnonymous9::new(self as *const Self as *mut Self, None));
         jcall!(self.processingJMenu).add(self.stopJMenuItem.clone());
         jcall!(self.mainJMenuBar).add(self.processingJMenu.clone());
         jcall!(self.optionsJMenu).setText(String::from("Options"));
-        { let java_receiver = self.optionsJMenu.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.optionsJMenuActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.optionsJMenu).addActionListener(InputAutomationJFrameAnonymous8::new(self as *const Self as *mut Self, None));
         jcall!(self.stopOnFocusJCheckBoxMenuItem).setSelected(true);
         jcall!(self.stopOnFocusJCheckBoxMenuItem).setEnabled(false);
         jcall!(self.stopOnFocusJCheckBoxMenuItem).setLabel(String::from("Stop Module On Focus"));
-        { let java_receiver = self.stopOnFocusJCheckBoxMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.stopOnFocusJCheckBoxMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.stopOnFocusJCheckBoxMenuItem).addActionListener(InputAutomationJFrameAnonymous7::new(self as *const Self as *mut Self, None));
         jcall!(self.optionsJMenu).add(self.stopOnFocusJCheckBoxMenuItem.clone());
         jcall!(self.mainJMenuBar).add(self.optionsJMenu.clone());
         jcall!(self.toolsJMenu).setText(String::from("Help"));
         jcall!(self.helpJMenuItem).setText(String::from("Help"));
-        { let java_receiver = self.helpJMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.helpJMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.helpJMenuItem).addActionListener(InputAutomationJFrameAnonymous6::new(self as *const Self as *mut Self, None));
         jcall!(self.toolsJMenu).add(self.helpJMenuItem.clone());
         jcall!(self.updatesJMenuItem).setText(String::from("Updates"));
-        { let java_receiver = self.updatesJMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.updatesJMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.updatesJMenuItem).addActionListener(InputAutomationJFrameAnonymous5::new(self as *const Self as *mut Self, None));
         jcall!(self.toolsJMenu).add(self.updatesJMenuItem.clone());
         jcall!(self.subscriptionJMenuItem).setText(String::from("Subscription"));
-        { let java_receiver = self.subscriptionJMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.subscriptionJMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.subscriptionJMenuItem).addActionListener(InputAutomationJFrameAnonymous4::new(self as *const Self as *mut Self, None));
         jcall!(self.toolsJMenu).add(self.subscriptionJMenuItem.clone());
         jcall!(self.modulesJMenuItem).setText(String::from("Module Manager"));
-        { let java_receiver = self.modulesJMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.modulesJMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.modulesJMenuItem).addActionListener(InputAutomationJFrameAnonymous3::new(self as *const Self as *mut Self, None));
         jcall!(self.toolsJMenu).add(self.modulesJMenuItem.clone());
         jcall!(self.aboutJMenuItem).setText(String::from("About"));
-        { let java_receiver = self.aboutJMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.aboutJMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.aboutJMenuItem).addActionListener(InputAutomationJFrameAnonymous2::new(self as *const Self as *mut Self, None));
         jcall!(self.toolsJMenu).add(self.aboutJMenuItem.clone());
         jcall!(self.mainJMenuBar).add(self.toolsJMenu.clone());
         { let java_arguments = (self.mainJMenuBar.clone(),); self.setJMenuBar(java_arguments.0) };
         let mut layout: Option<Rc<RefCell<GroupLayout>>> = GroupLayout::new(self.getContentPane());
         jcall!(self.getContentPane()).setLayout(layout.clone());
-        jcall!(layout).setHorizontalGroup(jcall!(jcall!(layout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addComponent(self.gameRobotJTabbedPane.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).TRAILING.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), 571, i16::MAX.clone()));
-        jcall!(layout).setVerticalGroup(jcall!(jcall!(layout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addComponent(self.gameRobotJTabbedPane.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).TRAILING.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), 359, i16::MAX.clone()));
+        jcall!(layout).setHorizontalGroup(jcall!(jcall!(layout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addComponent(self.gameRobotJTabbedPane.clone(), ({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).TRAILING.clone(); java_field }).clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_DEFAULT_SIZE.clone() }.clone(), 571, i16::MAX.clone()));
+        jcall!(layout).setVerticalGroup(jcall!(jcall!(layout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addComponent(self.gameRobotJTabbedPane.clone(), ({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).TRAILING.clone(); java_field }).clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_DEFAULT_SIZE.clone() }.clone(), 359, i16::MAX.clone()));
         self.pack();
     }
     
@@ -377,7 +303,7 @@ impl InputAutomationJFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("subscriptionJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("subscriptionJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -391,7 +317,7 @@ impl InputAutomationJFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updatesJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updatesJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -412,7 +338,7 @@ impl InputAutomationJFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("modulesJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("modulesJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -461,8 +387,8 @@ impl InputAutomationJFrame {
                 self.inputAutomationModuleInterface = { let java_value = (jcall!(self.inputAutomationModuleFactory).getInstance(gameAutomationRobotModuleNameString.clone())).clone(); java_value };
                 jcall!(self.getAutomationModuleConfigurationJPanel()).removeAll();
                 let mut layout: Option<Rc<RefCell<GroupLayout>>> = (jcall!(self.getAutomationModuleConfigurationJPanel()).getLayout()).clone() /* as GroupLayout */;
-                jcall!(layout).setHorizontalGroup(jcall!(jcall!(jcall!(layout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addGap(0, 395, i16::MAX.clone())).addComponent(jcall!(self.inputAutomationModuleInterface).getConfigurationJPanel(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone()));
-                jcall!(layout).setVerticalGroup(jcall!(jcall!(jcall!(layout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addGap(0, 256, i16::MAX.clone())).addComponent(jcall!(self.inputAutomationModuleInterface).getConfigurationJPanel(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone()));
+                jcall!(layout).setHorizontalGroup(jcall!(jcall!(jcall!(layout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addGap(0, 395, i16::MAX.clone())).addComponent(jcall!(self.inputAutomationModuleInterface).getConfigurationJPanel(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_PREFERRED_SIZE.clone() }.clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_DEFAULT_SIZE.clone() }.clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_PREFERRED_SIZE.clone() }.clone()));
+                jcall!(layout).setVerticalGroup(jcall!(jcall!(jcall!(layout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addGap(0, 256, i16::MAX.clone())).addComponent(jcall!(self.inputAutomationModuleInterface).getConfigurationJPanel(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_PREFERRED_SIZE.clone() }.clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_DEFAULT_SIZE.clone() }.clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_PREFERRED_SIZE.clone() }.clone()));
                 jcall!(self.gameRobotJTabbedPane).setEnabledAt(1, true);
                 jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", String::from("Setting Module: "), gameAutomationRobotModuleNameString), String::from(" and Configuration JPanel")), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("gameAutomationRobotModuleJListValueChanged"));
             } else {
@@ -474,7 +400,7 @@ impl InputAutomationJFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("gameAutomationRobotModuleJListValueChanged"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("gameAutomationRobotModuleJListValueChanged"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -497,7 +423,7 @@ impl InputAutomationJFrame {
                 self.runnableInterface = { let java_value = (jcall!(self.inputAutomationModuleInterface).getInstance()).clone(); java_value };
                 if self.runnableInterface.is_some() {
                     self.thread = Thread::new1(self.runnableInterface.clone());
-                    jcall!(self.thread).setPriority(unsafe { Thread_MIN_PRIORITY.clone() } + 1);
+                    jcall!(self.thread).setPriority(unsafe { crate::java::lang::Thread::Thread_MIN_PRIORITY.clone() } + 1);
                     jcall!(self.thread).start();
                 } else {
                     jcall!(self.logUtil).putF(String::from("Runnnable was null"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("startJMenuItemActionPerformed"));
@@ -514,7 +440,7 @@ impl InputAutomationJFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("startJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("startJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -535,32 +461,8 @@ impl InputAutomationJFrame {
         let mut appUrlGlobals: Option<Rc<RefCell<AppUrlGlobals>>> = AppUrlGlobals::new();
         jcall!(appUrlGlobals).setWebappPath(String::from("G:/mnt/bc/mydev/work_automation/automation/run/"));
         URLGLOBALS::init(appUrlGlobals.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::globals::UrlGlobalsInterface::UrlGlobalsInterfaceDyn>>));
-        WebappClassLoaderInfo::setLoader(jcall!(std::any::type_name_of_val(&appUrlGlobals)).getClassLoader());
-        jcall!({ let java_field = jcall!(unsafe { java_awt.clone() }).EventQueue.clone(); java_field }).invokeLater(ARunnable::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn run(&mut self) {
-                let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
-                let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-                match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                    jcall!(logUtil).putF(String::from("Running"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).RUN.clone(); java_field }.clone());
-                    unsafe { *InputAutomationJFrame_INPUTAUTOMATION_JFRAME = InputAutomationJFrame::new() };
-                    jcall!(InputRobotFactory::getInstance()).addListener(InputAutomationJFrame::getInstance());
-                    if inputAutomationBundleActivatorListenerInterface.is_some() {
-                        jcall!(inputAutomationBundleActivatorListenerInterface).registerAsService();
-                        jcall!(inputAutomationBundleActivatorListenerInterface).useServices();
-                    }
-                    jcall!(unsafe { InputAutomationJFrame_INPUTAUTOMATION_JFRAME.clone() }).setVisible(true);
-                })) {
-                    Ok(_) => {}
-                    Err(e) => {
-            let e: String = crate::java::lang::Exception::java_panic_message(&e);
-
-                    jcall!(logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).RUN.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
-                    }
-                }
-            }
-*/);
+        WebappClassLoaderInfo::setLoader(crate::java::lang::ClassLoader::ClassLoader::getSystemClassLoader());
+        EventQueue::invokeLater(InputAutomationJFrameAnonymous1::new(inputAutomationBundleActivatorListenerInterface.clone()));
     }
     
 
@@ -582,14 +484,14 @@ impl InputAutomationJFrame {
 
     pub fn onAdd(&mut self, mut inputAutomationRobotChangeEvent: Option<Rc<RefCell<InputAutomationRobotChangeEvent>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onAdd"));
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onAdd"));
             jcall!(InputRobotFactory::getInstance()).add(jcall!(jcall!(inputAutomationRobotChangeEvent).getInputAutomationRobotInterfaceWrapper()).getInputRobotInterface());
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onAdd"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onAdd"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -597,14 +499,14 @@ impl InputAutomationJFrame {
 
     pub fn onRemove(&mut self, mut inputAutomationRobotChangeEvent: Option<Rc<RefCell<InputAutomationRobotChangeEvent>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onRemove"));
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onRemove"));
             jcall!(InputRobotFactory::getInstance()).add(jcall!(jcall!(inputAutomationRobotChangeEvent).getInputAutomationRobotInterfaceWrapper()).getInputRobotInterface());
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onRemove"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onRemove"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -613,7 +515,7 @@ impl InputAutomationJFrame {
     // Java overloaded method: Rust needs a different name
     pub fn onAdd_InputAutomationConfigurationModuleChangeEvent(&mut self, mut inputAutomationConfigurationChangeEvent: Option<Rc<RefCell<InputAutomationConfigurationModuleChangeEvent>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onAdd"));
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onAdd"));
             { let java_receiver = self.inputAutomationModuleConfigurations.clone(); let java_arguments = (jcall!(inputAutomationConfigurationChangeEvent).getInputAutomationModuleConfiguration(),); jcall!(java_receiver).add(java_arguments.0); };
             self.init();
         })) {
@@ -621,7 +523,7 @@ impl InputAutomationJFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onAdd"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onAdd"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -630,13 +532,13 @@ impl InputAutomationJFrame {
     // Java overloaded method: Rust needs a different name
     pub fn onRemove_InputAutomationConfigurationModuleChangeEvent(&mut self, mut inputAutomationConfigurationChangeEvent: Option<Rc<RefCell<InputAutomationConfigurationModuleChangeEvent>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onRemove"));
-            let mut inputAutomationConfiguration: Option<Rc<RefCell<InputAutomationConfiguration>>> = { let java_field = jcall!(InputAutomationConfigurationFactory::getInstance()).inputAutomationConfiguration.clone(); java_field }.clone();
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onRemove"));
+            let mut inputAutomationConfiguration: Option<Rc<RefCell<InputAutomationConfiguration>>> = ({ let java_field = jcall!(InputAutomationConfigurationFactory::getInstance()).inputAutomationConfiguration.clone(); java_field }).clone();
             let mut inputAutomationModuleConfigurationList: Option<Rc<RefCell<dyn List<Option<Rc<RefCell<InputAutomationModuleConfiguration>>>>>>> = jcall!(inputAutomationConfiguration).getInputAutomationModuleConfigurationList();
             if inputAutomationModuleConfigurationList.is_none() {
                 let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
                 let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-                jcall!(logUtil).putF(format!("{}{}", String::from("inputAutomationModuleConfigurationList: "), inputAutomationModuleConfigurationList), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).INIT.clone(); java_field }.clone());
+                jcall!(logUtil).putF(format!("{}{}", String::from("inputAutomationModuleConfigurationList: "), inputAutomationModuleConfigurationList), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).INIT.clone(); java_field }).clone());
                 panic!("{:?}", format!("{}: {:?}", "Exception", ()));
             }
             let mut inputAutomationModuleConfigurations: Option<Rc<RefCell<InputAutomationModuleConfigurations>>> = InputAutomationModuleConfigurations::new1(jcall!(inputAutomationConfiguration).getInputAutomationModuleConfigurationList());
@@ -647,7 +549,7 @@ impl InputAutomationJFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onRemove"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onRemove"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -657,6 +559,522 @@ impl std::ops::Deref for InputAutomationJFrame {
     fn deref(&self) -> &Self::Target { &self.base }
 }
 impl std::ops::DerefMut for InputAutomationJFrame {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct InputAutomationJFrameAnonymous1 {
+    pub base: ARunnable,
+    pub inputAutomationBundleActivatorListenerInterface: Option<Rc<RefCell<dyn InputAutomationBundleActivatorListenerInterface>>>,
+}
+
+
+impl InputAutomationJFrameAnonymous1 {
+        
+
+        pub fn new_struct(mut inputAutomationBundleActivatorListenerInterface: Option<Rc<RefCell<dyn InputAutomationBundleActivatorListenerInterface>>>) -> Self {
+            let mut this = Self {
+            base: ARunnable::new_struct(),
+            inputAutomationBundleActivatorListenerInterface: None,
+            };
+            this.inputAutomationBundleActivatorListenerInterface = inputAutomationBundleActivatorListenerInterface.clone();
+            this
+        }
+
+        pub fn new(mut inputAutomationBundleActivatorListenerInterface: Option<Rc<RefCell<dyn InputAutomationBundleActivatorListenerInterface>>>) -> Option<Rc<RefCell<Self>>> {
+            Some(Rc::new(RefCell::new(Self::new_struct(inputAutomationBundleActivatorListenerInterface))))
+        }
+        
+
+        pub fn run(&mut self) {
+            let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
+            let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
+            match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                jcall!(logUtil).putF(String::from("Running"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).RUN.clone(); java_field }).clone());
+                unsafe { *InputAutomationJFrame_INPUTAUTOMATION_JFRAME = InputAutomationJFrame::new() };
+                jcall!(InputRobotFactory::getInstance()).addListener(InputAutomationJFrame::getInstance());
+                if self.inputAutomationBundleActivatorListenerInterface.is_some() {
+                    jcall!(self.inputAutomationBundleActivatorListenerInterface).registerAsService();
+                    jcall!(self.inputAutomationBundleActivatorListenerInterface).useServices();
+                }
+                jcall!(unsafe { InputAutomationJFrame_INPUTAUTOMATION_JFRAME.clone() }).setVisible(true);
+            })) {
+                Ok(_) => {}
+                Err(e) => {
+            let e: String = crate::java::lang::Exception::java_panic_message(&e);
+
+                jcall!(logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
+                }
+            }
+        }
+}
+impl std::ops::Deref for InputAutomationJFrameAnonymous1 {
+    type Target = ARunnable;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for InputAutomationJFrameAnonymous1 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+impl crate::org::allbinary::thread::ARunnable::ARunnableDyn for InputAutomationJFrameAnonymous1 {
+    fn as_ARunnable(&self) -> &crate::org::allbinary::thread::ARunnable::ARunnable { &self.base }
+    fn as_ARunnable_mut(&mut self) -> &mut crate::org::allbinary::thread::ARunnable::ARunnable { &mut self.base }
+}
+impl crate::Runnable for InputAutomationJFrameAnonymous1 {
+    fn run(&mut self) { Self::run(self) }
+}
+
+
+pub struct InputAutomationJFrameAnonymous2 {
+    pub base: ActionListener,
+    pub jouter: *mut InputAutomationJFrame,
+    pub jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>,
+}
+
+
+impl InputAutomationJFrameAnonymous2 {
+
+    pub fn new_struct(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).aboutJMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for InputAutomationJFrameAnonymous2 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for InputAutomationJFrameAnonymous2 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct InputAutomationJFrameAnonymous3 {
+    pub base: ActionListener,
+    pub jouter: *mut InputAutomationJFrame,
+    pub jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>,
+}
+
+
+impl InputAutomationJFrameAnonymous3 {
+
+    pub fn new_struct(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).modulesJMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for InputAutomationJFrameAnonymous3 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for InputAutomationJFrameAnonymous3 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct InputAutomationJFrameAnonymous4 {
+    pub base: ActionListener,
+    pub jouter: *mut InputAutomationJFrame,
+    pub jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>,
+}
+
+
+impl InputAutomationJFrameAnonymous4 {
+
+    pub fn new_struct(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).subscriptionJMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for InputAutomationJFrameAnonymous4 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for InputAutomationJFrameAnonymous4 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct InputAutomationJFrameAnonymous5 {
+    pub base: ActionListener,
+    pub jouter: *mut InputAutomationJFrame,
+    pub jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>,
+}
+
+
+impl InputAutomationJFrameAnonymous5 {
+
+    pub fn new_struct(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).updatesJMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for InputAutomationJFrameAnonymous5 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for InputAutomationJFrameAnonymous5 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct InputAutomationJFrameAnonymous6 {
+    pub base: ActionListener,
+    pub jouter: *mut InputAutomationJFrame,
+    pub jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>,
+}
+
+
+impl InputAutomationJFrameAnonymous6 {
+
+    pub fn new_struct(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).helpJMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for InputAutomationJFrameAnonymous6 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for InputAutomationJFrameAnonymous6 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct InputAutomationJFrameAnonymous7 {
+    pub base: ActionListener,
+    pub jouter: *mut InputAutomationJFrame,
+    pub jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>,
+}
+
+
+impl InputAutomationJFrameAnonymous7 {
+
+    pub fn new_struct(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).stopOnFocusJCheckBoxMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for InputAutomationJFrameAnonymous7 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for InputAutomationJFrameAnonymous7 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct InputAutomationJFrameAnonymous8 {
+    pub base: ActionListener,
+    pub jouter: *mut InputAutomationJFrame,
+    pub jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>,
+}
+
+
+impl InputAutomationJFrameAnonymous8 {
+
+    pub fn new_struct(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).optionsJMenuActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for InputAutomationJFrameAnonymous8 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for InputAutomationJFrameAnonymous8 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct InputAutomationJFrameAnonymous9 {
+    pub base: ActionListener,
+    pub jouter: *mut InputAutomationJFrame,
+    pub jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>,
+}
+
+
+impl InputAutomationJFrameAnonymous9 {
+
+    pub fn new_struct(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).stopJMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for InputAutomationJFrameAnonymous9 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for InputAutomationJFrameAnonymous9 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct InputAutomationJFrameAnonymous10 {
+    pub base: ActionListener,
+    pub jouter: *mut InputAutomationJFrame,
+    pub jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>,
+}
+
+
+impl InputAutomationJFrameAnonymous10 {
+
+    pub fn new_struct(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).startJMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for InputAutomationJFrameAnonymous10 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for InputAutomationJFrameAnonymous10 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct InputAutomationJFrameAnonymous11 {
+    pub base: ListSelectionListener,
+    pub jouter: *mut InputAutomationJFrame,
+    pub jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>,
+}
+
+
+impl InputAutomationJFrameAnonymous11 {
+
+    pub fn new_struct(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ListSelectionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn valueChanged(&mut self, mut evt: Option<Rc<RefCell<ListSelectionEvent>>>) {
+            (unsafe { &mut *self.jouter }).inputAutomationModuleJListValueChanged(evt.clone());
+        }
+}
+impl std::ops::Deref for InputAutomationJFrameAnonymous11 {
+    type Target = ListSelectionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for InputAutomationJFrameAnonymous11 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct InputAutomationJFrameAnonymous12 {
+    pub base: FocusAdapter,
+    pub jouter: *mut InputAutomationJFrame,
+    pub jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>,
+}
+
+
+impl InputAutomationJFrameAnonymous12 {
+
+    pub fn new_struct(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Self {
+        let mut this = Self {
+            base: FocusAdapter::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn focusGained(&mut self, mut evt: Option<Rc<RefCell<FocusEvent>>>) {
+            (unsafe { &mut *self.jouter }).formFocusGained(evt.clone());
+        }
+        
+
+        pub fn focusLost(&mut self, mut evt: Option<Rc<RefCell<FocusEvent>>>) {
+            (unsafe { &mut *self.jouter }).formFocusLost(evt.clone());
+        }
+}
+impl std::ops::Deref for InputAutomationJFrameAnonymous12 {
+    type Target = FocusAdapter;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for InputAutomationJFrameAnonymous12 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct InputAutomationJFrameAnonymous13 {
+    pub base: WindowFocusListener,
+    pub jouter: *mut InputAutomationJFrame,
+    pub jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>,
+}
+
+
+impl InputAutomationJFrameAnonymous13 {
+
+    pub fn new_struct(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Self {
+        let mut this = Self {
+            base: WindowFocusListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut InputAutomationJFrame, jouter_rc: Option<Rc<RefCell<InputAutomationJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn windowGainedFocus(&mut self, mut evt: Option<Rc<RefCell<WindowEvent>>>) {
+            (unsafe { &mut *self.jouter }).formWindowGainedFocus(evt.clone());
+        }
+        
+
+        pub fn windowLostFocus(&mut self, mut evt: Option<Rc<RefCell<WindowEvent>>>) {
+            (unsafe { &mut *self.jouter }).formWindowLostFocus(evt.clone());
+        }
+}
+impl std::ops::Deref for InputAutomationJFrameAnonymous13 {
+    type Target = WindowFocusListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for InputAutomationJFrameAnonymous13 {
     fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
 }
 

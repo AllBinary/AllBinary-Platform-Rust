@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.context.modules.storefronts
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -25,6 +25,7 @@ use crate::org::allbinary::logic::string::tokens::Tokenizer::Tokenizer;
 use crate::org::allbinary::string::CommonSeps::CommonSeps;
 use crate::org::allbinary::util::BasicArrayList::BasicArrayList;
 use crate::org::allbinary::util::BasicArrayListD::BasicArrayListD;
+use crate::org::allbinary::globals::URLGLOBALS::URLGLOBALS;
 use crate::java::lang::Exception::*;
 use super::BasicStoreFrontInterface::BasicStoreFrontInterface;
 
@@ -179,34 +180,34 @@ impl BasicStoreFront {
             lastModified: String::new(),
         };
         let mut storeFrontData: Option<Rc<RefCell<StoreFrontData>>> = StoreFrontData::getInstance();
-        this.name = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).NAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.name = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).NAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         this.userName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::UserData::UserData_USERNAME.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.basketName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).NAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.homeHostName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).HOMEHOSTNAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.homeHostNamePath = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).HOMEHOSTNAMEPATH.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.hostName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).HOSTNAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.hostNamePath = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).HOSTNAMEPATH.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.testHomeHostName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).TESTHOMEHOSTNAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.testHomeHostNamePath = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).TESTHOMEHOSTNAMEPATH.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.testHostName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).TESTHOSTNAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.testHostNamePath = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).TESTHOSTNAMEPATH.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.imagePath = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).IMAGEPATH.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.staticPath = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).STATICPATH.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.categoryPath = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).CATEGORYPATH.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.inventoryControl = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).INVENTORYCONTROL.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.subStores = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).SUBSTORES.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.tagLocation = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).TAGLOCATION.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.packageLocation = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).PACKAGELOCATION.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.ftp = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).FTP.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.ftpPath = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).FTPPATH.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.ftpUserName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).FTPUSERNAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.ftpPassword = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).FTPPASSWORD.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.testFtp = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).TESTFTP.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.testFtpPath = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).TESTFTPPATH.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.testFtpUserName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).TESTFTPUSERNAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.testFtpPassword = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).TESTFTPPASSWORD.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.timeCreated = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(EntryData::getInstance()).TIMECREATED.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.lastModified = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(EntryData::getInstance()).LASTMODIFIED.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.basketName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).NAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.homeHostName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).HOMEHOSTNAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.homeHostNamePath = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).HOMEHOSTNAMEPATH.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.hostName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).HOSTNAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.hostNamePath = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).HOSTNAMEPATH.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.testHomeHostName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TESTHOMEHOSTNAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.testHomeHostNamePath = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TESTHOMEHOSTNAMEPATH.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.testHostName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TESTHOSTNAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.testHostNamePath = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TESTHOSTNAMEPATH.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.imagePath = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).IMAGEPATH.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.staticPath = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).STATICPATH.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.categoryPath = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).CATEGORYPATH.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.inventoryControl = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).INVENTORYCONTROL.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.subStores = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).SUBSTORES.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.tagLocation = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TAGLOCATION.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.packageLocation = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).PACKAGELOCATION.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.ftp = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).FTP.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.ftpPath = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).FTPPATH.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.ftpUserName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).FTPUSERNAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.ftpPassword = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).FTPPASSWORD.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.testFtp = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TESTFTP.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.testFtpPath = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TESTFTPPATH.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.testFtpUserName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TESTFTPUSERNAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.testFtpPassword = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TESTFTPPASSWORD.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.timeCreated = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(EntryData::getInstance()).TIMECREATED.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.lastModified = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(EntryData::getInstance()).LASTMODIFIED.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         this
     }
 
@@ -216,13 +217,13 @@ impl BasicStoreFront {
     
 
     pub fn getTestHtmlPath(&mut self) -> String {
-        return format!("{}{}", { let java_value = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).URLGLOBALS.clone(); java_field }).getTestHtmlPath(); java_value }, self.getCurrentHostNamePath());
+        return format!("{}{}", ({ let java_value = URLGLOBALS::getTestHtmlPath(); java_value }), self.getCurrentHostNamePath());
     }
     
 
     pub fn getCurrentHostName(&mut self) -> String {
         let mut location: String = String::new();
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).URLGLOBALS.clone(); java_field }).isTestingMode() {
+        if URLGLOBALS::isTestingMode() {
             location = self.getTestHostName();
         } else {
             location = self.getHostName();
@@ -233,7 +234,7 @@ impl BasicStoreFront {
 
     pub fn getCurrentHostNamePath(&mut self) -> String {
         let mut location: String = String::new();
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).URLGLOBALS.clone(); java_field }).isTestingMode() {
+        if URLGLOBALS::isTestingMode() {
             location = self.getTestHostNamePath();
         } else {
             location = self.getHostNamePath();
@@ -244,7 +245,7 @@ impl BasicStoreFront {
 
     pub fn getCurrentHomeHostName(&mut self) -> String {
         let mut location: String = String::new();
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).URLGLOBALS.clone(); java_field }).isTestingMode() {
+        if URLGLOBALS::isTestingMode() {
             location = self.getTestHomeHostName();
         } else {
             location = self.getHomeHostName();
@@ -255,7 +256,7 @@ impl BasicStoreFront {
 
     pub fn getCurrentHomeHostNamePath(&mut self) -> String {
         let mut location: String = String::new();
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).URLGLOBALS.clone(); java_field }).isTestingMode() {
+        if URLGLOBALS::isTestingMode() {
             location = self.getTestHomeHostNamePath();
         } else {
             location = self.getHomeHostNamePath();
@@ -337,7 +338,7 @@ impl BasicStoreFront {
     // throws Exception
     pub fn getSubStores(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut tokenizer: Option<Rc<RefCell<Tokenizer>>> = Tokenizer::new({ let java_field = jcall!(CommonSeps::getInstance()).SEMICOLON.clone(); java_field }.clone());
+            let mut tokenizer: Option<Rc<RefCell<Tokenizer>>> = Tokenizer::new(({ let java_field = jcall!(CommonSeps::getInstance()).SEMICOLON.clone(); java_field }).clone());
             let mut subStoreVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(tokenizer).getTokensFromString(self.subStores.clone(), BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayListD::BasicArrayListDDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>));
             return Some(subStoreVector.clone());
         })) {

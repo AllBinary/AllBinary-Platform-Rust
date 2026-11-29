@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.advertisement.area
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -56,7 +56,7 @@ impl AdvertisementAreaConstraints {
             displayInBrowserContraintsInterface: None,
             twoDimensionConstraintsInterface: None,
         };
-        let mut node: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode({ let java_field = jcall!(AdvertisementAreaData::AdvertisementAreaData::getInstance()).NAME.clone(); java_field }.clone(), jcall!(document).getChildNodes());
+        let mut node: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(({ let java_field = jcall!(AdvertisementAreaData::AdvertisementAreaData::getInstance()).NAME.clone(); java_field }).clone(), jcall!(document).getChildNodes());
         this.displayInBrowserContraintsInterface = DisplayInBrowserContraints::new(node.clone()).map(|reference| reference as Rc<RefCell<dyn DisplayInBrowserContraintsInterface>>);
         this.twoDimensionConstraintsInterface = TwoDimensionalConstraint::new(node.clone()).map(|reference| reference as Rc<RefCell<dyn TwoDimensionalConstraintInterface>>);
         this

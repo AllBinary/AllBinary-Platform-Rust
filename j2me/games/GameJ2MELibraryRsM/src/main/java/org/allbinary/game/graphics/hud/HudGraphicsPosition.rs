@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.graphics.hud
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -32,7 +32,7 @@ pub struct HudGraphicsPosition {
     pub point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>,
 }
 
-pub static HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITION: crate::JavaStatic<Option<Rc<RefCell<HudGraphicsPosition>>>> = crate::JavaStatic::new(|| HudGraphicsPosition::new({ let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }.clone(), 9));
+pub static HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITION: crate::JavaStatic<Option<Rc<RefCell<HudGraphicsPosition>>>> = crate::JavaStatic::new(|| HudGraphicsPosition::new(({ let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }).clone(), 9));
 
 impl HudGraphicsPosition {
 
@@ -46,7 +46,7 @@ impl HudGraphicsPosition {
             anchor: 0,
             point: None,
         };
-        this.point = { let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }.clone();
+        this.point = ({ let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }).clone();
         this.setAnchor(anchor.clone());
         this.setPoint(point.clone());
         this

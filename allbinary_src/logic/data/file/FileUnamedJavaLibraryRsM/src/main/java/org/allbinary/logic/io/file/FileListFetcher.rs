@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.logic.io.file
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -90,7 +90,7 @@ impl FileListFetcher {
                 jcall!(includeExtensionBasicArrayList).add(crate::java_into_object(includeExtensions[(index) as usize].clone()));
             }
             let mut visitorFileFilter: Option<Rc<RefCell<VisitorFileFilter>>> = VisitorFileFilter::new(DirectoryOrIncludeFileExtensionBooleanFileVisitor::new1(includeExtensionBasicArrayList.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::VisitorInterface::VisitorInterface>>));
-            let mut files: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_receiver = self.subDirectory.clone(); let java_arguments = (visitorFileFilter.clone(), AbFile::AbFile::createAbFile(path.clone()),); let java_result = jcall!(java_receiver).search2(java_arguments.0, java_arguments.1); java_result };
+            let mut files: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_receiver = self.subDirectory.clone(); let java_arguments = (visitorFileFilter.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::io::FileFilter::FileFilter>>), AbFile::AbFile::createAbFile(path.clone()),); let java_result = jcall!(java_receiver).search2(java_arguments.0, java_arguments.1); java_result };
             return Some(files.clone());
         })) {
             Ok(java_return) => java_return,
@@ -112,7 +112,7 @@ impl FileListFetcher {
             let mut includeExtensionBasicArrayList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
             jcall!(includeExtensionBasicArrayList).add(crate::java_into_object(includeExtension.clone()));
             let mut visitorFileFilter: Option<Rc<RefCell<VisitorFileFilter>>> = VisitorFileFilter::new(DirectoryOrIncludeFileExtensionBooleanFileVisitor::new1(includeExtensionBasicArrayList.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::VisitorInterface::VisitorInterface>>));
-            let mut files: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_receiver = self.subDirectory.clone(); let java_arguments = (visitorFileFilter.clone(), AbFile::AbFile::createAbFile(path.clone()),); let java_result = jcall!(java_receiver).search2(java_arguments.0, java_arguments.1); java_result };
+            let mut files: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_receiver = self.subDirectory.clone(); let java_arguments = (visitorFileFilter.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::io::FileFilter::FileFilter>>), AbFile::AbFile::createAbFile(path.clone()),); let java_result = jcall!(java_receiver).search2(java_arguments.0, java_arguments.1); java_result };
             return Some(files.clone());
         })) {
             Ok(java_return) => java_return,
@@ -134,7 +134,7 @@ impl FileListFetcher {
             let mut includeExtensionBasicArrayList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
             jcall!(includeExtensionBasicArrayList).add(crate::java_into_object(includeExtension.clone()));
             let mut visitorFileFilter: Option<Rc<RefCell<VisitorFileFilter>>> = VisitorFileFilter::new(DirectoryOrIncludeFileExtensionBooleanFileVisitor::new2(includeExtensionBasicArrayList.clone(), pathIncludes.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::VisitorInterface::VisitorInterface>>));
-            let mut files: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_receiver = self.subDirectory.clone(); let java_arguments = (visitorFileFilter.clone(), AbFile::AbFile::createAbFile(path.clone()),); let java_result = jcall!(java_receiver).search2(java_arguments.0, java_arguments.1); java_result };
+            let mut files: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_receiver = self.subDirectory.clone(); let java_arguments = (visitorFileFilter.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::io::FileFilter::FileFilter>>), AbFile::AbFile::createAbFile(path.clone()),); let java_result = jcall!(java_receiver).search2(java_arguments.0, java_arguments.1); java_result };
             return Some(files.clone());
         })) {
             Ok(java_return) => java_return,
@@ -158,7 +158,7 @@ impl FileListFetcher {
                 jcall!(includeExtensionBasicArrayList).add(crate::java_into_object(includeExtensions[(index) as usize].clone()));
             }
             let mut visitorFileFilter: Option<Rc<RefCell<VisitorFileFilter>>> = VisitorFileFilter::new(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor::new1(includeExtensionBasicArrayList.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::VisitorInterface::VisitorInterface>>));
-            let mut files: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_receiver = self.subDirectory.clone(); let java_arguments = (visitorFileFilter.clone(), AbFile::AbFile::createAbFile(path.clone()),); let java_result = jcall!(java_receiver).search2(java_arguments.0, java_arguments.1); java_result };
+            let mut files: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_receiver = self.subDirectory.clone(); let java_arguments = (visitorFileFilter.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::io::FileFilter::FileFilter>>), AbFile::AbFile::createAbFile(path.clone()),); let java_result = jcall!(java_receiver).search2(java_arguments.0, java_arguments.1); java_result };
             return Some(files.clone());
         })) {
             Ok(java_return) => java_return,
@@ -180,7 +180,7 @@ impl FileListFetcher {
             let mut includeExtensionBasicArrayList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
             jcall!(includeExtensionBasicArrayList).add(crate::java_into_object(includeExtension.clone()));
             let mut visitorFileFilter: Option<Rc<RefCell<VisitorFileFilter>>> = VisitorFileFilter::new(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor::new1(includeExtensionBasicArrayList.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::VisitorInterface::VisitorInterface>>));
-            let mut files: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_receiver = self.subDirectory.clone(); let java_arguments = (visitorFileFilter.clone(), AbFile::AbFile::createAbFile(path.clone()),); let java_result = jcall!(java_receiver).search2(java_arguments.0, java_arguments.1); java_result };
+            let mut files: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_receiver = self.subDirectory.clone(); let java_arguments = (visitorFileFilter.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::io::FileFilter::FileFilter>>), AbFile::AbFile::createAbFile(path.clone()),); let java_result = jcall!(java_receiver).search2(java_arguments.0, java_arguments.1); java_result };
             return Some(files.clone());
         })) {
             Ok(java_return) => java_return,
@@ -199,7 +199,7 @@ impl FileListFetcher {
     pub fn getDirectories(&mut self, mut path: String) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut visitorFileFilter: Option<Rc<RefCell<VisitorFileFilter>>> = VisitorFileFilter::new(DirectoryBooleanFileVisitor::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::VisitorInterface::VisitorInterface>>));
-            let mut files: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_receiver = self.subDirectory.clone(); let java_arguments = (visitorFileFilter.clone(), AbFile::AbFile::createAbFile(path.clone()),); let java_result = jcall!(java_receiver).search2(java_arguments.0, java_arguments.1); java_result };
+            let mut files: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_receiver = self.subDirectory.clone(); let java_arguments = (visitorFileFilter.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::io::FileFilter::FileFilter>>), AbFile::AbFile::createAbFile(path.clone()),); let java_result = jcall!(java_receiver).search2(java_arguments.0, java_arguments.1); java_result };
             return Some(files.clone());
         })) {
             Ok(java_return) => java_return,

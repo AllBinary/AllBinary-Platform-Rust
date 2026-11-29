@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -63,7 +63,7 @@ impl ChoiceGroupImageUtil {
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
         let mut choiceGroupFactory: Option<Rc<RefCell<ChoiceGroupImageFactory>>> = ChoiceGroupImageFactory::getInstance();
         let mut imageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>> = jcall!(choiceGroupFactory).getImageArray();
-        if jcall!(features).isDefault({ let java_field = jcall!(OpenGLFeatureFactory::getInstance()).OPENGL.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+        if jcall!(features).isDefault(({ let java_field = jcall!(OpenGLFeatureFactory::getInstance()).OPENGL.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
             let mut preResourceImageUtil: Option<Rc<RefCell<PreResourceImageUtil>>> = PreResourceImageUtil::getInstance();
             let mut size: i32 = (imageArray.len() as i32).clone();
             for index in (0..size) {
@@ -78,7 +78,7 @@ impl ChoiceGroupImageUtil {
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
         let mut choiceGroupFactory: Option<Rc<RefCell<ChoiceGroupImageFactory>>> = ChoiceGroupImageFactory::getInstance();
         let mut imageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>> = jcall!(choiceGroupFactory).getImageArray();
-        if jcall!(features).isDefault({ let java_field = jcall!(OpenGLFeatureFactory::getInstance()).OPENGL.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+        if jcall!(features).isDefault(({ let java_field = jcall!(OpenGLFeatureFactory::getInstance()).OPENGL.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
             let mut preResourceImageUtil: Option<Rc<RefCell<PreResourceImageUtil>>> = PreResourceImageUtil::getInstance();
             let mut size: i32 = (imageArray.len() as i32).clone();
             for index in (0..size) {
@@ -94,7 +94,7 @@ impl ChoiceGroupImageUtil {
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
         let mut choiceGroupFactory: Option<Rc<RefCell<ChoiceGroupImageFactory>>> = ChoiceGroupImageFactory::getInstance();
         let mut imageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>> = jcall!(choiceGroupFactory).getImageArray();
-        if jcall!(features).isDefault({ let java_field = jcall!(OpenGLFeatureFactory::getInstance()).OPENGL.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+        if jcall!(features).isDefault(({ let java_field = jcall!(OpenGLFeatureFactory::getInstance()).OPENGL.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
             let mut preResourceImageUtil: Option<Rc<RefCell<PreResourceImageUtil>>> = PreResourceImageUtil::getInstance();
             let mut size: i32 = (imageArray.len() as i32).clone();
             for index in (0..size) {

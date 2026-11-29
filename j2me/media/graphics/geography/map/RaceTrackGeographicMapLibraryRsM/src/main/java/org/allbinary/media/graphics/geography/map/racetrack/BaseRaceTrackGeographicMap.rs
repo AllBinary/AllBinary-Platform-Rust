@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.graphics.geography.map.racetrack
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -25,6 +25,9 @@ use crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::
 use crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPositionBaseFactory::GeographicMapCellPositionBaseFactory;
 use crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactoryInterface::GeographicMapCellPositionFactoryInterface;
 use crate::org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory::GeographicMapCellTypeFactory;
+use crate::org::allbinary::graphics::color::BasicColor::BasicColor;
+use crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPosition;
+use crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellType;
 use crate::java::lang::Exception::*;
 use super::RaceTrackGeographicMapInterface::RaceTrackGeographicMapInterface;
 use super::RaceTrackInfo::RaceTrackInfo;
@@ -64,16 +67,16 @@ impl BaseRaceTrackGeographicMap {
         this.raceTrackData = raceTrackData.clone();
         this.miniGeographicMap = miniGeographicMap.clone();
         let mut miniTiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = jcall!(this.miniGeographicMap).getAllBinaryTiledLayer();
-        if { let java_value = jcall!(miniTiledLayer).getColumns(); java_value } != { let java_value = jcall!(this.getGeographicMapCellPositionFactory()).getColumns(); java_value } {
+        if ({ let java_value = jcall!(miniTiledLayer).getColumns(); java_value }) != ({ let java_value = jcall!(this.getGeographicMapCellPositionFactory()).getColumns(); java_value }) {
             let mut error: String = jcall!(StringMaker::new()).append(String::from("RaceTrackMap has incorrect Mini Map columns: ")).appendint(jcall!(miniTiledLayer).getColumns()).append(String::from(" != ")).appendint({ let java_argument = jcall!(this.getGeographicMapCellPositionFactory()).getColumns(); java_argument }).toString();
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(this.logUtil).putF({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+            jcall!(this.logUtil).putF(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
             panic!("{:?}", format!("{}: {:?}", "Exception", (error.clone())));
         }
-        if { let java_value = jcall!(miniTiledLayer).getRows(); java_value } != { let java_value = jcall!(this.getGeographicMapCellPositionFactory()).getRows(); java_value } {
+        if ({ let java_value = jcall!(miniTiledLayer).getRows(); java_value }) != ({ let java_value = jcall!(this.getGeographicMapCellPositionFactory()).getRows(); java_value }) {
             let mut error: String = String::from("RaceTrackMap has incorrect Mini Map rows");
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(this.logUtil).putF({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+            jcall!(this.logUtil).putF(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
             panic!("{:?}", format!("{}: {:?}", "Exception", (error.clone())));
         }
         this
@@ -112,6 +115,47 @@ impl BaseRaceTrackGeographicMap {
     pub fn setRaceTrackData(&mut self, mut raceTrackData: Option<Rc<RefCell<RaceTrackData>>>) {
         self.raceTrackData = raceTrackData.clone();
     }
+    
+
+    pub fn getId(&mut self) -> Option<i32> {
+        return self.base.getId();
+    }
+    
+
+    pub fn getName(&mut self) -> String {
+        return self.base.getName();
+    }
+    
+
+    pub fn reset(&mut self) {
+        self.base.reset();
+    }
+    
+
+    pub fn getAllBinaryTiledLayer(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> {
+        return self.base.getAllBinaryTiledLayer();
+    }
+    
+
+    pub fn getCellTypeFromMapCellTypeInt(&mut self, mut cellTypeId: i32) -> i32 {
+        return { let java_arguments = (cellTypeId.clone(),); self.base.getCellTypeFromMapCellTypeInt(java_arguments.0) };
+    }
+    
+
+    // throws Exception
+    pub fn getCellTypeAt(&mut self, mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellTypeDyn>>> {
+        return { let java_arguments = (cellPosition.clone(),); self.base.getCellTypeAt(java_arguments.0) };
+    }
+    
+
+    pub fn getForegroundBasicColor(&mut self) -> Option<Rc<RefCell<BasicColor>>> {
+        return self.base.getForegroundBasicColor();
+    }
+    
+
+    pub fn getBackgroundBasicColor(&mut self) -> Option<Rc<RefCell<BasicColor>>> {
+        return self.base.getBackgroundBasicColor();
+    }
 }
 impl std::ops::Deref for BaseRaceTrackGeographicMap {
     type Target = BasicGeographicMap;
@@ -143,6 +187,14 @@ impl crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap:
 impl crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn for BaseRaceTrackGeographicMap {
     fn as_SimpleGeographicMap(&self) -> &crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMap { &self.base.base }
     fn as_SimpleGeographicMap_mut(&mut self) -> &mut crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMap { &mut self.base.base }
+    fn getId(&mut self) -> Option<i32> { Self::getId(self) }
+    fn getName(&mut self) -> String { Self::getName(self) }
+    fn reset(&mut self) { Self::reset(self) }
+    fn getAllBinaryTiledLayer(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> { Self::getAllBinaryTiledLayer(self) }
+    fn getCellTypeAt(&mut self, mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellTypeDyn>>> { Self::getCellTypeAt(self, cellPosition) }
+    fn getCellTypeFromMapCellTypeInt(&mut self, mut cellTypeId: i32) -> i32 { Self::getCellTypeFromMapCellTypeInt(self, cellTypeId) }
+    fn getForegroundBasicColor(&mut self) -> Option<Rc<RefCell<BasicColor>>> { Self::getForegroundBasicColor(self) }
+    fn getBackgroundBasicColor(&mut self) -> Option<Rc<RefCell<BasicColor>>> { Self::getBackgroundBasicColor(self) }
 }
 
 

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.ai.path
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -94,14 +94,14 @@ impl BasicDirectionAIHelper {
         let mut keyDirection: i32 = -1;
         let mut angleIncrementInfo: Option<Rc<RefCell<AngleIncrementInfo>>> = jcall!(self.angleInfo).getAngleIncrementInfo();
         let mut directionFactory: Option<Rc<RefCell<DirectionFactory>>> = DirectionFactory::getInstance();
-        if match (&geographicMapDirectionData, &{ let java_field = jcall!(directionFactory).DOWN.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            keyDirection = { let java_value = ({ let java_arguments = ({ let java_field = jcall!(angleIncrementInfo).DOWN_FRAME.clone(); java_field }.clone(),); self.getAIKeyPressed(java_arguments.0) }).clone(); java_value };
-        } else if match (&geographicMapDirectionData, &{ let java_field = jcall!(directionFactory).UP.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            keyDirection = { let java_value = ({ let java_arguments = ({ let java_field = jcall!(angleIncrementInfo).UP_FRAME.clone(); java_field }.clone(),); self.getAIKeyPressed(java_arguments.0) }).clone(); java_value };
-        } else if match (&geographicMapDirectionData, &{ let java_field = jcall!(directionFactory).LEFT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            keyDirection = { let java_value = ({ let java_arguments = ({ let java_field = jcall!(angleIncrementInfo).LEFT_FRAME.clone(); java_field }.clone(),); self.getAIKeyPressed(java_arguments.0) }).clone(); java_value };
-        } else if match (&geographicMapDirectionData, &{ let java_field = jcall!(directionFactory).RIGHT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            keyDirection = { let java_value = ({ let java_arguments = ({ let java_field = jcall!(angleIncrementInfo).RIGHT_FRAME.clone(); java_field }.clone(),); self.getAIKeyPressed(java_arguments.0) }).clone(); java_value };
+        if match (&geographicMapDirectionData, &({ let java_field = jcall!(directionFactory).DOWN.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            keyDirection = { let java_value = ({ let java_arguments = (({ let java_field = jcall!(angleIncrementInfo).DOWN_FRAME.clone(); java_field }).clone(),); self.getAIKeyPressed(java_arguments.0) }).clone(); java_value };
+        } else if match (&geographicMapDirectionData, &({ let java_field = jcall!(directionFactory).UP.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            keyDirection = { let java_value = ({ let java_arguments = (({ let java_field = jcall!(angleIncrementInfo).UP_FRAME.clone(); java_field }).clone(),); self.getAIKeyPressed(java_arguments.0) }).clone(); java_value };
+        } else if match (&geographicMapDirectionData, &({ let java_field = jcall!(directionFactory).LEFT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            keyDirection = { let java_value = ({ let java_arguments = (({ let java_field = jcall!(angleIncrementInfo).LEFT_FRAME.clone(); java_field }).clone(),); self.getAIKeyPressed(java_arguments.0) }).clone(); java_value };
+        } else if match (&geographicMapDirectionData, &({ let java_field = jcall!(directionFactory).RIGHT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            keyDirection = { let java_value = ({ let java_arguments = (({ let java_field = jcall!(angleIncrementInfo).RIGHT_FRAME.clone(); java_field }).clone(),); self.getAIKeyPressed(java_arguments.0) }).clone(); java_value };
         }
         return keyDirection.clone();
     }

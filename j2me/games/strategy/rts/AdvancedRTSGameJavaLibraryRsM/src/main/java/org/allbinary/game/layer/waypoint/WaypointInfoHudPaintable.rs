@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.waypoint
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -76,7 +76,7 @@ impl WaypointInfoHudPaintable {
     
 
     pub fn updateSelectionInfo(&mut self) {
-        let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> { panic!("ClassCastException: a Rust dyn PathFindingLayerInterface cannot be cast to RTSLayer") })();
+        let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> = panic!("ClassCastException: a Rust dyn PathFindingLayerInterface cannot be cast to RTSLayer");
         { let java_arguments = (jcall!(rtsLayer).getName(),); self.setName(java_arguments.0) };
         { let java_arguments = (jcall!(rtsLayer).getVerticleBuildAnimationInterface(),); self.setAnimationInterface(java_arguments.0) };
         { let java_receiver = self.keyvalueDrawString.clone(); let java_arguments = (jcall!(jcall!(rtsLayer).getParentLayer()).getName(),); jcall!(java_receiver).update(java_arguments.0); };

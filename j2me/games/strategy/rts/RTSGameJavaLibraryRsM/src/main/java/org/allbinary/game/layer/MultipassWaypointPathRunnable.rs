@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -91,23 +91,17 @@ impl MultipassWaypointPathRunnable {
         this.multipassState = MultipassState::new();
         this.done = false;
         this.list = jcall!(this.basicArrayListUtil).getImmutableInstance();
-        this.pathFindingInfo = { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone();
-        this.ALREADY_ENDED_RUNNABLE = ARunnable::new() /* Java anonymous class body: implement it as a named type
-        
-
-        pub fn run(&mut self) {
-            panic!("{:?}", format!("{}: {:?}", "RuntimeException", ()));
-        }
-*/.map(|reference| reference as Rc<RefCell<dyn Runnable>>).map(|reference| reference as Rc<RefCell<dyn Runnable>>);
+        this.pathFindingInfo = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone();
         this.currentPassRunnable = this.FIRST_RUNNABLE.clone();
         this
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
         let this = Some(Rc::new(RefCell::new(Self::new_struct())));
-        jcall!(this).FIRST_RUNNABLE = FirstRunnable::new(this.clone()).map(|reference| reference as Rc<RefCell<dyn Runnable>>);
-        jcall!(this).SECOND_RUNNABLE = SecondRunnable::new(this.clone()).map(|reference| reference as Rc<RefCell<dyn Runnable>>);
-        jcall!(this).END_RUNNABLE = EndRunnable::new(this.clone()).map(|reference| reference as Rc<RefCell<dyn Runnable>>);
+        jcall!(this).FIRST_RUNNABLE = FirstRunnable::new(Option::as_ref(&this).expect("outer object").as_ptr(), this.clone(), this.clone()).map(|reference| reference as Rc<RefCell<dyn Runnable>>).map(|reference| reference as Rc<RefCell<dyn Runnable>>);
+        jcall!(this).SECOND_RUNNABLE = SecondRunnable::new(Option::as_ref(&this).expect("outer object").as_ptr(), this.clone(), this.clone()).map(|reference| reference as Rc<RefCell<dyn Runnable>>).map(|reference| reference as Rc<RefCell<dyn Runnable>>);
+        jcall!(this).END_RUNNABLE = EndRunnable::new(Option::as_ref(&this).expect("outer object").as_ptr(), this.clone(), this.clone()).map(|reference| reference as Rc<RefCell<dyn Runnable>>).map(|reference| reference as Rc<RefCell<dyn Runnable>>);
+        jcall!(this).ALREADY_ENDED_RUNNABLE = MultipassWaypointPathRunnableAnonymous1::new(Option::as_ref(&this).expect("outer object").as_ptr(), this.clone()).map(|reference| reference as Rc<RefCell<dyn Runnable>>).map(|reference| reference as Rc<RefCell<dyn Runnable>>);
         this
     }
     
@@ -131,7 +125,7 @@ impl MultipassWaypointPathRunnable {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).RUN.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             self.setRunning(false);
             }
         }
@@ -142,7 +136,7 @@ impl MultipassWaypointPathRunnable {
         jcall!(self.multipassState).step = 0;
         jcall!(self.multipassState).iteration = 0;
         jcall!(self.multipassState).iteration2 = 0;
-        self.pathFindingInfo = { let java_value = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone(); java_value }.clone();
+        self.pathFindingInfo = { let java_value = (({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })).clone(); java_value }.clone();
     }
     
 
@@ -187,7 +181,7 @@ impl MultipassWaypointPathRunnable {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(self.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).RUN.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             self.setRunning(false);
             self.finish();
             }
@@ -209,7 +203,7 @@ impl MultipassWaypointPathRunnable {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(self.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).RUN.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             self.setRunning(false);
             self.finish();
             }
@@ -228,7 +222,7 @@ impl MultipassWaypointPathRunnable {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(self.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).RUN.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             self.setRunning(false);
             }
         }
@@ -256,23 +250,27 @@ impl crate::org::allbinary::game::layer::WaypointPathRunnableBase::WaypointPathR
 pub struct FirstRunnable {
     pub base: ARunnable,
     pub multipassWaypointPathRunnable: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>,
+    pub jouter: *mut MultipassWaypointPathRunnable,
+    pub jouter_rc: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>,
 }
 
 
 impl FirstRunnable {
         
 
-        pub fn new_struct(mut multipassWaypointPathRunnable: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>) -> Self {
+        pub fn new_struct(jouter: *mut MultipassWaypointPathRunnable, jouter_rc: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>, mut multipassWaypointPathRunnable: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>) -> Self {
             let mut this = Self {
             base: ARunnable::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
             multipassWaypointPathRunnable: None,
             };
             this.multipassWaypointPathRunnable = multipassWaypointPathRunnable.clone();
             this
         }
 
-        pub fn new(mut multipassWaypointPathRunnable: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(multipassWaypointPathRunnable))))
+        pub fn new(jouter: *mut MultipassWaypointPathRunnable, jouter_rc: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>, mut multipassWaypointPathRunnable: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>) -> Option<Rc<RefCell<Self>>> {
+            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), multipassWaypointPathRunnable))))
         }
         
 
@@ -301,23 +299,27 @@ impl crate::Runnable for FirstRunnable {
 pub struct SecondRunnable {
     pub base: ARunnable,
     pub multipassWaypointPathRunnable: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>,
+    pub jouter: *mut MultipassWaypointPathRunnable,
+    pub jouter_rc: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>,
 }
 
 
 impl SecondRunnable {
         
 
-        pub fn new_struct(mut multipassWaypointPathRunnable: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>) -> Self {
+        pub fn new_struct(jouter: *mut MultipassWaypointPathRunnable, jouter_rc: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>, mut multipassWaypointPathRunnable: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>) -> Self {
             let mut this = Self {
             base: ARunnable::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
             multipassWaypointPathRunnable: None,
             };
             this.multipassWaypointPathRunnable = multipassWaypointPathRunnable.clone();
             this
         }
 
-        pub fn new(mut multipassWaypointPathRunnable: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(multipassWaypointPathRunnable))))
+        pub fn new(jouter: *mut MultipassWaypointPathRunnable, jouter_rc: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>, mut multipassWaypointPathRunnable: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>) -> Option<Rc<RefCell<Self>>> {
+            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), multipassWaypointPathRunnable))))
         }
         
 
@@ -345,23 +347,27 @@ impl crate::Runnable for SecondRunnable {
 pub struct EndRunnable {
     pub base: ARunnable,
     pub multipassWaypointPathRunnable: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>,
+    pub jouter: *mut MultipassWaypointPathRunnable,
+    pub jouter_rc: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>,
 }
 
 
 impl EndRunnable {
         
 
-        pub fn new_struct(mut multipassWaypointPathRunnable: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>) -> Self {
+        pub fn new_struct(jouter: *mut MultipassWaypointPathRunnable, jouter_rc: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>, mut multipassWaypointPathRunnable: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>) -> Self {
             let mut this = Self {
             base: ARunnable::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
             multipassWaypointPathRunnable: None,
             };
             this.multipassWaypointPathRunnable = multipassWaypointPathRunnable.clone();
             this
         }
 
-        pub fn new(mut multipassWaypointPathRunnable: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(multipassWaypointPathRunnable))))
+        pub fn new(jouter: *mut MultipassWaypointPathRunnable, jouter_rc: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>, mut multipassWaypointPathRunnable: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>) -> Option<Rc<RefCell<Self>>> {
+            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), multipassWaypointPathRunnable))))
         }
         
 
@@ -382,6 +388,50 @@ impl crate::org::allbinary::thread::ARunnable::ARunnableDyn for EndRunnable {
     fn as_ARunnable_mut(&mut self) -> &mut crate::org::allbinary::thread::ARunnable::ARunnable { &mut self.base }
 }
 impl crate::Runnable for EndRunnable {
+    fn run(&mut self) { Self::run(self) }
+}
+
+
+pub struct MultipassWaypointPathRunnableAnonymous1 {
+    pub base: ARunnable,
+    pub jouter: *mut MultipassWaypointPathRunnable,
+    pub jouter_rc: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>,
+}
+
+
+impl MultipassWaypointPathRunnableAnonymous1 {
+
+    pub fn new_struct(jouter: *mut MultipassWaypointPathRunnable, jouter_rc: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>) -> Self {
+        let mut this = Self {
+            base: ARunnable::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut MultipassWaypointPathRunnable, jouter_rc: Option<Rc<RefCell<MultipassWaypointPathRunnable>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn run(&mut self) {
+            panic!("{:?}", format!("{}: {:?}", "RuntimeException", ()));
+        }
+}
+impl std::ops::Deref for MultipassWaypointPathRunnableAnonymous1 {
+    type Target = ARunnable;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for MultipassWaypointPathRunnableAnonymous1 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+impl crate::org::allbinary::thread::ARunnable::ARunnableDyn for MultipassWaypointPathRunnableAnonymous1 {
+    fn as_ARunnable(&self) -> &crate::org::allbinary::thread::ARunnable::ARunnable { &self.base }
+    fn as_ARunnable_mut(&mut self) -> &mut crate::org::allbinary::thread::ARunnable::ARunnable { &mut self.base }
+}
+impl crate::Runnable for MultipassWaypointPathRunnableAnonymous1 {
     fn run(&mut self) { Self::run(self) }
 }
 

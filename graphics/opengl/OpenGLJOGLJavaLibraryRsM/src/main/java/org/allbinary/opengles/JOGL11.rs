@@ -12,18 +12,18 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.opengles
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
 use crate::com::jogamp::opengl::GL::GL;
 use crate::com::jogamp::opengl::GL2::GL2;
+use crate::java::nio::Buffer::Buffer;
+use crate::java::nio::FloatBuffer::FloatBuffer;
+use crate::java::nio::IntBuffer::IntBuffer;
+use crate::javax::microedition::khronos::opengles::GL11::GL11;
 use super::JOGL10::JOGL10;
-use super::GL11::GL11;
-use super::Buffer::Buffer;
-use super::FloatBuffer::FloatBuffer;
-use super::IntBuffer::IntBuffer;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -39,22 +39,24 @@ pub struct JOGL11 {
 }
 
 // impl GL11 for JOGL11 with the methods of the trait
+impl GL for JOGL11 {
+}
 
 impl JOGL11 {
     
 
-    pub fn new_struct1(mut gl: Option<Rc<RefCell<GL>>>) -> Self {
+    pub fn new_struct1(mut gl: Option<Rc<RefCell<dyn GL>>>) -> Self {
         let mut this = Self::new_struct2(gl.clone(), (gl).clone() /* as GL2 */);
         // this(...) is in the struct literal above
         this
     }
 
-    pub fn new1(mut gl: Option<Rc<RefCell<GL>>>) -> Option<Rc<RefCell<Self>>> {
+    pub fn new1(mut gl: Option<Rc<RefCell<dyn GL>>>) -> Option<Rc<RefCell<Self>>> {
         Some(Rc::new(RefCell::new(Self::new_struct1(gl))))
     }
     
 
-    pub fn new_struct2(mut gl: Option<Rc<RefCell<GL>>>, mut gl2: Option<Rc<RefCell<GL2>>>) -> Self {
+    pub fn new_struct2(mut gl: Option<Rc<RefCell<dyn GL>>>, mut gl2: Option<Rc<RefCell<GL2>>>) -> Self {
         let mut this = Self {
             base: JOGL10::new_struct(gl.clone(), gl2.clone()),
             gl11: None,
@@ -64,7 +66,7 @@ impl JOGL11 {
         this
     }
 
-    pub fn new2(mut gl: Option<Rc<RefCell<GL>>>, mut gl2: Option<Rc<RefCell<GL2>>>) -> Option<Rc<RefCell<Self>>> {
+    pub fn new2(mut gl: Option<Rc<RefCell<dyn GL>>>, mut gl2: Option<Rc<RefCell<GL2>>>) -> Option<Rc<RefCell<Self>>> {
         Some(Rc::new(RefCell::new(Self::new_struct2(gl, gl2))))
     }
     
@@ -74,12 +76,12 @@ impl JOGL11 {
     }
     
 
-    pub fn glBufferData(&mut self, mut target: i32, mut size: i32, mut data: Option<Rc<RefCell<Buffer>>>, mut usage: i32) {
+    pub fn glBufferData(&mut self, mut target: i32, mut size: i32, mut data: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>, mut usage: i32) {
         jcall!(self.gl11).glBufferData(target.clone(), size.clone(), data.clone(), usage.clone());
     }
     
 
-    pub fn glBufferSubData(&mut self, mut target: i32, mut offset: i32, mut size: i32, mut data: Option<Rc<RefCell<Buffer>>>) {
+    pub fn glBufferSubData(&mut self, mut target: i32, mut offset: i32, mut size: i32, mut data: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>) {
         jcall!(self.gl11).glBufferSubData(target.clone(), offset.clone(), size.clone(), data.clone());
     }
     

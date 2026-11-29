@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -55,7 +55,7 @@ impl AdvancedRTSProperties {
     
 
     pub fn createProperties() -> Option<Rc<RefCell<AdvancedRTSProperties>>> {
-        return AdvancedRTSProperties::new(ShakeAnimationListenerFactory::getInstance(), AllBinaryVibration::getInstance(), ((jcall!({ let java_field = jcall!(GameConfigurationCentral::getInstance()).VIBRATION.clone(); java_field }).getValue()).unwrap() as i32) * 100, WaypointBehaviorBase::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::WaypointBehaviorBase::WaypointBehaviorBaseDyn>>).map(|_java_reference| -> Rc<RefCell<dyn TickableInterface>> { panic!("ClassCastException: the Rust trait of WaypointBehaviorBase does not have TickableInterface as a base trait") }));
+        return AdvancedRTSProperties::new(ShakeAnimationListenerFactory::getInstance(), AllBinaryVibration::getInstance(), ((jcall!(({ let java_field = jcall!(GameConfigurationCentral::getInstance()).VIBRATION.clone(); java_field })).getValue()).unwrap() as i32) * 100, WaypointBehaviorBase::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::WaypointBehaviorBase::WaypointBehaviorBaseDyn>>).map(|_java_reference| -> Rc<RefCell<dyn TickableInterface>> { panic!("ClassCastException: the Rust trait of WaypointBehaviorBase does not have TickableInterface as a base trait") }));
     }
     
 

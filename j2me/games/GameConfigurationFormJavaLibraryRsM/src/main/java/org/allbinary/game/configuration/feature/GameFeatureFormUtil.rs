@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.configuration.feature
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -20,10 +20,10 @@ use super::*;
 use crate::javax::microedition::lcdui::ChoiceGroup::ChoiceGroup;
 use crate::javax::microedition::lcdui::Item::Item;
 use crate::javax::microedition::lcdui::NullImage::NullImage;
+use crate::org::allbinary::MIDPUtil::MIDPUtil;
 use crate::org::allbinary::game::configuration::GameConfigurationGauge::GameConfigurationGauge;
 use crate::org::allbinary::game::configuration::GameConfigurationUtil::GameConfigurationUtil;
 use crate::org::allbinary::graphics::displayable::screen::CommandForm::CommandForm;
-use crate::org::allbinary::logic::MEUtil::MEUtil;
 use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::allbinary::logic::string::StringMaker::StringMaker;
 use crate::org::allbinary::logic::string::StringUtil::StringUtil;
@@ -43,7 +43,7 @@ macro_rules! jcall {
 
 pub struct GameFeatureFormUtil {
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
-    pub meUtil: Option<Rc<RefCell<MEUtil>>>,
+    pub meUtil: Option<Rc<RefCell<MIDPUtil>>>,
 }
 
 pub static GameFeatureFormUtil_instance: crate::JavaStatic<Option<Rc<RefCell<GameFeatureFormUtil>>>> = crate::JavaStatic::new(|| GameFeatureFormUtil::new());
@@ -60,7 +60,7 @@ impl GameFeatureFormUtil {
             meUtil: None,
         };
         this.logUtil = LogUtil::getInstance();
-        this.meUtil = MEUtil::getInstance();
+        this.meUtil = MIDPUtil::getInstance();
         this
     }
 
@@ -106,7 +106,7 @@ impl GameFeatureFormUtil {
             name = { let java_object = (objectArray[(index) as usize]).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
             jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
             { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).append(ADDING_CHOICE_GROUP.clone()).append(name.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ADD_CHOICE_GROUP.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-            { let java_receiver = self.meUtil.clone(); let java_arguments = (form.clone(), self.getChoiceGroup(hashtable.clone(), name.clone(), option.clone()).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Item::ItemDyn>>),); jcall!(java_receiver).appendItem(java_arguments.0, java_arguments.1); };
+            { let java_receiver = self.meUtil.clone(); let java_arguments = (form.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Form::FormDyn>>), self.getChoiceGroup(hashtable.clone(), name.clone(), option.clone()).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Item::ItemDyn>>),); jcall!(java_receiver).appendItem(java_arguments.0, java_arguments.1); };
         }
     }
     
@@ -119,7 +119,7 @@ impl GameFeatureFormUtil {
             if (item).is_some() /* instanceof GameConfigurationGauge */ {
                 jcall!(GameConfigurationUtil::getInstance()).setDefault((item).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<GameConfigurationGauge>() }, "ClassCastException: not a GameConfigurationGauge"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<GameConfigurationGauge>) } }));
             } else if (item).is_some() /* instanceof ChoiceGroup */ {
-                jcall!(GameFeatureUtil::GameFeatureUtil::getInstance()).setDefault((|| -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::ChoiceGroup::ChoiceGroupDyn>>> { panic!("ClassCastException: a Rust dyn Item cannot be cast to ChoiceGroup") })());
+                jcall!(GameFeatureUtil::GameFeatureUtil::getInstance()).setDefault((|| -> _ { panic!("ClassCastException: a Rust dyn Item cannot be cast to ChoiceGroup") })());
             }
         }
     }

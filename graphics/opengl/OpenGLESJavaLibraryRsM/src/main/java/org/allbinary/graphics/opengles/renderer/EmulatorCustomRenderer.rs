@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.opengles.renderer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -65,13 +65,13 @@ impl EmulatorCustomRenderer {
     
 
     pub fn onSurfaceCreated(&mut self, mut gl: Option<Rc<RefCell<dyn GL10>>>, mut eglConfig: Option<Rc<RefCell<EGLConfig>>>) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.renderStrings).ON_SURFACE_CREATED.clone(); java_field }.clone());
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.renderStrings).ON_SURFACE_CREATED.clone(); java_field }).clone());
         let mut initEmulatorFactory: Option<Rc<RefCell<InitEmulatorFactory>>> = InitEmulatorFactory::getInstance();
         if !jcall!(initEmulatorFactory).isInitEmulator() {
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 let mut WAIT_FOR_EMULATOR: String = String::from("Waiting on Emulator Initialization");
                 while !jcall!(initEmulatorFactory).isInitEmulator() {
-                    PreLogUtil::put(WAIT_FOR_EMULATOR.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.renderStrings).ON_SURFACE_CREATED.clone(); java_field }.clone());
+                    PreLogUtil::put(WAIT_FOR_EMULATOR.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.renderStrings).ON_SURFACE_CREATED.clone(); java_field }).clone());
                     std::thread::sleep(std::time::Duration::from_millis((180) as u64));
                 }
             })) {
@@ -79,7 +79,7 @@ impl EmulatorCustomRenderer {
                 Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.renderStrings).ON_SURFACE_CREATED.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.renderStrings).ON_SURFACE_CREATED.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
                 }
             }
         }

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.j2me.workarea
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -32,6 +32,15 @@ use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::org::allbinary::util::BasicArrayList::BasicArrayList;
 use crate::org::allbinary::util::BasicArrayListD::BasicArrayListD;
+// use crate::java::awt::GridLayout::GridLayout;
+// use crate::java::awt::event::MouseAdapter::MouseAdapter;
+// use crate::java::awt::event::MouseEvent::MouseEvent;
+// use crate::javax::swing::JMenuItem::JMenuItem;
+// use crate::javax::swing::JPanel::JPanel;
+// use crate::javax::swing::JPopupMenu::JPopupMenu;
+// use crate::javax::swing::JScrollPane::JScrollPane;
+// use crate::javax::swing::event::PopupMenuEvent::PopupMenuEvent;
+// use crate::javax::swing::event::PopupMenuListener::PopupMenuListener;
 use crate::java::lang::Exception::*;
 
 // Borrows the object of a Java reference
@@ -97,13 +106,7 @@ impl WorkAreaJTreeJPanel {
 
     pub fn updateTree(&mut self) {
         self.workAreaJTree = JTree::new(self.rootTreeNode.clone());
-        { let java_receiver = self.workAreaJTree.clone(); let java_arguments = (MouseAdapter::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
-                self.workAreaJTreeMousePressed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addMouseListener(java_arguments.0); };
+        jcall!(self.workAreaJTree).addMouseListener(WorkAreaJTreeJPanelAnonymous6::new(self as *const Self as *mut Self, None));
         jcall!(self.workAreaPropertiesJPanel).removeAll();
         jcall!(self.workAreaPropertiesJPanel).add(self.workAreaJTree.clone());
     }
@@ -113,7 +116,7 @@ impl WorkAreaJTreeJPanel {
         let mut basicArrayList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         if !treePathArray.is_empty() {
             for index in (0..(treePathArray.len() as i32)) {
-                jcall!(basicArrayList).add(crate::java_into_object(self.getNode(treePathArray[(index) as usize].clone())));
+                jcall!(basicArrayList).add(crate::java_into_object(self.getNode_TreePath(treePathArray[(index) as usize].clone())));
             }
         }
         return basicArrayList.clone();
@@ -240,57 +243,18 @@ impl WorkAreaJTreeJPanel {
         self.rotateJMenuItem = JMenuItem::new();
         self.itemJScrollPane1 = JScrollPane::new();
         self.workAreaPropertiesJPanel = JPanel::new();
-        jcall!(self.itemJPopupMenu).addPopupMenuListener(PopupMenuListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn popupMenuCanceled(&mut self, mut evt: Option<Rc<RefCell<PopupMenuEvent>>>) {
-            }
-            
-
-            pub fn popupMenuWillBecomeInvisible(&mut self, mut evt: Option<Rc<RefCell<PopupMenuEvent>>>) {
-                self.itemJPopupMenuPopupMenuWillBecomeInvisible(evt.clone());
-            }
-            
-
-            pub fn popupMenuWillBecomeVisible(&mut self, mut evt: Option<Rc<RefCell<PopupMenuEvent>>>) {
-                self.itemJPopupMenuPopupMenuWillBecomeVisible(evt.clone());
-            }
-*/);
+        jcall!(self.itemJPopupMenu).addPopupMenuListener(WorkAreaJTreeJPanelAnonymous5::new(self as *const Self as *mut Self, None));
         jcall!(self.deleteJMenuItem).setText(String::from("Delete"));
-        { let java_receiver = self.deleteJMenuItem.clone(); let java_arguments = (MouseAdapter::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
-                self.deleteJMenuItemMousePressed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addMouseListener(java_arguments.0); };
+        jcall!(self.deleteJMenuItem).addMouseListener(WorkAreaJTreeJPanelAnonymous4::new(self as *const Self as *mut Self, None));
         jcall!(self.itemJPopupMenu).add(self.deleteJMenuItem.clone());
         jcall!(self.copyJMenuItem).setText(String::from("Copy"));
-        { let java_receiver = self.copyJMenuItem.clone(); let java_arguments = (MouseAdapter::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
-                self.copyJMenuItemMousePressed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addMouseListener(java_arguments.0); };
+        jcall!(self.copyJMenuItem).addMouseListener(WorkAreaJTreeJPanelAnonymous3::new(self as *const Self as *mut Self, None));
         jcall!(self.itemJPopupMenu).add(self.copyJMenuItem.clone());
         jcall!(self.rotateJMenuItem).setText(String::from("Rotate 45*"));
-        { let java_receiver = self.rotateJMenuItem.clone(); let java_arguments = (MouseAdapter::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
-                self.rotateJMenuItemMousePressed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addMouseListener(java_arguments.0); };
+        jcall!(self.rotateJMenuItem).addMouseListener(WorkAreaJTreeJPanelAnonymous2::new(self as *const Self as *mut Self, None));
         jcall!(self.itemJPopupMenu).add(self.rotateJMenuItem.clone());
         self.setLayout(GridLayout::new(1, 1));
-        { let java_receiver = self.workAreaPropertiesJPanel.clone(); let java_arguments = (MouseAdapter::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
-                self.workAreaPropertiesJPanelMousePressed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addMouseListener(java_arguments.0); };
+        jcall!(self.workAreaPropertiesJPanel).addMouseListener(WorkAreaJTreeJPanelAnonymous1::new(self as *const Self as *mut Self, None));
         jcall!(self.workAreaPropertiesJPanel).setLayout(GridLayout::new(1, 0));
         jcall!(self.itemJScrollPane1).setViewportView(self.workAreaPropertiesJPanel.clone());
         { let java_arguments = (self.itemJScrollPane1.clone(),); self.add(java_arguments.0) };
@@ -300,7 +264,7 @@ impl WorkAreaJTreeJPanel {
     pub fn rotateJMenuItemMousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut treePath: Option<Rc<RefCell<TreePath>>> = jcall!(self.workAreaJTree).getSelectionPath();
-            self.rotate(treePath.clone(), 45);
+            self.rotate(treePath.clone(), 45.0);
             self.updateTree();
             self.expand();
             self.repaint();
@@ -309,7 +273,7 @@ impl WorkAreaJTreeJPanel {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("rotateJMenuItemMousePressed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("rotateJMenuItemMousePressed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -320,7 +284,7 @@ impl WorkAreaJTreeJPanel {
             let mut selectedTreePathArray: Vec<Option<Rc<RefCell<TreePath>>>> = jcall!(self.workAreaJTree).getSelectionPaths();
             let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = self.getNode(selectedTreePathArray.clone());
             if jcall!(list).size() > 0 {
-                if match (&(jcall!(evt).getModifiers() & { let java_field = jcall!(evt).BUTTON3_MASK.clone(); java_field }), &{ let java_field = jcall!(evt).BUTTON3_MASK.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+                if match (&(jcall!(evt).getModifiers() & ({ let java_field = jcall!(evt).BUTTON3_MASK.clone(); java_field })), &({ let java_field = jcall!(evt).BUTTON3_MASK.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                     for index in (0..(selectedTreePathArray.len() as i32)) {
                         let mut defaultMutableTreeNode: Option<Rc<RefCell<DefaultMutableTreeNode>>> = (jcall!(list).get(index.clone())).clone() /* as DefaultMutableTreeNode */;
                         if (jcall!(defaultMutableTreeNode).getUserObject()).is_some() /* instanceof CanvasTreeLabel */ {
@@ -330,7 +294,7 @@ impl WorkAreaJTreeJPanel {
                         }
                     }
                 }
-                if match (&(jcall!(evt).getModifiers() & { let java_field = jcall!(evt).BUTTON1_MASK.clone(); java_field }), &{ let java_field = jcall!(evt).BUTTON1_MASK.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+                if match (&(jcall!(evt).getModifiers() & ({ let java_field = jcall!(evt).BUTTON1_MASK.clone(); java_field })), &({ let java_field = jcall!(evt).BUTTON1_MASK.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                     self.deselectAll();
                     for index in (0..(selectedTreePathArray.len() as i32)) {
                         let mut defaultMutableTreeNode: Option<Rc<RefCell<DefaultMutableTreeNode>>> = (jcall!(list).get(index.clone())).clone() /* as DefaultMutableTreeNode */;
@@ -347,7 +311,7 @@ impl WorkAreaJTreeJPanel {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("workAreaJTreeMousePressed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("workAreaJTreeMousePressed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -369,7 +333,7 @@ impl WorkAreaJTreeJPanel {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("copyJMenuItemMousePressed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("copyJMenuItemMousePressed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -390,7 +354,7 @@ impl WorkAreaJTreeJPanel {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("deleteJMenuItemMousePressed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("deleteJMenuItemMousePressed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -404,6 +368,237 @@ impl std::ops::Deref for WorkAreaJTreeJPanel {
     fn deref(&self) -> &Self::Target { &self.base }
 }
 impl std::ops::DerefMut for WorkAreaJTreeJPanel {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct WorkAreaJTreeJPanelAnonymous1 {
+    pub base: MouseAdapter,
+    pub jouter: *mut WorkAreaJTreeJPanel,
+    pub jouter_rc: Option<Rc<RefCell<WorkAreaJTreeJPanel>>>,
+}
+
+
+impl WorkAreaJTreeJPanelAnonymous1 {
+
+    pub fn new_struct(jouter: *mut WorkAreaJTreeJPanel, jouter_rc: Option<Rc<RefCell<WorkAreaJTreeJPanel>>>) -> Self {
+        let mut this = Self {
+            base: MouseAdapter::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut WorkAreaJTreeJPanel, jouter_rc: Option<Rc<RefCell<WorkAreaJTreeJPanel>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
+            (unsafe { &mut *self.jouter }).workAreaPropertiesJPanelMousePressed(evt.clone());
+        }
+}
+impl std::ops::Deref for WorkAreaJTreeJPanelAnonymous1 {
+    type Target = MouseAdapter;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for WorkAreaJTreeJPanelAnonymous1 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct WorkAreaJTreeJPanelAnonymous2 {
+    pub base: MouseAdapter,
+    pub jouter: *mut WorkAreaJTreeJPanel,
+    pub jouter_rc: Option<Rc<RefCell<WorkAreaJTreeJPanel>>>,
+}
+
+
+impl WorkAreaJTreeJPanelAnonymous2 {
+
+    pub fn new_struct(jouter: *mut WorkAreaJTreeJPanel, jouter_rc: Option<Rc<RefCell<WorkAreaJTreeJPanel>>>) -> Self {
+        let mut this = Self {
+            base: MouseAdapter::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut WorkAreaJTreeJPanel, jouter_rc: Option<Rc<RefCell<WorkAreaJTreeJPanel>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
+            (unsafe { &mut *self.jouter }).rotateJMenuItemMousePressed(evt.clone());
+        }
+}
+impl std::ops::Deref for WorkAreaJTreeJPanelAnonymous2 {
+    type Target = MouseAdapter;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for WorkAreaJTreeJPanelAnonymous2 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct WorkAreaJTreeJPanelAnonymous3 {
+    pub base: MouseAdapter,
+    pub jouter: *mut WorkAreaJTreeJPanel,
+    pub jouter_rc: Option<Rc<RefCell<WorkAreaJTreeJPanel>>>,
+}
+
+
+impl WorkAreaJTreeJPanelAnonymous3 {
+
+    pub fn new_struct(jouter: *mut WorkAreaJTreeJPanel, jouter_rc: Option<Rc<RefCell<WorkAreaJTreeJPanel>>>) -> Self {
+        let mut this = Self {
+            base: MouseAdapter::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut WorkAreaJTreeJPanel, jouter_rc: Option<Rc<RefCell<WorkAreaJTreeJPanel>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
+            (unsafe { &mut *self.jouter }).copyJMenuItemMousePressed(evt.clone());
+        }
+}
+impl std::ops::Deref for WorkAreaJTreeJPanelAnonymous3 {
+    type Target = MouseAdapter;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for WorkAreaJTreeJPanelAnonymous3 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct WorkAreaJTreeJPanelAnonymous4 {
+    pub base: MouseAdapter,
+    pub jouter: *mut WorkAreaJTreeJPanel,
+    pub jouter_rc: Option<Rc<RefCell<WorkAreaJTreeJPanel>>>,
+}
+
+
+impl WorkAreaJTreeJPanelAnonymous4 {
+
+    pub fn new_struct(jouter: *mut WorkAreaJTreeJPanel, jouter_rc: Option<Rc<RefCell<WorkAreaJTreeJPanel>>>) -> Self {
+        let mut this = Self {
+            base: MouseAdapter::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut WorkAreaJTreeJPanel, jouter_rc: Option<Rc<RefCell<WorkAreaJTreeJPanel>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
+            (unsafe { &mut *self.jouter }).deleteJMenuItemMousePressed(evt.clone());
+        }
+}
+impl std::ops::Deref for WorkAreaJTreeJPanelAnonymous4 {
+    type Target = MouseAdapter;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for WorkAreaJTreeJPanelAnonymous4 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct WorkAreaJTreeJPanelAnonymous5 {
+    pub base: PopupMenuListener,
+    pub jouter: *mut WorkAreaJTreeJPanel,
+    pub jouter_rc: Option<Rc<RefCell<WorkAreaJTreeJPanel>>>,
+}
+
+
+impl WorkAreaJTreeJPanelAnonymous5 {
+
+    pub fn new_struct(jouter: *mut WorkAreaJTreeJPanel, jouter_rc: Option<Rc<RefCell<WorkAreaJTreeJPanel>>>) -> Self {
+        let mut this = Self {
+            base: PopupMenuListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut WorkAreaJTreeJPanel, jouter_rc: Option<Rc<RefCell<WorkAreaJTreeJPanel>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn popupMenuCanceled(&mut self, mut evt: Option<Rc<RefCell<PopupMenuEvent>>>) {
+        }
+        
+
+        pub fn popupMenuWillBecomeInvisible(&mut self, mut evt: Option<Rc<RefCell<PopupMenuEvent>>>) {
+            (unsafe { &mut *self.jouter }).itemJPopupMenuPopupMenuWillBecomeInvisible(evt.clone());
+        }
+        
+
+        pub fn popupMenuWillBecomeVisible(&mut self, mut evt: Option<Rc<RefCell<PopupMenuEvent>>>) {
+            (unsafe { &mut *self.jouter }).itemJPopupMenuPopupMenuWillBecomeVisible(evt.clone());
+        }
+}
+impl std::ops::Deref for WorkAreaJTreeJPanelAnonymous5 {
+    type Target = PopupMenuListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for WorkAreaJTreeJPanelAnonymous5 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct WorkAreaJTreeJPanelAnonymous6 {
+    pub base: MouseAdapter,
+    pub jouter: *mut WorkAreaJTreeJPanel,
+    pub jouter_rc: Option<Rc<RefCell<WorkAreaJTreeJPanel>>>,
+}
+
+
+impl WorkAreaJTreeJPanelAnonymous6 {
+
+    pub fn new_struct(jouter: *mut WorkAreaJTreeJPanel, jouter_rc: Option<Rc<RefCell<WorkAreaJTreeJPanel>>>) -> Self {
+        let mut this = Self {
+            base: MouseAdapter::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut WorkAreaJTreeJPanel, jouter_rc: Option<Rc<RefCell<WorkAreaJTreeJPanel>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn mousePressed(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
+            (unsafe { &mut *self.jouter }).workAreaJTreeMousePressed(evt.clone());
+        }
+}
+impl std::ops::Deref for WorkAreaJTreeJPanelAnonymous6 {
+    type Target = MouseAdapter;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for WorkAreaJTreeJPanelAnonymous6 {
     fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
 }
 

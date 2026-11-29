@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.animation
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -41,10 +41,31 @@ pub struct VectorAnimation {
     pub circularIndexUtil: Option<Rc<RefCell<CircularIndexUtil>>>,
 }
 
-// impl VectorAnimationInterface for VectorAnimation with the methods of the trait
+impl VectorAnimationInterface for VectorAnimation {
+    fn getPoints(&mut self, mut frame: i32) -> Vec<Vec<i32>> { Self::getPoints(self, frame) }
+}
 impl crate::org::allbinary::animation::AnimationInterface::AnimationInterface for VectorAnimation {
     fn nextFrame(&mut self) { Self::nextFrame(self) }
     fn paintThreedXYZ(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, p2: i32, p3: i32, p4: i32) { crate::org::allbinary::animation::Animation::Animation::paintThreedXYZ(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self), p1, p2, p3, p4) }
+}
+impl crate::org::allbinary::animation::IndexedAnimationInterface::IndexedAnimationInterface for VectorAnimation {
+    fn reset(&mut self) { crate::org::allbinary::animation::IndexedAnimation::IndexedAnimation::reset(crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::as_IndexedAnimation_mut(self)) }
+    fn setFrame(&mut self, mut index: i32) { Self::setFrame(self, index) }
+    fn getFrame(&mut self) -> i32 { Self::getFrame(self) }
+}
+impl crate::org::allbinary::animation::SequenceInterface::SequenceInterface for VectorAnimation {
+    fn setSequence(&mut self, mut sequence: Vec<i32>) { Self::setSequence(self, sequence) }
+    fn getSequence(&mut self) -> Vec<i32> { Self::getSequence(self) }
+}
+impl crate::org::allbinary::animation::SequentialAnimationInterface::SequentialAnimationInterface for VectorAnimation {
+    fn getSize(&mut self) -> i32 { Self::getSize(self) }
+    fn previousFrame(&mut self) { Self::previousFrame(self) }
+}
+impl crate::org::allbinary::graphics::color::BasicColorCompositeSetterInterface::BasicColorCompositeSetterInterface for VectorAnimation {
+    fn setBasicColorP(&mut self, mut basicColor: Option<Rc<RefCell<BasicColor>>>) { Self::setBasicColorP(self, basicColor) }
+}
+impl crate::org::allbinary::graphics::color::ColorCompositeInterface::ColorCompositeInterface for VectorAnimation {
+    fn getBasicColorP(&mut self) -> Option<Rc<RefCell<BasicColor>>> { Self::getBasicColorP(self) }
 }
 impl crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface for VectorAnimation {
     fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) { Self::paintXY(self, graphics, x, y) }
@@ -70,7 +91,7 @@ impl VectorAnimation {
             currentPoints: Vec::new(),
             circularIndexUtil: None,
         };
-        this.currentPoints = { let java_field = jcall!(NullUtil::getInstance()).NULL_INT_ARRAY_ARRAY_ARRAY.clone(); java_field }.clone();
+        this.currentPoints = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_INT_ARRAY_ARRAY_ARRAY.clone(); java_field }).clone();
         this.circularIndexUtil = CircularIndexUtil::createInstance(0);
         // super(...) is in the struct literal above
         this.setPoints(currentPoints.clone());
@@ -85,7 +106,7 @@ impl VectorAnimation {
 
     pub fn setBasicColorP(&mut self, mut basicColor: Option<Rc<RefCell<BasicColor>>>) {
         let mut changed: bool = false;
-        if self.getBasicColorP().is_none() || { let java_value = jcall!(self.getBasicColorP()).intValue(); java_value } != { let java_value = jcall!(basicColor).intValue(); java_value } {
+        if self.getBasicColorP().is_none() || ({ let java_value = jcall!(self.getBasicColorP()).intValue(); java_value }) != ({ let java_value = jcall!(basicColor).intValue(); java_value }) {
             changed = true;
         }
         { let java_arguments = (basicColor.clone(),); self.base.setBasicColorP(java_arguments.0) };
@@ -97,7 +118,7 @@ impl VectorAnimation {
 
     pub fn changeBasicColor(&mut self, mut basicColor: Option<Rc<RefCell<BasicColor>>>) {
         let mut changed: bool = false;
-        if self.getChangeBasicColor().is_none() || { let java_value = jcall!(self.getChangeBasicColor()).intValue(); java_value } != { let java_value = jcall!(basicColor).intValue(); java_value } {
+        if self.getChangeBasicColor().is_none() || ({ let java_value = jcall!(self.getChangeBasicColor()).intValue(); java_value }) != ({ let java_value = jcall!(basicColor).intValue(); java_value }) {
             changed = true;
         }
         { let java_arguments = (basicColor.clone(),); self.base.changeBasicColor(java_arguments.0) };
@@ -186,7 +207,7 @@ impl VectorAnimation {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("paintVectors"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("paintVectors"), crate::java_into_object(e.clone()));
             }
         }
     }

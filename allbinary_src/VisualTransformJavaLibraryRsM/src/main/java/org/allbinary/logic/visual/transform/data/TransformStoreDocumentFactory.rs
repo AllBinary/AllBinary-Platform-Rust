@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.transform.data
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -55,14 +55,14 @@ impl TransformStoreDocumentFactory {
 
     // throws Exception
     pub fn getInstance2(mut pageContext: Option<Rc<RefCell<PageContext>>>, mut weblisketSession: Option<Rc<RefCell<WeblisketSession>>>) -> Option<Rc<RefCell<dyn TransformDocumentInterface>>> {
-        return (TransformStoreDocument::new2(pageContext.clone(), weblisketSession.clone())).clone() /* as TransformDocumentInterface */;
+        return (TransformStoreDocument::new2(pageContext.clone(), weblisketSession.clone())).clone().map(|reference| reference as Rc<RefCell<dyn TransformDocumentInterface>>);
     }
     
 
     // throws Exception
     // Java overloaded method: Rust needs a different name
     pub fn getInstance(mut searchRequest: Option<Rc<RefCell<SearchRequest>>>) -> Option<Rc<RefCell<dyn TransformDocumentInterface>>> {
-        return (TransformStoreDocument::new1(searchRequest.clone())).clone() /* as TransformDocumentInterface */;
+        return (TransformStoreDocument::new1(searchRequest.clone())).clone().map(|reference| reference as Rc<RefCell<dyn TransformDocumentInterface>>);
     }
 }
 

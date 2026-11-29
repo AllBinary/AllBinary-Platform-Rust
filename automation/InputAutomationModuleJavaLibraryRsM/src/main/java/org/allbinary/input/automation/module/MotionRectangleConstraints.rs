@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -81,7 +81,7 @@ impl MotionRectangleConstraints {
     
 
     pub fn isTooSmall(&mut self, mut rectangle: Option<Rc<RefCell<Rectangle>>>) -> bool {
-        if { let java_field = jcall!(rectangle).width.clone(); java_field } < { let java_field = jcall!(self.getMinDimension()).width.clone(); java_field } || { let java_field = jcall!(rectangle).height.clone(); java_field } < { let java_field = jcall!(self.getMinDimension()).height.clone(); java_field } {
+        if ({ let java_field = jcall!(rectangle).width.clone(); java_field }) < ({ let java_field = jcall!(self.getMinDimension()).width.clone(); java_field }) || ({ let java_field = jcall!(rectangle).height.clone(); java_field }) < ({ let java_field = jcall!(self.getMinDimension()).height.clone(); java_field }) {
             return true;
         } else {
             return false;
@@ -90,7 +90,7 @@ impl MotionRectangleConstraints {
     
 
     pub fn isAreaTooSmall(&mut self, mut rectangle: Option<Rc<RefCell<Rectangle>>>) -> bool {
-        if { let java_field = jcall!(rectangle).width.clone(); java_field } * { let java_field = jcall!(rectangle).height.clone(); java_field } < self.getMinArea() {
+        if ({ let java_field = jcall!(rectangle).width.clone(); java_field }) * ({ let java_field = jcall!(rectangle).height.clone(); java_field }) < self.getMinArea() {
             return true;
         } else {
             return false;
@@ -99,7 +99,7 @@ impl MotionRectangleConstraints {
     
 
     pub fn isTooBig(&mut self, mut rectangle: Option<Rc<RefCell<Rectangle>>>) -> bool {
-        if { let java_field = jcall!(rectangle).width.clone(); java_field } > { let java_field = jcall!(self.getMaxDimension()).width.clone(); java_field } || { let java_field = jcall!(rectangle).height.clone(); java_field } > { let java_field = jcall!(self.getMaxDimension()).height.clone(); java_field } {
+        if ({ let java_field = jcall!(rectangle).width.clone(); java_field }) > ({ let java_field = jcall!(self.getMaxDimension()).width.clone(); java_field }) || ({ let java_field = jcall!(rectangle).height.clone(); java_field }) > ({ let java_field = jcall!(self.getMaxDimension()).height.clone(); java_field }) {
             return true;
         } else {
             return false;

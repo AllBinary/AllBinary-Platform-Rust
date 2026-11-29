@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.commerce.inventory.order
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -65,7 +65,7 @@ impl OrderProcessorUtil {
         let mut orderItems: Option<Rc<RefCell<OrderItemsEntity>>> = OrderItemsEntity::new();
         let mut orderHistory: Option<Rc<RefCell<OrderHistoryEntity>>> = OrderHistoryEntity::new();
         jcall!(order).setId(jcall!(OrderIdGenerator::new()).getNext());
-        jcall!(orderItems).insert(userName.clone(), order.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::business::user::commerce::inventory::order::OrderInterface::OrderInterface>>));
+        jcall!(orderItems).insert2(userName.clone(), order.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::business::user::commerce::inventory::order::OrderInterface::OrderInterface>>));
         jcall!(orderHistory).insert2(userName.clone(), order.clone());
         return self.ORDER_PROCESSED.clone();
     }

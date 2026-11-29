@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.data.tree.dom
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -32,6 +32,8 @@ use crate::org::allbinary::logic::string::StringMaker::StringMaker;
 use crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpStoreInterface::TransformInfoHttpStoreInterface;
 use crate::org::allbinary::logic::visual::transform::info::TransformInfoInterface::TransformInfoInterface;
 use crate::org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData::TransformInfoTemplateData;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::URIResolverStrings::URIResolverStrings;
 use super::BasicUriResolver::BasicUriResolver;
@@ -78,25 +80,25 @@ impl StoreUriResolver {
     pub fn resolve(&mut self, mut href: String, mut base: String) -> Option<Rc<RefCell<Source>>> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-            let mut transformInfoHttpStoreInterface: Option<Rc<RefCell<dyn TransformInfoHttpStoreInterface>>> = (|| -> Option<Rc<RefCell<dyn TransformInfoHttpStoreInterface>>> { panic!("ClassCastException: a Rust dyn TransformInfoInterface cannot be cast to TransformInfoHttpStoreInterface") })();
-            jcall!(stringBuffer).append(URLGLOBALS::getMainPath()).append({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).XSLPATH.clone(); java_field }.clone()).append(jcall!(transformInfoHttpStoreInterface).getStoreName()).append({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone()).append(href.clone());
-            let mut fileAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = (AbFilePath::new(jcall!(stringBuffer).toString())).clone() /* as AbPath */;
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).XMLLOGGING.clone(); java_field }.clone()) {
+            let mut transformInfoHttpStoreInterface: Option<Rc<RefCell<dyn TransformInfoHttpStoreInterface>>> = panic!("ClassCastException: a Rust dyn TransformInfoInterface cannot be cast to TransformInfoHttpStoreInterface");
+            jcall!(stringBuffer).append(URLGLOBALS::getMainPath()).append(({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).XSLPATH.clone(); java_field }).clone()).append(jcall!(transformInfoHttpStoreInterface).getStoreName()).append(({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone()).append(href.clone());
+            let mut fileAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = (AbFilePath::new(jcall!(stringBuffer).toString())).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).XMLLOGGING.clone(); java_field }).clone())) {
                 jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
-                jcall!(stringBuffer).append({ let java_field = jcall!(self.uriResolverStrings).ATTEMPT.clone(); java_field }.clone());
+                jcall!(stringBuffer).append(({ let java_field = jcall!(self.uriResolverStrings).ATTEMPT.clone(); java_field }).clone());
                 jcall!(stringBuffer).append(href.clone());
-                jcall!(stringBuffer).append({ let java_field = jcall!(self.uriResolverStrings).BASE.clone(); java_field }.clone());
+                jcall!(stringBuffer).append(({ let java_field = jcall!(self.uriResolverStrings).BASE.clone(); java_field }).clone());
                 jcall!(stringBuffer).append(base.clone());
-                jcall!(stringBuffer).append({ let java_field = jcall!(self.uriResolverStrings).NEW_PATH.clone(); java_field }.clone());
+                jcall!(stringBuffer).append(({ let java_field = jcall!(self.uriResolverStrings).NEW_PATH.clone(); java_field }).clone());
                 jcall!(stringBuffer).append(jcall!(fileAbPath).toString());
-                jcall!(stringBuffer).append({ let java_field = jcall!(self.uriResolverStrings).NOTE.clone(); java_field }.clone());
-                jcall!(stringBuffer).append({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).XSLPATH.clone(); java_field }.clone());
-                jcall!(stringBuffer).append({ let java_field = jcall!(self.uriResolverStrings).URL_GLOBAL.clone(); java_field }.clone());
-                jcall!(stringBuffer).append({ let java_field = jcall!(self.uriResolverStrings).REQUIRED_EXTENSION.clone(); java_field }.clone());
+                jcall!(stringBuffer).append(({ let java_field = jcall!(self.uriResolverStrings).NOTE.clone(); java_field }).clone());
+                jcall!(stringBuffer).append(({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).XSLPATH.clone(); java_field }).clone());
+                jcall!(stringBuffer).append(({ let java_field = jcall!(self.uriResolverStrings).URL_GLOBAL.clone(); java_field }).clone());
+                jcall!(stringBuffer).append(({ let java_field = jcall!(self.uriResolverStrings).REQUIRED_EXTENSION.clone(); java_field }).clone());
                 jcall!(stringBuffer).append(jcall!(self.basicURIResolver).getExtension());
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.uriResolverStrings).RESOLVE.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.uriResolverStrings).RESOLVE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             }
-            return Some(StreamSource::new(jcall!(CryptFileReader::new({ let java_field = jcall!(TransformInfoTemplateData::getInstance()).UNCRYPTED_EXTENSION.clone(); java_field }.clone(), { let java_field = jcall!(TransformInfoTemplateData::getInstance()).ENCRYPTED_EXTENSION.clone(); java_field }.clone())).getInputStream(fileAbPath.clone())));
+            return Some(StreamSource::new(jcall!(CryptFileReader::new(({ let java_field = jcall!(TransformInfoTemplateData::getInstance()).UNCRYPTED_EXTENSION.clone(); java_field }).clone(), ({ let java_field = jcall!(TransformInfoTemplateData::getInstance()).ENCRYPTED_EXTENSION.clone(); java_field }).clone())).getInputStream(fileAbPath.clone())));
         })) {
             Ok(java_return) => java_return,
             Err(e) => {
@@ -111,7 +113,7 @@ impl StoreUriResolver {
 
     pub fn toString(&mut self) -> String {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            return Some(format!("{}{}", format!("{}{}", URLGLOBALS::getMainPath(), { let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).XSLPATH.clone(); java_field }), String::from("{Store Name if Any}/{import url}")));
+            return Some(format!("{}{}", format!("{}{}", URLGLOBALS::getMainPath(), ({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).XSLPATH.clone(); java_field })), String::from("{Store Name if Any}/{import url}")));
         })) {
             Ok(java_return) => java_return,
             Err(e) => {

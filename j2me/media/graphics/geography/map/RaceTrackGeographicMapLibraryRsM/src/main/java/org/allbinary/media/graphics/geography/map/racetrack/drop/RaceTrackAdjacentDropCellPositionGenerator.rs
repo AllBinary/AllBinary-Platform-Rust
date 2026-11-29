@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.graphics.geography.map.racetrack.drop
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -100,15 +100,15 @@ impl RaceTrackAdjacentDropCellPositionGenerator {
         self.surroundingCellPositions[(1) as usize] = jcall!(geographicMapCellPositionFactory).getAt(column.clone(), row + 1);
         self.surroundingCellPositions[(2) as usize] = jcall!(geographicMapCellPositionFactory).getAt(column - 1, row.clone());
         self.surroundingCellPositions[(3) as usize] = jcall!(geographicMapCellPositionFactory).getAt(column + 1, row.clone());
-        let mut baseRaceTrackGeographicMap: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::BaseRaceTrackGeographicMap::BaseRaceTrackGeographicMapDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::BaseRaceTrackGeographicMap::BaseRaceTrackGeographicMapDyn>>> { panic!("ClassCastException: a Rust dyn RaceTrackGeographicMapInterface cannot be cast to BaseRaceTrackGeographicMap") })();
-        let mut raceTrackGeographicMapCellTypeFactory: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypeFactory::RaceTrackGeographicMapCellTypeFactoryDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypeFactory::RaceTrackGeographicMapCellTypeFactoryDyn>>> { panic!("ClassCastException: a Rust dyn GeographicMapCellTypeFactory cannot be cast to RaceTrackGeographicMapCellTypeFactory") })();
+        let mut baseRaceTrackGeographicMap: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::BaseRaceTrackGeographicMap::BaseRaceTrackGeographicMapDyn>>> = panic!("ClassCastException: a Rust dyn RaceTrackGeographicMapInterface cannot be cast to BaseRaceTrackGeographicMap");
+        let mut raceTrackGeographicMapCellTypeFactory: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypeFactory::RaceTrackGeographicMapCellTypeFactoryDyn>>> = panic!("ClassCastException: a Rust dyn GeographicMapCellTypeFactory cannot be cast to RaceTrackGeographicMapCellTypeFactory");
         let mut geographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = None;
         let mut raceTrackGeographicMapCellType: Option<Rc<RefCell<RaceTrackGeographicMapCellType>>> = None;
         {
             let mut index: i32 = (self.surroundingCellPositions.len() as i32).clone();
             while { index -= 1; index } >= 0 {
             geographicMapCellPosition = { let java_value = (self.surroundingCellPositions[(index) as usize]).clone(); java_value }.clone();
-            raceTrackGeographicMapCellType = { let java_value = ((jcall!(self.raceTrackGeographicMap).getCellTypeAt(geographicMapCellPosition.clone())).clone()).clone(); java_value };
+            raceTrackGeographicMapCellType = { let java_value = ((jcall!(self.raceTrackGeographicMap).getCellTypeAt(geographicMapCellPosition.clone())).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<RaceTrackGeographicMapCellType>() }, "ClassCastException: not a RaceTrackGeographicMapCellType"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<RaceTrackGeographicMapCellType>) } })).clone(); java_value };
             if !jcall!(raceTrackGeographicMapCellTypeFactory).isPath(raceTrackGeographicMapCellType.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellTypeDyn>>)) {
                 nonRoadGeographicMapCellPosition = geographicMapCellPosition.clone();
                 break;
@@ -136,18 +136,18 @@ impl RaceTrackAdjacentDropCellPositionGenerator {
         let mut dropCellPositionHistory: Option<Rc<RefCell<DropCellPositionHistory>>> = DropCellPositionHistory::getInstance();
         if !jcall!(dropCellPositionHistory).isCellPositionWithDrop(geographicMapCellPosition.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>)) {
             let mut direction: Option<Rc<RefCell<Direction>>> = jcall!(self.geographicMapDirectionUtil).getDirectionFromCellPositionToAdjacentCellPosition(randomGeographicMapCellPosition.clone(), geographicMapCellPosition.clone());
-            let mut objectCanBeNull: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(self.hashtable).get(crate::java_into_object({ let java_field = jcall!(self.groupCommonFactory).ID.clone(); java_field }.clone()));
+            let mut objectCanBeNull: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(self.hashtable).get(crate::java_into_object(({ let java_field = jcall!(self.groupCommonFactory).ID.clone(); java_field }).clone()));
             if objectCanBeNull.is_some() {
             } else {
-                { let java_receiver = self.hashtable.clone(); let java_arguments = (crate::java_into_object({ let java_field = jcall!(self.groupCommonFactory).ID.clone(); java_field }.clone()), crate::java_into_object({ let java_field = jcall!(BasicGroupFactory::getInstance()).NONE_ARRAY.clone(); java_field }.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
+                { let java_receiver = self.hashtable.clone(); let java_arguments = (crate::java_into_object(({ let java_field = jcall!(self.groupCommonFactory).ID.clone(); java_field }).clone()), crate::java_into_object(({ let java_field = jcall!(BasicGroupFactory::getInstance()).NONE_ARRAY.clone(); java_field }).clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
             }
-            { let java_receiver = self.hashtable.clone(); let java_arguments = (crate::java_into_object({ let java_field = jcall!(DirectionFactory::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object(direction.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
+            { let java_receiver = self.hashtable.clone(); let java_arguments = (crate::java_into_object(({ let java_field = jcall!(DirectionFactory::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(direction.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
             let mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = jcall!(randomGeographicMapCellPosition).getPoint();
             let mut x: i32 = jcall!(point).getX();
             let mut y: i32 = jcall!(point).getY();
             let mut z: i32 = jcall!(point).getZ();
             let mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = jcall!(jcall!(RaceTrackAdjacentDropLayerFactory::RaceTrackAdjacentDropLayerFactory::getInstance()).getRandomInstance()).getNextInstance(self.hashtable.clone(), x.clone(), y.clone(), z.clone());
-            let mut baseRaceTrackGeographicMap: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::BaseRaceTrackGeographicMap::BaseRaceTrackGeographicMapDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::BaseRaceTrackGeographicMap::BaseRaceTrackGeographicMapDyn>>> { panic!("ClassCastException: a Rust dyn RaceTrackGeographicMapInterface cannot be cast to BaseRaceTrackGeographicMap") })();
+            let mut baseRaceTrackGeographicMap: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::BaseRaceTrackGeographicMap::BaseRaceTrackGeographicMapDyn>>> = panic!("ClassCastException: a Rust dyn RaceTrackGeographicMapInterface cannot be cast to BaseRaceTrackGeographicMap");
             let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(self.layerCoveringCellPositionsUtil).getAll(baseRaceTrackGeographicMap.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>), randomGeographicMapCellPosition.clone(), layerInterface.clone(), BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayListD::BasicArrayListDDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>));
             if jcall!(dropCellPositionHistory).anyCellPositionWithDrop(list.clone()) {
                 return;

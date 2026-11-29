@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.category.store.theme
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -134,11 +134,11 @@ impl StoreThemeCategory {
 
     // throws Exception
     pub fn addThemes(&mut self, mut node: Option<Rc<RefCell<Node>>>) {
-        let mut themesNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode({ let java_field = jcall!(ThemesData::getInstance()).NAME.clone(); java_field }.clone(), jcall!(node).getChildNodes());
+        let mut themesNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(({ let java_field = jcall!(ThemesData::getInstance()).NAME.clone(); java_field }).clone(), jcall!(node).getChildNodes());
         let mut nodeList: Option<Rc<RefCell<NodeList>>> = jcall!(themesNode).getChildNodes();
         for index in (0..{ let java_bound = jcall!(nodeList).getLength(); java_bound }) {
             let mut themeNode: Option<Rc<RefCell<Node>>> = jcall!(nodeList).item(index.clone());
-            if jcall!(jcall!(themeNode).getNodeName()).compareTo({ let java_field = jcall!(ThemeData::getInstance()).NAME.clone(); java_field }.clone()) == 0 {
+            if jcall!(jcall!(themeNode).getNodeName()).compareTo(({ let java_field = jcall!(ThemeData::getInstance()).NAME.clone(); java_field }).clone()) == 0 {
                 jcall!(self.themeVector).add(crate::java_into_object(ThemeValidation::new2_StoreThemeCategoryInterface_Node(None /* Java this: a &mut self method has no Rc of itself */, themeNode.clone())));
             }
         }
@@ -167,7 +167,7 @@ impl StoreThemeCategory {
     // throws Exception
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut categoryHashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = self.base.toHashMap();
-        jcall!(categoryHashMap).put(crate::java_into_object({ let java_field = jcall!(ThemesData::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object(self.themeVector.clone()));
+        jcall!(categoryHashMap).put(crate::java_into_object(({ let java_field = jcall!(ThemesData::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(self.themeVector.clone()));
         return categoryHashMap.clone();
     }
     

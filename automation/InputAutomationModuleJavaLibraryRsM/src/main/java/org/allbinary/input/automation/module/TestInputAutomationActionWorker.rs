@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -62,7 +62,7 @@ impl TestInputAutomationActionWorker {
         };
         this.logUtil = LogUtil::getInstance();
         // super(...) is in the struct literal above
-        jcall!(this.logUtil).putF(String::from("BasicTestAttackWorder"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+        jcall!(this.logUtil).putF(String::from("BasicTestAttackWorder"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         this.sleep = sleep.clone();
         this
     }
@@ -80,9 +80,9 @@ impl TestInputAutomationActionWorker {
 
     // throws Exception
     pub fn process(&mut self) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }.clone());
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
         let mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> = jcall!(InputRobotFactory::getInstance()).get();
-        let mut set: Option<Rc<RefCell<dyn Set>>> = jcall!(hashtable).keySet();
+        let mut set: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(hashtable).keySet();
         let mut inputTypeNameArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(set).toArray();
         let mut size: i32 = (inputTypeNameArray.len() as i32).clone();
         for index in (0..size) {

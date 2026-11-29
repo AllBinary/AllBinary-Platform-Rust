@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.transform.template.util
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -28,6 +28,8 @@ use crate::org::allbinary::logic::visual::transform::template::customizer::bodie
 use crate::org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData::TitleData;
 use crate::org::allbinary::string::CommonSeps::CommonSeps;
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -76,15 +78,15 @@ impl TransformTemplateCustomizerUtil {
         };
         this.logUtil = LogUtil::getInstance();
         let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-        let mut SPACE: String = { let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone();
+        let mut SPACE: String = ({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone();
         this.CUSTOMIZER_NAME = { let java_value = (format!("{}{}", SPACE, crate::org::allbinary::logic::visual::transform::info::CustomizerTransformInfoData::CustomizerTransformInfoData_NAME.with(Clone::clone))).clone(); java_value };
-        this.BODY_VIEWNAMEKEY = { let java_value = (format!("{}{}", SPACE, { let java_field = jcall!(BodyData::getInstance()).VIEWNAMEKEY.clone(); java_field })).clone(); java_value };
-        this.TITLE_VIEWNAMEKEY = { let java_value = (format!("{}{}", SPACE, { let java_field = jcall!(TitleData::getInstance()).VIEWNAMEKEY.clone(); java_field })).clone(); java_value };
+        this.BODY_VIEWNAMEKEY = { let java_value = (format!("{}{}", SPACE, ({ let java_field = jcall!(BodyData::getInstance()).VIEWNAMEKEY.clone(); java_field }))).clone(); java_value };
+        this.TITLE_VIEWNAMEKEY = { let java_value = (format!("{}{}", SPACE, ({ let java_field = jcall!(TitleData::getInstance()).VIEWNAMEKEY.clone(); java_field }))).clone(); java_value };
         this.GLOBALS_NEW = { let java_value = (format!("{}{}", crate::org::allbinary::globals::GLOBALS2::GLOBALS2_NEW.with(Clone::clone), SPACE)).clone(); java_value };
-        this.GLOBALS_INSERT = { let java_value = (format!("{}{}", { let java_field = jcall!(commonStrings).INSERT.clone(); java_field }, SPACE)).clone(); java_value };
-        this.GLOBALS_DELETE = { let java_value = (format!("{}{}", { let java_field = jcall!(commonStrings).DELETE.clone(); java_field }, SPACE)).clone(); java_value };
+        this.GLOBALS_INSERT = { let java_value = (format!("{}{}", ({ let java_field = jcall!(commonStrings).INSERT.clone(); java_field }), SPACE)).clone(); java_value };
+        this.GLOBALS_DELETE = { let java_value = (format!("{}{}", ({ let java_field = jcall!(commonStrings).DELETE.clone(); java_field }), SPACE)).clone(); java_value };
         this.GLOBALS_EDIT = { let java_value = (format!("{}{}", crate::org::allbinary::globals::GLOBALS2::GLOBALS2_EDIT.with(Clone::clone), SPACE)).clone(); java_value };
-        this.GLOBALS_UPDATE = { let java_value = (format!("{}{}", { let java_field = jcall!(commonStrings).UPDATE.clone(); java_field }, SPACE)).clone(); java_value };
+        this.GLOBALS_UPDATE = { let java_value = (format!("{}{}", ({ let java_field = jcall!(commonStrings).UPDATE.clone(); java_field }), SPACE)).clone(); java_value };
         this
     }
 
@@ -94,8 +96,8 @@ impl TransformTemplateCustomizerUtil {
     
 
     pub fn getPageNameHack(&mut self, mut viewName: String, mut storeName: String) -> String {
-        let mut SPACE: String = { let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone();
-        let mut ONE_EMPTY_STRING_ARRAY: Vec<String> = { let java_field = jcall!(StringUtil::getInstance()).ONE_EMPTY_STRING_ARRAY.clone(); java_field }.clone();
+        let mut SPACE: String = ({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone();
+        let mut ONE_EMPTY_STRING_ARRAY: Vec<String> = ({ let java_field = jcall!(StringUtil::getInstance()).ONE_EMPTY_STRING_ARRAY.clone(); java_field }).clone();
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
         jcall!(hashMap).put(crate::java_into_object(vec![format!("{}{}", viewName, SPACE)]), crate::java_into_object(ONE_EMPTY_STRING_ARRAY.clone()));
         jcall!(hashMap).put(crate::java_into_object(vec![format!("{}{}", storeName, SPACE)]), crate::java_into_object(ONE_EMPTY_STRING_ARRAY.clone()));
@@ -109,7 +111,7 @@ impl TransformTemplateCustomizerUtil {
         jcall!(hashMap).put(crate::java_into_object(vec![self.GLOBALS_UPDATE.clone()]), crate::java_into_object(ONE_EMPTY_STRING_ARRAY.clone()));
         let mut replace: Option<Rc<RefCell<Replace>>> = None;
         let mut rootViewName: String = jcall!(replace).all(viewName.clone());
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
             jcall!(self.logUtil).putF(format!("{}{}", String::from("RootViewName for ObjectConfig: "), rootViewName), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getPageNameHack"));
         }
         return rootViewName.clone();

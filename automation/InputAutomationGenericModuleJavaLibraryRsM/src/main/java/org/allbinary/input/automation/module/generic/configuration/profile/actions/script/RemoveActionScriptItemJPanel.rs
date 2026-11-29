@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -21,11 +21,11 @@ use crate::org::allbinary::input::automation::actions::script::condition::Profil
 use crate::org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileAction::GenericProfileAction;
 use crate::org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionJPanel::GenericProfileActionJPanel;
 use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
-use super::Panel::Panel;
-use super::JButton::JButton;
-use super::GridLayout::GridLayout;
-use super::ActionListener::ActionListener;
-use super::ActionEvent::ActionEvent;
+// use crate::java::awt::GridLayout::GridLayout;
+// use crate::java::awt::Panel::Panel;
+// use crate::java::awt::event::ActionEvent::ActionEvent;
+// use crate::java::awt::event::ActionListener::ActionListener;
+// use crate::javax::swing::JButton::JButton;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -70,13 +70,7 @@ impl RemoveActionScriptItemJPanel {
         self.removeJButton = JButton::new();
         self.setLayout(GridLayout::new());
         jcall!(self.removeJButton).setText(String::from("Remove"));
-        { let java_receiver = self.removeJButton.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.removeJButtonActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.removeJButton).addActionListener(RemoveActionScriptItemJPanelAnonymous1::new(self as *const Self as *mut Self, None));
         { let java_arguments = (self.removeJButton.clone(),); self.add(java_arguments.0) };
     }
     
@@ -96,6 +90,43 @@ impl std::ops::Deref for RemoveActionScriptItemJPanel {
     fn deref(&self) -> &Self::Target { &self.base }
 }
 impl std::ops::DerefMut for RemoveActionScriptItemJPanel {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct RemoveActionScriptItemJPanelAnonymous1 {
+    pub base: ActionListener,
+    pub jouter: *mut RemoveActionScriptItemJPanel,
+    pub jouter_rc: Option<Rc<RefCell<RemoveActionScriptItemJPanel>>>,
+}
+
+
+impl RemoveActionScriptItemJPanelAnonymous1 {
+
+    pub fn new_struct(jouter: *mut RemoveActionScriptItemJPanel, jouter_rc: Option<Rc<RefCell<RemoveActionScriptItemJPanel>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut RemoveActionScriptItemJPanel, jouter_rc: Option<Rc<RefCell<RemoveActionScriptItemJPanel>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).removeJButtonActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for RemoveActionScriptItemJPanelAnonymous1 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for RemoveActionScriptItemJPanelAnonymous1 {
     fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
 }
 

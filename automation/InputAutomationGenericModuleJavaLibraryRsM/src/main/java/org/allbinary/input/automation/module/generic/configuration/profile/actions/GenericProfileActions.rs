@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module.generic.configuration.profile.actions
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -147,14 +147,14 @@ impl GenericProfileActions {
 
     // throws Exception
     pub fn save(&mut self) {
-        let mut idFile: Option<Rc<RefCell<dyn crate::java::io::FileOutputStream::FileOutputStreamDyn>>> = FileOutputStream::new1(format!("{}{}", format!("{}{}", GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATH.with(Clone::clone), self.getName()), { let java_field = jcall!(self.commonFileStrings)._XML.clone(); java_field })).map(|reference| reference as Rc<RefCell<dyn crate::java::io::FileOutputStream::FileOutputStreamDyn>>);
+        let mut idFile: Option<Rc<RefCell<dyn crate::java::io::FileOutputStream::FileOutputStreamDyn>>> = FileOutputStream::new1(format!("{}{}", format!("{}{}", GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATH.with(Clone::clone), self.getName()), ({ let java_field = jcall!(self.commonFileStrings)._XML.clone(); java_field }))).map(|reference| reference as Rc<RefCell<dyn crate::java::io::FileOutputStream::FileOutputStreamDyn>>);
         let mut idOutData: Option<Rc<RefCell<DataOutputStream>>> = DataOutputStream::new(idFile.clone());
         jcall!(idOutData).writeBytes({ let java_argument = XmlDocumentHelper::toString(self.toXmlDoc()); java_argument });
     }
     
 
     pub fn getFile(&mut self, mut name: String) -> Option<Rc<RefCell<File>>> {
-        let mut fileName: String = format!("{}{}", format!("{}{}", GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATH.with(Clone::clone), name), { let java_field = jcall!(self.commonFileStrings)._XML.clone(); java_field });
+        let mut fileName: String = format!("{}{}", format!("{}{}", GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATH.with(Clone::clone), name), ({ let java_field = jcall!(self.commonFileStrings)._XML.clone(); java_field }));
         return File::new1(fileName.clone());
     }
     
@@ -177,8 +177,8 @@ impl GenericProfileActions {
         let mut length: i32 = jcall!(fileInputStream).as_FileInputStream_mut().read1(bytes.clone());
         let mut data: String = String::from_utf8(bytes.clone().iter().map(|value| *value as u8).collect()).unwrap();
         let mut endIndex: i32 = data.rfind('>').map(|index| index as i32).unwrap_or(-1);
-        let mut document: Option<Rc<RefCell<Document>>> = DomDocumentHelper::create1(data[(0) as usize..(endIndex + 1) as usize].to_string());
-        let mut nameNodeList: Option<Rc<RefCell<NodeList>>> = jcall!(document).getElementsByTagName(unsafe { GenericProfileActionsData_NAME.clone() }.clone());
+        let mut document: Option<Rc<RefCell<Document>>> = DomDocumentHelper::create1_String(data[(0) as usize..(endIndex + 1) as usize].to_string());
+        let mut nameNodeList: Option<Rc<RefCell<NodeList>>> = jcall!(document).getElementsByTagName(unsafe { crate::org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionsData::GenericProfileActionsData_NAME.clone() }.clone());
         { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Number Of Profiles Specified: "), jcall!(nameNodeList).getLength()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("Contructor"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         for index in (0..{ let java_bound = jcall!(nameNodeList).getLength(); java_bound }) {
             let mut node: Option<Rc<RefCell<Node>>> = jcall!(nameNodeList).item(index.clone());
@@ -186,10 +186,10 @@ impl GenericProfileActions {
             if nodeList.is_some() {
                 self.initActions(nodeList.clone());
             } else {
-                panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", unsafe { GenericProfileActionData_NAME.clone() }, String::from(" Name Node Node Children")))));
+                panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", unsafe { crate::org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::GenericProfileActionData_NAME.clone() }, String::from(" Name Node Node Children")))));
             }
         }
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", format!("{}{}", String::from("Loaded: "), { let java_value = jcall!(self.getHashMap()).size(); java_value }), String::from(" Configuration Profile Action(s)")), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("Contructor"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", format!("{}{}", String::from("Loaded: "), ({ let java_value = jcall!(self.getHashMap()).size(); java_value })), String::from(" Configuration Profile Action(s)")), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("Contructor"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         jcall!(self.getDefaultListModelHelper()).initDefaultModelList();
     }
     
@@ -203,7 +203,7 @@ impl GenericProfileActions {
                 jcall!(self.getHashMap()).put(crate::java_into_object(jcall!(genericConfigurationProfileAction).getName()), crate::java_into_object(genericConfigurationProfileAction.clone()));
                 jcall!(self.getDefaultListModelHelper()).add(jcall!(genericConfigurationProfileAction).getName());
             } else {
-                panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", unsafe { GenericProfileActionData_NAME.clone() }, String::from(" Node Null")))));
+                panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", unsafe { crate::org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::GenericProfileActionData_NAME.clone() }, String::from(" Node Null")))));
             }
         }
     }
@@ -247,8 +247,8 @@ impl GenericProfileActions {
 
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
-        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(unsafe { GenericProfileActionsData_NAME.clone() }.clone());
-        let mut set: Option<Rc<RefCell<dyn Set>>> = jcall!(self.getHashMap()).keySet();
+        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(unsafe { crate::org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionsData::GenericProfileActionsData_NAME.clone() }.clone());
+        let mut set: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(self.getHashMap()).keySet();
         let mut actionNameArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(set).toArray();
         let mut size: i32 = (actionNameArray.len() as i32).clone();
         for index in (0..size) {

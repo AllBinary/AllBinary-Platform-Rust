@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module.generic
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -62,8 +62,8 @@ impl GenericModuleFactory {
     // synchronized
     pub fn getInstance(&mut self) -> Option<Rc<RefCell<dyn RunnableInterface>>> {
         let mut genericProfile: Option<Rc<RefCell<GenericProfile>>> = jcall!(((self.getConfigurationJPanel()).clone())).getSelectedGenericProfile();
-        let mut inputAutomationActionInterface: Option<Rc<RefCell<dyn InputAutomationActionInterface>>> = (GenericInputAutomationAction::new()).clone() /* as InputAutomationActionInterface */;
-        return (GenericInputAutomationWorker::new(inputAutomationActionInterface.clone(), genericProfile.clone(), NoMotionRectangleConstraints::new(), NoImageComparatorConstraints::new())).clone() /* as RunnableInterface */;
+        let mut inputAutomationActionInterface: Option<Rc<RefCell<dyn InputAutomationActionInterface>>> = (GenericInputAutomationAction::new()).clone().map(|reference| reference as Rc<RefCell<dyn InputAutomationActionInterface>>);
+        return (GenericInputAutomationWorker::new(inputAutomationActionInterface.clone(), genericProfile.clone(), NoMotionRectangleConstraints::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::image::comparison::motion::MotionRectangleConstraintsInterface::MotionRectangleConstraintsInterface>>), NoImageComparatorConstraints::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::image::comparison::ImageComparatorConstraintsInterface::ImageComparatorConstraintsInterface>>))).clone().map(|reference| reference as Rc<RefCell<dyn RunnableInterface>>);
     }
 }
 impl std::ops::Deref for GenericModuleFactory {

@@ -12,13 +12,13 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.image.opengles
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
 use crate::java::nio::ByteBuffer::ByteBuffer;
-// use crate::java::nio::ByteOrder::ByteOrder;
+use crate::java::nio::ByteOrder::ByteOrder;
 use crate::java::nio::FloatBuffer::FloatBuffer;
 use crate::javax::microedition::khronos::opengles::GL::GL;
 use crate::javax::microedition::khronos::opengles::GL10::GL10;
@@ -58,7 +58,7 @@ impl OpenGLESGL10Image {
             realOpenGLESImageDraw: None,
             openGLESImageDraw: None,
         };
-        this.textureVertexFloatBuffer = jcall!(jcall!(ByteBuffer::allocateDirect(4 * 4 * 2)).order(ByteOrder::nativeOrder())).asFloatBuffer();
+        this.textureVertexFloatBuffer = jcall!(ByteBuffer::allocateDirect(4 * 4 * 2)).asFloatBuffer();
         this.openGLESImageDraw = OpenGLESImageDraw::getInstance();
         // super(...) is in the struct literal above
         this.initVertices();
@@ -67,103 +67,7 @@ impl OpenGLESGL10Image {
 
     pub fn new(mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut bitmapFactory: Option<Rc<RefCell<dyn crate::org::allbinary::platform::graphics::PlatformBitmapBaseFactory::PlatformBitmapBaseFactoryDyn>>>, mut textureFactory: Option<Rc<RefCell<dyn crate::org::allbinary::platform::opengles::PlatformTextureBaseFactory::PlatformTextureBaseFactoryDyn>>>) -> Option<Rc<RefCell<Self>>> {
         let this = Some(Rc::new(RefCell::new(Self::new_struct(image.clone(), bitmapFactory.clone(), textureFactory.clone()))));
-        jcall!(this).realOpenGLESImageDraw = OpenGLESImageDraw::new() /* Java anonymous class body: implement it as a named type
-        glUtil: GLUtil::getInstance(),
-        displayInfoSingleton: DisplayInfoSingleton::getInstance(),
-        textureVertexFloatBuffer: jcall!(this).textureVertexFloatBuffer.clone(),
-        regionTextureRectangleFloatArray: vec![0.0_f32; (8) as usize],
-        regionTextureVertexFloatBuffer: jcall!(jcall!(ByteBuffer::allocateDirect(4 * 4 * 2)).order(ByteOrder::nativeOrder())).asFloatBuffer(),
-        regionRectangleFloatArray: vec![0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32],
-        regionRectangleVertexFloatBuffer: jcall!(jcall!(ByteBuffer::allocateDirect(4 * 4 * 3)).order(ByteOrder::nativeOrder())).asFloatBuffer(),
-        openGLESImageProperties: jcall!(this).openGLESImageProperties.clone(),
-        
-
-        pub fn drawRegion(&mut self, mut gl: Option<Rc<RefCell<dyn GL10>>>, mut viewHeight: i32, mut x_src: f32, mut y_src: f32, mut width: f32, mut height: f32, mut x: i32, mut y: i32, mut z: i32) {
-            let mut imageWidth: i32 = jcall!(this).getWidth();
-            let mut imageHeight: i32 = jcall!(this).getHeight();
-            jcall!(this).regionRectangleFloatArray[(7) as usize] = ((viewHeight) as f32);
-            jcall!(this).regionRectangleFloatArray[(1) as usize] = jcall!(this).regionRectangleFloatArray[(7) as usize] - height;
-            jcall!(this).regionRectangleFloatArray[(3) as usize] = width.clone();
-            jcall!(this).regionRectangleFloatArray[(4) as usize] = { let java_value = (jcall!(this).regionRectangleFloatArray[(1) as usize]).clone(); java_value }.clone();
-            jcall!(this).regionRectangleFloatArray[(9) as usize] = { let java_value = (jcall!(this).regionRectangleFloatArray[(3) as usize]).clone(); java_value }.clone();
-            jcall!(this).regionRectangleFloatArray[(10) as usize] = { let java_value = (jcall!(this).regionRectangleFloatArray[(7) as usize]).clone(); java_value }.clone();
-            jcall!(this).regionTextureRectangleFloatArray[(0) as usize] = x_src / imageWidth;
-            jcall!(this).regionTextureRectangleFloatArray[(1) as usize] = (y_src + height) / imageHeight;
-            jcall!(this).regionTextureRectangleFloatArray[(2) as usize] = (x_src + width) / imageWidth;
-            jcall!(this).regionTextureRectangleFloatArray[(3) as usize] = { let java_value = (jcall!(this).regionTextureRectangleFloatArray[(1) as usize]).clone(); java_value }.clone();
-            jcall!(this).regionTextureRectangleFloatArray[(4) as usize] = { let java_value = (jcall!(this).regionTextureRectangleFloatArray[(0) as usize]).clone(); java_value }.clone();
-            jcall!(this).regionTextureRectangleFloatArray[(5) as usize] = y_src / imageHeight;
-            jcall!(this).regionTextureRectangleFloatArray[(6) as usize] = { let java_value = (jcall!(this).regionTextureRectangleFloatArray[(2) as usize]).clone(); java_value }.clone();
-            jcall!(this).regionTextureRectangleFloatArray[(7) as usize] = { let java_value = (jcall!(this).regionTextureRectangleFloatArray[(5) as usize]).clone(); java_value }.clone();
-            let mut u_center: f32 = (jcall!(this).regionTextureRectangleFloatArray[(0) as usize] + jcall!(this).regionTextureRectangleFloatArray[(2) as usize]) / 2.0_f32;
-            let mut v_center: f32 = (jcall!(this).regionTextureRectangleFloatArray[(5) as usize] + jcall!(this).regionTextureRectangleFloatArray[(1) as usize]) / 2.0_f32;
-            jcall!(jcall!(this).glUtil).rotateUVs(jcall!(this).regionTextureRectangleFloatArray.clone(), ((-{ let java_field = jcall!(jcall!(this).openGLESImageProperties).angle.clone(); java_field }) as f32), u_center.clone(), v_center.clone());
-            jcall!(gl).glPushMatrix();
-            let mut imageProcessor: Option<Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImageProcessor::OpenGLESImageProcessorDyn>>> = jcall!(this).imageProcessor.clone();
-            jcall!(jcall!(this).openGLESImageTranslate).translate(gl.clone(), this, ((x) as f32), ((-y) as f32));
-            jcall!(imageProcessor).scale(gl.clone(), { let java_field = jcall!(jcall!(this).openGLESImageProperties).scaleX.clone(); java_field }.clone(), { let java_field = jcall!(jcall!(this).openGLESImageProperties).scaleY.clone(); java_field }.clone());
-            jcall!(imageProcessor).colorMask(gl.clone(), { let java_field = jcall!(jcall!(this).openGLESImageProperties).redf.clone(); java_field }.clone(), { let java_field = jcall!(jcall!(this).openGLESImageProperties).greenf.clone(); java_field }.clone(), { let java_field = jcall!(jcall!(this).openGLESImageProperties).bluef.clone(); java_field }.clone(), { let java_field = jcall!(jcall!(this).openGLESImageProperties).alphaf.clone(); java_field }.clone());
-            jcall!(jcall!(this).openGLESImageTranslate).translate2(gl.clone(), this);
-            jcall!(jcall!(this).regionRectangleVertexFloatBuffer).put(jcall!(this).regionRectangleFloatArray.clone());
-            jcall!(jcall!(this).glUtil).position(jcall!(this).regionRectangleVertexFloatBuffer.clone(), 0);
-            jcall!(gl).glVertexPointer(3, crate::javax::microedition::khronos::opengles::GL10::GL10_GL_FLOAT.with(Clone::clone).clone(), 0, jcall!(this).regionRectangleVertexFloatBuffer.clone());
-            jcall!(gl).glEnableClientState(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_VERTEX_ARRAY.with(Clone::clone).clone());
-            jcall!(gl).glEnable(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone());
-            jcall!(gl).glBindTexture(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone(), { let java_field = jcall!(jcall!(this).openGLESImageProperties).textureID.clone(); java_field }.clone());
-            jcall!(gl).glEnableClientState(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_COORD_ARRAY.with(Clone::clone).clone());
-            jcall!(jcall!(this).regionTextureVertexFloatBuffer).put(jcall!(this).regionTextureRectangleFloatArray.clone());
-            jcall!(jcall!(this).glUtil).position(jcall!(this).regionTextureVertexFloatBuffer.clone(), 0);
-            jcall!(gl).glTexCoordPointer(2, crate::javax::microedition::khronos::opengles::GL10::GL10_GL_FLOAT.with(Clone::clone).clone(), 0, jcall!(this).regionTextureVertexFloatBuffer.clone());
-            jcall!(gl).glDrawArrays(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TRIANGLE_STRIP.with(Clone::clone).clone(), 0, 4);
-            jcall!(gl).glDisableClientState(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_VERTEX_ARRAY.with(Clone::clone).clone());
-            jcall!(gl).glDisableClientState(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_COORD_ARRAY.with(Clone::clone).clone());
-            jcall!(gl).glDisable(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone());
-            jcall!(gl).glPopMatrix();
-        }
-        
-
-        pub fn draw(&mut self, mut gl: Option<Rc<RefCell<dyn GL10>>>, mut x: i32, mut y: i32, mut z: i32) {
-            let mut width: i32 = jcall!(this).getWidth();
-            let mut height: i32 = jcall!(this).getHeight();
-            jcall!(this).regionRectangleFloatArray[(7) as usize] = ((jcall!(jcall!(this).displayInfoSingleton).getLastHeight()) as f32);
-            jcall!(this).regionRectangleFloatArray[(1) as usize] = jcall!(this).regionRectangleFloatArray[(7) as usize] - height;
-            jcall!(this).regionRectangleFloatArray[(3) as usize] = ((width) as f32);
-            jcall!(this).regionRectangleFloatArray[(4) as usize] = { let java_value = (jcall!(this).regionRectangleFloatArray[(1) as usize]).clone(); java_value }.clone();
-            jcall!(this).regionRectangleFloatArray[(9) as usize] = { let java_value = (jcall!(this).regionRectangleFloatArray[(3) as usize]).clone(); java_value }.clone();
-            jcall!(this).regionRectangleFloatArray[(10) as usize] = { let java_value = (jcall!(this).regionRectangleFloatArray[(7) as usize]).clone(); java_value }.clone();
-            jcall!(this).regionTextureRectangleFloatArray[(0) as usize] = 0.0_f32;
-            jcall!(this).regionTextureRectangleFloatArray[(1) as usize] = 1.0_f32;
-            jcall!(this).regionTextureRectangleFloatArray[(2) as usize] = 1.0_f32;
-            jcall!(this).regionTextureRectangleFloatArray[(3) as usize] = 1.0_f32;
-            jcall!(this).regionTextureRectangleFloatArray[(4) as usize] = 0.0_f32;
-            jcall!(this).regionTextureRectangleFloatArray[(5) as usize] = 0.0_f32;
-            jcall!(this).regionTextureRectangleFloatArray[(6) as usize] = 1.0_f32;
-            jcall!(this).regionTextureRectangleFloatArray[(7) as usize] = 0.0_f32;
-            jcall!(gl).glPushMatrix();
-            jcall!(jcall!(this).openGLESImageTranslate).translate(gl.clone(), this, ((x) as f32), ((-y) as f32));
-            let mut imageProcessor: Option<Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImageProcessor::OpenGLESImageProcessorDyn>>> = jcall!(this).imageProcessor.clone();
-            jcall!(imageProcessor).scale(gl.clone(), { let java_field = jcall!(jcall!(this).openGLESImageProperties).scaleX.clone(); java_field }.clone(), { let java_field = jcall!(jcall!(this).openGLESImageProperties).scaleY.clone(); java_field }.clone());
-            jcall!(imageProcessor).colorMask(gl.clone(), { let java_field = jcall!(jcall!(this).openGLESImageProperties).redf.clone(); java_field }.clone(), { let java_field = jcall!(jcall!(this).openGLESImageProperties).greenf.clone(); java_field }.clone(), { let java_field = jcall!(jcall!(this).openGLESImageProperties).bluef.clone(); java_field }.clone(), { let java_field = jcall!(jcall!(this).openGLESImageProperties).alphaf.clone(); java_field }.clone());
-            jcall!(jcall!(this).openGLESImageTranslate).translate2(gl.clone(), this);
-            jcall!(jcall!(this).regionRectangleVertexFloatBuffer).put(jcall!(this).regionRectangleFloatArray.clone());
-            jcall!(jcall!(this).glUtil).position(jcall!(this).regionRectangleVertexFloatBuffer.clone(), 0);
-            jcall!(gl).glVertexPointer(3, crate::javax::microedition::khronos::opengles::GL10::GL10_GL_FLOAT.with(Clone::clone).clone(), 0, jcall!(this).regionRectangleVertexFloatBuffer.clone());
-            jcall!(gl).glEnableClientState(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_VERTEX_ARRAY.with(Clone::clone).clone());
-            jcall!(gl).glEnable(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone());
-            jcall!(gl).glBindTexture(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone(), { let java_field = jcall!(jcall!(this).openGLESImageProperties).textureID.clone(); java_field }.clone());
-            jcall!(gl).glEnableClientState(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_COORD_ARRAY.with(Clone::clone).clone());
-            jcall!(jcall!(this).glUtil).rotateUVs(jcall!(this).regionTextureRectangleFloatArray.clone(), ((-{ let java_field = jcall!(jcall!(this).openGLESImageProperties).angle.clone(); java_field }) as f32), 0.5_f32, 0.5_f32);
-            jcall!(jcall!(this).glUtil).position(jcall!(this).textureVertexFloatBuffer.clone(), 0);
-            jcall!(jcall!(this).textureVertexFloatBuffer).put(jcall!(this).regionTextureRectangleFloatArray.clone());
-            jcall!(jcall!(this).glUtil).position(jcall!(this).textureVertexFloatBuffer.clone(), 0);
-            jcall!(gl).glTexCoordPointer(2, crate::javax::microedition::khronos::opengles::GL10::GL10_GL_FLOAT.with(Clone::clone).clone(), 0, jcall!(this).textureVertexFloatBuffer.clone());
-            jcall!(gl).glDrawArrays(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TRIANGLE_STRIP.with(Clone::clone).clone(), 0, 4);
-            jcall!(gl).glDisableClientState(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_VERTEX_ARRAY.with(Clone::clone).clone());
-            jcall!(gl).glDisableClientState(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_COORD_ARRAY.with(Clone::clone).clone());
-            jcall!(gl).glDisable(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone());
-            jcall!(gl).glPopMatrix();
-        }
-*/;
+        jcall!(this).realOpenGLESImageDraw = OpenGLESGL10ImageAnonymous1::new(Option::as_ref(&this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
         this
     }
     
@@ -223,5 +127,148 @@ impl crate::javax::microedition::lcdui::Image::ImageDyn for OpenGLESGL10Image {
 impl crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface for OpenGLESGL10Image {
     fn set(&mut self, mut gl: Option<Rc<RefCell<dyn GL>>>) { Self::set(self, gl) }
 }
+
+
+pub struct OpenGLESGL10ImageAnonymous1 {
+    pub base: OpenGLESImageDraw,
+    pub glUtil: Option<Rc<RefCell<GLUtil>>>,
+    pub displayInfoSingleton: Option<Rc<RefCell<DisplayInfoSingleton>>>,
+    pub textureVertexFloatBuffer: Option<Rc<RefCell<FloatBuffer>>>,
+    pub regionTextureRectangleFloatArray: Vec<f32>,
+    pub regionTextureVertexFloatBuffer: Option<Rc<RefCell<FloatBuffer>>>,
+    pub regionRectangleFloatArray: Vec<f32>,
+    pub regionRectangleVertexFloatBuffer: Option<Rc<RefCell<FloatBuffer>>>,
+    pub openGLESImageProperties: Option<Rc<RefCell<OpenGLESImageProperties>>>,
+    pub jouter: *mut OpenGLESGL10Image,
+    pub jouter_rc: Option<Rc<RefCell<OpenGLESGL10Image>>>,
+}
+
+
+impl OpenGLESGL10ImageAnonymous1 {
+
+    pub fn new_struct(jouter: *mut OpenGLESGL10Image, jouter_rc: Option<Rc<RefCell<OpenGLESGL10Image>>>) -> Self {
+        let mut this = Self {
+            base: OpenGLESImageDraw::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+            glUtil: None,
+            displayInfoSingleton: None,
+            textureVertexFloatBuffer: None,
+            regionTextureRectangleFloatArray: Vec::new(),
+            regionTextureVertexFloatBuffer: None,
+            regionRectangleFloatArray: Vec::new(),
+            regionRectangleVertexFloatBuffer: None,
+            openGLESImageProperties: None,
+        };
+        this.glUtil = GLUtil::getInstance();
+        this.displayInfoSingleton = DisplayInfoSingleton::getInstance();
+        this.textureVertexFloatBuffer = (unsafe { &mut *jouter }).textureVertexFloatBuffer.clone();
+        this.regionTextureRectangleFloatArray = vec![0.0_f32; (8) as usize];
+        this.regionTextureVertexFloatBuffer = jcall!(ByteBuffer::allocateDirect(4 * 4 * 2)).asFloatBuffer();
+        this.regionRectangleFloatArray = vec![0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32, 0.0_f32];
+        this.regionRectangleVertexFloatBuffer = jcall!(ByteBuffer::allocateDirect(4 * 4 * 3)).asFloatBuffer();
+        this.openGLESImageProperties = (unsafe { &mut *jouter }).openGLESImageProperties.clone();
+        this
+    }
+
+    pub fn new(jouter: *mut OpenGLESGL10Image, jouter_rc: Option<Rc<RefCell<OpenGLESGL10Image>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn drawRegion(&mut self, mut gl: Option<Rc<RefCell<dyn GL10>>>, mut viewHeight: i32, mut x_src: f32, mut y_src: f32, mut width: f32, mut height: f32, mut x: i32, mut y: i32, mut z: i32) {
+            let mut imageWidth: i32 = (unsafe { &mut *self.jouter }).getWidth();
+            let mut imageHeight: i32 = (unsafe { &mut *self.jouter }).getHeight();
+            self.regionRectangleFloatArray[(7) as usize] = ((viewHeight) as f32);
+            self.regionRectangleFloatArray[(1) as usize] = self.regionRectangleFloatArray[(7) as usize] - height;
+            self.regionRectangleFloatArray[(3) as usize] = width.clone();
+            self.regionRectangleFloatArray[(4) as usize] = { let java_value = (self.regionRectangleFloatArray[(1) as usize]).clone(); java_value }.clone();
+            self.regionRectangleFloatArray[(9) as usize] = { let java_value = (self.regionRectangleFloatArray[(3) as usize]).clone(); java_value }.clone();
+            self.regionRectangleFloatArray[(10) as usize] = { let java_value = (self.regionRectangleFloatArray[(7) as usize]).clone(); java_value }.clone();
+            self.regionTextureRectangleFloatArray[(0) as usize] = x_src / ((imageWidth) as f32);
+            self.regionTextureRectangleFloatArray[(1) as usize] = (y_src + height) / ((imageHeight) as f32);
+            self.regionTextureRectangleFloatArray[(2) as usize] = (x_src + width) / ((imageWidth) as f32);
+            self.regionTextureRectangleFloatArray[(3) as usize] = { let java_value = (self.regionTextureRectangleFloatArray[(1) as usize]).clone(); java_value }.clone();
+            self.regionTextureRectangleFloatArray[(4) as usize] = { let java_value = (self.regionTextureRectangleFloatArray[(0) as usize]).clone(); java_value }.clone();
+            self.regionTextureRectangleFloatArray[(5) as usize] = y_src / ((imageHeight) as f32);
+            self.regionTextureRectangleFloatArray[(6) as usize] = { let java_value = (self.regionTextureRectangleFloatArray[(2) as usize]).clone(); java_value }.clone();
+            self.regionTextureRectangleFloatArray[(7) as usize] = { let java_value = (self.regionTextureRectangleFloatArray[(5) as usize]).clone(); java_value }.clone();
+            let mut u_center: f32 = (self.regionTextureRectangleFloatArray[(0) as usize] + self.regionTextureRectangleFloatArray[(2) as usize]) / 2.0_f32;
+            let mut v_center: f32 = (self.regionTextureRectangleFloatArray[(5) as usize] + self.regionTextureRectangleFloatArray[(1) as usize]) / 2.0_f32;
+            jcall!(self.glUtil).rotateUVs(self.regionTextureRectangleFloatArray.clone(), ((-({ let java_field = jcall!(self.openGLESImageProperties).angle.clone(); java_field })) as f32), u_center.clone(), v_center.clone());
+            jcall!(gl).glPushMatrix();
+            let mut imageProcessor: Option<Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImageProcessor::OpenGLESImageProcessorDyn>>> = (unsafe { &mut *self.jouter }).imageProcessor.clone();
+            jcall!((unsafe { &mut *self.jouter }).openGLESImageTranslate).translate(gl.clone(), self.jouter_rc.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImage::OpenGLESImageDyn>>), ((x) as f32), ((-y) as f32));
+            jcall!(imageProcessor).scale(gl.clone(), ({ let java_field = jcall!(self.openGLESImageProperties).scaleX.clone(); java_field }).clone(), ({ let java_field = jcall!(self.openGLESImageProperties).scaleY.clone(); java_field }).clone());
+            jcall!(imageProcessor).colorMask(gl.clone(), ({ let java_field = jcall!(self.openGLESImageProperties).redf.clone(); java_field }).clone(), ({ let java_field = jcall!(self.openGLESImageProperties).greenf.clone(); java_field }).clone(), ({ let java_field = jcall!(self.openGLESImageProperties).bluef.clone(); java_field }).clone(), ({ let java_field = jcall!(self.openGLESImageProperties).alphaf.clone(); java_field }).clone());
+            jcall!((unsafe { &mut *self.jouter }).openGLESImageTranslate).translate2(gl.clone(), self.jouter_rc.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImage::OpenGLESImageDyn>>));
+            jcall!(self.regionRectangleVertexFloatBuffer).put(self.regionRectangleFloatArray.clone());
+            jcall!(self.glUtil).position(self.regionRectangleVertexFloatBuffer.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>), 0);
+            jcall!(gl).glVertexPointer(3, crate::javax::microedition::khronos::opengles::GL10::GL10_GL_FLOAT.with(Clone::clone).clone(), 0, self.regionRectangleVertexFloatBuffer.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>));
+            jcall!(gl).glEnableClientState(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_VERTEX_ARRAY.with(Clone::clone).clone());
+            jcall!(gl).glEnable(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone());
+            jcall!(gl).glBindTexture(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone(), ({ let java_field = jcall!(self.openGLESImageProperties).textureID.clone(); java_field }).clone());
+            jcall!(gl).glEnableClientState(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_COORD_ARRAY.with(Clone::clone).clone());
+            jcall!(self.regionTextureVertexFloatBuffer).put(self.regionTextureRectangleFloatArray.clone());
+            jcall!(self.glUtil).position(self.regionTextureVertexFloatBuffer.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>), 0);
+            jcall!(gl).glTexCoordPointer(2, crate::javax::microedition::khronos::opengles::GL10::GL10_GL_FLOAT.with(Clone::clone).clone(), 0, self.regionTextureVertexFloatBuffer.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>));
+            jcall!(gl).glDrawArrays(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TRIANGLE_STRIP.with(Clone::clone).clone(), 0, 4);
+            jcall!(gl).glDisableClientState(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_VERTEX_ARRAY.with(Clone::clone).clone());
+            jcall!(gl).glDisableClientState(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_COORD_ARRAY.with(Clone::clone).clone());
+            jcall!(gl).glDisable(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone());
+            jcall!(gl).glPopMatrix();
+        }
+        
+
+        pub fn draw(&mut self, mut gl: Option<Rc<RefCell<dyn GL10>>>, mut x: i32, mut y: i32, mut z: i32) {
+            let mut width: i32 = (unsafe { &mut *self.jouter }).getWidth();
+            let mut height: i32 = (unsafe { &mut *self.jouter }).getHeight();
+            self.regionRectangleFloatArray[(7) as usize] = ((jcall!(self.displayInfoSingleton).getLastHeight()) as f32);
+            self.regionRectangleFloatArray[(1) as usize] = self.regionRectangleFloatArray[(7) as usize] - ((height) as f32);
+            self.regionRectangleFloatArray[(3) as usize] = ((width) as f32);
+            self.regionRectangleFloatArray[(4) as usize] = { let java_value = (self.regionRectangleFloatArray[(1) as usize]).clone(); java_value }.clone();
+            self.regionRectangleFloatArray[(9) as usize] = { let java_value = (self.regionRectangleFloatArray[(3) as usize]).clone(); java_value }.clone();
+            self.regionRectangleFloatArray[(10) as usize] = { let java_value = (self.regionRectangleFloatArray[(7) as usize]).clone(); java_value }.clone();
+            self.regionTextureRectangleFloatArray[(0) as usize] = 0.0_f32;
+            self.regionTextureRectangleFloatArray[(1) as usize] = 1.0_f32;
+            self.regionTextureRectangleFloatArray[(2) as usize] = 1.0_f32;
+            self.regionTextureRectangleFloatArray[(3) as usize] = 1.0_f32;
+            self.regionTextureRectangleFloatArray[(4) as usize] = 0.0_f32;
+            self.regionTextureRectangleFloatArray[(5) as usize] = 0.0_f32;
+            self.regionTextureRectangleFloatArray[(6) as usize] = 1.0_f32;
+            self.regionTextureRectangleFloatArray[(7) as usize] = 0.0_f32;
+            jcall!(gl).glPushMatrix();
+            jcall!((unsafe { &mut *self.jouter }).openGLESImageTranslate).translate(gl.clone(), self.jouter_rc.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImage::OpenGLESImageDyn>>), ((x) as f32), ((-y) as f32));
+            let mut imageProcessor: Option<Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImageProcessor::OpenGLESImageProcessorDyn>>> = (unsafe { &mut *self.jouter }).imageProcessor.clone();
+            jcall!(imageProcessor).scale(gl.clone(), ({ let java_field = jcall!(self.openGLESImageProperties).scaleX.clone(); java_field }).clone(), ({ let java_field = jcall!(self.openGLESImageProperties).scaleY.clone(); java_field }).clone());
+            jcall!(imageProcessor).colorMask(gl.clone(), ({ let java_field = jcall!(self.openGLESImageProperties).redf.clone(); java_field }).clone(), ({ let java_field = jcall!(self.openGLESImageProperties).greenf.clone(); java_field }).clone(), ({ let java_field = jcall!(self.openGLESImageProperties).bluef.clone(); java_field }).clone(), ({ let java_field = jcall!(self.openGLESImageProperties).alphaf.clone(); java_field }).clone());
+            jcall!((unsafe { &mut *self.jouter }).openGLESImageTranslate).translate2(gl.clone(), self.jouter_rc.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImage::OpenGLESImageDyn>>));
+            jcall!(self.regionRectangleVertexFloatBuffer).put(self.regionRectangleFloatArray.clone());
+            jcall!(self.glUtil).position(self.regionRectangleVertexFloatBuffer.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>), 0);
+            jcall!(gl).glVertexPointer(3, crate::javax::microedition::khronos::opengles::GL10::GL10_GL_FLOAT.with(Clone::clone).clone(), 0, self.regionRectangleVertexFloatBuffer.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>));
+            jcall!(gl).glEnableClientState(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_VERTEX_ARRAY.with(Clone::clone).clone());
+            jcall!(gl).glEnable(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone());
+            jcall!(gl).glBindTexture(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone(), ({ let java_field = jcall!(self.openGLESImageProperties).textureID.clone(); java_field }).clone());
+            jcall!(gl).glEnableClientState(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_COORD_ARRAY.with(Clone::clone).clone());
+            jcall!(self.glUtil).rotateUVs(self.regionTextureRectangleFloatArray.clone(), ((-({ let java_field = jcall!(self.openGLESImageProperties).angle.clone(); java_field })) as f32), 0.5_f32, 0.5_f32);
+            jcall!(self.glUtil).position(self.textureVertexFloatBuffer.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>), 0);
+            jcall!(self.textureVertexFloatBuffer).put(self.regionTextureRectangleFloatArray.clone());
+            jcall!(self.glUtil).position(self.textureVertexFloatBuffer.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>), 0);
+            jcall!(gl).glTexCoordPointer(2, crate::javax::microedition::khronos::opengles::GL10::GL10_GL_FLOAT.with(Clone::clone).clone(), 0, self.textureVertexFloatBuffer.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>));
+            jcall!(gl).glDrawArrays(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TRIANGLE_STRIP.with(Clone::clone).clone(), 0, 4);
+            jcall!(gl).glDisableClientState(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_VERTEX_ARRAY.with(Clone::clone).clone());
+            jcall!(gl).glDisableClientState(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_COORD_ARRAY.with(Clone::clone).clone());
+            jcall!(gl).glDisable(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone());
+            jcall!(gl).glPopMatrix();
+        }
+}
+impl std::ops::Deref for OpenGLESGL10ImageAnonymous1 {
+    type Target = OpenGLESImageDraw;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for OpenGLESGL10ImageAnonymous1 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
 
 

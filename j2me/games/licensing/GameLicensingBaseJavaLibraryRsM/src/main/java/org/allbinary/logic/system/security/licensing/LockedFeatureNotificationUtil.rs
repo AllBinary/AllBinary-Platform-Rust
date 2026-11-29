@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.security.licensing
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -54,7 +54,9 @@ impl LockedFeatureNotificationUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        { let this = Some(Rc::new(RefCell::new(Self::new_struct())));
+        jcall!(this).gameNotificationEvent = GameNotificationEvent::new((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()), ({ let java_field = jcall!(LicenseStrings::LicenseStrings::getInstance()).LOCKED.clone(); java_field }).clone(), jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(3), ({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field }).clone(), ({ let java_field = jcall!(BooleanFactory::getInstance()).FALSE.clone(); java_field }).clone());
+        this }
     }
     
 

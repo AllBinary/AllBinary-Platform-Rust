@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.motion.button
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -61,9 +61,9 @@ impl CurrentlyPressedTouchButtonSingletonDebug {
             RELEASED_AND_FIRED_2: String::new(),
             RELEASED_AND_NOT_FIRED: String::new(),
         };
-        this.string = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
-        this.listString = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
-        this.appendText = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        this.string = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
+        this.listString = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
+        this.appendText = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         this.PRESSED_AND_FIRED = String::from("pressed & fired");
         this.PRESSED_AND_NOT_FIRED = String::from("pressed in button but not fired");
         this.ASSOCIATED_RELEASED_AND_FIRED = String::from("assoc. rel & fired");
@@ -86,7 +86,7 @@ impl CurrentlyPressedTouchButtonSingletonDebug {
     pub fn appendTouchButtonInput(&mut self, mut append: String, mut touchButtonInput: Option<Rc<RefCell<TouchButtonInput>>>) {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(jcall!(touchButtonInput).toString());
-        jcall!(stringBuffer).append({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(append.clone());
         self.appendText = { let java_value = (jcall!(stringBuffer).toString()).clone(); java_value };
         self.string = { let java_value = (jcall!(StringMaker::new()).append(self.listString.clone()).append(self.appendText.clone()).toString()).clone(); java_value };
@@ -100,7 +100,7 @@ impl CurrentlyPressedTouchButtonSingletonDebug {
     
 
     pub fn clearLog(&mut self, mut x: i32, mut y: i32) {
-        self.appendText = { let java_value = (jcall!(StringMaker::new()).append(GPoint::toStringStatic(x.clone(), y.clone(), 0)).append({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone()).toString()).clone(); java_value };
+        self.appendText = { let java_value = (jcall!(StringMaker::new()).append(GPoint::toStringStatic(x.clone(), y.clone(), 0)).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone()).toString()).clone(); java_value };
         self.string = { let java_value = (jcall!(StringMaker::new()).append(self.listString.clone()).append(self.appendText.clone()).toString()).clone(); java_value };
     }
     

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.input.event
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -40,7 +40,7 @@ pub struct GameKeyEventFactory {
     pub ARRAY: Vec<Vec<Option<Rc<RefCell<GameKeyEvent>>>>>,
 }
 
-pub static mut GameKeyEventFactory_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone());
+pub static mut GameKeyEventFactory_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
 impl GameKeyEventFactory {
 
@@ -50,7 +50,7 @@ impl GameKeyEventFactory {
     
 
     pub fn getInstance() -> Option<Rc<RefCell<GameKeyEventFactory>>> {
-        if match (&unsafe { GameKeyEventFactory_instance.clone() }, &{ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&unsafe { GameKeyEventFactory_instance.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             unsafe { *GameKeyEventFactory_instance = crate::java_into_object(GameKeyEventFactory::new()) };
         }
         return { let java_object = (unsafe { GameKeyEventFactory_instance.clone() }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<GameKeyEventFactory>>>>().expect("ClassCastException").clone()) };
@@ -69,7 +69,7 @@ impl GameKeyEventFactory {
         this.TOUCH_BUTTON_SOURCE_ID = 2;
         this.MOTION_GESTURE_SOURCE_ID = 3;
         this.MAX_SOURCES = 4;
-        this.ARRAY = vec![vec![None; ({ let java_field = jcall!(InputFactory::getInstance()).MAX.clone(); java_field }) as usize]; (this.MAX_SOURCES) as usize];
+        this.ARRAY = vec![vec![None; (({ let java_field = jcall!(InputFactory::getInstance()).MAX.clone(); java_field })) as usize]; (this.MAX_SOURCES) as usize];
         this
     }
 
@@ -80,14 +80,14 @@ impl GameKeyEventFactory {
 
     pub fn init(&mut self) {
         let mut nullUtil: Option<Rc<RefCell<NullUtil>>> = NullUtil::getInstance();
-        let mut size: i32 = { let java_field = jcall!(InputFactory::getInstance()).MAX.clone(); java_field }.clone();
+        let mut size: i32 = ({ let java_field = jcall!(InputFactory::getInstance()).MAX.clone(); java_field }).clone();
         {
             let mut index: i32 = self.MAX_SOURCES.clone();
             while { index -= 1; index } >= 0 {
             {
                 let mut index2: i32 = size.clone();
                 while { index2 -= 1; index2 } >= 0 {
-                { let java_index = (index2) as usize; self.ARRAY[(index) as usize][java_index] = GameKeyEvent::createEvent(crate::java_into_object({ let java_field = jcall!(nullUtil).NULL_OBJECT.clone(); java_field }.clone()), index.clone(), index2.clone()); };
+                { let java_index0 = (index) as usize; { let java_index = (index2) as usize; self.ARRAY[java_index0][java_index] = GameKeyEvent::createEvent(crate::java_into_object(({ let java_field = jcall!(nullUtil).NULL_OBJECT.clone(); java_field }).clone()), index.clone(), index2.clone()); } };
                 }
             }
             }

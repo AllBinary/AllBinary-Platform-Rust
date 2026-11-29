@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.animation
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -39,10 +39,22 @@ pub struct IndexedAnimation {
     pub animationBehaviorP: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>,
 }
 
-// impl IndexedAnimationInterface for IndexedAnimation with the methods of the trait
+impl IndexedAnimationInterface for IndexedAnimation {
+    fn reset(&mut self) { Self::reset(self) }
+    fn setFrame(&mut self, mut index: i32) { Self::setFrame(self, index) }
+    fn getFrame(&mut self) -> i32 { Self::getFrame(self) }
+}
 impl crate::org::allbinary::animation::AnimationInterface::AnimationInterface for IndexedAnimation {
     fn nextFrame(&mut self) { crate::org::allbinary::animation::Animation::Animation::nextFrame(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self)) }
     fn paintThreedXYZ(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, p2: i32, p3: i32, p4: i32) { crate::org::allbinary::animation::Animation::Animation::paintThreedXYZ(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self), p1, p2, p3, p4) }
+}
+impl crate::org::allbinary::animation::SequenceInterface::SequenceInterface for IndexedAnimation {
+    fn setSequence(&mut self, mut sequence: Vec<i32>) { Self::setSequence(self, sequence) }
+    fn getSequence(&mut self) -> Vec<i32> { Self::getSequence(self) }
+}
+impl crate::org::allbinary::animation::SequentialAnimationInterface::SequentialAnimationInterface for IndexedAnimation {
+    fn getSize(&mut self) -> i32 { Self::getSize(self) }
+    fn previousFrame(&mut self) { Self::previousFrame(self) }
 }
 impl crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface for IndexedAnimation {
     fn paintXY(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, p2: i32, p3: i32) { crate::org::allbinary::animation::Animation::Animation::paintXY(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self), p1, p2, p3) }
@@ -91,7 +103,7 @@ impl IndexedAnimation {
 
     // throws Exception
     pub fn getAnimationSize(&mut self) -> i32 {
-        panic!("{:?}", format!("{}: {:?}", "Exception", ({ let java_field = jcall!(self.commonStrings).NOT_IMPLEMENTED.clone(); java_field }.clone())));
+        panic!("{:?}", format!("{}: {:?}", "Exception", (({ let java_field = jcall!(self.commonStrings).NOT_IMPLEMENTED.clone(); java_field }).clone())));
     }
     
 

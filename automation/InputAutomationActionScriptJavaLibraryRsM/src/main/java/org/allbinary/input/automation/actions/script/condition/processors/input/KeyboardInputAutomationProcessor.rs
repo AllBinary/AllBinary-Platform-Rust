@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.actions.script.condition.processors.input
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -59,7 +59,7 @@ impl KeyboardInputAutomationProcessor {
     pub fn process(mut keyActionScriptInputInterface: Option<Rc<RefCell<dyn KeyboardActionScriptInputInterface>>>) {
         let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
         let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-        jcall!(logUtil).putF(format!("{}{}", { let java_field = jcall!(CommonLabels::getInstance()).START.clone(); java_field }, jcall!(keyActionScriptInputInterface).toString()), crate::java_into_object(String::from("KeyInputAutomationProcessor")), { let java_field = jcall!(commonStrings).PROCESS.clone(); java_field }.clone());
+        jcall!(logUtil).putF(format!("{}{}", ({ let java_field = jcall!(CommonLabels::getInstance()).START.clone(); java_field }), jcall!(keyActionScriptInputInterface).toString()), crate::java_into_object(String::from("KeyInputAutomationProcessor")), ({ let java_field = jcall!(commonStrings).PROCESS.clone(); java_field }).clone());
         let mut inputRobotInterface: Option<Rc<RefCell<dyn InputRobotInterface>>> = jcall!(keyActionScriptInputInterface).getInputRobotInterface();
         let mut integer: Vec<Option<i32>> = jcall!(keyActionScriptInputInterface).getKeyArray();
         if jcall!(keyActionScriptInputInterface).getDelayBetweenKeys() == 0 {

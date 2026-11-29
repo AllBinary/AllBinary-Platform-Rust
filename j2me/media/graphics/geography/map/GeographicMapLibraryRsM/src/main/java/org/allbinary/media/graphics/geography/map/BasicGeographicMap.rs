@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.media.graphics.geography.map
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -48,7 +48,22 @@ pub struct BasicGeographicMap {
 }
 
 pub static BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY: crate::JavaStatic<Vec<Option<Rc<RefCell<dyn BasicGeographicMapDyn>>>>> = crate::JavaStatic::new(|| vec![None; (0) as usize]);
-// impl GeographicMapInterface for BasicGeographicMap with the methods of the trait
+impl GeographicMapInterface for BasicGeographicMap {
+    fn getId(&mut self) -> Option<i32> { Self::getId(self) }
+    fn getName(&mut self) -> String { Self::getName(self) }
+    fn reset(&mut self) { Self::reset(self) }
+    fn getAllBinaryTiledLayer(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> { Self::getAllBinaryTiledLayer(self) }
+    fn getCellPositionsAt(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>>, mut currentCellPositionArray: Vec<Vec<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>>>, mut cellPositionArray: Vec<Vec<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>>>) -> bool { Self::getCellPositionsAt(self, layer, currentCellPositionArray, cellPositionArray) }
+    fn getCellPositionAtXY(&mut self, mut x: i32, mut y: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> { Self::getCellPositionAtXY(self, x, y) }
+    fn getCellPositionAtXYNoThrow(&mut self, mut x: i32, mut y: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> { Self::getCellPositionAtXYNoThrow(self, x, y) }
+    fn getCellTypeFromMapCellTypeInt(&mut self, mut cellTypeId: i32) -> i32 { Self::getCellTypeFromMapCellTypeInt(self, cellTypeId) }
+    fn getCellTypeAtXY(&mut self, mut x: i32, mut y: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellTypeDyn>>> { Self::getCellTypeAtXY(self, x, y) }
+    fn getCellTypeAt(&mut self, mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellTypeDyn>>> { Self::getCellTypeAt(self, cellPosition) }
+    fn getGeographicMapCellPositionFactory(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory::BasicGeographicMapCellPositionFactoryDyn>>> { Self::getGeographicMapCellPositionFactory(self) }
+    fn getGeographicMapCellPositionFactoryInterface(&mut self) -> Option<Rc<RefCell<dyn GeographicMapCellPositionFactoryInterface>>> { Self::getGeographicMapCellPositionFactoryInterface(self) }
+    fn getForegroundBasicColor(&mut self) -> Option<Rc<RefCell<BasicColor>>> { Self::getForegroundBasicColor(self) }
+    fn getBackgroundBasicColor(&mut self) -> Option<Rc<RefCell<BasicColor>>> { Self::getBackgroundBasicColor(self) }
+}
 
 impl BasicGeographicMap {
     
@@ -104,32 +119,32 @@ impl BasicGeographicMap {
                 if jcall!(oldGeographicMapCellPosition).getColumn() - 1 >= 0 {
                     return { let java_receiver = self.geographicMapCellPositionFactory.clone(); let java_arguments = (jcall!(oldGeographicMapCellPosition).getColumn() - 1, jcall!(oldGeographicMapCellPosition).getRow(),); let java_result = jcall!(java_receiver).getAt(java_arguments.0, java_arguments.1); java_result };
                 } else {
-                    return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
+                    return crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
                 }
             }
             switch_value if switch_value == 1 => {
-                if jcall!(oldGeographicMapCellPosition).getColumn() + 1 < { let java_value = jcall!(self.getAllBinaryTiledLayer()).getColumns(); java_value } {
+                if jcall!(oldGeographicMapCellPosition).getColumn() + 1 < ({ let java_value = jcall!(self.getAllBinaryTiledLayer()).getColumns(); java_value }) {
                     return { let java_receiver = self.geographicMapCellPositionFactory.clone(); let java_arguments = (jcall!(oldGeographicMapCellPosition).getColumn() + 1, jcall!(oldGeographicMapCellPosition).getRow(),); let java_result = jcall!(java_receiver).getAt(java_arguments.0, java_arguments.1); java_result };
                 } else {
-                    return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
+                    return crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
                 }
             }
             switch_value if switch_value == 2 => {
                 if jcall!(oldGeographicMapCellPosition).getRow() - 1 >= 0 {
                     return { let java_receiver = self.geographicMapCellPositionFactory.clone(); let java_arguments = (jcall!(oldGeographicMapCellPosition).getColumn(), jcall!(oldGeographicMapCellPosition).getRow() - 1,); let java_result = jcall!(java_receiver).getAt(java_arguments.0, java_arguments.1); java_result };
                 } else {
-                    return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
+                    return crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
                 }
             }
             switch_value if switch_value == 3 => {
-                if jcall!(oldGeographicMapCellPosition).getRow() + 1 < { let java_value = jcall!(self.getAllBinaryTiledLayer()).getRows(); java_value } {
+                if jcall!(oldGeographicMapCellPosition).getRow() + 1 < ({ let java_value = jcall!(self.getAllBinaryTiledLayer()).getRows(); java_value }) {
                     return { let java_receiver = self.geographicMapCellPositionFactory.clone(); let java_arguments = (jcall!(oldGeographicMapCellPosition).getColumn(), jcall!(oldGeographicMapCellPosition).getRow() + 1,); let java_result = jcall!(java_receiver).getAt(java_arguments.0, java_arguments.1); java_result };
                 } else {
-                    return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
+                    return crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
                 }
             }
             _ => {
-                return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
+                return crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
             }
         }
     }
@@ -167,13 +182,14 @@ impl BasicGeographicMap {
                 Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-                return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
+                return crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
                 None
                 }
             };
         if let Some(java_return) = java_try_result { return java_return; }
+        unreachable!("try statement")
         } else {
-            return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
+            return crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
         }
     }
     
@@ -251,6 +267,47 @@ impl BasicGeographicMap {
     pub fn getGeographicMapCellTypeFactory(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory::GeographicMapCellTypeFactoryDyn>>> {
         return self.geographicMapCellTypeFactory.clone();
     }
+    
+
+    pub fn getId(&mut self) -> Option<i32> {
+        return self.base.getId();
+    }
+    
+
+    pub fn getName(&mut self) -> String {
+        return self.base.getName();
+    }
+    
+
+    pub fn reset(&mut self) {
+        self.base.reset();
+    }
+    
+
+    pub fn getAllBinaryTiledLayer(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> {
+        return self.base.getAllBinaryTiledLayer();
+    }
+    
+
+    pub fn getCellTypeFromMapCellTypeInt(&mut self, mut cellTypeId: i32) -> i32 {
+        return { let java_arguments = (cellTypeId.clone(),); self.base.getCellTypeFromMapCellTypeInt(java_arguments.0) };
+    }
+    
+
+    // throws Exception
+    pub fn getCellTypeAt(&mut self, mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellTypeDyn>>> {
+        return { let java_arguments = (cellPosition.clone(),); self.base.getCellTypeAt(java_arguments.0) };
+    }
+    
+
+    pub fn getForegroundBasicColor(&mut self) -> Option<Rc<RefCell<BasicColor>>> {
+        return self.base.getForegroundBasicColor();
+    }
+    
+
+    pub fn getBackgroundBasicColor(&mut self) -> Option<Rc<RefCell<BasicColor>>> {
+        return self.base.getBackgroundBasicColor();
+    }
 }
 impl std::ops::Deref for BasicGeographicMap {
     type Target = SimpleGeographicMap;
@@ -284,6 +341,14 @@ impl BasicGeographicMapDyn for BasicGeographicMap {
 impl crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn for BasicGeographicMap {
     fn as_SimpleGeographicMap(&self) -> &crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMap { &self.base }
     fn as_SimpleGeographicMap_mut(&mut self) -> &mut crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMap { &mut self.base }
+    fn getId(&mut self) -> Option<i32> { Self::getId(self) }
+    fn getName(&mut self) -> String { Self::getName(self) }
+    fn reset(&mut self) { Self::reset(self) }
+    fn getAllBinaryTiledLayer(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> { Self::getAllBinaryTiledLayer(self) }
+    fn getCellTypeAt(&mut self, mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellTypeDyn>>> { Self::getCellTypeAt(self, cellPosition) }
+    fn getCellTypeFromMapCellTypeInt(&mut self, mut cellTypeId: i32) -> i32 { Self::getCellTypeFromMapCellTypeInt(self, cellTypeId) }
+    fn getForegroundBasicColor(&mut self) -> Option<Rc<RefCell<BasicColor>>> { Self::getForegroundBasicColor(self) }
+    fn getBackgroundBasicColor(&mut self) -> Option<Rc<RefCell<BasicColor>>> { Self::getBackgroundBasicColor(self) }
 }
 
 

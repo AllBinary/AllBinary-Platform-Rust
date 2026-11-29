@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.data.tree.dom.document
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -61,7 +61,7 @@ impl DomDocumentFileHelper {
     // throws Exception
     pub fn createDocument(mut xmlFile: Option<Rc<RefCell<AbFile>>>) -> Option<Rc<RefCell<Document>>> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            return Some(DomDocumentHelper::DomDocumentHelper::create1(AbFileInputStream::new(xmlFile.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::AbFileInputStream::AbFileInputStreamDyn>>)));
+            return Some(DomDocumentHelper::DomDocumentHelper::create1(AbFileInputStream::createFromAbFile(xmlFile.clone()).map(|reference| reference as Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>)));
         })) {
             Ok(java_return) => java_return,
             Err(e) => {

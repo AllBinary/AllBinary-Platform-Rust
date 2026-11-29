@@ -1,10 +1,11 @@
 // Generated Code Do Not Modify
 // package org.allbinary.device
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
+use crate::javax::microedition::lcdui::Graphics::Graphics;
 use crate::javax::microedition::khronos::opengles::GL::GL;
 use crate::javax::microedition::khronos::opengles::GL10::GL10;
 use crate::javax::microedition::lcdui::Font::Font;
@@ -23,6 +24,7 @@ macro_rules! jcall {
 }
 
 pub struct OpenGLESGraphics {
+    pub base: Graphics,
     pub commonStrings: Option<Rc<RefCell<CommonStrings>>>,
     pub gl: Option<Rc<RefCell<dyn GL10>>>,
 }
@@ -35,19 +37,16 @@ impl GraphicsInterface for OpenGLESGraphics {
 }
 
 impl OpenGLESGraphics {
-
-    pub fn toString(&mut self) -> String {
-        String::from(std::any::type_name::<Self>())
-    }
     
 
     pub fn new_struct() -> Self {
         let mut this = Self {
+            base: Graphics::new_struct(),
             commonStrings: None,
             gl: None,
         };
         this.commonStrings = CommonStrings::getInstance();
-        this.gl = NullGL10_NULL_GL10.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn GL10>>);
+        this.gl = crate::org::allbinary::device::NullGL10::NullGL10_NULL_GL10.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn GL10>>);
         this
     }
 
@@ -91,7 +90,15 @@ impl OpenGLESGraphics {
         panic!("{:?}", format!("{}: {:?}", "RuntimeException", ()));
     }
 }
-pub trait OpenGLESGraphicsDyn: std::any::Any + crate::org::allbinary::device::GraphicsInterface::GraphicsInterface + crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface {
+impl std::ops::Deref for OpenGLESGraphics {
+    type Target = Graphics;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for OpenGLESGraphics {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+pub trait OpenGLESGraphicsDyn: crate::javax::microedition::lcdui::Graphics::GraphicsDyn + crate::org::allbinary::device::GraphicsInterface::GraphicsInterface + crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface {
     fn as_OpenGLESGraphics(&self) -> &OpenGLESGraphics;
     fn as_OpenGLESGraphics_mut(&mut self) -> &mut OpenGLESGraphics;
     fn updateGL(&mut self, mut gl: Option<Rc<RefCell<dyn GL>>>) { OpenGLESGraphics::updateGL(self.as_OpenGLESGraphics_mut(), gl) }
@@ -104,6 +111,11 @@ pub trait OpenGLESGraphicsDyn: std::any::Any + crate::org::allbinary::device::Gr
 impl OpenGLESGraphicsDyn for OpenGLESGraphics {
     fn as_OpenGLESGraphics(&self) -> &OpenGLESGraphics { self }
     fn as_OpenGLESGraphics_mut(&mut self) -> &mut OpenGLESGraphics { self }
+}
+
+impl crate::javax::microedition::lcdui::Graphics::GraphicsDyn for OpenGLESGraphics {
+    fn as_Graphics(&self) -> &crate::javax::microedition::lcdui::Graphics::Graphics { &self.base }
+    fn as_Graphics_mut(&mut self) -> &mut crate::javax::microedition::lcdui::Graphics::Graphics { &mut self.base }
 }
 
 

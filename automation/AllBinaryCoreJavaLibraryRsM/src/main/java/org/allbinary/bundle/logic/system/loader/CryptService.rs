@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.bundle.logic.system.loader
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -64,8 +64,8 @@ impl CryptService {
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
         this.abCryptUtil = AbCryptUtil::getInstance();
-        jcall!(Globals::getInstance()).init({ let java_argument = jcall!(std::any::type_name_of_val(&this)).getClassLoader(); java_argument }, String::from("./"));
-        { let java_receiver = this.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Set Globals: "), URLGLOBALS::getWebappPath()), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        jcall!(Globals::getInstance()).init({ let java_argument = crate::java::lang::ClassLoader::ClassLoader::getSystemClassLoader(); java_argument }, String::from("./"));
+        { let java_receiver = this.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Set Globals: "), URLGLOBALS::getWebappPath()), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         this
     }
 
@@ -94,7 +94,7 @@ impl CryptService {
 
     pub fn showLicenseDialog(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut e: String) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             let mut basicTextJDialog: Option<Rc<RefCell<BasicTextJDialog>>> = BasicTextJDialog::new1(e.to_string());
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 let mut abeLicenseInterface: Option<Rc<RefCell<dyn AbeLicenseInterface>>> = jcall!(AbeLicenseInterfaceFactory::getInstance()).getLicenseInstance(abeClientInformation.clone());
@@ -108,7 +108,7 @@ impl CryptService {
                 Err(e2) => {
             let e2: String = crate::java::lang::Exception::java_panic_message(&e2);
 
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }.clone(), crate::java_into_object(e2.clone()));
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }).clone(), crate::java_into_object(e2.clone()));
                 }
             }
             jcall!(basicTextJDialog).addCloseListener(ExitCloseListener::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::gui::dialog::CloseJDialogListenerInterface::CloseJDialogListenerInterface>>));
@@ -118,7 +118,7 @@ impl CryptService {
             Err(e3) => {
             let e3: String = crate::java::lang::Exception::java_panic_message(&e3);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }.clone(), crate::java_into_object(e3.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }).clone(), crate::java_into_object(e3.clone()));
             }
         }
     }

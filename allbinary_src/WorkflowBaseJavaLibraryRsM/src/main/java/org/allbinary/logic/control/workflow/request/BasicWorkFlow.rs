@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.control.workflow.request
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -38,6 +38,8 @@ use crate::org::allbinary::logic::string::StringUtil::StringUtil;
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::org::w3c::dom::Document::Document;
 use crate::org::w3c::dom::Node::Node;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 
 // Borrows the object of a Java reference
@@ -73,9 +75,9 @@ impl BasicWorkFlow {
         };
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
-        this.workFlowName = { let java_value = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_value }.clone();
+        this.workFlowName = { let java_value = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field })).clone(); java_value }.clone();
         this.workFlowDoc = { let java_value = (DomDocumentHelper::create()).clone(); java_value };
-        let mut workFlowNode: Option<Rc<RefCell<Node>>> = { let java_receiver = this.workFlowDoc.clone(); let java_arguments = ({ let java_field = jcall!(WorkFlowData::getInstance()).WORKFLOW.clone(); java_field }.clone(),); let java_result = jcall!(java_receiver).createElement(java_arguments.0); java_result };
+        let mut workFlowNode: Option<Rc<RefCell<Node>>> = { let java_receiver = this.workFlowDoc.clone(); let java_arguments = (({ let java_field = jcall!(WorkFlowData::getInstance()).WORKFLOW.clone(); java_field }).clone(),); let java_result = jcall!(java_receiver).createElement(java_arguments.0); java_result };
         jcall!(this.workFlowDoc).appendChild(workFlowNode.clone());
         this
     }
@@ -98,8 +100,8 @@ impl BasicWorkFlow {
         let mut weblisketSession: Option<Rc<RefCell<WeblisketSession>>> = WeblisketSession::new2(hashMap.clone(), pageContext.clone());
         this.storeName = { let java_value = (jcall!(weblisketSession).getStoreName()).clone(); java_value };
         let mut requestHashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(RequestParams::new1_PageContext(pageContext.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::communication::http::request::RequestParams::RequestParamsDyn>>)).toHashMap();
-        this.workFlowName = { let java_value = ({ let java_object = (jcall!(requestHashMap).get(crate::java_into_object({ let java_field = jcall!(WorkFlowData::getInstance()).NAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.workFlowDoc = { let java_value = (DomDocumentHelper::create1_String({ let java_object = (jcall!(requestHashMap).get(crate::java_into_object({ let java_field = jcall!(WorkFlowData::getInstance()).DATA.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
+        this.workFlowName = { let java_value = ({ let java_object = (jcall!(requestHashMap).get(crate::java_into_object(({ let java_field = jcall!(WorkFlowData::getInstance()).NAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.workFlowDoc = { let java_value = (DomDocumentHelper::create1_String({ let java_object = (jcall!(requestHashMap).get(crate::java_into_object(({ let java_field = jcall!(WorkFlowData::getInstance()).DATA.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
         this
     }
 
@@ -118,9 +120,9 @@ impl BasicWorkFlow {
         };
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
-        this.workFlowName = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(WorkFlowData::getInstance()).NAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.storeName = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.workFlowDoc = { let java_value = (DomDocumentHelper::create1_String({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(WorkFlowData::getInstance()).DATA.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
+        this.workFlowName = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(WorkFlowData::getInstance()).NAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.storeName = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.workFlowDoc = { let java_value = (DomDocumentHelper::create1_String({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(WorkFlowData::getInstance()).DATA.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
         this
     }
 
@@ -161,12 +163,12 @@ impl BasicWorkFlow {
     // throws Exception
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(WorkFlowData::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object(self.workFlowName.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object(self.storeName.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(WorkFlowData::getInstance()).DATA.clone(); java_field }.clone()), crate::java_into_object(XmlDocumentHelper::toString(self.workFlowDoc.clone())));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(WorkFlowData::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(self.workFlowName.clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(self.storeName.clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(WorkFlowData::getInstance()).DATA.clone(); java_field }).clone()), crate::java_into_object(XmlDocumentHelper::toString(self.workFlowDoc.clone())));
         let mut calendar: Option<Rc<RefCell<Calendar>>> = Calendar::getInstance();
         let mut time: String = (Some((jcall!(calendar).getTimeInMillis()) as i64)).expect("NullPointerException").to_string().clone();
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(EntryData::getInstance()).LASTMODIFIED.clone(); java_field }.clone()), crate::java_into_object(time.clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(EntryData::getInstance()).LASTMODIFIED.clone(); java_field }).clone()), crate::java_into_object(time.clone()));
         return hashMap.clone();
     }
     
@@ -174,8 +176,8 @@ impl BasicWorkFlow {
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = self.toHashMap();
-            let mut keySet: Option<Rc<RefCell<dyn Set>>> = jcall!(hashMap).keySet();
-            let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement({ let java_field = jcall!(WorkFlowData::getInstance()).WORKFLOW.clone(); java_field }.clone());
+            let mut keySet: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(hashMap).keySet();
+            let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(({ let java_field = jcall!(WorkFlowData::getInstance()).WORKFLOW.clone(); java_field }).clone());
             let mut nameArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(keySet).toArray();
             let mut size: i32 = (nameArray.len() as i32).clone();
             for index in (0..size) {
@@ -189,8 +191,8 @@ impl BasicWorkFlow {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLTAGSERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("toXmlNode()"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLTAGSERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("toXmlNode()"), crate::java_into_object(e.clone()));
             }
             return None;
             None
@@ -207,8 +209,8 @@ impl BasicWorkFlow {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLTAGSERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("toXmlDoc()"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLTAGSERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("toXmlDoc()"), crate::java_into_object(e.clone()));
             }
             return None;
             None
@@ -229,8 +231,8 @@ impl BasicWorkFlow {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLTAGSERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put(String::from("Failed to validate"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLTAGSERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(String::from("Failed to validate"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
             return false;
             None
@@ -251,7 +253,7 @@ impl BasicWorkFlow {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEWERROR.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEWERROR.clone(); java_field }).clone())) {
                 jcall!(self.logUtil).put(String::from("Failed to generate validation error info"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("validationInfo()"), crate::java_into_object(e.clone()));
             }
             return String::from("Error Getting Validation Info");

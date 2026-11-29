@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -71,10 +71,10 @@ impl MultiSelectPaintable {
             textLine2Y: 0,
         };
         this.rootNameList = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
-        this.totalCharArray = { let java_field = jcall!(NullUtil::getInstance()).NULL_CHAR_ARRAY.clone(); java_field }.clone();
-        this.rootNamesString = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        this.totalCharArray = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_CHAR_ARRAY.clone(); java_field }).clone();
+        this.rootNamesString = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         this.TOTAL = String::from("Total Selected: ");
-        this.backgroundColor = jcall!({ let java_field = jcall!(BasicColorFactory::getInstance()).GREY.clone(); java_field }).intValue();
+        this.backgroundColor = jcall!(({ let java_field = jcall!(BasicColorFactory::getInstance()).GREY.clone(); java_field })).intValue();
         this
     }
 
@@ -101,7 +101,7 @@ impl MultiSelectPaintable {
                 { let java_receiver = self.rootNameList.clone(); let java_arguments = (crate::java_into_object(jcall!(rtsLayer).getRootName()),); jcall!(java_receiver).add(java_arguments.0); };
             }
         }
-        let mut COMMA_SEP: String = { let java_field = jcall!(CommonSeps::getInstance()).COMMA_SEP.clone(); java_field }.clone();
+        let mut COMMA_SEP: String = ({ let java_field = jcall!(CommonSeps::getInstance()).COMMA_SEP.clone(); java_field }).clone();
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         for index in (0..={ let java_bound = jcall!(self.rootNameList).size() - 1; java_bound }).rev() {
             let mut rootName: String = { let java_object = (jcall!(self.rootNameList).get(index.clone())).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };

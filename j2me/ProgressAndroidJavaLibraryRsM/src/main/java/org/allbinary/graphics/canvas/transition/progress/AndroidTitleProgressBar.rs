@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.canvas.transition.progress
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -74,10 +74,10 @@ impl AndroidTitleProgressBar {
 
     pub fn new(mut title: String, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
         let this = Some(Rc::new(RefCell::new(Self::new_struct(title.clone(), backgroundBasicColor.clone(), foregroundBasicColor.clone()))));
-        jcall!(this).showTitleProgressBarRunnable = ShowTitleProgressBarRunnable::new((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()));
-        jcall!(this).dismissTitleProgressBarRunnable = DismissTitleProgressBarRunnable::new((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()));
-        jcall!(this).progressDialogPortionSetProgressRunnable = TitleProgressBarPortionSetProgressRunnable::new((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()));
-        jcall!(this).progressDialogSetProgressRunnable = TitleProgressBarSetProgressRunnable::new((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()));
+        jcall!(this).showTitleProgressBarRunnable = ShowTitleProgressBarRunnable::new(Option::as_ref(&this).expect("outer object").as_ptr(), this.clone(), this.clone());
+        jcall!(this).dismissTitleProgressBarRunnable = DismissTitleProgressBarRunnable::new(Option::as_ref(&this).expect("outer object").as_ptr(), this.clone(), this.clone());
+        jcall!(this).progressDialogPortionSetProgressRunnable = TitleProgressBarPortionSetProgressRunnable::new(Option::as_ref(&this).expect("outer object").as_ptr(), this.clone(), this.clone());
+        jcall!(this).progressDialogSetProgressRunnable = TitleProgressBarSetProgressRunnable::new(Option::as_ref(&this).expect("outer object").as_ptr(), this.clone(), this.clone());
         this
     }
     
@@ -98,7 +98,7 @@ impl AndroidTitleProgressBar {
 
     pub fn start(&mut self) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).START_METHOD_NAME.clone(); java_field }.clone());
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).START_METHOD_NAME.clone(); java_field }).clone());
             self.base.start();
             jcall!(self.progressActivity).runOnUiThread(self.showTitleProgressBarRunnable.clone().map(|reference| reference as Rc<RefCell<dyn Runnable>>));
         })) {
@@ -106,7 +106,7 @@ impl AndroidTitleProgressBar {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).START_METHOD_NAME.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).START_METHOD_NAME.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -114,7 +114,7 @@ impl AndroidTitleProgressBar {
 
     pub fn end(&mut self) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).END_METHOD_NAME.clone(); java_field }.clone());
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).END_METHOD_NAME.clone(); java_field }).clone());
             jcall!(self.progressActivity).runOnUiThread(self.dismissTitleProgressBarRunnable.clone().map(|reference| reference as Rc<RefCell<dyn Runnable>>));
             self.base.end();
         })) {
@@ -122,7 +122,7 @@ impl AndroidTitleProgressBar {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).END_METHOD_NAME.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).END_METHOD_NAME.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -138,7 +138,7 @@ impl AndroidTitleProgressBar {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.ADD_PORTION.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.ADD_PORTION.clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -154,7 +154,7 @@ impl AndroidTitleProgressBar {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.ADD_PORTION.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.ADD_PORTION.clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -169,7 +169,7 @@ impl AndroidTitleProgressBar {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setValue"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setValue"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -260,6 +260,8 @@ impl crate::org::allbinary::graphics::displayable::command::MyCommandInterface::
 
 pub struct TitleProgressBarSetProgressRunnable {
     pub androidTitleProgressBar: Option<Rc<RefCell<AndroidTitleProgressBar>>>,
+    pub jouter: *mut AndroidTitleProgressBar,
+    pub jouter_rc: Option<Rc<RefCell<AndroidTitleProgressBar>>>,
 }
 
 impl Runnable for TitleProgressBarSetProgressRunnable {
@@ -273,16 +275,18 @@ impl TitleProgressBarSetProgressRunnable {
     }
         
 
-        pub fn new_struct(mut androidTitleProgressBar: Option<Rc<RefCell<AndroidTitleProgressBar>>>) -> Self {
+        pub fn new_struct(jouter: *mut AndroidTitleProgressBar, jouter_rc: Option<Rc<RefCell<AndroidTitleProgressBar>>>, mut androidTitleProgressBar: Option<Rc<RefCell<AndroidTitleProgressBar>>>) -> Self {
             let mut this = Self {
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
             androidTitleProgressBar: None,
             };
             this.androidTitleProgressBar = androidTitleProgressBar.clone();
             this
         }
 
-        pub fn new(mut androidTitleProgressBar: Option<Rc<RefCell<AndroidTitleProgressBar>>>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(androidTitleProgressBar))))
+        pub fn new(jouter: *mut AndroidTitleProgressBar, jouter_rc: Option<Rc<RefCell<AndroidTitleProgressBar>>>, mut androidTitleProgressBar: Option<Rc<RefCell<AndroidTitleProgressBar>>>) -> Option<Rc<RefCell<Self>>> {
+            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), androidTitleProgressBar))))
         }
         
 
@@ -291,13 +295,13 @@ impl TitleProgressBarSetProgressRunnable {
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 let mut value: i32 = ((jcall!(self.androidTitleProgressBar).getValue()) as i32);
-                jcall!({ let java_field = jcall!(self.androidTitleProgressBar).progressActivity.clone(); java_field }).onTitleProgressBarSetProgress(value.clone());
+                jcall!(({ let java_field = jcall!(self.androidTitleProgressBar).progressActivity.clone(); java_field })).onTitleProgressBarSetProgress(value.clone());
             })) {
                 Ok(_) => {}
                 Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-                jcall!(logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).RUN.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+                jcall!(logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
                 }
             }
         }
@@ -305,6 +309,8 @@ impl TitleProgressBarSetProgressRunnable {
 
 pub struct TitleProgressBarPortionSetProgressRunnable {
     pub androidTitleProgressBar: Option<Rc<RefCell<AndroidTitleProgressBar>>>,
+    pub jouter: *mut AndroidTitleProgressBar,
+    pub jouter_rc: Option<Rc<RefCell<AndroidTitleProgressBar>>>,
 }
 
 impl Runnable for TitleProgressBarPortionSetProgressRunnable {
@@ -318,16 +324,18 @@ impl TitleProgressBarPortionSetProgressRunnable {
     }
         
 
-        pub fn new_struct(mut androidTitleProgressBar: Option<Rc<RefCell<AndroidTitleProgressBar>>>) -> Self {
+        pub fn new_struct(jouter: *mut AndroidTitleProgressBar, jouter_rc: Option<Rc<RefCell<AndroidTitleProgressBar>>>, mut androidTitleProgressBar: Option<Rc<RefCell<AndroidTitleProgressBar>>>) -> Self {
             let mut this = Self {
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
             androidTitleProgressBar: None,
             };
             this.androidTitleProgressBar = androidTitleProgressBar.clone();
             this
         }
 
-        pub fn new(mut androidTitleProgressBar: Option<Rc<RefCell<AndroidTitleProgressBar>>>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(androidTitleProgressBar))))
+        pub fn new(jouter: *mut AndroidTitleProgressBar, jouter_rc: Option<Rc<RefCell<AndroidTitleProgressBar>>>, mut androidTitleProgressBar: Option<Rc<RefCell<AndroidTitleProgressBar>>>) -> Option<Rc<RefCell<Self>>> {
+            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), androidTitleProgressBar))))
         }
         
 
@@ -335,14 +343,14 @@ impl TitleProgressBarPortionSetProgressRunnable {
             let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                let mut value: i32 = (((jcall!(self.androidTitleProgressBar).getValue() + jcall!(self.androidTitleProgressBar).getMaxValue() / (({ let java_field = jcall!(self.androidTitleProgressBar).portion.clone(); java_field }) as f32))) as i32);
-                jcall!({ let java_field = jcall!(self.androidTitleProgressBar).progressActivity.clone(); java_field }).onTitleProgressBarSetProgress(value.clone());
+                let mut value: i32 = (((jcall!(self.androidTitleProgressBar).getValue() + jcall!(self.androidTitleProgressBar).getMaxValue() / ((({ let java_field = jcall!(self.androidTitleProgressBar).portion.clone(); java_field })) as f32))) as i32);
+                jcall!(({ let java_field = jcall!(self.androidTitleProgressBar).progressActivity.clone(); java_field })).onTitleProgressBarSetProgress(value.clone());
             })) {
                 Ok(_) => {}
                 Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-                jcall!(logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).RUN.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+                jcall!(logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
                 }
             }
         }
@@ -350,6 +358,8 @@ impl TitleProgressBarPortionSetProgressRunnable {
 
 pub struct ShowTitleProgressBarRunnable {
     pub androidTitleProgressBar: Option<Rc<RefCell<AndroidTitleProgressBar>>>,
+    pub jouter: *mut AndroidTitleProgressBar,
+    pub jouter_rc: Option<Rc<RefCell<AndroidTitleProgressBar>>>,
 }
 
 impl Runnable for ShowTitleProgressBarRunnable {
@@ -363,16 +373,18 @@ impl ShowTitleProgressBarRunnable {
     }
         
 
-        pub fn new_struct(mut androidTitleProgressBar: Option<Rc<RefCell<AndroidTitleProgressBar>>>) -> Self {
+        pub fn new_struct(jouter: *mut AndroidTitleProgressBar, jouter_rc: Option<Rc<RefCell<AndroidTitleProgressBar>>>, mut androidTitleProgressBar: Option<Rc<RefCell<AndroidTitleProgressBar>>>) -> Self {
             let mut this = Self {
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
             androidTitleProgressBar: None,
             };
             this.androidTitleProgressBar = androidTitleProgressBar.clone();
             this
         }
 
-        pub fn new(mut androidTitleProgressBar: Option<Rc<RefCell<AndroidTitleProgressBar>>>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(androidTitleProgressBar))))
+        pub fn new(jouter: *mut AndroidTitleProgressBar, jouter_rc: Option<Rc<RefCell<AndroidTitleProgressBar>>>, mut androidTitleProgressBar: Option<Rc<RefCell<AndroidTitleProgressBar>>>) -> Option<Rc<RefCell<Self>>> {
+            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), androidTitleProgressBar))))
         }
         
 
@@ -381,13 +393,13 @@ impl ShowTitleProgressBarRunnable {
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 let mut maxValue: i32 = ((jcall!(self.androidTitleProgressBar).getMaxValue()) as i32);
-                jcall!({ let java_field = jcall!(self.androidTitleProgressBar).progressActivity.clone(); java_field }).onShowTitleProgressBar(maxValue.clone(), false);
+                jcall!(({ let java_field = jcall!(self.androidTitleProgressBar).progressActivity.clone(); java_field })).onShowTitleProgressBar(maxValue.clone(), false);
             })) {
                 Ok(_) => {}
                 Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-                jcall!(logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).RUN.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+                jcall!(logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
                 }
             }
         }
@@ -395,6 +407,8 @@ impl ShowTitleProgressBarRunnable {
 
 pub struct DismissTitleProgressBarRunnable {
     pub androidTitleProgressBar: Option<Rc<RefCell<AndroidTitleProgressBar>>>,
+    pub jouter: *mut AndroidTitleProgressBar,
+    pub jouter_rc: Option<Rc<RefCell<AndroidTitleProgressBar>>>,
 }
 
 impl Runnable for DismissTitleProgressBarRunnable {
@@ -408,16 +422,18 @@ impl DismissTitleProgressBarRunnable {
     }
         
 
-        pub fn new_struct(mut androidTitleProgressBar: Option<Rc<RefCell<AndroidTitleProgressBar>>>) -> Self {
+        pub fn new_struct(jouter: *mut AndroidTitleProgressBar, jouter_rc: Option<Rc<RefCell<AndroidTitleProgressBar>>>, mut androidTitleProgressBar: Option<Rc<RefCell<AndroidTitleProgressBar>>>) -> Self {
             let mut this = Self {
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
             androidTitleProgressBar: None,
             };
             this.androidTitleProgressBar = androidTitleProgressBar.clone();
             this
         }
 
-        pub fn new(mut androidTitleProgressBar: Option<Rc<RefCell<AndroidTitleProgressBar>>>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(androidTitleProgressBar))))
+        pub fn new(jouter: *mut AndroidTitleProgressBar, jouter_rc: Option<Rc<RefCell<AndroidTitleProgressBar>>>, mut androidTitleProgressBar: Option<Rc<RefCell<AndroidTitleProgressBar>>>) -> Option<Rc<RefCell<Self>>> {
+            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), androidTitleProgressBar))))
         }
         
 
@@ -425,13 +441,13 @@ impl DismissTitleProgressBarRunnable {
             let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                jcall!({ let java_field = jcall!(self.androidTitleProgressBar).progressActivity.clone(); java_field }).onDismissTitleProgressBar();
+                jcall!(({ let java_field = jcall!(self.androidTitleProgressBar).progressActivity.clone(); java_field })).onDismissTitleProgressBar();
             })) {
                 Ok(_) => {}
                 Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-                jcall!(logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).RUN.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+                jcall!(logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
                 }
             }
         }

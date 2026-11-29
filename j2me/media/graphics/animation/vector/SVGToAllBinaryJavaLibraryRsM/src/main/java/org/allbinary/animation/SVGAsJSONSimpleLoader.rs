@@ -12,13 +12,11 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.animation
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
-use crate::Enumeration;
 use super::*;
-// use crate::java::util::Enumeration::Enumeration;
 use crate::org::allbinary::graphics::GraphicsStrings::GraphicsStrings;
 use crate::org::allbinary::logic::math::PrimitiveIntUtil::PrimitiveIntUtil;
 use crate::org::allbinary::logic::string::StringMaker::StringMaker;
@@ -32,7 +30,6 @@ use crate::org::json::me::JSONObject::JSONObject;
 use crate::java::lang::Exception::*;
 use super::ShapeTypeFactory::ShapeTypeFactory;
 use super::ShapeType::ShapeType;
-use super::Number::Number;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -103,8 +100,8 @@ impl SVGAsJSONSimpleLoader {
         this.KEY_CX = String::from("cx");
         this.KEY_CY = String::from("cy");
         this.KEY_R = String::from("r");
-        this.KEY_X = { let java_field = jcall!(PositionStrings::getInstance()).X.clone(); java_field }.clone();
-        this.KEY_Y = { let java_field = jcall!(PositionStrings::getInstance()).Y.clone(); java_field }.clone();
+        this.KEY_X = ({ let java_field = jcall!(PositionStrings::getInstance()).X.clone(); java_field }).clone();
+        this.KEY_Y = ({ let java_field = jcall!(PositionStrings::getInstance()).Y.clone(); java_field }).clone();
         this.ERROR_PARSE_SVG_JSON = String::from("Unable to parse SVG JSON");
         this.ERROR_MISSING_KEY_PREFIX = String::from("Missing key: ");
         this.ERROR_INVALID_NUMBER_PREFIX = String::from("Invalid number for key: ");
@@ -131,20 +128,21 @@ impl SVGAsJSONSimpleLoader {
             return self.EMPTY_POINTS.clone();
         }
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut root: Option<Rc<RefCell<JSONObject>>> = JSONObject::new(svgAsJson.clone());
-            let mut svgValue: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = crate::java_into_object(jcall!(root).opt(self.KEY_SVG.clone()));
-            let mut svg: Option<Rc<RefCell<JSONObject>>> = (if svgValue.is_none() { root.clone() } else { self.asObject(svgValue.clone(), self.KEY_SVG.clone()) });
+            let mut root: Option<Rc<RefCell<JSONObject>>> = JSONObject::new1_String(svgAsJson.clone());
+            let mut svgValue: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(root).opt(self.KEY_SVG.clone());
+            let mut svg: Option<Rc<RefCell<JSONObject>>> = (if svgValue.is_none() { root.clone() } else { self.asObject(crate::java_into_object(svgValue.clone()), self.KEY_SVG.clone()) });
             let mut pointVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
-            let mut keys: Option<Rc<RefCell<dyn Enumeration>>> = jcall!(svg).keys();
-            while jcall!(keys).hasMoreElements() {
-                let mut key: String = { let java_object = (jcall!(keys).nextElement()).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
-                let mut value: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = crate::java_into_object(jcall!(svg).opt(key.clone()));
-                if ({ let java_field = jcall!(self.shapeTypeFactory).KEY_LINE.clone(); java_field } == key.clone()) {
-                    { let java_arguments = (pointVector.clone(), value.clone(), { let java_field = jcall!(self.shapeTypeFactory).LINE.clone(); java_field }.clone(),); self.addShapes(java_arguments.0, java_arguments.1, java_arguments.2) };
-                } else if jcall!(self.shapeTypeFactory).equals(key.clone()) {
-                    { let java_arguments = (pointVector.clone(), value.clone(), { let java_field = jcall!(self.shapeTypeFactory).CIRCLE.clone(); java_field }.clone(),); self.addShapes(java_arguments.0, java_arguments.1, java_arguments.2) };
-                } else if ({ let java_field = jcall!(self.shapeTypeFactory).KEY_RECT.clone(); java_field } == key.clone()) || ({ let java_field = jcall!(self.shapeTypeFactory).KEY_RECTANGLE.clone(); java_field } == key.clone()) {
-                    { let java_arguments = (pointVector.clone(), value.clone(), { let java_field = jcall!(self.shapeTypeFactory).RECTANGLE.clone(); java_field }.clone(),); self.addShapes(java_arguments.0, java_arguments.1, java_arguments.2) };
+            let mut objectArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(svg).keysAsArray();
+            let mut size: i32 = (objectArray.len() as i32).clone();
+            for index in (0..size) {
+                let mut key: String = { let java_object = (objectArray[(index) as usize]).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+                let mut value: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(svg).opt(key.clone());
+                if (({ let java_field = jcall!(self.shapeTypeFactory).KEY_LINE.clone(); java_field }) == key.clone()) {
+                    { let java_arguments = (pointVector.clone(), crate::java_into_object(value.clone()), ({ let java_field = jcall!(self.shapeTypeFactory).LINE.clone(); java_field }).clone(),); self.addShapes(java_arguments.0, java_arguments.1, java_arguments.2) };
+                } else if { let _ = (key.clone()).clone(); false } {
+                    { let java_arguments = (pointVector.clone(), crate::java_into_object(value.clone()), ({ let java_field = jcall!(self.shapeTypeFactory).CIRCLE.clone(); java_field }).clone(),); self.addShapes(java_arguments.0, java_arguments.1, java_arguments.2) };
+                } else if (({ let java_field = jcall!(self.shapeTypeFactory).KEY_RECT.clone(); java_field }) == key.clone()) || (({ let java_field = jcall!(self.shapeTypeFactory).KEY_RECTANGLE.clone(); java_field }) == key.clone()) {
+                    { let java_arguments = (pointVector.clone(), crate::java_into_object(value.clone()), ({ let java_field = jcall!(self.shapeTypeFactory).RECTANGLE.clone(); java_field }).clone(),); self.addShapes(java_arguments.0, java_arguments.1, java_arguments.2) };
                 }
             }
             return Some(self.toPoints(pointVector.clone()));
@@ -163,23 +161,23 @@ impl SVGAsJSONSimpleLoader {
     // throws Exception
     pub fn addShapes(&mut self, mut pointVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut value: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut shapeType: Option<Rc<RefCell<ShapeType>>>) {
         if (value).is_some() /* instanceof JSONArray */ {
-            let mut array: Option<Rc<RefCell<JSONArray>>> = (value).clone() /* as JSONArray */;
+            let mut array: Option<Rc<RefCell<JSONArray>>> = { let java_object = (value).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<JSONArray>>>>().expect("ClassCastException").clone()) };
             let mut size: i32 = jcall!(array).length();
             for index in (0..size) {
-                { let java_arguments = (pointVector.clone(), jcall!(array).opt(index.clone()), shapeType.clone(),); self.addShape(java_arguments.0, java_arguments.1, java_arguments.2) };
+                { let java_arguments = (pointVector.clone(), crate::java_into_object(jcall!(array).opt(index.clone())), shapeType.clone(),); self.addShape(java_arguments.0, java_arguments.1, java_arguments.2) };
             }
         } else {
-            self.addShape(pointVector.clone(), value.clone(), shapeType.clone());
+            self.addShape(pointVector.clone(), crate::java_into_object(value.clone()), shapeType.clone());
         }
     }
     
 
     // throws Exception
     pub fn addShape(&mut self, mut pointVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut value: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut shapeType: Option<Rc<RefCell<ShapeType>>>) {
-        let mut shape: Option<Rc<RefCell<JSONObject>>> = { let java_arguments = (value.clone(), jcall!(shapeType).getName(),); self.asObject(java_arguments.0, java_arguments.1) };
-        if match (&shapeType, &{ let java_field = jcall!(self.shapeTypeFactory).LINE.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        let mut shape: Option<Rc<RefCell<JSONObject>>> = { let java_arguments = (crate::java_into_object(value.clone()), jcall!(shapeType).getName(),); self.asObject(java_arguments.0, java_arguments.1) };
+        if match (&shapeType, &({ let java_field = jcall!(self.shapeTypeFactory).LINE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             self.addLine(pointVector.clone(), shape.clone());
-        } else if match (&shapeType, &{ let java_field = jcall!(self.shapeTypeFactory).CIRCLE.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        } else if match (&shapeType, &({ let java_field = jcall!(self.shapeTypeFactory).CIRCLE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             self.addCircle(pointVector.clone(), shape.clone());
         } else {
             self.addRectangle(pointVector.clone(), shape.clone());
@@ -201,9 +199,9 @@ impl SVGAsJSONSimpleLoader {
         let mut cy: i32 = self.readInt(circle.clone(), self.KEY_CY.clone());
         let mut radius: i32 = self.readInt(circle.clone(), self.KEY_R.clone());
         for index in (0..=self.CIRCLE_SEGMENTS) {
-            let mut angle: f64 = (unsafe { Math_PI.clone() } * 2.0 * index) / self.CIRCLE_SEGMENTS;
-            let mut x: i32 = ((((cx + (((angle.clone()) as f64).cos() * radius)) as f64).round() as i64) as i32);
-            let mut y: i32 = ((((cy + (((angle.clone()) as f64).sin() * radius)) as f64).round() as i64) as i32);
+            let mut angle: f64 = (std::f64::consts::PI * 2.0 * ((index) as f64)) / ((self.CIRCLE_SEGMENTS) as f64);
+            let mut x: i32 = ((((((cx) as f64) + (((angle.clone()) as f64).cos() * ((radius) as f64))) as f64).round() as i64) as i32);
+            let mut y: i32 = ((((((cy) as f64) + (((angle.clone()) as f64).sin() * ((radius) as f64))) as f64).round() as i64) as i32);
             self.addPoint(pointVector.clone(), x.clone(), y.clone());
         }
         self.addSeparator(pointVector.clone());
@@ -214,8 +212,8 @@ impl SVGAsJSONSimpleLoader {
     pub fn addRectangle(&mut self, mut pointVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut rectangle: Option<Rc<RefCell<JSONObject>>>) {
         let mut x: i32 = self.readInt3(rectangle.clone(), self.KEY_X.clone(), 0);
         let mut y: i32 = self.readInt3(rectangle.clone(), self.KEY_Y.clone(), 0);
-        let mut width: i32 = { let java_arguments = (rectangle.clone(), { let java_field = jcall!(self.graphicsStrings).WIDTH.clone(); java_field }.clone(),); self.readInt(java_arguments.0, java_arguments.1) };
-        let mut height: i32 = { let java_arguments = (rectangle.clone(), { let java_field = jcall!(self.graphicsStrings).HEIGHT.clone(); java_field }.clone(),); self.readInt(java_arguments.0, java_arguments.1) };
+        let mut width: i32 = { let java_arguments = (rectangle.clone(), ({ let java_field = jcall!(self.graphicsStrings).WIDTH.clone(); java_field }).clone(),); self.readInt(java_arguments.0, java_arguments.1) };
+        let mut height: i32 = { let java_arguments = (rectangle.clone(), ({ let java_field = jcall!(self.graphicsStrings).HEIGHT.clone(); java_field }).clone(),); self.readInt(java_arguments.0, java_arguments.1) };
         self.addPoint(pointVector.clone(), x.clone(), y.clone());
         self.addPoint(pointVector.clone(), x + width, y.clone());
         self.addPoint(pointVector.clone(), x + width, y + height);
@@ -237,11 +235,11 @@ impl SVGAsJSONSimpleLoader {
 
     // throws Exception
     pub fn readInt(&mut self, mut anyType: Option<Rc<RefCell<JSONObject>>>, mut key: String) -> i32 {
-        let mut value: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = crate::java_into_object(jcall!(anyType).get(key.clone()));
+        let mut value: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(anyType).get(key.clone());
         if value.is_none() {
             panic!("{:?}", format!("{}: {:?}", "IllegalArgumentException", (format!("{}{}", self.ERROR_MISSING_KEY_PREFIX, key))));
         }
-        return self.toInt(value.clone(), key.clone());
+        return self.toInt(crate::java_into_object(value.clone()), key.clone());
     }
     
 
@@ -249,8 +247,8 @@ impl SVGAsJSONSimpleLoader {
     pub fn readInt3(&mut self, mut anyType: Option<Rc<RefCell<JSONObject>>>, mut key: String, mut defaultValue: i32) -> i32 {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             if jcall!(anyType).has(key.clone()) {
-                let mut value: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = crate::java_into_object(jcall!(anyType).get(key.clone()));
-                return Some(self.toInt(value.clone(), key.clone()));
+                let mut value: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(anyType).get(key.clone());
+                return Some(self.toInt(crate::java_into_object(value.clone()), key.clone()));
             }None
         })) {
             Ok(java_return) => java_return,
@@ -266,8 +264,8 @@ impl SVGAsJSONSimpleLoader {
     
 
     pub fn toInt(&mut self, mut value: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut key: String) -> i32 {
-        if (value).is_some() /* instanceof Number */ {
-            return ((((((((value).clone() /* as Number */)).unwrap() as f64)) as f64).round() as i64) as i32);
+        if crate::java::lang::Number::java_is_number(&(value)) {
+            return ((((crate::java::lang::Number::java_number_double(&(((value).clone() /* as Number */)))) as f64).round() as i64) as i32);
         }
         if (value).is_some() /* instanceof String */ {
             return (((({ let java_object = (value).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }.parse::<f64>().unwrap()) as f64).round() as i64) as i32);
@@ -278,7 +276,7 @@ impl SVGAsJSONSimpleLoader {
 
     pub fn asObject(&mut self, mut value: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut name: String) -> Option<Rc<RefCell<JSONObject>>> {
         if (value).is_some() /* instanceof JSONObject */ {
-            return (value).clone() /* as JSONObject */;
+            return { let java_object = (value).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<JSONObject>>>>().expect("ClassCastException").clone()) };
         }
         panic!("{:?}", format!("{}: {:?}", "IllegalArgumentException", (format!("{}{}", self.ERROR_EXPECTED_OBJECT_PREFIX, name))));
     }
@@ -306,8 +304,8 @@ impl SVGAsJSONSimpleLoader {
         for index in (0..size) {
             let mut size2: i32 = (points[(index) as usize].len() as i32).clone();
             for index2 in (0..size2) {
-                jcall!(stringBuilder).appendint(((points[(index) as usize][(index2) as usize]) as i32).clone());
-                jcall!(stringBuilder).append({ let java_field = jcall!(CommonSeps::getInstance()).COMMA.clone(); java_field }.clone());
+                jcall!(stringBuilder).appendint(points[(index) as usize][(index2) as usize].clone());
+                jcall!(stringBuilder).append(({ let java_field = jcall!(CommonSeps::getInstance()).COMMA.clone(); java_field }).clone());
             }
         }
         println!("{}", jcall!(stringBuilder).toString());

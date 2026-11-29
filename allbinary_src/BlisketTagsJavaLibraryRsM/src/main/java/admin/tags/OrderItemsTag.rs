@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package admin.tags
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -25,6 +25,8 @@ use crate::org::allbinary::business::user::commerce::inventory::order::OrderHist
 use crate::org::allbinary::logic::communication::http::request::AbResponseHandler::AbResponseHandler;
 use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::allbinary::logic::system::security::licensing::LicensingException::LicensingException;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::TableTag::TableTag;
 
@@ -102,7 +104,7 @@ impl OrderItemsTag {
             if self.isEnabled() {
                 if true {
                     jcall!(self.getPropertiesHashMap()).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_STATUS.with(Clone::clone).clone()), crate::java_into_object(self.status.clone()));
-                    if { let java_value = (self.getCommand().cmp(&crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_SETSTATUS.with(Clone::clone).clone()) as i32); java_value } == 0 {
+                    if ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_SETSTATUS.with(Clone::clone).clone()) as i32); java_value }) == 0 {
                         jcall!(jcall!(self.pageContext).getOut()).print(self.setOrderStatus());
                     } else {
                         return Some(self.base.doStartTag());

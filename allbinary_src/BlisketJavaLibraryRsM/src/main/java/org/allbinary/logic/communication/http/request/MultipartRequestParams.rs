@@ -12,13 +12,13 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.http.request
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
+use crate::Vector;
 use super::*;
 use crate::java::util::HashMap::HashMap;
-// use crate::java::util::List::List;
 // use crate::javax::servlet::http::HttpServletRequest::HttpServletRequest;
 // use crate::javax::servlet::jsp::PageContext::PageContext;
 use crate::org::allbinary::logic::StdUtil::StdUtil;
@@ -27,6 +27,9 @@ use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::allbinary::logic::string::StringValidationUtil::StringValidationUtil;
 use crate::org::apache::commons::fileupload::FileItem::FileItem;
 use crate::org::apache::commons::fileupload::FileUploadBase::InvalidContentTypeException::InvalidContentTypeException;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
+// use crate::java::util::Vector::Vector;
 use crate::java::lang::Exception::*;
 use super::RequestParams::RequestParams;
 
@@ -91,9 +94,9 @@ impl MultipartRequestParams {
     pub fn processMultipartRequest(&mut self, mut request: Option<Rc<RefCell<HttpServletRequest>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut specialRequest: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-            let mut multipartRequestList: Option<Rc<RefCell<dyn List>>> = jcall!(AbFileUploadFactory::getInstance()).getFileItemStreamList(request.clone());
+            let mut multipartRequestList: Option<Rc<RefCell<Vector<crate::JavaObject>>>> = jcall!(AbFileUploadFactory::getInstance()).getFileItemStreamList(request.clone());
             if multipartRequestList.is_some() {
-                if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).HTTPREQUEST.clone(); java_field }.clone()) {
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).HTTPREQUEST.clone(); java_field }).clone())) {
                     { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("FileItem List Size: "), jcall!(multipartRequestList).size()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("processMultipartRequest()"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 }
                 let mut fileItemArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(multipartRequestList).toArray();
@@ -107,18 +110,18 @@ impl MultipartRequestParams {
                         jcall!(specialRequest).put(crate::java_into_object(jcall!(fileItem).getFieldName()), crate::java_into_object(fileItem.clone()));
                     }
                 }
-                if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).HTTPREQUEST.clone(); java_field }.clone()) {
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).HTTPREQUEST.clone(); java_field }).clone())) {
                     { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Special Request Data: "), jcall!(specialRequest).toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("processMultipartRequest()"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 }
                 self.setSpecial();
-                self.setMap(specialRequest.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::util::Map::Map>>));
+                self.setMap(specialRequest.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::util::Map::Map<crate::JavaObject, crate::JavaObject>>>));
             }
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).HTTPREQUEST.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).HTTPREQUEST.clone(); java_field }).clone())) {
                 jcall!(self.logUtil).putF(String::from("Using Normal RequestParams"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("processMultipartRequest()"));
             }
             { let java_arguments = (jcall!(request).getParameterMap(),); self.base.setMap(java_arguments.0) };

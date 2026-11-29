@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -64,7 +64,7 @@ impl AllBinaryTiledLayerFactory {
     pub fn getInstance(&mut self, mut raceTrackInfo: Option<Rc<RefCell<RaceTrackInfo>>>, mut raceTrackData: Option<Rc<RefCell<RaceTrackData>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> {
         let mut allbinaryTiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = None;
         let mut tiledLayer: Option<Rc<RefCell<TiledLayer>>> = jcall!(TiledLayerFactory::new()).getInstance(raceTrackData.clone());
-        allbinaryTiledLayer = { let java_value = (AllBinaryJ2METiledLayer::new(jcall!(raceTrackData).getId(), tiledLayer.clone(), jcall!(raceTrackData).getMapArray(), jcall!({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field }).intValue()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>)).clone(); java_value };
+        allbinaryTiledLayer = { let java_value = (AllBinaryJ2METiledLayer::new(jcall!(raceTrackData).getId(), tiledLayer.clone(), jcall!(raceTrackData).getMapArray(), jcall!(({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field })).intValue()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>)).clone(); java_value };
         jcall!(allbinaryTiledLayer).setCells(jcall!(raceTrackData).getMapArray());
         return allbinaryTiledLayer.clone();
     }
@@ -74,7 +74,7 @@ impl AllBinaryTiledLayerFactory {
     pub fn getMiniInstance(&mut self, mut raceTrackData: Option<Rc<RefCell<RaceTrackData>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> {
         let mut smallIntegerSingletonFactory: Option<Rc<RefCell<SmallIntegerSingletonFactory>>> = SmallIntegerSingletonFactory::getInstance();
         let mut tiledLayer: Option<Rc<RefCell<TiledLayer>>> = jcall!(TiledLayerFactory::new()).getMiniInstance(raceTrackData.clone());
-        let mut allbinaryTiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = AllBinaryJ2METiledLayer::new(jcall!(smallIntegerSingletonFactory).getAt(((jcall!(raceTrackData).getId()).unwrap() as i32) + 100 + 1), tiledLayer.clone(), jcall!(raceTrackData).getMapArray(), jcall!({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field }).intValue()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>);
+        let mut allbinaryTiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = AllBinaryJ2METiledLayer::new(jcall!(smallIntegerSingletonFactory).getAt(((jcall!(raceTrackData).getId()).unwrap() as i32) + 100 + 1), tiledLayer.clone(), jcall!(raceTrackData).getMapArray(), jcall!(({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field })).intValue()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>);
         jcall!(allbinaryTiledLayer).setCells(jcall!(raceTrackData).getMapArray());
         return allbinaryTiledLayer.clone();
     }

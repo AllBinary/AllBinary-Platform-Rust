@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module.generic.configuration.profile.actions
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -63,7 +63,7 @@ impl GenericProfileAction {
             genericProfileActionJPanel: None,
         };
         this.logUtil = LogUtil::getInstance();
-        let mut actionNameNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(unsafe { GenericProfileActionData_NAME.clone() }.clone(), jcall!(node).getChildNodes());
+        let mut actionNameNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(unsafe { crate::org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::GenericProfileActionData_NAME.clone() }.clone(), jcall!(node).getChildNodes());
         if actionNameNode.is_some() {
             this.name = { let java_value = (DomNodeHelper::getTextNodeValue(actionNameNode.clone())).clone(); java_value };
         } else {
@@ -108,7 +108,7 @@ impl GenericProfileAction {
 
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        jcall!(hashMap).put(crate::java_into_object(unsafe { GenericProfileActionData_NAME.clone() }.clone()), crate::java_into_object(self.name.clone()));
+        jcall!(hashMap).put(crate::java_into_object(unsafe { crate::org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::GenericProfileActionData_NAME.clone() }.clone()), crate::java_into_object(self.name.clone()));
         { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("HashMap: "), jcall!(hashMap).toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("toHashMap()"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         return hashMap.clone();
     }
@@ -116,7 +116,7 @@ impl GenericProfileAction {
 
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
-        let mut node: Option<Rc<RefCell<Node>>> = ModDomHelper::createNodeWithValueNodes_Document_Node_HashMap(document.clone(), unsafe { GenericProfileActionData_NAME.clone() }.clone(), self.toHashMap());
+        let mut node: Option<Rc<RefCell<Node>>> = ModDomHelper::createNodeWithValueNodes(document.clone(), unsafe { crate::org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::GenericProfileActionData_NAME.clone() }.clone(), self.toHashMap());
         jcall!(node).appendChild({ let java_argument = jcall!(self.getGenericProfileActionScript()).toXmlNode(document.clone()); java_argument });
         return node.clone();
     }

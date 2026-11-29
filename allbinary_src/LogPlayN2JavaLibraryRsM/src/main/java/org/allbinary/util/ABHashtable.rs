@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.util
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -21,8 +21,6 @@ use crate::Hashtable;
 use super::*;
 // use crate::java::util::Enumeration::Enumeration;
 // use crate::java::util::Hashtable::Hashtable;
-use crate::java::util::Map::Map;
-use crate::java::util::Set::Set;
 use crate::jsinterop::annotations::JsType;
 
 // Borrows the object of a Java reference
@@ -67,7 +65,7 @@ impl<K, V> ABHashtable<K, V> {
     }
     
 
-    pub fn elements(&mut self) -> Option<Rc<RefCell<dyn Enumeration<V>>>> {
+    pub fn elements(&mut self) -> Option<Rc<RefCell<dyn Enumeration>>> {
         return self.base.elements();
     }
     
@@ -98,7 +96,7 @@ impl<K, V> ABHashtable<K, V> {
     
 
     pub fn clone(&mut self) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
-        return crate::java_into_object(self.base.clone());
+        return crate::java_into_object(panic!("CloneNotSupportedException: super.clone() of a subclass"));
     }
     
 

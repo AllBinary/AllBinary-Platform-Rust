@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.io.file
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -79,7 +79,7 @@ impl FileWrapperUtil {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             PreLogUtil::putSE(String::from("Exception Wrapping File"), String::from("FileWrapperUtil"), String::from("wrapFile"), crate::java_into_object(e.clone()));
-            return AbFile_NULL_FILE.with(Clone::clone).clone();
+            return crate::org::allbinary::logic::io::file::AbFile::AbFile_NULL_FILE.with(Clone::clone).clone();
             None
             }
         };if let Some(java_return) = java_try_result { return java_return; }unreachable!("try statement")

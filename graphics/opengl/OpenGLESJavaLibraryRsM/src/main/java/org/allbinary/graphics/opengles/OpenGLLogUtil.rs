@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.opengles
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -59,7 +59,7 @@ impl OpenGLLogUtil {
         let mut error: i32 = jcall!(gl).glGetError();
         if error != crate::javax::microedition::khronos::opengles::GL10::GL10_GL_NO_ERROR.with(Clone::clone) {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-            jcall!(stringBuffer).append({ let java_field = jcall!(OpenGLStrings::getInstance()).GL_ERROR_LABEL.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(OpenGLStrings::getInstance()).GL_ERROR_LABEL.clone(); java_field }).clone());
             jcall!(stringBuffer).appendint(error.clone());
             if error == 1281 {
                 jcall!(stringBuffer).append(self.MAX_TEXTURE.clone());
@@ -68,7 +68,7 @@ impl OpenGLLogUtil {
                 jcall!(stringBuffer).appendint(maxTextureSize[(0) as usize].clone());
             }
             if error == 1280 {
-                PreLogUtil::put(jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(OpenGLStrings::getInstance()).SET.clone(); java_field }.clone());
+                PreLogUtil::put(jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(OpenGLStrings::getInstance()).SET.clone(); java_field }).clone());
             } else {
                 ForcedLogUtil::log(jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
             }
@@ -81,7 +81,7 @@ impl OpenGLLogUtil {
         let mut error: i32 = jcall!(gl).glGetError();
         if error != crate::javax::microedition::khronos::opengles::GL10::GL10_GL_NO_ERROR.with(Clone::clone) {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-            jcall!(stringBuffer).append({ let java_field = jcall!(OpenGLStrings::getInstance()).GL_ERROR_LABEL.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(OpenGLStrings::getInstance()).GL_ERROR_LABEL.clone(); java_field }).clone());
             jcall!(stringBuffer).appendint(error.clone());
             if error == 1281 {
                 jcall!(stringBuffer).append(self.MAX_TEXTURE.clone());

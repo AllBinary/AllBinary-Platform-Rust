@@ -12,14 +12,14 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
-// use crate::java::util::Collection::Collection;
+use crate::java::util::Collection::Collection;
 use crate::java::util::HashMap::HashMap;
-// use crate::java::util::Iterator::Iterator;
+use crate::java::util::Iterator::Iterator;
 // use crate::javax::help::HelpSet::HelpSet;
 // use crate::javax::help::event::HelpSetEvent::HelpSetEvent;
 // use crate::javax::help::event::HelpSetListener::HelpSetListener;
@@ -68,10 +68,10 @@ impl InputAutomationModuleFactoryFactory {
         this.defaultListModelHelper = DefaultListModelHelper::new();
         this.hashMap = { let java_value = (jcall!(StdUtil::getInstance()).createHashMap()).clone(); java_value };
         let mut collection: Option<Rc<RefCell<dyn Collection>>> = jcall!(jcall!(inputAutomationModuleConfigurations).getHashMap()).values();
-        let mut iterator: Option<Rc<RefCell<dyn Iterator>>> = jcall!(collection).iterator();
+        let mut iterator: Option<Rc<RefCell<dyn crate::java::util::Iterator::Iterator>>> = jcall!(collection).iterator();
         let mut inputAutomationModuleConfiguration: Option<Rc<RefCell<InputAutomationModuleConfiguration>>> = None;
         while jcall!(iterator).hasNext() {
-            inputAutomationModuleConfiguration = { let java_value = ((jcall!(iterator).next()).clone()).clone(); java_value };
+            inputAutomationModuleConfiguration = { let java_value = ({ let java_object = (jcall!(iterator).next()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<InputAutomationModuleConfiguration>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
             this.add(inputAutomationModuleConfiguration.clone());
         }
         jcall!(this.defaultListModelHelper).initDefaultModelList();
@@ -103,10 +103,10 @@ impl InputAutomationModuleFactoryFactory {
 
     pub fn getInstance(&mut self, mut moduleName: String) -> Option<Rc<RefCell<dyn crate::org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface::InputAutomationModuleFactoryInterfaceDyn>>> {
         let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-        jcall!(self.logUtil).putF(format!("{}{}", String::from("Getting Module: "), moduleName), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).GET_INSTANCE.clone(); java_field }.clone());
+        jcall!(self.logUtil).putF(format!("{}{}", String::from("Getting Module: "), moduleName), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).GET_INSTANCE.clone(); java_field }).clone());
         let mut inputAutomationModuleFactoryInterface: Option<Rc<RefCell<dyn crate::org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface::InputAutomationModuleFactoryInterfaceDyn>>> = { let java_object = (jcall!(self.hashMap).get(crate::java_into_object(moduleName.clone()))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface::InputAutomationModuleFactoryInterfaceDyn>>>>().expect("ClassCastException").clone()) };
         if inputAutomationModuleFactoryInterface.is_none() {
-            jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", String::from("Module: "), moduleName), String::from(" was null")), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).GET_INSTANCE.clone(); java_field }.clone());
+            jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", String::from("Module: "), moduleName), String::from(" was null")), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).GET_INSTANCE.clone(); java_field }).clone());
         }
         return inputAutomationModuleFactoryInterface.clone();
     }

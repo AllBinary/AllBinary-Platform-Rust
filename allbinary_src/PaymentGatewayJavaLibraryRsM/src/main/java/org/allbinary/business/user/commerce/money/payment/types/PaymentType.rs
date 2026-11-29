@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.commerce.money.payment.types
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -108,10 +108,10 @@ impl PaymentType {
         let mut vector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         jcall!(vector).addAllList({ let java_argument = jcall!(self.getBasicPaymentType()).toVector(); java_argument });
         if self.paymentTransactionInterfaceFactoryInterface.is_some() {
-            jcall!(vector).add(crate::java_into_object(std::any::type_name_of_val(&self.paymentTransactionInterfaceFactoryInterface).to_string()));
+            jcall!(vector).add(crate::java_into_object({ let java_type: &str = &std::any::type_name_of_val(&self.paymentTransactionInterfaceFactoryInterface); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }));
         }
         if self.paymentProcessorInterfaceFactoryInterface.is_some() {
-            jcall!(vector).add(crate::java_into_object(std::any::type_name_of_val(&self.paymentProcessorInterfaceFactoryInterface).to_string()));
+            jcall!(vector).add(crate::java_into_object({ let java_type: &str = &std::any::type_name_of_val(&self.paymentProcessorInterfaceFactoryInterface); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }));
         }
         return vector.clone();
     }
@@ -121,10 +121,10 @@ impl PaymentType {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
         jcall!(hashMap).putAll({ let java_argument = jcall!(self.getBasicPaymentType()).toHashMap(); java_argument });
         if self.paymentTransactionInterfaceFactoryInterface.is_some() {
-            jcall!(hashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE.with(Clone::clone)).toString()), crate::java_into_object(std::any::type_name_of_val(&self.paymentTransactionInterfaceFactoryInterface).to_string()));
+            jcall!(hashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE.with(Clone::clone)).toString()), crate::java_into_object({ let java_type: &str = &std::any::type_name_of_val(&self.paymentTransactionInterfaceFactoryInterface); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }));
         }
         if self.paymentProcessorInterfaceFactoryInterface.is_some() {
-            jcall!(hashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE.with(Clone::clone)).toString()), crate::java_into_object(std::any::type_name_of_val(&self.paymentProcessorInterfaceFactoryInterface).to_string()));
+            jcall!(hashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE.with(Clone::clone)).toString()), crate::java_into_object({ let java_type: &str = &std::any::type_name_of_val(&self.paymentProcessorInterfaceFactoryInterface); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }));
         }
         return hashMap.clone();
     }

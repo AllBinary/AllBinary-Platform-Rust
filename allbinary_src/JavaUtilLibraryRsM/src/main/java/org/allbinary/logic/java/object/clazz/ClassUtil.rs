@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.java.anyType.clazz
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -62,12 +62,12 @@ impl ClassUtil {
 
     // Java overloaded method: Rust needs a different name
     pub fn viewAll_Class_String(mut myClass: &'static str, mut lineBreak: String) -> String {
-        if myClass.is_some() {
+        if !myClass.is_empty() {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             let mut classes: Vec<&'static str> = jcall!(myClass).getClasses();
             jcall!(stringBuffer).append(lineBreak.clone());
             jcall!(stringBuffer).append(String::from("Class: "));
-            jcall!(stringBuffer).append(myClass.to_string());
+            jcall!(stringBuffer).append({ let java_type: &str = &myClass; let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } });
             jcall!(stringBuffer).append(String::from(" uses "));
             jcall!(stringBuffer).appendint((classes.len() as i32).clone());
             jcall!(stringBuffer).append(String::from(" other classes"));
@@ -77,7 +77,7 @@ impl ClassUtil {
             jcall!(stringBuffer).append(lineBreak.clone());
             for index in (0..(classes.len() as i32)) {
                 jcall!(stringBuffer).append(String::from("Class: "));
-                jcall!(stringBuffer).append(classes[(index) as usize].to_string());
+                jcall!(stringBuffer).append({ let java_type: &str = &classes[(index) as usize]; let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } });
                 jcall!(stringBuffer).append(lineBreak.clone());
             }
             jcall!(stringBuffer).append(InterfaceUtil::viewAll(myClass.clone(), lineBreak.clone()));

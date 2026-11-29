@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.init
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -80,20 +80,20 @@ impl InitInfoEntity {
         this.FAILED_TO_CREATE = String::from("Failed to create ");
         // super(...) is in the struct literal above
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        jcall!(stringBuffer).append({ let java_field = jcall!(this.sqlStrings).CREATE_TABLE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(this.sqlStrings).CREATE_TABLE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(this.tableName.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(this.sqlStrings).START.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(this.sqlStrings).START.clone(); java_field }).clone());
         jcall!(stringBuffer).append(this.NOTHING.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(this.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(InitInfo::InitInfo::getInstance()).TESTING.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(this.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(InitInfo::InitInfo::getInstance()).TESTHTMLPATH.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(this.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(InitInfo::InitInfo::getInstance()).MAINPATH.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(this.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(this.sqlStrings).PRIMARY_KEY.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(this.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(InitInfo::InitInfo::getInstance()).TESTING.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(this.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(InitInfo::InitInfo::getInstance()).TESTHTMLPATH.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(this.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(InitInfo::InitInfo::getInstance()).MAINPATH.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(this.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(this.sqlStrings).PRIMARY_KEY.clone(); java_field }).clone());
         jcall!(stringBuffer).append(this.NOTHING.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(this.sqlStrings).END.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(this.sqlStrings).END.clone(); java_field }).clone());
         this.tableData = { let java_value = (jcall!(stringBuffer).toString()).clone(); java_value };
         { let java_arguments = (this.tableName.clone(),); this.setTable(java_arguments.0) };
         this
@@ -113,7 +113,7 @@ impl InitInfoEntity {
                 jcall!(InitInfo::InitInfo::getInstance()).set1(hashMap.clone());
                 return Some(true);
             } else {
-                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADER.clone(); java_field }.clone())) {
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADER.clone(); java_field }).clone())) {
                     PreLogUtil::put(self.NOT_IN_DB.clone(), crate::java_into_object(self.NAME.clone()), self.METHOD_GET.clone());
                 }
                 return Some(false);
@@ -123,8 +123,8 @@ impl InitInfoEntity {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADERERROR.clone(); java_field }.clone())) {
-                PreLogUtil::putOE({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(self.NAME.clone()), self.METHOD_GET.clone(), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADERERROR.clone(); java_field }).clone())) {
+                PreLogUtil::putOE(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(self.NAME.clone()), self.METHOD_GET.clone(), crate::java_into_object(e.clone()));
             }
             return false;
             None
@@ -141,7 +141,7 @@ impl InitInfoEntity {
             if hashMap.is_some() {
                 return Some(true);
             } else {
-                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADER.clone(); java_field }.clone())) {
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADER.clone(); java_field }).clone())) {
                     PreLogUtil::put(self.NOT_IN_DB.clone(), crate::java_into_object(self.NAME.clone()), self.METHOD_IS.clone());
                 }
                 return Some(false);
@@ -151,8 +151,8 @@ impl InitInfoEntity {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADERERROR.clone(); java_field }.clone())) {
-                PreLogUtil::putOE({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(self.NAME.clone()), self.METHOD_IS.clone(), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADERERROR.clone(); java_field }).clone())) {
+                PreLogUtil::putOE(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(self.NAME.clone()), self.METHOD_IS.clone(), crate::java_into_object(e.clone()));
             }
             return false;
             None
@@ -179,8 +179,8 @@ impl InitInfoEntity {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADERERROR.clone(); java_field }.clone())) {
-                PreLogUtil::putOE({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(self.NAME.clone()), self.METHOD_ADD.clone(), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADERERROR.clone(); java_field }).clone())) {
+                PreLogUtil::putOE(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(self.NAME.clone()), self.METHOD_ADD.clone(), crate::java_into_object(e.clone()));
             }
             }
         }
@@ -194,7 +194,7 @@ impl InitInfoEntity {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             jcall!(stringBuffer).append(self.FAILED_TO_CREATE.clone());
             jcall!(stringBuffer).append(self.tableData.clone());
-            jcall!(stringBuffer).append({ let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }).clone());
             return jcall!(stringBuffer).toString();
         }
     }

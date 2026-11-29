@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.motion.button
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -76,7 +76,7 @@ impl TouchButtonsMappingPaintable {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(self.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updateRectangle"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updateRectangle"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -91,7 +91,7 @@ impl TouchButtonsMappingPaintable {
         let mut commonButtons: Option<Rc<RefCell<CommonButtons>>> = CommonButtons::getInstance();
         for index in (0..=totalColumns - 1).rev() {
             for rowIndex in (0..=totalRows - 1).rev() {
-                { let java_index = (rowIndex) as usize; self.paintableTable[(index) as usize][java_index] = TouchButton::TouchButton::createButton({ let java_field = jcall!(BasicTouchInputFactory::BasicTouchInputFactory::getInstance()).NONE.clone(); java_field }.clone(), TouchButtonBlankResource::TouchButtonBlankResource::getInstance(), { let java_field = jcall!(commonButtons).NORMAL_BUTTON.clone(); java_field }.clone(), jcall!(cellPositionFactory).getInstanceColRow(index.clone(), rowIndex.clone()), jcall!(self.touchButtonLocationHelper).getColumnsRemainderHalf(), jcall!(self.touchButtonLocationHelper).getRowsRemainderHalf()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>); };
+                { let java_index0 = (index) as usize; { let java_index = (rowIndex) as usize; self.paintableTable[java_index0][java_index] = TouchButton::TouchButton::createButton(({ let java_field = jcall!(BasicTouchInputFactory::BasicTouchInputFactory::getInstance()).NONE.clone(); java_field }).clone(), TouchButtonBlankResource::TouchButtonBlankResource::getInstance(), ({ let java_field = jcall!(commonButtons).NORMAL_BUTTON.clone(); java_field }).clone(), jcall!(cellPositionFactory).getInstanceColRow(index.clone(), rowIndex.clone()), jcall!(self.touchButtonLocationHelper).getColumnsRemainderHalf(), jcall!(self.touchButtonLocationHelper).getRowsRemainderHalf()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>); } };
             }
         }
         return paintableTable.clone();

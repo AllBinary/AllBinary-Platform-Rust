@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.android.input
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -33,7 +33,7 @@ macro_rules! jcall {
 pub struct VirtualKeyboardFactory {
 }
 
-pub static mut VirtualKeyboardFactory_virtualKeyboard: std::cell::LazyCell<Option<Rc<RefCell<dyn crate::org::allbinary::android::input::VirtualKeyboard::VirtualKeyboardDyn>>>> = std::cell::LazyCell::new(|| VirtualKeyboard_NULL_VIRTUAL_KEYBOARD.with(Clone::clone).clone());
+pub static mut VirtualKeyboardFactory_virtualKeyboard: std::cell::LazyCell<Option<Rc<RefCell<dyn crate::org::allbinary::android::input::VirtualKeyboard::VirtualKeyboardDyn>>>> = std::cell::LazyCell::new(|| crate::org::allbinary::android::input::VirtualKeyboard::VirtualKeyboard_NULL_VIRTUAL_KEYBOARD.with(Clone::clone).clone());
 
 impl VirtualKeyboardFactory {
 

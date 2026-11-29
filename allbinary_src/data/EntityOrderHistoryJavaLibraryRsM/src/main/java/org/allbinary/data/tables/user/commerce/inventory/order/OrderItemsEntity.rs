@@ -12,13 +12,13 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.data.tables.user.commerce.inventory.order
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
 use crate::java::util::HashMap::HashMap;
-// use crate::java::util::ListIterator::ListIterator;
+use crate::java::util::ListIterator::ListIterator;
 use crate::java::util::Set::Set;
 use crate::org::allbinary::util::BasicArrayList::BasicArrayList;
 use crate::org::allbinary::util::BasicArrayListD::BasicArrayListD;
@@ -45,6 +45,8 @@ use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::allbinary::logic::communication::sql::AbSqlBean::AbSqlBean;
 use crate::org::allbinary::logic::string::StringMaker::StringMaker;
 use crate::org::allbinary::logic::string::StringUtil::StringUtil;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::OrderItemsEntityInterface::OrderItemsEntityInterface;
 
@@ -62,7 +64,17 @@ pub struct OrderItemsEntity {
     pub tableName: String,
 }
 
-// impl OrderItemsEntityInterface for OrderItemsEntity with the methods of the trait
+impl OrderItemsEntityInterface for OrderItemsEntity {
+    fn setStatus(&mut self, mut orderId: String, mut groupId: String, mut status: String) { Self::setStatus(self, orderId, groupId, status) }
+    fn isEverythingShipped(&mut self, mut orderId: String) -> bool { Self::isEverythingShipped(self, orderId) }
+    fn getBasketReview(&mut self, mut orderId: String) -> Option<Rc<RefCell<BasketReview>>> { Self::getBasketReview(self, orderId) }
+    fn insert2(&mut self, mut userName: String, mut order: Option<Rc<RefCell<dyn OrderInterface>>>) { Self::insert2(self, userName, order) }
+    fn insert(&mut self, mut values: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) { Self::insert(self, values) }
+}
+impl crate::org::allbinary::data::tables::BasicDataTableInterface::BasicDataTableInterface for OrderItemsEntity {
+    fn createTable(&mut self) -> String { Self::createTable(self) }
+    fn dropTable(&mut self) -> String { Self::dropTable(self) }
+}
 
 impl OrderItemsEntity {
     
@@ -87,13 +99,13 @@ impl OrderItemsEntity {
     }
     
 
-    pub fn insert(&mut self, mut userName: String, mut order: Option<Rc<RefCell<dyn OrderInterface>>>) {
+    pub fn insert2(&mut self, mut userName: String, mut order: Option<Rc<RefCell<dyn OrderInterface>>>) {
         let mut vector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut basket: Option<Rc<RefCell<dyn BasketInterface>>> = jcall!(order).getBasket();
-            let mut items: Option<Rc<RefCell<dyn Set>>> = jcall!(basket).getIds();
-            let mut ZERO_STRING: String = { let java_field = jcall!(TableDataFactory::getInstance()).ZERO_STRING.clone(); java_field }.clone();
-            let mut EMPTY_STRING: String = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+            let mut items: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(basket).getIds();
+            let mut ZERO_STRING: String = ({ let java_field = jcall!(TableDataFactory::getInstance()).ZERO_STRING.clone(); java_field }).clone();
+            let mut EMPTY_STRING: String = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
             let mut inventoryEntity: Option<Rc<RefCell<InventoryEntity>>> = jcall!(InventoryEntityFactory::getInstance()).getInventoryEntityInstance();
             let mut itemsArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(items).toArray();
             let mut itemsSize: i32 = (itemsArray.len() as i32).clone();
@@ -103,7 +115,7 @@ impl OrderItemsEntity {
                 vector = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
                 jcall!(vector).add(crate::java_into_object(jcall!(OrderItemIdGenerator::new()).getNext()));
                 jcall!(vector).add(crate::java_into_object(jcall!(order).getId()));
-                jcall!(vector).add(crate::java_into_object({ let java_field = jcall!(TableDataFactory::getInstance()).INTEGER_MAX_VALUE_STRING.clone(); java_field }.clone()));
+                jcall!(vector).add(crate::java_into_object(({ let java_field = jcall!(TableDataFactory::getInstance()).INTEGER_MAX_VALUE_STRING.clone(); java_field }).clone()));
                 jcall!(vector).add(crate::java_into_object(userName.clone()));
                 jcall!(vector).add(crate::java_into_object(jcall!(order).getStoreName()));
                 jcall!(vector).add(crate::java_into_object(jcall!(itemInterface).getId()));
@@ -146,7 +158,7 @@ impl OrderItemsEntity {
                 jcall!(vector).add(crate::java_into_object(ZERO_STRING.clone()));
                 self.insert(vector.clone());
             }
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
                 { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Command Success Added: "), jcall!(items).size()), crate::java_into_object(String::from(std::any::type_name::<Self>())), INSERT.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             }
         })) {
@@ -154,7 +166,7 @@ impl OrderItemsEntity {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
                 { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Command Failed: "), jcall!(vector).toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), INSERT.clone(), crate::java_into_object(e.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
             }
             }
@@ -175,8 +187,8 @@ impl OrderItemsEntity {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).FAILURE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setStatus"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).FAILURE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setStatus"), crate::java_into_object(e.clone()));
             }
             }
         }
@@ -199,8 +211,8 @@ impl OrderItemsEntity {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).FAILURE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("isEverythingShipped"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).FAILURE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("isEverythingShipped"), crate::java_into_object(e.clone()));
             }
             return false;
             None
@@ -217,19 +229,19 @@ impl OrderItemsEntity {
             let mut items: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_arguments = (keyValues.clone(),); self.base.getRows(java_arguments.0) };
             let mut entryData: Option<Rc<RefCell<EntryData>>> = EntryData::getInstance();
             if items.is_some() && jcall!(items).size() > 0 {
-                let mut EMPTY_STRING: String = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+                let mut EMPTY_STRING: String = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
                 let mut itemsArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(items).toArray();
                 let mut itemsSize: i32 = (itemsArray.len() as i32).clone();
                 for i in (0..itemsSize) {
                     let mut itemHashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = { let java_object = (itemsArray[(i) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>>().expect("ClassCastException").clone()) };
-                    jcall!(itemHashMap).put(crate::java_into_object({ let java_field = jcall!(self.basicItemData).INBASKETS.clone(); java_field }.clone()), crate::java_into_object(EMPTY_STRING.clone()));
-                    jcall!(itemHashMap).put(crate::java_into_object({ let java_field = jcall!(entryData).ENABLE.clone(); java_field }.clone()), crate::java_into_object(EMPTY_STRING.clone()));
-                    jcall!(itemHashMap).put(crate::java_into_object({ let java_field = jcall!(entryData).TIMECREATED.clone(); java_field }.clone()), crate::java_into_object(EMPTY_STRING.clone()));
-                    jcall!(itemHashMap).put(crate::java_into_object({ let java_field = jcall!(entryData).LASTMODIFIED.clone(); java_field }.clone()), crate::java_into_object(EMPTY_STRING.clone()));
-                    jcall!(itemHashMap).put(crate::java_into_object({ let java_field = jcall!(self.basicItemData).GROUPS.clone(); java_field }.clone()), crate::java_into_object(EMPTY_STRING.clone()));
-                    jcall!(itemHashMap).put(crate::java_into_object({ let java_field = jcall!(self.basicItemData).OPTIONS.clone(); java_field }.clone()), crate::java_into_object(EMPTY_STRING.clone()));
-                    jcall!(itemHashMap).put(crate::java_into_object({ let java_field = jcall!(self.basicItemData).PERMISSIONS.clone(); java_field }.clone()), crate::java_into_object(EMPTY_STRING.clone()));
-                    jcall!(itemHashMap).put(crate::java_into_object({ let java_field = jcall!(self.basicItemData).SPECIALS.clone(); java_field }.clone()), crate::java_into_object(EMPTY_STRING.clone()));
+                    jcall!(itemHashMap).put(crate::java_into_object(({ let java_field = jcall!(self.basicItemData).INBASKETS.clone(); java_field }).clone()), crate::java_into_object(EMPTY_STRING.clone()));
+                    jcall!(itemHashMap).put(crate::java_into_object(({ let java_field = jcall!(entryData).ENABLE.clone(); java_field }).clone()), crate::java_into_object(EMPTY_STRING.clone()));
+                    jcall!(itemHashMap).put(crate::java_into_object(({ let java_field = jcall!(entryData).TIMECREATED.clone(); java_field }).clone()), crate::java_into_object(EMPTY_STRING.clone()));
+                    jcall!(itemHashMap).put(crate::java_into_object(({ let java_field = jcall!(entryData).LASTMODIFIED.clone(); java_field }).clone()), crate::java_into_object(EMPTY_STRING.clone()));
+                    jcall!(itemHashMap).put(crate::java_into_object(({ let java_field = jcall!(self.basicItemData).GROUPS.clone(); java_field }).clone()), crate::java_into_object(EMPTY_STRING.clone()));
+                    jcall!(itemHashMap).put(crate::java_into_object(({ let java_field = jcall!(self.basicItemData).OPTIONS.clone(); java_field }).clone()), crate::java_into_object(EMPTY_STRING.clone()));
+                    jcall!(itemHashMap).put(crate::java_into_object(({ let java_field = jcall!(self.basicItemData).PERMISSIONS.clone(); java_field }).clone()), crate::java_into_object(EMPTY_STRING.clone()));
+                    jcall!(itemHashMap).put(crate::java_into_object(({ let java_field = jcall!(self.basicItemData).SPECIALS.clone(); java_field }).clone()), crate::java_into_object(EMPTY_STRING.clone()));
                     let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::business::user::commerce::inventory::item::Item::ItemDyn>>> = Item::new1(itemHashMap.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::business::user::commerce::inventory::item::Item::ItemDyn>>);
                     jcall!(basketReview).addItem(item.clone());
                 }
@@ -242,8 +254,8 @@ impl OrderItemsEntity {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).FAILURE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getBasketReview"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).FAILURE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getBasketReview"), crate::java_into_object(e.clone()));
             }
             return None;
             None
@@ -258,94 +270,94 @@ impl OrderItemsEntity {
         jcall!(stringBuffer).append(String::from("CREATE TABLE "));
         jcall!(stringBuffer).append(self.tableName.clone());
         jcall!(stringBuffer).append(String::from(" ("));
-        jcall!(stringBuffer).append({ let java_field = jcall!(entryData).ID.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_BIG_INT_UNSIGNED_NOT_NULL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(entryData).ID.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_BIG_INT_UNSIGNED_NOT_NULL.clone(); java_field }).clone());
         jcall!(stringBuffer).append(crate::org::allbinary::business::user::commerce::inventory::order::OrderData::OrderData_ID.with(Clone::clone).clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_BIG_INT_UNSIGNED_NOT_NULL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_BIG_INT_UNSIGNED_NOT_NULL.clone(); java_field }).clone());
         jcall!(stringBuffer).append(crate::org::allbinary::business::user::commerce::shipping::ShippingMethodData::ShippingMethodData_GROUP.with(Clone::clone).clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_BIG_INT_UNSIGNED_NOT_NULL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_BIG_INT_UNSIGNED_NOT_NULL.clone(); java_field }).clone());
         jcall!(stringBuffer).append(crate::org::allbinary::business::user::UserData::UserData_USERNAME.with(Clone::clone).clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.basicItemData).ID.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.basicItemData).NUMBER.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.basicItemData).NEWORUSED.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.basicItemData).SUMMARY.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.basicItemData).DISTRIBUTOR.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.basicItemData).IDUSEDBYDISTRIBUTOR.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.basicItemData).PRODUCEDBY.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.basicItemData).PRODUCTIONDATE.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.basicItemData).STARTPRODUCTIONDATE.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.basicItemData).DESCRIPTION.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).BLOB_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.basicItemData).KEYWORDS.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.basicItemData).CATEGORY.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.basicItemData).TYPE.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.basicItemData).SMALLIMAGE.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.basicItemData).MEDIUMIMAGE.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.basicItemData).LARGEIMAGE.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.basicItemData).WEIGHT.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.basicItemData).PRICE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.basicItemData).ID.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.basicItemData).NUMBER.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.basicItemData).NEWORUSED.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.basicItemData).SUMMARY.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.basicItemData).DISTRIBUTOR.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.basicItemData).IDUSEDBYDISTRIBUTOR.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.basicItemData).PRODUCEDBY.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.basicItemData).PRODUCTIONDATE.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.basicItemData).STARTPRODUCTIONDATE.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.basicItemData).DESCRIPTION.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).BLOB_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.basicItemData).KEYWORDS.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.basicItemData).CATEGORY.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.basicItemData).TYPE.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.basicItemData).SMALLIMAGE.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.basicItemData).MEDIUMIMAGE.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.basicItemData).LARGEIMAGE.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.basicItemData).WEIGHT.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.basicItemData).PRICE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(String::from(" VARCHAR(20) NOT NULL,"));
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.basicItemData).COMMENT.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).BLOB_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.basicItemData).CUSTOMS.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_BIG_INT_UNSIGNED_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.basicItemData).DOWNLOADS.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_BIG_INT_UNSIGNED_NOT_NULL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.basicItemData).COMMENT.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).BLOB_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.basicItemData).CUSTOMS.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_BIG_INT_UNSIGNED_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.basicItemData).DOWNLOADS.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_BIG_INT_UNSIGNED_NOT_NULL.clone(); java_field }).clone());
         jcall!(stringBuffer).append(crate::org::allbinary::business::user::commerce::shipping::ShippingMethodData::ShippingMethodData_COST.with(Clone::clone).clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
         jcall!(stringBuffer).append(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_TAX.with(Clone::clone).clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
         jcall!(stringBuffer).append(crate::org::allbinary::business::user::address::ShippingAddressData::ShippingAddressData_NAME.with(Clone::clone).clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
         jcall!(stringBuffer).append(crate::org::allbinary::business::user::address::ShippingAddressData::ShippingAddressData_STREET.with(Clone::clone).clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
         jcall!(stringBuffer).append(crate::org::allbinary::business::user::address::ShippingAddressData::ShippingAddressData_CITY.with(Clone::clone).clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
         jcall!(stringBuffer).append(crate::org::allbinary::business::user::address::ShippingAddressData::ShippingAddressData_STATE.with(Clone::clone).clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
         jcall!(stringBuffer).append(crate::org::allbinary::business::user::address::ShippingAddressData::ShippingAddressData_CODE.with(Clone::clone).clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
         jcall!(stringBuffer).append(crate::org::allbinary::business::user::address::ShippingAddressData::ShippingAddressData_COUNTRY.with(Clone::clone).clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
         jcall!(stringBuffer).append(crate::org::allbinary::business::user::commerce::shipping::ShippingMethodData::ShippingMethodData_NAME.with(Clone::clone).clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(entryData).SPECIAL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(entryData).SPECIAL.clone(); java_field }).clone());
         jcall!(stringBuffer).append(String::from(" VARCHAR(255) ,"));
         jcall!(stringBuffer).append(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_STATUS.with(Clone::clone).clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
         jcall!(stringBuffer).append(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_CANCELINFO.with(Clone::clone).clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
         jcall!(stringBuffer).append(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_CANCELTYPE.with(Clone::clone).clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone());
         jcall!(stringBuffer).append(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_SHIPPEDDATE.with(Clone::clone).clone());
         jcall!(stringBuffer).append(String::from(" BIGINT(19) UNSIGNED ,"));
         jcall!(stringBuffer).append(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_ORDERDATE.with(Clone::clone).clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_BIG_INT_UNSIGNED_NOT_NULL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_BIG_INT_UNSIGNED_NOT_NULL.clone(); java_field }).clone());
         jcall!(stringBuffer).append(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_TRANSDATE.with(Clone::clone).clone());
         jcall!(stringBuffer).append(String::from(" BIGINT(19) UNSIGNED ,"));
         jcall!(stringBuffer).append(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_CANCELDATE.with(Clone::clone).clone());
         jcall!(stringBuffer).append(String::from(" BIGINT(19) UNSIGNED ,"));
         jcall!(stringBuffer).append(String::from("PRIMARY KEY("));
-        jcall!(stringBuffer).append({ let java_field = jcall!(entryData).ID.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(entryData).ID.clone(); java_field }).clone());
         jcall!(stringBuffer).append(String::from(") )"));
         return jcall!(stringBuffer).toString();
     }
@@ -358,6 +370,12 @@ impl OrderItemsEntity {
 
     pub fn dropTable(&mut self) -> String {
         return self.base.dropTable();
+    }
+    
+
+    // Java overloaded method: Rust needs a different name
+    pub fn insert(&mut self, mut values: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) {
+        { let java_arguments = (values.clone(),); self.base.insert(java_arguments.0) };
     }
 }
 impl std::ops::Deref for OrderItemsEntity {
@@ -383,6 +401,7 @@ impl crate::org::allbinary::logic::communication::sql::AbSqlColumn::AbSqlColumnD
 impl crate::org::allbinary::logic::communication::sql::AbSqlRow::AbSqlRowDyn for OrderItemsEntity {
     fn as_AbSqlRow(&self) -> &crate::org::allbinary::logic::communication::sql::AbSqlRow::AbSqlRow { &self.base.base }
     fn as_AbSqlRow_mut(&mut self) -> &mut crate::org::allbinary::logic::communication::sql::AbSqlRow::AbSqlRow { &mut self.base.base }
+    fn insert(&mut self, mut values: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) { Self::insert(self, values) }
 }
 impl crate::org::allbinary::logic::communication::sql::AbSqlTable::AbSqlTableDyn for OrderItemsEntity {
     fn as_AbSqlTable(&self) -> &crate::org::allbinary::logic::communication::sql::AbSqlTable::AbSqlTable { &self.base.base.base.base }

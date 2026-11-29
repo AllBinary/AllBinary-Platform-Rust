@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.security.crypt
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -64,7 +64,7 @@ impl DatabaseEncoder {
             for index in (0..(array.len() as i32)) {
                 jcall!(stringBuffer).append((Some((array[(index) as usize].clone()) as i8)).expect("NullPointerException").to_string());
                 if index < (array.len() as i32) - 1 {
-                    jcall!(stringBuffer).append({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone());
+                    jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone());
                 }
             }
             return Some(jcall!(stringBuffer).toString());
@@ -74,8 +74,8 @@ impl DatabaseEncoder {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            PreLogUtil::putOE({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from("DatabaseEncoder")), String::from("decode"), crate::java_into_object(e.clone()));
-            return { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+            PreLogUtil::putOE(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from("DatabaseEncoder")), String::from("decode"), crate::java_into_object(e.clone()));
+            return ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
             None
             }
         };if let Some(java_return) = java_try_result { return java_return; }unreachable!("try statement")
@@ -84,7 +84,7 @@ impl DatabaseEncoder {
 
     pub fn decode(mut value: String) -> Vec<i8> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut tokenizer: Option<Rc<RefCell<Tokenizer>>> = Tokenizer::new({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone());
+            let mut tokenizer: Option<Rc<RefCell<Tokenizer>>> = Tokenizer::new(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone());
             let mut vector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(tokenizer).getTokensFromString(value.clone(), BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayListD::BasicArrayListDDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>));
             let mut size: i32 = jcall!(vector).size();
             let mut decode: Vec<i8> = vec![0; (size) as usize];
@@ -100,8 +100,8 @@ impl DatabaseEncoder {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            PreLogUtil::putSE({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), String::from("DatabaseEncoder"), String::from("decode"), crate::java_into_object(e.clone()));
-            return { let java_field = jcall!(NullUtil::getInstance()).NULL_BYTE_ARRAY.clone(); java_field }.clone();
+            PreLogUtil::putSE(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), String::from("DatabaseEncoder"), String::from("decode"), crate::java_into_object(e.clone()));
+            return ({ let java_field = jcall!(NullUtil::getInstance()).NULL_BYTE_ARRAY.clone(); java_field }).clone();
             None
             }
         };if let Some(java_return) = java_try_result { return java_return; }unreachable!("try statement")

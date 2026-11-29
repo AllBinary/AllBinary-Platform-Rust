@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.motion.button
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -33,7 +33,7 @@ pub struct CancelTouchButtonInputFactory {
     pub cancelInputArray: Vec<Option<Rc<RefCell<TouchButtonInput>>>>,
 }
 
-pub static mut CancelTouchButtonInputFactory_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone());
+pub static mut CancelTouchButtonInputFactory_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
 impl CancelTouchButtonInputFactory {
 
@@ -43,7 +43,7 @@ impl CancelTouchButtonInputFactory {
     
 
     pub fn getInstance() -> Option<Rc<RefCell<CancelTouchButtonInputFactory>>> {
-        if match (&unsafe { CancelTouchButtonInputFactory_instance.clone() }, &{ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&unsafe { CancelTouchButtonInputFactory_instance.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             unsafe { *CancelTouchButtonInputFactory_instance = crate::java_into_object(CancelTouchButtonInputFactory::new()) };
         }
         return { let java_object = (unsafe { CancelTouchButtonInputFactory_instance.clone() }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<CancelTouchButtonInputFactory>>>>().expect("ClassCastException").clone()) };
@@ -54,15 +54,15 @@ impl CancelTouchButtonInputFactory {
         let mut this = Self {
             cancelInputArray: Vec::new(),
         };
-        this.cancelInputArray = vec![None; ({ let java_field = jcall!(InputFactory::getInstance()).MAX.clone(); java_field }) as usize];
+        this.cancelInputArray = vec![None; (({ let java_field = jcall!(InputFactory::getInstance()).MAX.clone(); java_field })) as usize];
         let mut basicTouchInputFactory: Option<Rc<RefCell<BasicTouchInputFactory>>> = BasicTouchInputFactory::getInstance();
         for index in (0..=(this.cancelInputArray.len() as i32) - 1).rev() {
-            { let java_index = (index) as usize; this.cancelInputArray[java_index] = { let java_field = jcall!(basicTouchInputFactory).NONE.clone(); java_field }.clone(); };
+            { let java_index = (index) as usize; this.cancelInputArray[java_index] = { let java_value = (({ let java_field = jcall!(basicTouchInputFactory).NONE.clone(); java_field })).clone(); java_value }.clone(); };
         }
-        { let java_index = (jcall!({ let java_field = jcall!(basicTouchInputFactory).UP.clone(); java_field }).getSourceId()) as usize; this.cancelInputArray[java_index] = { let java_field = jcall!(basicTouchInputFactory).DOWN.clone(); java_field }.clone(); };
-        { let java_index = (jcall!({ let java_field = jcall!(basicTouchInputFactory).DOWN.clone(); java_field }).getSourceId()) as usize; this.cancelInputArray[java_index] = { let java_field = jcall!(basicTouchInputFactory).UP.clone(); java_field }.clone(); };
-        { let java_index = (jcall!({ let java_field = jcall!(basicTouchInputFactory).LEFT.clone(); java_field }).getSourceId()) as usize; this.cancelInputArray[java_index] = { let java_field = jcall!(basicTouchInputFactory).RIGHT.clone(); java_field }.clone(); };
-        { let java_index = (jcall!({ let java_field = jcall!(basicTouchInputFactory).RIGHT.clone(); java_field }).getSourceId()) as usize; this.cancelInputArray[java_index] = { let java_field = jcall!(basicTouchInputFactory).LEFT.clone(); java_field }.clone(); };
+        { let java_index = (jcall!(({ let java_field = jcall!(basicTouchInputFactory).UP.clone(); java_field })).getSourceId()) as usize; this.cancelInputArray[java_index] = { let java_value = (({ let java_field = jcall!(basicTouchInputFactory).DOWN.clone(); java_field })).clone(); java_value }.clone(); };
+        { let java_index = (jcall!(({ let java_field = jcall!(basicTouchInputFactory).DOWN.clone(); java_field })).getSourceId()) as usize; this.cancelInputArray[java_index] = { let java_value = (({ let java_field = jcall!(basicTouchInputFactory).UP.clone(); java_field })).clone(); java_value }.clone(); };
+        { let java_index = (jcall!(({ let java_field = jcall!(basicTouchInputFactory).LEFT.clone(); java_field })).getSourceId()) as usize; this.cancelInputArray[java_index] = { let java_value = (({ let java_field = jcall!(basicTouchInputFactory).RIGHT.clone(); java_field })).clone(); java_value }.clone(); };
+        { let java_index = (jcall!(({ let java_field = jcall!(basicTouchInputFactory).RIGHT.clone(); java_field })).getSourceId()) as usize; this.cancelInputArray[java_index] = { let java_value = (({ let java_field = jcall!(basicTouchInputFactory).LEFT.clone(); java_field })).clone(); java_value }.clone(); };
         this
     }
 

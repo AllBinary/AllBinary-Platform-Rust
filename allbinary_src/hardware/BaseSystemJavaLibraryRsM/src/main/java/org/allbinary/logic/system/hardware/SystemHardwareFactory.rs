@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.hardware
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -75,13 +75,13 @@ impl SystemHardwareFactory {
             if match (&self.hardwareInterface, &NoHardware::NoHardware::getInstance()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 self.hardwareInterface = { let java_value = (jcall!(HardwareFactory::HardwareFactory::getInstance()).getInstance1(operatingSystemInterface.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::system::os::OperatingSystemInterface::OperatingSystemInterface>>))).clone(); java_value };
             }
-            jcall!(self.logUtil).putF(String::from("Found Hardware"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+            jcall!(self.logUtil).putF(String::from("Found Hardware"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).CONSTRUCTOR.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
         return self.hardwareInterface.clone();
@@ -92,10 +92,10 @@ impl SystemHardwareFactory {
         let mut systemHardwareFactory: Option<Rc<RefCell<SystemHardwareFactory>>> = SystemHardwareFactory::getInstance();
         let mut osBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(osBuffer).append(String::from("Hardware Info: \n"));
-        if { let java_field = jcall!(systemHardwareFactory).hardwareInterface.clone(); java_field }.is_some() {
-            jcall!(osBuffer).append(jcall!({ let java_field = jcall!(systemHardwareFactory).hardwareInterface.clone(); java_field }).toString());
+        if ({ let java_field = jcall!(systemHardwareFactory).hardwareInterface.clone(); java_field }).is_some() {
+            jcall!(osBuffer).append(jcall!(({ let java_field = jcall!(systemHardwareFactory).hardwareInterface.clone(); java_field })).toString());
         } else {
-            jcall!(osBuffer).append({ let java_field = jcall!(StringUtil::getInstance()).NULL_STRING.clone(); java_field }.clone());
+            jcall!(osBuffer).append(({ let java_field = jcall!(StringUtil::getInstance()).NULL_STRING.clone(); java_field }).clone());
         }
         return jcall!(osBuffer).toString();
     }

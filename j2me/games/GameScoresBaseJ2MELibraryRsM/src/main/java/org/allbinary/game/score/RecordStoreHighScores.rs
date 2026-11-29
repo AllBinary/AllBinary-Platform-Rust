@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.score
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -117,7 +117,7 @@ impl RecordStoreHighScores {
     
 
     pub fn getRecordId(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>) -> String {
-        return { let java_receiver = self.platformRecordIdUtil.clone(); let java_arguments = (abeClientInformation.clone(), { let java_argument = jcall!(StringMaker::new()).append({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }.clone()).append(self.getName()).append(self.RECORD_ID.clone()).toString(); java_argument },); let java_result = jcall!(java_receiver).getRecordId(java_arguments.0, java_arguments.1); java_result };
+        return { let java_receiver = self.platformRecordIdUtil.clone(); let java_arguments = (abeClientInformation.clone(), { let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).append(self.getName()).append(self.RECORD_ID.clone()).toString(); java_argument },); let java_result = jcall!(java_receiver).getRecordId(java_arguments.0, java_arguments.1); java_result };
     }
     
 
@@ -125,9 +125,9 @@ impl RecordStoreHighScores {
     pub fn addHighScore(&mut self, mut newHighScore: Option<Rc<RefCell<HighScore>>>) {
         let mut recordStore: Option<Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>> = unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordStore::NullRecordStore_NULL_RECORD_STORE.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>);
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("Adding HighScore: ")).appendlong(jcall!(newHighScore).getScore()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("Adding HighScore: ")).appendlong(jcall!(newHighScore).getScore()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             if self.isTooManyHighScores() {
-                jcall!(self.logUtil).putF(String::from("Removing Lowest Score"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }.clone());
+                jcall!(self.logUtil).putF(String::from("Removing Lowest Score"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }).clone());
                 self.removeLowestHighScore();
             }
             recordStore = { let java_value = (RecordStore::openRecordStore({ let java_arguments = (self.abeClientInformation.clone(),); self.getRecordId(java_arguments.0) }, true)).clone(); java_value };
@@ -139,13 +139,13 @@ impl RecordStoreHighScores {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
         { // finally
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 if recordStore.is_some() {
-                    PreLogUtil::put(String::from("Closing RecordStore"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }.clone());
+                    PreLogUtil::put(String::from("Closing RecordStore"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }).clone());
                     jcall!(recordStore).closeRecordStore();
                 }
             })) {
@@ -153,7 +153,7 @@ impl RecordStoreHighScores {
                 Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
                 }
             }
         }
@@ -185,7 +185,7 @@ impl RecordStoreHighScores {
                 }
             }
             if jcall!(bestHighScore).getId() != -1 {
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("Removing Lowest HighScore: ")).appendlong(jcall!(bestHighScore).getScore()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).LOAD.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("Removing Lowest HighScore: ")).appendlong(jcall!(bestHighScore).getScore()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).LOAD.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 jcall!(recordStore).deleteRecord(jcall!(bestHighScore).getId());
             }
         })) {
@@ -193,7 +193,7 @@ impl RecordStoreHighScores {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("removeLowestHighScore"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("removeLowestHighScore"), crate::java_into_object(e.clone()));
             }
         }
         { // finally
@@ -207,7 +207,7 @@ impl RecordStoreHighScores {
                 Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("removeLowestHighScore"), crate::java_into_object(e.clone()));
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("removeLowestHighScore"), crate::java_into_object(e.clone()));
                 }
             }
         }
@@ -249,7 +249,7 @@ impl RecordStoreHighScores {
                         Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-                        jcall!(self.logUtil).put(String::from("EOF"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).LOAD.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+                        jcall!(self.logUtil).put(String::from("EOF"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).LOAD.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
                         panic!("{:?}", e);
                         }
                     }
@@ -260,13 +260,13 @@ impl RecordStoreHighScores {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put(String::from("No High Scores"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).LOAD.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(String::from("No High Scores"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).LOAD.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
         { // finally
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 if recordStore.is_some() {
-                    PreLogUtil::put(String::from("Closing RecordStore"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).LOAD.clone(); java_field }.clone());
+                    PreLogUtil::put(String::from("Closing RecordStore"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).LOAD.clone(); java_field }).clone());
                     jcall!(recordStore).closeRecordStore();
                 }
             })) {
@@ -274,7 +274,7 @@ impl RecordStoreHighScores {
                 Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).LOAD.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).LOAD.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
                 }
             }
         }
@@ -282,7 +282,7 @@ impl RecordStoreHighScores {
     
 
     pub fn isTooManyHighScores(&mut self) -> bool {
-        if self.getList().is_some() && { let java_value = jcall!(self.getList()).size(); java_value } < self.MAXHIGHSCORES {
+        if self.getList().is_some() && ({ let java_value = jcall!(self.getList()).size(); java_value }) < self.MAXHIGHSCORES {
             return false;
         } else {
             { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("HighScores RecordStore Max Reached: ")).appendint(self.MAXHIGHSCORES.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("isTooManyHighScores"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
@@ -316,7 +316,7 @@ impl RecordStoreHighScores {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             panic!("{:?}", e);
             None
             }
@@ -332,7 +332,7 @@ impl RecordStoreHighScores {
         for index in (0..size) {
             let mut highScore: Option<Rc<RefCell<HighScore>>> = { let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<HighScore>>>>().expect("ClassCastException").clone()) };
             jcall!(stringBuffer).append(jcall!(highScore).getScoreString());
-            jcall!(stringBuffer).append({ let java_field = jcall!(CommonSeps::getInstance()).COMMA_SEP.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).COMMA_SEP.clone(); java_field }).clone());
         }
         return jcall!(stringBuffer).toString();
     }

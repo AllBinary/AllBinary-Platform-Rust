@@ -12,15 +12,15 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.smtp
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
 // use crate::java::io::ByteArrayOutputStream::ByteArrayOutputStream;
-// use crate::java::io::PrintStream::PrintStream;
+use crate::java::io::PrintStream::PrintStream;
 use crate::java::util::HashMap::HashMap;
-// use crate::java::util::Properties::Properties;
+use crate::java::util::Properties::Properties;
 // use crate::javax::mail::Address::Address;
 // use crate::javax::mail::Authenticator::Authenticator;
 // use crate::javax::mail::Message::Message;
@@ -39,6 +39,8 @@ use crate::org::allbinary::logic::string::StringValidationUtil::StringValidation
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::org::w3c::dom::Document::Document;
 use crate::org::w3c::dom::Node::Node;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::EmailInterface::EmailInterface;
 
@@ -140,15 +142,15 @@ impl Email {
                 }
                 mimeBodyParts[(1) as usize] = MimeBodyPart::new(internetHeaders.clone(), htmlAttachment.bytes().map(|value| value as i8).collect::<Vec<i8>>());
             }
-            self.init8(server.clone(), (None).clone() /* as Authenticator */, vec![InternetAddress::new(from.clone())], vec![InternetAddress::new(to.clone())], None, None, subject.clone(), mimeBodyParts.clone());
+            self.init8(server.clone(), (None).clone() /* as Authenticator */, vec![InternetAddress::new(from.clone())], vec![InternetAddress::new(to.clone())], Vec::new(), Vec::new(), subject.clone(), mimeBodyParts.clone());
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).EMAILLOGGINGERROR.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).EMAILLOGGINGERROR.clone(); java_field }).clone())) {
                 let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-                jcall!(self.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("emailConstructor"), crate::java_into_object(e.clone()));
+                jcall!(self.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("emailConstructor"), crate::java_into_object(e.clone()));
             }
             panic!("{:?}", e);
             }
@@ -160,28 +162,28 @@ impl Email {
     // Java overloaded method: Rust needs a different name
     pub fn init8(&mut self, mut server: String, mut authenticator: Option<Rc<RefCell<Authenticator>>>, mut addresses_from: Vec<Option<Rc<RefCell<InternetAddress>>>>, mut addresses_to: Vec<Option<Rc<RefCell<InternetAddress>>>>, mut addresses_cc: Vec<Option<Rc<RefCell<InternetAddress>>>>, mut addresses_bcc: Vec<Option<Rc<RefCell<InternetAddress>>>>, mut subject: String, mut mimeBodyParts: Vec<Option<Rc<RefCell<MimeBodyPart>>>>) {
         self.properties = Properties::new();
-        jcall!(self.properties).put(Email_SMTP_HOST.with(Clone::clone).clone(), server.clone());
+        jcall!(self.properties).put(crate::java_into_object(Email_SMTP_HOST.with(Clone::clone).clone()), crate::java_into_object(server.clone()));
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut hostName: String = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+            let mut hostName: String = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
             if jcall!(StringValidationUtil::getInstance()).isEmpty(hostName.clone()) {
-                if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).EMAILLOGGINGERROR.clone(); java_field }.clone()) {
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).EMAILLOGGINGERROR.clone(); java_field }).clone())) {
                     jcall!(self.logUtil).putF(String::from("Unable to get HostName so using fake"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("init()"));
                 }
-                jcall!(self.properties).put(Email_SMTP_LOCAL_HOST.with(Clone::clone).clone(), String::from("FakeHostName"));
+                jcall!(self.properties).put(crate::java_into_object(Email_SMTP_LOCAL_HOST.with(Clone::clone).clone()), crate::java_into_object(String::from("FakeHostName")));
             }
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).EMAILLOGGINGERROR.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).EMAILLOGGINGERROR.clone(); java_field }).clone())) {
                 jcall!(self.logUtil).put(String::from("Continuing on Exception: Unable to get HostName"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("init()"), crate::java_into_object(e.clone()));
             }
-            jcall!(self.properties).put(Email_SMTP_LOCAL_HOST.with(Clone::clone).clone(), String::from("FakeHostName"));
+            jcall!(self.properties).put(crate::java_into_object(Email_SMTP_LOCAL_HOST.with(Clone::clone).clone()), crate::java_into_object(String::from("FakeHostName")));
             }
         }
         if self.isDebug {
-            jcall!(self.properties).put(Email_DEBUG.with(Clone::clone).clone(), String::from("true"));
+            jcall!(self.properties).put(crate::java_into_object(Email_DEBUG.with(Clone::clone).clone()), crate::java_into_object(String::from("true")));
         }
         let mut session: Option<Rc<RefCell<Session>>> = Session::getInstance(self.properties.clone(), authenticator.clone());
         if self.isDebug {
@@ -192,9 +194,9 @@ impl Email {
         }
         self.msg = MimeMessage::new(session.clone());
         jcall!(self.msg).addFrom(addresses_from.clone());
-        jcall!(self.msg).setRecipients({ let java_field = jcall!(unsafe { crate::javax::mail::Message::Message_RecipientType.clone() }).TO.clone(); java_field }.clone(), addresses_to.clone());
-        jcall!(self.msg).setRecipients({ let java_field = jcall!(unsafe { crate::javax::mail::Message::Message_RecipientType.clone() }).CC.clone(); java_field }.clone(), addresses_cc.clone());
-        jcall!(self.msg).setRecipients({ let java_field = jcall!(unsafe { crate::javax::mail::Message::Message_RecipientType.clone() }).BCC.clone(); java_field }.clone(), addresses_bcc.clone());
+        jcall!(self.msg).setRecipients(({ let java_field = jcall!(unsafe { crate::javax::mail::Message::Message_RecipientType.clone() }).TO.clone(); java_field }).clone(), addresses_to.clone());
+        jcall!(self.msg).setRecipients(({ let java_field = jcall!(unsafe { crate::javax::mail::Message::Message_RecipientType.clone() }).CC.clone(); java_field }).clone(), addresses_cc.clone());
+        jcall!(self.msg).setRecipients(({ let java_field = jcall!(unsafe { crate::javax::mail::Message::Message_RecipientType.clone() }).BCC.clone(); java_field }).clone(), addresses_bcc.clone());
         jcall!(self.msg).setSubject(subject.clone());
         let mut mimeMultipart: Option<Rc<RefCell<MimeMultipart>>> = MimeMultipart::new();
         for i in (0..(mimeBodyParts.len() as i32)) {
@@ -220,7 +222,7 @@ impl Email {
 
     // throws Exception
     pub fn log(&mut self) -> String {
-        return format!("{}{}", String::from("\nHashMap: "), { let java_value = jcall!(self.toHashMap()).toString(); java_value });
+        return format!("{}{}", String::from("\nHashMap: "), ({ let java_value = jcall!(self.toHashMap()).toString(); java_value }));
     }
     
 
@@ -228,37 +230,37 @@ impl Email {
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-            jcall!(hashMap).put(crate::java_into_object(EmailData_SERVER.with(Clone::clone).clone()), crate::java_into_object((jcall!(self.properties).get(Email_SMTP_HOST.with(Clone::clone).clone())).clone() /* as String */));
+            jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::smtp::EmailData::EmailData_SERVER.with(Clone::clone).clone()), crate::java_into_object((jcall!(self.properties).get(crate::java_into_object(Email_SMTP_HOST.with(Clone::clone).clone()))).clone() /* as String */));
             let mut addresses: Vec<Option<Rc<RefCell<Address>>>> = jcall!(self.msg).getFrom();
             if !addresses.is_empty() {
                 for index in (0..(addresses.len() as i32)) {
-                    jcall!(hashMap).put(crate::java_into_object(EmailData_FROM.with(Clone::clone).clone()), crate::java_into_object(jcall!(addresses[(index) as usize]).toString()));
+                    jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::smtp::EmailData::EmailData_FROM.with(Clone::clone).clone()), crate::java_into_object(jcall!(addresses[(index) as usize]).toString()));
                 }
             }
-            addresses = { let java_value = (jcall!(self.msg).getRecipients({ let java_field = jcall!(unsafe { crate::javax::mail::Message::Message_RecipientType.clone() }).TO.clone(); java_field }.clone())).clone(); java_value };
+            addresses = { let java_value = (jcall!(self.msg).getRecipients(({ let java_field = jcall!(unsafe { crate::javax::mail::Message::Message_RecipientType.clone() }).TO.clone(); java_field }).clone())).clone(); java_value };
             if !addresses.is_empty() {
                 for index in (0..(addresses.len() as i32)) {
-                    jcall!(hashMap).put(crate::java_into_object(EmailData_TO.with(Clone::clone).clone()), crate::java_into_object(jcall!(addresses[(index) as usize]).toString()));
+                    jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::smtp::EmailData::EmailData_TO.with(Clone::clone).clone()), crate::java_into_object(jcall!(addresses[(index) as usize]).toString()));
                 }
             }
-            addresses = { let java_value = (jcall!(self.msg).getRecipients({ let java_field = jcall!(unsafe { crate::javax::mail::Message::Message_RecipientType.clone() }).CC.clone(); java_field }.clone())).clone(); java_value };
+            addresses = { let java_value = (jcall!(self.msg).getRecipients(({ let java_field = jcall!(unsafe { crate::javax::mail::Message::Message_RecipientType.clone() }).CC.clone(); java_field }).clone())).clone(); java_value };
             if !addresses.is_empty() {
                 for index in (0..(addresses.len() as i32)) {
-                    jcall!(hashMap).put(crate::java_into_object(EmailData_CC.with(Clone::clone).clone()), crate::java_into_object(jcall!(addresses[(index) as usize]).toString()));
+                    jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::smtp::EmailData::EmailData_CC.with(Clone::clone).clone()), crate::java_into_object(jcall!(addresses[(index) as usize]).toString()));
                 }
             }
-            addresses = { let java_value = (jcall!(self.msg).getRecipients({ let java_field = jcall!(unsafe { crate::javax::mail::Message::Message_RecipientType.clone() }).BCC.clone(); java_field }.clone())).clone(); java_value };
+            addresses = { let java_value = (jcall!(self.msg).getRecipients(({ let java_field = jcall!(unsafe { crate::javax::mail::Message::Message_RecipientType.clone() }).BCC.clone(); java_field }).clone())).clone(); java_value };
             if !addresses.is_empty() {
                 for index in (0..(addresses.len() as i32)) {
-                    jcall!(hashMap).put(crate::java_into_object(EmailData_BCC.with(Clone::clone).clone()), crate::java_into_object(jcall!(addresses[(index) as usize]).toString()));
+                    jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::smtp::EmailData::EmailData_BCC.with(Clone::clone).clone()), crate::java_into_object(jcall!(addresses[(index) as usize]).toString()));
                 }
             }
-            jcall!(hashMap).put(crate::java_into_object(EmailData_SUBJECT.with(Clone::clone).clone()), crate::java_into_object(jcall!(self.msg).getSubject()));
+            jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::smtp::EmailData::EmailData_SUBJECT.with(Clone::clone).clone()), crate::java_into_object(jcall!(self.msg).getSubject()));
             let mut mimeMultipart: Option<Rc<RefCell<MimeMultipart>>> = (jcall!(self.msg).getContent()).clone() /* as MimeMultipart */;
             if mimeMultipart.is_some() {
                 for index in (0..{ let java_bound = jcall!(mimeMultipart).getCount(); java_bound }) {
                     let mut content: String = (jcall!(jcall!(mimeMultipart).getBodyPart(index.clone())).getContent()).clone() /* as String */;
-                    jcall!(hashMap).put(crate::java_into_object(EmailData_CONTENT.with(Clone::clone).clone()), crate::java_into_object(content.clone()));
+                    jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::smtp::EmailData::EmailData_CONTENT.with(Clone::clone).clone()), crate::java_into_object(content.clone()));
                 }
             }
             return Some(hashMap.clone());
@@ -267,8 +269,8 @@ impl Email {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).EMAILLOGGINGERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("toHashMap()"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).EMAILLOGGINGERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("toHashMap()"), crate::java_into_object(e.clone()));
             }
             panic!("{:?}", e);
             None
@@ -279,14 +281,14 @@ impl Email {
 
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
-        let mut node: Option<Rc<RefCell<Node>>> = ModDomHelper::createNameValueNodes_Document_String_HashMap(document.clone(), EmailData_NAME.with(Clone::clone).clone(), self.toHashMap());
+        let mut node: Option<Rc<RefCell<Node>>> = ModDomHelper::createNameValueNodes_Document_String_HashMap(document.clone(), crate::org::allbinary::logic::communication::smtp::EmailData::EmailData_NAME.with(Clone::clone).clone(), self.toHashMap());
         return node.clone();
     }
     
 
     // throws Exception
     pub fn toXmlDoc(&mut self) -> Option<Rc<RefCell<Document>>> {
-        panic!("{:?}", format!("{}: {:?}", "Exception", ({ let java_field = jcall!(CommonStrings::getInstance()).NOT_IMPLEMENTED.clone(); java_field }.clone())));
+        panic!("{:?}", format!("{}: {:?}", "Exception", (({ let java_field = jcall!(CommonStrings::getInstance()).NOT_IMPLEMENTED.clone(); java_field }).clone())));
     }
 }
 

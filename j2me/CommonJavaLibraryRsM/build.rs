@@ -59,7 +59,7 @@ fn write_tree(tree: &ModuleTree, indent: usize, output: &mut String) {
     let spaces = "    ".repeat(indent);
     for (name, path) in &tree.files {
         let path = path.to_string_lossy().replace('\\', "/");
-        output.push_str(&format!("{}#[path = {:?}]\n{}pub mod {};\n", spaces, path, spaces, identifier(name)));
+        output.push_str(&format!("{}#[path = {:?}]\n{}pub mod {};\n{}pub use self::{}::*;\n", spaces, path, spaces, identifier(name), spaces, identifier(name)));
     }
     for (name, child) in &tree.children {
         if child.files.is_empty() && child.children.is_empty() {
@@ -73,7 +73,7 @@ fn write_tree(tree: &ModuleTree, indent: usize, output: &mut String) {
 
 fn main() {
     let manifest_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR"));
-    let mut source_dirs = vec![manifest_dir.join("src").join("main").join("java")];
+    let mut source_dirs: Vec<PathBuf> = Vec::new();
 
     println!("cargo:rerun-if-env-changed={}", DEPENDENCY_SOURCE_PATHS);
     if let Ok(paths) = env::var(DEPENDENCY_SOURCE_PATHS) {
@@ -86,6 +86,9 @@ fn main() {
             }
         }
     }
+
+    // The own sources last: a dependency module with the same path never replaces a class of this crate (Java compiles the project's own class)
+    source_dirs.push(manifest_dir.join("src").join("main").join("java"));
 
     let mut tree = ModuleTree::default();
     for dir in &source_dirs {

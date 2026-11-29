@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.physics.velocity
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -75,9 +75,9 @@ impl BasicVelocityProperties {
         this.logUtil = LogUtil::getInstance();
         this.axisMathVectorUtil = AxisMathVectorUtil::getInstance();
         this.directionUtil = DirectionUtil::getInstance();
-        this.velocityXBasicDecimal = BasicDecimal::new(0);
-        this.velocityYBasicDecimal = BasicDecimal::new(0);
-        this.velocityZBasicDecimal = BasicDecimal::new(0);
+        this.velocityXBasicDecimal = BasicDecimal::new(0_i64.clone());
+        this.velocityYBasicDecimal = BasicDecimal::new(0_i64.clone());
+        this.velocityZBasicDecimal = BasicDecimal::new(0_i64.clone());
         this
     }
 
@@ -184,13 +184,13 @@ impl BasicVelocityProperties {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
         jcall!(stringBuffer).append(String::from("Velocity "));
-        jcall!(stringBuffer).append({ let java_field = jcall!(positionStrings).X_LABEL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(positionStrings).X_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(stringUtil).toString(crate::java_into_object(self.velocityXBasicDecimal.clone())));
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(positionStrings).Y_LABEL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(positionStrings).Y_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(stringUtil).toString(crate::java_into_object(self.velocityYBasicDecimal.clone())));
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(positionStrings).Z_LABEL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(positionStrings).Z_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(stringUtil).toString(crate::java_into_object(self.velocityZBasicDecimal.clone())));
         return jcall!(stringBuffer).toString();
     }

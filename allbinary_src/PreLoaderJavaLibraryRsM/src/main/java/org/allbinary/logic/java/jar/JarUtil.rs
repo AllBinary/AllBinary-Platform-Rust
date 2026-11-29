@@ -12,14 +12,14 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.java.jar
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
 use crate::java::io::IOException::IOException;
 use crate::java::net::URL::URL;
-// use crate::java::net::URLConnection::URLConnection;
+use crate::java::net::URLConnection::URLConnection;
 // use crate::java::util::jar::JarEntry::JarEntry;
 // use crate::java::util::jar::JarInputStream::JarInputStream;
 use crate::java::lang::Exception::*;
@@ -61,7 +61,7 @@ impl JarUtil {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut conn: Option<Rc<RefCell<URLConnection>>> = jcall!(self.jarURL).openConnection();
             let mut jis: Option<Rc<RefCell<JarInputStream>>> = JarInputStream::new(jcall!(conn).getInputStream());
-            while true {
+            loop {
                 let mut entry: Option<Rc<RefCell<JarEntry>>> = jcall!(jis).getNextJarEntry();
                 if entry.is_some() {
                     if !jcall!(entry).isDirectory() {
@@ -72,13 +72,13 @@ impl JarUtil {
                             if offset >= (cache.len() as i32) {
                                 let mut newcache: Vec<i8> = vec![0; ((cache.len() as i32) + 1024) as usize];
                                 
-                { let java_copy_source = cache[(0) as usize..(0 + (cache.len() as i32)) as usize].to_vec(); newcache[(0) as usize..(0 + (cache.len() as i32)) as usize].clone_from_slice(&java_copy_source); };
+                { let java_copy_source = cache[(0) as usize..(0 + (cache.len() as i32)) as usize].to_vec(); let java_copy_start = (0) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); newcache[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
                                 cache = newcache.clone();
                             }
                         }
                         let mut tmp: Vec<i8> = vec![0; (offset) as usize];
                         
-                { let java_copy_source = cache[(0) as usize..(0 + offset) as usize].to_vec(); tmp[(0) as usize..(0 + offset) as usize].clone_from_slice(&java_copy_source); };
+                { let java_copy_source = cache[(0) as usize..(0 + offset) as usize].to_vec(); let java_copy_start = (0) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); tmp[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
                         println!("{}", jcall!(entry).getName());
                     }
                 } else {

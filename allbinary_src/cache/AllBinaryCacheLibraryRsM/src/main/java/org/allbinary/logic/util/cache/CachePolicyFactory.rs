@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.util.cache
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -55,12 +55,12 @@ impl CachePolicyFactory {
             ONE_MINUTE_ONE_HUNDRED_MAX: None,
         };
         this.NAME = String::from("lru");
-        this.MAX_TIME_THOUSAND_MAX = CachePolicy::new(this.NAME.clone(), i64::MAX.clone(), 1000);
-        this.THIRTY_MINUTES_TEN_THOUSAND_MAX = CachePolicy::new(this.NAME.clone(), 1000 * 60 * 30, 10000);
-        this.THIRTY_MINUTES_FIFTY_THOUSAND_MAX = CachePolicy::new(this.NAME.clone(), 1000 * 60 * 30, 100000);
-        this.ONE_MINUTE_FIVE_MAX = CachePolicy::new(this.NAME.clone(), 1000 * 60 * 1, 5);
-        this.ONE_MINUTE_TEN_MAX = CachePolicy::new(this.NAME.clone(), 1000 * 60 * 1, 10);
-        this.ONE_MINUTE_ONE_HUNDRED_MAX = CachePolicy::new(this.NAME.clone(), 1000 * 60 * 1, 100);
+        this.MAX_TIME_THOUSAND_MAX = CachePolicy::new(this.NAME.clone(), i64::MAX.clone(), 1000_i64.clone());
+        this.THIRTY_MINUTES_TEN_THOUSAND_MAX = CachePolicy::new(this.NAME.clone(), ((1000 * 60 * 30) as i64), 10000_i64.clone());
+        this.THIRTY_MINUTES_FIFTY_THOUSAND_MAX = CachePolicy::new(this.NAME.clone(), ((1000 * 60 * 30) as i64), 100000_i64.clone());
+        this.ONE_MINUTE_FIVE_MAX = CachePolicy::new(this.NAME.clone(), ((1000 * 60 * 1) as i64), 5_i64.clone());
+        this.ONE_MINUTE_TEN_MAX = CachePolicy::new(this.NAME.clone(), ((1000 * 60 * 1) as i64), 10_i64.clone());
+        this.ONE_MINUTE_ONE_HUNDRED_MAX = CachePolicy::new(this.NAME.clone(), ((1000 * 60 * 1) as i64), 100_i64.clone());
         this
     }
 

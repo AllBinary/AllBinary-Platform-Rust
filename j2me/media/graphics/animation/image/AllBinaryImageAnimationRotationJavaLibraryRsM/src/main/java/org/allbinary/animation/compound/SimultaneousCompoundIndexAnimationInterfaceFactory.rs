@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.animation.compound
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -72,7 +72,7 @@ impl SimultaneousCompoundIndexAnimationInterfaceFactory {
         let mut size: i32 = (self.basicAnimationInterfaceFactoryInterfaceArray.len() as i32).clone();
         let mut animationInterfaceArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>>> = vec![None; (size) as usize];
         for index in (0..size) {
-            animationInterfaceArray[(index) as usize] = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>> { panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation") })();
+            animationInterfaceArray[(index) as usize] = panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation");
         }
         return self.getOrCreate(animationInterfaceArray.clone());
     }

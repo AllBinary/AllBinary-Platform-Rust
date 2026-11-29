@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.commerce.inventory.basket
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -116,15 +116,15 @@ impl BasketReview {
     }
     
 
-    pub fn getIds(&mut self) -> Option<Rc<RefCell<dyn Set>>> {
+    pub fn getIds(&mut self) -> Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> {
         let mut idSet: Option<Rc<RefCell<HashSet>>> = HashSet::new();
         let mut itemArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(self.items).toArray();
         let mut size: i32 = (itemArray.len() as i32).clone();
         for index in (0..size) {
             let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::business::user::commerce::inventory::item::Item::ItemDyn>>> = { let java_object = (itemArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::business::user::commerce::inventory::item::Item::ItemDyn>>>>().expect("ClassCastException").clone()) };
-            jcall!(idSet).add(jcall!(item).getId());
+            jcall!(idSet).add(crate::java_into_object(jcall!(item).getId()));
         }
-        return (idSet).clone().map(|reference| reference as Rc<RefCell<dyn Set>>);
+        return (idSet).clone().map(|reference| reference as Rc<RefCell<dyn Set<crate::JavaObject>>>);
     }
     
 
@@ -143,7 +143,7 @@ impl BasketReview {
 
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
-        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(BasketData_BASKET.with(Clone::clone).clone());
+        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(crate::org::allbinary::business::user::commerce::inventory::basket::BasketData::BasketData_BASKET.with(Clone::clone).clone());
         let mut itemArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(self.items).toArray();
         let mut size: i32 = (itemArray.len() as i32).clone();
         for index in (0..size) {

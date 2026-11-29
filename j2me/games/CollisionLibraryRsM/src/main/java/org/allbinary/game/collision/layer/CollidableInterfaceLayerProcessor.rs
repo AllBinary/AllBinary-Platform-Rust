@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.collision.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -63,8 +63,8 @@ impl CollidableInterfaceLayerProcessor {
 
     // throws Exception
     pub fn processAt(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut index: i32) {
-        let mut collidableInterfaceCompositeInterface: Option<Rc<RefCell<dyn CollidableInterfaceCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn CollidableInterfaceCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to CollidableInterfaceCompositeInterface") })();
-        if jcall!(jcall!(collidableInterfaceCompositeInterface).getCollidableInferface()).isCollidable((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>> { panic!("ClassCastException: a Rust dyn CollidableInterfaceCompositeInterface cannot be cast to CollidableCompositeLayer") })()) {
+        let mut collidableInterfaceCompositeInterface: Option<Rc<RefCell<dyn CollidableInterfaceCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to CollidableInterfaceCompositeInterface");
+        if jcall!(jcall!(collidableInterfaceCompositeInterface).getCollidableInferface()).isCollidable((|| -> _ { panic!("ClassCastException: a Rust dyn CollidableInterfaceCompositeInterface cannot be cast to CollidableCompositeLayer") })()) {
             jcall!(AllBinaryCollisionManager::AllBinaryCollisionManager::getInstance()).process(self.getLayerManager(), collidableInterfaceCompositeInterface.clone(), index.clone());
         }
     }

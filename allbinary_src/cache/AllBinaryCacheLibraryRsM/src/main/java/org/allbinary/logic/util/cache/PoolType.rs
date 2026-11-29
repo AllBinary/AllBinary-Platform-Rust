@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.logic.util.cache
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -54,7 +54,7 @@ impl PoolType {
 
     pub fn toString(&mut self) -> String {
         let mut POOL_TYPE: String = String::from("PoolType: ");
-        return format!("{}{}", POOL_TYPE, { let java_value = jcall!(self.getCacheType()).toString(); java_value });
+        return format!("{}{}", POOL_TYPE, ({ let java_value = jcall!(self.getCacheType()).toString(); java_value }));
     }
 }
 

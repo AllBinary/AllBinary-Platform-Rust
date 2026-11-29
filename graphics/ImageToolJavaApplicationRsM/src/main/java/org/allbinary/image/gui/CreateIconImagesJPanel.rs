@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.image.gui
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -31,13 +31,13 @@ use crate::org::allbinary::media::image::ImageUtil::ImageUtil;
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::org::allbinary::util::BasicArrayList::BasicArrayList;
 use crate::org::allbinary::util::BasicArrayListD::BasicArrayListD;
+// use crate::java::awt::event::ActionEvent::ActionEvent;
+// use crate::java::awt::event::ActionListener::ActionListener;
+// use crate::javax::swing::GroupLayout::GroupLayout;
+// use crate::javax::swing::JButton::JButton;
+// use crate::javax::swing::JPanel::JPanel;
 use crate::java::lang::Thread::*;
 use crate::java::lang::Exception::*;
-use super::JPanel::JPanel;
-use super::JButton::JButton;
-use super::ActionListener::ActionListener;
-use super::ActionEvent::ActionEvent;
-use super::GroupLayout::GroupLayout;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -95,55 +95,7 @@ impl CreateIconImagesJPanel {
     
 
     pub fn process(&mut self) {
-        jcall!(Thread::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn run(&mut self) {
-                let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
-                match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                    let mut imageUtil: Option<Rc<RefCell<ImageUtil>>> = ImageUtil::getInstance();
-                    let mut stringMaker: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-                    let mut imageProcessorInput: Option<Rc<RefCell<ImageProcessorInput>>> = self.getImageProcessorInput();
-                    let mut files: Vec<Option<Rc<RefCell<File>>>> = jcall!(imageProcessorInput).getFiles();
-                    let mut iconWidthList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
-                    let mut iconHeightList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
-                    jcall!(iconWidthList).add(crate::java_into_object(864));
-                    jcall!(iconHeightList).add(crate::java_into_object(864));
-                    let mut ANDROID: String = String::from("android-icon-");
-                    let mut IOS: String = String::from("ios-icon-");
-                    let mut size: i32 = jcall!(iconWidthList).size();
-                    let mut width: i32 = 0;
-                    let mut height: i32 = 0;
-                    for index2 in (0..size) {
-                        width = { let java_value = (((({ let java_object = (jcall!(iconWidthList).get(index2.clone())).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<i32>().copied().or_else(|| object.downcast_ref::<Option<i32>>().copied().flatten()).expect("ClassCastException") }) })).unwrap() as i32)).clone(); java_value };
-                        height = { let java_value = (((({ let java_object = (jcall!(iconHeightList).get(index2.clone())).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<i32>().copied().or_else(|| object.downcast_ref::<Option<i32>>().copied().flatten()).expect("ClassCastException") }) })).unwrap() as i32)).clone(); java_value };
-                        let mut generatedBufferedImageArray: Vec<Option<Rc<RefCell<BufferedImage>>>> = jcall!(imageUtil).createBufferedImage3(jcall!(imageProcessorInput).getBufferedImageArray(), width.clone(), height.clone(), true);
-                        let mut imagePersistanceUtil: Option<Rc<RefCell<ImagePersistanceUtil>>> = ImagePersistanceUtil::getInstance();
-                        for index in (0..(generatedBufferedImageArray.len() as i32)) {
-                            let mut filePath: String = jcall!(files[(index) as usize]).getAbsolutePath();
-                            let mut endIndex: i32 = filePath.rfind('\\').map(|index| index as i32).unwrap_or(-1);
-                            let mut path: String = filePath[(0) as usize..(endIndex + 1) as usize].to_string();
-                            jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
-                            jcall!(stringMaker).append(path.clone()).append(ANDROID.clone()).appendint(width.clone()).append({ let java_field = jcall!(CanvasStrings::getInstance())._PNG.clone(); java_field }.clone());
-                            let mut newFilePath: String = jcall!(stringMaker).toString();
-                            jcall!(imagePersistanceUtil).saveWithBatik(AbFile::createAbFile(newFilePath.clone()), generatedBufferedImageArray[(index) as usize].clone());
-                            jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
-                            jcall!(stringMaker).append(path.clone()).append(IOS.clone()).appendint(width.clone()).append({ let java_field = jcall!(CanvasStrings::getInstance())._PNG.clone(); java_field }.clone());
-                            newFilePath = { let java_value = (jcall!(stringMaker).toString()).clone(); java_value };
-                            jcall!(imagePersistanceUtil).saveWithBatik(AbFile::createAbFile(newFilePath.clone()), generatedBufferedImageArray[(index) as usize].clone());
-                        }
-                    }
-                    jcall!(self.getParent()).repaint();
-                })) {
-                    Ok(_) => {}
-                    Err(e) => {
-            let e: String = crate::java::lang::Exception::java_panic_message(&e);
-
-                    jcall!(logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
-                    }
-                }
-            }
-*/).start();
+        jcall!(CreateIconImagesJPanelAnonymous2::new(self as *const Self as *mut Self, None)).start();
     }
     
 
@@ -160,17 +112,11 @@ impl CreateIconImagesJPanel {
     pub fn initComponents(&mut self) {
         self.aboveJButton = JButton::new();
         jcall!(self.aboveJButton).setText(String::from("Process"));
-        { let java_receiver = self.aboveJButton.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.aboveJButtonActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.aboveJButton).addActionListener(CreateIconImagesJPanelAnonymous1::new(self as *const Self as *mut Self, None));
         let mut layout: Option<Rc<RefCell<GroupLayout>>> = GroupLayout::new(None /* Java this: a &mut self method has no Rc of itself */);
         self.setLayout(layout.clone());
-        jcall!(layout).setHorizontalGroup(jcall!(jcall!(layout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addGroup(jcall!(jcall!(jcall!(layout).createSequentialGroup()).addComponent(self.aboveJButton.clone())).addGap(0, 335, i16::MAX.clone())));
-        jcall!(layout).setVerticalGroup(jcall!(jcall!(layout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addGroup(jcall!(jcall!(jcall!(jcall!(layout).createSequentialGroup()).addContainerGap()).addComponent(self.aboveJButton.clone())).addContainerGap(286, i16::MAX.clone())));
+        jcall!(layout).setHorizontalGroup(jcall!(jcall!(layout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addGroup(jcall!(jcall!(jcall!(layout).createSequentialGroup()).addComponent(self.aboveJButton.clone())).addGap(0, 335, i16::MAX.clone())));
+        jcall!(layout).setVerticalGroup(jcall!(jcall!(layout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addGroup(jcall!(jcall!(jcall!(jcall!(layout).createSequentialGroup()).addContainerGap()).addComponent(self.aboveJButton.clone())).addContainerGap(286, i16::MAX.clone())));
     }
     
 
@@ -183,6 +129,125 @@ impl std::ops::Deref for CreateIconImagesJPanel {
     fn deref(&self) -> &Self::Target { &self.base }
 }
 impl std::ops::DerefMut for CreateIconImagesJPanel {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct CreateIconImagesJPanelAnonymous1 {
+    pub base: ActionListener,
+    pub jouter: *mut CreateIconImagesJPanel,
+    pub jouter_rc: Option<Rc<RefCell<CreateIconImagesJPanel>>>,
+}
+
+
+impl CreateIconImagesJPanelAnonymous1 {
+
+    pub fn new_struct(jouter: *mut CreateIconImagesJPanel, jouter_rc: Option<Rc<RefCell<CreateIconImagesJPanel>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut CreateIconImagesJPanel, jouter_rc: Option<Rc<RefCell<CreateIconImagesJPanel>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).aboveJButtonActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for CreateIconImagesJPanelAnonymous1 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for CreateIconImagesJPanelAnonymous1 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct CreateIconImagesJPanelAnonymous2 {
+    pub base: Thread,
+    pub jouter: *mut CreateIconImagesJPanel,
+    pub jouter_rc: Option<Rc<RefCell<CreateIconImagesJPanel>>>,
+}
+
+impl crate::Runnable for CreateIconImagesJPanelAnonymous2 {
+    fn run(&mut self) { Self::run(self) }
+}
+
+impl CreateIconImagesJPanelAnonymous2 {
+
+    pub fn new_struct(jouter: *mut CreateIconImagesJPanel, jouter_rc: Option<Rc<RefCell<CreateIconImagesJPanel>>>) -> Self {
+        let mut this = Self {
+            base: Thread::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut CreateIconImagesJPanel, jouter_rc: Option<Rc<RefCell<CreateIconImagesJPanel>>>) -> Option<Rc<RefCell<Self>>> {
+        crate::java::lang::Thread::Thread::subclass(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
+    }
+        
+
+        pub fn run(&mut self) {
+            let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
+            match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                let mut imageUtil: Option<Rc<RefCell<ImageUtil>>> = ImageUtil::getInstance();
+                let mut stringMaker: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
+                let mut imageProcessorInput: Option<Rc<RefCell<ImageProcessorInput>>> = (unsafe { &mut *self.jouter }).getImageProcessorInput();
+                let mut files: Vec<Option<Rc<RefCell<File>>>> = jcall!(imageProcessorInput).getFiles();
+                let mut iconWidthList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
+                let mut iconHeightList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
+                jcall!(iconWidthList).add(crate::java_into_object(864));
+                jcall!(iconHeightList).add(crate::java_into_object(864));
+                let mut ANDROID: String = String::from("android-icon-");
+                let mut IOS: String = String::from("ios-icon-");
+                let mut size: i32 = jcall!(iconWidthList).size();
+                let mut width: i32 = 0;
+                let mut height: i32 = 0;
+                for index2 in (0..size) {
+                    width = { let java_value = (((({ let java_object = (jcall!(iconWidthList).get(index2.clone())).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<i32>().copied().or_else(|| object.downcast_ref::<Option<i32>>().copied().flatten()).expect("ClassCastException") }) })).unwrap() as i32)).clone(); java_value };
+                    height = { let java_value = (((({ let java_object = (jcall!(iconHeightList).get(index2.clone())).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<i32>().copied().or_else(|| object.downcast_ref::<Option<i32>>().copied().flatten()).expect("ClassCastException") }) })).unwrap() as i32)).clone(); java_value };
+                    let mut generatedBufferedImageArray: Vec<Option<Rc<RefCell<BufferedImage>>>> = jcall!(imageUtil).createBufferedImage3(jcall!(imageProcessorInput).getBufferedImageArray(), width.clone(), height.clone(), true);
+                    let mut imagePersistanceUtil: Option<Rc<RefCell<ImagePersistanceUtil>>> = ImagePersistanceUtil::getInstance();
+                    for index in (0..(generatedBufferedImageArray.len() as i32)) {
+                        let mut filePath: String = jcall!(files[(index) as usize]).getAbsolutePath();
+                        let mut endIndex: i32 = filePath.rfind('\\').map(|index| index as i32).unwrap_or(-1);
+                        let mut path: String = filePath[(0) as usize..(endIndex + 1) as usize].to_string();
+                        jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
+                        jcall!(stringMaker).append(path.clone()).append(ANDROID.clone()).appendint(width.clone()).append(({ let java_field = jcall!(CanvasStrings::getInstance())._PNG.clone(); java_field }).clone());
+                        let mut newFilePath: String = jcall!(stringMaker).toString();
+                        jcall!(imagePersistanceUtil).saveWithBatik(AbFile::createAbFile(newFilePath.clone()), generatedBufferedImageArray[(index) as usize].clone());
+                        jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
+                        jcall!(stringMaker).append(path.clone()).append(IOS.clone()).appendint(width.clone()).append(({ let java_field = jcall!(CanvasStrings::getInstance())._PNG.clone(); java_field }).clone());
+                        newFilePath = { let java_value = (jcall!(stringMaker).toString()).clone(); java_value };
+                        jcall!(imagePersistanceUtil).saveWithBatik(AbFile::createAbFile(newFilePath.clone()), generatedBufferedImageArray[(index) as usize].clone());
+                    }
+                }
+                jcall!((unsafe { &mut *self.jouter }).getParent()).repaint();
+            })) {
+                Ok(_) => {}
+                Err(e) => {
+            let e: String = crate::java::lang::Exception::java_panic_message(&e);
+
+                jcall!(logUtil).put(({ let java_field = jcall!((unsafe { &mut *self.jouter }).commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!((unsafe { &mut *self.jouter }).commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
+                }
+            }
+        }
+}
+impl std::ops::Deref for CreateIconImagesJPanelAnonymous2 {
+    type Target = Thread;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for CreateIconImagesJPanelAnonymous2 {
     fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
 }
 

@@ -12,14 +12,14 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.j2me.workarea.color
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
-use super::JPanel::JPanel;
-use super::JColorChooser::JColorChooser;
-use super::BorderLayout::BorderLayout;
+// use crate::java::awt::BorderLayout::BorderLayout;
+// use crate::javax::swing::JColorChooser::JColorChooser;
+// use crate::javax::swing::JPanel::JPanel;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -54,7 +54,7 @@ impl ColorChooser {
     pub fn initComponents(&mut self) {
         self.jColorChooser1 = JColorChooser::new();
         self.setLayout(BorderLayout::new());
-        { let java_arguments = (self.jColorChooser1.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { java_awt.clone() }).BorderLayout.clone(); java_field }).CENTER.clone(); java_field }.clone(),); self.add(java_arguments.0, java_arguments.1) };
+        { let java_arguments = (self.jColorChooser1.clone(), unsafe { crate::java::awt::BorderLayout::BorderLayout_CENTER.clone() }.clone(),); self.add(java_arguments.0, java_arguments.1) };
     }
 }
 impl std::ops::Deref for ColorChooser {

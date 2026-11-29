@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.dhtml.html.input
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -46,7 +46,7 @@ impl HtmlValueInput {
         this.VALUE = String::from("VALUE");
         // super(...) is in the struct literal above
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
-        this.value = { let java_value = ({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone(); java_value }.clone();
+        this.value = { let java_value = (({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field })).clone(); java_value }.clone();
         { let java_arguments = (this.VALUE.clone(), value.clone(),); this.addAttribute(java_arguments.0, java_arguments.1) };
         this
     }

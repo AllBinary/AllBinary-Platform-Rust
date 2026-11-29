@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.data.tables.advertisement.areas
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -31,6 +31,8 @@ use crate::org::allbinary::logic::StdUtil::StdUtil;
 use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::allbinary::logic::communication::sql::AbSqlBean::AbSqlBean;
 use crate::org::allbinary::logic::string::StringMaker::StringMaker;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::AdvertisementAreasEntityInterface::AdvertisementAreasEntityInterface;
 
@@ -47,7 +49,17 @@ pub struct AdvertisementAreasEntity {
     pub tableName: String,
 }
 
-// impl AdvertisementAreasEntityInterface for AdvertisementAreasEntity with the methods of the trait
+impl AdvertisementAreasEntityInterface for AdvertisementAreasEntity {
+    fn get(&mut self, mut storeName: String) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> { Self::get(self, storeName) }
+    fn get2(&mut self, mut storeName: String, mut advertisementAreaName: String) -> Option<Rc<RefCell<dyn AdvertisementAreaInterface>>> { Self::get2(self, storeName, advertisementAreaName) }
+    fn delete(&mut self, mut value: String) { Self::delete(self, value) }
+    fn insert(&mut self, mut values: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) { Self::insert(self, values) }
+    fn update(&mut self, mut updatedValues: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>) { Self::update(self, updatedValues) }
+}
+impl crate::org::allbinary::data::tables::BasicDataTableInterface::BasicDataTableInterface for AdvertisementAreasEntity {
+    fn createTable(&mut self) -> String { Self::createTable(self) }
+    fn dropTable(&mut self) -> String { Self::dropTable(self) }
+}
 
 impl AdvertisementAreasEntity {
     
@@ -72,17 +84,17 @@ impl AdvertisementAreasEntity {
 
     pub fn delete(&mut self, mut value: String) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            { let java_arguments = ({ let java_field = jcall!(EntryData::getInstance()).ID.clone(); java_field }.clone(), value.clone(),); self.base.deleteWhere2(java_arguments.0, java_arguments.1) };
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).SUCCESS.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).delete.clone(); java_field }.clone());
+            { let java_arguments = (({ let java_field = jcall!(EntryData::getInstance()).ID.clone(); java_field }).clone(), value.clone(),); self.base.deleteWhere2(java_arguments.0, java_arguments.1) };
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).SUCCESS.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).delete.clone(); java_field }).clone());
             }
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).FAILURE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).delete.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).FAILURE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).delete.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
             }
         }
@@ -92,14 +104,14 @@ impl AdvertisementAreasEntity {
     // throws Exception
     pub fn get(&mut self, mut storeName: String) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
         let mut keysAndValues: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        jcall!(keysAndValues).put(crate::java_into_object({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object(storeName.clone()));
+        jcall!(keysAndValues).put(crate::java_into_object(({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(storeName.clone()));
         let mut hashMapVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_arguments = (keysAndValues.clone(),); self.base.getRows(java_arguments.0) };
         let mut vector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         let mut size: i32 = jcall!(hashMapVector).size();
         for index in (0..size) {
             let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = { let java_object = (jcall!(hashMapVector).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>>().expect("ClassCastException").clone()) };
             if hashMap.is_some() {
-                jcall!(vector).add(crate::java_into_object((AdvertisementArea::new(hashMap.clone())).clone() /* as AdvertisementAreaInterface */));
+                jcall!(vector).add(crate::java_into_object((AdvertisementArea::new(hashMap.clone())).clone().map(|reference| reference as Rc<RefCell<dyn AdvertisementAreaInterface>>)));
             }
         }
         return vector.clone();
@@ -110,11 +122,11 @@ impl AdvertisementAreasEntity {
     // Java overloaded method: Rust needs a different name
     pub fn get2(&mut self, mut storeName: String, mut advertisementAreaName: String) -> Option<Rc<RefCell<dyn AdvertisementAreaInterface>>> {
         let mut keysAndValues: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        jcall!(keysAndValues).put(crate::java_into_object({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object(storeName.clone()));
-        jcall!(keysAndValues).put(crate::java_into_object({ let java_field = jcall!(AdvertisementAreaData::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object(advertisementAreaName.clone()));
+        jcall!(keysAndValues).put(crate::java_into_object(({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(storeName.clone()));
+        jcall!(keysAndValues).put(crate::java_into_object(({ let java_field = jcall!(AdvertisementAreaData::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(advertisementAreaName.clone()));
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = { let java_arguments = (keysAndValues.clone(),); self.base.getRow(java_arguments.0) };
         if hashMap.is_some() {
-            return (AdvertisementArea::new(hashMap.clone())).clone() /* as AdvertisementAreaInterface */;
+            return (AdvertisementArea::new(hashMap.clone())).clone().map(|reference| reference as Rc<RefCell<dyn AdvertisementAreaInterface>>);
         } else {
             return None;
         }
@@ -124,10 +136,10 @@ impl AdvertisementAreasEntity {
     pub fn createTableStatement(&mut self) -> String {
         let mut advertisementAreaData: Option<Rc<RefCell<AdvertisementAreaData>>> = AdvertisementAreaData::getInstance();
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlStrings).CREATE_TABLE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlStrings).CREATE_TABLE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(self.getTableName());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlStrings).START.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(advertisementAreaData).NAME.clone(); java_field }.clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone()).append({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }.clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone()).append({ let java_field = jcall!(advertisementAreaData).DESCRIPTION.clone(); java_field }.clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone()).append({ let java_field = jcall!(advertisementAreaData).CONSTRAINTS.clone(); java_field }.clone()).append({ let java_field = jcall!(self.sqlTypeStrings).BLOB_NOT_NULL.clone(); java_field }.clone()).append({ let java_field = jcall!(AdvertisementCampaignData::getInstance()).NAME.clone(); java_field }.clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone()).append({ let java_field = jcall!(EntryData::getInstance()).TIMECREATED.clone(); java_field }.clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_BIG_INT_UNSIGNED_NOT_NULL.clone(); java_field }.clone()).append({ let java_field = jcall!(EntryData::getInstance()).LASTMODIFIED.clone(); java_field }.clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_BIG_INT_UNSIGNED_NOT_NULL.clone(); java_field }.clone()).append({ let java_field = jcall!(self.sqlStrings).PRIMARY_KEY.clone(); java_field }.clone()).append({ let java_field = jcall!(advertisementAreaData).NAME.clone(); java_field }.clone()).append({ let java_field = jcall!(self.sqlStrings).END.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlStrings).START.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(advertisementAreaData).NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone()).append(({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone()).append(({ let java_field = jcall!(advertisementAreaData).DESCRIPTION.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone()).append(({ let java_field = jcall!(advertisementAreaData).CONSTRAINTS.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).BLOB_NOT_NULL.clone(); java_field }).clone()).append(({ let java_field = jcall!(AdvertisementCampaignData::getInstance()).NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone()).append(({ let java_field = jcall!(EntryData::getInstance()).TIMECREATED.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_BIG_INT_UNSIGNED_NOT_NULL.clone(); java_field }).clone()).append(({ let java_field = jcall!(EntryData::getInstance()).LASTMODIFIED.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_BIG_INT_UNSIGNED_NOT_NULL.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.sqlStrings).PRIMARY_KEY.clone(); java_field }).clone()).append(({ let java_field = jcall!(advertisementAreaData).NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.sqlStrings).END.clone(); java_field }).clone());
         return jcall!(stringBuffer).toString();
     }
     
@@ -139,12 +151,17 @@ impl AdvertisementAreasEntity {
     
 
     pub fn update(&mut self, mut updatedValues: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>) {
-        { let java_arguments = ({ let java_field = jcall!(AdvertisementAreaData::getInstance()).NAME.clone(); java_field }.clone(), { let java_object = (jcall!(updatedValues).get(crate::java_into_object({ let java_field = jcall!(AdvertisementAreaData::getInstance()).NAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }, updatedValues.clone(),); self.base.updateWhere3(java_arguments.0, java_arguments.1, java_arguments.2) };
+        { let java_arguments = (({ let java_field = jcall!(AdvertisementAreaData::getInstance()).NAME.clone(); java_field }).clone(), { let java_object = (jcall!(updatedValues).get(crate::java_into_object(({ let java_field = jcall!(AdvertisementAreaData::getInstance()).NAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }, updatedValues.clone(),); self.base.updateWhere3(java_arguments.0, java_arguments.1, java_arguments.2) };
     }
     
 
     pub fn dropTable(&mut self) -> String {
         return self.base.dropTable();
+    }
+    
+
+    pub fn insert(&mut self, mut values: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) {
+        { let java_arguments = (values.clone(),); self.base.insert(java_arguments.0) };
     }
 }
 impl std::ops::Deref for AdvertisementAreasEntity {
@@ -170,6 +187,7 @@ impl crate::org::allbinary::logic::communication::sql::AbSqlColumn::AbSqlColumnD
 impl crate::org::allbinary::logic::communication::sql::AbSqlRow::AbSqlRowDyn for AdvertisementAreasEntity {
     fn as_AbSqlRow(&self) -> &crate::org::allbinary::logic::communication::sql::AbSqlRow::AbSqlRow { &self.base.base }
     fn as_AbSqlRow_mut(&mut self) -> &mut crate::org::allbinary::logic::communication::sql::AbSqlRow::AbSqlRow { &mut self.base.base }
+    fn insert(&mut self, mut values: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) { Self::insert(self, values) }
 }
 impl crate::org::allbinary::logic::communication::sql::AbSqlTable::AbSqlTableDyn for AdvertisementAreasEntity {
     fn as_AbSqlTable(&self) -> &crate::org::allbinary::logic::communication::sql::AbSqlTable::AbSqlTable { &self.base.base.base.base }

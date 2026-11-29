@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.audio
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -23,12 +23,12 @@ use crate::java::io::InputStream::InputStream;
 use crate::javax::microedition::media::Control::Control;
 use crate::javax::microedition::media::MediaException::MediaException;
 use crate::javax::microedition::media::PlayerListener::PlayerListener;
-// use crate::javax::sound::sampled::AudioInputStream::AudioInputStream;
-// use crate::javax::sound::sampled::AudioSystem::AudioSystem;
-// use crate::javax::sound::sampled::Clip::Clip;
-// use crate::javax::sound::sampled::FloatControl::FloatControl;
-// use crate::javax::sound::sampled::LineEvent::LineEvent;
-// use crate::javax::sound::sampled::LineListener::LineListener;
+use crate::javax::sound::sampled::AudioInputStream::AudioInputStream;
+use crate::javax::sound::sampled::AudioSystem::AudioSystem;
+use crate::javax::sound::sampled::Clip::Clip;
+use crate::javax::sound::sampled::FloatControl::FloatControl;
+use crate::javax::sound::sampled::LineEvent::LineEvent;
+use crate::javax::sound::sampled::LineListener::LineListener;
 use crate::org::allbinary::logic::NullUtil::NullUtil;
 use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::allbinary::logic::communication::log::PreLogUtil::PreLogUtil;
@@ -51,10 +51,12 @@ pub struct PCClipWavPlayer {
     pub base: BasicPlayer,
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
     pub audioInputStream: Option<Rc<RefCell<AudioInputStream>>>,
-    pub clip: Option<Rc<RefCell<Clip>>>,
+    pub clip: Option<Rc<RefCell<dyn Clip>>>,
 }
 
-// impl LineListener for PCClipWavPlayer with the methods of the trait
+impl LineListener for PCClipWavPlayer {
+    fn update(&mut self, mut event: Option<Rc<RefCell<LineEvent>>>) { Self::update(self, event) }
+}
 impl crate::javax::microedition::media::Controllable::Controllable for PCClipWavPlayer {
     fn getControls(&mut self) -> Vec<Option<Rc<RefCell<dyn Control>>>> { Self::getControls(self) }
     fn getControl(&mut self, mut controlType: String) -> Option<Rc<RefCell<dyn Control>>> { Self::getControl(self, controlType) }
@@ -87,13 +89,13 @@ impl PCClipWavPlayer {
             clip: None,
         };
         this.logUtil = LogUtil::getInstance();
-        let mut audioInputStream: Option<Rc<RefCell<AudioInputStream>>> = AudioInputStream::new(crate::java::io::InputStream::InputStream::new1({ let java_field = jcall!(NullUtil::getInstance()).NULL_BYTE_ARRAY.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>), NullAudioFormat_NULL_AUDIO_FORMAT.with(Clone::clone).clone(), 0);
-        let mut clip: Option<Rc<RefCell<Clip>>> = NullClip::new();
+        let mut audioInputStream: Option<Rc<RefCell<AudioInputStream>>> = AudioInputStream::new(crate::java::io::InputStream::InputStream::new1(({ let java_field = jcall!(NullUtil::getInstance()).NULL_BYTE_ARRAY.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>), crate::org::allbinary::media::audio::NullAudioFormat::NullAudioFormat_NULL_AUDIO_FORMAT.with(Clone::clone).clone(), 0);
+        let mut clip: Option<Rc<RefCell<dyn Clip>>> = NullClip::new().map(|reference| reference as Rc<RefCell<dyn Clip>>).map(|reference| reference as Rc<RefCell<dyn Clip>>);
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             audioInputStream = { let java_value = (AudioSystem::getAudioInputStream(inputStream.clone())).clone(); java_value };
             clip = this.create(audioInputStream.clone());
             if clip.is_none() {
-                jcall!(this.logUtil).put(String::from("Clip was null"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone(), crate::java_into_object(format!("{}: {:?}", "Exception", ())));
+                jcall!(this.logUtil).put(String::from("Clip was null"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(format!("{}: {:?}", "Exception", ())));
                 panic!("{:?}", format!("{}: {:?}", "RuntimeException", ()));
             }
         })) {
@@ -101,7 +103,7 @@ impl PCClipWavPlayer {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(this.logUtil).put({ let java_field = jcall!(this.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(this.logUtil).put(({ let java_field = jcall!(this.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
         this.audioInputStream = audioInputStream.clone();
@@ -115,22 +117,7 @@ impl PCClipWavPlayer {
     
 
     pub fn close(&mut self) {
-        jcall!(MusicThreadPool::getInstance()).runTask(ARunnable::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn run(&mut self) {
-                match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                    self.close2();
-                })) {
-                    Ok(_) => {}
-                    Err(e) => {
-            let e: String = crate::java::lang::Exception::java_panic_message(&e);
-
-                    PreLogUtil::putOE({ let java_field = jcall!(self.base.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.base.commonStrings).PROCESS.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
-                    }
-                }
-            }
-*/.map(|reference| reference as Rc<RefCell<dyn crate::Runnable>>));
+        jcall!(MusicThreadPool::getInstance()).runTask(PCClipWavPlayerAnonymous3::new(self as *const Self as *mut Self, None).map(|reference| reference as Rc<RefCell<dyn crate::Runnable>>));
     }
     
 
@@ -143,29 +130,14 @@ impl PCClipWavPlayer {
     
 
     pub fn getContentType(&mut self) -> String {
-        return { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
     }
     
 
     // throws MediaException
     // synchronized
     pub fn start(&mut self) {
-        jcall!(MusicThreadPool::getInstance()).runTask(ARunnable::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn run(&mut self) {
-                match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                    self.start2();
-                })) {
-                    Ok(_) => {}
-                    Err(e) => {
-            let e: String = crate::java::lang::Exception::java_panic_message(&e);
-
-                    PreLogUtil::putOE({ let java_field = jcall!(self.base.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.base.commonStrings).PROCESS.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
-                    }
-                }
-            }
-*/.map(|reference| reference as Rc<RefCell<dyn crate::Runnable>>));
+        jcall!(MusicThreadPool::getInstance()).runTask(PCClipWavPlayerAnonymous2::new(self as *const Self as *mut Self, None).map(|reference| reference as Rc<RefCell<dyn crate::Runnable>>));
     }
     
 
@@ -179,10 +151,10 @@ impl PCClipWavPlayer {
     
 
     // throws Exception
-    pub fn create(&mut self, mut audioInputStream: Option<Rc<RefCell<AudioInputStream>>>) -> Option<Rc<RefCell<Clip>>> {
-        let mut clip: Option<Rc<RefCell<Clip>>> = AudioSystem::getClip();
+    pub fn create(&mut self, mut audioInputStream: Option<Rc<RefCell<AudioInputStream>>>) -> Option<Rc<RefCell<dyn Clip>>> {
+        let mut clip: Option<Rc<RefCell<dyn Clip>>> = AudioSystem::getClip();
         jcall!(clip).addLineListener(None /* Java this: a &mut self method has no Rc of itself */);
-        jcall!(clip).open(audioInputStream.clone());
+        jcall!(clip).open1(audioInputStream.clone());
         return clip.clone();
     }
     
@@ -190,22 +162,7 @@ impl PCClipWavPlayer {
     // throws MediaException
     // synchronized
     pub fn stop(&mut self) {
-        jcall!(MusicThreadPool::getInstance()).runTask(ARunnable::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn run(&mut self) {
-                match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                    self.stop2();
-                })) {
-                    Ok(_) => {}
-                    Err(e) => {
-            let e: String = crate::java::lang::Exception::java_panic_message(&e);
-
-                    PreLogUtil::putOE({ let java_field = jcall!(self.base.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.base.commonStrings).PROCESS.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
-                    }
-                }
-            }
-*/.map(|reference| reference as Rc<RefCell<dyn crate::Runnable>>));
+        jcall!(MusicThreadPool::getInstance()).runTask(PCClipWavPlayerAnonymous1::new(self as *const Self as *mut Self, None).map(|reference| reference as Rc<RefCell<dyn crate::Runnable>>));
     }
     
 
@@ -232,7 +189,7 @@ impl PCClipWavPlayer {
     
 
     pub fn getVolume(&mut self) -> f32 {
-        let mut masterGainFloatControl: Option<Rc<RefCell<FloatControl>>> = (jcall!(self.clip).getControl({ let java_field = jcall!(unsafe { crate::javax::sound::sampled::FloatControl::FloatControl_Type.clone() }).MASTER_GAIN.clone(); java_field }.clone())).clone() /* as FloatControl */;
+        let mut masterGainFloatControl: Option<Rc<RefCell<FloatControl>>> = (jcall!(self.clip).getControl(({ let java_field = jcall!(unsafe { crate::javax::sound::sampled::FloatControl::FloatControl_Type.clone() }).MASTER_GAIN.clone(); java_field }).clone())).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<FloatControl>() }, "ClassCastException: not a FloatControl"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<FloatControl>) } });
         return ((((10.0_f32) as f64).powf((jcall!(masterGainFloatControl).getValue() / 20.0_f32) as f64)) as f32);
     }
     
@@ -241,18 +198,18 @@ impl PCClipWavPlayer {
         if volume < 0.0_f32 || volume > 1.0_f32 {
             panic!("{:?}", format!("{}: {:?}", "IllegalArgumentException", (format!("{}{}", String::from("Volume: "), volume))));
         }
-        let mut masterGainFloatControl: Option<Rc<RefCell<FloatControl>>> = (jcall!(self.clip).getControl({ let java_field = jcall!(unsafe { crate::javax::sound::sampled::FloatControl::FloatControl_Type.clone() }).MASTER_GAIN.clone(); java_field }.clone())).clone() /* as FloatControl */;
+        let mut masterGainFloatControl: Option<Rc<RefCell<FloatControl>>> = (jcall!(self.clip).getControl(({ let java_field = jcall!(unsafe { crate::javax::sound::sampled::FloatControl::FloatControl_Type.clone() }).MASTER_GAIN.clone(); java_field }).clone())).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<FloatControl>() }, "ClassCastException: not a FloatControl"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<FloatControl>) } });
         jcall!(masterGainFloatControl).setValue(20.0_f32 * ((((volume.clone()) as f64).log10()) as f32));
     }
     
 
     pub fn getDuration(&mut self) -> i64 {
-        return jcall!(self.clip).getMicrosecondLength() / 1000;
+        return jcall!(self.clip).getMicrosecondLength() / 1000_i64;
     }
     
 
     pub fn update(&mut self, mut event: Option<Rc<RefCell<LineEvent>>>) {
-        if jcall!(jcall!(event).getType()).equals({ let java_field = jcall!(unsafe { crate::javax::sound::sampled::LineEvent::LineEvent_Type.clone() }).STOP.clone(); java_field }.clone()) {
+        if { let java_left = (jcall!(event).getType()).clone(); let java_right = (({ let java_field = jcall!(unsafe { crate::javax::sound::sampled::LineEvent::LineEvent_Type.clone() }).STOP.clone(); java_field }).clone()).clone(); match (&java_left, &java_right) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } } {
             let mut size: i32 = jcall!(self.listenersList).size();
             for index in (0..size) {
                 let mut listener: Option<Rc<RefCell<dyn PlayerListener>>> = { let java_object = (jcall!(self.listenersList).get(size.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn PlayerListener>>>>().expect("ClassCastException").clone()) };
@@ -282,6 +239,165 @@ impl crate::org::allbinary::media::audio::BasicPlayer::BasicPlayerDyn for PCClip
 }
 impl crate::org::allbinary::media::audio::Controllable2::Controllable2 for PCClipWavPlayer {
     fn setVolume(&mut self, mut leftVolume: i32, mut rightVolume: i32) { Self::setVolume(self, leftVolume, rightVolume) }
+}
+
+
+pub struct PCClipWavPlayerAnonymous1 {
+    pub base: ARunnable,
+    pub jouter: *mut PCClipWavPlayer,
+    pub jouter_rc: Option<Rc<RefCell<PCClipWavPlayer>>>,
+}
+
+
+impl PCClipWavPlayerAnonymous1 {
+
+    pub fn new_struct(jouter: *mut PCClipWavPlayer, jouter_rc: Option<Rc<RefCell<PCClipWavPlayer>>>) -> Self {
+        let mut this = Self {
+            base: ARunnable::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut PCClipWavPlayer, jouter_rc: Option<Rc<RefCell<PCClipWavPlayer>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn run(&mut self) {
+            match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                (unsafe { &mut *self.jouter }).stop2();
+            })) {
+                Ok(_) => {}
+                Err(e) => {
+            let e: String = crate::java::lang::Exception::java_panic_message(&e);
+
+                PreLogUtil::putOE(({ let java_field = jcall!((unsafe { &mut *self.jouter }).commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!((unsafe { &mut *self.jouter }).commonStrings).PROCESS.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
+                }
+            }
+        }
+}
+impl std::ops::Deref for PCClipWavPlayerAnonymous1 {
+    type Target = ARunnable;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for PCClipWavPlayerAnonymous1 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+impl crate::org::allbinary::thread::ARunnable::ARunnableDyn for PCClipWavPlayerAnonymous1 {
+    fn as_ARunnable(&self) -> &crate::org::allbinary::thread::ARunnable::ARunnable { &self.base }
+    fn as_ARunnable_mut(&mut self) -> &mut crate::org::allbinary::thread::ARunnable::ARunnable { &mut self.base }
+}
+impl crate::Runnable for PCClipWavPlayerAnonymous1 {
+    fn run(&mut self) { Self::run(self) }
+}
+
+
+pub struct PCClipWavPlayerAnonymous2 {
+    pub base: ARunnable,
+    pub jouter: *mut PCClipWavPlayer,
+    pub jouter_rc: Option<Rc<RefCell<PCClipWavPlayer>>>,
+}
+
+
+impl PCClipWavPlayerAnonymous2 {
+
+    pub fn new_struct(jouter: *mut PCClipWavPlayer, jouter_rc: Option<Rc<RefCell<PCClipWavPlayer>>>) -> Self {
+        let mut this = Self {
+            base: ARunnable::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut PCClipWavPlayer, jouter_rc: Option<Rc<RefCell<PCClipWavPlayer>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn run(&mut self) {
+            match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                (unsafe { &mut *self.jouter }).start2();
+            })) {
+                Ok(_) => {}
+                Err(e) => {
+            let e: String = crate::java::lang::Exception::java_panic_message(&e);
+
+                PreLogUtil::putOE(({ let java_field = jcall!((unsafe { &mut *self.jouter }).commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!((unsafe { &mut *self.jouter }).commonStrings).PROCESS.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
+                }
+            }
+        }
+}
+impl std::ops::Deref for PCClipWavPlayerAnonymous2 {
+    type Target = ARunnable;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for PCClipWavPlayerAnonymous2 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+impl crate::org::allbinary::thread::ARunnable::ARunnableDyn for PCClipWavPlayerAnonymous2 {
+    fn as_ARunnable(&self) -> &crate::org::allbinary::thread::ARunnable::ARunnable { &self.base }
+    fn as_ARunnable_mut(&mut self) -> &mut crate::org::allbinary::thread::ARunnable::ARunnable { &mut self.base }
+}
+impl crate::Runnable for PCClipWavPlayerAnonymous2 {
+    fn run(&mut self) { Self::run(self) }
+}
+
+
+pub struct PCClipWavPlayerAnonymous3 {
+    pub base: ARunnable,
+    pub jouter: *mut PCClipWavPlayer,
+    pub jouter_rc: Option<Rc<RefCell<PCClipWavPlayer>>>,
+}
+
+
+impl PCClipWavPlayerAnonymous3 {
+
+    pub fn new_struct(jouter: *mut PCClipWavPlayer, jouter_rc: Option<Rc<RefCell<PCClipWavPlayer>>>) -> Self {
+        let mut this = Self {
+            base: ARunnable::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut PCClipWavPlayer, jouter_rc: Option<Rc<RefCell<PCClipWavPlayer>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn run(&mut self) {
+            match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                (unsafe { &mut *self.jouter }).close2();
+            })) {
+                Ok(_) => {}
+                Err(e) => {
+            let e: String = crate::java::lang::Exception::java_panic_message(&e);
+
+                PreLogUtil::putOE(({ let java_field = jcall!((unsafe { &mut *self.jouter }).commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!((unsafe { &mut *self.jouter }).commonStrings).PROCESS.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
+                }
+            }
+        }
+}
+impl std::ops::Deref for PCClipWavPlayerAnonymous3 {
+    type Target = ARunnable;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for PCClipWavPlayerAnonymous3 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+impl crate::org::allbinary::thread::ARunnable::ARunnableDyn for PCClipWavPlayerAnonymous3 {
+    fn as_ARunnable(&self) -> &crate::org::allbinary::thread::ARunnable::ARunnable { &self.base }
+    fn as_ARunnable_mut(&mut self) -> &mut crate::org::allbinary::thread::ARunnable::ARunnable { &mut self.base }
+}
+impl crate::Runnable for PCClipWavPlayerAnonymous3 {
+    fn run(&mut self) { Self::run(self) }
 }
 
 

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.layer.pickup
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -40,7 +40,12 @@ pub struct FallingPickupLayer {
 }
 
 pub static FallingPickupLayer_NAME: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("FallingPickupLayer"));
-// impl TickableInterface for FallingPickupLayer with the methods of the trait
+impl TickableInterface for FallingPickupLayer {
+    fn processTick(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) { Self::processTick(self, allBinaryLayerManager) }
+}
+impl crate::org::allbinary::layer::NamedInterface::NamedInterface for FallingPickupLayer {
+    fn getName(&mut self) -> String { crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::getName(crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::as_AllBinaryLayer_mut(self)) }
+}
 impl crate::org::allbinary::game::layer::pickup::PickedUpLayerInterface::PickedUpLayerInterface for FallingPickupLayer {
     fn getPickedUpLayerInterfaceFactoryInterface(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::pickup::PickedUpLayerInterfaceFactoryInterface::PickedUpLayerInterfaceFactoryInterface>>> { crate::org::allbinary::game::layer::pickup::PickupLayer::PickupLayer::getPickedUpLayerInterfaceFactoryInterface(crate::org::allbinary::game::layer::pickup::PickupLayer::PickupLayerDyn::as_PickupLayer_mut(self)) }
     fn setPickedUp(&mut self) { crate::org::allbinary::game::layer::pickup::PickupLayer::PickupLayer::setPickedUp(crate::org::allbinary::game::layer::pickup::PickupLayer::PickupLayerDyn::as_PickupLayer_mut(self)) }
@@ -64,9 +69,6 @@ impl crate::org::allbinary::layer::LayerInterface::LayerInterface for FallingPic
     fn implmentsGameInputInterface(&mut self) -> bool { crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::implmentsGameInputInterface(crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::as_AllBinaryLayer_mut(self)) }
     fn implmentsArtificialIntelligenceCompositeInterface(&mut self) -> bool { crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::implmentsArtificialIntelligenceCompositeInterface(crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::as_AllBinaryLayer_mut(self)) }
     fn getType(&mut self) -> i32 { crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::getType(crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::as_AllBinaryLayer_mut(self)) }
-}
-impl crate::org::allbinary::layer::NamedInterface::NamedInterface for FallingPickupLayer {
-    fn getName(&mut self) -> String { crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::getName(crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::as_AllBinaryLayer_mut(self)) }
 }
 impl crate::org::allbinary::layer::PositionInterface::PositionInterface for FallingPickupLayer {
     fn setPosition(&mut self, p1: i32, p2: i32, p3: i32) { crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::setPosition(crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::as_AllBinaryLayer_mut(self), p1, p2, p3) }
@@ -111,7 +113,7 @@ impl FallingPickupLayer {
 
     pub fn new_struct(mut remoteInfo: Option<Rc<RefCell<RemoteInfo>>>) -> Self {
         let mut this = Self {
-            base: PickupLayer::new_struct(FallingPickupLayer_NAME.with(Clone::clone).clone(), remoteInfo.clone(), 0, crate::org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::pickup::PickedUpLayerInterfaceFactoryInterface::PickedUpLayerInterfaceFactoryInterface>>), jcall!(NullAnimationFactory::getFactoryInstance()).getInstance(0), Rectangle::new({ let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }.clone(), 0, 0), ViewPosition::getInstanceD().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>)),
+            base: PickupLayer::new_struct(FallingPickupLayer_NAME.with(Clone::clone).clone(), remoteInfo.clone(), 0, crate::org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::pickup::PickedUpLayerInterfaceFactoryInterface::PickedUpLayerInterfaceFactoryInterface>>), jcall!(NullAnimationFactory::getFactoryInstance()).getInstance(0), Rectangle::new(({ let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }).clone(), 0, 0), ViewPosition::getInstanceD().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>)),
         };
         // super(...) is in the struct literal above
         this

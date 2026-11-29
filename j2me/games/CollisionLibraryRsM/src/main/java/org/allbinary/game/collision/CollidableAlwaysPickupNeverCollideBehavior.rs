@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.collision
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -59,7 +59,7 @@ impl CollidableAlwaysPickupNeverCollideBehavior {
     
 
     pub fn getCollisionTypeWith(&mut self, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) -> Option<Rc<RefCell<CollisionType>>> {
-        return { let java_field = jcall!(CollisionTypeFactory::CollisionTypeFactory::getInstance()).PICKUP.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(CollisionTypeFactory::CollisionTypeFactory::getInstance()).PICKUP.clone(); java_field }).clone();
     }
 }
 impl std::ops::Deref for CollidableAlwaysPickupNeverCollideBehavior {

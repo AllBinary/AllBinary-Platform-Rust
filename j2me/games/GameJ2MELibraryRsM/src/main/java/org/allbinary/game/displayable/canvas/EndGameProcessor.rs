@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.displayable.canvas
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -66,17 +66,17 @@ impl EndGameProcessor {
     pub fn process(&mut self) {
         if jcall!(self.gameCanvas).isHighScoreSubmitted() {
             if jcall!(jcall!(self.gameCanvas).getGameStateTimeHelper()).isElapsedTNT(self.WAIT.clone()) {
-                if match (&jcall!(self.gameCanvas).getGameState(), &{ let java_field = jcall!(self.gameStateFactory).SHOW_END_RESULT_GAME_STATE.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                    let mut highScoresBase: Option<Rc<RefCell<dyn crate::org::allbinary::game::score::HighScoresHelperBase::HighScoresHelperBaseDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::score::HighScoresHelperBase::HighScoresHelperBaseDyn>>> { panic!("ClassCastException: a Rust dyn HighScoresHelperBaseInterface cannot be cast to HighScoresHelperBase") })();
+                if match (&jcall!(self.gameCanvas).getGameState(), &({ let java_field = jcall!(self.gameStateFactory).SHOW_END_RESULT_GAME_STATE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+                    let mut highScoresBase: Option<Rc<RefCell<dyn crate::org::allbinary::game::score::HighScoresHelperBase::HighScoresHelperBaseDyn>>> = panic!("ClassCastException: a Rust dyn HighScoresHelperBaseInterface cannot be cast to HighScoresHelperBase");
                     let mut highScores: Option<Rc<RefCell<dyn crate::org::allbinary::game::score::HighScores::HighScoresDyn>>> = jcall!(highScoresBase).getSelectedHighScores();
                     if !match (&highScores, &NullHighScoresSingletonFactory::getInstance()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                         jcall!(highScoresBase).selectHighScores();
                         jcall!(jcall!(self.gameCanvas).getRealHighScoresPaintable()).setHighScores(highScores.clone());
-                        jcall!(self.gameCanvas).setGameState({ let java_field = jcall!(self.gameStateFactory).SHOW_HIGH_SCORE_GAME_STATE.clone(); java_field }.clone());
+                        jcall!(self.gameCanvas).setGameState(({ let java_field = jcall!(self.gameStateFactory).SHOW_HIGH_SCORE_GAME_STATE.clone(); java_field }).clone());
                         { let java_receiver = self.gameCanvas.clone(); let java_arguments = (jcall!(self.gameCanvas).getRealHighScoresPaintable().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>),); jcall!(java_receiver).setHighScoresPaintable(java_arguments.0); };
                     }
-                } else if match (&jcall!(self.gameCanvas).getGameState(), &{ let java_field = jcall!(self.gameStateFactory).SHOW_HIGH_SCORE_GAME_STATE.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                    jcall!(self.gameCanvas).setGameState({ let java_field = jcall!(self.gameStateFactory).SHOW_END_RESULT_GAME_STATE.clone(); java_field }.clone());
+                } else if match (&jcall!(self.gameCanvas).getGameState(), &({ let java_field = jcall!(self.gameStateFactory).SHOW_HIGH_SCORE_GAME_STATE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+                    jcall!(self.gameCanvas).setGameState(({ let java_field = jcall!(self.gameStateFactory).SHOW_END_RESULT_GAME_STATE.clone(); java_field }).clone());
                     { let java_receiver = self.gameCanvas.clone(); let java_arguments = (NullPaintable::getInstance(),); jcall!(java_receiver).setHighScoresPaintable(java_arguments.0); };
                 }
             }

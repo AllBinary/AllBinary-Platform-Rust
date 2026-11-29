@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.pickup
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -41,7 +41,7 @@ pub struct CountedPickedUpLayerInterfaceFactory {
     pub id: i32,
 }
 
-pub static CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY: crate::JavaStatic<Option<Rc<RefCell<dyn CountedPickedUpLayerInterfaceFactoryDyn>>>> = crate::JavaStatic::new(|| CountedPickedUpLayerInterfaceFactory::new({ let java_field = jcall!(PickedUpLayerTypeFactory::PickedUpLayerTypeFactory::getInstance()).NONE.clone(); java_field }.clone(), IconLayer_NULL_ICON_LAYER.with(Clone::clone).clone(), jcall!(NullAnimationFactory::getFactoryInstance()).getInstance(0)).map(|reference| reference as Rc<RefCell<dyn CountedPickedUpLayerInterfaceFactoryDyn>>));
+pub static CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY: crate::JavaStatic<Option<Rc<RefCell<dyn CountedPickedUpLayerInterfaceFactoryDyn>>>> = crate::JavaStatic::new(|| CountedPickedUpLayerInterfaceFactory::new(({ let java_field = jcall!(PickedUpLayerTypeFactory::PickedUpLayerTypeFactory::getInstance()).NONE.clone(); java_field }).clone(), crate::org::allbinary::game::layer::pickup::IconLayer::IconLayer_NULL_ICON_LAYER.with(Clone::clone).clone(), jcall!(NullAnimationFactory::getFactoryInstance()).getInstance(0)).map(|reference| reference as Rc<RefCell<dyn CountedPickedUpLayerInterfaceFactoryDyn>>));
 // impl CountedPickedUpLayerInterfaceFactoryInterface for CountedPickedUpLayerInterfaceFactory with the methods of the trait
 
 impl CountedPickedUpLayerInterfaceFactory {
@@ -68,7 +68,7 @@ impl CountedPickedUpLayerInterfaceFactory {
 
     // throws Exception
     pub fn getNextInstance(&mut self, mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>, mut x: i32, mut y: i32, mut z: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> {
-        panic!("{:?}", format!("{}: {:?}", "Exception", ({ let java_field = jcall!(CommonStrings::getInstance()).NOT_IMPLEMENTED.clone(); java_field }.clone())));
+        panic!("{:?}", format!("{}: {:?}", "Exception", (({ let java_field = jcall!(CommonStrings::getInstance()).NOT_IMPLEMENTED.clone(); java_field }).clone())));
     }
     
 

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.thread
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -84,18 +84,18 @@ impl ThreadFactoryUtil {
         let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
         if J2MEUtil::isHTML() {
             if r#type == crate::org::allbinary::game::displayable::canvas::DemoCanvas::DemoCanvas_TYPE.with(Clone::clone) || r#type == crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas_TYPE.with(Clone::clone) {
-                let mut demoGameSingleThreadStartRunnable: Option<Rc<RefCell<RunnableCanvasSingleThreadStartRunnable>>> = RunnableCanvasSingleThreadStartRunnable::new((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn>>> { panic!("ClassCastException: a Rust dyn Runnable cannot be cast to RunnableCanvas") })());
-                PreLogUtil::put(jcall!(StringMaker::new()).append(String::from("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ")).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(runnable.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+                let mut demoGameSingleThreadStartRunnable: Option<Rc<RefCell<RunnableCanvasSingleThreadStartRunnable>>> = RunnableCanvasSingleThreadStartRunnable::new((|| -> _ { panic!("ClassCastException: a Rust dyn Runnable cannot be cast to RunnableCanvas") })());
+                PreLogUtil::put(jcall!(StringMaker::new()).append(String::from("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ")).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(runnable.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
                 let mut primaryThreadPool: Option<Rc<RefCell<dyn crate::org::allbinary::thread::ThreadPool::ThreadPoolDyn>>> = PrimaryThreadPool::PrimaryThreadPool::getInstance();
                 jcall!(primaryThreadPool).runTask(demoGameSingleThreadStartRunnable.clone().map(|reference| reference as Rc<RefCell<dyn Runnable>>));
             } else {
-                PreLogUtil::put(jcall!(StringMaker::new()).append(String::from("Using Pseudo Thread for Runnable under PlayN/HTML5: ")).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(runnable.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+                PreLogUtil::put(jcall!(StringMaker::new()).append(String::from("Using Pseudo Thread for Runnable under PlayN/HTML5: ")).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(runnable.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
                 let mut primaryThreadPool: Option<Rc<RefCell<dyn crate::org::allbinary::thread::ThreadPool::ThreadPoolDyn>>> = PrimaryThreadPool::PrimaryThreadPool::getInstance();
                 jcall!(primaryThreadPool).runTask(runnable.clone());
             }
         }
         let mut thread: Option<Rc<RefCell<Thread>>> = Thread::new2(runnable.clone(), String::from("Runnable"));
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(thread).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(thread).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         return thread.clone();
     }
     

@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.util
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -132,7 +132,7 @@ impl<E> ABVector<E> {
     
 
     pub fn clone(&mut self) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
-        return crate::java_into_object(self.base.clone());
+        return crate::java_into_object(panic!("CloneNotSupportedException: super.clone() of a subclass"));
     }
     
 
@@ -152,7 +152,7 @@ impl<E> ABVector<E> {
     
 
     pub fn remove(&mut self, mut obj: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> bool {
-        return { let java_arguments = (obj.clone(),); self.base.remove(java_arguments.0) };
+        return jcall!(self.base).remove(crate::java_into_object(obj.clone()));
     }
     
 
@@ -164,7 +164,7 @@ impl<E> ABVector<E> {
 
     // Java overloaded method: Rust needs a different name
     pub fn remove_int(&mut self, mut index: i32) -> E {
-        return { let java_arguments = (crate::java_into_object(index.clone()),); self.base.remove_int(java_arguments.0) };
+        return jcall!(self.base).removeIndex(index);
     }
     
 

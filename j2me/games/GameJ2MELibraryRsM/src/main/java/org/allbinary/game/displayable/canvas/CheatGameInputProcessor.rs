@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.displayable.canvas
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -77,29 +77,29 @@ impl CheatGameInputProcessor {
             for index in (0..size) {
                 let mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize].clone();
                 let mut key: i32 = GameKeyEventUtil::getKey(crate::java_into_object(anyType.clone()));
-                if key == jcall!({ let java_field = jcall!(self.gameKeyFactory).LEVEL_DOWN.clone(); java_field }).getId() {
+                if key == jcall!(({ let java_field = jcall!(self.gameKeyFactory).LEVEL_DOWN.clone(); java_field })).getId() {
                     jcall!(unsafe { CheatGameInputProcessor_inputProcessor.clone() }).strafeLeft();
                     break;
-                } else if key == jcall!({ let java_field = jcall!(self.gameKeyFactory).LEVEL_UP.clone(); java_field }).getId() {
+                } else if key == jcall!(({ let java_field = jcall!(self.gameKeyFactory).LEVEL_UP.clone(); java_field })).getId() {
                     jcall!(unsafe { CheatGameInputProcessor_inputProcessor.clone() }).strafeRight();
                     break;
                 }
-                if key == jcall!({ let java_field = jcall!(self.gameKeyFactory).LEFT.clone(); java_field }).getId() {
+                if key == jcall!(({ let java_field = jcall!(self.gameKeyFactory).LEFT.clone(); java_field })).getId() {
                     jcall!(unsafe { CheatGameInputProcessor_inputProcessor.clone() }).left();
                     break;
-                } else if key == jcall!({ let java_field = jcall!(self.gameKeyFactory).RIGHT.clone(); java_field }).getId() {
+                } else if key == jcall!(({ let java_field = jcall!(self.gameKeyFactory).RIGHT.clone(); java_field })).getId() {
                     jcall!(unsafe { CheatGameInputProcessor_inputProcessor.clone() }).right();
                     break;
-                } else if key == jcall!({ let java_field = jcall!(self.gameKeyFactory).UP.clone(); java_field }).getId() {
+                } else if key == jcall!(({ let java_field = jcall!(self.gameKeyFactory).UP.clone(); java_field })).getId() {
                     jcall!(unsafe { CheatGameInputProcessor_inputProcessor.clone() }).up();
                     break;
-                } else if key == jcall!({ let java_field = jcall!(self.gameKeyFactory).DOWN.clone(); java_field }).getId() {
+                } else if key == jcall!(({ let java_field = jcall!(self.gameKeyFactory).DOWN.clone(); java_field })).getId() {
                     jcall!(unsafe { CheatGameInputProcessor_inputProcessor.clone() }).down();
                     break;
-                } else if key == jcall!({ let java_field = jcall!(self.gameKeyFactory).KEY_NUM1.clone(); java_field }).getId() {
+                } else if key == jcall!(({ let java_field = jcall!(self.gameKeyFactory).KEY_NUM1.clone(); java_field })).getId() {
                     jcall!(unsafe { CheatGameInputProcessor_inputProcessor.clone() }).special1(gameLayerManager.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>), crate::org::allbinary::game::input::event::GameKeyEvent::GameKeyEvent_NONE.with(Clone::clone).clone());
                     break;
-                } else if key == jcall!({ let java_field = jcall!(self.gameKeyFactory).KEY_NUM3.clone(); java_field }).getId() {
+                } else if key == jcall!(({ let java_field = jcall!(self.gameKeyFactory).KEY_NUM3.clone(); java_field })).getId() {
                     jcall!(unsafe { CheatGameInputProcessor_inputProcessor.clone() }).special2(gameLayerManager.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>), crate::org::allbinary::game::input::event::GameKeyEvent::GameKeyEvent_NONE.with(Clone::clone).clone());
                     break;
                 }
@@ -110,7 +110,7 @@ impl CheatGameInputProcessor {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }

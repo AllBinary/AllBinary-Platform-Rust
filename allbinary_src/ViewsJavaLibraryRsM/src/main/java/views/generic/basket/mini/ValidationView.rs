@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package views.generic.basket.mini
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -20,10 +20,10 @@ use super::*;
 use crate::org::allbinary::globals::MESSAGES::MESSAGES;
 use crate::org::allbinary::logic::control::validate::ValidationComponentInterface::ValidationComponentInterface;
 use crate::org::allbinary::logic::visual::transform::info::TransformInfoInterface::TransformInfoInterface;
+use crate::org::w3c::dom::Document::Document;
+use crate::org::w3c::dom::Node::Node;
 use crate::java::lang::Exception::*;
 use super::MiniBasketView::MiniBasketView;
-use super::Document::Document;
-use super::Node::Node;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -38,7 +38,7 @@ pub struct ValidationView {
 
 // impl ValidationComponentInterface for ValidationView with the methods of the trait
 impl crate::org::allbinary::logic::visual::transform::info::CompositeTransformInfoInterface::CompositeTransformInfoInterface for ValidationView {
-    fn getTransformInfoInterface(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::info::TransformInfoInterface::TransformInfoInterface>>> { crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite::TransformInfoHttpComposite::getTransformInfoInterface(crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite::TransformInfoHttpCompositeDyn::as_TransformInfoHttpComposite_mut(self)) }
+    fn getTransformInfoInterface(&mut self) -> Option<Rc<RefCell<dyn TransformInfoInterface>>> { Self::getTransformInfoInterface(self) }
 }
 
 impl ValidationView {
@@ -75,6 +75,12 @@ impl ValidationView {
     pub fn validationInfo(&mut self) -> String {
         return unsafe { crate::org::allbinary::globals::MESSAGES::MESSAGES_CONTACTADMIN.clone() }.clone();
     }
+    
+
+    // throws Exception
+    pub fn getTransformInfoInterface(&mut self) -> Option<Rc<RefCell<dyn TransformInfoInterface>>> {
+        return self.base.getTransformInfoInterface();
+    }
 }
 impl std::ops::Deref for ValidationView {
     type Target = MiniBasketView;
@@ -91,6 +97,7 @@ impl crate::views::generic::basket::mini::MiniBasketView::MiniBasketViewDyn for 
 impl crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite::TransformInfoHttpCompositeDyn for ValidationView {
     fn as_TransformInfoHttpComposite(&self) -> &crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite::TransformInfoHttpComposite { &self.base.base.base.base }
     fn as_TransformInfoHttpComposite_mut(&mut self) -> &mut crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite::TransformInfoHttpComposite { &mut self.base.base.base.base }
+    fn getTransformInfoInterface(&mut self) -> Option<Rc<RefCell<dyn TransformInfoInterface>>> { Self::getTransformInfoInterface(self) }
 }
 impl crate::views::business::context::modules::storefront::HttpStoreComponentView::HttpStoreComponentViewDyn for ValidationView {
     fn as_HttpStoreComponentView(&self) -> &crate::views::business::context::modules::storefront::HttpStoreComponentView::HttpStoreComponentView { &self.base.base }

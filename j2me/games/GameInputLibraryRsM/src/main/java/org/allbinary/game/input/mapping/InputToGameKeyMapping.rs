@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.input.mapping
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -48,13 +48,13 @@ pub struct InputToGameKeyMapping {
     pub negativePlatformToGameKeyMapping: Vec<Option<Rc<RefCell<GameKey>>>>,
 }
 
-pub static mut InputToGameKeyMapping_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone());
+pub static mut InputToGameKeyMapping_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
 impl InputToGameKeyMapping {
     
 
     pub fn getNullInstance() -> Option<Rc<RefCell<InputToGameKeyMapping>>> {
-        if match (&unsafe { InputToGameKeyMapping_instance.clone() }, &{ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&unsafe { InputToGameKeyMapping_instance.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             unsafe { *InputToGameKeyMapping_instance = crate::java_into_object(InputToGameKeyMapping::new()) };
         }
         return { let java_object = (unsafe { InputToGameKeyMapping_instance.clone() }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<InputToGameKeyMapping>>>>().expect("ClassCastException").clone()) };
@@ -70,10 +70,10 @@ impl InputToGameKeyMapping {
             negativePlatformToGameKeyMapping: Vec::new(),
         };
         this.gameKeyFactory = GameKeyFactory::getInstance();
-        this.mappedGameKeys = vec![{ let java_field = jcall!(this.gameKeyFactory).UP.clone(); java_field }.clone(), { let java_field = jcall!(this.gameKeyFactory).DOWN.clone(); java_field }.clone(), { let java_field = jcall!(this.gameKeyFactory).LEFT.clone(); java_field }.clone(), { let java_field = jcall!(this.gameKeyFactory).RIGHT.clone(); java_field }.clone()];
-        this.platformToGameKeyMapping = vec![None; ({ let java_field = jcall!(InputFactory::getInstance()).MAX.clone(); java_field }) as usize];
+        this.mappedGameKeys = vec![({ let java_field = jcall!(this.gameKeyFactory).UP.clone(); java_field }).clone(), ({ let java_field = jcall!(this.gameKeyFactory).DOWN.clone(); java_field }).clone(), ({ let java_field = jcall!(this.gameKeyFactory).LEFT.clone(); java_field }).clone(), ({ let java_field = jcall!(this.gameKeyFactory).RIGHT.clone(); java_field }).clone()];
+        this.platformToGameKeyMapping = vec![None; (({ let java_field = jcall!(InputFactory::getInstance()).MAX.clone(); java_field })) as usize];
         this.negativePlatformToGameKeyMapping = vec![None; (0) as usize];
-        jcall!(this.logUtil).putF({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+        jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         this.clear();
         this
     }
@@ -85,7 +85,7 @@ impl InputToGameKeyMapping {
 
     pub fn clear(&mut self) {
         for index in (0..=(self.platformToGameKeyMapping.len() as i32) - 1).rev() {
-            { let java_index = (index) as usize; self.platformToGameKeyMapping[java_index] = { let java_field = jcall!(self.gameKeyFactory).NONE.clone(); java_field }.clone(); };
+            { let java_index = (index) as usize; self.platformToGameKeyMapping[java_index] = { let java_value = (({ let java_field = jcall!(self.gameKeyFactory).NONE.clone(); java_field })).clone(); java_value }.clone(); };
         }
     }
     
@@ -99,7 +99,7 @@ impl InputToGameKeyMapping {
     pub fn addMapping(&mut self, mut inputToGameKeyMapping: Option<Rc<RefCell<InputToGameKeyMapping>>>) {
         for index in (0..={ let java_bound = jcall!(inputToGameKeyMapping).getMaxMappable() - 1; java_bound }).rev() {
             let mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>> = jcall!(inputToGameKeyMapping).getInstance(index.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>);
-            if !match (&input, &{ let java_field = jcall!(self.gameKeyFactory).NONE.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if !match (&input, &({ let java_field = jcall!(self.gameKeyFactory).NONE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 { let java_arguments = (input.clone(), jcall!(inputToGameKeyMapping).getMappedInput(input.clone()),); self.addAll(java_arguments.0, java_arguments.1) };
             }
         }
@@ -121,9 +121,9 @@ impl InputToGameKeyMapping {
     
 
     pub fn remove(&mut self, mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>, mut mappedToInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }.clone()).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(input.clone()))).append(String::from(" == ")).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(mappedToInput.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("InputToGameKeyMapping::remove"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }).clone()).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(input.clone()))).append(String::from(" == ")).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(mappedToInput.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("InputToGameKeyMapping::remove"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         { let java_arguments = (input.clone(), mappedToInput.clone(),); self.base.remove(java_arguments.0, java_arguments.1) };
-        { let java_arguments = (input.clone(), { let java_field = jcall!(self.gameKeyFactory).NONE.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>),); self.set(java_arguments.0, java_arguments.1) };
+        { let java_arguments = (input.clone(), ({ let java_field = jcall!(self.gameKeyFactory).NONE.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>),); self.set(java_arguments.0, java_arguments.1) };
     }
     
 
@@ -161,11 +161,11 @@ impl InputToGameKeyMapping {
         if key < 0 && -key < (self.negativePlatformToGameKeyMapping.len() as i32) {
             { let java_index = (-key) as usize; self.negativePlatformToGameKeyMapping[java_index] = gameKey.clone(); };
         } else if key > 0 {
-            if match (&self.platformToGameKeyMapping[(key) as usize], &{ let java_field = jcall!(self.gameKeyFactory).NONE.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if match (&self.platformToGameKeyMapping[(key) as usize], &({ let java_field = jcall!(self.gameKeyFactory).NONE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 { let java_index = (key) as usize; self.platformToGameKeyMapping[java_index] = gameKey.clone(); };
             }
         } else {
-            PreLogUtil::putOE(jcall!(StringMaker::new()).append(jcall!(gameKey).toString()).append({ let java_field = jcall!(CommonSeps::getInstance()).COLON_SEP.clone(); java_field }.clone()).appendint(key.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }.clone(), crate::java_into_object(format!("{}: {:?}", "Exception", ())));
+            PreLogUtil::putOE(jcall!(StringMaker::new()).append(jcall!(gameKey).toString()).append(({ let java_field = jcall!(CommonSeps::getInstance()).COLON_SEP.clone(); java_field }).clone()).appendint(key.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }).clone(), crate::java_into_object(format!("{}: {:?}", "Exception", ())));
         }
     }
     
@@ -200,7 +200,7 @@ impl InputToGameKeyMapping {
                 {
                     let mut index: i32 = (negativePlatformToGameKeyMapping.len() as i32).clone();
                     while { index -= 1; index } >= 0 {
-                    negativePlatformToGameKeyMapping[(index) as usize] = { let java_field = jcall!(self.gameKeyFactory).NONE.clone(); java_field }.clone();
+                    negativePlatformToGameKeyMapping[(index) as usize] = { let java_value = (({ let java_field = jcall!(self.gameKeyFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
                     }
                 }
                 self.negativePlatformToGameKeyMapping = negativePlatformToGameKeyMapping.clone();
@@ -216,7 +216,7 @@ impl InputToGameKeyMapping {
             Err(t) => {
             let t: String = crate::java::lang::Exception::java_panic_message(&t);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }.clone(), crate::java_into_object(t.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }).clone(), crate::java_into_object(t.clone()));
             }
         }
     }
@@ -228,7 +228,7 @@ impl InputToGameKeyMapping {
         } else if id < 0 && -id < (self.negativePlatformToGameKeyMapping.len() as i32) {
             return self.negativePlatformToGameKeyMapping[(-id) as usize].clone();
         } else {
-            return { let java_field = jcall!(self.gameKeyFactory).NONE.clone(); java_field }.clone();
+            return ({ let java_field = jcall!(self.gameKeyFactory).NONE.clone(); java_field }).clone();
         }
     }
     
@@ -239,7 +239,7 @@ impl InputToGameKeyMapping {
         } else if id < 0 && -id < (self.negativePlatformToGameKeyMapping.len() as i32) {
             return self.negativePlatformToGameKeyMapping[(-id) as usize].clone();
         } else {
-            return { let java_field = jcall!(self.gameKeyFactory).NONE.clone(); java_field }.clone();
+            return ({ let java_field = jcall!(self.gameKeyFactory).NONE.clone(); java_field }).clone();
         }
     }
 }

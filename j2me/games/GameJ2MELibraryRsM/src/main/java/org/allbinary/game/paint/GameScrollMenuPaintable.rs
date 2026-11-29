@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.paint
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -77,13 +77,13 @@ impl GameScrollMenuPaintable {
     pub fn setColor(&mut self, mut basicColor: Option<Rc<RefCell<BasicColor>>>) {
         let mut mainGameDemoStatePaintable: Option<Rc<RefCell<MainGameDemoStatePaintable>>> = (self.getMainDemoStatePaintable()).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<MainGameDemoStatePaintable>() }, "ClassCastException: not a MainGameDemoStatePaintable"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<MainGameDemoStatePaintable>) } });
         let mut formPaintable: Option<Rc<RefCell<FormPaintable>>> = (jcall!(mainGameDemoStatePaintable).getMenuPaintableInterface()).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<FormPaintable>() }, "ClassCastException: not a FormPaintable"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<FormPaintable>) } });
-        let mut scrollSelectionForm: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn>>> { panic!("ClassCastException: a Rust dyn PaintableForm cannot be cast to ScrollSelectionForm") })();
+        let mut scrollSelectionForm: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn>>> = panic!("ClassCastException: a Rust dyn PaintableForm cannot be cast to ScrollSelectionForm");
         jcall!(jcall!(mainGameDemoStatePaintable).getOwnershipPaintableInterface()).setBasicColorP(basicColor.clone());
         jcall!(scrollSelectionForm).setButtonBasicColor(basicColor.clone());
         let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABTextItem::ABTextItemDyn>>> = None;
         let mut stringComponent: Option<Rc<RefCell<ABStringComponent>>> = None;
         for index in (0..={ let java_bound = jcall!(scrollSelectionForm).size() - 1; java_bound }).rev() {
-            item = { let java_value = ((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABTextItem::ABTextItemDyn>>> { panic!("ClassCastException: a Rust dyn ABCustomItem cannot be cast to ABTextItem") })()).clone(); java_value };
+            item = { let java_value = (panic!("ClassCastException: a Rust dyn ABCustomItem cannot be cast to ABTextItem")).clone(); java_value };
             stringComponent = { let java_value = (jcall!(item).getLabelStringComponent()).clone(); java_value };
             if stringComponent.is_some() {
                 jcall!(stringComponent).setForegroundBasicColor(basicColor.clone());

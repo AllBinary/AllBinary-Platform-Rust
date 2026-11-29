@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package admin.tags
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -23,6 +23,9 @@ use crate::admin::taghelpers::PaymentGatewayHelperFactory::PaymentGatewayHelperF
 use crate::org::allbinary::logic::communication::http::request::AbResponseHandler::AbResponseHandler;
 use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::allbinary::logic::system::security::licensing::LicensingException::LicensingException;
+use crate::org::allbinary::globals::GLOBALS2::GLOBALS2;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::TableTag::TableTag;
 
@@ -63,7 +66,7 @@ impl PaymentGatewayTag {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(PaymentGatewayHelperFactory::new()).getInstance(self.getPropertiesHashMap(), self.pageContext.clone());
             let mut helperClass: &'static str = std::any::type_name_of_val(&anyType);
-            let mut method: Option<Rc<RefCell<Method>>> = jcall!(helperClass).getMethod({ let java_field = jcall!(self.base.commonStrings).PROCESS.clone(); java_field }.clone(), None);
+            let mut method: Option<Rc<RefCell<Method>>> = jcall!(helperClass).getMethod(({ let java_field = jcall!(self.base.commonStrings).PROCESS.clone(); java_field }).clone(), None);
             let mut result: String = (jcall!(method).invoke(anyType.clone(), None)).clone() /* as String */;
             return Some(result.clone());
         })) {
@@ -71,7 +74,7 @@ impl PaymentGatewayTag {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put(String::from("LicensingException"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(String::from("LicensingException"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             panic!("{:?}", e);
             None
             }
@@ -83,12 +86,12 @@ impl PaymentGatewayTag {
     pub fn doStartTag(&mut self) -> i32 {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             if self.isEnabled() {
-                if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).GLOBALS2.clone(); java_field }).AUTHORIZEORDEREVALBODYONERROR.clone(); java_field }.clone()) as i32); java_value } == 0 || { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).GLOBALS2.clone(); java_field }).AUTHORIZEORDERANDEVALBODY.clone(); java_field }.clone()) as i32); java_value } == 0 || { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).GLOBALS2.clone(); java_field }).AUTHORIZEFORMEVALBODYONERROR.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                if ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::globals::GLOBALS2::GLOBALS2_AUTHORIZEORDEREVALBODYONERROR.with(Clone::clone).clone()) as i32); java_value }) == 0 || ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::globals::GLOBALS2::GLOBALS2_AUTHORIZEORDERANDEVALBODY.with(Clone::clone).clone()) as i32); java_value }) == 0 || ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::globals::GLOBALS2::GLOBALS2_AUTHORIZEFORMEVALBODYONERROR.with(Clone::clone).clone()) as i32); java_value }) == 0 {
                     let mut output: String = self.process();
                     {
                         jcall!(jcall!(self.pageContext).getOut()).print(format!("{}{}", output, String::from("<br />")));
                     }
-                    if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).GLOBALS2.clone(); java_field }).AUTHORIZEORDEREVALBODYONERROR.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                    if ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::globals::GLOBALS2::GLOBALS2_AUTHORIZEORDEREVALBODYONERROR.with(Clone::clone).clone()) as i32); java_value }) == 0 {
                         return Some(self.SKIP_BODY.clone());
                     } else {
                         return Some(self.EVAL_BODY_INCLUDE.clone());

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.image.comparison.motion
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -23,6 +23,8 @@ use crate::org::allbinary::util::BasicArrayListD::BasicArrayListD;
 use crate::org::allbinary::media::image::comparison::ImageComparisonResult::ImageComparisonResult;
 use crate::org::allbinary::media::image::comparison::pixel::PixelDelta::PixelDelta;
 use crate::java::lang::Exception::*;
+use super::MotionRectangles::MotionRectangles;
+use super::MotionRectangle::MotionRectangle;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -72,13 +74,13 @@ impl AllMotionRectangles {
         for index in (0..size) {
             let mut motionRectangle: Option<Rc<RefCell<MotionRectangle>>> = { let java_object = (jcall!(vector).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<MotionRectangle>>>>().expect("ClassCastException").clone()) };
             if self.shouldPixelDeltaPartOfMotionRectangle(motionRectangle.clone(), pixelDelta.clone()) {
-                let mut newWidth: i32 = jcall!(jcall!(pixelDelta).getPoint()).getX() - { let java_field = jcall!(jcall!(motionRectangle).getRectangle()).x.clone(); java_field };
-                let mut newHeight: i32 = jcall!(jcall!(pixelDelta).getPoint()).getY() - { let java_field = jcall!(jcall!(motionRectangle).getRectangle()).y.clone(); java_field };
-                if newWidth < { let java_field = jcall!(jcall!(motionRectangle).getRectangle()).width.clone(); java_field } {
-                    newWidth = { let java_value = ({ let java_field = jcall!(jcall!(motionRectangle).getRectangle()).width.clone(); java_field }).clone(); java_value }.clone();
+                let mut newWidth: i32 = jcall!(jcall!(pixelDelta).getPoint()).getX() - ({ let java_field = jcall!(jcall!(motionRectangle).getRectangle()).x.clone(); java_field });
+                let mut newHeight: i32 = jcall!(jcall!(pixelDelta).getPoint()).getY() - ({ let java_field = jcall!(jcall!(motionRectangle).getRectangle()).y.clone(); java_field });
+                if newWidth < ({ let java_field = jcall!(jcall!(motionRectangle).getRectangle()).width.clone(); java_field }) {
+                    newWidth = { let java_value = (({ let java_field = jcall!(jcall!(motionRectangle).getRectangle()).width.clone(); java_field })).clone(); java_value }.clone();
                 }
-                if newHeight < { let java_field = jcall!(jcall!(motionRectangle).getRectangle()).height.clone(); java_field } {
-                    newHeight = { let java_value = ({ let java_field = jcall!(jcall!(motionRectangle).getRectangle()).height.clone(); java_field }).clone(); java_value }.clone();
+                if newHeight < ({ let java_field = jcall!(jcall!(motionRectangle).getRectangle()).height.clone(); java_field }) {
+                    newHeight = { let java_value = (({ let java_field = jcall!(jcall!(motionRectangle).getRectangle()).height.clone(); java_field })).clone(); java_value }.clone();
                 }
                 jcall!(jcall!(motionRectangle).getRectangle()).setSize(newWidth.clone(), newHeight.clone());
                 return true;
@@ -102,10 +104,10 @@ impl AllMotionRectangles {
     // throws Exception
     pub fn shouldPixelDeltaPartOfMotionRectangle(&mut self, mut motionRectangle: Option<Rc<RefCell<MotionRectangle>>>, mut pixelDelta: Option<Rc<RefCell<PixelDelta>>>) -> bool {
         let mut isPixelLeftOfTheRectangle: bool = false;
-        if { let java_field = jcall!(jcall!(motionRectangle).getRectangle()).y.clone(); java_field } > jcall!(jcall!(pixelDelta).getPoint()).getY() {
+        if ({ let java_field = jcall!(jcall!(motionRectangle).getRectangle()).y.clone(); java_field }) > jcall!(jcall!(pixelDelta).getPoint()).getY() {
             panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("PixelAboveTheRectangle"))));
         }
-        if { let java_field = jcall!(jcall!(motionRectangle).getRectangle()).x.clone(); java_field } > jcall!(jcall!(pixelDelta).getPoint()).getX() {
+        if ({ let java_field = jcall!(jcall!(motionRectangle).getRectangle()).x.clone(); java_field }) > jcall!(jcall!(pixelDelta).getPoint()).getX() {
             isPixelLeftOfTheRectangle = true;
         }
         if !isPixelLeftOfTheRectangle {
@@ -117,8 +119,8 @@ impl AllMotionRectangles {
 
     // throws Exception
     pub fn isPixelDeltaLikelyPartOfMotionRectangle(&mut self, mut motionRectangle: Option<Rc<RefCell<MotionRectangle>>>, mut pixelDelta: Option<Rc<RefCell<PixelDelta>>>) -> bool {
-        let mut maxX: i32 = { let java_field = jcall!(jcall!(motionRectangle).getRectangle()).x.clone(); java_field } + { let java_field = jcall!(jcall!(motionRectangle).getRectangle()).width.clone(); java_field };
-        let mut maxY: i32 = { let java_field = jcall!(jcall!(motionRectangle).getRectangle()).y.clone(); java_field } + { let java_field = jcall!(jcall!(motionRectangle).getRectangle()).height.clone(); java_field };
+        let mut maxX: i32 = ({ let java_field = jcall!(jcall!(motionRectangle).getRectangle()).x.clone(); java_field }) + ({ let java_field = jcall!(jcall!(motionRectangle).getRectangle()).width.clone(); java_field });
+        let mut maxY: i32 = ({ let java_field = jcall!(jcall!(motionRectangle).getRectangle()).y.clone(); java_field }) + ({ let java_field = jcall!(jcall!(motionRectangle).getRectangle()).height.clone(); java_field });
         let mut horizontalDistance: i32 = jcall!(jcall!(pixelDelta).getPoint()).getX() - maxX;
         let mut verticalDistance: i32 = jcall!(jcall!(pixelDelta).getPoint()).getY() - maxY;
         if horizontalDistance < self.MAX_PIXEL_DISTANCE_THRESHOLD && verticalDistance < self.MAX_PIXEL_DISTANCE_THRESHOLD {

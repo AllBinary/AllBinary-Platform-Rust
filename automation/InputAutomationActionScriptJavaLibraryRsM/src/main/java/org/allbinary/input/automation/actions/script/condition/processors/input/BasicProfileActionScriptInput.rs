@@ -12,13 +12,13 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.actions.script.condition.processors.input
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
 use crate::java::util::HashMap::HashMap;
-// use crate::java::util::Iterator::Iterator;
+use crate::java::util::Iterator::Iterator;
 use crate::java::util::Set::Set;
 use crate::org::allbinary::data::tree::dom::DomNodeHelper::DomNodeHelper;
 use crate::org::allbinary::data::tree::dom::DomSearchHelper::DomSearchHelper;
@@ -67,10 +67,10 @@ impl BasicProfileActionScriptInput {
         };
         this.logUtil = LogUtil::getInstance();
         // super(...) is in the struct literal above
-        jcall!(this.logUtil).putF(format!("{}{}", { let java_field = jcall!(this.commonStrings).START.clone(); java_field }, label), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
-        let mut actionNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(unsafe { GenericProfileActionScriptInputData_TYPE.clone() }.clone(), jcall!(node).getChildNodes());
+        jcall!(this.logUtil).putF(format!("{}{}", ({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }), label), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
+        let mut actionNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(unsafe { crate::org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::GenericProfileActionScriptInputData_TYPE.clone() }.clone(), jcall!(node).getChildNodes());
         let mut inputTypeString: String = DomNodeHelper::getTextNodeValue(actionNode.clone());
-        let mut timeNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNodeNoThrow(unsafe { GenericProfileActionScriptInputData_DELAY.clone() }.clone(), jcall!(node).getChildNodes());
+        let mut timeNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNodeNoThrow(unsafe { crate::org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::GenericProfileActionScriptInputData_DELAY.clone() }.clone(), jcall!(node).getChildNodes());
         if timeNode.is_some() {
             let mut delayString: String = DomNodeHelper::getTextNodeValue(timeNode.clone());
             { let java_arguments = (((Some((delayString.clone()).trim().parse::<i32>().expect("NumberFormatException"))).unwrap() as i32),); this.setTime(java_arguments.0) };
@@ -95,12 +95,12 @@ impl BasicProfileActionScriptInput {
         };
         this.logUtil = LogUtil::getInstance();
         // super(...) is in the struct literal above
-        jcall!(this.logUtil).putF(format!("{}{}", { let java_field = jcall!(this.commonStrings).START.clone(); java_field }, label), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+        jcall!(this.logUtil).putF(format!("{}{}", ({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }), label), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         let mut inputRobotFactory: Option<Rc<RefCell<InputRobotFactory>>> = InputRobotFactory::getInstance();
         let mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> = (jcall!(inputRobotFactory).get()).clone();
-        let mut set: Option<Rc<RefCell<dyn Set>>> = jcall!(hashtable).keySet();
-        let mut iterator: Option<Rc<RefCell<dyn Iterator>>> = jcall!(set).iterator();
-        { let java_arguments = (jcall!(inputRobotFactory).get1((jcall!(iterator).next()).clone() /* as String */),); this.setInputRobotInterface(java_arguments.0) };
+        let mut set: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(hashtable).keySet();
+        let mut iterator: Option<Rc<RefCell<dyn crate::java::util::Iterator::Iterator>>> = jcall!(set).iterator();
+        { let java_arguments = (jcall!(inputRobotFactory).get1({ let java_object = (jcall!(iterator).next()).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }),); this.setInputRobotInterface(java_arguments.0) };
         this.setTime(0);
         this
     }
@@ -122,8 +122,8 @@ impl BasicProfileActionScriptInput {
 
     pub fn BasicProfileActionScriptInput_toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        jcall!(hashMap).put(crate::java_into_object(unsafe { GenericProfileActionScriptInputData_TYPE.clone() }.clone()), { let java_argument = crate::java_into_object(jcall!(self.getInputRobotInterface()).getName()); java_argument });
-        jcall!(hashMap).put(crate::java_into_object(unsafe { GenericProfileActionScriptInputData_DELAY.clone() }.clone()), { let java_argument = crate::java_into_object((self.getTime()).to_string()); java_argument });
+        jcall!(hashMap).put(crate::java_into_object(unsafe { crate::org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::GenericProfileActionScriptInputData_TYPE.clone() }.clone()), { let java_argument = crate::java_into_object(jcall!(self.getInputRobotInterface()).getName()); java_argument });
+        jcall!(hashMap).put(crate::java_into_object(unsafe { crate::org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::GenericProfileActionScriptInputData_DELAY.clone() }.clone()), { let java_argument = crate::java_into_object((self.getTime()).to_string()); java_argument });
         { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("HashMap: "), jcall!(hashMap).toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("toHashMap()"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         return hashMap.clone();
     }
@@ -131,7 +131,7 @@ impl BasicProfileActionScriptInput {
 
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
-        let mut node: Option<Rc<RefCell<Node>>> = ModDomHelper::createNodeWithValueNodes_Document_Node_HashMap(document.clone(), unsafe { GenericProfileActionScriptInputData_NAME.clone() }.clone(), self.BasicProfileActionScriptInput_toHashMap());
+        let mut node: Option<Rc<RefCell<Node>>> = ModDomHelper::createNodeWithValueNodes(document.clone(), unsafe { crate::org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::GenericProfileActionScriptInputData_NAME.clone() }.clone(), self.BasicProfileActionScriptInput_toHashMap());
         return node.clone();
     }
     
@@ -153,7 +153,7 @@ impl BasicProfileActionScriptInput {
         if self.getInputRobotInterface().is_some() {
             jcall!(stringBuffer).append({ let java_argument = jcall!(self.getInputRobotInterface()).getName(); java_argument });
         } else {
-            jcall!(stringBuffer).append({ let java_field = jcall!(StringUtil::getInstance()).NULL_STRING.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(StringUtil::getInstance()).NULL_STRING.clone(); java_field }).clone());
         }
         jcall!(stringBuffer).append(String::from(" Time: "));
         jcall!(stringBuffer).appendlong(((self.getTime()) as i64));

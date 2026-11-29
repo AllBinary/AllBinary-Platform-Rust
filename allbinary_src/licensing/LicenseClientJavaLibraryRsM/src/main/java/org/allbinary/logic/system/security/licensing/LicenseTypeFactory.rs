@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.security.licensing
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -47,7 +47,7 @@ impl LicenseTypeFactory {
             DEMO: None,
             NORMAL: None,
         };
-        this.UNKNOWN = LicenseType::new({ let java_field = jcall!(CommonStrings::getInstance()).UNKNOWN.clone(); java_field }.clone());
+        this.UNKNOWN = LicenseType::new(({ let java_field = jcall!(CommonStrings::getInstance()).UNKNOWN.clone(); java_field }).clone());
         this.DEMO = LicenseType::new(String::from("Demo"));
         this.NORMAL = LicenseType::new(String::from("Normal"));
         this

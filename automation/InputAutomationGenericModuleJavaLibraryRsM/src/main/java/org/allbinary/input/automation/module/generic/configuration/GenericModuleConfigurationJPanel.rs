@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module.generic.configuration
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -27,27 +27,29 @@ use crate::org::allbinary::input::automation::module::generic::configuration::pr
 use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::allbinary::logic::string::StringUtil::StringUtil;
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
+// use crate::java::awt::Dimension::Dimension;
+// use crate::java::awt::GridLayout::GridLayout;
+// use crate::java::awt::Insets::Insets;
+// use crate::java::awt::event::ActionEvent::ActionEvent;
+// use crate::java::awt::event::ActionListener::ActionListener;
+// use crate::javax::swing::BorderFactory::BorderFactory;
+// use crate::javax::swing::ButtonGroup::ButtonGroup;
+// use crate::javax::swing::GroupLayout::GroupLayout;
+// use crate::javax::swing::JButton::JButton;
+// use crate::javax::swing::JCheckBox::JCheckBox;
+// use crate::javax::swing::JDialog::JDialog;
+// use crate::javax::swing::JLabel::JLabel;
+// use crate::javax::swing::JList::JList;
+// use crate::javax::swing::JPanel::JPanel;
+// use crate::javax::swing::JRadioButton::JRadioButton;
+// use crate::javax::swing::JScrollPane::JScrollPane;
+// use crate::javax::swing::JTabbedPane::JTabbedPane;
+// use crate::javax::swing::JTextField::JTextField;
+// use crate::javax::swing::LayoutStyle::LayoutStyle;
+// use crate::javax::swing::event::ListSelectionEvent::ListSelectionEvent;
+// use crate::javax::swing::event::ListSelectionListener::ListSelectionListener;
 use crate::java::lang::Exception::*;
-use super::JPanel::JPanel;
 use super::GenericModuleConfigurationInterface::GenericModuleConfigurationInterface;
-use super::JDialog::JDialog;
-use super::JButton::JButton;
-use super::JLabel::JLabel;
-use super::JTextField::JTextField;
-use super::ButtonGroup::ButtonGroup;
-use super::JTabbedPane::JTabbedPane;
-use super::JScrollPane::JScrollPane;
-use super::JList::JList;
-use super::JRadioButton::JRadioButton;
-use super::JCheckBox::JCheckBox;
-use super::Dimension::Dimension;
-use super::ActionListener::ActionListener;
-use super::ActionEvent::ActionEvent;
-use super::GroupLayout::GroupLayout;
-use super::GridLayout::GridLayout;
-use super::ListSelectionListener::ListSelectionListener;
-use super::ListSelectionEvent::ListSelectionEvent;
-use super::Insets::Insets;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -160,113 +162,65 @@ impl GenericModuleConfigurationJPanel {
         jcall!(self.newProfileJDialog).setMinimumSize(Dimension::new(250, 150));
         jcall!(self.newProfileJDialog).setResizable(false);
         jcall!(self.okNewProfileJButton).setText(String::from("Ok"));
-        { let java_receiver = self.okNewProfileJButton.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.okNewProfileJButtonActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.okNewProfileJButton).addActionListener(GenericModuleConfigurationJPanelAnonymous8::new(self as *const Self as *mut Self, None));
         jcall!(self.newProfileNameJLabel).setText(String::from("New Profile Name"));
         let mut newProfileJDialogLayout: Option<Rc<RefCell<GroupLayout>>> = GroupLayout::new(jcall!(self.newProfileJDialog).getContentPane());
         jcall!(jcall!(self.newProfileJDialog).getContentPane()).setLayout(newProfileJDialogLayout.clone());
-        jcall!(newProfileJDialogLayout).setHorizontalGroup(jcall!(jcall!(newProfileJDialogLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addGroup(jcall!(jcall!(jcall!(newProfileJDialogLayout).createSequentialGroup()).addGroup(jcall!(jcall!(jcall!(jcall!(newProfileJDialogLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addGroup(jcall!(jcall!(jcall!(newProfileJDialogLayout).createSequentialGroup()).addGap(80, 80, 80)).addComponent(self.newProfileNameJLabel.clone()))).addGroup(jcall!(jcall!(jcall!(newProfileJDialogLayout).createSequentialGroup()).addGap(30, 30, 30)).addComponent(self.newProfileNameJTextField.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone(), 180, { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone()))).addGroup(jcall!(jcall!(jcall!(newProfileJDialogLayout).createSequentialGroup()).addGap(100, 100, 100)).addComponent(self.okNewProfileJButton.clone())))).addContainerGap(35, i16::MAX.clone())));
-        jcall!(newProfileJDialogLayout).setVerticalGroup(jcall!(jcall!(newProfileJDialogLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addGroup(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(newProfileJDialogLayout).createSequentialGroup()).addGap(10, 10, 10)).addComponent(self.newProfileNameJLabel.clone())).addGap(16, 16, 16)).addComponent(self.newProfileNameJTextField.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone())).addGap(20, 20, 20)).addComponent(self.okNewProfileJButton.clone())));
+        jcall!(newProfileJDialogLayout).setHorizontalGroup(jcall!(jcall!(newProfileJDialogLayout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addGroup(jcall!(jcall!(jcall!(newProfileJDialogLayout).createSequentialGroup()).addGroup(jcall!(jcall!(jcall!(jcall!(newProfileJDialogLayout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addGroup(jcall!(jcall!(jcall!(newProfileJDialogLayout).createSequentialGroup()).addGap(80, 80, 80)).addComponent(self.newProfileNameJLabel.clone()))).addGroup(jcall!(jcall!(jcall!(newProfileJDialogLayout).createSequentialGroup()).addGap(30, 30, 30)).addComponent(self.newProfileNameJTextField.clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_PREFERRED_SIZE.clone() }.clone(), 180, unsafe { crate::javax::swing::GroupLayout::GroupLayout_PREFERRED_SIZE.clone() }.clone()))).addGroup(jcall!(jcall!(jcall!(newProfileJDialogLayout).createSequentialGroup()).addGap(100, 100, 100)).addComponent(self.okNewProfileJButton.clone())))).addContainerGap(35, i16::MAX.clone())));
+        jcall!(newProfileJDialogLayout).setVerticalGroup(jcall!(jcall!(newProfileJDialogLayout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addGroup(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(newProfileJDialogLayout).createSequentialGroup()).addGap(10, 10, 10)).addComponent(self.newProfileNameJLabel.clone())).addGap(16, 16, 16)).addComponent(self.newProfileNameJTextField.clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_PREFERRED_SIZE.clone() }.clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_DEFAULT_SIZE.clone() }.clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_PREFERRED_SIZE.clone() }.clone())).addGap(20, 20, 20)).addComponent(self.okNewProfileJButton.clone())));
         self.setLayout(GridLayout::new(1, 0));
         self.setMinimumSize(Dimension::new(400, 300));
         self.setPreferredSize(Dimension::new(700, 700));
-        jcall!(self.genericJTabbedPane).setToolTipText({ let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }.clone());
+        jcall!(self.genericJTabbedPane).setToolTipText(({ let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }).clone());
         jcall!(self.genericJTabbedPane).setMinimumSize(Dimension::new(800, 600));
         jcall!(self.genericProfilesJPanel).setMinimumSize(Dimension::new(400, 300));
         jcall!(self.genericProfilesJPanel).setPreferredSize(Dimension::new(0, 0));
-        { let java_receiver = self.genericProfilesJList.clone(); let java_arguments = (ListSelectionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn valueChanged(&mut self, mut evt: Option<Rc<RefCell<ListSelectionEvent>>>) {
-                self.genericProfilesJListValueChanged(evt.clone());
-            }
-*/,); jcall!(java_receiver).addListSelectionListener(java_arguments.0); };
+        jcall!(self.genericProfilesJList).addListSelectionListener(GenericModuleConfigurationJPanelAnonymous7::new(self as *const Self as *mut Self, None));
         jcall!(self.genericProfilesJScrollPane).setViewportView(self.genericProfilesJList.clone());
         jcall!(self.newProfileJButton).setText(String::from("New"));
         jcall!(self.newProfileJButton).setToolTipText(String::from("Creates a new profile"));
-        { let java_receiver = self.newProfileJButton.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.newProfileJButtonActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.newProfileJButton).addActionListener(GenericModuleConfigurationJPanelAnonymous6::new(self as *const Self as *mut Self, None));
         jcall!(self.deleteProfileJButton).setText(String::from("Delete"));
         jcall!(self.deleteProfileJButton).setToolTipText(String::from("Deletes the selected profile"));
-        { let java_receiver = self.deleteProfileJButton.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.deleteProfileJButtonActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.deleteProfileJButton).addActionListener(GenericModuleConfigurationJPanelAnonymous5::new(self as *const Self as *mut Self, None));
         jcall!(self.jPanel1).setPreferredSize(Dimension::new(1000, 100));
         jcall!(self.screenCaptureJRadioButton).setText(String::from("Screen Captures"));
         jcall!(self.screenCaptureJRadioButton).setToolTipText(String::from("Records the screen into memory for logical processing"));
-        { let java_receiver = self.screenCaptureJRadioButton.clone(); let java_arguments = (jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).BorderFactory.clone(); java_field }).createEmptyBorder(0, 0, 0, 0),); jcall!(java_receiver).setBorder(java_arguments.0); };
+        { let java_receiver = self.screenCaptureJRadioButton.clone(); let java_arguments = (BorderFactory::createEmptyBorder(0, 0, 0, 0),); jcall!(java_receiver).setBorder(java_arguments.0); };
         jcall!(self.screenCaptureJRadioButton).setMargin(Insets::new(0, 0, 0, 0));
-        { let java_receiver = self.screenCaptureJRadioButton.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.screenCaptureJRadioButtonActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.screenCaptureJRadioButton).addActionListener(GenericModuleConfigurationJPanelAnonymous4::new(self as *const Self as *mut Self, None));
         jcall!(self.jLabel1).setText(String::from("Profile Options"));
         jcall!(self.jLabel2).setText(String::from("Process From:"));
         jcall!(self.savedCaptureJRadioButton).setText(String::from("Saved Images"));
         jcall!(self.savedCaptureJRadioButton).setToolTipText(String::from("Loads images from files for logical processing.  Usually for debugging your profile actions"));
-        { let java_receiver = self.savedCaptureJRadioButton.clone(); let java_arguments = (jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).BorderFactory.clone(); java_field }).createEmptyBorder(0, 0, 0, 0),); jcall!(java_receiver).setBorder(java_arguments.0); };
+        { let java_receiver = self.savedCaptureJRadioButton.clone(); let java_arguments = (BorderFactory::createEmptyBorder(0, 0, 0, 0),); jcall!(java_receiver).setBorder(java_arguments.0); };
         jcall!(self.savedCaptureJRadioButton).setMargin(Insets::new(0, 0, 0, 0));
-        { let java_receiver = self.savedCaptureJRadioButton.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.savedCaptureJRadioButtonActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.savedCaptureJRadioButton).addActionListener(GenericModuleConfigurationJPanelAnonymous3::new(self as *const Self as *mut Self, None));
         jcall!(self.captureMotionAnalysisJCheckBox).setText(String::from("Motion Analysis"));
         jcall!(self.captureMotionAnalysisJCheckBox).setToolTipText(String::from("Uses image comparison and contraints to locate moving objects"));
-        { let java_receiver = self.captureMotionAnalysisJCheckBox.clone(); let java_arguments = (jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).BorderFactory.clone(); java_field }).createEmptyBorder(0, 0, 0, 0),); jcall!(java_receiver).setBorder(java_arguments.0); };
+        { let java_receiver = self.captureMotionAnalysisJCheckBox.clone(); let java_arguments = (BorderFactory::createEmptyBorder(0, 0, 0, 0),); jcall!(java_receiver).setBorder(java_arguments.0); };
         jcall!(self.captureMotionAnalysisJCheckBox).setMargin(Insets::new(0, 0, 0, 0));
-        { let java_receiver = self.captureMotionAnalysisJCheckBox.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.captureMotionAnalysisJCheckBoxActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.captureMotionAnalysisJCheckBox).addActionListener(GenericModuleConfigurationJPanelAnonymous2::new(self as *const Self as *mut Self, None));
         jcall!(self.captureComparisonJCheckBox).setText(String::from("Comparison"));
         jcall!(self.captureComparisonJCheckBox).setToolTipText(String::from("Compares the last two input images for multi image logic"));
-        { let java_receiver = self.captureComparisonJCheckBox.clone(); let java_arguments = (jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).BorderFactory.clone(); java_field }).createEmptyBorder(0, 0, 0, 0),); jcall!(java_receiver).setBorder(java_arguments.0); };
+        { let java_receiver = self.captureComparisonJCheckBox.clone(); let java_arguments = (BorderFactory::createEmptyBorder(0, 0, 0, 0),); jcall!(java_receiver).setBorder(java_arguments.0); };
         jcall!(self.captureComparisonJCheckBox).setMargin(Insets::new(0, 0, 0, 0));
-        { let java_receiver = self.captureComparisonJCheckBox.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.captureComparisonJCheckBoxActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.captureComparisonJCheckBox).addActionListener(GenericModuleConfigurationJPanelAnonymous1::new(self as *const Self as *mut Self, None));
         jcall!(self.jLabel3).setText(String::from("Image Processing:"));
         jcall!(self.jLabel3).setToolTipText(String::from("Turns on/off various extended image processing"));
         let mut jPanel1Layout: Option<Rc<RefCell<GroupLayout>>> = GroupLayout::new(self.jPanel1.clone());
         jcall!(self.jPanel1).setLayout(jPanel1Layout.clone());
-        jcall!(jPanel1Layout).setHorizontalGroup(jcall!(jcall!(jPanel1Layout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addGroup(jcall!(jcall!(jcall!(jPanel1Layout).createSequentialGroup()).addGroup(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jPanel1Layout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addComponent(self.screenCaptureJRadioButton.clone())).addComponent(self.jLabel1.clone())).addComponent(self.jLabel2.clone())).addComponent(self.savedCaptureJRadioButton.clone())).addComponent(self.captureMotionAnalysisJCheckBox.clone())).addComponent(self.captureComparisonJCheckBox.clone())).addComponent(self.jLabel3.clone()))).addContainerGap(22, i16::MAX.clone())));
-        jcall!(jPanel1Layout).setVerticalGroup(jcall!(jcall!(jPanel1Layout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addGroup(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jPanel1Layout).createSequentialGroup()).addComponent(self.jLabel1.clone())).addPreferredGap({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).LayoutStyle.clone(); java_field }).ComponentPlacement.clone(); java_field }).RELATED.clone(); java_field }.clone())).addComponent(self.jLabel2.clone())).addGap(7, 7, 7)).addComponent(self.screenCaptureJRadioButton.clone())).addPreferredGap({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).LayoutStyle.clone(); java_field }).ComponentPlacement.clone(); java_field }).RELATED.clone(); java_field }.clone())).addComponent(self.savedCaptureJRadioButton.clone())).addPreferredGap({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).LayoutStyle.clone(); java_field }).ComponentPlacement.clone(); java_field }).RELATED.clone(); java_field }.clone())).addComponent(self.jLabel3.clone())).addGap(7, 7, 7)).addComponent(self.captureComparisonJCheckBox.clone())).addPreferredGap({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).LayoutStyle.clone(); java_field }).ComponentPlacement.clone(); java_field }).RELATED.clone(); java_field }.clone())).addComponent(self.captureMotionAnalysisJCheckBox.clone())).addContainerGap(106, i16::MAX.clone())));
+        jcall!(jPanel1Layout).setHorizontalGroup(jcall!(jcall!(jPanel1Layout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addGroup(jcall!(jcall!(jcall!(jPanel1Layout).createSequentialGroup()).addGroup(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jPanel1Layout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addComponent(self.screenCaptureJRadioButton.clone())).addComponent(self.jLabel1.clone())).addComponent(self.jLabel2.clone())).addComponent(self.savedCaptureJRadioButton.clone())).addComponent(self.captureMotionAnalysisJCheckBox.clone())).addComponent(self.captureComparisonJCheckBox.clone())).addComponent(self.jLabel3.clone()))).addContainerGap(22, i16::MAX.clone())));
+        jcall!(jPanel1Layout).setVerticalGroup(jcall!(jcall!(jPanel1Layout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addGroup(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jPanel1Layout).createSequentialGroup()).addComponent(self.jLabel1.clone())).addPreferredGap(({ let java_field = jcall!(unsafe { crate::javax::swing::LayoutStyle::LayoutStyle_ComponentPlacement.clone() }).RELATED.clone(); java_field }).clone())).addComponent(self.jLabel2.clone())).addGap(7, 7, 7)).addComponent(self.screenCaptureJRadioButton.clone())).addPreferredGap(({ let java_field = jcall!(unsafe { crate::javax::swing::LayoutStyle::LayoutStyle_ComponentPlacement.clone() }).RELATED.clone(); java_field }).clone())).addComponent(self.savedCaptureJRadioButton.clone())).addPreferredGap(({ let java_field = jcall!(unsafe { crate::javax::swing::LayoutStyle::LayoutStyle_ComponentPlacement.clone() }).RELATED.clone(); java_field }).clone())).addComponent(self.jLabel3.clone())).addGap(7, 7, 7)).addComponent(self.captureComparisonJCheckBox.clone())).addPreferredGap(({ let java_field = jcall!(unsafe { crate::javax::swing::LayoutStyle::LayoutStyle_ComponentPlacement.clone() }).RELATED.clone(); java_field }).clone())).addComponent(self.captureMotionAnalysisJCheckBox.clone())).addContainerGap(106, i16::MAX.clone())));
         let mut genericProfilesJPanelLayout: Option<Rc<RefCell<GroupLayout>>> = GroupLayout::new(self.genericProfilesJPanel.clone());
         jcall!(self.genericProfilesJPanel).setLayout(genericProfilesJPanelLayout.clone());
-        jcall!(genericProfilesJPanelLayout).setHorizontalGroup(jcall!(jcall!(genericProfilesJPanelLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addGroup(jcall!(jcall!(jcall!(genericProfilesJPanelLayout).createSequentialGroup()).addGroup(jcall!(jcall!(jcall!(genericProfilesJPanelLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addGroup(jcall!(jcall!(jcall!(jcall!(genericProfilesJPanelLayout).createSequentialGroup()).addComponent(self.newProfileJButton.clone())).addPreferredGap({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).LayoutStyle.clone(); java_field }).ComponentPlacement.clone(); java_field }).RELATED.clone(); java_field }.clone())).addComponent(self.deleteProfileJButton.clone()))).addGroup(jcall!(jcall!(jcall!(jcall!(genericProfilesJPanelLayout).createSequentialGroup()).addComponent(self.genericProfilesJScrollPane.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone())).addPreferredGap({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).LayoutStyle.clone(); java_field }).ComponentPlacement.clone(); java_field }).RELATED.clone(); java_field }.clone())).addComponent(self.jPanel1.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), 119, i16::MAX.clone())))).addContainerGap()));
-        jcall!(genericProfilesJPanelLayout).setVerticalGroup(jcall!(jcall!(genericProfilesJPanelLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addGroup(jcall!(jcall!(jcall!(jcall!(genericProfilesJPanelLayout).createSequentialGroup()).addGroup(jcall!(jcall!(jcall!(genericProfilesJPanelLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).BASELINE.clone(); java_field }.clone())).addComponent(self.newProfileJButton.clone())).addComponent(self.deleteProfileJButton.clone()))).addPreferredGap({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).LayoutStyle.clone(); java_field }).ComponentPlacement.clone(); java_field }).RELATED.clone(); java_field }.clone())).addGroup(jcall!(jcall!(jcall!(genericProfilesJPanelLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addComponent(self.jPanel1.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), 246, i16::MAX.clone())).addComponent(self.genericProfilesJScrollPane.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), 246, i16::MAX.clone()))));
+        jcall!(genericProfilesJPanelLayout).setHorizontalGroup(jcall!(jcall!(genericProfilesJPanelLayout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addGroup(jcall!(jcall!(jcall!(genericProfilesJPanelLayout).createSequentialGroup()).addGroup(jcall!(jcall!(jcall!(genericProfilesJPanelLayout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addGroup(jcall!(jcall!(jcall!(jcall!(genericProfilesJPanelLayout).createSequentialGroup()).addComponent(self.newProfileJButton.clone())).addPreferredGap(({ let java_field = jcall!(unsafe { crate::javax::swing::LayoutStyle::LayoutStyle_ComponentPlacement.clone() }).RELATED.clone(); java_field }).clone())).addComponent(self.deleteProfileJButton.clone()))).addGroup(jcall!(jcall!(jcall!(jcall!(genericProfilesJPanelLayout).createSequentialGroup()).addComponent(self.genericProfilesJScrollPane.clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_PREFERRED_SIZE.clone() }.clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_DEFAULT_SIZE.clone() }.clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_PREFERRED_SIZE.clone() }.clone())).addPreferredGap(({ let java_field = jcall!(unsafe { crate::javax::swing::LayoutStyle::LayoutStyle_ComponentPlacement.clone() }).RELATED.clone(); java_field }).clone())).addComponent(self.jPanel1.clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_DEFAULT_SIZE.clone() }.clone(), 119, i16::MAX.clone())))).addContainerGap()));
+        jcall!(genericProfilesJPanelLayout).setVerticalGroup(jcall!(jcall!(genericProfilesJPanelLayout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addGroup(jcall!(jcall!(jcall!(jcall!(genericProfilesJPanelLayout).createSequentialGroup()).addGroup(jcall!(jcall!(jcall!(genericProfilesJPanelLayout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).BASELINE.clone(); java_field }).clone())).addComponent(self.newProfileJButton.clone())).addComponent(self.deleteProfileJButton.clone()))).addPreferredGap(({ let java_field = jcall!(unsafe { crate::javax::swing::LayoutStyle::LayoutStyle_ComponentPlacement.clone() }).RELATED.clone(); java_field }).clone())).addGroup(jcall!(jcall!(jcall!(genericProfilesJPanelLayout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addComponent(self.jPanel1.clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_DEFAULT_SIZE.clone() }.clone(), 246, i16::MAX.clone())).addComponent(self.genericProfilesJScrollPane.clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_DEFAULT_SIZE.clone() }.clone(), 246, i16::MAX.clone()))));
         jcall!(self.genericJTabbedPane).addTab(String::from("Profiles"), self.genericProfilesJPanel.clone());
         let mut blankGenericProfileActionsJPanelLayout: Option<Rc<RefCell<GroupLayout>>> = GroupLayout::new(self.blankGenericProfileActionsJPanel.clone());
         jcall!(self.blankGenericProfileActionsJPanel).setLayout(blankGenericProfileActionsJPanelLayout.clone());
-        jcall!(blankGenericProfileActionsJPanelLayout).setHorizontalGroup(jcall!(jcall!(blankGenericProfileActionsJPanelLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addGap(0, 395, i16::MAX.clone()));
-        jcall!(blankGenericProfileActionsJPanelLayout).setVerticalGroup(jcall!(jcall!(blankGenericProfileActionsJPanelLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addGap(0, 275, i16::MAX.clone()));
+        jcall!(blankGenericProfileActionsJPanelLayout).setHorizontalGroup(jcall!(jcall!(blankGenericProfileActionsJPanelLayout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addGap(0, 395, i16::MAX.clone()));
+        jcall!(blankGenericProfileActionsJPanelLayout).setVerticalGroup(jcall!(jcall!(blankGenericProfileActionsJPanelLayout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addGap(0, 275, i16::MAX.clone()));
         jcall!(self.genericJTabbedPane).addTab(String::from("Actions"), self.blankGenericProfileActionsJPanel.clone());
         { let java_arguments = (self.genericJTabbedPane.clone(),); self.add(java_arguments.0) };
     }
@@ -286,7 +240,7 @@ impl GenericModuleConfigurationJPanel {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("savedCaptureJRadioButtonActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("savedCaptureJRadioButtonActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -306,7 +260,7 @@ impl GenericModuleConfigurationJPanel {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("screenCaptureJRadioButtonActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("screenCaptureJRadioButtonActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -325,7 +279,7 @@ impl GenericModuleConfigurationJPanel {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("captureComparisonJCheckBoxActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("captureComparisonJCheckBoxActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -344,7 +298,7 @@ impl GenericModuleConfigurationJPanel {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("captureComparisonJCheckBoxActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("captureComparisonJCheckBoxActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -360,8 +314,8 @@ impl GenericModuleConfigurationJPanel {
             jcall!(genericProfileActionsJPanel).setGenericProfileActions({ let java_argument = jcall!(self.getSelectedGenericProfile()).getGenericProfileActions(); java_argument });
             jcall!(genericProfileActionsJPanel).selectFirstElement();
             let mut layout: Option<Rc<RefCell<GroupLayout>>> = (jcall!(self.getBlankGenericProfileActionsJPanel()).getLayout()).clone() /* as GroupLayout */;
-            jcall!(layout).setHorizontalGroup(jcall!(jcall!(jcall!(layout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addGap(0, 395, i16::MAX.clone())).addComponent(genericProfileActionsJPanel.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone()));
-            jcall!(layout).setVerticalGroup(jcall!(jcall!(jcall!(layout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).Alignment.clone(); java_field }).LEADING.clone(); java_field }.clone())).addGap(0, 256, i16::MAX.clone())).addComponent(genericProfileActionsJPanel.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone()));
+            jcall!(layout).setHorizontalGroup(jcall!(jcall!(jcall!(layout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addGap(0, 395, i16::MAX.clone())).addComponent(genericProfileActionsJPanel.clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_PREFERRED_SIZE.clone() }.clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_DEFAULT_SIZE.clone() }.clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_PREFERRED_SIZE.clone() }.clone()));
+            jcall!(layout).setVerticalGroup(jcall!(jcall!(jcall!(layout).createParallelGroup(({ let java_field = jcall!(unsafe { crate::javax::swing::GroupLayout::GroupLayout_Alignment.clone() }).LEADING.clone(); java_field }).clone())).addGap(0, 256, i16::MAX.clone())).addComponent(genericProfileActionsJPanel.clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_PREFERRED_SIZE.clone() }.clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_DEFAULT_SIZE.clone() }.clone(), unsafe { crate::javax::swing::GroupLayout::GroupLayout_PREFERRED_SIZE.clone() }.clone()));
             self.updateProfileOptions();
             jcall!(self.logUtil).putF(String::from("Setting Configuration Profile JPanel"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updateProfileUI"));
         } else {
@@ -382,7 +336,7 @@ impl GenericModuleConfigurationJPanel {
 
     // throws Exception
     pub fn updateProfileOptions(&mut self) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updateProfileOptions"));
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updateProfileOptions"));
         let mut genericProfile: Option<Rc<RefCell<GenericProfile>>> = self.getSelectedGenericProfile();
         let mut vector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(genericProfile).getGenericProfileDataWorkerTypeVector();
         jcall!(self.screenCaptureJRadioButton).setSelected(false);
@@ -411,7 +365,7 @@ impl GenericModuleConfigurationJPanel {
             jcall!(self.screenCaptureJRadioButton).setSelected(true);
             jcall!(self.getSelectedGenericProfile()).add(unsafe { crate::org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::GenericProfileDataWorkerType_SCREEN_CAPTURE.clone() }.clone());
         }
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).END.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updateProfileOptions"));
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).END.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updateProfileOptions"));
     }
     
 
@@ -454,7 +408,7 @@ impl GenericModuleConfigurationJPanel {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("genericProfilesJListValueChanged"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("genericProfilesJListValueChanged"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -473,7 +427,7 @@ impl GenericModuleConfigurationJPanel {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("deleteProfileJButtonActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("deleteProfileJButtonActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -492,7 +446,7 @@ impl GenericModuleConfigurationJPanel {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("okNewProfileJButtonActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("okNewProfileJButtonActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -507,6 +461,302 @@ impl std::ops::Deref for GenericModuleConfigurationJPanel {
     fn deref(&self) -> &Self::Target { &self.base }
 }
 impl std::ops::DerefMut for GenericModuleConfigurationJPanel {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct GenericModuleConfigurationJPanelAnonymous1 {
+    pub base: ActionListener,
+    pub jouter: *mut GenericModuleConfigurationJPanel,
+    pub jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>,
+}
+
+
+impl GenericModuleConfigurationJPanelAnonymous1 {
+
+    pub fn new_struct(jouter: *mut GenericModuleConfigurationJPanel, jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut GenericModuleConfigurationJPanel, jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).captureComparisonJCheckBoxActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for GenericModuleConfigurationJPanelAnonymous1 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for GenericModuleConfigurationJPanelAnonymous1 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct GenericModuleConfigurationJPanelAnonymous2 {
+    pub base: ActionListener,
+    pub jouter: *mut GenericModuleConfigurationJPanel,
+    pub jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>,
+}
+
+
+impl GenericModuleConfigurationJPanelAnonymous2 {
+
+    pub fn new_struct(jouter: *mut GenericModuleConfigurationJPanel, jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut GenericModuleConfigurationJPanel, jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).captureMotionAnalysisJCheckBoxActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for GenericModuleConfigurationJPanelAnonymous2 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for GenericModuleConfigurationJPanelAnonymous2 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct GenericModuleConfigurationJPanelAnonymous3 {
+    pub base: ActionListener,
+    pub jouter: *mut GenericModuleConfigurationJPanel,
+    pub jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>,
+}
+
+
+impl GenericModuleConfigurationJPanelAnonymous3 {
+
+    pub fn new_struct(jouter: *mut GenericModuleConfigurationJPanel, jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut GenericModuleConfigurationJPanel, jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).savedCaptureJRadioButtonActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for GenericModuleConfigurationJPanelAnonymous3 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for GenericModuleConfigurationJPanelAnonymous3 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct GenericModuleConfigurationJPanelAnonymous4 {
+    pub base: ActionListener,
+    pub jouter: *mut GenericModuleConfigurationJPanel,
+    pub jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>,
+}
+
+
+impl GenericModuleConfigurationJPanelAnonymous4 {
+
+    pub fn new_struct(jouter: *mut GenericModuleConfigurationJPanel, jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut GenericModuleConfigurationJPanel, jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).screenCaptureJRadioButtonActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for GenericModuleConfigurationJPanelAnonymous4 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for GenericModuleConfigurationJPanelAnonymous4 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct GenericModuleConfigurationJPanelAnonymous5 {
+    pub base: ActionListener,
+    pub jouter: *mut GenericModuleConfigurationJPanel,
+    pub jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>,
+}
+
+
+impl GenericModuleConfigurationJPanelAnonymous5 {
+
+    pub fn new_struct(jouter: *mut GenericModuleConfigurationJPanel, jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut GenericModuleConfigurationJPanel, jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).deleteProfileJButtonActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for GenericModuleConfigurationJPanelAnonymous5 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for GenericModuleConfigurationJPanelAnonymous5 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct GenericModuleConfigurationJPanelAnonymous6 {
+    pub base: ActionListener,
+    pub jouter: *mut GenericModuleConfigurationJPanel,
+    pub jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>,
+}
+
+
+impl GenericModuleConfigurationJPanelAnonymous6 {
+
+    pub fn new_struct(jouter: *mut GenericModuleConfigurationJPanel, jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut GenericModuleConfigurationJPanel, jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).newProfileJButtonActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for GenericModuleConfigurationJPanelAnonymous6 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for GenericModuleConfigurationJPanelAnonymous6 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct GenericModuleConfigurationJPanelAnonymous7 {
+    pub base: ListSelectionListener,
+    pub jouter: *mut GenericModuleConfigurationJPanel,
+    pub jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>,
+}
+
+
+impl GenericModuleConfigurationJPanelAnonymous7 {
+
+    pub fn new_struct(jouter: *mut GenericModuleConfigurationJPanel, jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>) -> Self {
+        let mut this = Self {
+            base: ListSelectionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut GenericModuleConfigurationJPanel, jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn valueChanged(&mut self, mut evt: Option<Rc<RefCell<ListSelectionEvent>>>) {
+            (unsafe { &mut *self.jouter }).genericProfilesJListValueChanged(evt.clone());
+        }
+}
+impl std::ops::Deref for GenericModuleConfigurationJPanelAnonymous7 {
+    type Target = ListSelectionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for GenericModuleConfigurationJPanelAnonymous7 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct GenericModuleConfigurationJPanelAnonymous8 {
+    pub base: ActionListener,
+    pub jouter: *mut GenericModuleConfigurationJPanel,
+    pub jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>,
+}
+
+
+impl GenericModuleConfigurationJPanelAnonymous8 {
+
+    pub fn new_struct(jouter: *mut GenericModuleConfigurationJPanel, jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut GenericModuleConfigurationJPanel, jouter_rc: Option<Rc<RefCell<GenericModuleConfigurationJPanel>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).okNewProfileJButtonActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for GenericModuleConfigurationJPanelAnonymous8 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for GenericModuleConfigurationJPanelAnonymous8 {
     fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
 }
 

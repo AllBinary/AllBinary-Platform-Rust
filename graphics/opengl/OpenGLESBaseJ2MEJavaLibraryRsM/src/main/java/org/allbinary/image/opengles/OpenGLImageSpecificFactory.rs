@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.image.opengles
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -47,7 +47,7 @@ impl OpenGLImageSpecificFactory {
             imageFactory: None,
             updating: false,
         };
-        this.imageFactory = OpenGLImageFactory_NULL_OPENGL_IMAGE_FACTORY.with(Clone::clone).clone();
+        this.imageFactory = crate::org::allbinary::image::opengles::OpenGLImageFactory::OpenGLImageFactory_NULL_OPENGL_IMAGE_FACTORY.with(Clone::clone).clone();
         this.updating = false;
         this
     }

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.security
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -67,7 +67,7 @@ impl AbCryptUtil {
         let mut outputStream: Option<Rc<RefCell<crate::java::io::OutputStream::OutputStream>>> = None;
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             outputStream = { let java_value = ((jcall!(self.streamUtil).get(inputStream.clone(), crate::java::io::OutputStream::OutputStream::new().map(|reference| reference as Rc<RefCell<dyn crate::java::io::OutputStream::OutputStreamDyn>>), vec![0; (16384) as usize])).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<ByteArrayOutputStream>() }, "ClassCastException: not a ByteArrayOutputStream"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<ByteArrayOutputStream>) } })).clone(); java_value };
-            let mut abCrypt: Option<Rc<RefCell<AbCrypt>>> = AbCrypt::new({ let java_field = jcall!(KeySpecFactory::getInstance()).DESEDE.clone(); java_field }.clone());
+            let mut abCrypt: Option<Rc<RefCell<AbCrypt>>> = AbCrypt::new(({ let java_field = jcall!(KeySpecFactory::getInstance()).DESEDE.clone(); java_field }).clone());
             jcall!(abCrypt).init(key.clone());
             return Some(jcall!(abCrypt).decrypt(jcall!(outputStream).toByteArray()));
         })) {

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.audio
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -73,7 +73,7 @@ impl Sounds {
 
     // throws Exception
     pub fn init(&mut self) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }.clone());
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }).clone());
         let mut commonLabels: Option<Rc<RefCell<CommonLabels>>> = CommonLabels::getInstance();
         let mut progressCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>>> = ProgressCanvasFactory::getInstance();
         jcall!(self.soundsFactoryInterface).init();
@@ -88,23 +88,23 @@ impl Sounds {
                 indexInteger = { let java_value = (jcall!(smallIntegerSingletonFactory).getAt(i.clone())).clone(); java_value };
                 indexString = { let java_value = ((indexInteger).expect("NullPointerException").to_string()).clone(); java_value };
                 jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
-                jcall!(stringBuffer).append({ let java_field = jcall!(commonLabels).INDEX_LABEL.clone(); java_field }.clone());
+                jcall!(stringBuffer).append(({ let java_field = jcall!(commonLabels).INDEX_LABEL.clone(); java_field }).clone());
                 jcall!(stringBuffer).append(indexString.clone());
-                jcall!(stringBuffer).append({ let java_field = jcall!(self.soundStrings).SOUND.clone(); java_field }.clone());
-                jcall!(stringBuffer).append(std::any::type_name_of_val(&soundInterfaceCanBeNull).to_string());
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                jcall!(stringBuffer).append(({ let java_field = jcall!(self.soundStrings).SOUND.clone(); java_field }).clone());
+                jcall!(stringBuffer).append({ let java_type: &str = &std::any::type_name_of_val(&soundInterfaceCanBeNull); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } });
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 jcall!(soundInterfaceCanBeNull).as_Sound_mut().init();
-                jcall!(progressCanvas).addNormalPortion(100, jcall!(StringMaker::new()).append({ let java_field = jcall!(self.soundStrings).INIT_SOUND.clone(); java_field }.clone()).append(indexString.clone()).toString());
+                jcall!(progressCanvas).addNormalPortion(100, jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.soundStrings).INIT_SOUND.clone(); java_field }).clone()).append(indexString.clone()).toString());
             }
         }
         jcall!(self.soundsFactoryInterface).setInitialized(true);
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).END.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }.clone());
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).END.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }).clone());
     }
     
 
     // throws Exception
     pub fn stopAll(&mut self) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.soundStrings).STOP_ALL.clone(); java_field }.clone());
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.soundStrings).STOP_ALL.clone(); java_field }).clone());
         let mut soundInterfaceArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>>> = jcall!(self.soundsFactoryInterface).getSoundInterfaceArray();
         let mut progressCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>>> = ProgressCanvasFactory::getInstance();
         let mut player: Option<Rc<RefCell<dyn Player>>> = None;
@@ -113,7 +113,7 @@ impl Sounds {
                 player = { let java_value = (jcall!(soundInterfaceArray[(index) as usize]).as_Sound_mut().getPlayerP()).clone(); java_value };
                 if player.is_some() {
                     jcall!(player).stop();
-                    jcall!(progressCanvas).addPortion(100, { let java_field = jcall!(self.soundStrings).STOPPING_SOUND.clone(); java_field }.clone(), index.clone());
+                    jcall!(progressCanvas).addPortion(100, ({ let java_field = jcall!(self.soundStrings).STOPPING_SOUND.clone(); java_field }).clone(), index.clone());
                 }
             }
         }
@@ -122,7 +122,7 @@ impl Sounds {
 
     // throws Exception
     pub fn closeAll(&mut self) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.soundStrings).CLOSE_ALL.clone(); java_field }.clone());
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.soundStrings).CLOSE_ALL.clone(); java_field }).clone());
         let mut soundInterfaceArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>>> = jcall!(self.soundsFactoryInterface).getSoundInterfaceArray();
         let mut progressCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>>> = ProgressCanvasFactory::getInstance();
         let mut player: Option<Rc<RefCell<dyn Player>>> = None;
@@ -131,7 +131,7 @@ impl Sounds {
                 player = { let java_value = (jcall!(soundInterfaceArray[(index) as usize]).as_Sound_mut().getPlayerP()).clone(); java_value };
                 if player.is_some() {
                     jcall!(player).close();
-                    jcall!(progressCanvas).addPortion(100, { let java_field = jcall!(self.soundStrings).CLOSING_SOUND.clone(); java_field }.clone(), index.clone());
+                    jcall!(progressCanvas).addPortion(100, ({ let java_field = jcall!(self.soundStrings).CLOSING_SOUND.clone(); java_field }).clone(), index.clone());
                 }
             }
         }

@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.logic.control.crypt.jcehelper
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -48,17 +48,17 @@ impl AbCrypt {
     
 
     pub fn encrypt(&mut self, mut array: Vec<i8>) -> Vec<i8> {
-        return None;
+        return Vec::new();
     }
     
 
     pub fn decrypt(&mut self, mut array: Vec<i8>) -> Vec<i8> {
-        return None;
+        return Vec::new();
     }
     
 
     pub fn mutilate(&mut self, mut array: Vec<i8>) -> Vec<i8> {
-        return None;
+        return Vec::new();
     }
 }
 

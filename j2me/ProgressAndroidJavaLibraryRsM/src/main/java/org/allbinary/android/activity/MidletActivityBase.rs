@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.android.activity
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -52,7 +52,14 @@ impl GameInitializedListenerInterface for MidletActivityBase {
     fn onGameInitialized(&mut self, mut gameInitializedEvent: Option<Rc<RefCell<GameInitializedEvent>>>) { Self::onGameInitialized(self, gameInitializedEvent) }
 }
 // impl SimpleProgressActivityInterface for MidletActivityBase with the methods of the trait
-// impl KeyInputViewCompositeInterface for MidletActivityBase with the methods of the trait
+impl KeyInputViewCompositeInterface for MidletActivityBase {
+    fn setKeyInputView(&mut self, mut keyInputView: Option<Rc<RefCell<View>>>) { Self::setKeyInputView(self, keyInputView) }
+}
+impl crate::org::allbinary::android::activity::ViewCompositeInterface::ViewCompositeInterface for MidletActivityBase {
+    fn getRootView(&mut self) -> Option<Rc<RefCell<View>>> { Self::getRootView(self) }
+    fn getView(&mut self) -> Option<Rc<RefCell<View>>> { Self::getView(self) }
+    fn runOnUiThread(&mut self, p1: Option<Rc<RefCell<dyn crate::Runnable>>>) { self.base.runOnUiThread(p1) }
+}
 impl GenericMotionEventVerifyInterface for MidletActivityBase {
     fn onGenericMotionEvent(&mut self, mut event: Option<Rc<RefCell<MotionEvent>>>) -> bool { Self::onGenericMotionEvent(self, event) }
 }

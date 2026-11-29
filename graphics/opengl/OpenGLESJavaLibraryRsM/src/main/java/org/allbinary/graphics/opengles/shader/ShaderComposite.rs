@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.opengles.shader
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -124,7 +124,7 @@ impl ShaderComposite {
     
 
     pub fn init(&mut self, mut gl: Option<Rc<RefCell<dyn GL10>>>) {
-        self.programHandle = { let java_value = (jcall!(self.shaderInitializer).init(gl.clone(), self.shaderArray.clone(), { let java_field = jcall!(self.compositeShaderUpdater).as_CompositeShaderUpdater_mut().attributeArray.clone(); java_field }.clone())).clone(); java_value };
+        self.programHandle = { let java_value = (jcall!(self.shaderInitializer).init(gl.clone(), self.shaderArray.clone(), ({ let java_field = jcall!(self.compositeShaderUpdater).as_CompositeShaderUpdater_mut().attributeArray.clone(); java_field }).clone())).clone(); java_value };
     }
 }
 pub trait ShaderCompositeDyn: std::any::Any {

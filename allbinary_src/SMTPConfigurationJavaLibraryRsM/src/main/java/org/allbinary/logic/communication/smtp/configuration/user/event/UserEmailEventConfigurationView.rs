@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.smtp.configuration.user.event
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -58,11 +58,11 @@ impl UserEmailEventConfigurationView {
         };
         let mut childNodeList: Option<Rc<RefCell<NodeList>>> = jcall!(node).getChildNodes();
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        let mut name: String = DomNodeHelper::getTextNodeValue2(UserEmailEventConfigurationData_NAME.with(Clone::clone).clone(), childNodeList.clone());
-        jcall!(hashMap).put(crate::java_into_object(UserEmailEventConfigurationData_NAME.with(Clone::clone).clone()), crate::java_into_object(name.clone()));
-        let mut eventListenerClassPath: String = DomNodeHelper::getTextNodeValue2(UserEmailEventConfigurationData_LISTENER_CLASSPATH.with(Clone::clone).clone(), childNodeList.clone());
-        jcall!(hashMap).put(crate::java_into_object(UserEmailEventConfigurationData_LISTENER_CLASSPATH.with(Clone::clone).clone()), crate::java_into_object(eventListenerClassPath.clone()));
-        this.setUserEmailEventConfigurationInterface((UserEmailEventConfiguration::new1(hashMap.clone())).clone() /* as UserEmailEventConfigurationInterface */);
+        let mut name: String = DomNodeHelper::getTextNodeValue2(crate::org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::UserEmailEventConfigurationData_NAME.with(Clone::clone).clone(), childNodeList.clone());
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::UserEmailEventConfigurationData_NAME.with(Clone::clone).clone()), crate::java_into_object(name.clone()));
+        let mut eventListenerClassPath: String = DomNodeHelper::getTextNodeValue2(crate::org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::UserEmailEventConfigurationData_LISTENER_CLASSPATH.with(Clone::clone).clone(), childNodeList.clone());
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::UserEmailEventConfigurationData_LISTENER_CLASSPATH.with(Clone::clone).clone()), crate::java_into_object(eventListenerClassPath.clone()));
+        this.setUserEmailEventConfigurationInterface((UserEmailEventConfiguration::new1(hashMap.clone())).clone().map(|reference| reference as Rc<RefCell<dyn UserEmailEventConfigurationInterface>>));
         this
     }
 
@@ -88,7 +88,7 @@ impl UserEmailEventConfigurationView {
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
         let mut userEmailEventConfigurationMapping: Option<Rc<RefCell<UserEmailEventConfigurationMapping>>> = UserEmailEventConfigurationMapping::new(self.getUserEmailEventConfigurationInterface());
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(userEmailEventConfigurationMapping).toHashMap();
-        let mut node: Option<Rc<RefCell<Node>>> = ModDomHelper::createNameValueNodes_Document_String_HashMap(document.clone(), UserEmailEventConfigurationData_NAME.with(Clone::clone).clone(), hashMap.clone());
+        let mut node: Option<Rc<RefCell<Node>>> = ModDomHelper::createNameValueNodes_Document_String_HashMap(document.clone(), crate::org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::UserEmailEventConfigurationData_NAME.with(Clone::clone).clone(), hashMap.clone());
         return node.clone();
     }
     

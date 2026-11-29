@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.security.licensing
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -67,22 +67,22 @@ impl AbeClientLicense {
         };
         this.hashtable = { let java_value = (jcall!(StdUtil::getInstance()).createHashtable()).clone(); java_value };
         let mut abeClientInformationData: Option<Rc<RefCell<AbeClientInformationData>>> = AbeClientInformationData::getInstance();
-        let mut keyValue: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(hashtable).get(crate::java_into_object({ let java_field = jcall!(abeClientInformationData).KEY.clone(); java_field }.clone()));
+        let mut keyValue: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(hashtable).get(crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).KEY.clone(); java_field }).clone()));
         if keyValue.is_some() {
             if (keyValue).is_some() /* instanceof String */ {
-                jcall!(this.hashtable).put(crate::java_into_object({ let java_field = jcall!(abeClientInformationData).KEY.clone(); java_field }.clone()), keyValue.clone());
+                jcall!(this.hashtable).put(crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).KEY.clone(); java_field }).clone()), keyValue.clone());
             }
         }
-        this.id = { let java_value = ({ let java_object = (jcall!(hashtable).get(crate::java_into_object({ let java_field = jcall!(abeClientInformationData).LICENSEID.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        let mut vector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_object = (jcall!(hashtable).get(crate::java_into_object({ let java_field = jcall!(abeClientInformationData).LICENSESERVERS.clone(); java_field }.clone()))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>().expect("ClassCastException").clone()) };
+        this.id = { let java_value = ({ let java_object = (jcall!(hashtable).get(crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).LICENSEID.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        let mut vector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_object = (jcall!(hashtable).get(crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).LICENSESERVERS.clone(); java_field }).clone()))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>().expect("ClassCastException").clone()) };
         this.servers = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         let mut size: i32 = jcall!(vector).size();
         for index in (0..size) {
             { let java_receiver = this.servers.clone(); let java_arguments = (crate::java_into_object(jcall!(vector).get(index.clone())),); jcall!(java_receiver).add(java_arguments.0); };
         }
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
-        { let java_arguments = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashtable).get(crate::java_into_object({ let java_field = jcall!(abeClientInformationData).SPECIAL.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }),); this.setSpecial(java_arguments.0) };
-        let mut licenseTypeString: String = jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashtable).get(crate::java_into_object({ let java_field = jcall!(abeClientInformationData).LICENSE_TYPE.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() });
+        { let java_arguments = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashtable).get(crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).SPECIAL.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }),); this.setSpecial(java_arguments.0) };
+        let mut licenseTypeString: String = jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashtable).get(crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).LICENSE_TYPE.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() });
         this.licenseType = { let java_value = (jcall!(LicenseTypeFactory::LicenseTypeFactory::getInstance()).getInstance1(licenseTypeString.clone())).clone(); java_value };
         this
     }
@@ -94,7 +94,7 @@ impl AbeClientLicense {
 
     pub fn hasRequiredKeys(mut resultHashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>) -> bool {
         let mut abeClientInformationData: Option<Rc<RefCell<AbeClientInformationData>>> = AbeClientInformationData::getInstance();
-        if jcall!(resultHashtable).containsKey(crate::java_into_object({ let java_field = jcall!(abeClientInformationData).LICENSEID.clone(); java_field }.clone())) && jcall!(resultHashtable).containsKey(crate::java_into_object({ let java_field = jcall!(abeClientInformationData).LICENSESERVERS.clone(); java_field }.clone())) && jcall!(resultHashtable).containsKey(crate::java_into_object({ let java_field = jcall!(abeClientInformationData).KEY.clone(); java_field }.clone())) && jcall!(resultHashtable).containsKey(crate::java_into_object({ let java_field = jcall!(abeClientInformationData).LICENSE_TYPE.clone(); java_field }.clone())) {
+        if jcall!(resultHashtable).containsKey(crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).LICENSEID.clone(); java_field }).clone())) && jcall!(resultHashtable).containsKey(crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).LICENSESERVERS.clone(); java_field }).clone())) && jcall!(resultHashtable).containsKey(crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).KEY.clone(); java_field }).clone())) && jcall!(resultHashtable).containsKey(crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).LICENSE_TYPE.clone(); java_field }).clone())) {
             return true;
         } else {
             return false;
@@ -124,7 +124,7 @@ impl AbeClientLicense {
 
     pub fn isValid(&mut self) -> bool {
         let mut stringValidationUtil: Option<Rc<RefCell<StringValidationUtil>>> = StringValidationUtil::getInstance();
-        if !jcall!(stringValidationUtil).isEmpty({ let java_arguments = ({ let java_field = jcall!(AbeClientInformationData::getInstance()).KEY.clone(); java_field }.clone(),); self.getKey(java_arguments.0) }) {
+        if !jcall!(stringValidationUtil).isEmpty({ let java_arguments = (({ let java_field = jcall!(AbeClientInformationData::getInstance()).KEY.clone(); java_field }).clone(),); self.getKey(java_arguments.0) }) {
             return true;
         }
         return false;

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.context.modules.storefront.statistics.orders.history
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -127,11 +127,11 @@ impl StoreFrontOrdersHistoryStatistics {
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
         let mut storeFrontOrdersHistoryStatisticsData: Option<Rc<RefCell<StoreFrontOrdersHistoryStatisticsData>>> = StoreFrontOrdersHistoryStatisticsData::getInstance();
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontOrdersHistoryStatisticsData).NUMBEROFORDERS.clone(); java_field }.clone()), { let java_argument = crate::java_into_object((self.getNumberOfOrders()).expect("NullPointerException").to_string()); java_argument });
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontOrdersHistoryStatisticsData).SUBTOTAL.clone(); java_field }.clone()), { let java_argument = crate::java_into_object(jcall!(self.getSubTotal()).toString()); java_argument });
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontOrdersHistoryStatisticsData).SHIPPINGCOST.clone(); java_field }.clone()), { let java_argument = crate::java_into_object(jcall!(self.getShippingCost()).toString()); java_argument });
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontOrdersHistoryStatisticsData).TAXES.clone(); java_field }.clone()), { let java_argument = crate::java_into_object(jcall!(self.getTaxes()).toString()); java_argument });
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontOrdersHistoryStatisticsData).TOTAL.clone(); java_field }.clone()), { let java_argument = crate::java_into_object(jcall!(self.getTotal()).toString()); java_argument });
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontOrdersHistoryStatisticsData).NUMBEROFORDERS.clone(); java_field }).clone()), { let java_argument = crate::java_into_object((self.getNumberOfOrders()).expect("NullPointerException").to_string()); java_argument });
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontOrdersHistoryStatisticsData).SUBTOTAL.clone(); java_field }).clone()), { let java_argument = crate::java_into_object(jcall!(self.getSubTotal()).toString()); java_argument });
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontOrdersHistoryStatisticsData).SHIPPINGCOST.clone(); java_field }).clone()), { let java_argument = crate::java_into_object(jcall!(self.getShippingCost()).toString()); java_argument });
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontOrdersHistoryStatisticsData).TAXES.clone(); java_field }).clone()), { let java_argument = crate::java_into_object(jcall!(self.getTaxes()).toString()); java_argument });
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontOrdersHistoryStatisticsData).TOTAL.clone(); java_field }).clone()), { let java_argument = crate::java_into_object(jcall!(self.getTotal()).toString()); java_argument });
         return hashMap.clone();
     }
     

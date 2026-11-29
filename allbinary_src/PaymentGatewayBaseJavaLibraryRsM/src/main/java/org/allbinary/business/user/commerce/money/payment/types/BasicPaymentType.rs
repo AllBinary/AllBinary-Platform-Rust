@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.commerce.money.payment.types
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -84,8 +84,8 @@ impl BasicPaymentType {
     pub fn init(&mut self, mut paymentMethod: String) {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
         let mut UNDERSCORE: String = String::from("_");
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone()), crate::java_into_object(UNDERSCORE.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }.clone()), crate::java_into_object(UNDERSCORE.clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone()), crate::java_into_object(UNDERSCORE.clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }).clone()), crate::java_into_object(UNDERSCORE.clone()));
         jcall!(hashMap).put(crate::java_into_object(String::from("-")), crate::java_into_object(UNDERSCORE.clone()));
         let mut replace: Option<Rc<RefCell<Replace>>> = Replace::new1(hashMap.clone());
         self.name = { let java_value = (jcall!(replace).all(paymentMethod.clone())).clone(); java_value };

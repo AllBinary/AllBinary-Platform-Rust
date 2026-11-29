@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.http.request
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -65,16 +65,16 @@ impl AbResponseHandler {
     pub fn sendJspTagRedirect(mut pageContext: Option<Rc<RefCell<PageContext>>>, mut e: String) {
         let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).JSPTAGERROR.clone(); java_field }.clone())) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).JSPTAGERROR.clone(); java_field }).clone())) {
                 jcall!(logUtil).put(String::from("Jsp Tag Exception"), crate::java_into_object(String::from("AbResponseHandler")), String::from("sendJspRedirect()"), crate::java_into_object(e.clone()));
             }
-            AbResponseHandler::sendRedirect(pageContext.clone(), { let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).ERRORPAGE.clone(); java_field }.clone());
+            AbResponseHandler::sendRedirect(pageContext.clone(), ({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).ERRORPAGE.clone(); java_field }).clone());
         })) {
             Ok(_) => {}
             Err(e2) => {
             let e2: String = crate::java::lang::Exception::java_panic_message(&e2);
 
-            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).LICENSINGERROR.clone(); java_field }.clone())) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).LICENSINGERROR.clone(); java_field }).clone())) {
                 jcall!(logUtil).put(String::from("Exception in Redirect Handling"), crate::java_into_object(String::from("AbResponseHandler")), String::from("sendJspRedirect"), crate::java_into_object(e.clone()));
             }
             panic!("{:?}", format!("{}: {:?}", "JspTagException", ()));
@@ -87,16 +87,16 @@ impl AbResponseHandler {
     pub fn sendServletRedirect(mut pageContext: Option<Rc<RefCell<PageContext>>>, mut e: String) {
         let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).JSPTAGERROR.clone(); java_field }.clone())) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).JSPTAGERROR.clone(); java_field }).clone())) {
                 jcall!(logUtil).put(String::from("Jsp Tag Exception"), crate::java_into_object(String::from("AbResponseHandler")), String::from("sendJspRedirect()"), crate::java_into_object(e.clone()));
             }
-            AbResponseHandler::sendRedirect(pageContext.clone(), { let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).ERRORPAGE.clone(); java_field }.clone());
+            AbResponseHandler::sendRedirect(pageContext.clone(), ({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).ERRORPAGE.clone(); java_field }).clone());
         })) {
             Ok(_) => {}
             Err(e2) => {
             let e2: String = crate::java::lang::Exception::java_panic_message(&e2);
 
-            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).LICENSINGERROR.clone(); java_field }.clone())) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).LICENSINGERROR.clone(); java_field }).clone())) {
                 jcall!(logUtil).put(String::from("Exception in Redirect Handling"), crate::java_into_object(String::from("AbResponseHandler")), String::from("sendJspRedirect"), crate::java_into_object(e.clone()));
             }
             panic!("{:?}", format!("{}: {:?}", "ServletException", ()));
@@ -109,16 +109,16 @@ impl AbResponseHandler {
     pub fn sendJspTagLicensingRedirect(mut pageContext: Option<Rc<RefCell<PageContext>>>, mut e: String) {
         let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).JSPTAGERROR.clone(); java_field }.clone())) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).JSPTAGERROR.clone(); java_field }).clone())) {
                 jcall!(logUtil).put(String::from("Licensing Exception"), crate::java_into_object(String::from("AbResponseHandler")), String::from("sendJspTagLicensingRedirect()"), crate::java_into_object(e.clone()));
             }
-            AbResponseHandler::sendRedirect(pageContext.clone(), { let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).LICENSEERRORPAGE.clone(); java_field }.clone());
+            AbResponseHandler::sendRedirect(pageContext.clone(), ({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).LICENSEERRORPAGE.clone(); java_field }).clone());
         })) {
             Ok(_) => {}
             Err(e2) => {
             let e2: String = crate::java::lang::Exception::java_panic_message(&e2);
 
-            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).LICENSINGERROR.clone(); java_field }.clone())) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).LICENSINGERROR.clone(); java_field }).clone())) {
                 jcall!(logUtil).put(String::from("Exception in Redirect Handling"), crate::java_into_object(String::from("AbResponseHandler")), String::from("sendJspTagLicensingRedirect"), crate::java_into_object(e.clone()));
             }
             panic!("{:?}", format!("{}: {:?}", "JspTagException", ()));
@@ -131,16 +131,16 @@ impl AbResponseHandler {
     pub fn sendServletLicensingRedirect(mut pageContext: Option<Rc<RefCell<PageContext>>>, mut e: String) {
         let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).JSPTAGERROR.clone(); java_field }.clone())) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).JSPTAGERROR.clone(); java_field }).clone())) {
                 jcall!(logUtil).put(String::from("Licensing Exception"), crate::java_into_object(String::from("AbResponseHandler")), String::from("sendServletLicensingRedirect()"), crate::java_into_object(e.clone()));
             }
-            AbResponseHandler::sendRedirect(pageContext.clone(), { let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).LICENSEERRORPAGE.clone(); java_field }.clone());
+            AbResponseHandler::sendRedirect(pageContext.clone(), ({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).LICENSEERRORPAGE.clone(); java_field }).clone());
         })) {
             Ok(_) => {}
             Err(e2) => {
             let e2: String = crate::java::lang::Exception::java_panic_message(&e2);
 
-            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).LICENSINGERROR.clone(); java_field }.clone())) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).LICENSINGERROR.clone(); java_field }).clone())) {
                 jcall!(logUtil).put(String::from("Exception in Redirect Handling"), crate::java_into_object(String::from("AbResponseHandler")), String::from("sendServletLicensingRedirect"), crate::java_into_object(e.clone()));
             }
             panic!("{:?}", format!("{}: {:?}", "ServletException", ()));

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -58,7 +58,7 @@ impl AnimationFrameToImageUtil {
 
     // throws Exception
     pub fn getInstanceTranslate(&mut self, mut width: i32, mut height: i32, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> {
-        let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = jcall!(GameFeatureImageCacheFactory::GameFeatureImageCacheFactory::getInstance()).get(std::any::type_name_of_val(&AnimationFrameToImageUtil_instance.with(Clone::clone)).to_string(), ((width * 3) >> 1).clone(), ((height * 3) >> 1).clone());
+        let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = jcall!(GameFeatureImageCacheFactory::GameFeatureImageCacheFactory::getInstance()).get({ let java_type: &str = &std::any::type_name_of_val(&AnimationFrameToImageUtil_instance.with(Clone::clone)); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }, ((width * 3) >> 1).clone(), ((height * 3) >> 1).clone());
         let mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>> = jcall!(image).getGraphics();
         let mut tranlateX: i32 = (width >> 2);
         let mut tranlateY: i32 = (height >> 2);
@@ -71,7 +71,7 @@ impl AnimationFrameToImageUtil {
 
     // throws Exception
     pub fn getInstanceWH(&mut self, mut width: i32, mut height: i32, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> {
-        let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = jcall!(GameFeatureImageCacheFactory::GameFeatureImageCacheFactory::getInstance()).get(std::any::type_name_of_val(&AnimationFrameToImageUtil_instance.with(Clone::clone)).to_string(), width.clone(), height.clone());
+        let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = jcall!(GameFeatureImageCacheFactory::GameFeatureImageCacheFactory::getInstance()).get({ let java_type: &str = &std::any::type_name_of_val(&AnimationFrameToImageUtil_instance.with(Clone::clone)); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }, width.clone(), height.clone());
         let mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>> = jcall!(image).getGraphics();
         jcall!(animationInterface).paintXY(graphics.clone(), 0, 0);
         return image.clone();

@@ -12,7 +12,7 @@
 // 
 // Generated Code Do Not Modify
 // package org.allbinary.input.motion.button
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -58,12 +58,12 @@ impl ReleaseHelper {
     pub fn release(&mut self, mut touchButtonInput: Option<Rc<RefCell<TouchButtonInput>>>, mut deviceId: i32) {
         let mut nextTouchButtonInput: Option<Rc<RefCell<TouchButtonInput>>> = None;
         let mut gameKeyEvent: Option<Rc<RefCell<GameKeyEvent>>> = None;
-        for index in (0..={ let java_bound = jcall!({ let java_field = jcall!(self.touchButtonRecognizer).currentlyPressedTouchButtonSingleton.clone(); java_field }).size() - 1; java_bound }).rev() {
-            nextTouchButtonInput = { let java_value = (jcall!({ let java_field = jcall!(self.touchButtonRecognizer).currentlyPressedTouchButtonSingleton.clone(); java_field }).get(index.clone())).clone(); java_value };
+        for index in (0..={ let java_bound = jcall!(({ let java_field = jcall!(self.touchButtonRecognizer).currentlyPressedTouchButtonSingleton.clone(); java_field })).size() - 1; java_bound }).rev() {
+            nextTouchButtonInput = { let java_value = (jcall!(({ let java_field = jcall!(self.touchButtonRecognizer).currentlyPressedTouchButtonSingleton.clone(); java_field })).get(index.clone())).clone(); java_value };
             gameKeyEvent = { let java_value = (jcall!(nextTouchButtonInput).getGameKeyEvent()).clone(); java_value };
-            jcall!({ let java_field = jcall!(self.touchButtonRecognizer).upGameKeyEventHandler.clone(); java_field }).fireEvent(gameKeyEvent.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
-            jcall!(jcall!({ let java_field = jcall!(self.touchButtonRecognizer).upGameKeyEventHandler.clone(); java_field }).getInstanceForDevice(deviceId.clone())).as_UpGameKeyEventHandlerBase_mut().fireEvent(gameKeyEvent.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
-            jcall!({ let java_field = jcall!(self.touchButtonRecognizer).currentlyPressedTouchButtonSingleton.clone(); java_field }).removeAt(index.clone());
+            jcall!(({ let java_field = jcall!(self.touchButtonRecognizer).upGameKeyEventHandler.clone(); java_field })).fireEvent(gameKeyEvent.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+            jcall!(jcall!(({ let java_field = jcall!(self.touchButtonRecognizer).upGameKeyEventHandler.clone(); java_field })).getInstanceForDevice(deviceId.clone())).as_UpGameKeyEventHandlerBase_mut().fireEvent(gameKeyEvent.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+            jcall!(({ let java_field = jcall!(self.touchButtonRecognizer).currentlyPressedTouchButtonSingleton.clone(); java_field })).removeAt(index.clone());
         }
     }
 }

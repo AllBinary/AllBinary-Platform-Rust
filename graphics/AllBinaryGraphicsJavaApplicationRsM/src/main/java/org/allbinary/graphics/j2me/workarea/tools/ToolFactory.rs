@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.j2me.workarea.tools
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -81,7 +81,7 @@ impl ToolFactory {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setSelectionTool"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setSelectionTool"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -91,7 +91,7 @@ impl ToolFactory {
         jcall!(StatusFactory::getInstance()).setStatus(format!("{}{}", String::from("Tool In Use: "), self.tool));
         if true {
             self.selectedTool = { let java_value = (jcall!(GraphicItemFactory::GraphicItemFactory::getInstance()).getInstance1(self.tool.clone())).clone(); java_value };
-            jcall!(self.logUtil).putF(format!("{}{}", String::from("New Tool: "), self.selectedTool), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getSelectedToolFactory"));
+            jcall!(self.logUtil).putF(format!("{}{}", String::from("New Tool: "), { match (self.selectedTool).clone() { Some(java_reference) => format!("{:p}", Rc::as_ptr(&java_reference)), None => String::from("null") } }), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getSelectedToolFactory"));
             return self.selectedTool.clone();
         } else {
             return None;

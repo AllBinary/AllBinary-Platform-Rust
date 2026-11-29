@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.security.licensing
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -93,12 +93,12 @@ impl AbeLicenseInterfaceFactory {
     // throws LicensingException
     pub fn get(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>) -> Option<Rc<RefCell<dyn AbeLicenseInterface>>> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF(String::from("Getting Keys"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).GET.clone(); java_field }.clone());
+            jcall!(self.logUtil).putF(String::from("Getting Keys"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).GET.clone(); java_field }).clone());
             self.abeLicenseInterface = { let java_value = (AbeNoLicense::AbeNoLicense::getInstance()).clone(); java_value }.map(|reference| reference as Rc<RefCell<dyn AbeLicenseInterface>>);
             let mut licenseClient: Option<Rc<RefCell<AbeLicenseClient>>> = AbeLicenseClient::new();
             self.abeLicenseInterface = { let java_value = (jcall!(licenseClient).get(abeClientInformation.clone())).clone(); java_value };
             if self.abeLicenseInterface.is_some() {
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Default Key: "), { let java_receiver = self.abeLicenseInterface.clone(); let java_arguments = ({ let java_field = jcall!(AbeClientInformationData::AbeClientInformationData::getInstance()).KEY.clone(); java_field }.clone(),); let java_result = jcall!(java_receiver).getKey(java_arguments.0); java_result }), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).GET.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Default Key: "), { let java_receiver = self.abeLicenseInterface.clone(); let java_arguments = (({ let java_field = jcall!(AbeClientInformationData::AbeClientInformationData::getInstance()).KEY.clone(); java_field }).clone(),); let java_result = jcall!(java_receiver).getKey(java_arguments.0); java_result }), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).GET.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             }
             return Some(self.abeLicenseInterface.clone());
         })) {
@@ -106,7 +106,7 @@ impl AbeLicenseInterfaceFactory {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put(String::from("Licensing IO Error"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).GET.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(String::from("Licensing IO Error"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).GET.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             panic!("{:?}", format!("{}: {:?}", "LicensingException", (String::from("License Server Connection Error"))));
             None
             }

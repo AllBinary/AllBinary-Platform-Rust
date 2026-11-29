@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.data
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -68,7 +68,7 @@ impl CamelCaseUtil {
         let mut stringValidationUtil: Option<Rc<RefCell<StringValidationUtil>>> = StringValidationUtil::getInstance();
         jcall!(stringBuilder).delete(0, jcall!(stringBuilder).length());
         let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
-        let mut tokenizer: Option<Rc<RefCell<Tokenizer>>> = Tokenizer::new({ let java_field = jcall!(self.commonSeps).UNDERSCORE.clone(); java_field }.clone());
+        let mut tokenizer: Option<Rc<RefCell<Tokenizer>>> = Tokenizer::new(({ let java_field = jcall!(self.commonSeps).UNDERSCORE.clone(); java_field }).clone());
         jcall!(tokenizer).getTokensFromString(string.clone(), list.clone());
         let mut size: i32 = jcall!(list).size();
         let mut word: String = String::new();

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.animation.vector
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -97,7 +97,7 @@ impl VectorCenterGenerator {
                 { let java_arguments = (jcall!(jcall!(item).getPointsInterface()).getPoints(),); self.getInstance(java_arguments.0) };
             }
         }
-        jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", String::from("minX: "), self.minX), String::from(" minY: ")), self.minY), String::from(" maxX: ")), self.maxX), String::from(" maxY: ")), self.maxY), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).GET_INSTANCE.clone(); java_field }.clone());
+        jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", String::from("minX: "), self.minX), String::from(" minY: ")), self.minY), String::from(" maxX: ")), self.maxX), String::from(" maxY: ")), self.maxY), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).GET_INSTANCE.clone(); java_field }).clone());
         { let java_arguments = (self.maxX - self.minX,); self.setWidth(java_arguments.0) };
         { let java_arguments = (self.maxY - self.minY,); self.setHeight(java_arguments.0) };
         let mut max: i32 = self.getWidth();
@@ -106,8 +106,8 @@ impl VectorCenterGenerator {
         }
         let mut middle: i32 = max / 2;
         let mut commonLabels: Option<Rc<RefCell<CommonLabels>>> = CommonLabels::getInstance();
-        let mut s: String = jcall!(StringMaker::new()).append({ let java_field = jcall!(commonLabels).WIDTH_LABEL.clone(); java_field }.clone()).appendint(self.getWidth()).append({ let java_field = jcall!(commonLabels).HEIGHT_LABEL.clone(); java_field }.clone()).appendint(self.getHeight()).append(String::from(" max: ")).appendint(max.clone()).append(String::from(" middle: ")).appendint(middle.clone()).toString();
-        jcall!(self.logUtil).putF(s.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).GET_INSTANCE.clone(); java_field }.clone());
+        let mut s: String = jcall!(StringMaker::new()).append(({ let java_field = jcall!(commonLabels).WIDTH_LABEL.clone(); java_field }).clone()).appendint(self.getWidth()).append(({ let java_field = jcall!(commonLabels).HEIGHT_LABEL.clone(); java_field }).clone()).appendint(self.getHeight()).append(String::from(" max: ")).appendint(max.clone()).append(String::from(" middle: ")).appendint(middle.clone()).toString();
+        jcall!(self.logUtil).putF(s.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).GET_INSTANCE.clone(); java_field }).clone());
         let mut currentMiddleX: i32 = self.minX + self.getWidth() / 2;
         let mut currentMiddleY: i32 = self.minY + self.getHeight() / 2;
         self.dx = middle - currentMiddleX;
@@ -118,7 +118,7 @@ impl VectorCenterGenerator {
     // throws Exception
     pub fn transform(&mut self, mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>) {
         self.calculate(hashMap.clone());
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from(" dx: ")).appendint(self.dx.clone()).append(String::from(" dy: ")).appendint(self.dy.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).GET_INSTANCE.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from(" dx: ")).appendint(self.dx.clone()).append(String::from(" dy: ")).appendint(self.dy.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).GET_INSTANCE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         let mut graphicItemArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(jcall!(hashMap).keySet()).toArray();
         let mut size: i32 = (graphicItemArray.len() as i32).clone();
         for index in (0..size) {
@@ -155,7 +155,7 @@ impl VectorCenterGenerator {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).GET_INSTANCE.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).GET_INSTANCE.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             panic!("{:?}", e);
             }
         }

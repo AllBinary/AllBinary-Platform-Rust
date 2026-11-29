@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.canvas
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -60,7 +60,7 @@ impl FullScreenUtil {
 
     // throws Exception
     pub fn initOnRun(&mut self, mut fullScreenInterface: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>>, mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>) {
-        jcall!(((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn>>> { panic!("ClassCastException: a Rust dyn Canvas cannot be cast to RunnableCanvas") })())).waitOnNotify(0);
+        jcall!(((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn>>> { panic!("ClassCastException: a Rust dyn Canvas cannot be cast to RunnableCanvas") })())).as_RunnableCanvas_mut().waitOnNotify(0_i64.clone());
         if commandListener.is_some() {
             self.init(fullScreenInterface.clone());
         }
@@ -70,7 +70,7 @@ impl FullScreenUtil {
     pub fn init(&mut self, mut fullScreenInterface: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>>) {
         let mut mainFeatureFactory: Option<Rc<RefCell<MainFeatureFactory>>> = MainFeatureFactory::getInstance();
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
-        if jcall!(features).isFeature({ let java_field = jcall!(mainFeatureFactory).FULL_SCREEN.clone(); java_field }.clone()) {
+        if jcall!(features).isFeature(({ let java_field = jcall!(mainFeatureFactory).FULL_SCREEN.clone(); java_field }).clone()) {
             jcall!(fullScreenInterface).setFullScreenMode(true);
         } else {
             jcall!(fullScreenInterface).setFullScreenMode(false);
@@ -81,7 +81,7 @@ impl FullScreenUtil {
     pub fn isScreenChange(&mut self, mut isFullScreen: bool) -> bool {
         let mut mainFeatureFactory: Option<Rc<RefCell<MainFeatureFactory>>> = MainFeatureFactory::getInstance();
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
-        if jcall!(features).isFeature({ let java_field = jcall!(mainFeatureFactory).FULL_SCREEN.clone(); java_field }.clone()) != isFullScreen {
+        if jcall!(features).isFeature(({ let java_field = jcall!(mainFeatureFactory).FULL_SCREEN.clone(); java_field }).clone()) != isFullScreen {
             return true;
         }
         return false;

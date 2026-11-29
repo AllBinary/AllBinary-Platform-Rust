@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.android.input.motion
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -54,7 +54,7 @@ impl AnalogControllerHelper {
             downTimeElapsedHelper: None,
             upTimeElapsedHelper: None,
         };
-        this.SCALE_VALUE = { let java_field = jcall!(AnalogControllerConfigurationFactory::AnalogControllerConfigurationFactory::getInstance()).SCALE_VALUE.clone(); java_field }.clone();
+        this.SCALE_VALUE = ({ let java_field = jcall!(AnalogControllerConfigurationFactory::AnalogControllerConfigurationFactory::getInstance()).SCALE_VALUE.clone(); java_field }).clone();
         this.rightTimeElapsedHelper = TimeDelayHelper::new(0).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>);
         this.leftTimeElapsedHelper = TimeDelayHelper::new(0).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>);
         this.downTimeElapsedHelper = TimeDelayHelper::new(0).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>);

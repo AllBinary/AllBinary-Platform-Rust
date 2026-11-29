@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.ai
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -53,7 +53,7 @@ impl LurchRotationAI {
             rotationAnimationInterface: None,
         };
         // super(...) is in the struct literal above
-        let mut rotationAnimationInterfaceCompositeInterface: Option<Rc<RefCell<dyn RotationAnimationInterfaceCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn RotationAnimationInterfaceCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to RotationAnimationInterfaceCompositeInterface") })();
+        let mut rotationAnimationInterfaceCompositeInterface: Option<Rc<RefCell<dyn RotationAnimationInterfaceCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to RotationAnimationInterfaceCompositeInterface");
         this.rotationAnimationInterface = { let java_value = (jcall!(rotationAnimationInterfaceCompositeInterface).getRotationAnimationInterface()).clone(); java_value }.map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>);
         this.update();
         this
@@ -72,15 +72,15 @@ impl LurchRotationAI {
 
     pub fn update(&mut self) {
         if self.currentRelativeAngle == 0 {
-            let mut rotationAnimationInterface: Option<Rc<RefCell<dyn RotationAnimationInterface>>> = (|| -> Option<Rc<RefCell<dyn RotationAnimationInterface>>> { panic!("ClassCastException: a Rust dyn IndexedAnimation cannot be cast to RotationAnimationInterface") })();
+            let mut rotationAnimationInterface: Option<Rc<RefCell<dyn RotationAnimationInterface>>> = panic!("ClassCastException: a Rust dyn IndexedAnimation cannot be cast to RotationAnimationInterface");
             let mut angleIncrementInfo: Option<Rc<RefCell<AngleIncrementInfo>>> = jcall!(jcall!(rotationAnimationInterface).getAngleInfoP()).getAngleIncrementInfo();
-            let mut rotationAnimationInterfaceCompositeInterface: Option<Rc<RefCell<dyn RotationAnimationInterfaceCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn RotationAnimationInterfaceCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to RotationAnimationInterfaceCompositeInterface") })();
-            jcall!(rotationAnimationInterfaceCompositeInterface).setFrame((({ let java_field = jcall!(angleIncrementInfo).RIGHT_FRAME.clone(); java_field }).unwrap() as i32));
+            let mut rotationAnimationInterfaceCompositeInterface: Option<Rc<RefCell<dyn RotationAnimationInterfaceCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to RotationAnimationInterfaceCompositeInterface");
+            jcall!(rotationAnimationInterfaceCompositeInterface).setFrame(((({ let java_field = jcall!(angleIncrementInfo).RIGHT_FRAME.clone(); java_field })).unwrap() as i32));
         } else if self.currentRelativeAngle == 180 {
-            let mut rotationAnimationInterface: Option<Rc<RefCell<dyn RotationAnimationInterface>>> = (|| -> Option<Rc<RefCell<dyn RotationAnimationInterface>>> { panic!("ClassCastException: a Rust dyn IndexedAnimation cannot be cast to RotationAnimationInterface") })();
+            let mut rotationAnimationInterface: Option<Rc<RefCell<dyn RotationAnimationInterface>>> = panic!("ClassCastException: a Rust dyn IndexedAnimation cannot be cast to RotationAnimationInterface");
             let mut angleIncrementInfo: Option<Rc<RefCell<AngleIncrementInfo>>> = jcall!(jcall!(rotationAnimationInterface).getAngleInfoP()).getAngleIncrementInfo();
-            let mut rotationAnimationInterfaceCompositeInterface: Option<Rc<RefCell<dyn RotationAnimationInterfaceCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn RotationAnimationInterfaceCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to RotationAnimationInterfaceCompositeInterface") })();
-            jcall!(rotationAnimationInterfaceCompositeInterface).setFrame((({ let java_field = jcall!(angleIncrementInfo).LEFT_FRAME.clone(); java_field }).unwrap() as i32));
+            let mut rotationAnimationInterfaceCompositeInterface: Option<Rc<RefCell<dyn RotationAnimationInterfaceCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to RotationAnimationInterfaceCompositeInterface");
+            jcall!(rotationAnimationInterfaceCompositeInterface).setFrame(((({ let java_field = jcall!(angleIncrementInfo).LEFT_FRAME.clone(); java_field })).unwrap() as i32));
         }
     }
 }

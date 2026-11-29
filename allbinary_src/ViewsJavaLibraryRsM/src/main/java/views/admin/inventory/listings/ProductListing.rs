@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package views.admin.inventory.listings
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -53,6 +53,8 @@ use crate::org::allbinary::string::CommonSeps::CommonSeps;
 use crate::org::allbinary::util::BasicArrayList::BasicArrayList;
 use crate::views::generic::inventory::InventoryColumnUtil::InventoryColumnUtil;
 use crate::views::generic::inventory::InventorySearchUtil::InventorySearchUtil;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::ProductListingInterface::ProductListingInterface;
 
@@ -116,12 +118,12 @@ impl ProductListing {
     // throws Exception
     pub fn getHashSet(&mut self, mut storeFront: Option<Rc<RefCell<dyn StoreFrontInterface>>>) -> Option<Rc<RefCell<HashSet>>> {
         let mut inventoryColumnUtil: Option<Rc<RefCell<InventoryColumnUtil>>> = InventoryColumnUtil::getInstance();
-        let mut keywords: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(inventoryColumnUtil).getColumnWhereLike(self.inventory.clone(), jcall!(storeFront).getCategoryPath(), { let java_field = jcall!(self.basicItemData).KEYWORDS.clone(); java_field }.clone());
+        let mut keywords: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(inventoryColumnUtil).getColumnWhereLike(self.inventory.clone(), jcall!(storeFront).getCategoryPath(), ({ let java_field = jcall!(self.basicItemData).KEYWORDS.clone(); java_field }).clone());
         let mut subStoreVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(storeFront).getSubStores();
         let mut size: i32 = jcall!(subStoreVector).size();
         for index in (0..size) {
             let mut subStore: String = { let java_object = (jcall!(subStoreVector).get(index.clone())).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
-            let mut substoreKeywords: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(inventoryColumnUtil).getColumnWhereLike(self.inventory.clone(), format!("{}{}", { let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }, subStore), { let java_field = jcall!(self.basicItemData).CATEGORY.clone(); java_field }.clone());
+            let mut substoreKeywords: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(inventoryColumnUtil).getColumnWhereLike(self.inventory.clone(), format!("{}{}", ({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }), subStore), ({ let java_field = jcall!(self.basicItemData).CATEGORY.clone(); java_field }).clone());
             jcall!(keywords).addAllList(substoreKeywords.clone());
         }
         let mut uniqueTokens: Option<Rc<RefCell<UniqueTokens>>> = UniqueTokens::new();
@@ -132,7 +134,7 @@ impl ProductListing {
 
     // throws Exception
     pub fn savePage(&mut self, mut file: String, mut data: String) {
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).STATICPAGEGENERATIONLOGGING.clone(); java_field }.clone()) {
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).STATICPAGEGENERATIONLOGGING.clone(); java_field }).clone())) {
             jcall!(self.logUtil).putF(format!("{}{}", String::from("Creating File: "), file), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("generateAll()"));
         }
         let mut newFile: Option<Rc<RefCell<AbFile>>> = AbFile::createAbFile(file.clone());
@@ -145,7 +147,7 @@ impl ProductListing {
             jcall!(idOutData).writeBytes(data.clone());
             jcall!(idOutData).flush();
             jcall!(StreamUtil::getInstance()).close(idOutData.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::io::Closeable::Closeable>>));
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).STATICPAGEGENERATIONLOGGING.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).STATICPAGEGENERATIONLOGGING.clone(); java_field }).clone())) {
                 { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Wrote Total Bytes: "), jcall!(newFile).length()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("generateAll()"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             }
         } else {
@@ -158,11 +160,11 @@ impl ProductListing {
     pub fn create(&mut self, mut keywordData: String, mut keywordFilenameHashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>, mut vector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut staticPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>>) {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = SpecialCharacterUtil::getHashMap();
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone()), crate::java_into_object({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone()), crate::java_into_object(({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()));
         let mut pageName: String = jcall!(Replace::new1(hashMap.clone())).all(keywordData.clone());
         let mut searchParams: Option<Rc<RefCell<SearchParams>>> = jcall!(self.searchRequest).getParams();
-        jcall!(searchParams).add({ let java_field = jcall!(self.basicItemData).KEYWORDS.clone(); java_field }.clone(), keywordData.clone());
-        jcall!(searchParams).setStartPage({ let java_field = jcall!(CommonPhoneStrings::getInstance()).ZERO.clone(); java_field }.clone());
+        jcall!(searchParams).add(({ let java_field = jcall!(self.basicItemData).KEYWORDS.clone(); java_field }).clone(), keywordData.clone());
+        jcall!(searchParams).setStartPage(({ let java_field = jcall!(CommonPhoneStrings::getInstance()).ZERO.clone(); java_field }).clone());
         jcall!(self.searchRequest).setParams(searchParams.clone());
         jcall!(self.searchRequest).setFileBaseName(pageName.clone());
         let mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>> = ServiceClientInformationInterfaceFactory::getInstance();
@@ -172,10 +174,10 @@ impl ProductListing {
             if productListingPages[(index) as usize].is_empty() {
                 break;
             }
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).STATICPAGEGENERATIONLOGGING.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).STATICPAGEGENERATIONLOGGING.clone(); java_field }).clone())) {
                 jcall!(self.logUtil).putF(format!("{}{}", String::from("Saving Listing: "), index), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("generateAll()"));
             }
-            let mut indexStr: String = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+            let mut indexStr: String = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
             if index > 0 {
                 indexStr = { let java_value = ((Some((index.clone()) as i32)).expect("NullPointerException").to_string()).clone(); java_value };
             }
@@ -184,11 +186,11 @@ impl ProductListing {
             jcall!(stringBuffer).append(jcall!(staticPath).toString());
             jcall!(stringBuffer).append(pageName.clone());
             jcall!(stringBuffer).append(indexStr.clone());
-            jcall!(stringBuffer).append({ let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }.clone());
-            jcall!(stringBuffer).append({ let java_field = jcall!(InputOutputTypeData::getInstance()).DEFAULT.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }).clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(InputOutputTypeData::getInstance()).DEFAULT.clone(); java_field }).clone());
             let mut file: String = jcall!(stringBuffer).toString();
             if !jcall!(self.directory).create(staticPath.clone()) {
-                panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", String::from("Could Not Create Directory: "), staticPath))));
+                panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", String::from("Could Not Create Directory: "), { match (staticPath).clone() { Some(java_reference) => format!("{:p}", Rc::as_ptr(&java_reference)), None => String::from("null") } }))));
             }
             self.savePage(file.clone(), productListingPages[(index) as usize].clone());
         }
@@ -196,7 +198,7 @@ impl ProductListing {
     
 
     pub fn addStaticPageInfoToDatabase(&mut self, mut storeFront: Option<Rc<RefCell<dyn StoreFrontInterface>>>, mut keywordFilenameHashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>) {
-        let mut keywordHashSet: Option<Rc<RefCell<dyn Set>>> = jcall!(keywordFilenameHashMap).keySet();
+        let mut keywordHashSet: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(keywordFilenameHashMap).keySet();
         let mut keywordArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(keywordHashSet).toArray();
         let mut size: i32 = (keywordArray.len() as i32).clone();
         for index in (0..size) {
@@ -218,11 +220,11 @@ impl ProductListing {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             jcall!(stringBuffer).append(URLGLOBALS::getWebappPath());
             jcall!(stringBuffer).append(jcall!(storeFront).getName());
-            jcall!(stringBuffer).append({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone());
             jcall!(stringBuffer).append(jcall!(storeFront).getStaticPath());
-            let mut staticPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(jcall!(stringBuffer).toString(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).STATICPAGEGENERATIONLOGGING.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).putF(format!("{}{}", String::from("Store Static Pages Path: "), staticPath), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("generateAll()"));
+            let mut staticPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(jcall!(stringBuffer).toString(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).STATICPAGEGENERATIONLOGGING.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).putF(format!("{}{}", String::from("Store Static Pages Path: "), { match (staticPath).clone() { Some(java_reference) => format!("{:p}", Rc::as_ptr(&java_reference)), None => String::from("null") } }), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("generateAll()"));
             }
             let mut keywordHashSet: Option<Rc<RefCell<HashSet>>> = self.getHashSet(storeFront.clone());
             let mut keywordArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(keywordHashSet).toArray();

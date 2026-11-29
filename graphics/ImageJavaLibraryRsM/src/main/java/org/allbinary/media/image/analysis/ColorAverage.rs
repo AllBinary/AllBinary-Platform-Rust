@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.image.analysis
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -43,9 +43,9 @@ impl ColorAverage {
             avgGreen: 0.0_f32,
             avgBlue: 0.0_f32,
         };
-        this.setAvgRed(0);
-        this.setAvgGreen(0);
-        this.setAvgBlue(0);
+        this.setAvgRed(0.0_f32.clone());
+        this.setAvgGreen(0.0_f32.clone());
+        this.setAvgBlue(0.0_f32.clone());
         this
     }
 
@@ -58,13 +58,13 @@ impl ColorAverage {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(String::from("getAvgRed(): "));
         jcall!(stringBuffer).appendfloat(self.getAvgRed());
-        jcall!(stringBuffer).append({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(String::from("getAvgRed(): "));
         jcall!(stringBuffer).appendfloat(self.getAvgRed());
-        jcall!(stringBuffer).append({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(String::from("getAvgGreen(): "));
         jcall!(stringBuffer).appendfloat(self.getAvgGreen());
-        jcall!(stringBuffer).append({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }).clone());
         return jcall!(stringBuffer).toString();
     }
     

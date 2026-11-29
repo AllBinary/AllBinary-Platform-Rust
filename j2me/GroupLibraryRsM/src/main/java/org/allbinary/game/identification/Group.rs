@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.identification
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -49,8 +49,8 @@ impl Group {
             teamId: 0,
             string: String::new(),
         };
-        this.name = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
-        this.string = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        this.name = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
+        this.string = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         this.teamId = teamId.clone();
         this.setName(teamName.clone());
         this
@@ -70,9 +70,9 @@ impl Group {
         self.name = name.clone();
         let mut groupCommonFactory: Option<Rc<RefCell<GroupCommonFactory>>> = GroupCommonFactory::getInstance();
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        jcall!(stringBuffer).append({ let java_field = jcall!(groupCommonFactory).GROUP_NAME_LABEL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(groupCommonFactory).GROUP_NAME_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).append(self.name.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(groupCommonFactory).ID_LABEL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(groupCommonFactory).ID_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).appendshort(self.teamId.clone());
         self.string = { let java_value = (jcall!(stringBuffer).toString()).clone(); java_value };
     }

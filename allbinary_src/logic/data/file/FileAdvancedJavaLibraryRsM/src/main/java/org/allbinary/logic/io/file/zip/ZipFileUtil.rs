@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.io.file.zip
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -97,7 +97,7 @@ impl ZipFileUtil {
                     jcall!(stringBuffer).append(jcall!(file).getPath());
                     { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("create()"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                     match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                        fileInputStream = AbFileInputStream::new(file.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::AbFileInputStream::AbFileInputStreamDyn>>);
+                        fileInputStream = { let java_value = (AbFileInputStream::createFromAbFile(file.clone())).clone(); java_value };
                         jcall!(outputStream).putNextEntry(ZipEntry::new(jcall!(file).getPath()));
                         jcall!(streamUtil).get(fileInputStream.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>), outputStream.clone(), byteArray.clone());
                         jcall!(outputStream).closeEntry();
@@ -119,7 +119,7 @@ impl ZipFileUtil {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("create"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("create"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -130,7 +130,7 @@ impl ZipFileUtil {
         let mut buffer: Vec<i8> = vec![0; (16384) as usize];
         let mut inputStream: Option<Rc<RefCell<ZipInputStream>>> = None;
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            inputStream = ZipInputStream::new(AbFileInputStream::new(zipFile.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::AbFileInputStream::AbFileInputStreamDyn>>));
+            inputStream = { let java_value = (ZipInputStream::new(AbFileInputStream::createFromAbFile(zipFile.clone()))).clone(); java_value };
             let mut zipEntry: Option<Rc<RefCell<ZipEntry>>> = None;
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             let mut fileUtil: Option<Rc<RefCell<FileUtil>>> = FileUtil::getInstance();

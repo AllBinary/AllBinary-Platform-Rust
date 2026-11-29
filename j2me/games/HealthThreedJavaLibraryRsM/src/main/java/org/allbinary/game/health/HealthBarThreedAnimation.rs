@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.health
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -67,7 +67,7 @@ impl HealthBarThreedAnimation {
         this.basicColorFactory = BasicColorFactory::getInstance();
         this.object3dProcessor = jcall!(Object3dProcessorUtil::getInstance()).getInstanceObject3dProcessor();
         // super(...) is in the struct literal above
-        this.basicColor = { let java_value = ({ let java_field = jcall!(this.basicColorFactory).GREEN.clone(); java_field }).clone(); java_value }.clone();
+        this.basicColor = { let java_value = (({ let java_field = jcall!(this.basicColorFactory).GREEN.clone(); java_field })).clone(); java_value }.clone();
         this.colorP = { let java_value = (jcall!(this.basicColor).intValue()).clone(); java_value };
         this.rectangle = Rectangle::new(0, 0, 1, 1, this.basicColor.clone());
         jcall!(this.rectangle).setDoubleSidedEnabled(true);
@@ -122,7 +122,7 @@ impl HealthBarThreedAnimation {
     
 
     pub fn paintThreedXYZ(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32, mut z: i32) {
-        let mut openGLESGraphics: Option<Rc<RefCell<dyn crate::org::allbinary::device::OpenGLESGraphics::OpenGLESGraphicsDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::device::OpenGLESGraphics::OpenGLESGraphicsDyn>>> { panic!("ClassCastException: a Rust dyn Graphics cannot be cast to OpenGLESGraphics") })();
+        let mut openGLESGraphics: Option<Rc<RefCell<dyn crate::org::allbinary::device::OpenGLESGraphics::OpenGLESGraphicsDyn>>> = panic!("ClassCastException: a Rust dyn Graphics cannot be cast to OpenGLESGraphics");
         let mut gl: Option<Rc<RefCell<dyn GL10>>> = jcall!(openGLESGraphics).getGl10();
         let mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>> = jcall!(self.allbinaryLayer).getViewPosition();
         let mut positionNumber3d: Option<Rc<RefCell<Number3d>>> = jcall!(self.rectangle).getPosition();

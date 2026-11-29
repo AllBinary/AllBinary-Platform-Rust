@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -85,7 +85,7 @@ impl ImageScaleUtil {
         let mut scaleY: f32 = scaleNominatorY / scaleDenominatorY;
         let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = None;
         if cached {
-            image = { let java_value = (jcall!(imageCache).get({ let java_argument = std::any::type_name_of_val(&self).to_string(); java_argument }, (((((width) as f32) * scaleX)) as i32), (((((height) as f32) * scaleY)) as i32))).clone(); java_value };
+            image = { let java_value = (jcall!(imageCache).get({ let java_argument = { let java_type: &str = &std::any::type_name::<Self>(); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }; java_argument }, (((((width) as f32) * scaleX)) as i32), (((((height) as f32) * scaleY)) as i32))).clone(); java_value };
         } else {
             image = { let java_value = (jcall!(imageCache).get(String::from("createImage"), (((((width) as f32) * scaleX)) as i32), (((((height) as f32) * scaleY)) as i32))).clone(); java_value };
         }
@@ -109,7 +109,7 @@ impl ImageScaleUtil {
         let mut at: Option<Rc<RefCell<AffineTransform>>> = AffineTransform::getScaleInstance(scaleX.clone(), scaleY.clone());
         let mut g: Option<Rc<RefCell<Graphics2D>>> = jcall!(newBufferedImage).createGraphics();
         if clear {
-            jcall!(g).setBackground({ let java_field = jcall!(self.imageJ2SEUtil).TRANSPARENT_COLOR.clone(); java_field }.clone());
+            jcall!(g).setBackground(({ let java_field = jcall!(self.imageJ2SEUtil).TRANSPARENT_COLOR.clone(); java_field }).clone());
             jcall!(g).clearRect(0, 0, jcall!(newBufferedImage).getWidth(), jcall!(newBufferedImage).getHeight());
         }
         jcall!(g).drawRenderedImage(bufferedImage.clone(), at.clone());

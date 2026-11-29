@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.collision.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -62,7 +62,7 @@ impl AllBinaryCollisionManager {
     pub fn process(&mut self, mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>>, mut collidableInterfaceCompositeInterface: Option<Rc<RefCell<dyn CollidableInterfaceCompositeInterface>>>, mut startIndex: i32) {
         let mut size: i32 = jcall!(layerManager).getSize();
         for index in (startIndex + 1..size) {
-            let mut collidableInterfaceCompositeInterface2: Option<Rc<RefCell<dyn CollidableInterfaceCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn CollidableInterfaceCompositeInterface>>> { panic!("ClassCastException: a Rust dyn Layer cannot be cast to CollidableInterfaceCompositeInterface") })();
+            let mut collidableInterfaceCompositeInterface2: Option<Rc<RefCell<dyn CollidableInterfaceCompositeInterface>>> = panic!("ClassCastException: a Rust dyn Layer cannot be cast to CollidableInterfaceCompositeInterface");
             self.collide(layerManager.clone(), collidableInterfaceCompositeInterface.clone(), collidableInterfaceCompositeInterface2.clone());
         }
     }
@@ -72,10 +72,10 @@ impl AllBinaryCollisionManager {
     pub fn collide(&mut self, mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>>, mut collidableInterfaceCompositeInterface: Option<Rc<RefCell<dyn CollidableInterfaceCompositeInterface>>>, mut collidableInterfaceCompositeInterface2: Option<Rc<RefCell<dyn CollidableInterfaceCompositeInterface>>>) {
         let mut collidableBase2: Option<Rc<RefCell<dyn crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn>>> = jcall!(collidableInterfaceCompositeInterface2).getCollidableInferface();
         let mut collidableBase: Option<Rc<RefCell<dyn crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn>>> = jcall!(collidableInterfaceCompositeInterface).getCollidableInferface();
-        if jcall!(collidableBase2).isCollidable((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>> { panic!("ClassCastException: a Rust dyn CollidableInterfaceCompositeInterface cannot be cast to CollidableCompositeLayer") })()) {
-            if jcall!(collidableBase).isCollisionInterface((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>> { panic!("ClassCastException: a Rust dyn CollidableInterfaceCompositeInterface cannot be cast to CollidableCompositeLayer") })(), collidableInterfaceCompositeInterface2.clone()) {
-                jcall!(collidableBase).collideInterface((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>> { panic!("ClassCastException: a Rust dyn CollidableInterfaceCompositeInterface cannot be cast to CollidableCompositeLayer") })(), collidableInterfaceCompositeInterface2.clone());
-                jcall!(collidableBase2).collideInterface((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>> { panic!("ClassCastException: a Rust dyn CollidableInterfaceCompositeInterface cannot be cast to CollidableCompositeLayer") })(), collidableInterfaceCompositeInterface.clone());
+        if jcall!(collidableBase2).isCollidable((|| -> _ { panic!("ClassCastException: a Rust dyn CollidableInterfaceCompositeInterface cannot be cast to CollidableCompositeLayer") })()) {
+            if jcall!(collidableBase).isCollisionInterface((|| -> _ { panic!("ClassCastException: a Rust dyn CollidableInterfaceCompositeInterface cannot be cast to CollidableCompositeLayer") })(), collidableInterfaceCompositeInterface2.clone()) {
+                jcall!(collidableBase).collideInterface((|| -> _ { panic!("ClassCastException: a Rust dyn CollidableInterfaceCompositeInterface cannot be cast to CollidableCompositeLayer") })(), collidableInterfaceCompositeInterface2.clone());
+                jcall!(collidableBase2).collideInterface((|| -> _ { panic!("ClassCastException: a Rust dyn CollidableInterfaceCompositeInterface cannot be cast to CollidableCompositeLayer") })(), collidableInterfaceCompositeInterface.clone());
             }
         }
     }

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.http.file.upload
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -23,6 +23,8 @@ use crate::org::allbinary::logic::string::StringMaker::StringMaker;
 use crate::org::allbinary::string::CommonSeps::CommonSeps;
 use crate::org::apache::commons::fileupload::FileItem::FileItem;
 use crate::org::apache::commons::fileupload::FileItemStream::FileItemStream;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 
 // Borrows the object of a Java reference
@@ -69,7 +71,7 @@ impl HttpFileUploadUtil {
             if (anyType).is_some() /* instanceof FileItem */ {
                 return true;
             } else {
-                panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", String::from("Object Not Instance Of FileItem but is: "), ClassUtil::viewAll(anyType.clone(), { let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }.clone())))));
+                panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", String::from("Object Not Instance Of FileItem but is: "), ClassUtil::viewAll(crate::java_into_object(anyType.clone()), ({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }).clone())))));
             }
         }
         return false;
@@ -82,19 +84,19 @@ impl HttpFileUploadUtil {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         let mut commonSeps: Option<Rc<RefCell<CommonSeps>>> = CommonSeps::getInstance();
         jcall!(stringBuffer).append(String::from("FileItem Log:"));
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(String::from("Content Type:"));
         jcall!(stringBuffer).append(jcall!(fileItem).getContentType());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(String::from("Field Name:"));
         jcall!(stringBuffer).append(jcall!(fileItem).getFieldName());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(String::from("Name:"));
         jcall!(stringBuffer).append(jcall!(fileItem).getName());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(String::from("Size:"));
         jcall!(stringBuffer).append(String::from(" Not Calculated Yet"));
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).HTTP.clone(); java_field }.clone()) {
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).HTTP.clone(); java_field }).clone())) {
             jcall!(logUtil).putF({ let java_argument = jcall!(stringBuffer).toString(); java_argument }, crate::java_into_object(Self::getInstance()), String::from("log()"));
         }
     }
@@ -106,19 +108,19 @@ impl HttpFileUploadUtil {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         let mut commonSeps: Option<Rc<RefCell<CommonSeps>>> = CommonSeps::getInstance();
         jcall!(stringBuffer).append(String::from("FileItem Log:"));
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(String::from("Content Type:"));
         jcall!(stringBuffer).append(jcall!(fileItem).getContentType());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(String::from("Field Name:"));
         jcall!(stringBuffer).append(jcall!(fileItem).getFieldName());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(String::from("Name:"));
         jcall!(stringBuffer).append(jcall!(fileItem).getName());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(String::from("Size:"));
         jcall!(stringBuffer).appendlong(((jcall!(fileItem).getSize()) as i64));
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).HTTPREQUEST.clone(); java_field }.clone()) {
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).HTTPREQUEST.clone(); java_field }).clone())) {
             jcall!(logUtil).putF({ let java_argument = jcall!(stringBuffer).toString(); java_argument }, crate::java_into_object(Self::getInstance()), String::from("log()"));
         }
     }

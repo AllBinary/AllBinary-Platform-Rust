@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.backup
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -83,7 +83,7 @@ impl BlisketBackupFactory {
 
     // throws Exception
     pub fn getFileBasicArrayList(&mut self, mut pathString: String) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
-        let mut path: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(pathString.clone(), { let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+        let mut path: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(pathString.clone(), ({ let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
         let mut file: Option<Rc<RefCell<AbFile>>> = AbFile::createAbFileFromAbPath(path.clone());
         return jcall!(self.directory).search2_AbFile_boolean(file.clone(), true);
     }
@@ -91,12 +91,12 @@ impl BlisketBackupFactory {
 
     pub fn backup(&mut self) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("backup()"));
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("backup()"));
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             jcall!(stringBuffer).append(URLGLOBALS::getWebappPath());
-            jcall!(stringBuffer).append({ let java_field = jcall!(PATH_GLOBALS::getInstance()).BACKUP_PATH.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(PATH_GLOBALS::getInstance()).BACKUP_PATH.clone(); java_field }).clone());
             let mut backupPath: String = jcall!(stringBuffer).toString();
-            let mut path: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(backupPath.clone(), { let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+            let mut path: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(backupPath.clone(), ({ let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
             let mut fileBasicArrayList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = self.getFileBasicArrayList(backupPath.clone());
             { let java_arguments = (fileBasicArrayList.clone(), format!("{}{}", jcall!(path).toFileSystemString(), String::from("backup.zip")),); self.backup2(java_arguments.0, java_arguments.1) };
         })) {
@@ -104,7 +104,7 @@ impl BlisketBackupFactory {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("backup()"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("backup()"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -112,12 +112,12 @@ impl BlisketBackupFactory {
 
     pub fn backupViews(&mut self) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("backupViews()"));
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("backupViews()"));
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             jcall!(stringBuffer).append(URLGLOBALS::getWebappPath());
-            jcall!(stringBuffer).append({ let java_field = jcall!(PATH_GLOBALS::getInstance()).BACKUP_PATH.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(PATH_GLOBALS::getInstance()).BACKUP_PATH.clone(); java_field }).clone());
             let mut backupPath: String = jcall!(stringBuffer).toString();
-            let mut path: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(backupPath.clone(), { let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+            let mut path: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(backupPath.clone(), ({ let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
             let mut fileBasicArrayList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
             let mut storeFrontsEntity: Option<Rc<RefCell<StoreFrontsEntity>>> = jcall!(StoreFrontsEntityFactory::getInstance()).getStoreFrontsEntityInstance();
             let mut storeFrontNamesBasicArrayList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(storeFrontsEntity).getStoreFrontNames();
@@ -128,7 +128,7 @@ impl BlisketBackupFactory {
                 nextStore = { let java_value = ({ let java_object = (jcall!(storeFrontNamesBasicArrayList).get(index.clone())).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
                 jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
                 jcall!(stringBuffer).append(URLGLOBALS::getWebappPath());
-                jcall!(stringBuffer).append({ let java_field = jcall!(PATH_GLOBALS::getInstance()).VIEWS_PATH.clone(); java_field }.clone());
+                jcall!(stringBuffer).append(({ let java_field = jcall!(PATH_GLOBALS::getInstance()).VIEWS_PATH.clone(); java_field }).clone());
                 jcall!(stringBuffer).append(nextStore.clone());
                 viewsPath = { let java_value = (jcall!(stringBuffer).toString()).clone(); java_value };
                 jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
@@ -145,7 +145,7 @@ impl BlisketBackupFactory {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("backupViews()"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("backupViews()"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -153,12 +153,12 @@ impl BlisketBackupFactory {
 
     pub fn backupResources(&mut self) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("backupResources()"));
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("backupResources()"));
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             jcall!(stringBuffer).append(URLGLOBALS::getWebappPath());
-            jcall!(stringBuffer).append({ let java_field = jcall!(PATH_GLOBALS::getInstance()).BACKUP_PATH.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(PATH_GLOBALS::getInstance()).BACKUP_PATH.clone(); java_field }).clone());
             let mut backupPath: String = jcall!(stringBuffer).toString();
-            let mut path: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(backupPath.clone(), { let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+            let mut path: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(backupPath.clone(), ({ let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
             let mut fileBasicArrayList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
             let mut storeFrontsEntity: Option<Rc<RefCell<StoreFrontsEntity>>> = jcall!(StoreFrontsEntityFactory::getInstance()).getStoreFrontsEntityInstance();
             let mut storeFrontNamesBasicArrayList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(storeFrontsEntity).getStoreFrontNames();
@@ -188,7 +188,7 @@ impl BlisketBackupFactory {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("backupResources()"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("backupResources()"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -196,12 +196,12 @@ impl BlisketBackupFactory {
 
     pub fn backupJsps(&mut self) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("backupJsps()"));
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("backupJsps()"));
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             jcall!(stringBuffer).append(URLGLOBALS::getWebappPath());
-            jcall!(stringBuffer).append({ let java_field = jcall!(PATH_GLOBALS::getInstance()).BACKUP_PATH.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(PATH_GLOBALS::getInstance()).BACKUP_PATH.clone(); java_field }).clone());
             let mut backupPath: String = jcall!(stringBuffer).toString();
-            let mut path: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(backupPath.clone(), { let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+            let mut path: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(backupPath.clone(), ({ let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
             let mut fileBasicArrayList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
             let mut storeFrontsEntity: Option<Rc<RefCell<StoreFrontsEntity>>> = jcall!(StoreFrontsEntityFactory::getInstance()).getStoreFrontsEntityInstance();
             let mut storeFrontNamesBasicArrayList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(storeFrontsEntity).getStoreFrontNames();
@@ -221,7 +221,7 @@ impl BlisketBackupFactory {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("backupJsps()"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("backupJsps()"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -244,7 +244,7 @@ impl BlisketBackupFactory {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("backup()"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("backup()"), crate::java_into_object(e.clone()));
             }
         }
     }

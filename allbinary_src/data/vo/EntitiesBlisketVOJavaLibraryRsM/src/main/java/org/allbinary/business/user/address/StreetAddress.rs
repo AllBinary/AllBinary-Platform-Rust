@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.address
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -31,6 +31,8 @@ use crate::org::allbinary::logic::string::StringValidationUtil::StringValidation
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::org::w3c::dom::Document::Document;
 use crate::org::w3c::dom::Node::Node;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 
 // Borrows the object of a Java reference
@@ -96,17 +98,17 @@ impl StreetAddress {
         };
         this.logUtil = LogUtil::getInstance();
         this.isDefault = false;
-        let mut nameNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(StreetAddressData_NAME.with(Clone::clone).clone(), jcall!(node).getChildNodes());
+        let mut nameNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_NAME.with(Clone::clone).clone(), jcall!(node).getChildNodes());
         this.name = { let java_value = (DomNodeHelper::getTextNodeValue(nameNode.clone())).clone(); java_value };
-        let mut streetNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(StreetAddressData_STREET.with(Clone::clone).clone(), jcall!(node).getChildNodes());
+        let mut streetNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_STREET.with(Clone::clone).clone(), jcall!(node).getChildNodes());
         this.street = { let java_value = (DomNodeHelper::getTextNodeValue(streetNode.clone())).clone(); java_value };
-        let mut cityNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(StreetAddressData_CITY.with(Clone::clone).clone(), jcall!(node).getChildNodes());
+        let mut cityNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_CITY.with(Clone::clone).clone(), jcall!(node).getChildNodes());
         this.city = { let java_value = (DomNodeHelper::getTextNodeValue(cityNode.clone())).clone(); java_value };
-        let mut stateNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(StreetAddressData_STATE.with(Clone::clone).clone(), jcall!(node).getChildNodes());
+        let mut stateNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_STATE.with(Clone::clone).clone(), jcall!(node).getChildNodes());
         this.state = { let java_value = (DomNodeHelper::getTextNodeValue(stateNode.clone())).clone(); java_value };
-        let mut codeNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(StreetAddressData_CODE.with(Clone::clone).clone(), jcall!(node).getChildNodes());
+        let mut codeNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_CODE.with(Clone::clone).clone(), jcall!(node).getChildNodes());
         this.code = { let java_value = (DomNodeHelper::getTextNodeValue(codeNode.clone())).clone(); java_value };
-        let mut countryNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(StreetAddressData_COUNTRY.with(Clone::clone).clone(), jcall!(node).getChildNodes());
+        let mut countryNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_COUNTRY.with(Clone::clone).clone(), jcall!(node).getChildNodes());
         this.country = { let java_value = (DomNodeHelper::getTextNodeValue(countryNode.clone())).clone(); java_value };
         this.log();
         this
@@ -162,13 +164,13 @@ impl StreetAddress {
         };
         this.logUtil = LogUtil::getInstance();
         this.isDefault = false;
-        { let java_arguments = (jcall!(request).getParameter(StreetAddressData_ID.with(Clone::clone).clone()),); this.setId(java_arguments.0) };
-        { let java_arguments = (jcall!(request).getParameter(StreetAddressData_NAME.with(Clone::clone).clone()),); this.setName(java_arguments.0) };
-        { let java_arguments = (jcall!(request).getParameter(StreetAddressData_STREET.with(Clone::clone).clone()),); this.setStreet(java_arguments.0) };
-        { let java_arguments = (jcall!(request).getParameter(StreetAddressData_CITY.with(Clone::clone).clone()),); this.setCity(java_arguments.0) };
-        { let java_arguments = (jcall!(request).getParameter(StreetAddressData_STATE.with(Clone::clone).clone()),); this.setState(java_arguments.0) };
-        { let java_arguments = (jcall!(request).getParameter(StreetAddressData_CODE.with(Clone::clone).clone()),); this.setCode(java_arguments.0) };
-        { let java_arguments = (jcall!(request).getParameter(StreetAddressData_COUNTRY.with(Clone::clone).clone()),); this.setCountry(java_arguments.0) };
+        { let java_arguments = (jcall!(request).getParameter(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_ID.with(Clone::clone).clone()),); this.setId(java_arguments.0) };
+        { let java_arguments = (jcall!(request).getParameter(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_NAME.with(Clone::clone).clone()),); this.setName(java_arguments.0) };
+        { let java_arguments = (jcall!(request).getParameter(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_STREET.with(Clone::clone).clone()),); this.setStreet(java_arguments.0) };
+        { let java_arguments = (jcall!(request).getParameter(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_CITY.with(Clone::clone).clone()),); this.setCity(java_arguments.0) };
+        { let java_arguments = (jcall!(request).getParameter(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_STATE.with(Clone::clone).clone()),); this.setState(java_arguments.0) };
+        { let java_arguments = (jcall!(request).getParameter(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_CODE.with(Clone::clone).clone()),); this.setCode(java_arguments.0) };
+        { let java_arguments = (jcall!(request).getParameter(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_COUNTRY.with(Clone::clone).clone()),); this.setCountry(java_arguments.0) };
         this.log();
         this
     }
@@ -221,15 +223,15 @@ impl StreetAddress {
         };
         this.logUtil = LogUtil::getInstance();
         this.isDefault = false;
-        this.id = { let java_value = ({ let java_object = (jcall!(address).get(crate::java_into_object(StreetAddressData_ID.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.name = { let java_value = ({ let java_object = (jcall!(address).get(crate::java_into_object(StreetAddressData_NAME.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.street = { let java_value = ({ let java_object = (jcall!(address).get(crate::java_into_object(StreetAddressData_STREET.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.city = { let java_value = ({ let java_object = (jcall!(address).get(crate::java_into_object(StreetAddressData_CITY.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.state = { let java_value = ({ let java_object = (jcall!(address).get(crate::java_into_object(StreetAddressData_STATE.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.code = { let java_value = ({ let java_object = (jcall!(address).get(crate::java_into_object(StreetAddressData_CODE.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.country = { let java_value = ({ let java_object = (jcall!(address).get(crate::java_into_object(StreetAddressData_COUNTRY.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        let mut def: String = { let java_object = (jcall!(address).get(crate::java_into_object(StreetAddressData_DEFAULT.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
-        if true && (def.cmp(&StreetAddressData_DEFAULT.with(Clone::clone).clone()) as i32) == 0 {
+        this.id = { let java_value = ({ let java_object = (jcall!(address).get(crate::java_into_object(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_ID.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.name = { let java_value = ({ let java_object = (jcall!(address).get(crate::java_into_object(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_NAME.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.street = { let java_value = ({ let java_object = (jcall!(address).get(crate::java_into_object(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_STREET.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.city = { let java_value = ({ let java_object = (jcall!(address).get(crate::java_into_object(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_CITY.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.state = { let java_value = ({ let java_object = (jcall!(address).get(crate::java_into_object(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_STATE.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.code = { let java_value = ({ let java_object = (jcall!(address).get(crate::java_into_object(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_CODE.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.country = { let java_value = ({ let java_object = (jcall!(address).get(crate::java_into_object(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_COUNTRY.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        let mut def: String = { let java_object = (jcall!(address).get(crate::java_into_object(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_DEFAULT.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        if true && (def.cmp(&crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_DEFAULT.with(Clone::clone).clone()) as i32) == 0 {
             this.isDefault = true;
         } else {
             this.isDefault = false;
@@ -244,8 +246,8 @@ impl StreetAddress {
     
 
     pub fn log(&mut self) {
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Created Address: \n"), self.toHashMap()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("log"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
+            { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Created Address: \n"), { match (self.toHashMap()).clone() { Some(java_reference) => java_reference.borrow_mut().toString(), None => String::from("null") } }), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("log"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         }
     }
     
@@ -326,8 +328,8 @@ impl StreetAddress {
     
 
     pub fn isEmpty(&mut self) -> Option<bool> {
-        let mut EMPTY_STRING: String = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
-        if false && { let java_value = (self.getName().cmp(&EMPTY_STRING.clone()) as i32); java_value } == 0 && false && { let java_value = (self.getStreet().cmp(&EMPTY_STRING.clone()) as i32); java_value } == 0 && false && { let java_value = (self.getCity().cmp(&EMPTY_STRING.clone()) as i32); java_value } == 0 && false && { let java_value = (self.getState().cmp(&EMPTY_STRING.clone()) as i32); java_value } == 0 && false && { let java_value = (self.getCode().cmp(&EMPTY_STRING.clone()) as i32); java_value } == 0 && false && { let java_value = (self.getCountry().cmp(&EMPTY_STRING.clone()) as i32); java_value } == 0 {
+        let mut EMPTY_STRING: String = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
+        if false && ({ let java_value = (self.getName().cmp(&EMPTY_STRING.clone()) as i32); java_value }) == 0 && false && ({ let java_value = (self.getStreet().cmp(&EMPTY_STRING.clone()) as i32); java_value }) == 0 && false && ({ let java_value = (self.getCity().cmp(&EMPTY_STRING.clone()) as i32); java_value }) == 0 && false && ({ let java_value = (self.getState().cmp(&EMPTY_STRING.clone()) as i32); java_value }) == 0 && false && ({ let java_value = (self.getCode().cmp(&EMPTY_STRING.clone()) as i32); java_value }) == 0 && false && ({ let java_value = (self.getCountry().cmp(&EMPTY_STRING.clone()) as i32); java_value }) == 0 {
             return true;
         }
         return false;
@@ -335,8 +337,8 @@ impl StreetAddress {
     
 
     pub fn isValid(&mut self) -> Option<bool> {
-        let mut EMPTY_STRING: String = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
-        if false || { let java_value = (self.getName().cmp(&EMPTY_STRING.clone()) as i32); java_value } == 0 || false || { let java_value = (self.getStreet().cmp(&EMPTY_STRING.clone()) as i32); java_value } == 0 || false || { let java_value = (self.getCity().cmp(&EMPTY_STRING.clone()) as i32); java_value } == 0 || false || { let java_value = (self.getState().cmp(&EMPTY_STRING.clone()) as i32); java_value } == 0 || false || { let java_value = (self.getCode().cmp(&EMPTY_STRING.clone()) as i32); java_value } == 0 || false || { let java_value = (self.getCountry().cmp(&EMPTY_STRING.clone()) as i32); java_value } == 0 {
+        let mut EMPTY_STRING: String = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
+        if false || ({ let java_value = (self.getName().cmp(&EMPTY_STRING.clone()) as i32); java_value }) == 0 || false || ({ let java_value = (self.getStreet().cmp(&EMPTY_STRING.clone()) as i32); java_value }) == 0 || false || ({ let java_value = (self.getCity().cmp(&EMPTY_STRING.clone()) as i32); java_value }) == 0 || false || ({ let java_value = (self.getState().cmp(&EMPTY_STRING.clone()) as i32); java_value }) == 0 || false || ({ let java_value = (self.getCode().cmp(&EMPTY_STRING.clone()) as i32); java_value }) == 0 || false || ({ let java_value = (self.getCountry().cmp(&EMPTY_STRING.clone()) as i32); java_value }) == 0 {
             return false;
         }
         return true;
@@ -347,27 +349,27 @@ impl StreetAddress {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(String::from("Address Failed To Validate - All fields must contain data.<br></br>"));
         let mut stringValidationUtil: Option<Rc<RefCell<StringValidationUtil>>> = StringValidationUtil::getInstance();
-        if !jcall!(stringValidationUtil).isValidRequired(self.getName(), StreetAddressData_MIN.with(Clone::clone).clone(), StreetAddressData_MAX.with(Clone::clone).clone()) {
+        if !jcall!(stringValidationUtil).isValidRequired(self.getName(), crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_MIN.with(Clone::clone).clone(), crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_MAX.with(Clone::clone).clone()) {
             jcall!(stringBuffer).append(String::from("Please enter a valid name"));
             jcall!(stringBuffer).append(String::from("<br></br>"));
         }
-        if !jcall!(stringValidationUtil).isValidRequired(self.getStreet(), StreetAddressData_MIN.with(Clone::clone).clone(), StreetAddressData_MAX.with(Clone::clone).clone()) {
+        if !jcall!(stringValidationUtil).isValidRequired(self.getStreet(), crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_MIN.with(Clone::clone).clone(), crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_MAX.with(Clone::clone).clone()) {
             jcall!(stringBuffer).append(String::from("Please enter a valid street"));
             jcall!(stringBuffer).append(String::from("<br></br>"));
         }
-        if !jcall!(stringValidationUtil).isValidRequired(self.getCity(), StreetAddressData_MIN.with(Clone::clone).clone(), StreetAddressData_MAX.with(Clone::clone).clone()) {
+        if !jcall!(stringValidationUtil).isValidRequired(self.getCity(), crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_MIN.with(Clone::clone).clone(), crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_MAX.with(Clone::clone).clone()) {
             jcall!(stringBuffer).append(String::from("Please enter a valid city"));
             jcall!(stringBuffer).append(String::from("<br></br>"));
         }
-        if !jcall!(stringValidationUtil).isValidRequired(self.getState(), StreetAddressData_MIN.with(Clone::clone).clone(), StreetAddressData_MAX.with(Clone::clone).clone()) {
+        if !jcall!(stringValidationUtil).isValidRequired(self.getState(), crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_MIN.with(Clone::clone).clone(), crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_MAX.with(Clone::clone).clone()) {
             jcall!(stringBuffer).append(String::from("Please enter a valid state"));
             jcall!(stringBuffer).append(String::from("<br></br>"));
         }
-        if !jcall!(stringValidationUtil).isValidRequired(self.getCode(), StreetAddressData_MIN.with(Clone::clone).clone(), StreetAddressData_MAX.with(Clone::clone).clone()) {
+        if !jcall!(stringValidationUtil).isValidRequired(self.getCode(), crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_MIN.with(Clone::clone).clone(), crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_MAX.with(Clone::clone).clone()) {
             jcall!(stringBuffer).append(String::from("Please enter a valid zipcode"));
             jcall!(stringBuffer).append(String::from("<br></br>"));
         }
-        if !jcall!(stringValidationUtil).isValidRequired(self.getCountry(), StreetAddressData_MIN.with(Clone::clone).clone(), StreetAddressData_MAX.with(Clone::clone).clone()) {
+        if !jcall!(stringValidationUtil).isValidRequired(self.getCountry(), crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_MIN.with(Clone::clone).clone(), crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_MAX.with(Clone::clone).clone()) {
             jcall!(stringBuffer).append(String::from("Please enter a valid country"));
             jcall!(stringBuffer).append(String::from("<br></br>"));
         }
@@ -382,7 +384,7 @@ impl StreetAddress {
 
     pub fn toValidationInfoNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(StreetAddressData_FORM.with(Clone::clone).clone());
+            let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_FORM.with(Clone::clone).clone());
             jcall!(node).appendChild(self.toXmlNode(document.clone()));
             return Some(node.clone());
         })) {
@@ -390,9 +392,9 @@ impl StreetAddress {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGINGERROR.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGINGERROR.clone(); java_field }).clone())) {
                 let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-                jcall!(self.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("toValidationInfoNode"), crate::java_into_object(e.clone()));
+                jcall!(self.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("toValidationInfoNode"), crate::java_into_object(e.clone()));
             }
             return None;
             None
@@ -403,13 +405,13 @@ impl StreetAddress {
 
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        jcall!(hashMap).put(crate::java_into_object(StreetAddressData_ID.with(Clone::clone).clone()), crate::java_into_object(self.id.clone()));
-        jcall!(hashMap).put(crate::java_into_object(StreetAddressData_NAME.with(Clone::clone).clone()), crate::java_into_object(self.name.clone()));
-        jcall!(hashMap).put(crate::java_into_object(StreetAddressData_STREET.with(Clone::clone).clone()), crate::java_into_object(self.street.clone()));
-        jcall!(hashMap).put(crate::java_into_object(StreetAddressData_CITY.with(Clone::clone).clone()), crate::java_into_object(self.city.clone()));
-        jcall!(hashMap).put(crate::java_into_object(StreetAddressData_STATE.with(Clone::clone).clone()), crate::java_into_object(self.state.clone()));
-        jcall!(hashMap).put(crate::java_into_object(StreetAddressData_CODE.with(Clone::clone).clone()), crate::java_into_object(self.code.clone()));
-        jcall!(hashMap).put(crate::java_into_object(StreetAddressData_COUNTRY.with(Clone::clone).clone()), crate::java_into_object(self.country.clone()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_ID.with(Clone::clone).clone()), crate::java_into_object(self.id.clone()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_NAME.with(Clone::clone).clone()), crate::java_into_object(self.name.clone()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_STREET.with(Clone::clone).clone()), crate::java_into_object(self.street.clone()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_CITY.with(Clone::clone).clone()), crate::java_into_object(self.city.clone()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_STATE.with(Clone::clone).clone()), crate::java_into_object(self.state.clone()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_CODE.with(Clone::clone).clone()), crate::java_into_object(self.code.clone()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_COUNTRY.with(Clone::clone).clone()), crate::java_into_object(self.country.clone()));
         return hashMap.clone();
     }
     
@@ -418,10 +420,10 @@ impl StreetAddress {
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = self.toHashMap();
-        let mut keySet: Option<Rc<RefCell<dyn Set>>> = jcall!(hashMap).keySet();
+        let mut keySet: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(hashMap).keySet();
         let mut keyArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(keySet).toArray();
         let mut size: i32 = (keyArray.len() as i32).clone();
-        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(StreetAddressData_ADDRESS.with(Clone::clone).clone());
+        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(crate::org::allbinary::business::user::address::StreetAddressData::StreetAddressData_ADDRESS.with(Clone::clone).clone());
         for i in (0..size) {
             let mut name: String = { let java_object = (keyArray[(i) as usize]).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
             let mut value: String = jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object(name.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() });

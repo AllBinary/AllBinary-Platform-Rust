@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.actions.script.condition.processors.input
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -54,7 +54,7 @@ impl InputAutomationTypeDefaultComboBoxModelFactory {
     // throws Exception
     pub fn getInstance() -> Option<Rc<RefCell<DefaultComboBoxModel>>> {
         let mut defaultComboBoxModel: Option<Rc<RefCell<DefaultComboBoxModel>>> = DefaultComboBoxModel::new();
-        let mut set: Option<Rc<RefCell<dyn Set>>> = jcall!(jcall!(InputRobotFactory::getInstance()).get()).keySet();
+        let mut set: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(jcall!(InputRobotFactory::getInstance()).get()).keySet();
         let mut nameArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(set).toArray();
         let mut size: i32 = (nameArray.len() as i32).clone();
         for index in (0..size) {

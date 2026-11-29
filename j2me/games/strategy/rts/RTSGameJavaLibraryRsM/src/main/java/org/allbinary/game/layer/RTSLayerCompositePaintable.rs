@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -53,8 +53,8 @@ impl RTSLayerCompositePaintable {
             DOWNGRADE: String::new(),
             upgradableRTSLayerHudPaintable: None,
         };
-        this.upgradeCost = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
-        this.downGradeCost = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        this.upgradeCost = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
+        this.downGradeCost = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         this.UPGRADE = String::from("Up: $");
         this.DOWNGRADE = String::from("Down: $-");
         this.upgradableRTSLayerHudPaintable = upgradableRTSLayerHudPaintable.clone();
@@ -70,19 +70,19 @@ impl RTSLayerCompositePaintable {
         if jcall!(rtsLayer).as_RTSLayer_mut().isUpgradeable() {
             { let java_arguments = (jcall!(StringMaker::new()).append(self.UPGRADE.clone()).appendint(jcall!(rtsLayer).as_RTSLayer_mut().getUpgradeCost()).toString(),); self.setUpgradeCost(java_arguments.0) };
         } else {
-            { let java_arguments = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(),); self.setUpgradeCost(java_arguments.0) };
+            { let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(),); self.setUpgradeCost(java_arguments.0) };
         }
         if jcall!(rtsLayer).as_RTSLayer_mut().isDowngradeable() {
             { let java_arguments = (jcall!(StringMaker::new()).append(self.DOWNGRADE.clone()).appendint(jcall!(rtsLayer).as_RTSLayer_mut().getDowngradeCost()).toString(),); self.setDownGradeCost(java_arguments.0) };
         } else {
-            { let java_arguments = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(),); self.setDownGradeCost(java_arguments.0) };
+            { let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(),); self.setDownGradeCost(java_arguments.0) };
         }
     }
     
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        jcall!(graphics).drawString(self.getDownGradeCost(), { let java_field = jcall!(self.upgradableRTSLayerHudPaintable).textX.clone(); java_field }.clone(), { let java_field = jcall!(self.upgradableRTSLayerHudPaintable).costY1.clone(); java_field }.clone(), 0);
-        jcall!(graphics).drawString(self.getUpgradeCost(), { let java_field = jcall!(self.upgradableRTSLayerHudPaintable).textX.clone(); java_field }.clone(), { let java_field = jcall!(self.upgradableRTSLayerHudPaintable).costY.clone(); java_field }.clone(), 0);
+        jcall!(graphics).drawString(self.getDownGradeCost(), ({ let java_field = jcall!(self.upgradableRTSLayerHudPaintable).textX.clone(); java_field }).clone(), ({ let java_field = jcall!(self.upgradableRTSLayerHudPaintable).costY1.clone(); java_field }).clone(), 0);
+        jcall!(graphics).drawString(self.getUpgradeCost(), ({ let java_field = jcall!(self.upgradableRTSLayerHudPaintable).textX.clone(); java_field }).clone(), ({ let java_field = jcall!(self.upgradableRTSLayerHudPaintable).costY.clone(); java_field }).clone(), 0);
     }
     
 

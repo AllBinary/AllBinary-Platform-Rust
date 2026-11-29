@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.io.file.directory
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -83,7 +83,7 @@ impl SubDirectory {
 
     pub fn toString(mut files: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        let mut NEW_LINE: String = { let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }.clone();
+        let mut NEW_LINE: String = ({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }).clone();
         let mut size: i32 = jcall!(files).size();
         for index in (0..size) {
             let mut file: Option<Rc<RefCell<AbFile>>> = { let java_object = (jcall!(files).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<AbFile>>>>().expect("ClassCastException").clone()) };

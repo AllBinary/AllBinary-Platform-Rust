@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.motion.gesture
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -35,7 +35,7 @@ pub struct TrackballMotionGestureFactory {
     pub DOWN: Option<Rc<RefCell<MotionGestureInput>>>,
 }
 
-pub static mut TrackballMotionGestureFactory_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone());
+pub static mut TrackballMotionGestureFactory_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
 impl TrackballMotionGestureFactory {
 
@@ -45,7 +45,7 @@ impl TrackballMotionGestureFactory {
     
 
     pub fn getInstance() -> Option<Rc<RefCell<TrackballMotionGestureFactory>>> {
-        if match (&unsafe { TrackballMotionGestureFactory_instance.clone() }, &{ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&unsafe { TrackballMotionGestureFactory_instance.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             unsafe { *TrackballMotionGestureFactory_instance = crate::java_into_object(TrackballMotionGestureFactory::new()) };
         }
         return { let java_object = (unsafe { TrackballMotionGestureFactory_instance.clone() }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<TrackballMotionGestureFactory>>>>().expect("ClassCastException").clone()) };
@@ -59,7 +59,7 @@ impl TrackballMotionGestureFactory {
             UP: None,
             DOWN: None,
         };
-        let mut MAX: i32 = { let java_field = jcall!(InputFactory::getInstance()).MAX.clone(); java_field }.clone();
+        let mut MAX: i32 = ({ let java_field = jcall!(InputFactory::getInstance()).MAX.clone(); java_field }).clone();
         this.LEFT = MotionGestureInput::new(MAX - 26, String::from("L Trackball"));
         this.RIGHT = MotionGestureInput::new(MAX - 27, String::from("R Trackball"));
         this.UP = MotionGestureInput::new(MAX - 28, String::from("Up Trackball"));

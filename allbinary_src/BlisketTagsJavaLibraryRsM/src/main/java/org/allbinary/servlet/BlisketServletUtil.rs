@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.servlet
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -59,9 +59,9 @@ impl BlisketServletUtil {
 
     pub fn init(&mut self, mut request: Option<Rc<RefCell<HttpServletRequest>>>) {
         let mut urlGlobals: Option<Rc<RefCell<AppUrlGlobals>>> = AppUrlGlobals::new();
-        jcall!(urlGlobals).setWebappPath(jcall!(jcall!(request).getServletContext()).getRealPath({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone()));
+        jcall!(urlGlobals).setWebappPath(jcall!(jcall!(request).getServletContext()).getRealPath(({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone()));
         URLGLOBALS::init(urlGlobals.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::globals::UrlGlobalsInterface::UrlGlobalsInterfaceDyn>>));
-        WebappClassLoaderInfo::setLoader({ let java_argument = jcall!(self.getClass()).getClassLoader(); java_argument });
+        WebappClassLoaderInfo::setLoader({ let java_argument = crate::java::lang::ClassLoader::ClassLoader::getSystemClassLoader(); java_argument });
     }
 }
 

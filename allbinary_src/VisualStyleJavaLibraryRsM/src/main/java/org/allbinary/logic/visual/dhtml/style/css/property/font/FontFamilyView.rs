@@ -12,11 +12,12 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.dhtml.style.css.property.font
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
+use crate::org::allbinary::logic::visual::dhtml::style::css::property::CssProperty::CssProperty;
 use crate::org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyView::CssPropertyView;
 use crate::org::w3c::dom::Node::Node;
 use crate::java::lang::Exception::*;
@@ -38,7 +39,7 @@ impl FontFamilyView {
 
     pub fn new_struct() -> Self {
         let mut this = Self {
-            base: CssPropertyView::new_struct1({ let java_field = jcall!(FontFamilyData::FontFamilyData::getInstance()).VALUE.clone(); java_field }.clone()),
+            base: CssPropertyView::new_struct1_CssProperty(CssProperty::new1(({ let java_field = jcall!(FontFamilyData::FontFamilyData::getInstance()).VALUE.clone(); java_field }).clone())),
         };
         // super(...) is in the struct literal above
         this
@@ -51,7 +52,7 @@ impl FontFamilyView {
 
     pub fn new_struct1(mut node: Option<Rc<RefCell<Node>>>) -> Self {
         let mut this = Self {
-            base: CssPropertyView::new_struct1_Node(node.clone()),
+            base: CssPropertyView::new_struct1_CssProperty(CssProperty::new1_Node(node.clone())),
         };
         // super(...) is in the struct literal above
         this

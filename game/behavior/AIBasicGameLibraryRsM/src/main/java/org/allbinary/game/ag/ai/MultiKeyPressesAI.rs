@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.ai
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -98,7 +98,7 @@ impl MultiKeyPressesAI {
 
     // throws Exception
     pub fn toggle(&mut self) {
-        if jcall!(self.toggleTimeHelper).isTime({ let java_field = jcall!(self.gameTickTimeDelayHelper).startTime.clone(); java_field }.clone()) {
+        if jcall!(self.toggleTimeHelper).isTime(({ let java_field = jcall!(self.gameTickTimeDelayHelper).startTime.clone(); java_field }).clone()) {
             self.base.toggle();
             self.update();
         }
@@ -107,7 +107,7 @@ impl MultiKeyPressesAI {
 
     // throws Exception
     pub fn disable(&mut self) {
-        if jcall!(self.toggleTimeHelper).isTime({ let java_field = jcall!(self.gameTickTimeDelayHelper).startTime.clone(); java_field }.clone()) {
+        if jcall!(self.toggleTimeHelper).isTime(({ let java_field = jcall!(self.gameTickTimeDelayHelper).startTime.clone(); java_field }).clone()) {
             self.base.disable();
             self.update();
         }
@@ -116,7 +116,7 @@ impl MultiKeyPressesAI {
 
     // throws Exception
     pub fn enable(&mut self) {
-        if jcall!(self.toggleTimeHelper).isTime({ let java_field = jcall!(self.gameTickTimeDelayHelper).startTime.clone(); java_field }.clone()) {
+        if jcall!(self.toggleTimeHelper).isTime(({ let java_field = jcall!(self.gameTickTimeDelayHelper).startTime.clone(); java_field }).clone()) {
             self.base.enable();
             self.update();
         }

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.http.request
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -56,7 +56,7 @@ impl HttpRequestUtil {
     
 
     pub fn getLastSeparatorIndex(&mut self, mut requestPath: String) -> i32 {
-        let mut beginIndex: i32 = requestPath.rfind(&{ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone()).map(|index| index as i32).unwrap_or(-1);
+        let mut beginIndex: i32 = requestPath.rfind(&({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone()).map(|index| index as i32).unwrap_or(-1);
         if beginIndex < 0 {
             beginIndex = { let java_value = (requestPath.rfind(&String::from("\\")).map(|index| index as i32).unwrap_or(-1)).clone(); java_value };
         }

@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.media.graphics.geography.pathfinding
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -46,7 +46,7 @@ impl PathFindingNode {
             parent: None,
             geographicMapCellPosition: None,
         };
-        this.parent = { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone();
+        this.parent = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone();
         this.geographicMapCellPosition = crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
         this.parent = parent.clone();
         this.setGeographicMapCellPositionP(geographicMapCellPosition.clone());
@@ -73,14 +73,14 @@ impl PathFindingNode {
 
     pub fn toString(&mut self) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        jcall!(stringBuffer).append({ let java_argument = std::any::type_name_of_val(&self).to_string(); java_argument });
-        jcall!(stringBuffer).append({ let java_field = jcall!(CommonLabels::getInstance()).COLON_SEP.clone(); java_field }.clone());
+        jcall!(stringBuffer).append({ let java_argument = { let java_type: &str = &std::any::type_name::<Self>(); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }; java_argument });
+        jcall!(stringBuffer).append(({ let java_field = jcall!(CommonLabels::getInstance()).COLON_SEP.clone(); java_field }).clone());
         jcall!(stringBuffer).append(String::from(" Path: "));
         jcall!(stringBuffer).append(jcall!(self.geographicMapCellPosition).toString());
         let mut pathFindingNode: Option<Rc<RefCell<dyn PathFindingNodeDyn>>> = self.getParentP();
         while pathFindingNode.is_some() {
-            jcall!(stringBuffer).append(jcall!({ let java_field = jcall!(pathFindingNode).as_PathFindingNode_mut().geographicMapCellPosition.clone(); java_field }).toString());
-            jcall!(stringBuffer).append({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(jcall!(({ let java_field = jcall!(pathFindingNode).as_PathFindingNode_mut().geographicMapCellPosition.clone(); java_field })).toString());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone());
             pathFindingNode = { let java_value = (jcall!(pathFindingNode).getParentP()).clone(); java_value };
         }
         return jcall!(stringBuffer).toString();

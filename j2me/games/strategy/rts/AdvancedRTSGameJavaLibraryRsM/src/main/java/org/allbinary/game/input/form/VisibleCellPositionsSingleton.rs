@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.input.form
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -83,9 +83,9 @@ impl VisibleCellPositionsSingleton {
             paintSimpleTiledLayer: None,
             currentIndex: 0,
         };
-        this.stationaryVisibleCellPositions = { let java_field = jcall!(NullUtil::getInstance()).NULL_SHORT_ARRAY_ARRAY.clone(); java_field }.clone();
-        this.visibleCellPositions = { let java_field = jcall!(NullUtil::getInstance()).NULL_SHORT_ARRAY_ARRAY.clone(); java_field }.clone();
-        this.currentlyVisibleCellPositions = { let java_field = jcall!(NullUtil::getInstance()).NULL_SHORT_ARRAY_ARRAY.clone(); java_field }.clone();
+        this.stationaryVisibleCellPositions = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_SHORT_ARRAY_ARRAY.clone(); java_field }).clone();
+        this.visibleCellPositions = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_SHORT_ARRAY_ARRAY.clone(); java_field }).clone();
+        this.currentlyVisibleCellPositions = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_SHORT_ARRAY_ARRAY.clone(); java_field }).clone();
         this.ALL_VISIBLE_TILEDLAYER = SimpleTiledLayer::new(0, 0, 0, 0);
         this.simpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER.clone();
         this.paintSimpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER.clone();
@@ -113,7 +113,7 @@ impl VisibleCellPositionsSingleton {
     
 
     pub fn onEvent(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) {
-        ForcedLogUtil::log({ let java_field = jcall!(EventStrings::getInstance()).PERFORMANCE_MESSAGE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
+        ForcedLogUtil::log(({ let java_field = jcall!(EventStrings::getInstance()).PERFORMANCE_MESSAGE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
     }
     
 
@@ -152,7 +152,7 @@ impl VisibleCellPositionsSingleton {
             self.visibleCellPositions = temp.clone();
             for index in (0..=(self.visibleCellPositions.len() as i32) - 1).rev() {
                 for index2 in (0..=(self.visibleCellPositions[(0) as usize].len() as i32) - 1).rev() {
-                    { let java_index = (index2) as usize; self.visibleCellPositions[(index) as usize][java_index] = { let java_value = (self.stationaryVisibleCellPositions[(index) as usize][(index2) as usize]).clone(); java_value }.clone(); };
+                    { let java_index0 = (index) as usize; { let java_index = (index2) as usize; self.visibleCellPositions[java_index0][java_index] = { let java_value = (self.stationaryVisibleCellPositions[(index) as usize][(index2) as usize]).clone(); java_value }.clone(); } };
                 }
             }
         }
@@ -181,7 +181,7 @@ impl VisibleCellPositionsSingleton {
     
 
     pub fn isVisible(&mut self, mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>>) -> bool {
-        if self.visibleCellPositions[(jcall!(cellPosition).getRow()) as usize][(jcall!(cellPosition).getColumn()) as usize] > 0 {
+        if ((self.visibleCellPositions[(jcall!(cellPosition).getRow()) as usize][(jcall!(cellPosition).getColumn()) as usize]) as i32) > 0 {
             return true;
         } else {
             return false;

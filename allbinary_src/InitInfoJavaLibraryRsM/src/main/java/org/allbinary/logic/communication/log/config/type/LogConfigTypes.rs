@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.log.config.type
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -74,7 +74,7 @@ impl LogConfigTypes {
             PreLogUtil::put(format!("{}{}", String::from("Number Of Log Configs: "), jcall!(loggingInitInfo).getNumberOfLogConfigs()), crate::java_into_object(String::from("LogConfigTypes")), String::from("init()"));
             PreLogUtil::put(format!("{}{}", String::from("Number Of Log Config Type Names: "), jcall!(logConfigTypeVector).size()), crate::java_into_object(String::from("LogConfigTypes")), String::from("init()"));
             jcall!(unsafe { LogConfigTypes_LOGGING.clone() }).addAllList(logConfigTypeVector.clone());
-            jcall!(unsafe { LogConfigTypes_LOGGING.clone() }).add(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::LogConfigTypeFactory::getInstance()).NETBEANS_MODULE.clone(); java_field }.clone()));
+            jcall!(unsafe { LogConfigTypes_LOGGING.clone() }).add(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::LogConfigTypeFactory::getInstance()).NETBEANS_MODULE.clone(); java_field }).clone()));
         })) {
             Ok(_) => {}
             Err(e) => {
@@ -88,13 +88,13 @@ impl LogConfigTypes {
 
     // throws Exception
     pub fn getInstance(mut node: Option<Rc<RefCell<Node>>>) -> Option<Rc<RefCell<LogConfigType>>> {
-        let mut nameValueNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode({ let java_field = jcall!(LogConfigTypeData::LogConfigTypeData::getInstance()).NAME.clone(); java_field }.clone(), jcall!(node).getChildNodes());
+        let mut nameValueNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(({ let java_field = jcall!(LogConfigTypeData::LogConfigTypeData::getInstance()).NAME.clone(); java_field }).clone(), jcall!(node).getChildNodes());
         let mut name: String = DomNodeHelper::getTextNodeValue(nameValueNode.clone());
-        let mut descriptionValueNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNodeNoThrow({ let java_field = jcall!(LogConfigTypeData::LogConfigTypeData::getInstance()).DESCRIPTION.clone(); java_field }.clone(), jcall!(node).getChildNodes());
+        let mut descriptionValueNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNodeNoThrow(({ let java_field = jcall!(LogConfigTypeData::LogConfigTypeData::getInstance()).DESCRIPTION.clone(); java_field }).clone(), jcall!(node).getChildNodes());
         if descriptionValueNode.is_some() {
             let mut description: String = DomNodeHelper::getTextNodeValue(descriptionValueNode.clone());
         }
-        let mut availableLogConfigTypes: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = unsafe { LogConfigType_availableLogConfigTypes.clone() }.clone();
+        let mut availableLogConfigTypes: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigType::LogConfigType_availableLogConfigTypes.clone() }.clone();
         let mut size: i32 = jcall!(availableLogConfigTypes).size();
         let mut logConfigType: Option<Rc<RefCell<LogConfigType>>> = None;
         for index in (0..size) {
@@ -104,6 +104,13 @@ impl LogConfigTypes {
             }
         }
         panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", String::from("No Such LogConfigType: "), name))));
+    }
+
+    // Java class initialization: the static initializers, once
+    pub fn java_class_init() {
+        thread_local! { static JAVA_CLASS_INITIALIZED: std::cell::Cell<bool> = std::cell::Cell::new(false); }
+        if JAVA_CLASS_INITIALIZED.with(|initialized| initialized.replace(true)) { return; }
+        Self::static_init();
     }
 }
 

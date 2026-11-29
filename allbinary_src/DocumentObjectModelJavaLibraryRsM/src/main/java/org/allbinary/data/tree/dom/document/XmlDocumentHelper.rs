@@ -12,25 +12,25 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.data.tree.dom.document
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
 // use crate::java::io::ByteArrayOutputStream::ByteArrayOutputStream;
-// use crate::java::io::StringReader::StringReader;
-// use crate::java::io::StringWriter::StringWriter;
+use crate::java::io::StringReader::StringReader;
+use crate::java::io::StringWriter::StringWriter;
 use crate::java::io::Writer::Writer;
 // use crate::javax::xml::parsers::DocumentBuilderFactory::DocumentBuilderFactory;
 // use crate::javax::xml::transform::OutputKeys::OutputKeys;
 // use crate::javax::xml::transform::Transformer::Transformer;
+// use crate::javax::xml::transform::TransformerConfigurationException::TransformerConfigurationException;
 // use crate::javax::xml::transform::TransformerFactory::TransformerFactory;
 // use crate::javax::xml::transform::dom::DOMSource::DOMSource;
 // use crate::javax::xml::transform::stream::StreamResult::StreamResult;
 use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::allbinary::logic::java::bool::BooleanFactory::BooleanFactory;
 use crate::org::allbinary::logic::java::characters::CharacterSetData::CharacterSetData;
-use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::org::w3c::dom::Document::Document;
 use crate::org::xml::sax::InputSource::InputSource;
 use crate::java::lang::Exception::*;
@@ -45,7 +45,8 @@ macro_rules! jcall {
 pub struct XmlDocumentHelper {
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
     pub INDENT_NUMBER: String,
-    pub transformer: Option<Rc<RefCell<Transformer>>>,
+    pub indent: i32,
+    pub ignoreDeclaration: bool,
 }
 
 pub static XmlDocumentHelper_instance: crate::JavaStatic<Option<Rc<RefCell<XmlDocumentHelper>>>> = crate::JavaStatic::new(|| XmlDocumentHelper::new());
@@ -62,7 +63,8 @@ impl XmlDocumentHelper {
         let mut this = Self {
             logUtil: None,
             INDENT_NUMBER: String::new(),
-            transformer: None,
+            indent: 0,
+            ignoreDeclaration: false,
         };
         this.logUtil = LogUtil::getInstance();
         this.INDENT_NUMBER = String::from("indent-number");
@@ -75,33 +77,51 @@ impl XmlDocumentHelper {
     }
     
 
+    // synchronized
     pub fn init(&mut self, mut indent: i32, mut ignoreDeclaration: bool) {
-        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut booleanFactory: Option<Rc<RefCell<BooleanFactory>>> = BooleanFactory::getInstance();
-            let mut transformerFactory: Option<Rc<RefCell<TransformerFactory>>> = TransformerFactory::newInstance();
-            jcall!(transformerFactory).setAttribute(self.INDENT_NUMBER.clone(), indent.clone());
-            self.transformer = { let java_value = (jcall!(transformerFactory).newTransformer()).clone(); java_value };
-            { let java_receiver = self.transformer.clone(); let java_arguments = (unsafe { crate::javax::xml::transform::OutputKeys::OutputKeys_ENCODING.clone() }.clone(), { let java_field = jcall!(CharacterSetData::getInstance()).UTF_8.clone(); java_field }.clone(),); jcall!(java_receiver).setOutputProperty(java_arguments.0, java_arguments.1); };
-            jcall!(self.transformer).setOutputProperty(unsafe { crate::javax::xml::transform::OutputKeys::OutputKeys_OMIT_XML_DECLARATION.clone() }.clone(), (if ignoreDeclaration { { let java_field = jcall!(booleanFactory).YES.clone(); java_field }.clone() } else { { let java_field = jcall!(booleanFactory).NO.clone(); java_field }.clone() }));
-            jcall!(self.transformer).setOutputProperty(unsafe { crate::javax::xml::transform::OutputKeys::OutputKeys_INDENT.clone() }.clone(), { let java_field = jcall!(booleanFactory).YES.clone(); java_field }.clone());
-        })) {
-            Ok(_) => {}
-            Err(e) => {
-            let e: String = crate::java::lang::Exception::java_panic_message(&e);
+        self.indent = indent.clone();
+        self.ignoreDeclaration = ignoreDeclaration.clone();
+    }
+    
 
-            let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(self.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).INIT.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
-            }
+    // throws TransformerConfigurationException
+    pub fn createTransformer2(&mut self, mut indent: i32, mut ignoreDeclaration: bool) -> Option<Rc<RefCell<Transformer>>> {
+        let mut booleanFactory: Option<Rc<RefCell<BooleanFactory>>> = BooleanFactory::getInstance();
+        let mut transformerFactory: Option<Rc<RefCell<TransformerFactory>>> = TransformerFactory::newInstance();
+        jcall!(transformerFactory).setAttribute(self.INDENT_NUMBER.clone(), indent.clone());
+        let mut transformer: Option<Rc<RefCell<Transformer>>> = jcall!(transformerFactory).newTransformer();
+        jcall!(transformer).setOutputProperty(unsafe { crate::javax::xml::transform::OutputKeys::OutputKeys_ENCODING.clone() }.clone(), ({ let java_field = jcall!(CharacterSetData::getInstance()).UTF_8.clone(); java_field }).clone());
+        jcall!(transformer).setOutputProperty(unsafe { crate::javax::xml::transform::OutputKeys::OutputKeys_OMIT_XML_DECLARATION.clone() }.clone(), (if ignoreDeclaration { ({ let java_field = jcall!(booleanFactory).YES.clone(); java_field }).clone() } else { ({ let java_field = jcall!(booleanFactory).NO.clone(); java_field }).clone() }));
+        jcall!(transformer).setOutputProperty(unsafe { crate::javax::xml::transform::OutputKeys::OutputKeys_INDENT.clone() }.clone(), ({ let java_field = jcall!(booleanFactory).YES.clone(); java_field }).clone());
+        return transformer.clone();
+    }
+    
+
+    // throws TransformerConfigurationException
+    // Java overloaded method: Rust needs a different name
+    pub fn createTransformer(&mut self) -> Option<Rc<RefCell<Transformer>>> {
+        let mut currentIndent: i32 = 0;
+        let mut currentIgnoreDeclaration: bool = false;
+        { // synchronized (self)
+            currentIndent = self.indent.clone();
+            currentIgnoreDeclaration = self.ignoreDeclaration.clone();
         }
+        return self.createTransformer2(currentIndent.clone(), currentIgnoreDeclaration.clone());
     }
     
 
     // throws Exception
     pub fn format(&mut self, mut xmlString: String) -> String {
-        let mut src: Option<Rc<RefCell<InputSource>>> = InputSource::new(StringReader::new(xmlString.clone()));
+        return { let java_arguments = (xmlString.clone(), self.createTransformer(),); self.formatWithTransformer(java_arguments.0, java_arguments.1) };
+    }
+    
+
+    // throws Exception
+    pub fn formatWithTransformer(&mut self, mut xmlString: String, mut transformer: Option<Rc<RefCell<Transformer>>>) -> String {
+        let mut src: Option<Rc<RefCell<InputSource>>> = InputSource::new1_Reader(StringReader::new(xmlString.clone()).map(|reference| reference as Rc<RefCell<dyn crate::java::io::Reader::ReaderDyn>>));
         let mut document: Option<Rc<RefCell<Document>>> = jcall!(jcall!(DocumentBuilderFactory::newInstance()).newDocumentBuilder()).parse(src.clone());
-        let mut out: Option<Rc<RefCell<dyn crate::java::io::Writer::WriterDyn>>> = StringWriter::new();
-        jcall!(self.transformer).transform(DOMSource::new(document.clone()), StreamResult::new(out.clone()));
+        let mut out: Option<Rc<RefCell<dyn crate::java::io::Writer::WriterDyn>>> = StringWriter::new().map(|reference| reference as Rc<RefCell<dyn crate::java::io::Writer::WriterDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::java::io::Writer::WriterDyn>>);
+        jcall!(transformer).transform(DOMSource::new(document.clone()), StreamResult::new(out.clone()));
         return jcall!(out).as_Writer_mut().toString();
     }
     

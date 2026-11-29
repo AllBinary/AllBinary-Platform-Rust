@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.animation.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -103,7 +103,7 @@ impl AllBinaryNoFlickerAndroidImageRotationAnimation {
 
     pub fn setBasicColorP(&mut self, mut basicColor: Option<Rc<RefCell<BasicColor>>>) {
         let mut changed: bool = false;
-        if self.getBasicColorP().is_none() || { let java_value = jcall!(self.getBasicColorP()).intValue(); java_value } != { let java_value = jcall!(basicColor).intValue(); java_value } {
+        if self.getBasicColorP().is_none() || ({ let java_value = jcall!(self.getBasicColorP()).intValue(); java_value }) != ({ let java_value = jcall!(basicColor).intValue(); java_value }) {
             jcall!(self.imageModifierUtil).setColor(self.originalImage.clone(), self.imageToShow.clone(), 0, basicColor.clone());
             changed = true;
         }
@@ -149,7 +149,7 @@ impl AllBinaryNoFlickerAndroidImageRotationAnimation {
     
 
     pub fn updateImage(&mut self) {
-        jcall!(self.androidImageUtil).rotate(self.twoImages[(self.bufferedImageIndex) as usize].clone(), self.originalImage.clone(), self.matrix.clone(), { let java_field = jcall!(self.imageModifierUtil).paint.clone(); java_field }.clone());
+        jcall!(self.androidImageUtil).rotate(self.twoImages[(self.bufferedImageIndex) as usize].clone(), self.originalImage.clone(), self.matrix.clone(), ({ let java_field = jcall!(self.imageModifierUtil).paint.clone(); java_field }).clone());
         self.swap();
     }
     

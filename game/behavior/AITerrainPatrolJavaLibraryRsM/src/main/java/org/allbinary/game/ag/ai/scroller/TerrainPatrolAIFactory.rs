@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.ai.scroller
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -59,7 +59,7 @@ impl TerrainPatrolAIFactory {
 
     // throws Exception
     pub fn getInstance(&mut self, mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>, mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>) -> Option<Rc<RefCell<dyn ArtificialIntelligenceInterface>>> {
-        jcall!(hashtable).put(crate::java_into_object(BasePatrolAI_MAX_DISTANCE.with(Clone::clone).clone()), crate::java_into_object(jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(220)));
+        jcall!(hashtable).put(crate::java_into_object(crate::org::allbinary::game::ag::ai::scroller::BasePatrolAI::BasePatrolAI_MAX_DISTANCE.with(Clone::clone).clone()), crate::java_into_object(jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(220)));
         return TerrainPatrolAI::new(hashtable.clone(), ownerLayerInterface.clone(), gameInput.clone()).map(|reference| reference as Rc<RefCell<dyn ArtificialIntelligenceInterface>>).map(|reference| reference as Rc<RefCell<dyn ArtificialIntelligenceInterface>>);
     }
 }

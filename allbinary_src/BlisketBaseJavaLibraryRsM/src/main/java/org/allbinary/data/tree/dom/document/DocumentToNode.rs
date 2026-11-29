@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.data.tree.dom.document
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -60,7 +60,7 @@ impl DocumentToNode {
     pub fn convertDocumentToNodeString(mut documentString: String) -> String {
         documentString = { let java_value = (DocumentToNode::remove(documentString.clone(), DocumentToNode_XMLJSPROOTSTART.with(Clone::clone).clone(), DocumentToNode_XMLEND.with(Clone::clone).clone())).clone(); java_value };
         documentString = { let java_value = (DocumentToNode::remove(documentString.clone(), DocumentToNode_XMLJSPROOTENDSTART.with(Clone::clone).clone(), DocumentToNode_XMLEND.with(Clone::clone).clone())).clone(); java_value };
-        let mut replaceXmlRoot: Option<Rc<RefCell<Replace>>> = Replace::new2(DocumentToNode_XMLROOT.with(Clone::clone).clone(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone());
+        let mut replaceXmlRoot: Option<Rc<RefCell<Replace>>> = Replace::new2(DocumentToNode_XMLROOT.with(Clone::clone).clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone());
         return jcall!(replaceXmlRoot).all(documentString.clone());
     }
     

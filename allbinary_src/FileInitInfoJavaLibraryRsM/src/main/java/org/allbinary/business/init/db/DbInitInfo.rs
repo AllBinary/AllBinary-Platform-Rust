@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.business.init.db
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -75,7 +75,7 @@ impl DbInitInfo {
         this.directory = Directory::getInstance();
         this.httpData = HttpData::getInstance();
         this.GET_URL = String::from("getUrl");
-        this.PACKAGE = { let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).DBINITPATH.clone(); java_field }.clone();
+        this.PACKAGE = ({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).DBINITPATH.clone(); java_field }).clone();
         this.hasRead = false;
         // super(...) is in the struct literal above
         this.initFileName = initFileName.clone();
@@ -94,8 +94,8 @@ impl DbInitInfo {
 
     pub fn getUrl(&mut self) -> String {
         let mut url: String = self.base.getUrl();
-        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADER.clone(); java_field }.clone())) {
-            PreLogUtil::put(format!("{}{}", { let java_field = jcall!(self.httpData).URL_LABEL.clone(); java_field }, url), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.GET_URL.clone());
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADER.clone(); java_field }).clone())) {
+            PreLogUtil::put(format!("{}{}", ({ let java_field = jcall!(self.httpData).URL_LABEL.clone(); java_field }), url), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.GET_URL.clone());
         }
         return url.clone();
     }
@@ -103,7 +103,7 @@ impl DbInitInfo {
 
     // throws Exception
     pub fn write(&mut self) {
-        let mut PATH: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(format!("{}{}", URLGLOBALS::getWebappPath(), self.PACKAGE), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+        let mut PATH: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(format!("{}{}", URLGLOBALS::getWebappPath(), self.PACKAGE), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
         jcall!(self.directory).create(PATH.clone());
         let mut FILEABPATH: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(format!("{}{}", URLGLOBALS::getWebappPath(), self.PACKAGE), self.initFileName.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
@@ -138,7 +138,7 @@ impl DbInitInfo {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADERERROR.clone(); java_field }.clone())) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADERERROR.clone(); java_field }).clone())) {
                 PreLogUtil::putOE(format!("{}{}", String::from("Failed Write: "), jcall!(FILEABPATH).toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("write"), crate::java_into_object(e.clone()));
             }
             }
@@ -152,7 +152,7 @@ impl DbInitInfo {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut file: Option<Rc<RefCell<AbFile>>> = AbFile::createAbFileFromAbPath(FILEABPATH.clone());
             if jcall!(file).isFile() {
-                let mut iFile: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::AbFileInputStream::AbFileInputStreamDyn>>> = AbFileInputStream::new(file.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::AbFileInputStream::AbFileInputStreamDyn>>);
+                let mut iFile: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::AbFileInputStream::AbFileInputStreamDyn>>> = AbFileInputStream::createFromAbFile(file.clone());
                 let mut iData: Option<Rc<RefCell<AbDataInputStream>>> = AbDataInputStream::new(iFile.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>));
                 match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                     let mut decryptedJdbcDriver: String = DatabaseEncoder::decode(jcall!(iData).readUTF()).clone();
@@ -179,8 +179,8 @@ impl DbInitInfo {
                 }
             } else {
                 self.hasRead = false;
-                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADER.clone(); java_field }.clone())) {
-                    PreLogUtil::put(format!("{}{}", String::from("Not a File - Failed Loading: "), jcall!(FILEABPATH).toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).LOAD.clone(); java_field }.clone());
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADER.clone(); java_field }).clone())) {
+                    PreLogUtil::put(format!("{}{}", String::from("Not a File - Failed Loading: "), jcall!(FILEABPATH).toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).LOAD.clone(); java_field }).clone());
                 }
             }
         })) {
@@ -188,8 +188,8 @@ impl DbInitInfo {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADERERROR.clone(); java_field }.clone())) {
-                PreLogUtil::putOE(format!("{}{}", String::from("Failed Loading: "), jcall!(FILEABPATH).toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).LOAD.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADERERROR.clone(); java_field }).clone())) {
+                PreLogUtil::putOE(format!("{}{}", String::from("Failed Loading: "), jcall!(FILEABPATH).toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).LOAD.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
             }
         }
@@ -212,8 +212,8 @@ impl DbInitInfo {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADERERROR.clone(); java_field }.clone())) {
-                PreLogUtil::putOE({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updateIfNeeded"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADERERROR.clone(); java_field }).clone())) {
+                PreLogUtil::putOE(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updateIfNeeded"), crate::java_into_object(e.clone()));
             }
             }
         }
@@ -222,7 +222,7 @@ impl DbInitInfo {
 
     pub fn getName(&mut self) -> String {
         self.updateIfNeeded();
-        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADER.clone(); java_field }.clone())) {
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADER.clone(); java_field }).clone())) {
             PreLogUtil::put(format!("{}{}", String::from("Name: "), self.base.getName()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getName"));
         }
         return self.base.getName();
@@ -231,7 +231,7 @@ impl DbInitInfo {
 
     pub fn getUserName(&mut self) -> String {
         self.updateIfNeeded();
-        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADER.clone(); java_field }.clone())) {
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADER.clone(); java_field }).clone())) {
             PreLogUtil::put(format!("{}{}", String::from("Name: "), self.base.getUserName()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getUserName"));
         }
         return self.base.getUserName();

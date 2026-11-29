@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.weapon
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -42,7 +42,7 @@ pub struct CollidableWeaponBehavior {
     pub collisionHelper: Option<Rc<RefCell<dyn crate::org::allbinary::game::collision::CollisionHelper::CollisionHelperDyn>>>,
 }
 
-pub static mut CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIOR: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone());
+pub static mut CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIOR: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 impl crate::org::allbinary::game::collision::CollidableInterface::CollidableInterface for CollidableWeaponBehavior {
     fn isCollidable(&mut self, p1: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>) -> bool { crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehavior::isCollidable(crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn::as_CollidableBaseBehavior_mut(self), p1) }
     fn isCollision(&mut self, mut ownerLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>, mut collisionLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>) -> bool { Self::isCollision(self, ownerLayer, collisionLayer) }
@@ -57,7 +57,7 @@ impl CollidableWeaponBehavior {
     
 
     pub fn getNullInstance() -> Option<Rc<RefCell<CollidableWeaponBehavior>>> {
-        if match (&unsafe { CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIOR.clone() }, &{ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&unsafe { CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIOR.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             unsafe { *CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIOR = crate::java_into_object(CollidableWeaponBehavior::new(false)) };
         }
         return { let java_object = (unsafe { CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIOR.clone() }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<CollidableWeaponBehavior>>>>().expect("ClassCastException").clone()) };
@@ -106,8 +106,8 @@ impl CollidableWeaponBehavior {
     
 
     pub fn isCollisionInterface(&mut self, mut ownerLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>, mut collidableInterfaceCompositeInterface: Option<Rc<RefCell<dyn CollidableInterfaceCompositeInterface>>>) -> bool {
-        if jcall!(self.collisionHelper).isCollidable((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>> { panic!("ClassCastException: a Rust dyn CollidableInterfaceCompositeInterface cannot be cast to CollidableCompositeLayer") })()) {
-            let mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> { panic!("ClassCastException: a Rust dyn CollidableInterfaceCompositeInterface cannot be cast to AllBinaryLayer") })();
+        if jcall!(self.collisionHelper).isCollidable((|| -> _ { panic!("ClassCastException: a Rust dyn CollidableInterfaceCompositeInterface cannot be cast to CollidableCompositeLayer") })()) {
+            let mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = panic!("ClassCastException: a Rust dyn CollidableInterfaceCompositeInterface cannot be cast to AllBinaryLayer");
             if !match (&jcall!(ownerLayer).getGroupInterface()[(0) as usize], &jcall!(layerInterface).getGroupInterface()[(0) as usize]) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 if jcall!(self.layerCollisionUtil).isCollision(ownerLayer.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>), layerInterface.clone()) {
                     return true;
@@ -120,7 +120,7 @@ impl CollidableWeaponBehavior {
 
     // throws Exception
     pub fn collideInterface(&mut self, mut ownerLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>, mut collidableInterfaceCompositeInterface: Option<Rc<RefCell<dyn CollidableInterfaceCompositeInterface>>>) {
-        let mut ownerDamageableInterface: Option<Rc<RefCell<dyn DamageableInterface>>> = (|| -> Option<Rc<RefCell<dyn DamageableInterface>>> { panic!("ClassCastException: a Rust dyn CollidableCompositeLayer cannot be cast to DamageableInterface") })();
+        let mut ownerDamageableInterface: Option<Rc<RefCell<dyn DamageableInterface>>> = panic!("ClassCastException: a Rust dyn CollidableCompositeLayer cannot be cast to DamageableInterface");
         let mut damageableInterface: Option<Rc<RefCell<dyn DamageableInterface>>> = (|| -> Option<Rc<RefCell<dyn DamageableInterface>>> { panic!("ClassCastException: a Rust dyn CollidableInterfaceCompositeInterface cannot be cast to dyn DamageableInterface") })();
         jcall!(self.damageUtil).process(ownerDamageableInterface.clone(), damageableInterface.clone());
         self.collided = true;
@@ -128,7 +128,7 @@ impl CollidableWeaponBehavior {
     
 
     pub fn getCollisionTypeWith(&mut self, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) -> Option<Rc<RefCell<CollisionType>>> {
-        return { let java_field = jcall!(CollisionTypeFactory::getInstance()).COLLISION.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(CollisionTypeFactory::getInstance()).COLLISION.clone(); java_field }).clone();
     }
     
 

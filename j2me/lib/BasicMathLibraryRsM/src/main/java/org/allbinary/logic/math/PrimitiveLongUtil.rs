@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.math
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -49,11 +49,11 @@ impl PrimitiveLongUtil {
     
 
     pub fn createPowerOfTen(mut powerOfTen: i32) -> Option<Rc<RefCell<PrimitiveLongUtil>>> {
-        let mut primitiveLongUtil: Option<Rc<RefCell<PrimitiveLongUtil>>> = PrimitiveLongUtil::new(powerOfTen.clone(), crate::java_into_object({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone()));
+        let mut primitiveLongUtil: Option<Rc<RefCell<PrimitiveLongUtil>>> = PrimitiveLongUtil::new(powerOfTen.clone(), crate::java_into_object(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone()));
         if powerOfTen % 10 != 0 {
             let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(primitiveLongUtil.clone()), { let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }.clone(), crate::java_into_object(format!("{}: {:?}", "Exception", (String::from("Max must be power of 10")))));
+            jcall!(logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(primitiveLongUtil.clone()), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(format!("{}: {:?}", "Exception", (String::from("Max must be power of 10")))));
         }
         return primitiveLongUtil.clone();
     }
@@ -90,7 +90,7 @@ impl PrimitiveLongUtil {
         }
         if value > self.maxValue {
             self.setCurrentTotalDigits(3);
-            return { let java_field = jcall!(self.primitiveLongSingleton).UNK.clone(); java_field }.clone();
+            return ({ let java_field = jcall!(self.primitiveLongSingleton).UNK.clone(); java_field }).clone();
         }
         let mut index: i32 = 0;
         let mut div: i32 = self.powerOfTen.clone();

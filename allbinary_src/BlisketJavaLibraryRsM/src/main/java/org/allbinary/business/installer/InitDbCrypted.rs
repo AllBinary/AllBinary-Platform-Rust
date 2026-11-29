@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.business.installer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -74,7 +74,7 @@ impl InitDbCrypted {
 
     pub fn new_struct(mut databaseConnectionInfoInterface: Option<Rc<RefCell<dyn DatabaseConnectionInfoInterface>>>) -> Self {
         let mut this = Self {
-            base: AbDatabaseManagement::new_struct1_DbConnectionInfo((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::business::init::db::DbConnectionInfo::DbConnectionInfoDyn>>> { panic!("ClassCastException: a Rust dyn DatabaseConnectionInfoInterface cannot be cast to DbConnectionInfo") })()),
+            base: AbDatabaseManagement::new_struct1_DbConnectionInfo((|| -> _ { panic!("ClassCastException: a Rust dyn DatabaseConnectionInfoInterface cannot be cast to DbConnectionInfo") })()),
             logUtil: None,
             userDbInitInfo: None,
             inventoryDbInitInfo: None,
@@ -96,7 +96,7 @@ impl InitDbCrypted {
 
     pub fn addUsers(&mut self) -> Option<bool> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_ADD_USERS.clone());
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_ADD_USERS.clone());
             self.userDbInitInfo = UserDbInitInfo::new();
             self.inventoryDbInitInfo = InventoryDbInitInfo::new();
             self.historyDbInitInfo = HistoryDbInitInfo::new();
@@ -137,14 +137,14 @@ impl InitDbCrypted {
                 jcall!(self.logUtil).putF(format!("{}{}", self.UNABLE_TO_CREATE_USER, LOGDBUSER), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_ADD_USERS.clone());
                 return Some(false);
             }
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).END.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_ADD_USERS.clone());
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).END.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_ADD_USERS.clone());
             return Some(true);
         })) {
             Ok(java_return) => java_return,
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_ADD_USERS.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_ADD_USERS.clone(), crate::java_into_object(e.clone()));
             return true;
             None
             }
@@ -154,7 +154,7 @@ impl InitDbCrypted {
 
     pub fn addDatabases(&mut self) -> Option<bool> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_ADD_DATABASES.clone());
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_ADD_DATABASES.clone());
             self.userDbInitInfo = UserDbInitInfo::new();
             self.inventoryDbInitInfo = InventoryDbInitInfo::new();
             self.historyDbInitInfo = HistoryDbInitInfo::new();
@@ -195,7 +195,7 @@ impl InitDbCrypted {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_ADD_DATABASES.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_ADD_DATABASES.clone(), crate::java_into_object(e.clone()));
             return true;
             None
             }
@@ -206,11 +206,11 @@ impl InitDbCrypted {
     pub fn addTables(&mut self) -> Option<bool> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_ADD_TABLES.clone());
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_ADD_TABLES.clone());
             jcall!(stringBuffer).append(jcall!(UserEntityFactory::getInstance()).createTable());
             jcall!(stringBuffer).append(jcall!(jcall!(StoreFrontsEntityFactory::getInstance()).getStoreFrontsEntityInstance()).createTable());
-            jcall!(stringBuffer).append(jcall!(jcall!(BillingAddressesEntityFactory::getInstance()).getInstance1({ let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }.clone())).createTable());
-            jcall!(stringBuffer).append(jcall!(jcall!(ShippingAddressesEntityFactory::getInstance()).getInstance1({ let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }.clone())).createTable());
+            jcall!(stringBuffer).append(jcall!(jcall!(BillingAddressesEntityFactory::getInstance()).getInstance1(({ let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }).clone())).createTable());
+            jcall!(stringBuffer).append(jcall!(jcall!(ShippingAddressesEntityFactory::getInstance()).getInstance1(({ let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }).clone())).createTable());
             jcall!(stringBuffer).append(jcall!(jcall!(PaymentEntityFactory::getInstance()).getPaymentEntityInstance()).createTable());
             jcall!(stringBuffer).append(jcall!(jcall!(QuoteRequestEntityFactory::getInstance()).getQuoteRequestEntityInstance()).createTable());
             jcall!(stringBuffer).append(jcall!(OrderHistoryEntityFactory::getInstance()).createTable());
@@ -230,7 +230,7 @@ impl InitDbCrypted {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_ADD_TABLES.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_ADD_TABLES.clone(), crate::java_into_object(e.clone()));
             return false;
             None
             }

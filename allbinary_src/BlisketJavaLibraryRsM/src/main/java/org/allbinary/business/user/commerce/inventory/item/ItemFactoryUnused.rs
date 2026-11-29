@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.commerce.inventory.item
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -56,14 +56,14 @@ impl ItemFactoryUnused {
 
     // throws MoneyException
     pub fn getInstance(mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>) -> Option<Rc<RefCell<dyn TableMappingInterface>>> {
-        return (Item::new1(hashMap.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::business::user::commerce::inventory::item::Item::ItemDyn>>)).clone() /* as TableMappingInterface */;
+        return (Item::new1(hashMap.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::business::user::commerce::inventory::item::Item::ItemDyn>>)).clone().map(|_java_reference| -> Rc<RefCell<dyn TableMappingInterface>> { panic!("ClassCastException: the Rust trait of Item does not have TableMappingInterface as a base trait") });
     }
     
 
     // throws Exception, MoneyException
     // Java overloaded method: Rust needs a different name
     pub fn getInstance_HttpServletRequest(mut request: Option<Rc<RefCell<HttpServletRequest>>>) -> Option<Rc<RefCell<dyn TableMappingInterface>>> {
-        return (Item::new1(jcall!(RequestParams::new1(request.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::communication::http::request::RequestParams::RequestParamsDyn>>)).toHashMap()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::business::user::commerce::inventory::item::Item::ItemDyn>>)).clone() /* as TableMappingInterface */;
+        return (Item::new1(jcall!(RequestParams::new1(request.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::communication::http::request::RequestParams::RequestParamsDyn>>)).toHashMap()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::business::user::commerce::inventory::item::Item::ItemDyn>>)).clone().map(|_java_reference| -> Rc<RefCell<dyn TableMappingInterface>> { panic!("ClassCastException: the Rust trait of Item does not have TableMappingInterface as a base trait") });
     }
 }
 

@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.logic.io.file
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -111,7 +111,7 @@ impl SimpleFileUtil {
         if inputStream.is_none() {
             return stringList.clone();
         }
-        let mut byteArray: Vec<i8> = { let java_field = jcall!(self.nullUtil).NULL_BYTE_ARRAY.clone(); java_field }.clone();
+        let mut byteArray: Vec<i8> = ({ let java_field = jcall!(self.nullUtil).NULL_BYTE_ARRAY.clone(); java_field }).clone();
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut outputStream2: Option<Rc<RefCell<crate::java::io::OutputStream::OutputStream>>> = crate::java::io::OutputStream::OutputStream::new();
             byteArray = { let java_value = (jcall!(self.streamUtil).getByteArray(inputStream.clone(), outputStream2.clone(), byteArray1.clone())).clone(); java_value };
@@ -122,7 +122,7 @@ impl SimpleFileUtil {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             jcall!(self.streamUtil).close(inputStream.clone().map(|_java_reference| -> Rc<RefCell<dyn crate::java::io::Closeable::Closeable>> { panic!("ClassCastException: the Rust trait of InputStream does not have Closeable as a base trait") }));
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
         if byteArray.is_empty() {

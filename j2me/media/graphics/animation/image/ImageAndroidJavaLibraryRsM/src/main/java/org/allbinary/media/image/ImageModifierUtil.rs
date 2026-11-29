@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.media.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -60,12 +60,12 @@ impl ImageModifierUtil {
     
 
     pub fn setColor(&mut self, mut unusedOriginalImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut imageIndex: i32, mut basicColor: Option<Rc<RefCell<BasicColor>>>) {
-        { let java_receiver = self.paint.clone(); let java_arguments = (PorterDuffColorFilter::new(jcall!(basicColor).intValue(), { let java_field = jcall!(unsafe { crate::android::graphics::PorterDuff::PorterDuff_Mode.clone() }).SRC_IN.clone(); java_field }.clone()),); jcall!(java_receiver).setColorFilter(java_arguments.0); };
+        { let java_receiver = self.paint.clone(); let java_arguments = (PorterDuffColorFilter::new(jcall!(basicColor).intValue(), ({ let java_field = jcall!(unsafe { crate::android::graphics::PorterDuff::PorterDuff_Mode.clone() }).SRC_IN.clone(); java_field }).clone()),); jcall!(java_receiver).setColorFilter(java_arguments.0); };
     }
     
 
     pub fn changeColor(&mut self, mut unusedOriginalImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut imageIndex: i32, mut basicColor: Option<Rc<RefCell<BasicColor>>>) {
-        { let java_receiver = self.paint.clone(); let java_arguments = (PorterDuffColorFilter::new(jcall!(basicColor).intValue(), { let java_field = jcall!(unsafe { crate::android::graphics::PorterDuff::PorterDuff_Mode.clone() }).SRC_IN.clone(); java_field }.clone()),); jcall!(java_receiver).setColorFilter(java_arguments.0); };
+        { let java_receiver = self.paint.clone(); let java_arguments = (PorterDuffColorFilter::new(jcall!(basicColor).intValue(), ({ let java_field = jcall!(unsafe { crate::android::graphics::PorterDuff::PorterDuff_Mode.clone() }).SRC_IN.clone(); java_field }).clone()),); jcall!(java_receiver).setColorFilter(java_arguments.0); };
     }
     
 

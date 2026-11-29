@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.animation
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -40,13 +40,39 @@ pub struct VectorBaseRotationAnimation {
     pub currentPoints: Vec<Vec<Vec<i32>>>,
 }
 
-// impl VectorAnimationInterface for VectorBaseRotationAnimation with the methods of the trait
+impl VectorAnimationInterface for VectorBaseRotationAnimation {
+    fn getPoints(&mut self, mut frame: i32) -> Vec<Vec<i32>> { Self::getPoints(self, frame) }
+}
 impl crate::org::allbinary::animation::AnimationInterface::AnimationInterface for VectorBaseRotationAnimation {
     fn nextFrame(&mut self) { Self::nextFrame(self) }
     fn paintThreedXYZ(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, p2: i32, p3: i32, p4: i32) { crate::org::allbinary::animation::Animation::Animation::paintThreedXYZ(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self), p1, p2, p3, p4) }
 }
+impl crate::org::allbinary::animation::IndexedAnimationInterface::IndexedAnimationInterface for VectorBaseRotationAnimation {
+    fn reset(&mut self) { crate::org::allbinary::animation::IndexedAnimation::IndexedAnimation::reset(crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::as_IndexedAnimation_mut(self)) }
+    fn setFrame(&mut self, mut index: i32) { Self::setFrame(self, index) }
+    fn getFrame(&mut self) -> i32 { Self::getFrame(self) }
+}
+impl crate::org::allbinary::animation::SequenceInterface::SequenceInterface for VectorBaseRotationAnimation {
+    fn setSequence(&mut self, mut sequence: Vec<i32>) { Self::setSequence(self, sequence) }
+    fn getSequence(&mut self) -> Vec<i32> { Self::getSequence(self) }
+}
+impl crate::org::allbinary::animation::SequentialAnimationInterface::SequentialAnimationInterface for VectorBaseRotationAnimation {
+    fn getSize(&mut self) -> i32 { Self::getSize(self) }
+    fn previousFrame(&mut self) { Self::previousFrame(self) }
+}
+impl crate::org::allbinary::graphics::color::BasicColorCompositeSetterInterface::BasicColorCompositeSetterInterface for VectorBaseRotationAnimation {
+    fn setBasicColorP(&mut self, mut basicColor: Option<Rc<RefCell<BasicColor>>>) { Self::setBasicColorP(self, basicColor) }
+}
+impl crate::org::allbinary::graphics::color::ColorCompositeInterface::ColorCompositeInterface for VectorBaseRotationAnimation {
+    fn getBasicColorP(&mut self) -> Option<Rc<RefCell<BasicColor>>> { Self::getBasicColorP(self) }
+}
 impl crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface for VectorBaseRotationAnimation {
     fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) { Self::paintXY(self, graphics, x, y) }
+}
+impl crate::org::allbinary::animation::RotationAnimationInterface::RotationAnimationInterface for VectorBaseRotationAnimation {
+    fn getAngleInfoP(&mut self) -> Option<Rc<RefCell<crate::org::allbinary::math::AngleInfo::AngleInfo>>> { crate::org::allbinary::animation::RotationAnimation::RotationAnimation::getAngleInfoP(crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn::as_RotationAnimation_mut(self)) }
+    fn nextRotation(&mut self) { crate::org::allbinary::animation::RotationAnimation::RotationAnimation::nextRotation(crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn::as_RotationAnimation_mut(self)) }
+    fn previousRotation(&mut self) { crate::org::allbinary::animation::RotationAnimation::RotationAnimation::previousRotation(crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn::as_RotationAnimation_mut(self)) }
 }
 impl crate::org::allbinary::direction::DirectionalInterface::DirectionalInterface for VectorBaseRotationAnimation {
     fn setFrameByDirection(&mut self, p1: Option<Rc<RefCell<crate::org::allbinary::direction::Direction::Direction>>>) { crate::org::allbinary::animation::RotationAnimation::RotationAnimation::setFrameByDirection(crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn::as_RotationAnimation_mut(self), p1) }
@@ -63,7 +89,7 @@ impl VectorBaseRotationAnimation {
             base: RotationAnimation::new_struct(angleInfo.clone(), CircularIndexUtil::createInstance(360 / ((jcall!(jcall!(angleInfo).getAngleIncrementInfo()).getAngleIncrement()) as i32)), animationBehavior.clone()),
             currentPoints: Vec::new(),
         };
-        this.currentPoints = { let java_field = jcall!(NullUtil::getInstance()).NULL_INT_ARRAY_ARRAY_ARRAY.clone(); java_field }.clone();
+        this.currentPoints = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_INT_ARRAY_ARRAY_ARRAY.clone(); java_field }).clone();
         // super(...) is in the struct literal above
         this.setPoints(currentPoints.clone());
         this.setBasicColorP(basicColor.clone());
@@ -141,7 +167,7 @@ impl VectorBaseRotationAnimation {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("paintVectors"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("paintVectors"), crate::java_into_object(e.clone()));
             }
         }
     }

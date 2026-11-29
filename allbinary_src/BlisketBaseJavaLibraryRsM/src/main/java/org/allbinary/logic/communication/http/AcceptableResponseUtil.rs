@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.http
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -68,7 +68,7 @@ impl AcceptableResponseUtil {
 
     // Java static initializer: call this once at startup
     pub fn static_init() {
-        jcall!(TsUtil::getInstance()).hashCode(crate::java_into_object({ let java_field = jcall!(AcceptableResponseFactory::AcceptableResponseFactory::getInstance()).HTML.clone(); java_field }.clone()));
+        jcall!(TsUtil::getInstance()).hashCode(crate::java_into_object(({ let java_field = jcall!(AcceptableResponseFactory::AcceptableResponseFactory::getInstance()).HTML.clone(); java_field }).clone()));
     }
     
 
@@ -84,6 +84,13 @@ impl AcceptableResponseUtil {
 
     pub fn size(&mut self) -> i32 {
         return jcall!(self.candidateVector).size();
+    }
+
+    // Java class initialization: the static initializers, once
+    pub fn java_class_init() {
+        thread_local! { static JAVA_CLASS_INITIALIZED: std::cell::Cell<bool> = std::cell::Cell::new(false); }
+        if JAVA_CLASS_INITIALIZED.with(|initialized| initialized.replace(true)) { return; }
+        Self::static_init();
     }
 }
 

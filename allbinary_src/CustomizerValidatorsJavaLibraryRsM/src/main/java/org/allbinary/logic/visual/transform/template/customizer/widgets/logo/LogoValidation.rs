@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.transform.template.customizer.widgets.logo
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -33,6 +33,8 @@ use crate::org::allbinary::logic::string::StringValidationUtil::StringValidation
 use crate::org::apache::commons::fileupload::FileItem::FileItem;
 use crate::org::w3c::dom::Document::Document;
 use crate::org::w3c::dom::Node::Node;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::LogoImageFileUtil::LogoImageFileUtil;
 
@@ -77,7 +79,7 @@ impl LogoValidation {
         this.logUtil = LogUtil::getInstance();
         this.isFile = false;
         this.logoAbPath = None;
-        this.logoFile = None;
+        this.logoFile = String::new();
         this
     }
 
@@ -97,8 +99,8 @@ impl LogoValidation {
         };
         this.logUtil = LogUtil::getInstance();
         this.isFile = false;
-        this.logoAbPath = { let java_value = (AbPath::new(jcall!(DomSearchHelper::getNode({ let java_field = jcall!(LogoData::LogoData::getInstance()).IMAGEPATH.clone(); java_field }.clone(), jcall!(node).getChildNodes())).getNodeValue(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
-        this.logoFile = { let java_value = (jcall!(DomSearchHelper::getNode({ let java_field = jcall!(LogoData::LogoData::getInstance()).IMAGEFILENAME.clone(); java_field }.clone(), jcall!(node).getChildNodes())).getNodeValue()).clone(); java_value };
+        this.logoAbPath = { let java_value = (AbPath::new(jcall!(DomSearchHelper::getNode(({ let java_field = jcall!(LogoData::LogoData::getInstance()).IMAGEPATH.clone(); java_field }).clone(), jcall!(node).getChildNodes())).getNodeValue(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
+        this.logoFile = { let java_value = (jcall!(DomSearchHelper::getNode(({ let java_field = jcall!(LogoData::LogoData::getInstance()).IMAGEFILENAME.clone(); java_field }).clone(), jcall!(node).getChildNodes())).getNodeValue()).clone(); java_value };
         this
     }
 
@@ -129,12 +131,12 @@ impl LogoValidation {
 
     // throws Exception
     pub fn getFormData(&mut self, mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>) {
-        self.logoFileItem = { let java_value = ((jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(LogoData::LogoData::getInstance()).IMAGE.clone(); java_field }.clone()))).clone() /* as FileItem */).clone(); java_value };
-        self.logoAbPath = { let java_value = (AbPath::new({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(LogoData::LogoData::getInstance()).IMAGEPATH.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }, { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
+        self.logoFileItem = { let java_value = ((jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(LogoData::LogoData::getInstance()).IMAGE.clone(); java_field }).clone()))).clone() /* as FileItem */).clone(); java_value };
+        self.logoAbPath = { let java_value = (AbPath::new({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(LogoData::LogoData::getInstance()).IMAGEPATH.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }, ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
         if self.logoFileItem.is_some() {
             self.logoFile = { let java_value = (jcall!(HttpRequestUtil::getInstance()).generateFileName(jcall!(self.logoFileItem).getName())).clone(); java_value };
         }
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             jcall!(stringBuffer).append(String::from("HashMap: "));
             jcall!(stringBuffer).append(jcall!(hashMap).toString());
@@ -149,18 +151,18 @@ impl LogoValidation {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut valid: Option<bool> = true;
             let mut fileData: Option<Rc<RefCell<FileData>>> = FileData::getInstance();
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).putF(String::from("LogoValidation"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }.clone());
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).putF(String::from("LogoValidation"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }).clone());
             }
             if !jcall!(StringValidationUtil::getInstance()).isValidRequired(jcall!(self.logoAbPath).toString(), 0, 512) {
-                if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
-                    { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("logoPath is invalid: "), jcall!(self.logoAbPath).toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
+                    { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("logoPath is invalid: "), jcall!(self.logoAbPath).toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 }
                 return Some(false);
             }
-            if !jcall!(StringValidationUtil::getInstance()).isValidRequired(self.logoFile.clone(), { let java_field = jcall!(fileData).MINLEN.clone(); java_field }.clone(), { let java_field = jcall!(fileData).MAXLEN.clone(); java_field }.clone()) {
-                if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
-                    jcall!(self.logUtil).putF(format!("{}{}", String::from("logoFile is invalid: "), self.logoFile), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }.clone());
+            if !jcall!(StringValidationUtil::getInstance()).isValidRequired(self.logoFile.clone(), ({ let java_field = jcall!(fileData).MINLEN.clone(); java_field }).clone(), ({ let java_field = jcall!(fileData).MAXLEN.clone(); java_field }).clone()) {
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
+                    jcall!(self.logUtil).putF(format!("{}{}", String::from("logoFile is invalid: "), self.logoFile), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }).clone());
                 }
                 return Some(false);
             }
@@ -168,15 +170,15 @@ impl LogoValidation {
                 if self.logoFileItem.is_none() {
                     return Some(false);
                 }
-                if jcall!(self.logoFileItem).getSize() > { let java_field = jcall!(fileData).MAXIMAGEFILESIZE.clone(); java_field } || jcall!(self.logoFileItem).getSize() < { let java_field = jcall!(fileData).MINIMAGEFILESIZE.clone(); java_field } {
-                    if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
-                        jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", format!("{}{}", String::from("Image File Is Not The Right Size. "), { let java_field = jcall!(fileData).MINIMAGEFILESIZE.clone(); java_field }), String::from("< > ")), { let java_field = jcall!(fileData).MAXIMAGEFILESIZE.clone(); java_field }), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }.clone());
+                if jcall!(self.logoFileItem).getSize() > ({ let java_field = jcall!(fileData).MAXIMAGEFILESIZE.clone(); java_field }) || jcall!(self.logoFileItem).getSize() < ({ let java_field = jcall!(fileData).MINIMAGEFILESIZE.clone(); java_field }) {
+                    if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
+                        jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", format!("{}{}", String::from("Image File Is Not The Right Size. "), ({ let java_field = jcall!(fileData).MINIMAGEFILESIZE.clone(); java_field })), String::from("< > ")), ({ let java_field = jcall!(fileData).MAXIMAGEFILESIZE.clone(); java_field })), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }).clone());
                     }
                     return Some(false);
                 }
             }
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).putF(format!("{}{}", String::from("Logo Validation: "), valid), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }.clone());
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).putF(format!("{}{}", String::from("Logo Validation: "), valid), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }).clone());
             }
             return Some(valid.clone());
         })) {
@@ -184,8 +186,8 @@ impl LogoValidation {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLTAGSERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put(String::from("Failed to validate form"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLTAGSERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(String::from("Failed to validate form"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
             return false;
             None
@@ -204,7 +206,7 @@ impl LogoValidation {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLTAGSERROR.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLTAGSERROR.clone(); java_field }).clone())) {
                 jcall!(self.logUtil).put(String::from("Failed to generate validation error info"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("validationInfo()"), crate::java_into_object(e.clone()));
             }
             return String::from("Error Validating Form");
@@ -227,13 +229,13 @@ impl LogoValidation {
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(LogoData::LogoData::getInstance()).IMAGE.clone(); java_field }.clone()), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(LogoData::LogoData::getInstance()).IMAGE.clone(); java_field }).clone()), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
         if true {
-            jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(LogoData::LogoData::getInstance()).IMAGEPATH.clone(); java_field }.clone()), crate::java_into_object(jcall!(self.logoAbPath).toString()));
-            jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(LogoData::LogoData::getInstance()).IMAGEFILENAME.clone(); java_field }.clone()), crate::java_into_object(self.logoFile.clone()));
+            jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(LogoData::LogoData::getInstance()).IMAGEPATH.clone(); java_field }).clone()), crate::java_into_object(jcall!(self.logoAbPath).toString()));
+            jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(LogoData::LogoData::getInstance()).IMAGEFILENAME.clone(); java_field }).clone()), crate::java_into_object(self.logoFile.clone()));
         } else {
-            jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(LogoData::LogoData::getInstance()).IMAGEPATH.clone(); java_field }.clone()), None);
-            jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(LogoData::LogoData::getInstance()).IMAGEFILENAME.clone(); java_field }.clone()), crate::java_into_object(self.logoFile.clone()));
+            jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(LogoData::LogoData::getInstance()).IMAGEPATH.clone(); java_field }).clone()), None);
+            jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(LogoData::LogoData::getInstance()).IMAGEFILENAME.clone(); java_field }).clone()), crate::java_into_object(self.logoFile.clone()));
         }
         return hashMap.clone();
     }
@@ -242,13 +244,13 @@ impl LogoValidation {
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = self.toHashMap();
-        return ModDomHelper::createNameValueNodes_Document_String_HashMap(document.clone(), { let java_field = jcall!(LogoData::LogoData::getInstance()).NAME.clone(); java_field }.clone(), hashMap.clone());
+        return ModDomHelper::createNameValueNodes_Document_String_HashMap(document.clone(), ({ let java_field = jcall!(LogoData::LogoData::getInstance()).NAME.clone(); java_field }).clone(), hashMap.clone());
     }
     
 
     // throws Exception
     pub fn processLogoFile(&mut self) {
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             jcall!(stringBuffer).append(String::from("Processing logoFile: "));
             jcall!(stringBuffer).append(jcall!(self.logoAbPath).toString());

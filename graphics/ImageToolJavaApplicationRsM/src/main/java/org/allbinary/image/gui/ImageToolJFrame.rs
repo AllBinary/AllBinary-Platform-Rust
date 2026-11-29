@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.image.gui
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -20,7 +20,7 @@ use super::*;
 // use crate::java::awt::image::BufferedImage::BufferedImage;
 use crate::java::io::File::File;
 use crate::java::util::Arrays::Arrays;
-// use crate::java::util::Comparator::Comparator;
+use crate::java::util::Comparator::Comparator;
 // use crate::javax::imageio::ImageIO::ImageIO;
 use crate::org::allbinary::gui::dialog::FileJDialog::FileJDialog;
 use crate::org::allbinary::gui::dialog::FileJDialogListenerInterface::FileJDialogListenerInterface;
@@ -33,21 +33,22 @@ use crate::org::allbinary::media::image::analysis::ImageAnalysis::ImageAnalysis;
 use crate::org::allbinary::media::image::analysis::ImageAnalysisResults::ImageAnalysisResults;
 use crate::org::allbinary::string::CommonPhoneStrings::CommonPhoneStrings;
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
+// use crate::java::awt::Dimension::Dimension;
+// use crate::java::awt::GridLayout::GridLayout;
+// use crate::java::awt::event::ActionEvent::ActionEvent;
+// use crate::java::awt::event::ActionListener::ActionListener;
+// use crate::javax::swing::JButton::JButton;
+// use crate::javax::swing::JDialog::JDialog;
+// use crate::javax::swing::JFrame::JFrame;
+// use crate::javax::swing::JLabel::JLabel;
+// use crate::javax::swing::JMenu::JMenu;
+// use crate::javax::swing::JMenuBar::JMenuBar;
+// use crate::javax::swing::JMenuItem::JMenuItem;
+// use crate::javax::swing::JPanel::JPanel;
+// use crate::javax::swing::JTextField::JTextField;
+// use crate::javax::swing::WindowConstants::WindowConstants;
 use crate::java::lang::Exception::*;
-use super::JFrame::JFrame;
-use super::JDialog::JDialog;
-use super::JLabel::JLabel;
-use super::JTextField::JTextField;
-use super::JButton::JButton;
-use super::JPanel::JPanel;
-use super::JMenuBar::JMenuBar;
-use super::JMenu::JMenu;
-use super::JMenuItem::JMenuItem;
-use super::Dimension::Dimension;
-use super::ActionListener::ActionListener;
-use super::ActionEvent::ActionEvent;
 use super::GroupLayout::GroupLayout;
-use super::GridLayout::GridLayout;
 use super::ImageUnifierJPanel::ImageUnifierJPanel;
 use super::ImageAnalysisResultsJPanel::ImageAnalysisResultsJPanel;
 use super::RotationSpriteImageJPanel::RotationSpriteImageJPanel;
@@ -158,9 +159,9 @@ impl ImageToolJFrame {
         jcall!(this.getMaxRedJTextField()).setText(String::from("255"));
         jcall!(this.getMaxGreenJTextField()).setText(String::from("255"));
         jcall!(this.getMaxBlueJTextField()).setText(String::from("255"));
-        jcall!(this.getMinRedJTextField()).setText({ let java_field = jcall!(commonPhoneStrings).ZERO.clone(); java_field }.clone());
-        jcall!(this.getMinGreenJTextField()).setText({ let java_field = jcall!(commonPhoneStrings).ZERO.clone(); java_field }.clone());
-        jcall!(this.getMinBlueJTextField()).setText({ let java_field = jcall!(commonPhoneStrings).ZERO.clone(); java_field }.clone());
+        jcall!(this.getMinRedJTextField()).setText(({ let java_field = jcall!(commonPhoneStrings).ZERO.clone(); java_field }).clone());
+        jcall!(this.getMinGreenJTextField()).setText(({ let java_field = jcall!(commonPhoneStrings).ZERO.clone(); java_field }).clone());
+        jcall!(this.getMinBlueJTextField()).setText(({ let java_field = jcall!(commonPhoneStrings).ZERO.clone(); java_field }).clone());
         this.fileJDialog = FileJDialog::new();
         jcall!(this.fileJDialog).addFinishedListener(this.clone().map(|reference| reference as Rc<RefCell<dyn FileJDialogListenerInterface>>));
         this
@@ -211,136 +212,52 @@ impl ImageToolJFrame {
         jcall!(self.greenJLabel).setText(String::from("Green:"));
         jcall!(self.blueJLabel).setText(String::from("Blue:"));
         jcall!(self.okJButton).setText(String::from("OK"));
-        { let java_receiver = self.okJButton.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.okJButtonActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.okJButton).addActionListener(ImageToolJFrameAnonymous15::new(self as *const Self as *mut Self, None));
         let mut analysisActionJDialogLayout: Option<Rc<RefCell<GroupLayout>>> = GroupLayout::new(jcall!(self.analysisActionJDialog).getContentPane());
         jcall!(jcall!(self.analysisActionJDialog).getContentPane()).setLayout(analysisActionJDialogLayout.clone());
-        jcall!(analysisActionJDialogLayout).setHorizontalGroup(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).LEADING.clone(); java_field }.clone())).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createSequentialGroup()).addContainerGap()).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).LEADING.clone(); java_field }.clone())).add(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createSequentialGroup()).add(jcall!(jcall!(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).LEADING.clone(); java_field }.clone())).add(self.blueJLabel.clone())).add(self.greenJLabel.clone())).add(self.redJLabel.clone())).add(self.colorRangeJLabel.clone()))).add(29, 29, 29)).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).LEADING.clone(); java_field }.clone())).add({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).TRAILING.clone(); java_field }.clone(), self.minJLabel.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), 58, i16::MAX.clone())).add(jcall!(jcall!(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).TRAILING.clone(); java_field }.clone(), false)).add({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).LEADING.clone(); java_field }.clone(), self.minBlueJTextField.clone())).add({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).LEADING.clone(); java_field }.clone(), self.minGreenJTextField.clone())).add({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).LEADING.clone(); java_field }.clone(), self.minRedJTextField.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), 42, i16::MAX.clone())).add({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).LEADING.clone(); java_field }.clone(), self.okJButton.clone())))).addPreferredGap({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).LayoutStyle.clone(); java_field }).RELATED.clone(); java_field }.clone())).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).TRAILING.clone(); java_field }.clone())).add({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).LEADING.clone(); java_field }.clone(), jcall!(jcall!(jcall!(analysisActionJDialogLayout).createSequentialGroup()).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).TRAILING.clone(); java_field }.clone(), false)).add({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).LEADING.clone(); java_field }.clone(), self.maxRedJTextField.clone())).add({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).LEADING.clone(); java_field }.clone(), jcall!(jcall!(jcall!(analysisActionJDialogLayout).createSequentialGroup()).add(1, 1, 1)).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).LEADING.clone(); java_field }.clone())).add(self.maxBlueJTextField.clone())).add(self.maxGreenJTextField.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone(), 43, { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone()))))).addPreferredGap({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).LayoutStyle.clone(); java_field }).RELATED.clone(); java_field }.clone(), 17, i16::MAX.clone()))).add({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).LEADING.clone(); java_field }.clone(), self.maxJLabel.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), 61, i16::MAX.clone()))).addContainerGap())).add({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).TRAILING.clone(); java_field }.clone(), jcall!(jcall!(jcall!(analysisActionJDialogLayout).createSequentialGroup()).add(self.titleJLabel.clone())).add(25, 25, 25)))));
-        jcall!(analysisActionJDialogLayout).setVerticalGroup(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).LEADING.clone(); java_field }.clone())).add(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createSequentialGroup()).add(self.titleJLabel.clone())).addPreferredGap({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).LayoutStyle.clone(); java_field }).RELATED.clone(); java_field }.clone())).add(jcall!(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).BASELINE.clone(); java_field }.clone())).add(self.minJLabel.clone())).add(self.colorRangeJLabel.clone())).add(self.maxJLabel.clone()))).addPreferredGap({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).LayoutStyle.clone(); java_field }).RELATED.clone(); java_field }.clone())).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).TRAILING.clone(); java_field }.clone())).add(self.redJLabel.clone())).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).BASELINE.clone(); java_field }.clone())).add(self.minRedJTextField.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone())).add(self.maxRedJTextField.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone())))).addPreferredGap({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).LayoutStyle.clone(); java_field }).RELATED.clone(); java_field }.clone())).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).TRAILING.clone(); java_field }.clone())).add(self.greenJLabel.clone())).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).BASELINE.clone(); java_field }.clone())).add(self.minGreenJTextField.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone())).add(self.maxGreenJTextField.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone())))).addPreferredGap({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).LayoutStyle.clone(); java_field }).RELATED.clone(); java_field }.clone())).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).TRAILING.clone(); java_field }.clone())).add(self.blueJLabel.clone())).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).BASELINE.clone(); java_field }.clone())).add(self.minBlueJTextField.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone())).add(self.maxBlueJTextField.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), { let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).PREFERRED_SIZE.clone(); java_field }.clone())))).add(16, 16, 16)).add(self.okJButton.clone())).addContainerGap({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field }).GroupLayout.clone(); java_field }).DEFAULT_SIZE.clone(); java_field }.clone(), i16::MAX.clone())));
-        { let java_arguments = ({ let java_field = jcall!({ let java_field = jcall!(unsafe { javax_swing.clone() }).WindowConstants.clone(); java_field }).EXIT_ON_CLOSE.clone(); java_field }.clone(),); self.setDefaultCloseOperation(java_arguments.0) };
+        jcall!(analysisActionJDialogLayout).setHorizontalGroup(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).LEADING.clone(); java_field }).clone())).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createSequentialGroup()).addContainerGap()).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).LEADING.clone(); java_field }).clone())).add(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createSequentialGroup()).add(jcall!(jcall!(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).LEADING.clone(); java_field }).clone())).add(self.blueJLabel.clone())).add(self.greenJLabel.clone())).add(self.redJLabel.clone())).add(self.colorRangeJLabel.clone()))).add(29, 29, 29)).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).LEADING.clone(); java_field }).clone())).add(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).TRAILING.clone(); java_field }).clone(), self.minJLabel.clone(), ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).DEFAULT_SIZE.clone(); java_field }).clone(), 58, i16::MAX.clone())).add(jcall!(jcall!(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).TRAILING.clone(); java_field }).clone(), false)).add(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).LEADING.clone(); java_field }).clone(), self.minBlueJTextField.clone())).add(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).LEADING.clone(); java_field }).clone(), self.minGreenJTextField.clone())).add(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).LEADING.clone(); java_field }).clone(), self.minRedJTextField.clone(), ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).DEFAULT_SIZE.clone(); java_field }).clone(), 42, i16::MAX.clone())).add(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).LEADING.clone(); java_field }).clone(), self.okJButton.clone())))).addPreferredGap(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).LayoutStyle.clone(); java_field })).RELATED.clone(); java_field }).clone())).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).TRAILING.clone(); java_field }).clone())).add(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).LEADING.clone(); java_field }).clone(), jcall!(jcall!(jcall!(analysisActionJDialogLayout).createSequentialGroup()).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).TRAILING.clone(); java_field }).clone(), false)).add(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).LEADING.clone(); java_field }).clone(), self.maxRedJTextField.clone())).add(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).LEADING.clone(); java_field }).clone(), jcall!(jcall!(jcall!(analysisActionJDialogLayout).createSequentialGroup()).add(1, 1, 1)).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).LEADING.clone(); java_field }).clone())).add(self.maxBlueJTextField.clone())).add(self.maxGreenJTextField.clone(), ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).PREFERRED_SIZE.clone(); java_field }).clone(), 43, ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).PREFERRED_SIZE.clone(); java_field }).clone()))))).addPreferredGap(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).LayoutStyle.clone(); java_field })).RELATED.clone(); java_field }).clone(), 17, i16::MAX.clone()))).add(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).LEADING.clone(); java_field }).clone(), self.maxJLabel.clone(), ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).DEFAULT_SIZE.clone(); java_field }).clone(), 61, i16::MAX.clone()))).addContainerGap())).add(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).TRAILING.clone(); java_field }).clone(), jcall!(jcall!(jcall!(analysisActionJDialogLayout).createSequentialGroup()).add(self.titleJLabel.clone())).add(25, 25, 25)))));
+        jcall!(analysisActionJDialogLayout).setVerticalGroup(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).LEADING.clone(); java_field }).clone())).add(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createSequentialGroup()).add(self.titleJLabel.clone())).addPreferredGap(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).LayoutStyle.clone(); java_field })).RELATED.clone(); java_field }).clone())).add(jcall!(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).BASELINE.clone(); java_field }).clone())).add(self.minJLabel.clone())).add(self.colorRangeJLabel.clone())).add(self.maxJLabel.clone()))).addPreferredGap(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).LayoutStyle.clone(); java_field })).RELATED.clone(); java_field }).clone())).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).TRAILING.clone(); java_field }).clone())).add(self.redJLabel.clone())).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).BASELINE.clone(); java_field }).clone())).add(self.minRedJTextField.clone(), ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).PREFERRED_SIZE.clone(); java_field }).clone(), ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).DEFAULT_SIZE.clone(); java_field }).clone(), ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).PREFERRED_SIZE.clone(); java_field }).clone())).add(self.maxRedJTextField.clone(), ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).PREFERRED_SIZE.clone(); java_field }).clone(), ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).DEFAULT_SIZE.clone(); java_field }).clone(), ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).PREFERRED_SIZE.clone(); java_field }).clone())))).addPreferredGap(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).LayoutStyle.clone(); java_field })).RELATED.clone(); java_field }).clone())).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).TRAILING.clone(); java_field }).clone())).add(self.greenJLabel.clone())).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).BASELINE.clone(); java_field }).clone())).add(self.minGreenJTextField.clone(), ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).PREFERRED_SIZE.clone(); java_field }).clone(), ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).DEFAULT_SIZE.clone(); java_field }).clone(), ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).PREFERRED_SIZE.clone(); java_field }).clone())).add(self.maxGreenJTextField.clone(), ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).PREFERRED_SIZE.clone(); java_field }).clone(), ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).DEFAULT_SIZE.clone(); java_field }).clone(), ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).PREFERRED_SIZE.clone(); java_field }).clone())))).addPreferredGap(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).LayoutStyle.clone(); java_field })).RELATED.clone(); java_field }).clone())).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).TRAILING.clone(); java_field }).clone())).add(self.blueJLabel.clone())).add(jcall!(jcall!(jcall!(analysisActionJDialogLayout).createParallelGroup(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).BASELINE.clone(); java_field }).clone())).add(self.minBlueJTextField.clone(), ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).PREFERRED_SIZE.clone(); java_field }).clone(), ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).DEFAULT_SIZE.clone(); java_field }).clone(), ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).PREFERRED_SIZE.clone(); java_field }).clone())).add(self.maxBlueJTextField.clone(), ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).PREFERRED_SIZE.clone(); java_field }).clone(), ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).DEFAULT_SIZE.clone(); java_field }).clone(), ({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).PREFERRED_SIZE.clone(); java_field }).clone())))).add(16, 16, 16)).add(self.okJButton.clone())).addContainerGap(({ let java_field = jcall!(({ let java_field = jcall!(({ let java_field = jcall!(unsafe { org_jdesktop.clone() }).layout.clone(); java_field })).GroupLayout.clone(); java_field })).DEFAULT_SIZE.clone(); java_field }).clone(), i16::MAX.clone())));
+        { let java_arguments = (unsafe { crate::javax::swing::WindowConstants::WindowConstants_EXIT_ON_CLOSE.clone() }.clone(),); self.setDefaultCloseOperation(java_arguments.0) };
         jcall!(self.getContentPane()).setLayout(GridLayout::new(1, 0));
         jcall!(self.jPanel1).setLayout(GridLayout::new(1, 0));
         jcall!(self.getContentPane()).add(self.jPanel1.clone());
         jcall!(self.fileJMenu).setText(String::from("File"));
-        { let java_receiver = self.fileJMenu.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.fileJMenuActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.fileJMenu).addActionListener(ImageToolJFrameAnonymous14::new(self as *const Self as *mut Self, None));
         jcall!(self.openImageJMenuItem).setText(String::from("Open"));
-        { let java_receiver = self.openImageJMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.openImageJMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.openImageJMenuItem).addActionListener(ImageToolJFrameAnonymous13::new(self as *const Self as *mut Self, None));
         jcall!(self.fileJMenu).add(self.openImageJMenuItem.clone());
         jcall!(self.mainJMenuBar).add(self.fileJMenu.clone());
         jcall!(self.processingJMenu).setText(String::from("Processing"));
-        { let java_receiver = self.processingJMenu.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.processingJMenuActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.processingJMenu).addActionListener(ImageToolJFrameAnonymous12::new(self as *const Self as *mut Self, None));
         jcall!(self.analyzeJMenuItem).setText(String::from("Image Analyze"));
-        { let java_receiver = self.analyzeJMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.analyzeJMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.analyzeJMenuItem).addActionListener(ImageToolJFrameAnonymous11::new(self as *const Self as *mut Self, None));
         jcall!(self.processingJMenu).add(self.analyzeJMenuItem.clone());
         jcall!(self.generateMirrorSpriteMenuItem).setText(String::from("Mirror Sprite Generator"));
-        { let java_receiver = self.generateMirrorSpriteMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.generateMirrorSpriteMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.generateMirrorSpriteMenuItem).addActionListener(ImageToolJFrameAnonymous10::new(self as *const Self as *mut Self, None));
         jcall!(self.processingJMenu).add(self.generateMirrorSpriteMenuItem.clone());
         jcall!(self.generateRotationSpriteJMenuItem).setText(String::from("Rotation Sprite Generator"));
-        { let java_receiver = self.generateRotationSpriteJMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.generateRotationSpriteJMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.generateRotationSpriteJMenuItem).addActionListener(ImageToolJFrameAnonymous9::new(self as *const Self as *mut Self, None));
         jcall!(self.processingJMenu).add(self.generateRotationSpriteJMenuItem.clone());
         jcall!(self.generateSpriteSplitterMenuItem).setText(String::from("Sprite Splitter Generator"));
-        { let java_receiver = self.generateSpriteSplitterMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.generateSpriteSplitterMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.generateSpriteSplitterMenuItem).addActionListener(ImageToolJFrameAnonymous8::new(self as *const Self as *mut Self, None));
         jcall!(self.processingJMenu).add(self.generateSpriteSplitterMenuItem.clone());
         jcall!(self.generateRotationMenuItem).setText(String::from("Rotate Image Generator"));
-        { let java_receiver = self.generateRotationMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.generateRotationMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.generateRotationMenuItem).addActionListener(ImageToolJFrameAnonymous7::new(self as *const Self as *mut Self, None));
         jcall!(self.processingJMenu).add(self.generateRotationMenuItem.clone());
         jcall!(self.createStripImageJMenuItem).setText(String::from("Multi Image Unifier"));
-        { let java_receiver = self.createStripImageJMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.createStripImageJMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.createStripImageJMenuItem).addActionListener(ImageToolJFrameAnonymous6::new(self as *const Self as *mut Self, None));
         jcall!(self.processingJMenu).add(self.createStripImageJMenuItem.clone());
         jcall!(self.mirrorJMenuItem).setText(String::from("Mirror Image(s)"));
-        { let java_receiver = self.mirrorJMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.mirrorJMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.mirrorJMenuItem).addActionListener(ImageToolJFrameAnonymous5::new(self as *const Self as *mut Self, None));
         jcall!(self.processingJMenu).add(self.mirrorJMenuItem.clone());
         jcall!(self.scaleImagesJMenuItem).setText(String::from("Scale Image(s)"));
-        { let java_receiver = self.scaleImagesJMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.scaleImagesJMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.scaleImagesJMenuItem).addActionListener(ImageToolJFrameAnonymous4::new(self as *const Self as *mut Self, None));
         jcall!(self.processingJMenu).add(self.scaleImagesJMenuItem.clone());
         jcall!(self.canvasImagesJMenuItem).setText(String::from("Canvas Image(s)"));
-        { let java_receiver = self.canvasImagesJMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.canvasImagesJMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.canvasImagesJMenuItem).addActionListener(ImageToolJFrameAnonymous3::new(self as *const Self as *mut Self, None));
         jcall!(self.processingJMenu).add(self.canvasImagesJMenuItem.clone());
         jcall!(self.createIconImagesJMenuItem).setText(String::from("Create Icon Image(s)"));
-        { let java_receiver = self.createIconImagesJMenuItem.clone(); let java_arguments = (ActionListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
-                self.createIconsJMenuItemActionPerformed(evt.clone());
-            }
-*/,); jcall!(java_receiver).addActionListener(java_arguments.0); };
+        jcall!(self.createIconImagesJMenuItem).addActionListener(ImageToolJFrameAnonymous2::new(self as *const Self as *mut Self, None));
         jcall!(self.processingJMenu).add(self.createIconImagesJMenuItem.clone());
         jcall!(self.mainJMenuBar).add(self.processingJMenu.clone());
         { let java_arguments = (self.mainJMenuBar.clone(),); self.setJMenuBar(java_arguments.0) };
@@ -360,7 +277,7 @@ impl ImageToolJFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("createStripImageJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("createStripImageJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -369,7 +286,7 @@ impl ImageToolJFrame {
     pub fn okJButtonActionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             jcall!(self.logUtil).putF(String::from("Starting"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("okJButtonActionPerformed"));
-            let mut imageAnalysisResultsArray: Vec<Option<Rc<RefCell<ImageAnalysisResults>>>> = jcall!(ImageAnalysis::getInstance()).process({ let java_argument = jcall!(self.imageProcessorInput).getBufferedImageArray(); java_argument }, self.getColorRangeInterface());
+            let mut imageAnalysisResultsArray: Vec<Option<Rc<RefCell<ImageAnalysisResults>>>> = jcall!(ImageAnalysis::getInstance()).process_BufferedImage_ColorRangeInterface({ let java_argument = jcall!(self.imageProcessorInput).getBufferedImageArray(); java_argument }, self.getColorRangeInterface());
             jcall!(self.jPanel1).removeAll();
             jcall!(self.jPanel1).add(ImageAnalysisResultsJPanel::new(imageAnalysisResultsArray.clone()));
             jcall!(self.jPanel1).updateUI();
@@ -380,7 +297,7 @@ impl ImageToolJFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("okJButtonActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("okJButtonActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -399,7 +316,7 @@ impl ImageToolJFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("openImageJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("openImageJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -408,34 +325,7 @@ impl ImageToolJFrame {
     pub fn onFiles(&mut self, mut files: Vec<Option<Rc<RefCell<File>>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", String::from("Reading "), (files.len() as i32)), String::from(" files.")), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onFiles"));
-            Arrays::sort(files.clone(), Comparator::new() /* Java anonymous class body: implement it as a named type
-                
-
-                pub fn compare(&mut self, mut file1: Option<Rc<RefCell<File>>>, mut file2: Option<Rc<RefCell<File>>>) -> i32 {
-                    let mut fileNameIndexValue1: i32 = { let java_arguments = (jcall!(file1).getName(),); self.extractIndexNumberIfAnyFromFileName(java_arguments.0) };
-                    let mut fileNameIndexValue2: i32 = { let java_arguments = (jcall!(file2).getName(),); self.extractIndexNumberIfAnyFromFileName(java_arguments.0) };
-                    return Some(fileNameIndexValue1 - fileNameIndexValue2);
-                }
-                
-
-                pub fn extractIndexNumberIfAnyFromFileName(&mut self, mut name: String) -> i32 {
-                    let mut i: i32 = 0;
-                    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                        let mut start: i32 = name.rfind('_').map(|index| index as i32).unwrap_or(-1) + 1;
-                        let mut end: i32 = name.rfind('.').map(|index| index as i32).unwrap_or(-1);
-                        let mut number: String = name[(start) as usize..(end) as usize].to_string();
-                        i = { let java_value = (number.clone().parse::<i32>().unwrap()).clone(); java_value };
-                    })) {
-                        Ok(_) => {}
-                        Err(e) => {
-            let e: String = crate::java::lang::Exception::java_panic_message(&e);
-
-                        i = 0;
-                        }
-                    }
-                    return Some(i.clone());
-                }
-*/);
+            Arrays::sort(files.clone(), ImageToolJFrameAnonymous1::new(self as *const Self as *mut Self, None));
             let mut bufferedImageArray: Vec<Option<Rc<RefCell<BufferedImage>>>> = vec![None; ((files.len() as i32)) as usize];
             for index in (0..(files.len() as i32)) {
                 bufferedImageArray[(index) as usize] = ImageIO::read(files[(index) as usize].clone());
@@ -453,7 +343,7 @@ impl ImageToolJFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onFiles"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onFiles"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -472,7 +362,7 @@ impl ImageToolJFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("analyzeJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("analyzeJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -491,7 +381,7 @@ impl ImageToolJFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("generateRotationSpriteJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("generateRotationSpriteJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -510,7 +400,7 @@ impl ImageToolJFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("generateRotationMenuItemActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("generateRotationMenuItemActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -529,7 +419,7 @@ impl ImageToolJFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("generateRotationMenuItemActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("generateRotationMenuItemActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -537,7 +427,7 @@ impl ImageToolJFrame {
 
     pub fn scaleImagesJMenuItemActionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("scaleImagesJMenuItemActionPerformed"));
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("scaleImagesJMenuItemActionPerformed"));
             let mut resizeImageJPanel: Option<Rc<RefCell<ResizeImageJPanel>>> = ResizeImageJPanel::new(self.imageProcessorInput.clone());
             jcall!(self.jPanel1).removeAll();
             jcall!(self.jPanel1).add(resizeImageJPanel.clone());
@@ -548,7 +438,7 @@ impl ImageToolJFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("scaleImagesJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("scaleImagesJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -556,7 +446,7 @@ impl ImageToolJFrame {
 
     pub fn createIconsJMenuItemActionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("createIconsJMenuItemActionPerformed"));
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("createIconsJMenuItemActionPerformed"));
             let mut createIconImagesJPanel: Option<Rc<RefCell<CreateIconImagesJPanel>>> = CreateIconImagesJPanel::new(self.imageProcessorInput.clone());
             jcall!(self.jPanel1).removeAll();
             jcall!(self.jPanel1).add(createIconImagesJPanel.clone());
@@ -567,7 +457,7 @@ impl ImageToolJFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("scaleImagesJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("scaleImagesJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -575,7 +465,7 @@ impl ImageToolJFrame {
 
     pub fn canvasImagesJMenuItemActionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("canvasImagesJMenuItemActionPerformed"));
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("canvasImagesJMenuItemActionPerformed"));
             let mut resizeImageJPanel: Option<Rc<RefCell<CanvasImageJPanel>>> = CanvasImageJPanel::new(self.imageProcessorInput.clone());
             jcall!(self.jPanel1).removeAll();
             jcall!(self.jPanel1).add(resizeImageJPanel.clone());
@@ -586,7 +476,7 @@ impl ImageToolJFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("scaleImagesJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("scaleImagesJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -605,7 +495,7 @@ impl ImageToolJFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("generateMirrorSpriteJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("generateMirrorSpriteJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -624,14 +514,14 @@ impl ImageToolJFrame {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("generateMirrorJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("generateMirrorJMenuItemActionPerformed"), crate::java_into_object(e.clone()));
             }
         }
     }
     
 
     pub fn getColorRangeInterface(&mut self) -> Option<Rc<RefCell<dyn ColorRangeInterface>>> {
-        let mut colorRangeInterface: Option<Rc<RefCell<dyn ColorRangeInterface>>> = (ColorRange::new()).clone() /* as ColorRangeInterface */;
+        let mut colorRangeInterface: Option<Rc<RefCell<dyn ColorRangeInterface>>> = (ColorRange::new()).clone().map(|reference| reference as Rc<RefCell<dyn ColorRangeInterface>>);
         jcall!(colorRangeInterface).setMinRed({ let java_argument = ((Some(({ let java_argument = jcall!(self.getMinRedJTextField()).getText(); java_argument }) as i32)).unwrap() as i32); java_argument });
         jcall!(colorRangeInterface).setMaxRed({ let java_argument = ((Some(({ let java_argument = jcall!(self.getMaxRedJTextField()).getText(); java_argument }) as i32)).unwrap() as i32); java_argument });
         jcall!(colorRangeInterface).setMinGreen({ let java_argument = ((Some(({ let java_argument = jcall!(self.getMinGreenJTextField()).getText(); java_argument }) as i32)).unwrap() as i32); java_argument });
@@ -706,6 +596,576 @@ impl std::ops::Deref for ImageToolJFrame {
     fn deref(&self) -> &Self::Target { &self.base }
 }
 impl std::ops::DerefMut for ImageToolJFrame {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct ImageToolJFrameAnonymous1 {
+    pub jouter: *mut ImageToolJFrame,
+    pub jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>,
+}
+
+// impl Comparator for ImageToolJFrameAnonymous1 with the methods of the trait
+
+impl ImageToolJFrameAnonymous1 {
+
+    pub fn toString(&mut self) -> String {
+        String::from(std::any::type_name::<Self>())
+    }
+
+    pub fn new_struct(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Self {
+        let mut this = Self {
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn compare(&mut self, mut file1: Option<Rc<RefCell<File>>>, mut file2: Option<Rc<RefCell<File>>>) -> i32 {
+            let mut fileNameIndexValue1: i32 = { let java_arguments = (jcall!(file1).getName(),); self.extractIndexNumberIfAnyFromFileName(java_arguments.0) };
+            let mut fileNameIndexValue2: i32 = { let java_arguments = (jcall!(file2).getName(),); self.extractIndexNumberIfAnyFromFileName(java_arguments.0) };
+            return fileNameIndexValue1 - fileNameIndexValue2;
+        }
+        
+
+        pub fn extractIndexNumberIfAnyFromFileName(&mut self, mut name: String) -> i32 {
+            let mut i: i32 = 0;
+            match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                let mut start: i32 = name.rfind('_').map(|index| index as i32).unwrap_or(-1) + 1;
+                let mut end: i32 = name.rfind('.').map(|index| index as i32).unwrap_or(-1);
+                let mut number: String = name[(start) as usize..(end) as usize].to_string();
+                i = { let java_value = (number.clone().parse::<i32>().unwrap()).clone(); java_value };
+            })) {
+                Ok(_) => {}
+                Err(e) => {
+            let e: String = crate::java::lang::Exception::java_panic_message(&e);
+
+                i = 0;
+                }
+            }
+            return i.clone();
+        }
+}
+
+pub struct ImageToolJFrameAnonymous2 {
+    pub base: ActionListener,
+    pub jouter: *mut ImageToolJFrame,
+    pub jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>,
+}
+
+
+impl ImageToolJFrameAnonymous2 {
+
+    pub fn new_struct(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).createIconsJMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for ImageToolJFrameAnonymous2 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for ImageToolJFrameAnonymous2 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct ImageToolJFrameAnonymous3 {
+    pub base: ActionListener,
+    pub jouter: *mut ImageToolJFrame,
+    pub jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>,
+}
+
+
+impl ImageToolJFrameAnonymous3 {
+
+    pub fn new_struct(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).canvasImagesJMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for ImageToolJFrameAnonymous3 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for ImageToolJFrameAnonymous3 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct ImageToolJFrameAnonymous4 {
+    pub base: ActionListener,
+    pub jouter: *mut ImageToolJFrame,
+    pub jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>,
+}
+
+
+impl ImageToolJFrameAnonymous4 {
+
+    pub fn new_struct(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).scaleImagesJMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for ImageToolJFrameAnonymous4 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for ImageToolJFrameAnonymous4 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct ImageToolJFrameAnonymous5 {
+    pub base: ActionListener,
+    pub jouter: *mut ImageToolJFrame,
+    pub jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>,
+}
+
+
+impl ImageToolJFrameAnonymous5 {
+
+    pub fn new_struct(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).mirrorJMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for ImageToolJFrameAnonymous5 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for ImageToolJFrameAnonymous5 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct ImageToolJFrameAnonymous6 {
+    pub base: ActionListener,
+    pub jouter: *mut ImageToolJFrame,
+    pub jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>,
+}
+
+
+impl ImageToolJFrameAnonymous6 {
+
+    pub fn new_struct(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).createStripImageJMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for ImageToolJFrameAnonymous6 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for ImageToolJFrameAnonymous6 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct ImageToolJFrameAnonymous7 {
+    pub base: ActionListener,
+    pub jouter: *mut ImageToolJFrame,
+    pub jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>,
+}
+
+
+impl ImageToolJFrameAnonymous7 {
+
+    pub fn new_struct(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).generateRotationMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for ImageToolJFrameAnonymous7 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for ImageToolJFrameAnonymous7 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct ImageToolJFrameAnonymous8 {
+    pub base: ActionListener,
+    pub jouter: *mut ImageToolJFrame,
+    pub jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>,
+}
+
+
+impl ImageToolJFrameAnonymous8 {
+
+    pub fn new_struct(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).generateSpriteSplitterMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for ImageToolJFrameAnonymous8 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for ImageToolJFrameAnonymous8 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct ImageToolJFrameAnonymous9 {
+    pub base: ActionListener,
+    pub jouter: *mut ImageToolJFrame,
+    pub jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>,
+}
+
+
+impl ImageToolJFrameAnonymous9 {
+
+    pub fn new_struct(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).generateRotationSpriteJMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for ImageToolJFrameAnonymous9 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for ImageToolJFrameAnonymous9 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct ImageToolJFrameAnonymous10 {
+    pub base: ActionListener,
+    pub jouter: *mut ImageToolJFrame,
+    pub jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>,
+}
+
+
+impl ImageToolJFrameAnonymous10 {
+
+    pub fn new_struct(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).generateMirrorSpriteMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for ImageToolJFrameAnonymous10 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for ImageToolJFrameAnonymous10 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct ImageToolJFrameAnonymous11 {
+    pub base: ActionListener,
+    pub jouter: *mut ImageToolJFrame,
+    pub jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>,
+}
+
+
+impl ImageToolJFrameAnonymous11 {
+
+    pub fn new_struct(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).analyzeJMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for ImageToolJFrameAnonymous11 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for ImageToolJFrameAnonymous11 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct ImageToolJFrameAnonymous12 {
+    pub base: ActionListener,
+    pub jouter: *mut ImageToolJFrame,
+    pub jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>,
+}
+
+
+impl ImageToolJFrameAnonymous12 {
+
+    pub fn new_struct(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).processingJMenuActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for ImageToolJFrameAnonymous12 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for ImageToolJFrameAnonymous12 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct ImageToolJFrameAnonymous13 {
+    pub base: ActionListener,
+    pub jouter: *mut ImageToolJFrame,
+    pub jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>,
+}
+
+
+impl ImageToolJFrameAnonymous13 {
+
+    pub fn new_struct(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).openImageJMenuItemActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for ImageToolJFrameAnonymous13 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for ImageToolJFrameAnonymous13 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct ImageToolJFrameAnonymous14 {
+    pub base: ActionListener,
+    pub jouter: *mut ImageToolJFrame,
+    pub jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>,
+}
+
+
+impl ImageToolJFrameAnonymous14 {
+
+    pub fn new_struct(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).fileJMenuActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for ImageToolJFrameAnonymous14 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for ImageToolJFrameAnonymous14 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct ImageToolJFrameAnonymous15 {
+    pub base: ActionListener,
+    pub jouter: *mut ImageToolJFrame,
+    pub jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>,
+}
+
+
+impl ImageToolJFrameAnonymous15 {
+
+    pub fn new_struct(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Self {
+        let mut this = Self {
+            base: ActionListener::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut ImageToolJFrame, jouter_rc: Option<Rc<RefCell<ImageToolJFrame>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn actionPerformed(&mut self, mut evt: Option<Rc<RefCell<ActionEvent>>>) {
+            (unsafe { &mut *self.jouter }).okJButtonActionPerformed(evt.clone());
+        }
+}
+impl std::ops::Deref for ImageToolJFrameAnonymous15 {
+    type Target = ActionListener;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for ImageToolJFrameAnonymous15 {
     fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
 }
 

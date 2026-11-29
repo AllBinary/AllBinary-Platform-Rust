@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.commerce.inventory.item
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -68,8 +68,8 @@ impl ItemView {
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(self.itemInterface).toHashMap();
-        let mut keySet: Option<Rc<RefCell<dyn Set>>> = jcall!(hashMap).keySet();
-        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(ItemData_ITEM.with(Clone::clone).clone());
+        let mut keySet: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(hashMap).keySet();
+        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(crate::org::allbinary::business::user::commerce::inventory::item::ItemData::ItemData_ITEM.with(Clone::clone).clone());
         let mut basicItemView: Option<Rc<RefCell<BasicItemView>>> = BasicItemView::new(self.itemInterface.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::business::user::commerce::inventory::item::ItemInterface::ItemInterface>>), self.vector.clone());
         jcall!(node).appendChild(jcall!(basicItemView).toXmlNode(document.clone()));
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();

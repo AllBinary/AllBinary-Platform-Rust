@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.java.runtime.process.git
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -66,7 +66,7 @@ impl GitProcessHelper {
         let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
         let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
         let mut THIS_IS_SLOW: String = String::from("This is slow consider path exclusion instead");
-        jcall!(logUtil).putF(THIS_IS_SLOW.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+        jcall!(logUtil).putF(THIS_IS_SLOW.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         this
     }
 
@@ -84,7 +84,7 @@ impl GitProcessHelper {
     // throws IOException, InterruptedException
     // Java overloaded method: Rust needs a different name
     pub fn trackedFiles3(&mut self, mut rootAsString: String, mut pathspec: String, mut suffix: String) -> Option<Rc<RefCell<dyn List<String>>>> {
-        let mut process: Option<Rc<RefCell<Process>>> = jcall!(jcall!(ProcessBuilder::new({ let java_field = jcall!(self.trackedStrings).GIT_COMMAND.clone(); java_field }.clone(), { let java_field = jcall!(self.trackedStrings).CHANGE_DIRECTORY_OPTION.clone(); java_field }.clone(), rootAsString.clone(), { let java_field = jcall!(self.trackedStrings).LIST_FILES_COMMAND.clone(); java_field }.clone(), { let java_field = jcall!(self.trackedStrings).SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE.clone(); java_field }.clone(), { let java_field = jcall!(self.trackedStrings).PATHSPEC_SEPARATOR.clone(); java_field }.clone(), pathspec.clone())).redirectError({ let java_field = jcall!(unsafe { ProcessBuilder_Redirect.clone() }).INHERIT.clone(); java_field }.clone())).start();
+        let mut process: Option<Rc<RefCell<Process>>> = jcall!(jcall!(ProcessBuilder::new(({ let java_field = jcall!(self.trackedStrings).GIT_COMMAND.clone(); java_field }).clone(), ({ let java_field = jcall!(self.trackedStrings).CHANGE_DIRECTORY_OPTION.clone(); java_field }).clone(), rootAsString.clone(), ({ let java_field = jcall!(self.trackedStrings).LIST_FILES_COMMAND.clone(); java_field }).clone(), ({ let java_field = jcall!(self.trackedStrings).SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE.clone(); java_field }).clone(), ({ let java_field = jcall!(self.trackedStrings).PATHSPEC_SEPARATOR.clone(); java_field }).clone(), pathspec.clone())).redirectError(({ let java_field = jcall!(unsafe { ProcessBuilder_Redirect.clone() }).INHERIT.clone(); java_field }).clone())).start();
         let mut output: Vec<i8> = jcall!(jcall!(process).getInputStream()).readAllBytes();
         let mut exitCode: i32 = jcall!(process).waitFor();
         if exitCode != 0 {
@@ -110,7 +110,7 @@ impl GitProcessHelper {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut nativeFile: Option<Rc<RefCell<File>>> = AbFileNativeUtil::get(file.clone());
             let mut parentFile: Option<Rc<RefCell<File>>> = jcall!(nativeFile).getParentFile();
-            let mut process: Option<Rc<RefCell<Process>>> = jcall!(jcall!(ProcessBuilder::new({ let java_field = jcall!(self.trackedStrings).GIT_COMMAND.clone(); java_field }.clone(), { let java_field = jcall!(self.trackedStrings).CHANGE_DIRECTORY_OPTION.clone(); java_field }.clone(), jcall!(parentFile).getPath(), { let java_field = jcall!(self.trackedStrings).LIST_FILES_COMMAND.clone(); java_field }.clone(), { let java_field = jcall!(self.trackedStrings).ERROR_UNMATCH_OPTION.clone(); java_field }.clone(), { let java_field = jcall!(self.trackedStrings).PATHSPEC_SEPARATOR.clone(); java_field }.clone(), jcall!(nativeFile).getName())).redirectErrorStream(true)).start();
+            let mut process: Option<Rc<RefCell<Process>>> = jcall!(jcall!(ProcessBuilder::new(({ let java_field = jcall!(self.trackedStrings).GIT_COMMAND.clone(); java_field }).clone(), ({ let java_field = jcall!(self.trackedStrings).CHANGE_DIRECTORY_OPTION.clone(); java_field }).clone(), jcall!(parentFile).getPath(), ({ let java_field = jcall!(self.trackedStrings).LIST_FILES_COMMAND.clone(); java_field }).clone(), ({ let java_field = jcall!(self.trackedStrings).ERROR_UNMATCH_OPTION.clone(); java_field }).clone(), ({ let java_field = jcall!(self.trackedStrings).PATHSPEC_SEPARATOR.clone(); java_field }).clone(), jcall!(nativeFile).getName())).redirectErrorStream(true)).start();
             jcall!(jcall!(process).getInputStream()).readAllBytes();
             return Some(jcall!(process).waitFor() == 0);
         })) {

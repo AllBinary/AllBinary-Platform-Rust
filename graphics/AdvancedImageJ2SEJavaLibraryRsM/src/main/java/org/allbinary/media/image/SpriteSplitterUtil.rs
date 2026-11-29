@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.media.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -97,15 +97,15 @@ impl SpriteSplitterUtil {
         let mut bufferedImageArray: Vec<Option<Rc<RefCell<BufferedImage>>>> = jcall!(imageProcessorInput).getBufferedImageArray();
         for index in (0..(bufferedImageArray.len() as i32)) {
             bufferedImage = { let java_value = (bufferedImageArray[(index) as usize]).clone(); java_value }.clone();
-            jcall!(self.logUtil).putF(spriteType.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }.clone());
+            jcall!(self.logUtil).putF(spriteType.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone());
             if spriteType == self.HORIZONTAL_SPRITE {
                 let mut cellHeight: i32 = jcall!(bufferedImage).getHeight() / totalAnimations;
                 let mut cellWidth: i32 = jcall!(bufferedImage).getWidth() / totalFrames;
                 let mut columns: i32 = totalFrames.clone();
                 let mut rows: i32 = totalAnimations.clone();
                 generatedBufferedImageArray = vec![vec![None; (columns) as usize]; (rows) as usize];
-                jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", format!("{}{}", String::from("Processing Individual Cells columns: "), columns), String::from(" rows: ")), rows), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }.clone());
-                jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", format!("{}{}", String::from("Processing Individual Cells cellHeight: "), cellHeight), String::from(" cellWidth: ")), cellWidth), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }.clone());
+                jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", format!("{}{}", String::from("Processing Individual Cells columns: "), columns), String::from(" rows: ")), rows), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone());
+                jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", format!("{}{}", String::from("Processing Individual Cells cellHeight: "), cellHeight), String::from(" cellWidth: ")), cellWidth), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone());
                 let mut imageUtil: Option<Rc<RefCell<ImageUtil>>> = ImageUtil::getInstance();
                 let mut nameEnding: String = String::new();
                 let mut x: i32 = 0;
@@ -118,11 +118,11 @@ impl SpriteSplitterUtil {
                         if increaseWidth != 0 || increaseHeight != 0 {
                             generatedBufferedImageArray[(index2) as usize][(index3) as usize] = jcall!(imageUtil).createBufferedImageAllowTranslate(generatedBufferedImageArray[(index2) as usize][(index3) as usize].clone(), cellWidth + increaseWidth, cellHeight + increaseHeight, false, true);
                         }
-                        nameEnding = { let java_value = (jcall!(StringMaker::new()).appendint(index2.clone()).append({ let java_field = jcall!(self.commonSeps).UNDERSCORE.clone(); java_field }.clone()).appendint(index3.clone()).toString()).clone(); java_value };
+                        nameEnding = { let java_value = (jcall!(StringMaker::new()).appendint(index2.clone()).append(({ let java_field = jcall!(self.commonSeps).UNDERSCORE.clone(); java_field }).clone()).appendint(index3.clone()).toString()).clone(); java_value };
                         jcall!(visitor).visit(generatedBufferedImageArray[(index2) as usize][(index3) as usize].clone(), nameEnding.clone(), index.clone());
                     }
                 }
-                jcall!(self.logUtil).putF(String::from("Processing Rows from Cells"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }.clone());
+                jcall!(self.logUtil).putF(String::from("Processing Rows from Cells"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone());
                 let mut imageUnifierProperties: Option<Rc<RefCell<ImageUnifierProperties>>> = ImageUnifierProperties::new();
                 jcall!(imageUnifierProperties).setRows(Some((1) as i32));
                 jcall!(imageUnifierProperties).setColumns(Some((columns.clone()) as i32));
@@ -133,7 +133,7 @@ impl SpriteSplitterUtil {
                     let mut tempBufferedImageArray: Vec<Option<Rc<RefCell<BufferedImage>>>> = vec![None; (columns) as usize];
                     for index3 in (0..columns) {
                         tempBufferedImageArray[(index3) as usize] = { let java_value = (generatedBufferedImageArray[(index2) as usize][(index3) as usize]).clone(); java_value }.clone();
-                        nameEnding = { let java_value = (jcall!(StringMaker::new()).appendint(index2.clone()).append({ let java_field = jcall!(self.commonSeps).UNDERSCORE.clone(); java_field }.clone()).appendint(1).append(self._ROW.clone()).toString()).clone(); java_value };
+                        nameEnding = { let java_value = (jcall!(StringMaker::new()).appendint(index2.clone()).append(({ let java_field = jcall!(self.commonSeps).UNDERSCORE.clone(); java_field }).clone()).appendint(1).append(self._ROW.clone()).toString()).clone(); java_value };
                     }
                     let mut generatedBufferedImage: Option<Rc<RefCell<BufferedImage>>> = jcall!(ImageUnifierUtil::ImageUnifierUtil::getInstance()).getImage(tempBufferedImageArray.clone(), imageUnifierProperties.clone());
                     jcall!(visitor).visit(generatedBufferedImage.clone(), nameEnding.clone(), index.clone());
@@ -146,7 +146,7 @@ impl SpriteSplitterUtil {
                 let mut columns: i32 = totalAnimations.clone();
                 let mut rows: i32 = totalFrames2.clone();
                 generatedBufferedImageArray = vec![vec![None; (columns) as usize]; (rows) as usize];
-                jcall!(self.logUtil).putF(String::from("Processing Individual Cells for each Direction"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }.clone());
+                jcall!(self.logUtil).putF(String::from("Processing Individual Cells for each Direction"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone());
                 let mut nameEnding: String = String::new();
                 let mut x: i32 = 0;
                 let mut y: i32 = 0;
@@ -158,7 +158,7 @@ impl SpriteSplitterUtil {
                         if increaseWidth != 0 || increaseHeight != 0 {
                             generatedBufferedImageArray[(index2) as usize][(index3) as usize] = jcall!(ImageUtil::getInstance()).createBufferedImageAllowTranslate(generatedBufferedImageArray[(index2) as usize][(index3) as usize].clone(), cellWidth + increaseWidth, cellHeight + increaseHeight, false, true);
                         }
-                        nameEnding = { let java_value = (jcall!(StringMaker::new()).append(jcall!(self.commonStrings).DIRECTION_NAME[(index2) as usize].clone()).append({ let java_field = jcall!(self.commonSeps).UNDERSCORE.clone(); java_field }.clone()).appendint(index3.clone()).toString()).clone(); java_value };
+                        nameEnding = { let java_value = (jcall!(StringMaker::new()).append(jcall!(self.commonStrings).DIRECTION_NAME[(index2) as usize].clone()).append(({ let java_field = jcall!(self.commonSeps).UNDERSCORE.clone(); java_field }).clone()).appendint(index3.clone()).toString()).clone(); java_value };
                         jcall!(visitor).visit(generatedBufferedImageArray[(index2) as usize][(index3) as usize].clone(), nameEnding.clone(), index.clone());
                     }
                 }
@@ -167,13 +167,13 @@ impl SpriteSplitterUtil {
                 jcall!(imageUnifierProperties).setColumns(Some((columns.clone()) as i32));
                 let mut imageUnifierCell: Option<Rc<RefCell<ImageUnifierCell>>> = ImageUnifierCell::new(Some((cellWidth - (2 * widthReduction)) as i32) + increaseWidth, Some((cellHeight - (2 * heightReduction) + increaseHeight) as i32));
                 jcall!(imageUnifierProperties).setImageUnifierCell(imageUnifierCell.clone());
-                jcall!(self.logUtil).putF(String::from("Processing Rows from Cells for each Direction"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }.clone());
+                jcall!(self.logUtil).putF(String::from("Processing Rows from Cells for each Direction"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone());
                 for index2 in (0..rows) {
                     y = cellHeight * index2;
                     let mut tempBufferedImageArray: Vec<Option<Rc<RefCell<BufferedImage>>>> = vec![None; (columns) as usize];
                     for index3 in (0..columns) {
                         tempBufferedImageArray[(index3) as usize] = { let java_value = (generatedBufferedImageArray[(index2) as usize][(index3) as usize]).clone(); java_value }.clone();
-                        nameEnding = { let java_value = (jcall!(StringMaker::new()).append(jcall!(self.commonStrings).DIRECTION_NAME[(index2) as usize].clone()).append({ let java_field = jcall!(self.commonSeps).UNDERSCORE.clone(); java_field }.clone()).appendint(1).append(self._ROW.clone()).toString()).clone(); java_value };
+                        nameEnding = { let java_value = (jcall!(StringMaker::new()).append(jcall!(self.commonStrings).DIRECTION_NAME[(index2) as usize].clone()).append(({ let java_field = jcall!(self.commonSeps).UNDERSCORE.clone(); java_field }).clone()).appendint(1).append(self._ROW.clone()).toString()).clone(); java_value };
                     }
                     let mut generatedBufferedImage: Option<Rc<RefCell<BufferedImage>>> = jcall!(ImageUnifierUtil::ImageUnifierUtil::getInstance()).getImage(tempBufferedImageArray.clone(), imageUnifierProperties.clone());
                     jcall!(visitor).visit(generatedBufferedImage.clone(), nameEnding.clone(), index.clone());

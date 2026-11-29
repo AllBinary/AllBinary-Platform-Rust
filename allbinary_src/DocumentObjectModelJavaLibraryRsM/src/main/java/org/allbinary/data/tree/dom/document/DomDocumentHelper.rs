@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.data.tree.dom.document
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -21,6 +21,7 @@ use crate::java::io::InputStream::InputStream;
 // use crate::java::io::StringBufferInputStream::StringBufferInputStream;
 // use crate::javax::xml::parsers::DocumentBuilder::DocumentBuilder;
 // use crate::javax::xml::parsers::DocumentBuilderFactory::DocumentBuilderFactory;
+use crate::org::allbinary::string::CommonPhoneStrings::CommonPhoneStrings;
 use crate::org::w3c::dom::Document::Document;
 use crate::java::lang::Exception::*;
 
@@ -54,12 +55,13 @@ impl DomDocumentHelper {
     
 
     pub fn init() {
-        System::System::setProperty(String::from("jdk.xml.maxElementDepth"), String::from("0"));
-        System::System::setProperty(String::from("jdk.xml.xpathExprOpLimit"), String::from("0"));
-        System::System::setProperty(String::from("jdk.xml.xpathTotalOpLimit"), String::from("0"));
+        let mut commonPhoneStrings: Option<Rc<RefCell<CommonPhoneStrings>>> = CommonPhoneStrings::getInstance();
+        crate::java::lang::SystemProperties::java_system_set_property(String::from("jdk.xml.maxElementDepth"), ({ let java_field = jcall!(commonPhoneStrings).ZERO.clone(); java_field }).clone());
+        crate::java::lang::SystemProperties::java_system_set_property(String::from("jdk.xml.xpathExprOpLimit"), ({ let java_field = jcall!(commonPhoneStrings).ZERO.clone(); java_field }).clone());
+        crate::java::lang::SystemProperties::java_system_set_property(String::from("jdk.xml.xpathTotalOpLimit"), ({ let java_field = jcall!(commonPhoneStrings).ZERO.clone(); java_field }).clone());
         let mut LIMIT: String = String::from("500000");
-        System::System::setProperty(String::from("jdk.xml.maxGeneralEntitySizeLimit"), LIMIT.clone());
-        System::System::setProperty(String::from("jdk.xml.totalEntitySizeLimit"), LIMIT.clone());
+        crate::java::lang::SystemProperties::java_system_set_property(String::from("jdk.xml.maxGeneralEntitySizeLimit"), LIMIT.clone());
+        crate::java::lang::SystemProperties::java_system_set_property(String::from("jdk.xml.totalEntitySizeLimit"), LIMIT.clone());
     }
     
 

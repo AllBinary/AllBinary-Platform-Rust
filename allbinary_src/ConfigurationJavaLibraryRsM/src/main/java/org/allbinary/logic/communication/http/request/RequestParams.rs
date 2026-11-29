@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.http.request
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -67,7 +67,7 @@ impl RequestParams {
         this.commonStrings = CommonStrings::getInstance();
         this.KEY = String::from("Key: ");
         this.VALUE = String::from(" Value: ");
-        jcall!(this.logUtil).putF(String::from("New RequestParams Size: 0"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+        jcall!(this.logUtil).putF(String::from("New RequestParams Size: 0"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         this
     }
 
@@ -89,7 +89,7 @@ impl RequestParams {
         this.KEY = String::from("Key: ");
         this.VALUE = String::from(" Value: ");
         this.map = { let java_value = (jcall!(request).getParameterMap()).clone(); java_value };
-        { let java_receiver = this.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("RequestParams Size: "), { let java_value = jcall!(jcall!(this.getMap()).keySet()).size(); java_value }), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = this.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("RequestParams Size: "), ({ let java_value = jcall!(jcall!(this.getMap()).keySet()).size(); java_value })), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         this
     }
 
@@ -111,7 +111,7 @@ impl RequestParams {
         this.KEY = String::from("Key: ");
         this.VALUE = String::from(" Value: ");
         this.map = { let java_value = (jcall!(jcall!(pageContext).getRequest()).getParameterMap()).clone(); java_value };
-        { let java_receiver = this.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Request Params Size: "), { let java_value = jcall!(jcall!(this.getMap()).keySet()).size(); java_value }), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = this.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Request Params Size: "), ({ let java_value = jcall!(jcall!(this.getMap()).keySet()).size(); java_value })), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         this
     }
 
@@ -132,9 +132,9 @@ impl RequestParams {
 
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(RequestData_REQUEST.with(Clone::clone).clone());
+            let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(crate::org::allbinary::logic::communication::http::request::RequestData::RequestData_REQUEST.with(Clone::clone).clone());
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-            let mut keys: Option<Rc<RefCell<dyn Set>>> = jcall!(self.map).keySet();
+            let mut keys: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(self.map).keySet();
             let mut keyArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(keys).toArray();
             let mut size: i32 = (keyArray.len() as i32).clone();
             for i in (0..size) {
@@ -146,7 +146,7 @@ impl RequestParams {
                 jcall!(stringBuffer).append(self.VALUE.clone());
                 jcall!(stringBuffer).append(values[(0) as usize].clone());
                 { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("toXmlNode(document)"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-                jcall!(node).appendChild(ModDomHelper::createNameValueNodes4(document.clone(), RequestData_PARAMETER.with(Clone::clone).clone(), key.clone().clone(), values[(0) as usize].clone().clone()));
+                jcall!(node).appendChild(ModDomHelper::createNameValueNodes4(document.clone(), crate::org::allbinary::logic::communication::http::request::RequestData::RequestData_PARAMETER.with(Clone::clone).clone(), key.clone().clone(), values[(0) as usize].clone().clone()));
             }
             return Some(node.clone());
         })) {
@@ -154,7 +154,7 @@ impl RequestParams {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("toXmlNode(document)"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("toXmlNode(document)"), crate::java_into_object(e.clone()));
             return None;
             None
             }
@@ -165,7 +165,7 @@ impl RequestParams {
     // throws Exception
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        let mut keys: Option<Rc<RefCell<dyn Set>>> = jcall!(self.map).keySet();
+        let mut keys: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(self.map).keySet();
         let mut keyArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(keys).toArray();
         let mut size: i32 = (keyArray.len() as i32).clone();
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();

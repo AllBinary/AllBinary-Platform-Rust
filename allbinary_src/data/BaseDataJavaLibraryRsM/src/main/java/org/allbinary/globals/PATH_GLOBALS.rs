@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.globals
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -61,27 +61,27 @@ impl PATH_GLOBALS {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         let mut abPathData: Option<Rc<RefCell<AbPathData>>> = AbPathData::getInstance();
         jcall!(stringBuffer).append(String::from("data"));
-        jcall!(stringBuffer).append({ let java_field = jcall!(abPathData).SEPARATOR.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(abPathData).SEPARATOR.clone(); java_field }).clone());
         this.DATA_PATH = { let java_value = (jcall!(stringBuffer).toString()).clone(); java_value };
         jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
         jcall!(stringBuffer).append(this.DATA_PATH.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(CommonStrings::getInstance()).INIT.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(abPathData).SEPARATOR.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(CommonStrings::getInstance()).INIT.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(abPathData).SEPARATOR.clone(); java_field }).clone());
         this.INIT_PATH = { let java_value = (jcall!(stringBuffer).toString()).clone(); java_value };
         jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
         jcall!(stringBuffer).append(this.DATA_PATH.clone());
         jcall!(stringBuffer).append(String::from("log"));
-        jcall!(stringBuffer).append({ let java_field = jcall!(abPathData).SEPARATOR.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(abPathData).SEPARATOR.clone(); java_field }).clone());
         this.LOG_PATH = { let java_value = (jcall!(stringBuffer).toString()).clone(); java_value };
         jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
         jcall!(stringBuffer).append(this.DATA_PATH.clone());
         jcall!(stringBuffer).append(String::from("backup"));
-        jcall!(stringBuffer).append({ let java_field = jcall!(abPathData).SEPARATOR.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(abPathData).SEPARATOR.clone(); java_field }).clone());
         this.BACKUP_PATH = { let java_value = (jcall!(stringBuffer).toString()).clone(); java_value };
         jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
         jcall!(stringBuffer).append(this.INIT_PATH.clone());
         jcall!(stringBuffer).append(String::from("views"));
-        jcall!(stringBuffer).append({ let java_field = jcall!(abPathData).SEPARATOR.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(abPathData).SEPARATOR.clone(); java_field }).clone());
         this.VIEWS_PATH = { let java_value = (jcall!(stringBuffer).toString()).clone(); java_value };
         this
     }

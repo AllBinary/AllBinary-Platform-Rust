@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.logic
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -55,7 +55,7 @@ impl ABSystemWrapper {
 
     pub fn arraycopy<T: Clone>(&mut self, src: &[T], srcPos: i32, dest: &mut [T], destPos: i32, length: i32) {
         
-                { let java_copy_source = src[(srcPos) as usize..(srcPos + length) as usize].to_vec(); dest[(destPos) as usize..(destPos + length) as usize].clone_from_slice(&java_copy_source); };
+                { let java_copy_source = src[(srcPos) as usize..(srcPos + length) as usize].to_vec(); let java_copy_start = (destPos) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); dest[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
     }
     
 

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.globals
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -60,8 +60,8 @@ impl UrlGlobalsView {
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        jcall!(hashMap).put(crate::java_into_object(UrlGlobalsData_WEBAPPPATH.with(Clone::clone).clone()), crate::java_into_object(jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).URLGLOBALS.clone(); java_field }).getWebappPath()));
-        let mut node: Option<Rc<RefCell<Node>>> = ModDomHelper::createNameValueNodes_Document_String_HashMap(document.clone(), UrlGlobalsData_NAME.with(Clone::clone).clone(), hashMap.clone());
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::globals::UrlGlobalsData::UrlGlobalsData_WEBAPPPATH.with(Clone::clone).clone()), crate::java_into_object(URLGLOBALS::URLGLOBALS::getWebappPath()));
+        let mut node: Option<Rc<RefCell<Node>>> = ModDomHelper::createNameValueNodes_Document_String_HashMap(document.clone(), crate::org::allbinary::globals::UrlGlobalsData::UrlGlobalsData_NAME.with(Clone::clone).clone(), hashMap.clone());
         return node.clone();
     }
 }

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.transform.info
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -74,6 +74,8 @@ impl std::ops::DerefMut for TransformInfoHttpStoreNoManipulation {
 impl crate::org::allbinary::logic::visual::transform::info::TransformInfo::TransformInfoDyn for TransformInfoHttpStoreNoManipulation {
     fn as_TransformInfo(&self) -> &crate::org::allbinary::logic::visual::transform::info::TransformInfo::TransformInfo { &self.base.base.base }
     fn as_TransformInfo_mut(&mut self) -> &mut crate::org::allbinary::logic::visual::transform::info::TransformInfo::TransformInfo { &mut self.base.base.base }
+    fn setStoreName(&mut self, p1: String) { crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpStore::TransformInfoHttpStore::setStoreName(crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpStore::TransformInfoHttpStoreDyn::as_TransformInfoHttpStore_mut(self), p1) }
+    fn getStoreName(&mut self) -> String { crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpStore::TransformInfoHttpStore::getStoreName(crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpStore::TransformInfoHttpStoreDyn::as_TransformInfoHttpStore_mut(self)) }
     fn setObjectConfigFile(&mut self, mut value: String) { Self::setObjectConfigFile(self, value) }
     fn setObjectConfig(&mut self, mut value: String) { Self::setObjectConfig(self, value) }
     fn getTemplateFilePath(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> { crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpStore::TransformInfoHttpStore::getTemplateFilePath(crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpStore::TransformInfoHttpStoreDyn::as_TransformInfoHttpStore_mut(self)) }

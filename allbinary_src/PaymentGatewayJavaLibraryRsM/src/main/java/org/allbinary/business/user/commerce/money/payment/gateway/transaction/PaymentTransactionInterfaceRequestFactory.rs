@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.commerce.money.payment.gateway.transaction
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -42,6 +42,9 @@ use crate::org::allbinary::logic::string::StringValidationUtil::StringValidation
 use crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface::TransformInfoHttpInterface;
 use crate::org::allbinary::logic::visual::transform::info::TransformInfoInterface::TransformInfoInterface;
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
+use crate::org::allbinary::globals::GLOBALS2::GLOBALS2;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::PaymentTransactionInterface::PaymentTransactionInterface;
 
@@ -93,8 +96,8 @@ impl PaymentTransactionInterfaceRequestFactory {
             let mut httpTransformInfoInterface: Option<Rc<RefCell<dyn TransformInfoHttpInterface>>> = (|| -> Option<Rc<RefCell<dyn TransformInfoHttpInterface>>> { panic!("ClassCastException: a Rust dyn TransformInfoInterface cannot be cast to dyn TransformInfoHttpInterface") })();
             let mut pageContext: Option<Rc<RefCell<PageContext>>> = jcall!(httpTransformInfoInterface).getPageContext();
             let mut httpServletRequest: Option<Rc<RefCell<HttpServletRequest>>> = (jcall!(pageContext).getRequest()).clone() /* as HttpServletRequest */;
-            let mut command: String = jcall!(httpServletRequest).getParameter({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).GLOBALS2.clone(); java_field }).ADMINCOMMAND.clone(); java_field }.clone());
-            if true && (command.cmp(&{ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).GLOBALS2.clone(); java_field }).AUTHORIZEFORMEVALBODYONERROR.clone(); java_field }.clone()) as i32) == 0 {
+            let mut command: String = jcall!(httpServletRequest).getParameter(crate::org::allbinary::globals::GLOBALS2::GLOBALS2_ADMINCOMMAND.with(Clone::clone).clone());
+            if true && (command.cmp(&crate::org::allbinary::globals::GLOBALS2::GLOBALS2_AUTHORIZEFORMEVALBODYONERROR.with(Clone::clone).clone()) as i32) == 0 {
                 return Some(self.generateFromTestData(transformInfoInterface.clone()));
             } else {
                 let mut propertiesHashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(httpTransformInfoInterface).getPropertiesHashMap();
@@ -105,10 +108,10 @@ impl PaymentTransactionInterfaceRequestFactory {
                 let mut orderHistoryEntityInterface: Option<Rc<RefCell<dyn OrderHistoryEntityInterface>>> = OrderHistoryEntityFactory::getInstance().map(|reference| reference as Rc<RefCell<dyn OrderHistoryEntityInterface>>);
                 let mut orderReview: Option<Rc<RefCell<OrderHistory>>> = jcall!(orderHistoryEntityInterface).getOrder(orderId.clone());
                 let mut orderPaymentInfo: Option<Rc<RefCell<Payment>>> = jcall!(orderReview).getPaymentInfo();
-                jcall!(orderPaymentInfo).setTransactionType(jcall!({ let java_field = jcall!(TransactionTypeFactory::getInstance()).SALE.clone(); java_field }).toString());
-                jcall!(orderPaymentInfo).setTenderType(jcall!({ let java_field = jcall!(TenderTypeFactory::getInstance()).CREDITCARD.clone(); java_field }).toString());
+                jcall!(orderPaymentInfo).setTransactionType(jcall!(({ let java_field = jcall!(TransactionTypeFactory::getInstance()).SALE.clone(); java_field })).toString());
+                jcall!(orderPaymentInfo).setTenderType(jcall!(({ let java_field = jcall!(TenderTypeFactory::getInstance()).CREDITCARD.clone(); java_field })).toString());
                 jcall!(orderReview).setPaymentInfo(orderPaymentInfo.clone());
-                if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).PAYMENT.clone(); java_field }.clone()) {
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PAYMENT.clone(); java_field }).clone())) {
                     { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(orderReview).getId(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getPaymentTransactionInterface()"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 }
                 let mut paymentTransactionInterface: Option<Rc<RefCell<dyn PaymentTransactionInterface>>> = jcall!(PaymentTransactionInterfaceFactory::PaymentTransactionInterfaceFactory::getInstance()).getInstance1(orderReview.clone());
@@ -119,8 +122,8 @@ impl PaymentTransactionInterfaceRequestFactory {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).PAYMENTERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getPaymentTransactionInterface()"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PAYMENTERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getPaymentTransactionInterface()"), crate::java_into_object(e.clone()));
             }
             panic!("{:?}", e);
             None
@@ -152,7 +155,7 @@ impl PaymentTransactionInterfaceRequestFactory {
             jcall!(orderReview).setPaymentMethod(gatewayName.clone());
             jcall!(orderReview).setUserName(String::from("testing"));
             let mut orderId: String = jcall!(httpServletRequest).getParameter(String::from("orderNumber"));
-            if false || (orderId.cmp(&{ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()) as i32) == 0 {
+            if false || (orderId.cmp(&({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()) as i32) == 0 {
                 orderId = { let java_value = (jcall!(OrderIdGenerator::new()).getNext()).clone(); java_value };
                 jcall!(orderReview).setId(orderId.clone());
                 let mut account: String = jcall!(httpServletRequest).getParameter(String::from("account"));
@@ -196,8 +199,8 @@ impl PaymentTransactionInterfaceRequestFactory {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).PAYMENTERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("generatePaymentTransactionInterfaceFromTestData()"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PAYMENTERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("generatePaymentTransactionInterfaceFromTestData()"), crate::java_into_object(e.clone()));
             }
             panic!("{:?}", e);
             None

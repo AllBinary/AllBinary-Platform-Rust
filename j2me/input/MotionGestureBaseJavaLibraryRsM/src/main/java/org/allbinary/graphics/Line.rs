@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -48,7 +48,7 @@ impl Line {
             deltaX: 0.0,
             deltaY: 0.0,
         };
-        this.p1 = { let java_value = ({ let java_field = jcall!(PointFactory::PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }).clone(); java_value }.clone();
+        this.p1 = { let java_value = (({ let java_field = jcall!(PointFactory::PointFactory::getInstance()).ZERO_ZERO.clone(); java_field })).clone(); java_value }.clone();
         this.p2 = this.p1.clone();
         this.setP1(p1.clone());
         this.setP2(p2.clone());
@@ -66,8 +66,8 @@ impl Line {
     
 
     pub fn update(&mut self) {
-        self.deltaX = { let java_value = (((jcall!(self.getP1()).getX()) as f64) - { let java_value = ((jcall!(self.getP2()).getX()) as f64); java_value }).clone(); java_value };
-        self.deltaY = { let java_value = (((jcall!(self.getP1()).getY()) as f64) - { let java_value = ((jcall!(self.getP2()).getY()) as f64); java_value }).clone(); java_value };
+        self.deltaX = { let java_value = (((jcall!(self.getP1()).getX()) as f64) - ({ let java_value = ((jcall!(self.getP2()).getX()) as f64); java_value })).clone(); java_value };
+        self.deltaY = { let java_value = (((jcall!(self.getP1()).getY()) as f64) - ({ let java_value = ((jcall!(self.getP2()).getY()) as f64); java_value })).clone(); java_value };
     }
     
 

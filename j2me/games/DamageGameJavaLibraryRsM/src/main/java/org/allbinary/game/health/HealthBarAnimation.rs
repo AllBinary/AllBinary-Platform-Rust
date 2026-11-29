@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.health
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -63,7 +63,7 @@ impl HealthBarAnimation {
         this.allbinaryLayer = layerInterface.clone();
         this.location = location.clone();
         let mut basicHudFactory: Option<Rc<RefCell<BasicHudFactory>>> = BasicHudFactory::getInstance();
-        if this.location != { let java_field = jcall!(basicHudFactory).TOPLEFT.clone(); java_field } && this.location != { let java_field = jcall!(basicHudFactory).BOTTOMLEFT.clone(); java_field } {
+        if this.location != ({ let java_field = jcall!(basicHudFactory).TOPLEFT.clone(); java_field }) && this.location != ({ let java_field = jcall!(basicHudFactory).BOTTOMLEFT.clone(); java_field }) {
             panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("Location Not Valid"))));
         }
         if jcall!(layerInterface).getWidth() > 40 {
@@ -85,16 +85,16 @@ impl HealthBarAnimation {
         self.x2 = newX2.clone();
         let mut quarter: i32 = (jcall!(self.allbinaryLayer).getWidth() >> 2);
         if self.x2 > quarter * 3 {
-            self.basicColor = { let java_value = ({ let java_field = jcall!(self.basicColorFactory).GREEN.clone(); java_field }).clone(); java_value }.clone();
+            self.basicColor = { let java_value = (({ let java_field = jcall!(self.basicColorFactory).GREEN.clone(); java_field })).clone(); java_value }.clone();
             self.colorP = { let java_value = (jcall!(self.basicColor).intValue()).clone(); java_value };
         } else if self.x2 > quarter * 2 {
-            self.basicColor = { let java_value = ({ let java_field = jcall!(self.basicColorFactory).YELLOW.clone(); java_field }).clone(); java_value }.clone();
+            self.basicColor = { let java_value = (({ let java_field = jcall!(self.basicColorFactory).YELLOW.clone(); java_field })).clone(); java_value }.clone();
             self.colorP = { let java_value = (jcall!(self.basicColor).intValue()).clone(); java_value };
         } else if self.x2 > quarter {
-            self.basicColor = { let java_value = ({ let java_field = jcall!(self.basicColorFactory).ORANGE.clone(); java_field }).clone(); java_value }.clone();
+            self.basicColor = { let java_value = (({ let java_field = jcall!(self.basicColorFactory).ORANGE.clone(); java_field })).clone(); java_value }.clone();
             self.colorP = { let java_value = (jcall!(self.basicColor).intValue()).clone(); java_value };
         } else {
-            self.basicColor = { let java_value = ({ let java_field = jcall!(self.basicColorFactory).RED.clone(); java_field }).clone(); java_value }.clone();
+            self.basicColor = { let java_value = (({ let java_field = jcall!(self.basicColorFactory).RED.clone(); java_field })).clone(); java_value }.clone();
             self.colorP = { let java_value = (jcall!(self.basicColor).intValue()).clone(); java_value };
         }
     }
@@ -102,9 +102,9 @@ impl HealthBarAnimation {
 
     pub fn getY(&mut self) -> i32 {
         let mut basicHudFactory: Option<Rc<RefCell<BasicHudFactory>>> = BasicHudFactory::getInstance();
-        if self.location == { let java_field = jcall!(basicHudFactory).TOPLEFT.clone(); java_field } {
+        if self.location == ({ let java_field = jcall!(basicHudFactory).TOPLEFT.clone(); java_field }) {
             return jcall!(jcall!(self.allbinaryLayer).getViewPosition()).getY() - 4;
-        } else if self.location == { let java_field = jcall!(basicHudFactory).BOTTOMLEFT.clone(); java_field } {
+        } else if self.location == ({ let java_field = jcall!(basicHudFactory).BOTTOMLEFT.clone(); java_field }) {
             return jcall!(jcall!(self.allbinaryLayer).getViewPosition()).getY2() + 4;
         }
         return -1;

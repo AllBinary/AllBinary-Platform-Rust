@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.terrain
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -31,7 +31,7 @@ pub struct BasicTerrainInfo {
     pub angle: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>>,
 }
 
-pub static BasicTerrainInfo_NULL_BASIC_TERRAIN_INFO: crate::JavaStatic<Option<Rc<RefCell<BasicTerrainInfo>>>> = crate::JavaStatic::new(|| BasicTerrainInfo::new({ let java_field = jcall!(AngleFactory::getInstance()).NOT_ANGLE.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>)));
+pub static BasicTerrainInfo_NULL_BASIC_TERRAIN_INFO: crate::JavaStatic<Option<Rc<RefCell<BasicTerrainInfo>>>> = crate::JavaStatic::new(|| BasicTerrainInfo::new(({ let java_field = jcall!(AngleFactory::getInstance()).NOT_ANGLE.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>)));
 
 impl BasicTerrainInfo {
 

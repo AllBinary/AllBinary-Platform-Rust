@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.transform.info
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -26,6 +26,7 @@ use crate::org::allbinary::business::context::modules::storefront::StoreFrontInt
 use crate::org::allbinary::logic::io::path::AbPath::AbPath;
 use crate::org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigInterface::TransformInfoObjectConfigInterface;
 use crate::org::w3c::dom::Document::Document;
+use crate::org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface::WeblisketSessionInterface;
 use crate::java::lang::Exception::*;
 use super::TransformInfoHttpInterface::TransformInfoHttpInterface;
 
@@ -42,7 +43,42 @@ pub struct TransformInfoBasic {
     pub storeFrontInterface: Option<Rc<RefCell<dyn StoreFrontInterface>>>,
 }
 
-// impl TransformInfoHttpInterface for TransformInfoBasic with the methods of the trait
+impl TransformInfoHttpInterface for TransformInfoBasic {
+    fn getWeblisketSession(&mut self) -> Option<Rc<RefCell<dyn WeblisketSessionInterface>>> { Self::getWeblisketSession(self) }
+    fn getPageContext(&mut self) -> Option<Rc<RefCell<PageContext>>> { Self::getPageContext(self) }
+    fn getPropertiesHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> { Self::getPropertiesHashMap(self) }
+}
+impl crate::org::allbinary::logic::visual::transform::info::TransformInfoInterface::TransformInfoInterface for TransformInfoBasic {
+    fn log(&mut self) -> String { Self::log(self) }
+    fn r#override(&mut self, mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>) { Self::r#override(self, hashMap) }
+    fn getName(&mut self) -> String { Self::getName(self) }
+    fn setStoreName(&mut self, mut value: String) { Self::setStoreName(self, value) }
+    fn getStoreName(&mut self) -> String { Self::getStoreName(self) }
+    fn getObjectFile(&mut self) -> String { Self::getObjectFile(self) }
+    fn getObject(&mut self) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> { Self::getObject(self) }
+    fn getTemplateFilePath(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> { Self::getTemplateFilePath(self) }
+    fn getTemplateFile(&mut self) -> String { Self::getTemplateFile(self) }
+    fn getTemplate(&mut self) -> String { Self::getTemplate(self) }
+    fn getDataFilePath(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> { Self::getDataFilePath(self) }
+    fn getDataFile(&mut self) -> String { Self::getDataFile(self) }
+    fn getDataDocument(&mut self) -> Option<Rc<RefCell<Document>>> { Self::getDataDocument(self) }
+    fn setName(&mut self, mut value: String) { Self::setName(self, value) }
+    fn setObjectFile(&mut self, mut value: String) { Self::setObjectFile(self, value) }
+    fn setObject(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) { Self::setObject(self, anyType) }
+    fn setObjectConfigInterface(&mut self, mut transformInfoObjectConfigInterface: Option<Rc<RefCell<dyn TransformInfoObjectConfigInterface>>>) { Self::setObjectConfigInterface(self, transformInfoObjectConfigInterface) }
+    fn getObjectConfigInterface(&mut self) -> Option<Rc<RefCell<dyn TransformInfoObjectConfigInterface>>> { Self::getObjectConfigInterface(self) }
+    fn setTemplateFile(&mut self, mut value: String) { Self::setTemplateFile(self, value) }
+    fn setTemplate(&mut self, mut value: String) { Self::setTemplate(self, value) }
+    fn setDataFile(&mut self, mut value: String) { Self::setDataFile(self, value) }
+    fn setData(&mut self, mut value: String) { Self::setData(self, value) }
+    fn setChild(&mut self) { Self::setChild(self) }
+    fn isChild(&mut self) -> bool { Self::isChild(self) }
+}
+impl crate::org::allbinary::data::tables::TableMappingInterface::TableMappingInterface for TransformInfoBasic {
+    fn getKey(&mut self) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> { Self::getKey(self) }
+    fn toVector(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> { Self::toVector(self) }
+    fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> { Self::toHashMap(self) }
+}
 
 impl TransformInfoBasic {
     
@@ -68,7 +104,7 @@ impl TransformInfoBasic {
     
 
     pub fn log(&mut self) -> String {
-        return { let java_field = jcall!(self.base.commonStrings).NOT_IMPLEMENTED.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(self.base.commonStrings).NOT_IMPLEMENTED.clone(); java_field }).clone();
     }
     
 
@@ -77,12 +113,12 @@ impl TransformInfoBasic {
     
 
     pub fn getName(&mut self) -> String {
-        return None;
+        return String::new();
     }
     
 
     pub fn getObjectFile(&mut self) -> String {
-        return None;
+        return String::new();
     }
     
 
@@ -106,12 +142,12 @@ impl TransformInfoBasic {
     
 
     pub fn getTemplateFile(&mut self) -> String {
-        return None;
+        return String::new();
     }
     
 
     pub fn getTemplate(&mut self) -> String {
-        return None;
+        return String::new();
     }
     
 
@@ -121,13 +157,13 @@ impl TransformInfoBasic {
     
 
     pub fn getDataFile(&mut self) -> String {
-        return None;
+        return String::new();
     }
     
 
     // throws Exception
     pub fn getDataDocument(&mut self) -> Option<Rc<RefCell<Document>>> {
-        panic!("{:?}", format!("{}: {:?}", "Exception", ({ let java_field = jcall!(self.base.commonStrings).NOT_IMPLEMENTED.clone(); java_field }.clone())));
+        panic!("{:?}", format!("{}: {:?}", "Exception", (({ let java_field = jcall!(self.base.commonStrings).NOT_IMPLEMENTED.clone(); java_field }).clone())));
     }
     
 
@@ -177,7 +213,7 @@ impl TransformInfoBasic {
     
 
     pub fn getImportUriPath(&mut self) -> String {
-        return None;
+        return String::new();
     }
     
 
@@ -201,6 +237,21 @@ impl TransformInfoBasic {
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         return None;
     }
+    
+
+    pub fn getWeblisketSession(&mut self) -> Option<Rc<RefCell<dyn WeblisketSessionInterface>>> {
+        return self.base.getWeblisketSession();
+    }
+    
+
+    pub fn getPageContext(&mut self) -> Option<Rc<RefCell<PageContext>>> {
+        return self.base.getPageContext();
+    }
+    
+
+    pub fn getPropertiesHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
+        return self.base.getPropertiesHashMap();
+    }
 }
 impl std::ops::Deref for TransformInfoBasic {
     type Target = AbContext;
@@ -213,6 +264,9 @@ impl std::ops::DerefMut for TransformInfoBasic {
 impl crate::org::allbinary::business::context::AbContext::AbContextDyn for TransformInfoBasic {
     fn as_AbContext(&self) -> &crate::org::allbinary::business::context::AbContext::AbContext { &self.base }
     fn as_AbContext_mut(&mut self) -> &mut crate::org::allbinary::business::context::AbContext::AbContext { &mut self.base }
+    fn getWeblisketSession(&mut self) -> Option<Rc<RefCell<dyn WeblisketSessionInterface>>> { Self::getWeblisketSession(self) }
+    fn getPageContext(&mut self) -> Option<Rc<RefCell<PageContext>>> { Self::getPageContext(self) }
+    fn getPropertiesHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> { Self::getPropertiesHashMap(self) }
 }
 
 

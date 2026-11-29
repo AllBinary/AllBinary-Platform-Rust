@@ -12,7 +12,7 @@
 // 
 // Generated Code Do Not Modify
 // package org.allbinary.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -139,12 +139,12 @@ impl LayerManagerLogging {
         { let java_receiver = self.stringBuilder.clone(); let java_arguments = (0, jcall!(self.stringBuilder).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
         let mut size: i32 = jcall!(layerManager).getSize();
         let mut commonSeps: Option<Rc<RefCell<CommonSeps>>> = CommonSeps::getInstance();
-        jcall!(self.stringBuilder).append(format!("{:x}", jcall!(TsUtil::getInstance()).hashCode(crate::java_into_object(layerManager.clone())))).append({ let java_field = jcall!(commonSeps).COLON_SEP.clone(); java_field }.clone());
-        jcall!(self.stringBuilder).appendint(size.clone()).append({ let java_field = jcall!(commonSeps).COLON_SEP.clone(); java_field }.clone());
+        jcall!(self.stringBuilder).append(format!("{:x}", (jcall!(TsUtil::getInstance()).hashCode(crate::java_into_object(layerManager.clone()))) as i32)).append(({ let java_field = jcall!(commonSeps).COLON_SEP.clone(); java_field }).clone());
+        jcall!(self.stringBuilder).appendint(size.clone()).append(({ let java_field = jcall!(commonSeps).COLON_SEP.clone(); java_field }).clone());
         let mut allBinaryLayer: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = None;
         for index in (0..size) {
             allBinaryLayer = { let java_value = (((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> { panic!("ClassCastException: a Rust dyn Layer cannot be cast to AllBinaryLayer") })())).clone(); java_value };
-            jcall!(self.stringBuilder).append(jcall!(allBinaryLayer).getName()).append({ let java_field = jcall!(commonSeps).COMMA.clone(); java_field }.clone());
+            jcall!(self.stringBuilder).append(jcall!(allBinaryLayer).getName()).append(({ let java_field = jcall!(commonSeps).COMMA.clone(); java_field }).clone());
         }
         { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(self.stringBuilder).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.REMOVE.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
     }

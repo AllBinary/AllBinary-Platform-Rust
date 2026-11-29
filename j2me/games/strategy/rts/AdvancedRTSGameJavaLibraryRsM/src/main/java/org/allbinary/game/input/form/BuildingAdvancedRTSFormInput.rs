@@ -11,7 +11,7 @@
 // Created By: Travis Berthelot  
 // Generated Code Do Not Modify
 // package org.allbinary.game.input.form
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -72,7 +72,7 @@ impl BuildingAdvancedRTSFormInput {
     pub fn new(mut groupInterface: Vec<Option<Rc<RefCell<Group>>>>, mut isUnitProducer: bool) -> Option<Rc<RefCell<Self>>> {
         let this = Some(Rc::new(RefCell::new(Self::new_struct(groupInterface.clone(), isUnitProducer.clone()))));
             let mut basicColorFactory: Option<Rc<RefCell<BasicColorFactory>>> = BasicColorFactory::getInstance();
-            jcall!(this).atLeastOneHouseGameNotificationEvent = { let java_value = (GameNotificationEvent::new((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()), String::from("Build At Least One House First"), jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(2), { let java_field = jcall!(basicColorFactory).WHITE.clone(); java_field }.clone(), { let java_field = jcall!(BooleanFactory::getInstance()).FALSE.clone(); java_field }.clone())).clone(); java_value };
+            jcall!(this).atLeastOneHouseGameNotificationEvent = { let java_value = (GameNotificationEvent::new((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()), String::from("Build At Least One House First"), jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(2), ({ let java_field = jcall!(basicColorFactory).WHITE.clone(); java_field }).clone(), ({ let java_field = jcall!(BooleanFactory::getInstance()).FALSE.clone(); java_field }).clone())).clone(); java_value };
         this
     }
     
@@ -80,14 +80,14 @@ impl BuildingAdvancedRTSFormInput {
     // throws Exception
     pub fn setAllBinaryGameLayerManager(&mut self, mut allBinaryGameLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>>) {
         { let java_arguments = (allBinaryGameLayerManager.clone(),); self.base.setAllBinaryGameLayerManager(java_arguments.0) };
-        let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface") })();
+        let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface");
         let mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>> = jcall!(geographicMapCompositeInterface).getGeographicMapInterface()[(0) as usize].clone();
         { let java_receiver = self.atLeastOneHouseGameNotificationEvent.clone(); let java_arguments = (jcall!(geographicMapInterface).getForegroundBasicColor(),); jcall!(java_receiver).setBasicColorP(java_arguments.0); };
     }
     
 
     pub fn isPositionBlocked(&mut self) -> bool {
-        if { let java_value = jcall!(DropCellPositionHistory::getInstance()).isCellPositionWithDrop(self.getSelectedGeographicCellPosition().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>)); java_value } || { let java_value = jcall!(WaypointCellPositionHistory::getInstance()).isCellPositionWithDrop(self.getSelectedGeographicCellPosition().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>)); java_value } {
+        if ({ let java_value = jcall!(DropCellPositionHistory::getInstance()).isCellPositionWithDrop(self.getSelectedGeographicCellPosition().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>)); java_value }) || ({ let java_value = jcall!(WaypointCellPositionHistory::getInstance()).isCellPositionWithDrop(self.getSelectedGeographicCellPosition().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>)); java_value }) {
             return true;
         } else {
             return false;

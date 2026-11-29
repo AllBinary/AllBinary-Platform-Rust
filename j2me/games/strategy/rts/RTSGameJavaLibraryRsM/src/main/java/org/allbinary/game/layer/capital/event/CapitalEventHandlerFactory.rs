@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.capital.event
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -30,7 +30,7 @@ macro_rules! jcall {
 pub struct CapitalEventHandlerFactory {
 }
 
-pub static CapitalEventHandlerFactory_capitalEventHandlerArray: crate::JavaStatic<Vec<Option<Rc<RefCell<CapitalEventHandler>>>>> = crate::JavaStatic::new(|| Vec::new());
+pub static CapitalEventHandlerFactory_capitalEventHandlerArray: crate::JavaStatic<Vec<Option<Rc<RefCell<CapitalEventHandler>>>>> = crate::JavaStatic::new(|| vec![None; (10) as usize]);
 
 impl CapitalEventHandlerFactory {
 
@@ -51,7 +51,6 @@ impl CapitalEventHandlerFactory {
 
     // Java static initializer: call this once at startup
     pub fn static_init() {
-        CapitalEventHandlerFactory_capitalEventHandlerArray.with(Clone::clone) = vec![None; (10) as usize];
         for index in (0..=(CapitalEventHandlerFactory_capitalEventHandlerArray.with(Clone::clone).len() as i32) - 1).rev() {
             CapitalEventHandlerFactory_capitalEventHandlerArray.with(Clone::clone)[(index) as usize] = CapitalEventHandler::new();
         }
@@ -59,7 +58,8 @@ impl CapitalEventHandlerFactory {
     
 
     pub fn getInstance(mut groupInterface: Option<Rc<RefCell<Group>>>) -> Option<Rc<RefCell<CapitalEventHandler>>> {
-        return CapitalEventHandlerFactory_capitalEventHandlerArray.with(Clone::clone)[(((jcall!(groupInterface).getGroupId()) as i32)) as usize].clone();
+        let mut groupId: i32 = ((jcall!(groupInterface).getGroupId()) as i32);
+        return CapitalEventHandlerFactory_capitalEventHandlerArray.with(Clone::clone)[(groupId) as usize].clone();
     }
     
 
@@ -67,6 +67,13 @@ impl CapitalEventHandlerFactory {
         for index in (0..=(CapitalEventHandlerFactory_capitalEventHandlerArray.with(Clone::clone).len() as i32) - 1).rev() {
             jcall!(CapitalEventHandlerFactory_capitalEventHandlerArray.with(Clone::clone)[(index) as usize]).removeAllListeners();
         }
+    }
+
+    // Java class initialization: the static initializers, once
+    pub fn java_class_init() {
+        thread_local! { static JAVA_CLASS_INITIALIZED: std::cell::Cell<bool> = std::cell::Cell::new(false); }
+        if JAVA_CLASS_INITIALIZED.with(|initialized| initialized.replace(true)) { return; }
+        Self::static_init();
     }
 }
 

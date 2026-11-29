@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.animation.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -91,7 +91,7 @@ impl AllBinaryFlickerAndroidImageRotationAnimation {
 
     pub fn setBasicColorP(&mut self, mut basicColor: Option<Rc<RefCell<BasicColor>>>) {
         let mut changed: bool = false;
-        if self.getBasicColorP().is_none() || { let java_value = jcall!(self.getBasicColorP()).intValue(); java_value } != { let java_value = jcall!(basicColor).intValue(); java_value } {
+        if self.getBasicColorP().is_none() || ({ let java_value = jcall!(self.getBasicColorP()).intValue(); java_value }) != ({ let java_value = jcall!(basicColor).intValue(); java_value }) {
             { let java_receiver = self.imageModifierUtil.clone(); let java_arguments = (self.originalImage.clone(), self.getImage(), 0, basicColor.clone(),); jcall!(java_receiver).setColor(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
             changed = true;
         }
@@ -137,7 +137,7 @@ impl AllBinaryFlickerAndroidImageRotationAnimation {
     
 
     pub fn updateImage(&mut self) {
-        { let java_receiver = self.androidImageUtil.clone(); let java_arguments = (self.getImage(), self.originalImage.clone(), self.matrix.clone(), { let java_field = jcall!(self.imageModifierUtil).paint.clone(); java_field }.clone(),); jcall!(java_receiver).rotate(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+        { let java_receiver = self.androidImageUtil.clone(); let java_arguments = (self.getImage(), self.originalImage.clone(), self.matrix.clone(), ({ let java_field = jcall!(self.imageModifierUtil).paint.clone(); java_field }).clone(),); jcall!(java_receiver).rotate(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
     }
     
 

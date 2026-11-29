@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.string
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -58,30 +58,30 @@ impl SpecialCharacterUtil {
         let mut commonPhoneStrings: Option<Rc<RefCell<CommonPhoneStrings>>> = CommonPhoneStrings::getInstance();
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        jcall!(hashMap).put(crate::java_into_object(String::from("!")), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object(String::from("@")), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(commonPhoneStrings).POUND.clone(); java_field }.clone()), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object(String::from("$")), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object(String::from("%")), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object(String::from("^")), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(commonSeps).AMPERSAND.clone(); java_field }.clone()), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(commonPhoneStrings).STAR.clone(); java_field }.clone()), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(commonSeps).PARENTHESIS_OPEN.clone(); java_field }.clone()), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(commonSeps).PARENTHESIS_CLOSE.clone(); java_field }.clone()), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(commonSeps).DASH.clone(); java_field }.clone()), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(commonSeps).UNDERSCORE.clone(); java_field }.clone()), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(MathData::getInstance()).PLUS.clone(); java_field }.clone()), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(commonSeps).EQUALS.clone(); java_field }.clone()), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object(String::from("\\")), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object(String::from("|")), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }.clone()), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object(String::from(",")), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object(String::from("<")), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object(String::from(">")), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object(String::from("?")), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone()), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object(String::from("~")), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
-        jcall!(hashMap).put(crate::java_into_object(String::from("`")), crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
+        jcall!(hashMap).put(crate::java_into_object(String::from("!")), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(String::from("@")), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(commonPhoneStrings).POUND.clone(); java_field }).clone()), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(String::from("$")), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(String::from("%")), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(String::from("^")), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(commonSeps).AMPERSAND.clone(); java_field }).clone()), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(commonPhoneStrings).STAR.clone(); java_field }).clone()), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(commonSeps).PARENTHESIS_OPEN.clone(); java_field }).clone()), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(commonSeps).PARENTHESIS_CLOSE.clone(); java_field }).clone()), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(commonSeps).DASH.clone(); java_field }).clone()), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(commonSeps).UNDERSCORE.clone(); java_field }).clone()), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(MathData::getInstance()).PLUS.clone(); java_field }).clone()), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(commonSeps).EQUALS.clone(); java_field }).clone()), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(String::from("\\")), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(String::from("|")), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }).clone()), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(String::from(",")), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(String::from("<")), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(String::from(">")), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(String::from("?")), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone()), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(String::from("~")), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
+        jcall!(hashMap).put(crate::java_into_object(String::from("`")), crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
         return hashMap.clone();
     }
 }

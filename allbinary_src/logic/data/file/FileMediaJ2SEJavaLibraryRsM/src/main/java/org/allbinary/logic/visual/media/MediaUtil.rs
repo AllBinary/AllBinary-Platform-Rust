@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.media
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -67,7 +67,7 @@ impl MediaUtil {
         if bufferedImage.is_none() {
             panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("Unable to find ImageReader for this file."))));
         }
-        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }.clone())) {
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
             let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = self.getImageBufferPropertyHashMap(bufferedImage.clone());
             { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Image Properties: "), jcall!(hashMap).toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("saveImageFile()"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         }
@@ -79,7 +79,7 @@ impl MediaUtil {
         if !isWritten {
             panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("Unable to write."))));
         }
-        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }.clone())) {
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
             let mut commonLabels: Option<Rc<RefCell<CommonLabels>>> = CommonLabels::getInstance();
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             jcall!(stringBuffer).append(String::from("Get Path: "));
@@ -90,9 +90,9 @@ impl MediaUtil {
             jcall!(stringBuffer).append(category.clone());
             jcall!(stringBuffer).append(String::from("\nSave File Type: "));
             jcall!(stringBuffer).append(jcall!(mediaData).getName());
-            jcall!(stringBuffer).append(String::from("\nNew")).append({ let java_field = jcall!(commonLabels).WIDTH_LABEL.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(String::from("\nNew")).append(({ let java_field = jcall!(commonLabels).WIDTH_LABEL.clone(); java_field }).clone());
             jcall!(stringBuffer).appendint(newWidth.clone());
-            jcall!(stringBuffer).append(String::from("\nNew")).append({ let java_field = jcall!(commonLabels).HEIGHT_LABEL.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(String::from("\nNew")).append(({ let java_field = jcall!(commonLabels).HEIGHT_LABEL.clone(); java_field }).clone());
             jcall!(stringBuffer).appendint(newHeight.clone());
             jcall!(stringBuffer).append(String::from("\nFile Length: "));
             jcall!(stringBuffer).appendlong(((jcall!(originalImageFile).length()) as i64));
@@ -109,7 +109,7 @@ impl MediaUtil {
         if !propertyStringArray.is_empty() {
             for index in (0..(propertyStringArray.len() as i32)) {
                 let mut propertyObject: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = crate::java_into_object(jcall!(bufferedImage).getProperty(propertyStringArray[(index) as usize].clone()));
-                jcall!(hashMap).put(crate::java_into_object(propertyStringArray[(index) as usize].clone()), crate::java_into_object({ let java_object = (propertyObject).clone(); let value = jcall!(java_object); value.as_ref().downcast_ref::<String>().cloned().unwrap_or_else(|| format!("{:?}", value.as_ref().type_id())) }));
+                jcall!(hashMap).put(crate::java_into_object(propertyStringArray[(index) as usize].clone()), crate::java_into_object({ let java_object = (propertyObject).clone(); let value = jcall!(java_object); let value = value.as_ref(); if let Some(text) = value.downcast_ref::<String>() { text.clone() } else if let Some(number) = value.downcast_ref::<i32>() { number.to_string() } else if let Some(number) = value.downcast_ref::<i64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f32>() { number.to_string() } else { format!("{:?}", value.type_id()) } }));
             }
         }
         return hashMap.clone();

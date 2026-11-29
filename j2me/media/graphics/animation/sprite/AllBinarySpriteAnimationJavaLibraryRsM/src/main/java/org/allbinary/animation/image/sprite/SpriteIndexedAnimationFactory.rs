@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.animation.image.sprite
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -74,7 +74,7 @@ impl SpriteIndexedAnimationFactory {
 
     // throws Exception
     pub fn createWH(mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut width: i32, mut height: i32, mut animationBehaviorFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehaviorFactory::AnimationBehaviorFactoryDyn>>>) -> Option<Rc<RefCell<SpriteIndexedAnimationFactory>>> {
-        return SpriteIndexedAnimationFactory::new(image.clone(), { let java_field = jcall!(BasicColorUtil::getInstance()).ZERO_ARRAY.clone(); java_field }.clone(), PrimitiveIntUtil::getArrayInstance(), width.clone(), height.clone(), 0, 0, animationBehaviorFactory.clone());
+        return SpriteIndexedAnimationFactory::new(image.clone(), ({ let java_field = jcall!(BasicColorUtil::getInstance()).ZERO_ARRAY.clone(); java_field }).clone(), PrimitiveIntUtil::getArrayInstance(), width.clone(), height.clone(), 0, 0, animationBehaviorFactory.clone());
     }
     
 
@@ -85,7 +85,7 @@ impl SpriteIndexedAnimationFactory {
             basicColorArray: Vec::new(),
         };
         this.animationFactorySpriteScaleUtil = AnimationFactorySpriteScaleUtil::getInstance();
-        this.basicColorArray = { let java_field = jcall!(BasicColorUtil::getInstance()).ZERO_ARRAY.clone(); java_field }.clone();
+        this.basicColorArray = ({ let java_field = jcall!(BasicColorUtil::getInstance()).ZERO_ARRAY.clone(); java_field }).clone();
         // super(...) is in the struct literal above
         this.basicColorArray = basicColorArray.clone();
         this
@@ -97,8 +97,8 @@ impl SpriteIndexedAnimationFactory {
     
 
     pub fn initHWH(&mut self) {
-        jcall!(self.animationFactoryInitializationVisitor).dx = -({ let java_field = jcall!(self.animationFactoryInitializationVisitor).width.clone(); java_field } >> 2);
-        jcall!(self.animationFactoryInitializationVisitor).dy = -({ let java_field = jcall!(self.animationFactoryInitializationVisitor).height.clone(); java_field } >> 2);
+        jcall!(self.animationFactoryInitializationVisitor).dx = -(({ let java_field = jcall!(self.animationFactoryInitializationVisitor).width.clone(); java_field }) >> 2);
+        jcall!(self.animationFactoryInitializationVisitor).dy = -(({ let java_field = jcall!(self.animationFactoryInitializationVisitor).height.clone(); java_field }) >> 2);
         if AndroidUtil::isAndroid() {
             jcall!(self.animationFactoryInitializationVisitor).dx += 3;
         }
@@ -107,9 +107,9 @@ impl SpriteIndexedAnimationFactory {
 
     // throws Exception
     pub fn getInstance(&mut self, mut instanceId: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> {
-        let mut sprite: Option<Rc<RefCell<Sprite>>> = { let java_receiver = self.animationFactorySpriteScaleUtil.clone(); let java_arguments = (self.getImage(), { let java_field = jcall!(self.animationFactoryInitializationVisitor).width.clone(); java_field }.clone(), { let java_field = jcall!(self.animationFactoryInitializationVisitor).height.clone(); java_field }.clone(), { let java_field = jcall!(self.scaleProperties).scaleWidth.clone(); java_field }.clone(), { let java_field = jcall!(self.scaleProperties).scaleHeight.clone(); java_field }.clone(),); let java_result = jcall!(java_receiver).createImage(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4); java_result };
-        if { let java_field = jcall!(self.animationFactoryInitializationVisitor).dx.clone(); java_field } != 0 || { let java_field = jcall!(self.animationFactoryInitializationVisitor).dy.clone(); java_field } != 0 {
-            return AdjustedSpriteIndexedAnimation::new(sprite.clone(), self.getImage(), self.basicColorArray.clone(), { let java_field = jcall!(self.animationFactoryInitializationVisitor).dx.clone(); java_field }.clone(), { let java_field = jcall!(self.animationFactoryInitializationVisitor).dy.clone(); java_field }.clone(), { let java_argument = jcall!(self.animationBehaviorFactory).getOrCreateInstance(); java_argument }).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
+        let mut sprite: Option<Rc<RefCell<Sprite>>> = { let java_receiver = self.animationFactorySpriteScaleUtil.clone(); let java_arguments = (self.getImage(), ({ let java_field = jcall!(self.animationFactoryInitializationVisitor).width.clone(); java_field }).clone(), ({ let java_field = jcall!(self.animationFactoryInitializationVisitor).height.clone(); java_field }).clone(), ({ let java_field = jcall!(self.scaleProperties).scaleWidth.clone(); java_field }).clone(), ({ let java_field = jcall!(self.scaleProperties).scaleHeight.clone(); java_field }).clone(),); let java_result = jcall!(java_receiver).createImage(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4); java_result };
+        if ({ let java_field = jcall!(self.animationFactoryInitializationVisitor).dx.clone(); java_field }) != 0 || ({ let java_field = jcall!(self.animationFactoryInitializationVisitor).dy.clone(); java_field }) != 0 {
+            return AdjustedSpriteIndexedAnimation::new(sprite.clone(), self.getImage(), self.basicColorArray.clone(), ({ let java_field = jcall!(self.animationFactoryInitializationVisitor).dx.clone(); java_field }).clone(), ({ let java_field = jcall!(self.animationFactoryInitializationVisitor).dy.clone(); java_field }).clone(), { let java_argument = jcall!(self.animationBehaviorFactory).getOrCreateInstance(); java_argument }).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
         } else {
             return SpriteIndexedAnimation::new(sprite.clone(), self.getImage(), self.basicColorArray.clone(), { let java_argument = jcall!(self.animationBehaviorFactory).getOrCreateInstance(); java_argument }).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
         }

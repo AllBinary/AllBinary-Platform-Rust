@@ -12,15 +12,15 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.robot
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
 // use crate::java::awt::GraphicsDevice::GraphicsDevice;
 // use crate::java::awt::GraphicsEnvironment::GraphicsEnvironment;
-// use crate::java::util::Collection::Collection;
-// use crate::java::util::Iterator::Iterator;
+use crate::java::util::Collection::Collection;
+use crate::java::util::Iterator::Iterator;
 use crate::java::util::Set::Set;
 // use crate::javax::help::HelpSet::HelpSet;
 // use crate::javax::help::event::HelpSetEvent::HelpSetEvent;
@@ -80,7 +80,7 @@ impl InputRobotFactory {
             let mut screens: Vec<Option<Rc<RefCell<GraphicsDevice>>>> = jcall!(graphenv).getScreenDevices();
             let mut inputRobotInterface: Option<Rc<RefCell<dyn InputRobotInterface>>> = None;
             for i in (0..(screens.len() as i32)) {
-                inputRobotInterface = (InputRobot::new(screens[(i) as usize].clone())).clone() /* as InputRobotInterface */;
+                inputRobotInterface = (InputRobot::new(screens[(i) as usize].clone())).clone().map(|reference| reference as Rc<RefCell<dyn InputRobotInterface>>);
                 { let java_receiver = this.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Adding Robot: "), jcall!(inputRobotInterface).getName()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getRobots"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 jcall!(this.get()).put(crate::java_into_object(jcall!(inputRobotInterface).getName()), crate::java_into_object(inputRobotInterface.clone()));
             }
@@ -90,7 +90,7 @@ impl InputRobotFactory {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(this.logUtil).putF({ let java_field = jcall!(this.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+            jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
             }
         }
         this
@@ -128,7 +128,7 @@ impl InputRobotFactory {
 
     // throws Exception
     pub fn loadLibraries(&mut self) {
-        let mut set: Option<Rc<RefCell<dyn Set>>> = jcall!(self.get()).keySet();
+        let mut set: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(self.get()).keySet();
         jcall!(self.logUtil).putF(String::from("Loading Libraries"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("loadLibraries"));
         let mut nameArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(set).toArray();
         let mut size: i32 = (nameArray.len() as i32).clone();
@@ -144,9 +144,9 @@ impl InputRobotFactory {
     pub fn loadLibraries1(mut collection: Option<Rc<RefCell<dyn Collection>>>) {
         let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
         jcall!(logUtil).putF(String::from("Loading Libraries"), crate::java_into_object(String::from("InputRobotFactory")), String::from("loadLibraries"));
-        let mut iterator: Option<Rc<RefCell<dyn Iterator>>> = jcall!(collection).iterator();
+        let mut iterator: Option<Rc<RefCell<dyn crate::java::util::Iterator::Iterator>>> = jcall!(collection).iterator();
         while jcall!(iterator).hasNext() {
-            InputRobotFactory::loadLibrary((jcall!(iterator).next()).clone());
+            InputRobotFactory::loadLibrary({ let java_object = (jcall!(iterator).next()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn InputRobotInterface>>>>().expect("ClassCastException").clone()) });
         }
     }
     
@@ -154,7 +154,7 @@ impl InputRobotFactory {
     // throws Exception
     pub fn loadLibrary(mut inputRobotInterface: Option<Rc<RefCell<dyn InputRobotInterface>>>) {
         let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
-        if InterfaceUtil::isImplemented(std::any::type_name::<SecuredNativeLibraryInterface>(), inputRobotInterface.clone()) {
+        if InterfaceUtil::isImplemented_String_Any(std::any::type_name::<dyn SecuredNativeLibraryInterface>(), crate::java_into_object(inputRobotInterface.clone())) {
             jcall!(logUtil).putF(format!("{}{}", String::from("Loading Library: "), jcall!(inputRobotInterface).getName()), crate::java_into_object(String::from("InputRobotFactory")), String::from("loadLibraries"));
             let mut securedNativeLibraryInterface: Option<Rc<RefCell<dyn SecuredNativeLibraryInterface>>> = (|| -> Option<Rc<RefCell<dyn SecuredNativeLibraryInterface>>> { panic!("ClassCastException: a Rust dyn InputRobotInterface cannot be cast to dyn SecuredNativeLibraryInterface") })();
             jcall!(securedNativeLibraryInterface).load();
@@ -165,13 +165,13 @@ impl InputRobotFactory {
     // throws Exception
     pub fn unloadLibraries(&mut self) {
         jcall!(self.logUtil).putF(String::from("Unloading Libraries"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("unloadLibraries"));
-        let mut set: Option<Rc<RefCell<dyn Set>>> = jcall!(self.get()).keySet();
+        let mut set: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(self.get()).keySet();
         let mut inputRobotInterface: Option<Rc<RefCell<dyn InputRobotInterface>>> = None;
         let mut inputRobotArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(set).toArray();
         let mut size: i32 = (inputRobotArray.len() as i32).clone();
         for index in (0..size) {
             inputRobotInterface = self.get1({ let java_object = (inputRobotArray[(index) as usize]).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() });
-            if InterfaceUtil::isImplemented(std::any::type_name::<SecuredNativeLibraryInterface>(), inputRobotInterface.clone()) {
+            if InterfaceUtil::isImplemented_String_Any(std::any::type_name::<dyn SecuredNativeLibraryInterface>(), crate::java_into_object(inputRobotInterface.clone())) {
                 { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Unloading Library: "), jcall!(inputRobotInterface).getName()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("unloadLibraries"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 let mut securedNativeLibraryInterface: Option<Rc<RefCell<dyn SecuredNativeLibraryInterface>>> = (|| -> Option<Rc<RefCell<dyn SecuredNativeLibraryInterface>>> { panic!("ClassCastException: a Rust dyn InputRobotInterface cannot be cast to dyn SecuredNativeLibraryInterface") })();
                 jcall!(securedNativeLibraryInterface).unload();

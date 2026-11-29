@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.layer.weapon.mine
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -112,7 +112,7 @@ impl MineLayer {
 
     pub fn new_struct(mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>>) -> Self {
         let mut this = Self {
-            base: SimpleWeaponLayer::new_struct(MineLayer_NAME.with(Clone::clone).clone(), crate::org::allbinary::game::multiplayer::layer::RemoteInfo::RemoteInfo_REMOTE_INFO.with(Clone::clone).clone(), -1, jcall!(NoMovementFactory::getInstance()).getMovmentInstance(), jcall!(jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).get({ let java_field = jcall!(MineWeaponResources::MineWeaponResources::getInstance()).RESOURCE.clone(); java_field }.clone())).getInstance(0), SimpleWeaponLayer::createDestroyed(), Rectangle::new({ let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }.clone(), 10, 10), viewPosition.clone()),
+            base: SimpleWeaponLayer::new_struct(MineLayer_NAME.with(Clone::clone).clone(), crate::org::allbinary::game::multiplayer::layer::RemoteInfo::RemoteInfo_REMOTE_INFO.with(Clone::clone).clone(), -1, jcall!(NoMovementFactory::getInstance()).getMovmentInstance(), jcall!(jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).get(({ let java_field = jcall!(MineWeaponResources::MineWeaponResources::getInstance()).RESOURCE.clone(); java_field }).clone())).getInstance(0), SimpleWeaponLayer::createDestroyed(), Rectangle::new(({ let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }).clone(), 10, 10), viewPosition.clone()),
             viewPositionEventHandler: None,
         };
         this.viewPositionEventHandler = ViewPositionEventHandler::getInstance();

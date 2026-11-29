@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.java.anyType
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -53,7 +53,7 @@ impl ParamsUtil {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             for index in (0..(params.len() as i32)) {
                 jcall!(stringBuffer).append(String::from(" "));
-                jcall!(stringBuffer).append(params[(index) as usize].to_string());
+                jcall!(stringBuffer).append({ let java_type: &str = &params[(index) as usize]; let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } });
             }
             return jcall!(stringBuffer).toString();
         } else {

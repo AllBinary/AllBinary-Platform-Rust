@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.modules.configuration
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -58,16 +58,16 @@ impl UserConfigurationView {
         let mut this = Self {
             userConfigurationInterface: None,
         };
-        this.userConfigurationInterface = (UserConfiguration::new()).clone() /* as UserConfigurationInterface */;
+        this.userConfigurationInterface = (UserConfiguration::new()).clone().map(|reference| reference as Rc<RefCell<dyn UserConfigurationInterface>>);
         let mut childNodeList: Option<Rc<RefCell<NodeList>>> = jcall!(node).getChildNodes();
         let mut emailConfigurationNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(crate::org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationData::UserEmailConfigurationData_NAME.with(Clone::clone).clone(), childNodeList.clone());
         let mut userEmailConfigurationView: Option<Rc<RefCell<UserEmailConfigurationView>>> = UserEmailConfigurationView::new1(emailConfigurationNode.clone());
         let mut userEmailConfigurationInterface: Option<Rc<RefCell<dyn UserEmailConfigurationInterface>>> = (jcall!(userEmailConfigurationView).getEmailConfigurationInterface()).clone();
         jcall!(this.userConfigurationInterface).setUserEmailConfigurationInterface(userEmailConfigurationInterface.clone());
-        let mut timeCreatedNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode({ let java_field = jcall!(EntryData::getInstance()).TIMECREATED.clone(); java_field }.clone(), childNodeList.clone());
+        let mut timeCreatedNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(({ let java_field = jcall!(EntryData::getInstance()).TIMECREATED.clone(); java_field }).clone(), childNodeList.clone());
         let mut timeCreatedView: Option<Rc<RefCell<TimeCreatedView>>> = TimeCreatedView::new1_Node(timeCreatedNode.clone());
         { let java_receiver = this.userConfigurationInterface.clone(); let java_arguments = (jcall!(timeCreatedView).getTimeCreated(),); jcall!(java_receiver).setTimeCreated(java_arguments.0); };
-        let mut timeLastModifiedNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode({ let java_field = jcall!(EntryData::getInstance()).LASTMODIFIED.clone(); java_field }.clone(), childNodeList.clone());
+        let mut timeLastModifiedNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(({ let java_field = jcall!(EntryData::getInstance()).LASTMODIFIED.clone(); java_field }).clone(), childNodeList.clone());
         let mut timeLastModifiedView: Option<Rc<RefCell<TimeLastModifiedView>>> = TimeLastModifiedView::new1_Node(timeLastModifiedNode.clone());
         { let java_receiver = this.userConfigurationInterface.clone(); let java_arguments = (jcall!(timeLastModifiedView).getTimeLastModified(),); jcall!(java_receiver).setTimeLastModified(java_arguments.0); };
         this
@@ -98,8 +98,8 @@ impl UserConfigurationView {
 
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
-        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(UserConfigurationData_NAME.with(Clone::clone).clone());
-        let mut userEmailConfigurationView: Option<Rc<RefCell<UserEmailConfigurationView>>> = UserEmailConfigurationView::new1(jcall!(self.userConfigurationInterface).getUserEmailConfigurationInterface());
+        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(crate::org::allbinary::business::user::modules::configuration::UserConfigurationData::UserConfigurationData_NAME.with(Clone::clone).clone());
+        let mut userEmailConfigurationView: Option<Rc<RefCell<UserEmailConfigurationView>>> = UserEmailConfigurationView::new1_UserEmailConfigurationInterface(jcall!(self.userConfigurationInterface).getUserEmailConfigurationInterface());
         jcall!(node).appendChild(jcall!(userEmailConfigurationView).toXmlNode(document.clone()));
         let mut timeCreatedView: Option<Rc<RefCell<TimeCreatedView>>> = TimeCreatedView::new1(jcall!(self.userConfigurationInterface).getTimeCreated());
         jcall!(node).appendChild(jcall!(timeCreatedView).toXmlNode(document.clone()));

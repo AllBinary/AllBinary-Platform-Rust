@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.commerce.money
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -111,18 +111,18 @@ impl Money {
     
 
     pub fn add(&mut self, mut moreMoney: Option<Rc<RefCell<Money>>>) {
-        { let java_arguments = (jcall!(moreMoney).toString(),); self.add(java_arguments.0) };
+        { let java_arguments = (jcall!(moreMoney).toString(),); self.add_String(java_arguments.0) };
     }
     
 
     // Java overloaded method: Rust needs a different name
     pub fn add_String(&mut self, mut usDollarStr: String) {
-        self.units = { let java_value = (Some(({ let java_value = ((self.units).unwrap() as i64); java_value } + self.convertUsdToUnits(usDollarStr.clone())) as i64)).clone(); java_value };
+        self.units = { let java_value = (Some((({ let java_value = ((self.units).unwrap() as i64); java_value }) + self.convertUsdToUnits(usDollarStr.clone())) as i64)).clone(); java_value };
     }
     
 
     pub fn subtract(&mut self, mut usDollarStr: String) {
-        self.units = { let java_value = (Some(({ let java_value = ((self.units).unwrap() as i64); java_value } - self.convertUsdToUnits(usDollarStr.clone())) as i64)).clone(); java_value };
+        self.units = { let java_value = (Some((({ let java_value = ((self.units).unwrap() as i64); java_value }) - self.convertUsdToUnits(usDollarStr.clone())) as i64)).clone(); java_value };
     }
     
 
@@ -143,9 +143,9 @@ impl Money {
             let mut dollar: i64 = ((self.units).unwrap() as i64) / 100_i64;
             let mut cents: i64 = ((self.units).unwrap() as i64) - (dollar * 100_i64);
             jcall!(stringBuffer).append((Some((dollar.clone()) as i64)).expect("NullPointerException").to_string());
-            jcall!(stringBuffer).append({ let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }).clone());
             if cents < 10_i64 {
-                jcall!(stringBuffer).append({ let java_field = jcall!(CommonPhoneStrings::getInstance()).ZERO.clone(); java_field }.clone());
+                jcall!(stringBuffer).append(({ let java_field = jcall!(CommonPhoneStrings::getInstance()).ZERO.clone(); java_field }).clone());
             }
             jcall!(stringBuffer).append((Some((cents.clone()) as i64)).expect("NullPointerException").to_string());
         }
@@ -155,10 +155,10 @@ impl Money {
 
     pub fn convertUsdToUnits(&mut self, mut usDollarStr: String) -> i64 {
         let mut localUnit: i64 = 0_i64;
-        let mut index: i32 = usDollarStr.find(&{ let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }.clone()).map(|index| index as i32).unwrap_or(-1);
+        let mut index: i32 = usDollarStr.find(&({ let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }).clone()).map(|index| index as i32).unwrap_or(-1);
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
-        let mut dollarStr: String = { let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        let mut centsStr: String = { let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone();
+        let mut dollarStr: String = ({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        let mut centsStr: String = ({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone();
         if index < 1 {
             dollarStr = usDollarStr.clone().clone();
             centsStr = String::from("00");

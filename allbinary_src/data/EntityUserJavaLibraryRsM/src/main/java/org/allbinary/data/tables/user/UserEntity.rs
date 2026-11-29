@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.data.tables.user
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -38,6 +38,8 @@ use crate::org::allbinary::logic::communication::sql::AbSqlBean::AbSqlBean;
 use crate::org::allbinary::logic::control::crypt::SuperCrypt::SuperCrypt;
 use crate::org::allbinary::logic::string::StringMaker::StringMaker;
 use crate::org::allbinary::string::CommonSeps::CommonSeps;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::UserEntityInterface::UserEntityInterface;
 
@@ -61,7 +63,22 @@ pub struct UserEntity {
     pub END_QUOTES: String,
 }
 
-// impl UserEntityInterface for UserEntity with the methods of the trait
+impl UserEntityInterface for UserEntity {
+    fn getAdministrators(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> { Self::getAdministrators(self) }
+    fn getStoreManagers(&mut self, mut storeFrontInterface: Option<Rc<RefCell<dyn StoreFrontInterface>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> { Self::getStoreManagers(self, storeFrontInterface) }
+    fn getCustomers(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> { Self::getCustomers(self) }
+    fn getUsersWithRole(&mut self, mut userRole: Option<Rc<RefCell<dyn crate::org::allbinary::business::user::role::UserRole::UserRoleDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> { Self::getUsersWithRole(self, userRole) }
+    fn getUsers(&mut self, mut storeFrontInterface: Option<Rc<RefCell<dyn StoreFrontInterface>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> { Self::getUsers(self, storeFrontInterface) }
+    fn getUser(&mut self, mut userName: String) -> Option<Rc<RefCell<dyn UserInterface>>> { Self::getUser(self, userName) }
+    fn login(&mut self, mut userName: String, mut password: String) -> String { Self::login(self, userName, password) }
+    fn deleteWhere(&mut self, mut key: String, mut value: String) { Self::deleteWhere2(self, key, value) }
+    fn insert(&mut self, mut values: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) { Self::insert(self, values) }
+    fn update(&mut self, mut userName: String, mut updatedValues: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>) { Self::update(self, userName, updatedValues) }
+}
+impl crate::org::allbinary::data::tables::BasicDataTableInterface::BasicDataTableInterface for UserEntity {
+    fn createTable(&mut self) -> String { Self::createTable(self) }
+    fn dropTable(&mut self) -> String { Self::dropTable(self) }
+}
 
 impl UserEntity {
     
@@ -87,7 +104,7 @@ impl UserEntity {
         this.COMMAND_SUCCESS_BUT_LOGIN_FAILED = String::from("Command Success but login failed for user: ");
         this.INVALID_PASSWORD_LABEL = String::from(" Password: \n\"");
         this.NOT_EQUAL = String::from("\"!=\"");
-        this.END_QUOTES = { let java_field = jcall!(CommonSeps::getInstance()).QUOTE.clone(); java_field }.clone();
+        this.END_QUOTES = ({ let java_field = jcall!(CommonSeps::getInstance()).QUOTE.clone(); java_field }).clone();
         // super(...) is in the struct literal above
         { let java_arguments = (this.tableName.clone(),); this.setTableName(java_arguments.0) };
         this
@@ -101,16 +118,16 @@ impl UserEntity {
     pub fn insert(&mut self, mut values: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             { let java_arguments = (values.clone(),); self.base.insert(java_arguments.0) };
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).SUCCESS.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), INSERT.clone());
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).SUCCESS.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), INSERT.clone());
             }
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).FAILURE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), INSERT.clone(), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).FAILURE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), INSERT.clone(), crate::java_into_object(e.clone()));
             }
             }
         }
@@ -119,7 +136,7 @@ impl UserEntity {
 
     // throws Exception
     pub fn getAdministrators(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
-        return { let java_arguments = ({ let java_field = jcall!(UserRoleFactory::getInstance()).ADMINISTRATOR.clone(); java_field }.clone(),); self.getUsersWithRole(java_arguments.0) };
+        return { let java_arguments = (({ let java_field = jcall!(UserRoleFactory::getInstance()).ADMINISTRATOR.clone(); java_field }).clone(),); self.getUsersWithRole(java_arguments.0) };
     }
     
 
@@ -127,7 +144,7 @@ impl UserEntity {
     pub fn getStoreManagers(&mut self, mut storeFrontInterface: Option<Rc<RefCell<dyn StoreFrontInterface>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
         let mut keysAndValues: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
         let mut usersVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
-        jcall!(keysAndValues).put(crate::java_into_object(crate::org::allbinary::business::user::role::UserRoleData::UserRoleData_NAME.with(Clone::clone).clone()), crate::java_into_object(jcall!({ let java_field = jcall!(UserRoleFactory::getInstance()).STOREMANAGER.clone(); java_field }).toString()));
+        jcall!(keysAndValues).put(crate::java_into_object(crate::org::allbinary::business::user::role::UserRoleData::UserRoleData_NAME.with(Clone::clone).clone()), crate::java_into_object(jcall!(({ let java_field = jcall!(UserRoleFactory::getInstance()).STOREMANAGER.clone(); java_field })).toString()));
         jcall!(keysAndValues).put(crate::java_into_object(crate::org::allbinary::business::user::UserData::UserData_PERMISSIONS.with(Clone::clone).clone()), crate::java_into_object(jcall!(storeFrontInterface).getName()));
         let mut usersHashMapVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_arguments = (keysAndValues.clone(),); self.base.getRows(java_arguments.0) };
         let mut size: i32 = jcall!(usersHashMapVector).size();
@@ -143,7 +160,7 @@ impl UserEntity {
 
     // throws Exception
     pub fn getCustomers(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
-        return { let java_arguments = ({ let java_field = jcall!(UserRoleFactory::getInstance()).CUSTOMER.clone(); java_field }.clone(),); self.getUsersWithRole(java_arguments.0) };
+        return { let java_arguments = (({ let java_field = jcall!(UserRoleFactory::getInstance()).CUSTOMER.clone(); java_field }).clone(),); self.getUsersWithRole(java_arguments.0) };
     }
     
 
@@ -168,7 +185,7 @@ impl UserEntity {
     pub fn getUsers(&mut self, mut storeFrontInterface: Option<Rc<RefCell<dyn StoreFrontInterface>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
         let mut keysAndValues: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
         let mut usersVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
-        jcall!(keysAndValues).put(crate::java_into_object({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object(jcall!(storeFrontInterface).getName()));
+        jcall!(keysAndValues).put(crate::java_into_object(({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(jcall!(storeFrontInterface).getName()));
         let mut usersHashMapVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_arguments = (keysAndValues.clone(),); self.base.getRows(java_arguments.0) };
         let mut size: i32 = jcall!(usersHashMapVector).size();
         for index in (0..size) {
@@ -197,16 +214,16 @@ impl UserEntity {
     pub fn deleteWhere2(&mut self, mut key: String, mut value: String) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             { let java_arguments = (key.clone(), value.clone(),); self.base.deleteWhere2(java_arguments.0, java_arguments.1) };
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).SUCCESS.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("deleteWhere"));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).SUCCESS.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("deleteWhere"));
             }
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).FAILURE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("deleteWhere"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).FAILURE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("deleteWhere"), crate::java_into_object(e.clone()));
             }
             }
         }
@@ -217,17 +234,17 @@ impl UserEntity {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut isUserNameAndPasswordCorrect: i32 = 0;
             let mut result: String = { let java_arguments = (crate::org::allbinary::business::user::UserData::UserData_USERNAME.with(Clone::clone).clone(), userName.clone(), crate::org::allbinary::business::user::UserData::UserData_PASSWORD.with(Clone::clone).clone(),); self.base.getField3(java_arguments.0, java_arguments.1, java_arguments.2) };
-            let mut encryption: String = { let java_arguments = (crate::org::allbinary::business::user::UserData::UserData_USERNAME.with(Clone::clone).clone(), userName.clone(), { let java_field = jcall!(EntryData::getInstance()).ENCRYPTION.clone(); java_field }.clone(),); self.base.getField3(java_arguments.0, java_arguments.1, java_arguments.2) };
-            if true && (encryption.cmp(&{ let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }.clone()) as i32) != 0 {
+            let mut encryption: String = { let java_arguments = (crate::org::allbinary::business::user::UserData::UserData_USERNAME.with(Clone::clone).clone(), userName.clone(), ({ let java_field = jcall!(EntryData::getInstance()).ENCRYPTION.clone(); java_field }).clone(),); self.base.getField3(java_arguments.0, java_arguments.1, java_arguments.2) };
+            if true && (encryption.cmp(&({ let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }).clone()) as i32) != 0 {
                 isUserNameAndPasswordCorrect = { let java_value = ((result.cmp(&jcall!(SuperCrypt::new(((Some((encryption.clone()).trim().parse::<i32>().expect("NumberFormatException"))).unwrap() as i32))).encrypt(password.clone())) as i32)).clone(); java_value };
             } else {
-                if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
                     jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", String::from("Command Success but login failed for user: "), userName), String::from(" because user did not exist")), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("login"));
                 }
                 return Some(crate::org::allbinary::globals::GLOBALS2::GLOBALS2_LOGINFAILED.with(Clone::clone).clone());
             }
             if isUserNameAndPasswordCorrect == 0 {
-                if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
                     let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
                     jcall!(stringBuffer).append(self.COMMAND_SUCCESS_FOR_USER.clone());
                     jcall!(stringBuffer).append(userName.clone());
@@ -239,7 +256,7 @@ impl UserEntity {
                 }
                 return Some(crate::org::allbinary::globals::GLOBALS2::GLOBALS2_LOGINSUCCESS.with(Clone::clone).clone());
             } else {
-                if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
                     let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
                     jcall!(stringBuffer).append(self.COMMAND_SUCCESS_BUT_LOGIN_FAILED.clone());
                     jcall!(stringBuffer).append(userName.clone());
@@ -257,8 +274,8 @@ impl UserEntity {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).FAILURE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("login"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).FAILURE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("login"), crate::java_into_object(e.clone()));
             }
             return String::from("Error");
             None
@@ -280,13 +297,18 @@ impl UserEntity {
     pub fn createTableStatement(&mut self) -> String {
         let mut entryData: Option<Rc<RefCell<EntryData>>> = EntryData::getInstance();
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlStrings).CREATE_TABLE.clone(); java_field }.clone()).append(self.tableName.clone()).append({ let java_field = jcall!(self.sqlStrings).START.clone(); java_field }.clone()).append(crate::org::allbinary::business::user::UserData::UserData_USERNAME.with(Clone::clone).clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone()).append(crate::org::allbinary::business::user::UserData::UserData_PREFIXNAME.with(Clone::clone).clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }.clone()).append(crate::org::allbinary::business::user::UserData::UserData_FIRSTNAME.with(Clone::clone).clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }.clone()).append(crate::org::allbinary::business::user::UserData::UserData_LASTNAME.with(Clone::clone).clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }.clone()).append(crate::org::allbinary::business::user::UserData::UserData_MIDDLENAME.with(Clone::clone).clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }.clone()).append(crate::org::allbinary::business::user::UserData::UserData_SUFFIXNAME.with(Clone::clone).clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }.clone()).append(crate::org::allbinary::business::user::UserData::UserData_COMPANY.with(Clone::clone).clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }.clone()).append(crate::org::allbinary::business::user::UserData::UserData_POSITIONATCOMPANY.with(Clone::clone).clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }.clone()).append(crate::org::allbinary::business::user::UserData::UserData_MAINEMAIL.with(Clone::clone).clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone()).append(crate::org::allbinary::business::user::UserData::UserData_SECONDARYEMAIL.with(Clone::clone).clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }.clone()).append(crate::org::allbinary::business::user::UserData::UserData_HOMEPHONE.with(Clone::clone).clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }.clone()).append(crate::org::allbinary::business::user::UserData::UserData_CELLPHONE.with(Clone::clone).clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }.clone()).append(crate::org::allbinary::business::user::UserData::UserData_WORKPHONE.with(Clone::clone).clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }.clone()).append(crate::org::allbinary::business::user::UserData::UserData_OTHERCONTACT.with(Clone::clone).clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }.clone()).append(crate::org::allbinary::business::user::UserData::UserData_ELECTRONICDEVICE.with(Clone::clone).clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }.clone()).append(crate::org::allbinary::business::user::UserData::UserData_FAX.with(Clone::clone).clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }.clone()).append(crate::org::allbinary::business::user::role::UserRoleData::UserRoleData_NAME.with(Clone::clone).clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone()).append(crate::org::allbinary::business::user::UserData::UserData_CONFIGURATION.with(Clone::clone).clone()).append({ let java_field = jcall!(self.sqlTypeStrings).BLOB_NOT_NULL.clone(); java_field }.clone()).append(crate::org::allbinary::business::user::UserData::UserData_PERMISSIONS.with(Clone::clone).clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }.clone()).append({ let java_field = jcall!(entryData).ENCRYPTION.clone(); java_field }.clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_BIG_INT_UNSIGNED_NOT_NULL.clone(); java_field }.clone()).append(crate::org::allbinary::business::user::UserData::UserData_SECRET.with(Clone::clone).clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }.clone()).append(crate::org::allbinary::business::user::UserData::UserData_PASSWORD.with(Clone::clone).clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }.clone()).append({ let java_field = jcall!(entryData).ENABLE.clone(); java_field }.clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }.clone()).append({ let java_field = jcall!(entryData).TIMECREATED.clone(); java_field }.clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_BIG_INT_UNSIGNED_NOT_NULL.clone(); java_field }.clone()).append({ let java_field = jcall!(entryData).LASTMODIFIED.clone(); java_field }.clone()).append({ let java_field = jcall!(self.sqlTypeStrings).MAX_BIG_INT_UNSIGNED_NOT_NULL.clone(); java_field }.clone()).append({ let java_field = jcall!(self.sqlStrings).PRIMARY_KEY.clone(); java_field }.clone()).append(crate::org::allbinary::business::user::UserData::UserData_USERNAME.with(Clone::clone).clone()).append({ let java_field = jcall!(self.sqlStrings).END.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlStrings).CREATE_TABLE.clone(); java_field }).clone()).append(self.tableName.clone()).append(({ let java_field = jcall!(self.sqlStrings).START.clone(); java_field }).clone()).append(crate::org::allbinary::business::user::UserData::UserData_USERNAME.with(Clone::clone).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone()).append(crate::org::allbinary::business::user::UserData::UserData_PREFIXNAME.with(Clone::clone).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }).clone()).append(crate::org::allbinary::business::user::UserData::UserData_FIRSTNAME.with(Clone::clone).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }).clone()).append(crate::org::allbinary::business::user::UserData::UserData_LASTNAME.with(Clone::clone).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }).clone()).append(crate::org::allbinary::business::user::UserData::UserData_MIDDLENAME.with(Clone::clone).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }).clone()).append(crate::org::allbinary::business::user::UserData::UserData_SUFFIXNAME.with(Clone::clone).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }).clone()).append(crate::org::allbinary::business::user::UserData::UserData_COMPANY.with(Clone::clone).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }).clone()).append(crate::org::allbinary::business::user::UserData::UserData_POSITIONATCOMPANY.with(Clone::clone).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }).clone()).append(crate::org::allbinary::business::user::UserData::UserData_MAINEMAIL.with(Clone::clone).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone()).append(crate::org::allbinary::business::user::UserData::UserData_SECONDARYEMAIL.with(Clone::clone).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }).clone()).append(crate::org::allbinary::business::user::UserData::UserData_HOMEPHONE.with(Clone::clone).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }).clone()).append(crate::org::allbinary::business::user::UserData::UserData_CELLPHONE.with(Clone::clone).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }).clone()).append(crate::org::allbinary::business::user::UserData::UserData_WORKPHONE.with(Clone::clone).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }).clone()).append(crate::org::allbinary::business::user::UserData::UserData_OTHERCONTACT.with(Clone::clone).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }).clone()).append(crate::org::allbinary::business::user::UserData::UserData_ELECTRONICDEVICE.with(Clone::clone).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }).clone()).append(crate::org::allbinary::business::user::UserData::UserData_FAX.with(Clone::clone).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }).clone()).append(crate::org::allbinary::business::user::role::UserRoleData::UserRoleData_NAME.with(Clone::clone).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone()).append(crate::org::allbinary::business::user::UserData::UserData_CONFIGURATION.with(Clone::clone).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).BLOB_NOT_NULL.clone(); java_field }).clone()).append(crate::org::allbinary::business::user::UserData::UserData_PERMISSIONS.with(Clone::clone).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }).clone()).append(({ let java_field = jcall!(entryData).ENCRYPTION.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_BIG_INT_UNSIGNED_NOT_NULL.clone(); java_field }).clone()).append(crate::org::allbinary::business::user::UserData::UserData_SECRET.with(Clone::clone).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }).clone()).append(crate::org::allbinary::business::user::UserData::UserData_PASSWORD.with(Clone::clone).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN_NOT_NULL.clone(); java_field }).clone()).append(({ let java_field = jcall!(entryData).ENABLE.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_CHAR_COLUMN.clone(); java_field }).clone()).append(({ let java_field = jcall!(entryData).TIMECREATED.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_BIG_INT_UNSIGNED_NOT_NULL.clone(); java_field }).clone()).append(({ let java_field = jcall!(entryData).LASTMODIFIED.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.sqlTypeStrings).MAX_BIG_INT_UNSIGNED_NOT_NULL.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.sqlStrings).PRIMARY_KEY.clone(); java_field }).clone()).append(crate::org::allbinary::business::user::UserData::UserData_USERNAME.with(Clone::clone).clone()).append(({ let java_field = jcall!(self.sqlStrings).END.clone(); java_field }).clone());
         return jcall!(stringBuffer).toString();
     }
     
 
     pub fn createTable(&mut self) -> String {
         return { let java_arguments = (self.createTableStatement(),); self.base.createTable(java_arguments.0) };
+    }
+    
+
+    pub fn dropTable(&mut self) -> String {
+        return self.base.dropTable();
     }
 }
 impl std::ops::Deref for UserEntity {
@@ -318,6 +340,7 @@ impl crate::org::allbinary::logic::communication::sql::AbSqlRow::AbSqlRowDyn for
 impl crate::org::allbinary::logic::communication::sql::AbSqlTable::AbSqlTableDyn for UserEntity {
     fn as_AbSqlTable(&self) -> &crate::org::allbinary::logic::communication::sql::AbSqlTable::AbSqlTable { &self.base.base.base.base }
     fn as_AbSqlTable_mut(&mut self) -> &mut crate::org::allbinary::logic::communication::sql::AbSqlTable::AbSqlTable { &mut self.base.base.base.base }
+    fn dropTable(&mut self) -> String { Self::dropTable(self) }
 }
 
 

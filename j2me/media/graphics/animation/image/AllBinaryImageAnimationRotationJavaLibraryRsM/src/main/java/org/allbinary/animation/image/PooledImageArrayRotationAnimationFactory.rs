@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.animation.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -58,7 +58,7 @@ impl PooledImageArrayRotationAnimationFactory {
 
     // throws Exception
     pub fn createFactory(mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut animationBehaviorFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehaviorFactory::AnimationBehaviorFactoryDyn>>>) -> Option<Rc<RefCell<PooledImageArrayRotationAnimationFactory>>> {
-        let mut totalAngle: i32 = (({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field }) as i32);
+        let mut totalAngle: i32 = ((({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field })) as i32);
         let mut angleIncrement: i32 = (totalAngle / jcall!(GameConfigurationCentral::getInstance()).getGameControlFidelity());
         return PooledImageArrayRotationAnimationFactory::new(image.clone(), jcall!(image).getWidth(), jcall!(image).getHeight(), -(jcall!(image).getWidth() >> 2), -(jcall!(image).getHeight() >> 2), angleIncrement.clone(), animationBehaviorFactory.clone());
     }
@@ -66,7 +66,7 @@ impl PooledImageArrayRotationAnimationFactory {
 
     // throws Exception
     pub fn createDXY(mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut dx: i32, mut dy: i32, mut animationBehaviorFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehaviorFactory::AnimationBehaviorFactoryDyn>>>) -> Option<Rc<RefCell<PooledImageArrayRotationAnimationFactory>>> {
-        let mut totalAngle: i32 = (({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field }) as i32);
+        let mut totalAngle: i32 = ((({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field })) as i32);
         let mut angleIncrement: i32 = (totalAngle / jcall!(GameConfigurationCentral::getInstance()).getGameControlFidelity());
         return PooledImageArrayRotationAnimationFactory::new(image.clone(), jcall!(image).getWidth(), jcall!(image).getHeight(), dx.clone(), dy.clone(), angleIncrement.clone(), animationBehaviorFactory.clone());
     }
@@ -77,9 +77,9 @@ impl PooledImageArrayRotationAnimationFactory {
             allBinaryImageRotationAnimationInfo: None,
             animationBehaviorFactory: None,
         };
-        this.allBinaryImageRotationAnimationInfo = { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone();
+        this.allBinaryImageRotationAnimationInfo = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone();
         this.animationBehaviorFactory = animationBehaviorFactory.clone();
-        let mut totalAngle: i32 = (({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field }) as i32);
+        let mut totalAngle: i32 = ((({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field })) as i32);
         let mut imageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>> = jcall!(ImageToRotationImageArrayUtil::getInstance()).generate(image.clone(), angleIncrement.clone(), totalAngle.clone());
         this.allBinaryImageRotationAnimationInfo = crate::java_into_object(ImageArrayRotationAnimationInfo::new(imageArray.clone(), angleIncrement.clone(), totalAngle.clone(), dx.clone(), dy.clone()));
         this

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.android.api1
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -60,7 +60,7 @@ impl ActivityFractureUtilAPI1 {
     
 
     pub fn setFullScreen(&mut self, mut activity: Option<Rc<RefCell<Activity>>>) {
-        jcall!(jcall!(activity).getWindow()).setFlags({ let java_field = jcall!(unsafe { crate::android::view::WindowManager::WindowManager_LayoutParams.clone() }).FLAG_FULLSCREEN.clone(); java_field }.clone(), { let java_field = jcall!(unsafe { crate::android::view::WindowManager::WindowManager_LayoutParams.clone() }).FLAG_FULLSCREEN.clone(); java_field }.clone());
+        jcall!(jcall!(activity).getWindow()).setFlags(({ let java_field = jcall!(unsafe { crate::android::view::WindowManager::WindowManager_LayoutParams.clone() }).FLAG_FULLSCREEN.clone(); java_field }).clone(), ({ let java_field = jcall!(unsafe { crate::android::view::WindowManager::WindowManager_LayoutParams.clone() }).FLAG_FULLSCREEN.clone(); java_field }).clone());
     }
 }
 impl std::ops::Deref for ActivityFractureUtilAPI1 {

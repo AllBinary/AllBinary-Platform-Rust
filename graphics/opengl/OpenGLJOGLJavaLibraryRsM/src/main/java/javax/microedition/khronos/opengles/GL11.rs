@@ -1,14 +1,14 @@
 // Generated Code Do Not Modify
 // package javax.microedition.khronos.opengles
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
+use crate::java::nio::Buffer::Buffer;
+use crate::java::nio::FloatBuffer::FloatBuffer;
+use crate::java::nio::IntBuffer::IntBuffer;
 use super::GL10::GL10;
-use super::Buffer::Buffer;
-use super::FloatBuffer::FloatBuffer;
-use super::IntBuffer::IntBuffer;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -23,10 +23,10 @@ pub trait GL11: GL10 {
     fn glBindBuffer(&mut self, target: i32, buffer: i32);
     
 
-    fn glBufferData(&mut self, target: i32, size: i32, data: Option<Rc<RefCell<Buffer>>>, usage: i32);
+    fn glBufferData(&mut self, target: i32, size: i32, data: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>, usage: i32);
     
 
-    fn glBufferSubData(&mut self, target: i32, offset: i32, size: i32, data: Option<Rc<RefCell<Buffer>>>);
+    fn glBufferSubData(&mut self, target: i32, offset: i32, size: i32, data: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>);
     
 
     fn glClipPlanef3(&mut self, plane: i32, equation: Vec<f32>, offset: i32);

@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -98,9 +98,9 @@ impl RTSLayerHudPaintable {
 
     pub fn updateSelectionInfo(&mut self) {
         { let java_arguments = ({ let java_argument = jcall!(self.getRtsLayer()).getName(); java_argument },); self.setName(java_arguments.0) };
-        let mut partInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn>>> { panic!("ClassCastException: a Rust dyn PartInterface cannot be cast to BasicWeaponPart") })();
+        let mut partInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn>>> = panic!("ClassCastException: a Rust dyn PartInterface cannot be cast to BasicWeaponPart");
         self.weaponProperties = { let java_value = (jcall!(jcall!(partInterface).getWeaponProperties()).toStringArray()).clone(); java_value };
-        self.myFontProcessor = self.updateMyFontProcessor.clone();
+        self.myFontProcessor = { let java_value = (self.updateMyFontProcessor).clone(); java_value }.clone();
     }
     
 

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -54,8 +54,9 @@ impl AllBinaryAndroidGameInitializationUtil {
         let mut resourceUtil: Option<Rc<RefCell<ResourceUtil>>> = ResourceUtil::getInstance();
         let mut androidResources: Option<Rc<RefCell<AndroidResources>>> = AndroidResources::getInstance();
         let mut licenseInitInfoUtil: Option<Rc<RefCell<LicenseInitInfoUtil>>> = LicenseInitInfoUtil::getInstance();
-        jcall!(resourceUtil).addResource({ let java_field = jcall!(licenseInitInfoUtil).INITFILENAME.clone(); java_field }.clone(), Some(({ let java_field = jcall!({ let java_field = jcall!(androidResources).raw.clone(); java_field }).licenseinitdata.clone(); java_field }.clone()) as i32));
-        jcall!(resourceUtil).addResource({ let java_field = jcall!(PartnerIdentifierFileUtil::getInstance()).FILE_NAME.clone(); java_field }.clone(), Some(({ let java_field = jcall!({ let java_field = jcall!(androidResources).raw.clone(); java_field }).partner.clone(); java_field }.clone()) as i32));
+        jcall!(resourceUtil).addResource(({ let java_field = jcall!(licenseInitInfoUtil).INITFILENAME.clone(); java_field }).clone(), Some((({ let java_field = jcall!(({ let java_field = jcall!(androidResources).raw.clone(); java_field })).licenseinitdata.clone(); java_field }).clone()) as i32));
+        jcall!(resourceUtil).addResource(({ let java_field = jcall!(PartnerIdentifierFileUtil::getInstance()).FILE_NAME.clone(); java_field }).clone(), Some((({ let java_field = jcall!(({ let java_field = jcall!(androidResources).raw.clone(); java_field })).partner.clone(); java_field }).clone()) as i32));
+        jcall!(resourceUtil).addResource(({ let java_field = jcall!(licenseInitInfoUtil).ABOUT.clone(); java_field }).clone(), Some((({ let java_field = jcall!(({ let java_field = jcall!(androidResources).raw.clone(); java_field })).about.clone(); java_field }).clone()) as i32));
     }
 }
 

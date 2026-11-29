@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.data.resource
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -39,7 +39,7 @@ pub struct ResourceUtil {
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
 }
 
-pub static mut ResourceUtil_classLoader: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone());
+pub static mut ResourceUtil_classLoader: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 pub static ResourceUtil_instance: crate::JavaStatic<Option<Rc<RefCell<ResourceUtil>>>> = crate::JavaStatic::new(|| ResourceUtil::new());
 
 impl ResourceUtil {
@@ -68,12 +68,12 @@ impl ResourceUtil {
     
 
     pub fn setLoadingPaths(&mut self, mut path: String, mut ext: String) {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_field = jcall!(CommonStrings::getInstance()).NOT_IMPLEMENTED.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setLoadingPaths"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (({ let java_field = jcall!(CommonStrings::getInstance()).NOT_IMPLEMENTED.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setLoadingPaths"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
     }
     
 
     pub fn setClassLoader(&mut self, mut classLoader: Option<Rc<RefCell<ClassLoader>>>) {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("Resource Loader: ")).append(std::any::type_name_of_val(&classLoader).to_string()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setClassLoader"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("Resource Loader: ")).append({ let java_type: &str = &std::any::type_name_of_val(&classLoader); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setClassLoader"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         unsafe { *ResourceUtil_classLoader = crate::java_into_object(classLoader.clone()) };
     }
     
@@ -94,7 +94,7 @@ impl ResourceUtil {
     // throws Exception
     pub fn getResourceAsStreamAtStart(&mut self, mut resource: String, mut startIndex: i32) -> Option<Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>> {
         let mut commonSeps: Option<Rc<RefCell<CommonSeps>>> = CommonSeps::getInstance();
-        let mut index: i32 = resource.find(&{ let java_field = jcall!(commonSeps).COLON.clone(); java_field }.clone()).map(|index| index as i32).unwrap_or(-1);
+        let mut index: i32 = resource.find(&({ let java_field = jcall!(commonSeps).COLON.clone(); java_field }).clone()).map(|index| index as i32).unwrap_or(-1);
         let mut resourcePath: String = resource[(index + startIndex) as usize..].to_string();
         let mut inputStream: Option<Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>> = crate::java::lang::ClassLoader::ClassLoader::getSystemResourceAsStream(resourcePath.clone());
         if inputStream.is_some() {

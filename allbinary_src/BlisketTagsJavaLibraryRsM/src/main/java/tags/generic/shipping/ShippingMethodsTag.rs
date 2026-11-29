@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package tags.generic.shipping
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -21,6 +21,7 @@ use super::*;
 use crate::org::allbinary::logic::communication::http::request::AbResponseHandler::AbResponseHandler;
 use crate::org::allbinary::logic::system::security::licensing::LicensingException::LicensingException;
 use crate::tags::StoreValidationTransformTag::StoreValidationTransformTag;
+use crate::org::allbinary::globals::GLOBALS2::GLOBALS2;
 use crate::java::lang::Exception::*;
 
 // Borrows the object of a Java reference
@@ -56,7 +57,7 @@ impl ShippingMethodsTag {
             if true {
                 self.setName(String::from("Basic Shipping View"));
                 self.setObjectFile(String::from("views.generic.shipping.ValidationView"));
-                if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).GLOBALS2.clone(); java_field }).VIEW.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                if ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::globals::GLOBALS2::GLOBALS2_VIEW.with(Clone::clone).clone()) as i32); java_value }) == 0 {
                 } else {
                     panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", String::from("No Such View Command: "), self.getCommand()))));
                 }

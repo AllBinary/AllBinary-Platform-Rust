@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.theme
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -49,6 +49,8 @@ use crate::org::allbinary::logic::visual::transform::template::customizer::inclu
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::org::w3c::dom::Document::Document;
 use crate::org::w3c::dom::Node::Node;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::ThemeInterface::ThemeInterface;
 use super::ThemeData::ThemeData;
@@ -147,12 +149,12 @@ impl ThemeValidation {
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
         this.transformInfoInterface = transformInfoInterface.clone();
-        let mut categoryThemeAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(ThemeData::getInstance()).PATH.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }, { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+        let mut categoryThemeAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(ThemeData::getInstance()).PATH.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }, ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
         let mut pathData: Option<Rc<RefCell<AbPathData>>> = AbPathData::getInstance();
         let mut pathUtil: Option<Rc<RefCell<PathUtil>>> = PathUtil::getInstance();
         this.categoryAbPath = { let java_value = (jcall!(pathUtil).removeNameFromPath(jcall!(categoryThemeAbPath).toString())).clone(); java_value };
         this.themeName = { let java_value = (jcall!(pathData).getNameFromPath(jcall!(categoryThemeAbPath).toString())).clone(); java_value };
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             jcall!(stringBuffer).append(String::from("CategoryThemePath: "));
             jcall!(stringBuffer).append(jcall!(categoryThemeAbPath).toString());
@@ -187,10 +189,10 @@ impl ThemeValidation {
         this.commonStrings = CommonStrings::getInstance();
         this.transformInfoInterface = { let java_value = (jcall!(storeThemeCategoryInterface).getTransformInfoInterface()).clone(); java_value };
         this.categoryAbPath = { let java_value = (jcall!(storeThemeCategoryInterface).getPath()).clone(); java_value };
-        let mut themeNameNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode({ let java_field = jcall!(ThemeData::getInstance()).NAME.clone(); java_field }.clone(), jcall!(node).getChildNodes());
+        let mut themeNameNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(({ let java_field = jcall!(ThemeData::getInstance()).NAME.clone(); java_field }).clone(), jcall!(node).getChildNodes());
         let mut valueNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(crate::org::allbinary::data::tree::dom::DomData::DomData_VALUE.with(Clone::clone).clone(), jcall!(themeNameNode).getChildNodes());
         this.themeName = { let java_value = (DomNodeHelper::getTextNodeValue(valueNode.clone())).clone(); java_value };
-        let mut previewImageNameNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode({ let java_field = jcall!(ThemeData::getInstance()).PREVIEW_IMAGE_NAME.clone(); java_field }.clone(), jcall!(node).getChildNodes());
+        let mut previewImageNameNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(({ let java_field = jcall!(ThemeData::getInstance()).PREVIEW_IMAGE_NAME.clone(); java_field }).clone(), jcall!(node).getChildNodes());
         let mut previewImageNameValueNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(crate::org::allbinary::data::tree::dom::DomData::DomData_VALUE.with(Clone::clone).clone(), jcall!(previewImageNameNode).getChildNodes());
         this.themePreviewImageName = { let java_value = (DomNodeHelper::getTextNodeValue(previewImageNameValueNode.clone())).clone(); java_value };
         this.webAppAbPath = { let java_value = (jcall!(storeThemeCategoryInterface).getWebAppPath()).clone(); java_value };
@@ -215,7 +217,7 @@ impl ThemeValidation {
     // throws Exception
     // Java overloaded method: Rust needs a different name
     pub fn init1(&mut self, mut storeThemeCategoryInterface: Option<Rc<RefCell<dyn StoreThemeCategoryInterface>>>) {
-        self.fileAbPath = { let java_value = (AbPath::new(format!("{}{}", jcall!(jcall!(storeThemeCategoryInterface).getRootFilePath()).toString(), jcall!(self.categoryAbPath).toString()), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
+        self.fileAbPath = { let java_value = (AbPath::new(format!("{}{}", jcall!(jcall!(storeThemeCategoryInterface).getRootFilePath()).toString(), jcall!(self.categoryAbPath).toString()), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
         self.webAppAbPath = { let java_value = (jcall!(storeThemeCategoryInterface).getWebAppPath()).clone(); java_value };
     }
     
@@ -249,20 +251,20 @@ impl ThemeValidation {
     // throws Exception
     pub fn getCssStyleValidation(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::template::customizer::includes::style::css::template::retail::CssStyleValidation::CssStyleValidationDyn>>> {
         if self.styleValidationInterface.is_none() {
-            let mut cssStyleFileAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(jcall!(self.fileAbPath).toString(), format!("{}{}", format!("{}{}", self.themeName, { let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }), { let java_field = jcall!(CategoryData::getInstance()).UNCRYPTED_EXTENSION.clone(); java_field })).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
-            let mut cryptFileReader: Option<Rc<RefCell<CryptFileReader>>> = CryptFileReader::new({ let java_field = jcall!(CategoryData::getInstance()).UNCRYPTED_EXTENSION.clone(); java_field }.clone(), { let java_field = jcall!(CategoryData::getInstance()).ENCRYPTED_EXTENSION.clone(); java_field }.clone());
-            let mut document: Option<Rc<RefCell<Document>>> = DomDocumentHelper::create1(jcall!(cryptFileReader).get(cssStyleFileAbPath.clone()));
+            let mut cssStyleFileAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(jcall!(self.fileAbPath).toString(), format!("{}{}", format!("{}{}", self.themeName, ({ let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field })), ({ let java_field = jcall!(CategoryData::getInstance()).UNCRYPTED_EXTENSION.clone(); java_field }))).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+            let mut cryptFileReader: Option<Rc<RefCell<CryptFileReader>>> = CryptFileReader::new(({ let java_field = jcall!(CategoryData::getInstance()).UNCRYPTED_EXTENSION.clone(); java_field }).clone(), ({ let java_field = jcall!(CategoryData::getInstance()).ENCRYPTED_EXTENSION.clone(); java_field }).clone());
+            let mut document: Option<Rc<RefCell<Document>>> = DomDocumentHelper::create1_String(jcall!(cryptFileReader).get(cssStyleFileAbPath.clone()));
             self.styleValidationInterface = CssStyleValidation::new1(document.clone()).map(|reference| reference as Rc<RefCell<dyn ValidationInterface>>);
         }
-        return (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::template::customizer::includes::style::css::template::retail::CssStyleValidation::CssStyleValidationDyn>>> { panic!("ClassCastException: a Rust dyn ValidationInterface cannot be cast to CssStyleValidation") })();
+        return panic!("ClassCastException: a Rust dyn ValidationInterface cannot be cast to CssStyleValidation");
     }
     
 
     pub fn isValid(&mut self) -> Option<bool> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut isValid: Option<bool> = true;
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }.clone());
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }).clone());
             }
             if !jcall!(StringValidationUtil::getInstance()).isValidRequired(jcall!(self.categoryAbPath).toString(), crate::org::allbinary::logic::communication::sql::AbSqlData::AbSqlData_MINSTRING.with(Clone::clone).clone(), crate::org::allbinary::logic::communication::sql::AbSqlData::AbSqlData_MAXSTRING.with(Clone::clone).clone()) {
                 isValid = { let java_value = (false).clone(); java_value }.clone();
@@ -273,8 +275,8 @@ impl ThemeValidation {
             if !jcall!(self.getCssStyleValidation()).isValid().unwrap() {
                 isValid = { let java_value = (false).clone(); java_value }.clone();
             }
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).putF(format!("{}{}", String::from("End: "), isValid), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }.clone());
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).putF(format!("{}{}", String::from("End: "), isValid), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }).clone());
             }
             return Some(isValid.clone());
         })) {
@@ -282,8 +284,8 @@ impl ThemeValidation {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLTAGSERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put(String::from("Failed to validate form"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLTAGSERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(String::from("Failed to validate form"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
             return false;
             None
@@ -302,7 +304,7 @@ impl ThemeValidation {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEWERROR.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEWERROR.clone(); java_field }).clone())) {
                 jcall!(self.logUtil).put(String::from("Failed to generate validation error info"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("validationInfo()"), crate::java_into_object(e.clone()));
             }
             return String::from("Error Validating Form");
@@ -340,18 +342,18 @@ impl ThemeValidation {
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut themeData: Option<Rc<RefCell<ThemeData>>> = ThemeData::getInstance();
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(themeData).NAME.clone(); java_field }.clone()), crate::java_into_object(self.getName()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(themeData).PATH.clone(); java_field }.clone()), crate::java_into_object(self.getPath()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(themeData).PREVIEW_IMAGE_NAME.clone(); java_field }.clone()), crate::java_into_object(self.getPreviewImageName()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(themeData).PREVIEW_IMAGE_PATH.clone(); java_field }.clone()), crate::java_into_object(self.getPreviewImagePath()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(themeData).NAME.clone(); java_field }).clone()), crate::java_into_object(self.getName()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(themeData).PATH.clone(); java_field }).clone()), crate::java_into_object(self.getPath()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(themeData).PREVIEW_IMAGE_NAME.clone(); java_field }).clone()), crate::java_into_object(self.getPreviewImageName()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(themeData).PREVIEW_IMAGE_PATH.clone(); java_field }).clone()), crate::java_into_object(self.getPreviewImagePath()));
         return hashMap.clone();
     }
     
 
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
-        let mut node: Option<Rc<RefCell<Node>>> = ModDomHelper::createNameValueNodes_Document_String_HashMap(document.clone(), { let java_field = jcall!(ThemeData::getInstance()).NAME.clone(); java_field }.clone(), self.toHashMap());
-        let mut domNodeInterface: Option<Rc<RefCell<dyn DomNodeInterface>>> = (|| -> Option<Rc<RefCell<dyn DomNodeInterface>>> { panic!("ClassCastException: a Rust dyn CssStyleValidation cannot be cast to DomNodeInterface") })();
+        let mut node: Option<Rc<RefCell<Node>>> = ModDomHelper::createNameValueNodes_Document_String_HashMap(document.clone(), ({ let java_field = jcall!(ThemeData::getInstance()).NAME.clone(); java_field }).clone(), self.toHashMap());
+        let mut domNodeInterface: Option<Rc<RefCell<dyn DomNodeInterface>>> = panic!("ClassCastException: a Rust dyn CssStyleValidation cannot be cast to DomNodeInterface");
         jcall!(node).appendChild(jcall!(domNodeInterface).toXmlNode(document.clone()));
         return node.clone();
     }

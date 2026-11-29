@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.graphics.geography.map.racetrack
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -44,9 +44,9 @@ impl NormalRaceTrackGeographicMapCellTypeFactory {
         let mut this = Self {
             base: RaceTrackGeographicMapCellTypeFactory::new_struct(),
         };
-        this.EMPTY_CELL_TYPE = { let java_value = ({ let java_field = jcall!(EmptyRaceRaceTrackGeographicMapCellTypeFactory::EmptyRaceRaceTrackGeographicMapCellTypeFactory::getInstance()).EMPTY_CELL_TYPE.clone(); java_field }).clone(); java_value }.clone();
-        this.EASY_CELL_TYPE = this.EMPTY_CELL_TYPE.clone();
-        this.FINISH_LINE_ROAD_CELL_TYPE = this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellTypeDyn>>);
+        this.EMPTY_CELL_TYPE = { let java_value = (({ let java_field = jcall!(EmptyRaceRaceTrackGeographicMapCellTypeFactory::EmptyRaceRaceTrackGeographicMapCellTypeFactory::getInstance()).EMPTY_CELL_TYPE.clone(); java_field })).clone(); java_value }.clone();
+        this.EASY_CELL_TYPE = { let java_value = (this.EMPTY_CELL_TYPE).clone(); java_value }.clone();
+        this.FINISH_LINE_ROAD_CELL_TYPE = { let java_value = (this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE).clone(); java_value }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellTypeDyn>>);
         this
     }
 

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.pipeline
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -58,8 +58,8 @@ impl GraphicsPipeline {
         let mut size: i32 = jcall!(self.pointBasicArrayList).size();
         for index in (0..size) {
             let mut secondPoint: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = { let java_object = (jcall!(self.base.pointBasicArrayList).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>>().expect("ClassCastException").clone()) };
-            let mut secondX: f64 = (jcall!(secondPoint).getX() * ((aTheta.clone()) as f64).cos()) - (jcall!(secondPoint).getY() * ((aTheta.clone()) as f64).sin());
-            let mut secondY: f64 = (jcall!(secondPoint).getX() * ((aTheta.clone()) as f64).sin()) + (jcall!(secondPoint).getY() * ((aTheta.clone()) as f64).cos());
+            let mut secondX: f64 = (((jcall!(secondPoint).getX()) as f64) * ((aTheta.clone()) as f64).cos()) - (((jcall!(secondPoint).getY()) as f64) * ((aTheta.clone()) as f64).sin());
+            let mut secondY: f64 = (((jcall!(secondPoint).getX()) as f64) * ((aTheta.clone()) as f64).sin()) + (((jcall!(secondPoint).getY()) as f64) * ((aTheta.clone()) as f64).cos());
             let mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = jcall!(PointFactory::getInstance()).createXY((((secondX) as i32)).clone(), (((secondY) as i32)).clone());
             jcall!(newVector).add(crate::java_into_object(point.clone()));
         }

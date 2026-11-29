@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.graphics.hud
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -108,12 +108,12 @@ impl BasicHud {
         this.basicSetColorUtil = BasicColorSetUtil::getInstance();
         this.displayInfo = DisplayInfoSingleton::getInstance();
         this.myFontProcessor = this.updateMyFontProcessor.clone();
-        this.hudGraphicsPosition = HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITION.with(Clone::clone).clone();
-        this.basicColor = { let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }.clone();
+        this.hudGraphicsPosition = crate::org::allbinary::game::graphics::hud::HudGraphicsPosition::HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITION.with(Clone::clone).clone();
+        this.basicColor = ({ let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }).clone();
         this.setLocation(location.clone());
         this.setDirection(direction.clone());
         this.setBufferZone(bufferZone.clone());
-        { let java_arguments = ({ let java_field = jcall!(DisplayInfoSingleton::getInstance()).displayChangeEvent.clone(); java_field }.clone(),); this.onDisplayChangeEvent(java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(DisplayInfoSingleton::getInstance()).displayChangeEvent.clone(); java_field }).clone(),); this.onDisplayChangeEvent(java_arguments.0) };
         this.setBasicColorP(basicColor.clone());
         this.color = { let java_value = (jcall!(basicColor).intValue()).clone(); java_value };
         this
@@ -137,7 +137,7 @@ impl BasicHud {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(self.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.canvasStrings).ON_DISPLAY_CHANGE_EVENT.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.canvasStrings).ON_DISPLAY_CHANGE_EVENT.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
         self.myFontProcessor = { let java_value = (MyFontProcessor::getInstance()).clone(); java_value };
@@ -160,31 +160,31 @@ impl BasicHud {
         let mut y: i32 = 0;
         let mut anchor: i32 = 0;
         let mut basicHudFactory: Option<Rc<RefCell<BasicHudFactory>>> = BasicHudFactory::getInstance();
-        if { let java_field = jcall!(basicHudFactory).BOTTOMLEFT.clone(); java_field } == self.getLocation() {
+        if ({ let java_field = jcall!(basicHudFactory).BOTTOMLEFT.clone(); java_field }) == self.getLocation() {
             x = self.bufferZone + 2;
             y = height - maxHeight - self.bufferZone;
             anchor = { let java_value = (crate::javax::microedition::lcdui::Graphics::Graphics_BOTTOM.with(Clone::clone) & crate::javax::microedition::lcdui::Graphics::Graphics_LEFT.with(Clone::clone)).clone(); java_value };
-        } else if { let java_field = jcall!(basicHudFactory).BOTTOMRIGHT.clone(); java_field } == self.getLocation() {
+        } else if ({ let java_field = jcall!(basicHudFactory).BOTTOMRIGHT.clone(); java_field }) == self.getLocation() {
             x = width - maxWidth;
             y = height - maxHeight - self.bufferZone;
             anchor = { let java_value = (crate::javax::microedition::lcdui::Graphics::Graphics_BOTTOM.with(Clone::clone) & crate::javax::microedition::lcdui::Graphics::Graphics_RIGHT.with(Clone::clone)).clone(); java_value };
-        } else if { let java_field = jcall!(basicHudFactory).TOPLEFT.clone(); java_field } == self.getLocation() {
+        } else if ({ let java_field = jcall!(basicHudFactory).TOPLEFT.clone(); java_field }) == self.getLocation() {
             x = self.bufferZone + 2;
             y = self.bufferZoneY.clone();
             anchor = { let java_value = (unsafe { crate::org::allbinary::graphics::Anchor::Anchor_TOP_LEFT.clone() }).clone(); java_value }.clone();
-        } else if { let java_field = jcall!(basicHudFactory).TOPRIGHT.clone(); java_field } == self.getLocation() {
+        } else if ({ let java_field = jcall!(basicHudFactory).TOPRIGHT.clone(); java_field }) == self.getLocation() {
             x = width - maxWidth;
             y = self.bufferZoneY.clone();
             anchor = { let java_value = (crate::javax::microedition::lcdui::Graphics::Graphics_TOP.with(Clone::clone) & crate::javax::microedition::lcdui::Graphics::Graphics_RIGHT.with(Clone::clone)).clone(); java_value };
-        } else if { let java_field = jcall!(basicHudFactory).TOPCENTER.clone(); java_field } == self.getLocation() {
+        } else if ({ let java_field = jcall!(basicHudFactory).TOPCENTER.clone(); java_field }) == self.getLocation() {
             x = ((width - maxWidth) / 2);
             y = self.bufferZoneY.clone();
             anchor = { let java_value = (crate::javax::microedition::lcdui::Graphics::Graphics_TOP.with(Clone::clone) & crate::javax::microedition::lcdui::Graphics::Graphics_HCENTER.with(Clone::clone)).clone(); java_value };
-        } else if { let java_field = jcall!(basicHudFactory).BOTTOMCENTER.clone(); java_field } == self.getLocation() {
+        } else if ({ let java_field = jcall!(basicHudFactory).BOTTOMCENTER.clone(); java_field }) == self.getLocation() {
             x = ((width - maxWidth) / 2);
             y = height - maxHeight - self.bufferZone;
             anchor = { let java_value = (crate::javax::microedition::lcdui::Graphics::Graphics_BOTTOM.with(Clone::clone) & crate::javax::microedition::lcdui::Graphics::Graphics_HCENTER.with(Clone::clone)).clone(); java_value };
-        } else if { let java_field = jcall!(basicHudFactory).ABSOLUTE.clone(); java_field } == self.getLocation() {
+        } else if ({ let java_field = jcall!(basicHudFactory).ABSOLUTE.clone(); java_field }) == self.getLocation() {
             x = maxHeight.clone();
             y = maxWidth.clone();
             anchor = 0;
@@ -194,7 +194,7 @@ impl BasicHud {
     
 
     pub fn onEvent(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) {
-        ForcedLogUtil::log({ let java_field = jcall!(EventStrings::getInstance()).PERFORMANCE_MESSAGE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
+        ForcedLogUtil::log(({ let java_field = jcall!(EventStrings::getInstance()).PERFORMANCE_MESSAGE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
     }
     
 

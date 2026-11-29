@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.io.path
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -54,7 +54,7 @@ impl AbPath {
 
     pub fn createAbPath() -> Option<Rc<RefCell<dyn AbPathDyn>>> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut EMPTY_STRING: String = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+            let mut EMPTY_STRING: String = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
             return Some(AbPath::new(EMPTY_STRING.clone(), EMPTY_STRING.clone()).map(|reference| reference as Rc<RefCell<dyn AbPathDyn>>));
         })) {
             Ok(java_return) => java_return,
@@ -83,7 +83,7 @@ impl AbPath {
         this.commonSeps = CommonSeps::getInstance();
         this.abPathData = AbPathData::getInstance();
         this.abPathUtil = PathUtil::getInstance();
-        this.EMPTY_STRING = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        this.EMPTY_STRING = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         this.schema = this.EMPTY_STRING.clone();
         this.path = this.EMPTY_STRING.clone();
         this.nameP = this.EMPTY_STRING.clone();
@@ -110,13 +110,13 @@ impl AbPath {
 
     pub fn init(&mut self) {
         self.schema = self.EMPTY_STRING.clone();
-        { let java_arguments = ({ let java_field = jcall!(self.abPathData).SEPARATOR.clone(); java_field }.clone(),); self.setPath(java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(self.abPathData).SEPARATOR.clone(); java_field }).clone(),); self.setPath(java_arguments.0) };
         self.nameP = self.EMPTY_STRING.clone();
     }
     
 
     pub fn getSchema(&mut self, mut aPath: String) -> String {
-        let mut beginIndex: i32 = aPath.find(&{ let java_field = jcall!(self.commonSeps).COLON.clone(); java_field }.clone()).map(|index| index as i32).unwrap_or(-1);
+        let mut beginIndex: i32 = aPath.find(&({ let java_field = jcall!(self.commonSeps).COLON.clone(); java_field }).clone()).map(|index| index as i32).unwrap_or(-1);
         if beginIndex >= 0 {
             self.hasSchemaP = true;
             return aPath[(0) as usize..(beginIndex) as usize].to_string();
@@ -138,10 +138,10 @@ impl AbPath {
         if !self.hasSchema() {
             tempPath = { let java_value = (jcall!(self.abPathUtil).adjustStart(tempPath.clone())).clone(); java_value };
         } else {
-            let mut beginIndex: i32 = tempPath.find(&{ let java_field = jcall!(self.commonSeps).COLON.clone(); java_field }.clone()).map(|index| index as i32).unwrap_or(-1);
+            let mut beginIndex: i32 = tempPath.find(&({ let java_field = jcall!(self.commonSeps).COLON.clone(); java_field }).clone()).map(|index| index as i32).unwrap_or(-1);
             if beginIndex >= 0 {
                 beginIndex += 1;
-                while tempPath.chars().nth((beginIndex.clone()) as usize).unwrap() == { let java_field = jcall!(self.abPathData).SEPARATORCHAR.clone(); java_field } || tempPath.chars().nth((beginIndex.clone()) as usize).unwrap() == { let java_field = jcall!(filePathData).SEPARATORCHAR.clone(); java_field } {
+                while tempPath.chars().nth((beginIndex.clone()) as usize).unwrap() == ({ let java_field = jcall!(self.abPathData).SEPARATORCHAR.clone(); java_field }) || tempPath.chars().nth((beginIndex.clone()) as usize).unwrap() == ({ let java_field = jcall!(filePathData).SEPARATORCHAR.clone(); java_field }) {
                     beginIndex += 1;
                     self.numberOfSeps += 1;
                     if self.numberOfSeps > 2 {
@@ -182,13 +182,13 @@ impl AbPath {
             let mut filePathData: Option<Rc<RefCell<FilePathData>>> = FilePathData::getInstance();
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             jcall!(stringBuffer).append(self.schema.clone());
-            jcall!(stringBuffer).append({ let java_field = jcall!(self.commonSeps).COLON.clone(); java_field }.clone());
-            jcall!(stringBuffer).append({ let java_field = jcall!(filePathData).PATH_START.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonSeps).COLON.clone(); java_field }).clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(filePathData).PATH_START.clone(); java_field }).clone());
             jcall!(stringBuffer).append({ let java_argument = FilePathUtil::adjust(self.getPath()); java_argument });
             jcall!(stringBuffer).append(self.nameP.clone());
             return jcall!(stringBuffer).toString();
         } else {
-            return format!("{}{}", { let java_value = FilePathUtil::adjust(self.getPath()); java_value }, self.nameP);
+            return format!("{}{}", ({ let java_value = FilePathUtil::adjust(self.getPath()); java_value }), self.nameP);
         }
     }
     

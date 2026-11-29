@@ -12,16 +12,17 @@
 //  
 // Generated Code Do Not Modify
 // package bundle.input.automation
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
-// use crate::java::util::Collection::Collection;
+use crate::java::util::Collection::Collection;
 use crate::java::util::Map::Map;
 use crate::java::util::Set::Set;
 use crate::org::osgi::framework::ServiceReference::ServiceReference;
 use crate::org::allbinary::logic::string::StringMaker::StringMaker;
+use crate::java::util::Map::Entry;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -87,7 +88,7 @@ impl ServiceReferenceMap {
     }
     
 
-    pub fn putAll(&mut self, mut m: Option<Rc<RefCell<dyn Map<crate::JavaObject, crate::JavaObject>>>>) {
+    pub fn putAll(&mut self, mut m: Option<Rc<RefCell<dyn Map<Option<Rc<RefCell<Box<dyn std::any::Any>>>>, Option<Rc<RefCell<Box<dyn std::any::Any>>>>>>>>) {
     }
     
 
@@ -95,7 +96,7 @@ impl ServiceReferenceMap {
     }
     
 
-    pub fn keySet(&mut self) -> Option<Rc<RefCell<dyn Set>>> {
+    pub fn keySet(&mut self) -> Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> {
         let mut keyStringArray: Vec<String> = jcall!(self.serviceReference).getPropertyKeys();
         return None;
     }
@@ -106,12 +107,12 @@ impl ServiceReferenceMap {
     }
     
 
-    pub fn entrySet(&mut self) -> Option<Rc<RefCell<dyn Set>>> {
+    pub fn entrySet(&mut self) -> Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> {
         return None;
     }
     
 
-    pub fn toString(mut map: Option<Rc<RefCell<dyn Map<crate::JavaObject, crate::JavaObject>>>>) -> String {
+    pub fn toString(mut map: Option<Rc<RefCell<dyn Map<Option<Rc<RefCell<Box<dyn std::any::Any>>>>, Option<Rc<RefCell<Box<dyn std::any::Any>>>>>>>>) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         return jcall!(stringBuffer).toString();
     }

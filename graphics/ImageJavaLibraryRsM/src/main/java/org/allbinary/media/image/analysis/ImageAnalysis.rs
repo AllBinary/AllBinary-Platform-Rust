@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.image.analysis
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -25,6 +25,10 @@ use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::allbinary::string::CommonLabels::CommonLabels;
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::java::lang::Exception::*;
+use super::ImageAnalysisResults::ImageAnalysisResults;
+use super::ColorRangeInterface::ColorRangeInterface;
+use super::ColorAverage::ColorAverage;
+use super::ImageColorResults::ImageColorResults;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -67,10 +71,10 @@ impl ImageAnalysis {
     // throws Exception
     pub fn process(&mut self, mut bufferedImageArray: Vec<Option<Rc<RefCell<BufferedImage>>>>, mut colorRangeInterface: Option<Rc<RefCell<dyn ColorRangeInterface>>>) -> Vec<Option<Rc<RefCell<ImageAnalysisResults>>>> {
         let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", { let java_field = jcall!(CommonLabels::getInstance()).START.clone(); java_field }, jcall!(colorRangeInterface).toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).PROCESS.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", ({ let java_field = jcall!(CommonLabels::getInstance()).START.clone(); java_field }), jcall!(colorRangeInterface).toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).PROCESS.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         let mut imageAnalysisResultsArray: Vec<Option<Rc<RefCell<ImageAnalysisResults>>>> = vec![None; ((bufferedImageArray.len() as i32)) as usize];
         for index in (0..(bufferedImageArray.len() as i32)) {
-            imageAnalysisResultsArray[(index) as usize] = ImageAnalysis::process(bufferedImageArray[(index) as usize].clone(), colorRangeInterface.clone());
+            imageAnalysisResultsArray[(index) as usize] = ImageAnalysis::process_BufferedImage_ColorRangeInterface(bufferedImageArray[(index) as usize].clone(), colorRangeInterface.clone());
         }
         return imageAnalysisResultsArray.clone();
     }

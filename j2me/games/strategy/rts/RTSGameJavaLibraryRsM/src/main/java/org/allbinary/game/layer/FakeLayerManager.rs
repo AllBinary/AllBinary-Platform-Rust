@@ -11,7 +11,7 @@
 // Created By: Travis Berthelot  
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -33,7 +33,7 @@ macro_rules! jcall {
 pub struct FakeLayerManager {
     pub base: AllBinaryGameLayerManager,
     pub geographicMapInterfaceArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>>>,
-    pub geographicMapCellTypeArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellTypeDyn>>>>,
+    pub cachedGeographicMapCellTypes: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellTypeDyn>>>>,
 }
 
 impl GeographicMapCompositeInterface for FakeLayerManager {
@@ -47,12 +47,12 @@ impl FakeLayerManager {
 
     pub fn new_struct(mut gameInfo: Option<Rc<RefCell<GameInfo>>>) -> Self {
         let mut this = Self {
-            base: AllBinaryGameLayerManager::new_struct({ let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }.clone(), { let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }.clone(), gameInfo.clone()),
+            base: AllBinaryGameLayerManager::new_struct(({ let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }).clone(), ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone(), gameInfo.clone()),
             geographicMapInterfaceArray: Vec::new(),
-            geographicMapCellTypeArray: Vec::new(),
+            cachedGeographicMapCellTypes: Vec::new(),
         };
         this.geographicMapInterfaceArray = crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY.with(Clone::clone).clone();
-        this.geographicMapCellTypeArray = crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY.with(Clone::clone).clone();
+        this.cachedGeographicMapCellTypes = crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY.with(Clone::clone).clone();
         // super(...) is in the struct literal above
         this
     }
@@ -69,12 +69,12 @@ impl FakeLayerManager {
 
     pub fn setGeographicMapInterface(&mut self, mut geographicMapInterfaceArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>>>) {
         self.geographicMapInterfaceArray = geographicMapInterfaceArray.clone();
-        self.geographicMapCellTypeArray = { let java_value = (vec![None; ((self.geographicMapInterfaceArray.len() as i32)) as usize]).clone(); java_value };
+        self.cachedGeographicMapCellTypes = { let java_value = (vec![None; ((self.geographicMapInterfaceArray.len() as i32)) as usize]).clone(); java_value };
     }
     
 
     pub fn geographicMapCellTypeArray(&mut self) -> Vec<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellTypeDyn>>>> {
-        return self.geographicMapCellTypeArray.clone();
+        return self.cachedGeographicMapCellTypes.clone();
     }
 }
 impl std::ops::Deref for FakeLayerManager {

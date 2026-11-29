@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -45,7 +45,26 @@ pub struct NullRTSLayer {
 }
 
 pub static NullRTSLayer_NULL_RTS_LAYER: crate::JavaStatic<Option<Rc<RefCell<NullRTSLayer>>>> = crate::JavaStatic::new(|| NullRTSLayer::new());
-// impl RTSPlayerLayerInterface for NullRTSLayer with the methods of the trait
+impl RTSPlayerLayerInterface for NullRTSLayer {
+    fn getCapital(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::capital::Capital::CapitalDyn>>> { Self::getCapital(self) }
+    fn getRTSFormInput(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::input::form::RTSFormInput::RTSFormInputDyn>>> { Self::getRTSFormInput(self) }
+    fn add(&mut self, mut sound: Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>>) { Self::add(self, sound) }
+    fn getPlayerOwnedRTSLayers(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::PlayerOwnedRTSLayers::PlayerOwnedRTSLayersDyn>>> { Self::getPlayerOwnedRTSLayers(self) }
+    fn implmentsArtificialIntelligenceCompositeInterface(&mut self) -> bool { Self::implmentsArtificialIntelligenceCompositeInterface(self) }
+}
+impl crate::org::allbinary::game::layer::PathFindingLayerInterface::PathFindingLayerInterface for NullRTSLayer {
+    fn getEndGeographicMapCellPositionList(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> { crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayer::getEndGeographicMapCellPositionList(crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayerDyn::as_NullPathFindingLayer_mut(self)) }
+    fn shouldHandleStartSameAsEnd(&mut self) -> bool { crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayer::shouldHandleStartSameAsEnd(crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayerDyn::as_NullPathFindingLayer_mut(self)) }
+    fn getGeographicMapCellPositionArea(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GeographicMapCellPositionAreaBase::GeographicMapCellPositionAreaBaseDyn>>> { crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayer::getGeographicMapCellPositionArea(crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayerDyn::as_NullPathFindingLayer_mut(self)) }
+    fn getHudPaintable(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn>>> { crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayer::getHudPaintable(crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayerDyn::as_NullPathFindingLayer_mut(self)) }
+    fn handleCost(&mut self, p1: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::PathFindingLayerInterface::PathFindingLayerInterface>>>) { crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayer::handleCost(crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayerDyn::as_NullPathFindingLayer_mut(self), p1) }
+    fn getParentLayer(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::PathFindingLayerInterface::PathFindingLayerInterface>>> { crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayer::getParentLayer(crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayerDyn::as_NullPathFindingLayer_mut(self)) }
+    fn getRTSLayer2LogHelper(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer2LogHelper::RTSLayer2LogHelperDyn>>> { crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayer::getRTSLayer2LogHelper(crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayerDyn::as_NullPathFindingLayer_mut(self)) }
+    fn setTarget(&mut self, p1: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::PathFindingLayerInterface::PathFindingLayerInterface>>>) { crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayer::setTarget(crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayerDyn::as_NullPathFindingLayer_mut(self), p1) }
+}
+impl crate::org::allbinary::layer::NamedInterface::NamedInterface for NullRTSLayer {
+    fn getName(&mut self) -> String { Self::getName(self) }
+}
 impl crate::org::allbinary::game::identification::GroupInterfaceCompositeInterface::GroupInterfaceCompositeInterface for NullRTSLayer {
     fn getGroupInterface(&mut self) -> Vec<Option<Rc<RefCell<crate::org::allbinary::game::identification::Group::Group>>>> { crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayer::getGroupInterface(crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayerDyn::as_NullPathFindingLayer_mut(self)) }
 }
@@ -73,8 +92,35 @@ impl crate::org::allbinary::game::layer::waypoint::WaypointLayerInterface::Waypo
     fn getWaypoint2LogHelper(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::waypoint::Waypoint2LogHelper::Waypoint2LogHelperDyn>>> { crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayer::getWaypoint2LogHelper(crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayerDyn::as_NullPathFindingLayer_mut(self)) }
     fn getWaypointRunnableLogHelper(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::waypoint::WaypointRunnableLogHelper::WaypointRunnableLogHelperDyn>>> { crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayer::getWaypointRunnableLogHelper(crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayerDyn::as_NullPathFindingLayer_mut(self)) }
 }
+impl crate::org::allbinary::game::ag::layer::hud::basic::notification::GameNotificationHudCompositeInterface::GameNotificationHudCompositeInterface for NullRTSLayer {
+    fn getGameNotificationHud(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::ag::layer::hud::basic::notification::GameNotificationHud::GameNotificationHudDyn>>> { Self::getGameNotificationHud(self) }
+}
+impl crate::org::allbinary::game::combat::destroy::event::DestroyedEventListenerInterface::DestroyedEventListenerInterface for NullRTSLayer {
+    fn onDestroyed(&mut self, mut destroyedEvent: Option<Rc<RefCell<DestroyedEvent>>>) { Self::onDestroyed(self, destroyedEvent) }
+}
+impl crate::org::allbinary::game::input::GameInputInterface::GameInputInterface for NullRTSLayer {
+    fn processInput(&mut self, mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) { Self::processInput(self, layerManager) }
+    fn initInputProcessors(&mut self) { Self::initInputProcessors(self) }
+}
 impl crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface for NullRTSLayer {
     fn getSourceId(&mut self) -> i32 { crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayer::getSourceId(crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayerDyn::as_NullPathFindingLayer_mut(self)) }
+}
+impl crate::org::allbinary::game::input::PlayerGameInputCompositeInterface::PlayerGameInputCompositeInterface for NullRTSLayer {
+    fn getPlayerGameInput(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>>> { Self::getPlayerGameInput(self) }
+}
+impl crate::org::allbinary::game::input::BuildMenuCompositeInterface::BuildMenuCompositeInterface for NullRTSLayer {
+    fn getCurrentScrollSelectionForm(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn>>> { Self::getCurrentScrollSelectionForm(self) }
+    fn setCurrentScrollSelectionForm(&mut self, mut currentScrollSelectionForm: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn>>>) { Self::setCurrentScrollSelectionForm(self, currentScrollSelectionForm) }
+    fn getBuildingScrollSelectionForm(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn>>> { Self::getBuildingScrollSelectionForm(self) }
+}
+impl crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface for NullRTSLayer {
+    fn onEvent(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) { Self::onEvent(self, eventObject) }
+}
+impl crate::org::allbinary::game::combat::destroy::DestroyableInterface::DestroyableInterface for NullRTSLayer {
+    fn isDestroyed(&mut self) -> bool { crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayer::isDestroyed(crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayerDyn::as_NullPathFindingLayer_mut(self)) }
+}
+impl crate::org::allbinary::game::tick::TickableInterface::TickableInterface for NullRTSLayer {
+    fn processTick(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) { Self::processTick(self, allBinaryLayerManager) }
 }
 
 impl NullRTSLayer {

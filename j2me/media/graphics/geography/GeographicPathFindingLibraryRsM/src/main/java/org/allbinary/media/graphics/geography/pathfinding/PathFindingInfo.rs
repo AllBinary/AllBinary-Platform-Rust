@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.graphics.geography.pathfinding
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -38,7 +38,7 @@ pub struct PathFindingInfo {
     pub pathFindingNodeCostInfoFactoryInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase::PathFindingNodeCostInfoFactoryBaseDyn>>>,
 }
 
-pub static PathFindingInfo_NULL_PATH_FINDING_INFO: crate::JavaStatic<Option<Rc<RefCell<PathFindingInfo>>>> = crate::JavaStatic::new(|| PathFindingInfo::new(PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE.with(Clone::clone).clone(), jcall!(BasicArrayListUtil::getInstance()).getImmutableInstance(), jcall!(BasicArrayListUtil::getInstance()).getImmutableInstance()));
+pub static PathFindingInfo_NULL_PATH_FINDING_INFO: crate::JavaStatic<Option<Rc<RefCell<PathFindingInfo>>>> = crate::JavaStatic::new(|| PathFindingInfo::new(crate::org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase::PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE.with(Clone::clone).clone(), jcall!(BasicArrayListUtil::getInstance()).getImmutableInstance(), jcall!(BasicArrayListUtil::getInstance()).getImmutableInstance()));
 impl PathFindingInfoInterface for PathFindingInfo {
     fn getStartPathFindingNodeList(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> { Self::getStartPathFindingNodeList(self) }
     fn getEndPathFindingNodeList(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> { Self::getEndPathFindingNodeList(self) }
@@ -59,7 +59,7 @@ impl PathFindingInfo {
             endPathFindingNodeList: None,
             pathFindingNodeCostInfoFactoryInterface: None,
         };
-        this.pathFinder = GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASE.with(Clone::clone).clone();
+        this.pathFinder = crate::org::allbinary::media::graphics::geography::pathfinding::GeographicPathFinderBase::GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASE.with(Clone::clone).clone();
         this.pathFindingNodeCostInfoFactoryInterface = pathFindingNodeCostInfoFactoryInterface.clone();
         this.startPathFindingNodeList = startPathFindingNodeList.clone();
         this.endPathFindingNodeList = endPathFindingNodeList.clone();

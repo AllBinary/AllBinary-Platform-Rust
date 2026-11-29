@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -59,21 +59,6 @@ pub struct TechnologyRTSInterfaceImageItem {
 
 impl UpdateMyFontInterface for TechnologyRTSInterfaceImageItem {
     fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::updateMeasurement(self, graphics) }
-}
-impl crate::org::allbinary::graphics::form::item::ABCustomItemInterface::ABCustomItemInterface for TechnologyRTSInterfaceImageItem {
-    fn getMinimumWidth(&mut self) -> i32 { crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItem::getMinimumWidth(crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItemDyn::as_CustomImageItem_mut(self)) }
-    fn getMinimumHeight(&mut self) -> i32 { crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItem::getMinimumHeight(crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItemDyn::as_CustomImageItem_mut(self)) }
-    fn getLabel(&mut self) -> String { crate::javax::microedition::lcdui::Item::Item::getLabel(crate::javax::microedition::lcdui::Item::ItemDyn::as_Item_mut(self)) }
-    fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) { Self::paintXY(self, graphics, x, y) }
-    fn paintUnselected(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, p2: i32, p3: i32) { crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItem::paintUnselected(crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItemDyn::as_CustomImageItem_mut(self), p1, p2, p3) }
-}
-impl crate::org::microemu::graphics::form::item::CustomItemInterface::CustomItemInterface for TechnologyRTSInterfaceImageItem {
-    fn setOwner(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Screen::ScreenDyn>>>) { crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItem::setOwner(crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItemDyn::as_CustomImageItem_mut(self), p1) }
-    fn getMinimumWidth(&mut self) -> i32 { crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItem::getMinimumWidth(crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItemDyn::as_CustomImageItem_mut(self)) }
-    fn getMinimumHeight(&mut self) -> i32 { crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItem::getMinimumHeight(crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItemDyn::as_CustomImageItem_mut(self)) }
-    fn getLabel(&mut self) -> String { crate::javax::microedition::lcdui::Item::Item::getLabel(crate::javax::microedition::lcdui::Item::ItemDyn::as_Item_mut(self)) }
-    fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) { Self::paintXY(self, graphics, x, y) }
-    fn paintUnselected(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, p2: i32, p3: i32) { crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItem::paintUnselected(crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItemDyn::as_CustomImageItem_mut(self), p1, p2, p3) }
 }
 
 impl TechnologyRTSInterfaceImageItem {
@@ -164,31 +149,14 @@ impl std::ops::DerefMut for TechnologyRTSInterfaceImageItem {
     fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
 }
 
-impl crate::javax::microedition::lcdui::ImageItem::ImageItemDyn for TechnologyRTSInterfaceImageItem {
-    fn as_ImageItem(&self) -> &crate::javax::microedition::lcdui::ImageItem::ImageItem { &self.base.base.base }
-    fn as_ImageItem_mut(&mut self) -> &mut crate::javax::microedition::lcdui::ImageItem::ImageItem { &mut self.base.base.base }
-    fn getImage(&mut self) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> { crate::org::allbinary::graphics::form::item::ABCustomImageItem::ABCustomImageItem::getImage(crate::org::allbinary::graphics::form::item::ABCustomImageItem::ABCustomImageItemDyn::as_ABCustomImageItem_mut(self)) }
-}
-impl crate::javax::microedition::lcdui::Item::ItemDyn for TechnologyRTSInterfaceImageItem {
-    fn as_Item(&self) -> &crate::javax::microedition::lcdui::Item::Item { &self.base.base.base.base }
-    fn as_Item_mut(&mut self) -> &mut crate::javax::microedition::lcdui::Item::Item { &mut self.base.base.base.base }
-    fn getLayout(&mut self) -> i32 { crate::javax::microedition::lcdui::ImageItem::ImageItem::getLayout(crate::javax::microedition::lcdui::ImageItem::ImageItemDyn::as_ImageItem_mut(self)) }
-    fn getMinimumHeight(&mut self) -> i32 { crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItem::getMinimumHeight(crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItemDyn::as_CustomImageItem_mut(self)) }
-    fn getMinimumWidth(&mut self) -> i32 { crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItem::getMinimumWidth(crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItemDyn::as_CustomImageItem_mut(self)) }
-    fn setLayout(&mut self, p1: i32) { crate::javax::microedition::lcdui::ImageItem::ImageItem::setLayout(crate::javax::microedition::lcdui::ImageItem::ImageItemDyn::as_ImageItem_mut(self), p1) }
-    fn getHeight(&mut self) -> i32 { crate::javax::microedition::lcdui::ImageItem::ImageItem::getHeight(crate::javax::microedition::lcdui::ImageItem::ImageItemDyn::as_ImageItem_mut(self)) }
-    fn paintItem(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) -> i32 { crate::javax::microedition::lcdui::ImageItem::ImageItem::paintItem(crate::javax::microedition::lcdui::ImageItem::ImageItemDyn::as_ImageItem_mut(self), p1) }
-    fn setOwner(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Screen::ScreenDyn>>>) { crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItem::setOwner(crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItemDyn::as_CustomImageItem_mut(self), p1) }
-    fn traverseItem(&mut self, p1: i32, p2: i32, p3: i32, p4: bool) -> i32 { crate::javax::microedition::lcdui::ImageItem::ImageItem::traverseItem(crate::javax::microedition::lcdui::ImageItem::ImageItemDyn::as_ImageItem_mut(self), p1, p2, p3, p4) }
+impl crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn for TechnologyRTSInterfaceImageItem {
+    fn as_ABCustomItem(&self) -> &crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItem { &self.base.base }
+    fn as_ABCustomItem_mut(&mut self) -> &mut crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItem { &mut self.base.base }
+    fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) { Self::paintXY(self, graphics, x, y) }
 }
 impl crate::org::allbinary::graphics::form::item::ABCustomImageItem::ABCustomImageItemDyn for TechnologyRTSInterfaceImageItem {
     fn as_ABCustomImageItem(&self) -> &crate::org::allbinary::graphics::form::item::ABCustomImageItem::ABCustomImageItem { &self.base }
     fn as_ABCustomImageItem_mut(&mut self) -> &mut crate::org::allbinary::graphics::form::item::ABCustomImageItem::ABCustomImageItem { &mut self.base }
-}
-impl crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItemDyn for TechnologyRTSInterfaceImageItem {
-    fn as_CustomImageItem(&self) -> &crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItem { &self.base.base }
-    fn as_CustomImageItem_mut(&mut self) -> &mut crate::org::microemu::graphics::form::item::CustomImageItem::CustomImageItem { &mut self.base.base }
-    fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) { Self::paintXY(self, graphics, x, y) }
 }
 
 

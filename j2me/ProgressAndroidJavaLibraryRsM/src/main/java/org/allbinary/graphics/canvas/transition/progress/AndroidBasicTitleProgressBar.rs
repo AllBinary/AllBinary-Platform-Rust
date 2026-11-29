@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.canvas.transition.progress
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -123,7 +123,7 @@ impl AndroidBasicTitleProgressBar {
             jcall!(DisplayChangeEventHandler::getInstance()).addListenerInterface(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>>));
             let mut size: i32 = (jcall!(this).IMAGE.len() as i32).clone();
             for index in (0..size) {
-            { let java_index = (index) as usize; jcall!(this).IMAGE[java_index] = crate::javax::microedition::lcdui::NullImage::NullImage_NULL_IMAGE.with(Clone::clone).clone(); };
+            { let java_index = (index) as usize; jcall!(this).IMAGE[java_index] = { let java_value = (crate::javax::microedition::lcdui::NullImage::NullImage_NULL_IMAGE.with(Clone::clone)).clone(); java_value }.clone(); };
         }
         this
     }
@@ -141,7 +141,7 @@ impl AndroidBasicTitleProgressBar {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -151,10 +151,10 @@ impl AndroidBasicTitleProgressBar {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             if !match (&self.midletActivity, &activity) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 self.midletActivity = activity.clone();
-                self.showTitleProgressBarRunnable = ShowTitleProgressBarRunnable::new(self.midletActivity.clone(), None /* Java this: a &mut self method has no Rc of itself */).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::thread::ARunnable::ARunnableDyn>>);
-                self.dismissTitleProgressBarRunnable = DismissTitleProgressBarRunnable::new(self.midletActivity.clone(), None /* Java this: a &mut self method has no Rc of itself */).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::thread::ARunnable::ARunnableDyn>>);
-                self.titleProgressDialogSetProgressRunnable = TitleProgressBarSetProgressRunnable::new(self.midletActivity.clone(), None /* Java this: a &mut self method has no Rc of itself */).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::thread::ARunnable::ARunnableDyn>>);
-                self.titleProgressDialogPortionSetProgressRunnable = TitleProgressBarPortionSetProgressRunnable::new(self.midletActivity.clone(), None /* Java this: a &mut self method has no Rc of itself */).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::thread::ARunnable::ARunnableDyn>>);
+                self.showTitleProgressBarRunnable = ShowTitleProgressBarRunnable::new(self.midletActivity.clone(), None /* Java this: a &mut self method has no Rc of itself */);
+                self.dismissTitleProgressBarRunnable = DismissTitleProgressBarRunnable::new(self.midletActivity.clone(), None /* Java this: a &mut self method has no Rc of itself */);
+                self.titleProgressDialogSetProgressRunnable = TitleProgressBarSetProgressRunnable::new(self.midletActivity.clone(), None /* Java this: a &mut self method has no Rc of itself */);
+                self.titleProgressDialogPortionSetProgressRunnable = TitleProgressBarPortionSetProgressRunnable::new(self.midletActivity.clone(), None /* Java this: a &mut self method has no Rc of itself */);
                 self.loadProgressImages();
             }
             self.updateCurrent();
@@ -163,7 +163,7 @@ impl AndroidBasicTitleProgressBar {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -192,14 +192,14 @@ impl AndroidBasicTitleProgressBar {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
     
 
     pub fn onEvent(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) {
-        ForcedLogUtil::log({ let java_field = jcall!(EventStrings::getInstance()).PERFORMANCE_MESSAGE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
+        ForcedLogUtil::log(({ let java_field = jcall!(EventStrings::getInstance()).PERFORMANCE_MESSAGE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
     }
     
 
@@ -212,7 +212,7 @@ impl AndroidBasicTitleProgressBar {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", { let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }, jcall!(ExceptionUtil::getInstance()).getStackTrace(e.clone())), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.canvasStrings).ON_DISPLAY_CHANGE_EVENT.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", ({ let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }), jcall!(ExceptionUtil::getInstance()).getStackTrace(e.clone())), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.canvasStrings).ON_DISPLAY_CHANGE_EVENT.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             self.animation = { let java_value = (jcall!(NullAnimationFactory::getFactoryInstance()).getInstance(0)).clone(); java_value };
             }
         }
@@ -252,7 +252,7 @@ impl AndroidBasicTitleProgressBar {
 
     pub fn start(&mut self) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).START_METHOD_NAME.clone(); java_field }.clone());
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).START_METHOD_NAME.clone(); java_field }).clone());
             self.base.start();
             jcall!(self.midletActivity).runOnUiThread(self.showTitleProgressBarRunnable.clone());
         })) {
@@ -260,7 +260,7 @@ impl AndroidBasicTitleProgressBar {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).START_METHOD_NAME.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).START_METHOD_NAME.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -268,7 +268,7 @@ impl AndroidBasicTitleProgressBar {
 
     pub fn end(&mut self) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).END_METHOD_NAME.clone(); java_field }.clone());
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).END_METHOD_NAME.clone(); java_field }).clone());
             jcall!(self.midletActivity).runOnUiThread(self.dismissTitleProgressBarRunnable.clone());
             self.base.end();
         })) {
@@ -276,7 +276,7 @@ impl AndroidBasicTitleProgressBar {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).END_METHOD_NAME.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).END_METHOD_NAME.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -294,7 +294,7 @@ impl AndroidBasicTitleProgressBar {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.ADD_PORTION.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.ADD_PORTION.clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -310,7 +310,7 @@ impl AndroidBasicTitleProgressBar {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.ADD_PORTION.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.ADD_PORTION.clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -326,7 +326,7 @@ impl AndroidBasicTitleProgressBar {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.ADD_PORTION.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.ADD_PORTION.clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -341,7 +341,7 @@ impl AndroidBasicTitleProgressBar {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setValue"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setValue"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -355,7 +355,7 @@ impl AndroidBasicTitleProgressBar {
     pub fn setImages(&mut self, mut index: i32, mut lastWidth: i32, mut lastHeight: i32) {
         let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = self.image.clone();
         if !match (&image, &crate::javax::microedition::lcdui::NullImage::NullImage_NULL_IMAGE.with(Clone::clone)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            if jcall!(Features::getInstance()).isFeature({ let java_field = jcall!(MainFeatureFactory::getInstance()).FULL_SCREEN.clone(); java_field }.clone()) {
+            if jcall!(Features::getInstance()).isFeature(({ let java_field = jcall!(MainFeatureFactory::getInstance()).FULL_SCREEN.clone(); java_field }).clone()) {
                 if match (&self.IMAGE[(index) as usize], &crate::javax::microedition::lcdui::NullImage::NullImage_NULL_IMAGE.with(Clone::clone)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                     { let java_index = (index) as usize; self.IMAGE[java_index] = jcall!(ImageScaleUtil::getInstance()).createImage2(ImageCacheFactory::getInstance(), image.clone(), ((lastWidth) as f32), ((jcall!(image).getWidth()) as f32), ((lastHeight) as f32) - 20.0_f32, ((jcall!(image).getHeight()) as f32), false); };
                 }
@@ -371,7 +371,7 @@ impl AndroidBasicTitleProgressBar {
 
     // throws Exception
     pub fn initOpenGL(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }.clone());
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }).clone());
         self.image = { let java_value = (jcall!(GameFeatureImageCacheFactory::getInstance()).getWithKey(crate::java_into_object(AndroidBasicTitleProgressBar_RESOURCE.with(Clone::clone).clone()))).clone(); java_value };
         let mut preResourceImageUtil: Option<Rc<RefCell<PreResourceImageUtil>>> = PreResourceImageUtil::getInstance();
         let mut size: i32 = (self.IMAGE.len() as i32).clone();
@@ -386,7 +386,7 @@ impl AndroidBasicTitleProgressBar {
 
     // throws Exception
     pub fn update(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }.clone());
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone());
         self.initOpenGL(graphics.clone());
         self.image = { let java_value = (jcall!(GameFeatureImageCacheFactory::getInstance()).getWithKey(crate::java_into_object(AndroidBasicTitleProgressBar_RESOURCE.with(Clone::clone).clone()))).clone(); java_value };
         let mut preResourceImageUtil: Option<Rc<RefCell<PreResourceImageUtil>>> = PreResourceImageUtil::getInstance();
@@ -402,7 +402,7 @@ impl AndroidBasicTitleProgressBar {
     // throws Exception
     pub fn getImage(&mut self, mut index: i32) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> {
         let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = crate::javax::microedition::lcdui::NullImage::NullImage_NULL_IMAGE.with(Clone::clone).clone();
-        if jcall!(Features::getInstance()).isFeature({ let java_field = jcall!(MainFeatureFactory::getInstance()).FULL_SCREEN.clone(); java_field }.clone()) {
+        if jcall!(Features::getInstance()).isFeature(({ let java_field = jcall!(MainFeatureFactory::getInstance()).FULL_SCREEN.clone(); java_field }).clone()) {
             image = { let java_value = (self.IMAGE[(index) as usize]).clone(); java_value }.clone();
         } else {
             image = { let java_value = (self.IMAGE[(index + 1) as usize]).clone(); java_value }.clone();
@@ -420,7 +420,7 @@ impl AndroidBasicTitleProgressBar {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.canvasStrings).PAINT.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.canvasStrings).PAINT.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }

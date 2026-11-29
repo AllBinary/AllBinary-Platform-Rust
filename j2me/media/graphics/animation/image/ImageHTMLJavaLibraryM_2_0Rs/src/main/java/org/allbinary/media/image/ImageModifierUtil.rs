@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.media.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -139,28 +139,14 @@ impl ImageModifierUtil {
     pub fn handleImage(&mut self, mut imageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>, mut index: i32, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>) {
         let mut image3: Option<Rc<RefCell<CoreImage>>> = (jcall!(((image).clone() /* as PlaynImage */)).getImage()).clone() /* as CoreImage */;
         if image3.is_some() {
-            if jcall!(image3).isReady() || jcall!(image3).width() + jcall!(image3).height() <= 0 || jcall!(image).getName() == { let java_field = jcall!(self.resourceCallbackStrings).FROM_DATA.clone(); java_field } {
+            if jcall!(image3).isReady() || jcall!(image3).width() + jcall!(image3).height() <= 0 || jcall!(image).getName() == ({ let java_field = jcall!(self.resourceCallbackStrings).FROM_DATA.clone(); java_field }) {
                 self.copy(imageArray.clone(), index.clone(), image.clone(), image3.clone());
             } else {
-                let mut callback: Option<Rc<RefCell<Callback>>> = Callback::new() /* Java anonymous class body: implement it as a named type
-                    
-
-                    pub fn onSuccess(&mut self, mut resource: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) {
-                        let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
-                        jcall!(logUtil).putF(format!("{}{}", { let java_field = jcall!(self.resourceCallbackStrings).DONE.clone(); java_field }, jcall!(image).getName()), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.resourceCallbackStrings).HANDLE_IMAGE.clone(); java_field }.clone());
-                        self.copy(imageArray.clone(), index.clone(), image.clone(), image3.clone());
-                    }
-                    
-
-                    pub fn onFailure(&mut self, mut e: String) {
-                        let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
-                        jcall!(logUtil).put(jcall!(StringMaker::new()).append({ let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }.clone()).append({ let java_field = jcall!(self.resourceCallbackStrings).ERROR.clone(); java_field }.clone()).append(jcall!(image).getName()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.resourceCallbackStrings).HANDLE_IMAGE.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
-                    }
-*/;
+                let mut callback: Option<Rc<RefCell<Callback>>> = ImageCopyCallback::new(self as *const Self as *mut Self, None, None /* Java this: a &mut self method has no Rc of itself */, imageArray.clone(), index.clone(), image.clone(), image3.clone());
                 jcall!(image3).addCallback(callback.clone());
             }
         } else {
-            { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_field = jcall!(self.resourceCallbackStrings).NULL.clone(); java_field } + jcall!(image).isMutable(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.resourceCallbackStrings).HANDLE_IMAGE.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = (({ let java_field = jcall!(self.resourceCallbackStrings).NULL.clone(); java_field }) + jcall!(image).isMutable(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.resourceCallbackStrings).HANDLE_IMAGE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         }
     }
     
@@ -176,7 +162,7 @@ impl ImageModifierUtil {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).putF(format!("{}{}", { let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }, { let java_field = jcall!(self.resourceCallbackStrings).DONE.clone(); java_field }), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.resourceCallbackStrings).HANDLE_IMAGE.clone(); java_field }.clone());
+            jcall!(self.logUtil).putF(format!("{}{}", ({ let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }), ({ let java_field = jcall!(self.resourceCallbackStrings).DONE.clone(); java_field })), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.resourceCallbackStrings).HANDLE_IMAGE.clone(); java_field }).clone());
             }
         }
     }
@@ -188,5 +174,62 @@ impl ImageModifierUtil {
             { let java_index = (index) as usize; self.alphaArray[java_index] = true; };
         }
     }
+}
+
+pub struct ImageCopyCallback {
+    pub imageModifierUtil: Option<Rc<RefCell<ImageModifierUtil>>>,
+    pub imageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>,
+    pub index: i32,
+    pub image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>,
+    pub image3: Option<Rc<RefCell<CoreImage>>>,
+    pub jouter: *mut ImageModifierUtil,
+    pub jouter_rc: Option<Rc<RefCell<ImageModifierUtil>>>,
+}
+
+// impl Callback for ImageCopyCallback with the methods of the trait
+
+impl ImageCopyCallback {
+
+    pub fn toString(&mut self) -> String {
+        String::from(std::any::type_name::<Self>())
+    }
+        
+
+        pub fn new_struct(jouter: *mut ImageModifierUtil, jouter_rc: Option<Rc<RefCell<ImageModifierUtil>>>, mut imageModifierUtil: Option<Rc<RefCell<ImageModifierUtil>>>, mut imageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>, mut index: i32, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut image3: Option<Rc<RefCell<CoreImage>>>) -> Self {
+            let mut this = Self {
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+            imageModifierUtil: None,
+            imageArray: Vec::new(),
+            index: 0,
+            image: None,
+            image3: None,
+            };
+            this.imageModifierUtil = imageModifierUtil.clone();
+            this.imageArray = imageArray.clone();
+            this.index = index.clone();
+            this.image = image.clone();
+            this.image3 = image3.clone();
+            this
+        }
+
+        pub fn new(jouter: *mut ImageModifierUtil, jouter_rc: Option<Rc<RefCell<ImageModifierUtil>>>, mut imageModifierUtil: Option<Rc<RefCell<ImageModifierUtil>>>, mut imageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>, mut index: i32, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut image3: Option<Rc<RefCell<CoreImage>>>) -> Option<Rc<RefCell<Self>>> {
+            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), imageModifierUtil, imageArray, index, image, image3))))
+        }
+        
+
+        pub fn onSuccess(&mut self, mut resource: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) {
+            let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
+            let mut resourceCallbackStrings: Option<Rc<RefCell<ResourceCallbackStrings>>> = ({ let java_field = jcall!(self.imageModifierUtil).resourceCallbackStrings.clone(); java_field }).clone();
+            jcall!(logUtil).putF(format!("{}{}", ({ let java_field = jcall!(resourceCallbackStrings).DONE.clone(); java_field }), jcall!(self.image).getName()), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(resourceCallbackStrings).HANDLE_IMAGE.clone(); java_field }).clone());
+            jcall!(self.imageModifierUtil).copy(self.imageArray.clone(), self.index.clone(), self.image.clone(), self.image3.clone());
+        }
+        
+
+        pub fn onFailure(&mut self, mut e: String) {
+            let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
+            let mut resourceCallbackStrings: Option<Rc<RefCell<ResourceCallbackStrings>>> = ({ let java_field = jcall!(self.imageModifierUtil).resourceCallbackStrings.clone(); java_field }).clone();
+            jcall!(logUtil).put(jcall!(StringMaker::new()).append(({ let java_field = jcall!(({ let java_field = jcall!(self.imageModifierUtil).commonStrings.clone(); java_field })).EXCEPTION_LABEL.clone(); java_field }).clone()).append(({ let java_field = jcall!(resourceCallbackStrings).ERROR.clone(); java_field }).clone()).append(jcall!(self.image).getName()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(resourceCallbackStrings).HANDLE_IMAGE.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
+        }
 }
 

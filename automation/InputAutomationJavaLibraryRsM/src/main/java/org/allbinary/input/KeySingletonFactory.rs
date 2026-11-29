@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -52,15 +52,15 @@ impl KeySingletonFactory {
         let mut STATIC_BLOCK: String = String::from("Static Block");
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             for index in (0..(unsafe { KeySingletonFactory_keyArray.clone() }.len() as i32)) {
-                let mut keyAsString: String = KeyEvent::getKeyText(unsafe { KeySingletonFactory_keyArray.clone() }[(index) as usize].clone());
-                jcall!(unsafe { KeySingletonFactory_keyStringHashtable.clone() }).put(crate::java_into_object(keyAsString.clone()), crate::java_into_object(unsafe { KeySingletonFactory_keyArray.clone() }[(index) as usize].clone()));
+                let mut keyAsString: String = KeyEvent::getKeyText((unsafe { KeySingletonFactory_keyArray.clone() })[(index) as usize].clone());
+                jcall!(unsafe { KeySingletonFactory_keyStringHashtable.clone() }).put(crate::java_into_object(keyAsString.clone()), crate::java_into_object((unsafe { KeySingletonFactory_keyArray.clone() })[(index) as usize].clone()));
             }
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from("KeySingleFactory")), STATIC_BLOCK.clone(), crate::java_into_object(e.clone()));
+            jcall!(logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from("KeySingleFactory")), STATIC_BLOCK.clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -91,6 +91,13 @@ impl KeySingletonFactory {
 
     pub fn getArray() -> Vec<Option<i32>> {
         return unsafe { KeySingletonFactory_keyArray.clone() }.clone();
+    }
+
+    // Java class initialization: the static initializers, once
+    pub fn java_class_init() {
+        thread_local! { static JAVA_CLASS_INITIALIZED: std::cell::Cell<bool> = std::cell::Cell::new(false); }
+        if JAVA_CLASS_INITIALIZED.with(|initialized| initialized.replace(true)) { return; }
+        Self::static_init();
     }
 }
 

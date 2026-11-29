@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.animation.resource
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -99,7 +99,7 @@ impl BaseResourceAnimationInterfaceFactoryInterfaceFactory {
     // throws Exception
     pub fn init(&mut self, mut level: i32) {
         let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("Available List of Animations: ")).append(jcall!(self.hashtable).toString()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).INIT.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("Available List of Animations: ")).append(jcall!(self.hashtable).toString()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).INIT.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         self.setInitialized(true);
     }
     
@@ -169,7 +169,7 @@ impl BaseResourceAnimationInterfaceFactoryInterfaceFactory {
 
     pub fn isLoadingLevel(&mut self, mut level: i32) -> bool {
         let mut resourceLoadingLevelFactory: Option<Rc<RefCell<ResourceLoadingLevelFactory>>> = ResourceLoadingLevelFactory::getInstance();
-        if level == jcall!({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_ALL.clone(); java_field }).getLevel() {
+        if level == jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_ALL.clone(); java_field })).getLevel() {
             return true;
         } else {
             return false;
@@ -178,7 +178,7 @@ impl BaseResourceAnimationInterfaceFactoryInterfaceFactory {
     
 
     pub fn toString(&mut self) -> String {
-        return jcall!(StringMaker::new()).append({ let java_argument = std::any::type_name_of_val(&self).to_string(); java_argument }).append({ let java_field = jcall!(CommonSeps::getInstance()).SEMICOLON.clone(); java_field }.clone()).append({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone()).append(self.name.clone()).toString();
+        return jcall!(StringMaker::new()).append({ let java_argument = { let java_type: &str = &std::any::type_name::<Self>(); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }; java_argument }).append(({ let java_field = jcall!(CommonSeps::getInstance()).SEMICOLON.clone(); java_field }).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone()).append(self.name.clone()).toString();
     }
     
 

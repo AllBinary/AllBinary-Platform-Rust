@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.business.context.configuration
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -57,8 +57,8 @@ impl ContextConfiguration {
         };
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
-        jcall!(this.logUtil).putF({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("ContextConfiguration"));
-        this.setEmailServerConfigurationInterface((EmailServerConfiguration::new()).clone() /* as EmailServerConfigurationInterface */);
+        jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("ContextConfiguration"));
+        this.setEmailServerConfigurationInterface((EmailServerConfiguration::new()).clone().map(|reference| reference as Rc<RefCell<dyn EmailServerConfigurationInterface>>));
         this
     }
 
@@ -75,8 +75,8 @@ impl ContextConfiguration {
         };
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
-        jcall!(this.logUtil).putF({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("ContextConfiguration(HashMap)"));
-        this.setEmailServerConfigurationInterface((EmailServerConfiguration::new1(hashMap.clone())).clone() /* as EmailServerConfigurationInterface */);
+        jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("ContextConfiguration(HashMap)"));
+        this.setEmailServerConfigurationInterface((EmailServerConfiguration::new1(hashMap.clone())).clone().map(|reference| reference as Rc<RefCell<dyn EmailServerConfigurationInterface>>));
         this
     }
 

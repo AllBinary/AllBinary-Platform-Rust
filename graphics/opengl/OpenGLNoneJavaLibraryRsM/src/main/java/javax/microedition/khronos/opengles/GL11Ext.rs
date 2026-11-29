@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package javax.microedition.khronos.opengles
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -76,14 +76,14 @@ pub trait GL11Ext: GL {
     fn glLoadPaletteFromModelViewMatrixOES(&mut self);
     
 
-    fn glMatrixIndexPointerOES(&mut self, size: i32, r#type: i32, stride: i32, pointer: Option<Rc<RefCell<Buffer>>>);
+    fn glMatrixIndexPointerOES(&mut self, size: i32, r#type: i32, stride: i32, pointer: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>);
     
 
     // Java overloaded method: Rust needs a different name
     fn glMatrixIndexPointerOES_int_int_int_int(&mut self, size: i32, r#type: i32, stride: i32, offset: i32);
     
 
-    fn glWeightPointerOES(&mut self, size: i32, r#type: i32, stride: i32, pointer: Option<Rc<RefCell<Buffer>>>);
+    fn glWeightPointerOES(&mut self, size: i32, r#type: i32, stride: i32, pointer: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>);
     
 
     // Java overloaded method: Rust needs a different name

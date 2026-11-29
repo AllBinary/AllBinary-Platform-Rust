@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module.osgi
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -118,7 +118,7 @@ impl InputAutomationNewBundleRunnable {
 
     // throws Exception
     pub fn updateModules(&mut self) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updateModules"));
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updateModules"));
         let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = self.findNewModules();
         let mut size: i32 = jcall!(list).size();
         let mut bundle: Option<Rc<RefCell<dyn Bundle>>> = None;
@@ -133,10 +133,10 @@ impl InputAutomationNewBundleRunnable {
 
     // throws Exception
     pub fn getAllJarSymbolicNameHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getAllJarSymbolicNameHashMap"));
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getAllJarSymbolicNameHashMap"));
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
         let mut jarFileBasicArrayList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = self.getJarModuleFileBasicArrayList();
-        jcall!(self.logUtil).putF(format!("{}{}", String::from("Jar Module Files: "), jarFileBasicArrayList), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getAllJarSymbolicNameHashMap"));
+        jcall!(self.logUtil).putF(format!("{}{}", String::from("Jar Module Files: "), { match (jarFileBasicArrayList).clone() { Some(java_reference) => format!("{:p}", Rc::as_ptr(&java_reference)), None => String::from("null") } }), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getAllJarSymbolicNameHashMap"));
         let mut size: i32 = jcall!(jarFileBasicArrayList).size();
         let mut file: Option<Rc<RefCell<File>>> = None;
         for index in (0..size) {
@@ -159,8 +159,8 @@ impl InputAutomationNewBundleRunnable {
     
 
     pub fn getJarModuleFileBasicArrayList(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getJarModuleFileBasicArrayList"));
-        let mut baseJarPath: String = match InputAutomationNewBundleRunnable_JAR_DIR_PROP.with(Clone::clone).clone().as_str() { "os.name" => std::env::consts::OS.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), _ => String::new() };
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getJarModuleFileBasicArrayList"));
+        let mut baseJarPath: String = match InputAutomationNewBundleRunnable_JAR_DIR_PROP.with(Clone::clone).clone().as_str() { "os.name" => std::env::consts::OS.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), java_other => crate::java::lang::SystemProperties::java_system_get_property(java_other).unwrap_or_default() };
         if baseJarPath.starts_with(&InputAutomationNewBundleRunnable_FILE.with(Clone::clone).clone()) {
             baseJarPath = { let java_value = (baseJarPath[((InputAutomationNewBundleRunnable_FILE.with(Clone::clone).chars().count() as i32)) as usize..].to_string()).clone(); java_value };
         }
@@ -175,7 +175,7 @@ impl InputAutomationNewBundleRunnable {
 
     // throws Exception
     pub fn getInstalledJarSymbolicNameBasicArrayList(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getInstalledJarSymbolicNameBasicArrayList"));
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getInstalledJarSymbolicNameBasicArrayList"));
         let mut vector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         let mut bundleContext: Option<Rc<RefCell<dyn BundleContext>>> = InputAutomationBundleActivator::getBundleContext();
         let mut bundleArray: Vec<Option<Rc<RefCell<dyn Bundle>>>> = jcall!(bundleContext).getBundles();
@@ -192,7 +192,7 @@ impl InputAutomationNewBundleRunnable {
 
     // throws Exception
     pub fn isInstalled(&mut self, mut symbolicName: String) -> bool {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", { let java_field = jcall!(CommonLabels::getInstance()).START.clone(); java_field }, symbolicName), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("isInstalled"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", ({ let java_field = jcall!(CommonLabels::getInstance()).START.clone(); java_field }), symbolicName), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("isInstalled"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = self.getInstalledJarSymbolicNameBasicArrayList();
         let mut size: i32 = jcall!(list).size();
         let mut nextSymbolicName: String = String::new();
@@ -208,11 +208,11 @@ impl InputAutomationNewBundleRunnable {
 
     // throws Exception
     pub fn findNewModules(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("findNewModules"));
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("findNewModules"));
         let mut vector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = self.getAllJarSymbolicNameHashMap();
-        jcall!(self.logUtil).putF(format!("{}{}", String::from("All: "), hashMap), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("findNewModules"));
-        let mut set: Option<Rc<RefCell<dyn Set>>> = jcall!(hashMap).keySet();
+        jcall!(self.logUtil).putF(format!("{}{}", String::from("All: "), { match (hashMap).clone() { Some(java_reference) => java_reference.borrow_mut().toString(), None => String::from("null") } }), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("findNewModules"));
+        let mut set: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(hashMap).keySet();
         let mut symbolicNameArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(set).toArray();
         let mut size: i32 = (symbolicNameArray.len() as i32).clone();
         for index in (0..size) {
@@ -227,7 +227,7 @@ impl InputAutomationNewBundleRunnable {
 
     // throws Exception
     pub fn install(&mut self, mut url: Option<Rc<RefCell<URL>>>) -> Option<Rc<RefCell<dyn Bundle>>> {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", { let java_field = jcall!(CommonLabels::getInstance()).START.clone(); java_field }, url), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("install"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", ({ let java_field = jcall!(CommonLabels::getInstance()).START.clone(); java_field }), { match (url).clone() { Some(java_reference) => java_reference.borrow_mut().toString(), None => String::from("null") } }), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("install"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         let mut bundleContext: Option<Rc<RefCell<dyn BundleContext>>> = InputAutomationBundleActivator::getBundleContext();
         return jcall!(bundleContext).installBundle(jcall!(url).toString());
     }
@@ -235,22 +235,22 @@ impl InputAutomationNewBundleRunnable {
 
     pub fn run(&mut self) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }.clone());
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone());
             self.setRunning(true);
             let mut timeHelper: Option<Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>> = TimeDelayHelper::new(1000).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>);
             while self.isRunning() {
                 jcall!(timeHelper).setStartTimeTNT();
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", { let java_field = jcall!(CommonLabels::getInstance()).ELAPSED.clone(); java_field }, jcall!(timeHelper).getElapsedTNT()), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", ({ let java_field = jcall!(CommonLabels::getInstance()).ELAPSED.clone(); java_field }), jcall!(timeHelper).getElapsedTNT()), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 self.updateModules();
                 break;
             }
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).END.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }.clone());
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).END.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone());
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }

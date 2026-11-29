@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -64,12 +64,12 @@ impl UserDomNode {
 
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
-        let mut EMPTY_STRING: String = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        let mut EMPTY_STRING: String = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(self.dataMappingInterface).toHashMap();
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(EntryData::getInstance()).LASTMODIFIED.clone(); java_field }.clone()), crate::java_into_object(EMPTY_STRING.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(EntryData::getInstance()).ENCRYPTION.clone(); java_field }.clone()), crate::java_into_object(EMPTY_STRING.clone()));
-        jcall!(hashMap).put(crate::java_into_object(UserData_PASSWORD.with(Clone::clone).clone()), crate::java_into_object(EMPTY_STRING.clone()));
-        return ModDomHelper::createNameValueNodes_Document_String_HashMap(document.clone(), UserData_NAME.with(Clone::clone).clone(), hashMap.clone());
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(EntryData::getInstance()).LASTMODIFIED.clone(); java_field }).clone()), crate::java_into_object(EMPTY_STRING.clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(EntryData::getInstance()).ENCRYPTION.clone(); java_field }).clone()), crate::java_into_object(EMPTY_STRING.clone()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::UserData::UserData_PASSWORD.with(Clone::clone).clone()), crate::java_into_object(EMPTY_STRING.clone()));
+        return ModDomHelper::createNameValueNodes_Document_String_HashMap(document.clone(), crate::org::allbinary::business::user::UserData::UserData_NAME.with(Clone::clone).clone(), hashMap.clone());
     }
     
 
@@ -81,7 +81,7 @@ impl UserDomNode {
 
     // throws Exception
     pub fn view(&mut self) -> String {
-        return None;
+        return String::new();
     }
 }
 

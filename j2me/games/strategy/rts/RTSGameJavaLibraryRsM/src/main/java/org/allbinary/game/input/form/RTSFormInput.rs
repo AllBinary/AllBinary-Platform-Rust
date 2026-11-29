@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.input.form
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -89,9 +89,9 @@ impl RTSFormInput {
             { let java_index = (index) as usize; this.newUnconstructedRTSLayerInterfaceArray[java_index] = CollidableDestroyableDamageableLayer::getNullInstance(); };
         }
         this.groupInterfaceArray = groupInterfaceArray.clone();
-        { let java_receiver = this.hashtable.clone(); let java_arguments = (crate::java_into_object({ let java_field = jcall!(DirectionFactory::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object({ let java_field = jcall!(DirectionFactory::getInstance()).DOWN.clone(); java_field }.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
+        { let java_receiver = this.hashtable.clone(); let java_arguments = (crate::java_into_object(({ let java_field = jcall!(DirectionFactory::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(({ let java_field = jcall!(DirectionFactory::getInstance()).DOWN.clone(); java_field }).clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
         if !groupInterfaceArray.is_empty() {
-            jcall!(this.hashtable).put(crate::java_into_object({ let java_field = jcall!(this.groupCommonFactory).ID.clone(); java_field }.clone()), crate::java_into_object(groupInterfaceArray.clone()));
+            jcall!(this.hashtable).put(crate::java_into_object(({ let java_field = jcall!(this.groupCommonFactory).ID.clone(); java_field }).clone()), crate::java_into_object(groupInterfaceArray.clone()));
         }
         this
     }
@@ -123,7 +123,7 @@ impl RTSFormInput {
 
     // throws Exception
     pub fn process(&mut self, mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) {
-        self.setAllBinaryGameLayerManager((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>> { panic!("ClassCastException: a Rust dyn AllBinaryLayerManager cannot be cast to AllBinaryGameLayerManager") })());
+        self.setAllBinaryGameLayerManager((|| -> _ { panic!("ClassCastException: a Rust dyn AllBinaryLayerManager cannot be cast to AllBinaryGameLayerManager") })());
     }
     
 
@@ -176,7 +176,7 @@ impl RTSFormInput {
         let mut cellPoint: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = jcall!(geographicMapCellPosition).getPoint();
         if layerInterfaceFactoryInterface.is_some() {
             jcall!(self.hashtable).put(crate::java_into_object(crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManager_ID.with(Clone::clone).clone()), crate::java_into_object(layerManager.clone()));
-            return (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> { panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to RTSLayer") })();
+            return panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to RTSLayer");
         }
         return CollidableDestroyableDamageableLayer::getNullInstance();
     }

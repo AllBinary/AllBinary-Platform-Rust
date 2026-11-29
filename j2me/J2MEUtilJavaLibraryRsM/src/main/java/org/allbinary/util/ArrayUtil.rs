@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.util
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -57,7 +57,7 @@ impl ArrayUtil {
     pub fn copyOfType(&mut self, mut original: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>>, mut newLength: i32, mut newType: &'static str) -> Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> {
         let mut copy: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = vec![None; (newLength) as usize];
         
-                { let java_copy_source = original[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].to_vec(); copy[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].clone_from_slice(&java_copy_source); };
+                { let java_copy_source = original[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].to_vec(); let java_copy_start = (0) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); copy[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
         return copy.clone();
     }
     
@@ -65,7 +65,7 @@ impl ArrayUtil {
     pub fn copyOfbyte(&mut self, mut original: Vec<i8>, mut newLength: i32) -> Vec<i8> {
         let mut copy: Vec<i8> = vec![0; (newLength) as usize];
         
-                { let java_copy_source = original[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].to_vec(); copy[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].clone_from_slice(&java_copy_source); };
+                { let java_copy_source = original[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].to_vec(); let java_copy_start = (0) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); copy[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
         return copy.clone();
     }
     
@@ -73,7 +73,7 @@ impl ArrayUtil {
     pub fn copyOfshort(&mut self, mut original: Vec<i16>, mut newLength: i32) -> Vec<i16> {
         let mut copy: Vec<i16> = vec![0; (newLength) as usize];
         
-                { let java_copy_source = original[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].to_vec(); copy[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].clone_from_slice(&java_copy_source); };
+                { let java_copy_source = original[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].to_vec(); let java_copy_start = (0) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); copy[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
         return copy.clone();
     }
     
@@ -81,7 +81,7 @@ impl ArrayUtil {
     pub fn copyOfint(&mut self, mut original: Vec<i32>, mut newLength: i32) -> Vec<i32> {
         let mut copy: Vec<i32> = vec![0; (newLength) as usize];
         
-                { let java_copy_source = original[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].to_vec(); copy[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].clone_from_slice(&java_copy_source); };
+                { let java_copy_source = original[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].to_vec(); let java_copy_start = (0) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); copy[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
         return copy.clone();
     }
     
@@ -89,7 +89,7 @@ impl ArrayUtil {
     pub fn copyOflong(&mut self, mut original: Vec<i64>, mut newLength: i32) -> Vec<i64> {
         let mut copy: Vec<i64> = vec![0_i64; (newLength) as usize];
         
-                { let java_copy_source = original[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].to_vec(); copy[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].clone_from_slice(&java_copy_source); };
+                { let java_copy_source = original[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].to_vec(); let java_copy_start = (0) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); copy[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
         return copy.clone();
     }
     
@@ -97,7 +97,7 @@ impl ArrayUtil {
     pub fn copyOfchar(&mut self, mut original: Vec<char>, mut newLength: i32) -> Vec<char> {
         let mut copy: Vec<char> = vec!['\0'; (newLength) as usize];
         
-                { let java_copy_source = original[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].to_vec(); copy[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].clone_from_slice(&java_copy_source); };
+                { let java_copy_source = original[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].to_vec(); let java_copy_start = (0) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); copy[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
         return copy.clone();
     }
     
@@ -105,7 +105,7 @@ impl ArrayUtil {
     pub fn copyOffloat(&mut self, mut original: Vec<f32>, mut newLength: i32) -> Vec<f32> {
         let mut copy: Vec<f32> = vec![0.0_f32; (newLength) as usize];
         
-                { let java_copy_source = original[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].to_vec(); copy[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].clone_from_slice(&java_copy_source); };
+                { let java_copy_source = original[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].to_vec(); let java_copy_start = (0) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); copy[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
         return copy.clone();
     }
     
@@ -113,7 +113,7 @@ impl ArrayUtil {
     pub fn copyOfdouble(&mut self, mut original: Vec<f64>, mut newLength: i32) -> Vec<f64> {
         let mut copy: Vec<f64> = vec![0.0; (newLength) as usize];
         
-                { let java_copy_source = original[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].to_vec(); copy[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].clone_from_slice(&java_copy_source); };
+                { let java_copy_source = original[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].to_vec(); let java_copy_start = (0) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); copy[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
         return copy.clone();
     }
     
@@ -121,7 +121,7 @@ impl ArrayUtil {
     pub fn copyOfboolean(&mut self, mut original: Vec<bool>, mut newLength: i32) -> Vec<bool> {
         let mut copy: Vec<bool> = vec![false; (newLength) as usize];
         
-                { let java_copy_source = original[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].to_vec(); copy[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].clone_from_slice(&java_copy_source); };
+                { let java_copy_source = original[(0) as usize..(0 + jcall!(self.mathUtil).min((original.len() as i32).clone(), newLength.clone())) as usize].to_vec(); let java_copy_start = (0) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); copy[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
         return copy.clone();
     }
     
@@ -161,13 +161,13 @@ impl ArrayUtil {
         let mut endIndex: i32 = (twoDimensionalIntArray.len() as i32).clone();
         let mut endIndex2: i32 = (twoDimensionalIntArray[(0) as usize].len() as i32).clone();
         for index in (0..endIndex) {
-            jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).BRACE_OPEN.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).BRACE_OPEN.clone(); java_field }).clone());
             for index2 in (0..endIndex2) {
-                jcall!(stringBuffer).appendint(((twoDimensionalIntArray[(index) as usize][(index2) as usize]) as i32).clone());
-                jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).COMMA_SEP.clone(); java_field }.clone());
+                jcall!(stringBuffer).appendint(twoDimensionalIntArray[(index) as usize][(index2) as usize].clone());
+                jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).COMMA_SEP.clone(); java_field }).clone());
             }
-            jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).BRACE_CLOSE.clone(); java_field }.clone());
-            jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).BRACE_CLOSE.clone(); java_field }).clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }).clone());
         }
         return jcall!(stringBuffer).toString();
     }
@@ -178,7 +178,7 @@ impl ArrayUtil {
         let mut commonSeps: Option<Rc<RefCell<CommonSeps>>> = CommonSeps::getInstance();
         for index in (0..(objectArray.len() as i32)) {
             jcall!(stringBuffer).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(objectArray[(index) as usize].clone())));
-            jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).COMMA_SEP.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).COMMA_SEP.clone(); java_field }).clone());
         }
         return jcall!(stringBuffer).toString();
     }
@@ -189,7 +189,7 @@ impl ArrayUtil {
         let mut commonSeps: Option<Rc<RefCell<CommonSeps>>> = CommonSeps::getInstance();
         for index in (0..(byteArray.len() as i32)) {
             jcall!(stringBuffer).appendbyte(byteArray[(index) as usize].clone());
-            jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).COMMA_SEP.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).COMMA_SEP.clone(); java_field }).clone());
         }
         return jcall!(stringBuffer).toString();
     }

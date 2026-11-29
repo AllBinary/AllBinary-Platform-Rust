@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.color
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -82,7 +82,7 @@ impl SmallBasicColorCacheFactory {
             }
         }
         let mut ALPHA_MASK: i32 = 0xFF000000_u32 as i32;
-        basicColor = { let java_value = (jcall!(BasicColorFactory::BasicColorFactory::getInstance()).createInstanceAN(colorAsInt & ALPHA_MASK, colorAsInt & 0x00FFFFFF, { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone())).clone(); java_value };
+        basicColor = { let java_value = (jcall!(BasicColorFactory::BasicColorFactory::getInstance()).createInstanceAN(colorAsInt & ALPHA_MASK, colorAsInt & 0x00FFFFFF, ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone())).clone(); java_value };
         self.add(basicColor.clone());
         return basicColor.clone();
     }

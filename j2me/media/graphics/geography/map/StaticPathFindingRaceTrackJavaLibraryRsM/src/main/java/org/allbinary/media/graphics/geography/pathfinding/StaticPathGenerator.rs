@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.media.graphics.geography.pathfinding
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -67,7 +67,7 @@ impl StaticPathGenerator {
         };
         this.logUtil = LogUtil::getInstance();
         this.basicArrayListUtil = BasicArrayListUtil::getInstance();
-        PreLogUtil::put(String::from("Using Static Path Finding"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(CommonStrings::getInstance()).CONSTRUCTOR.clone(); java_field }.clone());
+        PreLogUtil::put(String::from("Using Static Path Finding"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(CommonStrings::getInstance()).CONSTRUCTOR.clone(); java_field }).clone());
         this
     }
 
@@ -107,7 +107,7 @@ impl StaticPathGenerator {
                 list = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
                 let mut smallIntegerSingletonFactory: Option<Rc<RefCell<SmallIntegerSingletonFactory>>> = SmallIntegerSingletonFactory::getInstance();
                 let mut geographicMapCellPositionFactory: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory::BasicGeographicMapCellPositionFactoryDyn>>> = jcall!(geographicMapInterface).getGeographicMapCellPositionFactory();
-                let mut id: i32 = { let java_field = jcall!(PathData::getInstance()).OFFSET.clone(); java_field } + ((mapIdInteger).unwrap() as i32);
+                let mut id: i32 = ({ let java_field = jcall!(PathData::getInstance()).OFFSET.clone(); java_field }) + ((mapIdInteger).unwrap() as i32);
                 let mut basicList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(pathCacheFactory).getOrCreate(jcall!(smallIntegerSingletonFactory).getAt(id.clone()));
                 let mut size: i32 = jcall!(basicList).size();
                 let mut pathList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = None;
@@ -118,14 +118,14 @@ impl StaticPathGenerator {
                 jcall!(pathCacheFactory).add(mapIdInteger.clone(), list.clone());
                 jcall!(pathCacheFactory).remove(jcall!(smallIntegerSingletonFactory).getAt(id.clone()));
             }
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("Using Cached Path(s): ")).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(list.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).GET_INSTANCE.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("Using Cached Path(s): ")).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(list.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).GET_INSTANCE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             return Some(list.clone());
         })) {
             Ok(java_return) => java_return,
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).GET_INSTANCE.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).GET_INSTANCE.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             return BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
             None
             }

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.graphics.geography.pathfinding
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -65,7 +65,7 @@ impl PathFindingNodeCostInfoFactory {
         if pathFindingNodeCostInfo.is_none() {
             pathFindingNodeCostInfo = PathFindingNodeCostInfo::new(costFromStart.clone(), costToEnd.clone());
             jcall!(pathFindingNodeCostInfo).setCalculatedTotalCost();
-            { let java_index = (jcall!(goingToGeographicMapCellPosition).getId()) as usize; self.pathFindingNodeCostInfoAdjacencyList[(jcall!(geographicMapCellPosition).getId()) as usize][java_index] = pathFindingNodeCostInfo.clone(); };
+            { let java_index0 = (jcall!(geographicMapCellPosition).getId()) as usize; { let java_index = (jcall!(goingToGeographicMapCellPosition).getId()) as usize; self.pathFindingNodeCostInfoAdjacencyList[java_index0][java_index] = pathFindingNodeCostInfo.clone(); } };
         } else {
             jcall!(pathFindingNodeCostInfo).setCostFromStart(costFromStart.clone());
             jcall!(pathFindingNodeCostInfo).setCostToEnd(costToEnd.clone());
@@ -82,7 +82,7 @@ impl PathFindingNodeCostInfoFactory {
     
 
     pub fn getTotalCost(&mut self, mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>>, mut comingFromGeographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>, mut geographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>) -> i64 {
-        return { let java_field = jcall!(self.getInstance(comingFromGeographicMapCellPosition.clone(), geographicMapCellPosition.clone())).totalCostP.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(self.getInstance(comingFromGeographicMapCellPosition.clone(), geographicMapCellPosition.clone())).totalCostP.clone(); java_field }).clone();
     }
 }
 impl std::ops::Deref for PathFindingNodeCostInfoFactory {

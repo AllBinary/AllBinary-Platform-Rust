@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.midlet
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -57,7 +57,7 @@ impl ProgressMidlet {
 
     pub fn new(mut clientInformationFactory: Option<Rc<RefCell<ClientInformationFactory>>>) -> Option<Rc<RefCell<Self>>> {
         let this = Some(Rc::new(RefCell::new(Self::new_struct(clientInformationFactory.clone()))));
-            jcall!(Globals::getInstance()).init(jcall!(TsUtil::getInstance()).getClassClassLoader((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone())), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone());
+            jcall!(Globals::getInstance()).init(jcall!(TsUtil::getInstance()).getClassClassLoader((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone())), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone());
             jcall!(this).preInit();
             jcall!(this).abeClientInformation = { let java_value = (jcall!(clientInformationFactory).getInstance()).clone(); java_value }.map(|_java_reference| -> Rc<RefCell<dyn AbeClientInformationInterface>> { panic!("ClassCastException: the Rust trait of ClientInformation does not have AbeClientInformationInterface as a base trait") });
         this
@@ -79,7 +79,7 @@ impl ProgressMidlet {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("exit"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("exit"), crate::java_into_object(e.clone()));
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 jcall!(processor).process();
             })) {
@@ -87,7 +87,7 @@ impl ProgressMidlet {
                 Err(e2) => {
             let e2: String = crate::java::lang::Exception::java_panic_message(&e2);
 
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("exit"), crate::java_into_object(e.clone()));
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("exit"), crate::java_into_object(e.clone()));
                 }
             }
             }

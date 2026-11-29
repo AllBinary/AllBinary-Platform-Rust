@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package bundle.input.automation
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -83,7 +83,7 @@ impl InputAutomationBundleActivator {
     // throws Exception
     pub fn start(&mut self, mut bundleContext: Option<Rc<RefCell<dyn BundleContext>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone());
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone());
             unsafe { *InputAutomationBundleActivator_bundleContext = bundleContext.clone() };
             unsafe { *InputAutomationBundleActivator_moduleManagementThread = Thread::new1(InputAutomationNewBundleRunnable::new(None /* Java this: a &mut self method has no Rc of itself */)) };
             jcall!(unsafe { InputAutomationBundleActivator_moduleManagementThread.clone() }).start();
@@ -93,7 +93,7 @@ impl InputAutomationBundleActivator {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             panic!("{:?}", e);
             }
         }
@@ -102,8 +102,8 @@ impl InputAutomationBundleActivator {
 
     // throws Exception
     pub fn registerAsService(&mut self) {
-        OSGIActivatorUtil::registerAsService(self.getBundleContext(), { let java_argument = crate::java_into_object(InputAutomationServiceFactory::getInstance()); java_argument }, { let java_argument = jcall!(std::any::type_name::<InputAutomationConfigurationModuleChangeListener>()).getName(); java_argument });
-        OSGIActivatorUtil::registerAsService(self.getBundleContext(), { let java_argument = crate::java_into_object(InputAutomationServiceFactory::getInstance()); java_argument }, { let java_argument = jcall!(std::any::type_name::<InputAutomationRobotChangeListener>()).getName(); java_argument });
+        OSGIActivatorUtil::registerAsService(self.getBundleContext(), { let java_argument = crate::java_into_object(InputAutomationServiceFactory::getInstance()); java_argument }, { let java_argument = jcall!(std::any::type_name::<dyn InputAutomationConfigurationModuleChangeListener>()).getName(); java_argument });
+        OSGIActivatorUtil::registerAsService(self.getBundleContext(), { let java_argument = crate::java_into_object(InputAutomationServiceFactory::getInstance()); java_argument }, { let java_argument = jcall!(std::any::type_name::<dyn InputAutomationRobotChangeListener>()).getName(); java_argument });
     }
     
 
@@ -116,7 +116,7 @@ impl InputAutomationBundleActivator {
 
     // throws Exception
     pub fn stop(&mut self, mut context: Option<Rc<RefCell<dyn BundleContext>>>) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("stop"));
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("stop"));
         if InputAutomationJFrame::getInstance().is_some() {
             InputAutomationJFrame::destroy();
         } else {

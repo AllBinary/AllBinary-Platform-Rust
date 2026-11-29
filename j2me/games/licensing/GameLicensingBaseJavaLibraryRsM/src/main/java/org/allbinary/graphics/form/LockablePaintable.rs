@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.form
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -48,7 +48,7 @@ impl LockablePaintable {
             animation: None,
             lockedIndex: 0,
         };
-        this.animation = jcall!(jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).get({ let java_field = jcall!(LockedResources::getInstance()).LOCKED_DEMO_GAME_FEATURE_RESOURCE.clone(); java_field }.clone())).getInstance(0);
+        this.animation = jcall!(jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).get(({ let java_field = jcall!(LockedResources::getInstance()).LOCKED_DEMO_GAME_FEATURE_RESOURCE.clone(); java_field }).clone())).getInstance(0);
         this.lockedIndex = lockedIndex.clone();
         this
     }
@@ -59,7 +59,7 @@ impl LockablePaintable {
     
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut currentIndex: i32, mut x: i32, mut y: i32) {
-        if { let java_value = jcall!(LockedUtil::getInstance()).isLocked(); java_value } && currentIndex >= self.getLockedIndex() {
+        if ({ let java_value = jcall!(LockedUtil::getInstance()).isLocked(); java_value }) && currentIndex >= self.getLockedIndex() {
             jcall!(self.getAnimation()).paintXY(graphics.clone(), x.clone(), y.clone());
         }
     }

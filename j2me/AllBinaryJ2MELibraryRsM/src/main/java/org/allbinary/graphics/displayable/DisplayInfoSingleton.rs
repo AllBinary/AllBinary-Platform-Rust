@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.displayable
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -225,7 +225,7 @@ impl DisplayInfoSingleton {
 
     pub fn setLastSizeForce(&mut self, mut aLastWidth: i32, mut aLastHeight: i32, mut reason: String) {
         let mut stringMaker: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).append({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }.clone()).append(reason.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.SET_LAST_SIZE_METHOD_NAME.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).append(({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }).clone()).append(reason.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.SET_LAST_SIZE_METHOD_NAME.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         let mut aFullWidth: i32 = aLastWidth.clone();
         let mut aFullHeight: i32 = aLastHeight.clone();
         jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
@@ -315,7 +315,7 @@ impl DisplayInfoSingleton {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            PreLogUtil::putOE({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.FIRE_METHOD_NAME.clone(), crate::java_into_object(e.clone()));
+            PreLogUtil::putOE(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.FIRE_METHOD_NAME.clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -333,7 +333,7 @@ impl DisplayInfoSingleton {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            PreLogUtil::putOE({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.FIRE_METHOD_NAME.clone(), crate::java_into_object(e.clone()));
+            PreLogUtil::putOE(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.FIRE_METHOD_NAME.clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -345,13 +345,13 @@ impl DisplayInfoSingleton {
         let mut aFullWidth: i32 = aLastWidth.clone();
         let mut aFullHeight: i32 = aLastHeight.clone();
         let mut stringMaker: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(stringMaker).append({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }.clone()).append(reason.clone()).append(self.LAST_WIDTH.clone()).appendint(aLastWidth.clone()).append(self.LAST_HEIGHT.clone()).appendint(aLastHeight.clone()).append({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }.clone()).append(self.toString()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(stringMaker).append(({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }).clone()).append(reason.clone()).append(self.LAST_WIDTH.clone()).appendint(aLastWidth.clone()).append(self.LAST_HEIGHT.clone()).appendint(aLastHeight.clone()).append(({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }).clone()).append(self.toString()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         if aLastWidth > 0 && aLastHeight > 0 {
             let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
             let mut openGLFeatureFactory: Option<Rc<RefCell<OpenGLFeatureFactory>>> = OpenGLFeatureFactory::getInstance();
-            if !jcall!(features).isDefault({ let java_field = jcall!(openGLFeatureFactory).OPENGL.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) || self.last[(self.WIDTH) as usize] != aLastWidth || self.last[(self.HEIGHT) as usize] != aLastHeight {
+            if !jcall!(features).isDefault(({ let java_field = jcall!(openGLFeatureFactory).OPENGL.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) || self.last[(self.WIDTH) as usize] != aLastWidth || self.last[(self.HEIGHT) as usize] != aLastHeight {
                 jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).append(self.UPDATE_FROM_ORIENTATION_CHANGE.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).append(self.UPDATE_FROM_ORIENTATION_CHANGE.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 let mut operatingSystemInterface: Option<Rc<RefCell<dyn crate::org::allbinary::logic::system::os::GenericOperatingSystem::GenericOperatingSystemDyn>>> = jcall!(OperatingSystemFactory::getInstance()).getOperatingSystemInstance();
                 if jcall!(operatingSystemInterface).as_GenericOperatingSystem_mut().isOverScan() {
                     aLastWidth = { let java_value = (aLastWidth * jcall!(operatingSystemInterface).as_GenericOperatingSystem_mut().getOverScanXPercent() / 100).clone(); java_value };
@@ -363,7 +363,7 @@ impl DisplayInfoSingleton {
                             self.displayRatio = self.scaleLargestTo / ((aLastHeight) as f32);
                             self.ratio = ((aLastHeight) as f32) / self.scaleLargestTo;
                             jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
-                            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).append(self.ADJUSTING_FOR_SCALING_IN_PORTRAIT.clone()).appendfloat(self.displayRatio.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).append(self.ADJUSTING_FOR_SCALING_IN_PORTRAIT.clone()).appendfloat(self.displayRatio.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                             aLastWidth = (((((aLastWidth) as f32) * self.displayRatio)) as i32);
                             aLastHeight = (((((aLastHeight) as f32) * self.displayRatio)) as i32);
                             jcall!(self.scalableListener).as_BaseScalable_mut().scale(self.ratio);
@@ -376,7 +376,7 @@ impl DisplayInfoSingleton {
                             self.displayRatio = self.scaleLargestTo / ((aLastWidth) as f32);
                             self.ratio = ((aLastWidth) as f32) / self.scaleLargestTo;
                             jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
-                            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).append(self.ADJUSTING_FOR_SCALING_IN_LANDSCAPE.clone()).appendfloat(self.displayRatio.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).append(self.ADJUSTING_FOR_SCALING_IN_LANDSCAPE.clone()).appendfloat(self.displayRatio.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                             aLastWidth = (((((aLastWidth) as f32) * self.displayRatio)) as i32);
                             aLastHeight = (((((aLastHeight) as f32) * self.displayRatio)) as i32);
                             jcall!(self.scalableListener).as_BaseScalable_mut().scale(self.ratio);
@@ -387,7 +387,7 @@ impl DisplayInfoSingleton {
                     }
                 }
                 jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).append(self.UPDATE_FROM_ORIENTATION_CHANGE.clone()).append(self.LAST_WIDTH.clone()).appendint(aLastWidth.clone()).append(self.LAST_HEIGHT.clone()).appendint(aLastHeight.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).append(self.UPDATE_FROM_ORIENTATION_CHANGE.clone()).append(self.LAST_WIDTH.clone()).appendint(aLastWidth.clone()).append(self.LAST_HEIGHT.clone()).appendint(aLastHeight.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 self.xOffset = aFullWidth - aLastWidth;
                 self.yOffset = aFullHeight - aLastHeight;
                 self.left = { let java_value = (jcall!(self.scalableListener).as_BaseScalable_mut().getLeft(self.xOffset.clone())).clone(); java_value };
@@ -399,7 +399,7 @@ impl DisplayInfoSingleton {
                 { let java_index = (self.HEIGHT) as usize; self.last[java_index] = aLastHeight.clone(); };
                 { let java_index = (self.HEIGHT) as usize; self.lastHalf[java_index] = (self.last[(self.HEIGHT) as usize] >> 1); };
                 jcall!(SWTJOGLProcessor::getInstance()).setCustom(aLastWidth.clone(), aLastHeight.clone(), self.ratio.clone());
-                { let java_arguments = ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }.clone(),); self.add(java_arguments.0) };
+                { let java_arguments = (({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone(),); self.add(java_arguments.0) };
             }
         }
     }
@@ -414,29 +414,29 @@ impl DisplayInfoSingleton {
     pub fn toStringAppend(&mut self, mut stringBuffer: Option<Rc<RefCell<StringMaker>>>) -> String {
         jcall!(stringBuffer).append(self.DISPLAY_INFO.clone());
         jcall!(stringBuffer).append(self.FULL.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.commonLabels).WIDTH_LABEL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonLabels).WIDTH_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(self.full[(self.WIDTH) as usize].clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(self.FULL.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.commonLabels).HEIGHT_LABEL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonLabels).HEIGHT_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(self.full[(self.HEIGHT) as usize].clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(self.LAST.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.commonLabels).WIDTH_LABEL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonLabels).WIDTH_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(self.last[(self.WIDTH) as usize].clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(self.LAST.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.commonLabels).HEIGHT_LABEL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonLabels).HEIGHT_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(self.last[(self.HEIGHT) as usize].clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(self.LAST_HALF.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.commonLabels).WIDTH_LABEL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonLabels).WIDTH_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(self.lastHalf[(self.WIDTH) as usize].clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(self.LAST_HALF.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.commonLabels).HEIGHT_LABEL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonLabels).HEIGHT_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(self.lastHalf[(self.HEIGHT) as usize].clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }).clone());
         jcall!(stringBuffer).append((if self.isPortrait() { self.PORTRAIT.clone() } else { self.LANDSCAPE.clone() }));
         return jcall!(stringBuffer).toString();
     }

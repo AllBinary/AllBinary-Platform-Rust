@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.animation.text
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -76,7 +76,7 @@ impl CustomTextBoxIndexedAnimation {
             hasChanged: false,
             textChangeListener: None,
         };
-        this.lastText = { let java_field = jcall!(StringUtil::getInstance()).INIT_STRING.clone(); java_field }.clone();
+        this.lastText = ({ let java_field = jcall!(StringUtil::getInstance()).INIT_STRING.clone(); java_field }).clone();
         this.hasChanged = true;
         this.textChangeListener = TextChangeListener::getInstance();
         // super(...) is in the struct literal above

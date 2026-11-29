@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.weapon
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -103,7 +103,7 @@ impl TempExplosionWeaponLayer {
             weaponProperties: None,
             timeDelayHelper: None,
         };
-        this.weaponProperties = WeaponProperties::new(-1_i64, -1_i64, 0, 1000, ((0) as i16));
+        this.weaponProperties = WeaponProperties::new(-1_i64, -1_i64, 0_i64.clone(), 1000, ((0) as i16));
         this.timeDelayHelper = TimeDelayHelper::new(0).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>);
         // super(...) is in the struct literal above
         jcall!(this.timeDelayHelper).as_TimeDelayHelper_mut().delay = timeDelay.clone();
@@ -117,7 +117,7 @@ impl TempExplosionWeaponLayer {
 
     // throws Exception
     pub fn processTick(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) {
-        if { let java_receiver = self.timeDelayHelper.clone(); let java_arguments = ({ let java_field = jcall!(GameTickTimeDelayHelperFactory::getInstance()).startTime.clone(); java_field }.clone(),); let java_result = jcall!(java_receiver).isTime(java_arguments.0); java_result } {
+        if { let java_receiver = self.timeDelayHelper.clone(); let java_arguments = (({ let java_field = jcall!(GameTickTimeDelayHelperFactory::getInstance()).startTime.clone(); java_field }).clone(),); let java_result = jcall!(java_receiver).isTime(java_arguments.0); java_result } {
             jcall!(self.getCollidableInferface()).collide(None /* Java this: a &mut self method has no Rc of itself */, None /* Java this: a &mut self method has no Rc of itself */);
             self.totalDamage = self.getInitDamage() + 1;
         }

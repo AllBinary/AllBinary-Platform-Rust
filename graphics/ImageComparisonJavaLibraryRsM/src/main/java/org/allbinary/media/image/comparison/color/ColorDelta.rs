@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.image.comparison.color
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -66,7 +66,7 @@ impl ColorDelta {
 
     // Java overloaded method: Rust needs a different name
     pub fn getKey2(mut rgb1: i32, mut rgb2: i32) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
-        return crate::java_into_object(jcall!(StringMaker::new()).append((rgb1.clone()).to_string()).append({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }.clone()).append((rgb2.clone()).to_string()).toString());
+        return crate::java_into_object(jcall!(StringMaker::new()).append((rgb1.clone()).to_string()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).append((rgb2.clone()).to_string()).toString());
     }
     
 

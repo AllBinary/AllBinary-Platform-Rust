@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.geographic.map
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -105,7 +105,7 @@ impl MiniMapLayer {
 
     pub fn new_struct(mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>>, mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>>) -> Self {
         let mut this = Self {
-            base: AllBinaryLayer::new_struct({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(), Rectangle::new(jcall!(PointFactory::getInstance()).createXY(0, jcall!(viewPosition).getY()), jcall!(jcall!(geographicMapInterface).getAllBinaryTiledLayer()).getWidth(), jcall!(jcall!(geographicMapInterface).getAllBinaryTiledLayer()).getHeight()), viewPosition.clone()),
+            base: AllBinaryLayer::new_struct(({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), Rectangle::new(jcall!(PointFactory::getInstance()).createXY(0, jcall!(viewPosition).getY()), jcall!(jcall!(geographicMapInterface).getAllBinaryTiledLayer()).getWidth(), jcall!(jcall!(geographicMapInterface).getAllBinaryTiledLayer()).getHeight()), viewPosition.clone()),
             allBinaryTiledLayer: None,
             geographicMapCellPositionFactory: None,
             list: None,
@@ -116,7 +116,7 @@ impl MiniMapLayer {
         // super(...) is in the struct literal above
         this.allBinaryTiledLayer = { let java_value = (jcall!(geographicMapInterface).getAllBinaryTiledLayer()).clone(); java_value };
         this.geographicMapCellPositionFactory = { let java_value = (jcall!(geographicMapInterface).getGeographicMapCellPositionFactory()).clone(); java_value };
-        this.animationInterface = { let java_value = (CircleFilledAnimation::new(jcall!(this.allBinaryTiledLayer).getCellWidth(), jcall!(this.allBinaryTiledLayer).getCellHeight(), { let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }.clone())).clone(); java_value };
+        this.animationInterface = { let java_value = (CircleFilledAnimation::new(jcall!(this.allBinaryTiledLayer).getCellWidth(), jcall!(this.allBinaryTiledLayer).getCellHeight(), ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone())).clone(); java_value };
         this.list = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         this.basicColorList = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         this.positionList = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
@@ -138,7 +138,7 @@ impl MiniMapLayer {
     
 
     pub fn onEvent(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) {
-        ForcedLogUtil::log({ let java_field = jcall!(EventStrings::getInstance()).PERFORMANCE_MESSAGE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
+        ForcedLogUtil::log(({ let java_field = jcall!(EventStrings::getInstance()).PERFORMANCE_MESSAGE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
     }
     
 

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.j2me.workarea.canvas
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -30,11 +30,11 @@ use crate::org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem::Li
 use crate::org::allbinary::logic::StdUtil::StdUtil;
 use crate::org::allbinary::util::BasicArrayList::BasicArrayList;
 use crate::org::w3c::dom::Node::Node;
+use crate::org::w3c::dom::Document::Document;
 use crate::java::lang::Exception::*;
 use super::IntegerDimension::IntegerDimension;
 use super::Grid::Grid;
 use super::CanvasJPanel::CanvasJPanel;
-use super::Document::Document;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -85,34 +85,34 @@ impl CanvasDom {
         let mut name: String = jcall!(canvasNode).getNodeName();
         if (name.cmp(&CanvasDom_FRAME.with(Clone::clone).clone()) as i32) == 0 {
             this.graphicItemHashMap = { let java_value = (jcall!(StdUtil::getInstance()).createHashMap()).clone(); java_value };
-            let mut angleNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList(CanvasDom_ROTATE.with(Clone::clone).clone(), jcall!(canvasNode).getChildNodes());
+            let mut angleNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList_String_BasicArrayList(CanvasDom_ROTATE.with(Clone::clone).clone(), jcall!(canvasNode).getChildNodes());
             let mut angleTextNode: Option<Rc<RefCell<Node>>> = jcall!(angleNode).getFirstChild();
             let mut angle: f64 = ((Some((jcall!(angleTextNode).getNodeValue()) as f64)).unwrap() as f64);
             this.setAngle(angle.clone());
-            let mut sizeNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList(CanvasDom_SIZE.with(Clone::clone).clone(), jcall!(canvasNode).getChildNodes());
-            let mut xNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList(CanvasDom_X.with(Clone::clone).clone(), jcall!(sizeNode).getChildNodes());
+            let mut sizeNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList_String_BasicArrayList(CanvasDom_SIZE.with(Clone::clone).clone(), jcall!(canvasNode).getChildNodes());
+            let mut xNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList_String_BasicArrayList(CanvasDom_X.with(Clone::clone).clone(), jcall!(sizeNode).getChildNodes());
             let mut xTextNode: Option<Rc<RefCell<Node>>> = jcall!(xNode).getFirstChild();
             let mut x: i32 = ((Some((jcall!(xTextNode).getNodeValue()) as i32)).unwrap() as i32);
-            let mut yNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList(CanvasDom_Y.with(Clone::clone).clone(), jcall!(sizeNode).getChildNodes());
+            let mut yNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList_String_BasicArrayList(CanvasDom_Y.with(Clone::clone).clone(), jcall!(sizeNode).getChildNodes());
             let mut yTextNode: Option<Rc<RefCell<Node>>> = jcall!(yNode).getFirstChild();
             let mut y: i32 = ((Some((jcall!(yTextNode).getNodeValue()) as i32)).unwrap() as i32);
             this.setWorkArea(x.clone(), y.clone());
-            let mut zoomNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList(CanvasDom_ZOOM.with(Clone::clone).clone(), jcall!(canvasNode).getChildNodes());
+            let mut zoomNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList_String_BasicArrayList(CanvasDom_ZOOM.with(Clone::clone).clone(), jcall!(canvasNode).getChildNodes());
             let mut zoomTextNode: Option<Rc<RefCell<Node>>> = jcall!(zoomNode).getFirstChild();
             { let java_receiver = this.grid.clone(); let java_arguments = (((Some((jcall!(zoomTextNode).getNodeValue()) as i32)).unwrap() as i32),); jcall!(java_receiver).setZoom(java_arguments.0); };
-            let mut gridNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList(CanvasDom_GRID.with(Clone::clone).clone(), jcall!(canvasNode).getChildNodes());
-            let mut gridSizeNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList(CanvasDom_SIZE.with(Clone::clone).clone(), jcall!(gridNode).getChildNodes());
-            let mut gridXNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList(CanvasDom_X.with(Clone::clone).clone(), jcall!(gridSizeNode).getChildNodes());
+            let mut gridNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList_String_BasicArrayList(CanvasDom_GRID.with(Clone::clone).clone(), jcall!(canvasNode).getChildNodes());
+            let mut gridSizeNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList_String_BasicArrayList(CanvasDom_SIZE.with(Clone::clone).clone(), jcall!(gridNode).getChildNodes());
+            let mut gridXNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList_String_BasicArrayList(CanvasDom_X.with(Clone::clone).clone(), jcall!(gridSizeNode).getChildNodes());
             let mut gridXTextNode: Option<Rc<RefCell<Node>>> = jcall!(gridXNode).getFirstChild();
             let mut gridX: i32 = ((Some((jcall!(gridXTextNode).getNodeValue()) as i32)).unwrap() as i32);
-            let mut gridYNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList(CanvasDom_Y.with(Clone::clone).clone(), jcall!(gridSizeNode).getChildNodes());
+            let mut gridYNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList_String_BasicArrayList(CanvasDom_Y.with(Clone::clone).clone(), jcall!(gridSizeNode).getChildNodes());
             let mut gridYTextNode: Option<Rc<RefCell<Node>>> = jcall!(gridYNode).getFirstChild();
             let mut gridY: i32 = ((Some((jcall!(gridYTextNode).getNodeValue()) as i32)).unwrap() as i32);
             this.setGrid(gridX.clone(), gridY.clone());
-            let mut enableNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList(CanvasDom_ENABLED.with(Clone::clone).clone(), jcall!(gridNode).getChildNodes());
+            let mut enableNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList_String_BasicArrayList(CanvasDom_ENABLED.with(Clone::clone).clone(), jcall!(gridNode).getChildNodes());
             let mut enableTextNode: Option<Rc<RefCell<Node>>> = jcall!(enableNode).getFirstChild();
             { let java_receiver = this.grid.clone(); let java_arguments = (Some(jcall!(enableTextNode).getNodeValue()).unwrap(),); jcall!(java_receiver).showGrid(java_arguments.0); };
-            let mut possibleNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList(CanvasDom_POSSIBLE.with(Clone::clone).clone(), jcall!(gridNode).getChildNodes());
+            let mut possibleNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList_String_BasicArrayList(CanvasDom_POSSIBLE.with(Clone::clone).clone(), jcall!(gridNode).getChildNodes());
             let mut possibleTextNode: Option<Rc<RefCell<Node>>> = jcall!(possibleNode).getFirstChild();
             jcall!(this.grid).isGridPossible = Some(jcall!(possibleTextNode).getNodeValue()).unwrap();
             let mut graphicItemNodeList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(DomHelper::getInstance()).getChildrenWithoutTextNodes(CanvasDom_GRAPHICITEMS.with(Clone::clone).clone(), jcall!(canvasNode).getChildNodes());
@@ -206,7 +206,7 @@ impl CanvasDom {
         let mut zoomTextNode: Option<Rc<RefCell<Node>>> = (jcall!(document).createTextNode({ let java_argument = (Some(({ let java_argument = jcall!(self.getGrid()).getZoom(); java_argument }) as i32)).expect("NullPointerException").to_string(); java_argument })).clone() /* as Node */;
         jcall!(zoomNode).appendChild(zoomTextNode.clone());
         let mut gridNode: Option<Rc<RefCell<Node>>> = (jcall!(document).createElement(CanvasDom_GRID.with(Clone::clone).clone())).clone() /* as Node */;
-        let mut gridSizeNode: Option<Rc<RefCell<Node>>> = ({ let java_arguments = ({ let java_field = jcall!(self.getGrid()).grid.clone(); java_field }.clone(), CanvasDom_SIZE.with(Clone::clone).clone(),); self.getPointNode(java_arguments.0, java_arguments.1) }).clone() /* as Node */;
+        let mut gridSizeNode: Option<Rc<RefCell<Node>>> = ({ let java_arguments = (({ let java_field = jcall!(self.getGrid()).grid.clone(); java_field }).clone(), CanvasDom_SIZE.with(Clone::clone).clone(),); self.getPointNode(java_arguments.0, java_arguments.1) }).clone() /* as Node */;
         jcall!(gridNode).appendChild(gridSizeNode.clone());
         let mut enableNode: Option<Rc<RefCell<Node>>> = (jcall!(document).createElement(CanvasDom_ENABLED.with(Clone::clone).clone())).clone() /* as Node */;
         let mut enableTextNode: Option<Rc<RefCell<Node>>> = (jcall!(document).createTextNode({ let java_argument = (Some({ let java_argument = jcall!(self.getGrid()).isGridOn(); java_argument })).expect("null Boolean").to_string(); java_argument })).clone() /* as Node */;
@@ -219,11 +219,11 @@ impl CanvasDom {
         let mut realSizeNode: Option<Rc<RefCell<Node>>> = (jcall!(document).createElement(CanvasDom_REAL_SIZE.with(Clone::clone).clone())).clone() /* as Node */;
         let mut vectorCenterGenerator: Option<Rc<RefCell<VectorCenterGenerator>>> = VectorCenterGenerator::new();
         jcall!(vectorCenterGenerator).calculate(self.getGraphicItemHashMap());
-        let mut widthNode: Option<Rc<RefCell<Node>>> = (jcall!(document).createElement({ let java_field = jcall!(self.graphicsStrings).WIDTH.clone(); java_field }.clone())).clone() /* as Node */;
+        let mut widthNode: Option<Rc<RefCell<Node>>> = (jcall!(document).createElement(({ let java_field = jcall!(self.graphicsStrings).WIDTH.clone(); java_field }).clone())).clone() /* as Node */;
         let mut widthTextNode: Option<Rc<RefCell<Node>>> = (jcall!(document).createTextNode((jcall!(vectorCenterGenerator).getWidth()).to_string())).clone() /* as Node */;
         jcall!(widthNode).appendChild(widthTextNode.clone());
         jcall!(realSizeNode).appendChild(widthNode.clone());
-        let mut heightNode: Option<Rc<RefCell<Node>>> = (jcall!(document).createElement({ let java_field = jcall!(self.graphicsStrings).HEIGHT.clone(); java_field }.clone())).clone() /* as Node */;
+        let mut heightNode: Option<Rc<RefCell<Node>>> = (jcall!(document).createElement(({ let java_field = jcall!(self.graphicsStrings).HEIGHT.clone(); java_field }).clone())).clone() /* as Node */;
         let mut heightTextNode: Option<Rc<RefCell<Node>>> = (jcall!(document).createTextNode((jcall!(vectorCenterGenerator).getHeight()).to_string())).clone() /* as Node */;
         jcall!(heightNode).appendChild(heightTextNode.clone());
         jcall!(realSizeNode).appendChild(heightNode.clone());

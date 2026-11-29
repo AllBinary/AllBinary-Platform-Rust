@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.animation.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -64,7 +64,7 @@ impl LazyImageRotationAnimationFactory {
         this.layoutIndex = layoutIndex.clone();
         this.animationInterfaceFactoryInterface = animationInterfaceFactoryInterface.clone();
         jcall!(ImageCacheFactory::getInstance()).as_ImageCache_mut().hasAnyLazyAnimationFactories = true;
-        if match (&{ let java_field = jcall!(this.animationInterfaceFactoryInterface).as_BaseImageAnimationFactory_mut().animationBehaviorFactory.clone(); java_field }, &AnimationBehaviorFactory::getInstance()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&({ let java_field = jcall!(this.animationInterfaceFactoryInterface).as_BaseImageAnimationFactory_mut().animationBehaviorFactory.clone(); java_field }), &AnimationBehaviorFactory::getInstance()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             ForcedLogUtil::log(String::from("Using default AnimationBehaviorFactory with IndexedAnimationFactory"), crate::java_into_object(String::from(std::any::type_name::<Self>())));
         }
         this
@@ -77,11 +77,11 @@ impl LazyImageRotationAnimationFactory {
 
     // throws Exception
     pub fn getInstance(&mut self, mut instanceId: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> {
-        if jcall!(jcall!(self.animationInterfaceFactoryInterface).getImage()).as_Image_mut().isReady() {
+        if jcall!(jcall!(self.animationInterfaceFactoryInterface).getImage()).isReady() {
             jcall!(self.animationInterfaceFactoryInterface).setInitialScale(self.scaleProperties.clone());
             return jcall!(self.animationInterfaceFactoryInterface).getInstance(instanceId.clone());
         } else {
-            return LazyImageRotationAnimation::new(self.layoutIndex.clone(), instanceId.clone(), self.scaleProperties.clone(), self.animationInterfaceFactoryInterface.clone(), jcall!({ let java_field = jcall!(self.animationInterfaceFactoryInterface).as_BaseImageAnimationFactory_mut().animationBehaviorFactory.clone(); java_field }).getOrCreateInstance()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
+            return LazyImageRotationAnimation::new(self.layoutIndex.clone(), instanceId.clone(), self.scaleProperties.clone(), self.animationInterfaceFactoryInterface.clone(), jcall!(({ let java_field = jcall!(self.animationInterfaceFactoryInterface).as_BaseImageAnimationFactory_mut().animationBehaviorFactory.clone(); java_field })).getOrCreateInstance()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
         }
     }
     

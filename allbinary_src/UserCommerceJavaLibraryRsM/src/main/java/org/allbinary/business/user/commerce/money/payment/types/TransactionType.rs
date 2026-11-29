@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.commerce.money.payment.types
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -47,7 +47,7 @@ impl TransactionType {
     
 
     pub fn isEqual(&mut self, mut transactionType: Option<Rc<RefCell<TransactionType>>>) -> bool {
-        if { let java_value = (self.toString().cmp(&jcall!(transactionType).toString()) as i32); java_value } == 0 {
+        if ({ let java_value = (self.toString().cmp(&jcall!(transactionType).toString()) as i32); java_value }) == 0 {
             return true;
         } else {
             return false;

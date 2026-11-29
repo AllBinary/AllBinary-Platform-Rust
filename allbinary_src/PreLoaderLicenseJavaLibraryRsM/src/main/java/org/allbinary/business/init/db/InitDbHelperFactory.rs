@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.init.db
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -56,7 +56,7 @@ impl InitDbHelperFactory {
     pub fn getInstance2(mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut databaseConnectionInfoInterface: Option<Rc<RefCell<dyn DatabaseConnectionInfoInterface>>>) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
         let mut params: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = vec![None; (1) as usize];
         let mut classes: Vec<&'static str> = vec![""; (1) as usize];
-        classes[(0) as usize] = std::any::type_name::<DatabaseConnectionInfoInterface>();
+        classes[(0) as usize] = std::any::type_name::<dyn DatabaseConnectionInfoInterface>();
         params[(0) as usize] = crate::java_into_object(crate::java_into_object((databaseConnectionInfoInterface).clone()));
         let mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = crate::java_into_object(jcall!(AbeFactory::getInstance()).getInstance4(abeClientInformation.clone(), InitDbHelperFactory_CLASSNAME.with(Clone::clone).clone(), classes.clone(), params.clone()));
         return anyType.clone();
@@ -66,7 +66,7 @@ impl InitDbHelperFactory {
     // throws LicensingException
     // Java overloaded method: Rust needs a different name
     pub fn getInstance(mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
-        let mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = crate::java_into_object(jcall!(AbeFactory::getInstance()).getInstance4(abeClientInformation.clone(), InitDbHelperFactory_CLASSNAME.with(Clone::clone).clone(), None, None));
+        let mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = crate::java_into_object(jcall!(AbeFactory::getInstance()).getInstance4(abeClientInformation.clone(), InitDbHelperFactory_CLASSNAME.with(Clone::clone).clone(), Vec::new().clone(), Vec::new().clone()));
         return anyType.clone();
     }
 }

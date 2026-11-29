@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.input
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -90,13 +90,13 @@ impl CompleteMotionGestureInputEventHandler {
             while { index -= 1; index } >= 0 {
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 let mut completeMotionGestureInputEventListener: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::CompleteMotionGestureInputEventListener::CompleteMotionGestureInputEventListenerDyn>>> = { let java_object = (jcall!(self.list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::CompleteMotionGestureInputEventListener::CompleteMotionGestureInputEventListenerDyn>>>>().expect("ClassCastException").clone()) };
-                jcall!(completeMotionGestureInputEventListener).onCompleteMotionGestureInputEvent((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::input::CompleteMotionGestureInputEvent::CompleteMotionGestureInputEventDyn>>> { panic!("ClassCastException: a Rust dyn AllBinaryEventObject cannot be cast to CompleteMotionGestureInputEvent") })());
+                jcall!(completeMotionGestureInputEventListener).onCompleteMotionGestureInputEvent((|| -> _ { panic!("ClassCastException: a Rust dyn AllBinaryEventObject cannot be cast to CompleteMotionGestureInputEvent") })());
             })) {
                 Ok(_) => {}
                 Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-                { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(EventStrings::getInstance()).FIRE_EVENT.clone(); java_field }.clone(), crate::java_into_object(e.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(EventStrings::getInstance()).FIRE_EVENT.clone(); java_field }).clone(), crate::java_into_object(e.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
                 }
             }
             }
@@ -108,7 +108,7 @@ impl CompleteMotionGestureInputEventHandler {
     // throws Exception
     pub fn process(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
         let mut completeMotionGestureInputEventListenerInterface: Option<Rc<RefCell<dyn CompleteMotionGestureInputEventListenerInterface>>> = (|| -> Option<Rc<RefCell<dyn CompleteMotionGestureInputEventListenerInterface>>> { panic!("ClassCastException: a Rust dyn EventListenerInterface cannot be cast to dyn CompleteMotionGestureInputEventListenerInterface") })();
-        jcall!(completeMotionGestureInputEventListenerInterface).onCompleteMotionGestureInputEvent((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::input::CompleteMotionGestureInputEvent::CompleteMotionGestureInputEventDyn>>> { panic!("ClassCastException: a Rust dyn AllBinaryEventObject cannot be cast to CompleteMotionGestureInputEvent") })());
+        jcall!(completeMotionGestureInputEventListenerInterface).onCompleteMotionGestureInputEvent((|| -> _ { panic!("ClassCastException: a Rust dyn AllBinaryEventObject cannot be cast to CompleteMotionGestureInputEvent") })());
     }
 }
 impl std::ops::Deref for CompleteMotionGestureInputEventHandler {

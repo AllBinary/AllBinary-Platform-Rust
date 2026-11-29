@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.io.file.path
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -24,6 +24,8 @@ use crate::org::allbinary::logic::io::path::AbPath::AbPath;
 use crate::org::allbinary::logic::io::path::AbPathData::AbPathData;
 use crate::org::allbinary::logic::string::StringUtil::StringUtil;
 use crate::org::allbinary::logic::string::StringValidationUtil::StringValidationUtil;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 
 // Borrows the object of a Java reference
@@ -74,14 +76,14 @@ impl AbPathUtilOld {
 
     // throws Exception
     pub fn getExtension(&mut self, mut abFilePath: Option<Rc<RefCell<AbFilePath>>>) -> String {
-        return { let java_arguments = (jcall!(abFilePath).toString(),); self.getExtension(java_arguments.0) };
+        return { let java_arguments = (jcall!(abFilePath).toString(),); self.getExtension_String(java_arguments.0) };
     }
     
 
     // throws Exception
     // Java overloaded method: Rust needs a different name
     pub fn getExtension_AbPath(&mut self, mut abPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>>) -> String {
-        return { let java_arguments = (jcall!(abPath).toString(),); self.getExtension(java_arguments.0) };
+        return { let java_arguments = (jcall!(abPath).toString(),); self.getExtension_String(java_arguments.0) };
     }
     
 
@@ -93,7 +95,7 @@ impl AbPathUtilOld {
         }
         let mut beginIndex: i32 = (filePath.chars().count() as i32) - AbPathUtilOld_MIN.with(Clone::clone);
         let mut extension: String = filePath[(beginIndex + 1) as usize..].to_string();
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
             jcall!(self.logUtil).putF(format!("{}{}", String::from("FileExtension: "), extension), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getExtension()"));
         }
         return extension.clone();
@@ -102,14 +104,14 @@ impl AbPathUtilOld {
 
     // throws Exception
     pub fn getWithoutExtension(&mut self, mut abFilePath: Option<Rc<RefCell<AbFilePath>>>) -> String {
-        return { let java_arguments = (jcall!(abFilePath).toString(),); self.getWithoutExtension(java_arguments.0) };
+        return { let java_arguments = (jcall!(abFilePath).toString(),); self.getWithoutExtension_String(java_arguments.0) };
     }
     
 
     // throws Exception
     // Java overloaded method: Rust needs a different name
     pub fn getWithoutExtension_AbPath(&mut self, mut abPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>>) -> String {
-        return { let java_arguments = (jcall!(abPath).toString(),); self.getWithoutExtension(java_arguments.0) };
+        return { let java_arguments = (jcall!(abPath).toString(),); self.getWithoutExtension_String(java_arguments.0) };
     }
     
 
@@ -121,7 +123,7 @@ impl AbPathUtilOld {
         }
         let mut endIndex: i32 = (filePath.chars().count() as i32) - AbPathUtilOld_MIN.with(Clone::clone);
         let mut pathWithoutExtension: String = filePath[(0) as usize..(endIndex) as usize].to_string();
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
             jcall!(self.logUtil).putF(format!("{}{}", String::from("FileWithoutExtension: "), pathWithoutExtension), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getWithoutExtension()"));
         }
         return pathWithoutExtension.clone();
@@ -139,7 +141,7 @@ impl AbPathUtilOld {
     
 
     pub fn isValidStart(&mut self, mut path: String) -> bool {
-        if path.chars().nth((0) as usize).unwrap() == { let java_field = jcall!(self.abPathData).SEPARATORCHAR.clone(); java_field } {
+        if path.chars().nth((0) as usize).unwrap() == ({ let java_field = jcall!(self.abPathData).SEPARATORCHAR.clone(); java_field }) {
             return true;
         } else {
             return false;
@@ -151,7 +153,7 @@ impl AbPathUtilOld {
         if jcall!(StringValidationUtil::getInstance()).isEmpty(path.clone()) {
             return false;
         }
-        if path.chars().nth(((path.chars().count() as i32) - 1) as usize).unwrap() == { let java_field = jcall!(self.abPathData).SEPARATORCHAR.clone(); java_field } {
+        if path.chars().nth(((path.chars().count() as i32) - 1) as usize).unwrap() == ({ let java_field = jcall!(self.abPathData).SEPARATORCHAR.clone(); java_field }) {
             return true;
         } else {
             return false;
@@ -161,7 +163,7 @@ impl AbPathUtilOld {
 
     pub fn adjustStart(&mut self, mut path: String) -> String {
         if !self.isValidStart(path.clone()) {
-            path = { let java_value = (format!("{}{}", { let java_field = jcall!(self.abPathData).SEPARATOR.clone(); java_field }, path)).clone(); java_value };
+            path = { let java_value = (format!("{}{}", ({ let java_field = jcall!(self.abPathData).SEPARATOR.clone(); java_field }), path)).clone(); java_value };
         }
         return path.clone();
     }
@@ -169,7 +171,7 @@ impl AbPathUtilOld {
 
     pub fn adjustEnd(&mut self, mut path: String) -> String {
         if !self.isValidEnd(path.clone()) {
-            path = { let java_value = (format!("{}{}", path, { let java_field = jcall!(self.abPathData).SEPARATOR.clone(); java_field })).clone(); java_value };
+            path = { let java_value = (format!("{}{}", path, ({ let java_field = jcall!(self.abPathData).SEPARATOR.clone(); java_field }))).clone(); java_value };
         }
         return path.clone();
     }
@@ -177,10 +179,10 @@ impl AbPathUtilOld {
 
     pub fn adjust(&mut self, mut path: String) -> String {
         if jcall!(StringValidationUtil::getInstance()).isEmpty(path.clone()) {
-            return { let java_field = jcall!(self.abPathData).SEPARATOR.clone(); java_field }.clone();
+            return ({ let java_field = jcall!(self.abPathData).SEPARATOR.clone(); java_field }).clone();
         }
         if path.find(&String::from("\\")).map(|index| index as i32).unwrap_or(-1) >= 0 {
-            path = { let java_value = (path.replace(&('\\').to_string(), &({ let java_field = jcall!(self.abPathData).SEPARATORCHAR.clone(); java_field }).to_string())).clone(); java_value };
+            path = { let java_value = (path.replace(&('\\').to_string(), &(({ let java_field = jcall!(self.abPathData).SEPARATORCHAR.clone(); java_field })).to_string())).clone(); java_value };
         }
         return path.clone();
     }
@@ -188,9 +190,9 @@ impl AbPathUtilOld {
 
     // synchronized
     pub fn getNameFromPath(&mut self, mut categoryPath: String) -> String {
-        let mut endIndex: i32 = categoryPath.rfind(&{ let java_field = jcall!(self.abPathData).SEPARATOR.clone(); java_field }.clone()).map(|index| index as i32).unwrap_or(-1);
+        let mut endIndex: i32 = categoryPath.rfind(&({ let java_field = jcall!(self.abPathData).SEPARATOR.clone(); java_field }).clone()).map(|index| index as i32).unwrap_or(-1);
         if endIndex < 0 {
-            endIndex = { let java_value = (categoryPath.rfind({ let java_field = jcall!(self.filePathData).SEPARATORCHAR.clone(); java_field }.clone()).map(|index| index as i32).unwrap_or(-1)).clone(); java_value };
+            endIndex = { let java_value = (categoryPath.rfind(({ let java_field = jcall!(self.filePathData).SEPARATORCHAR.clone(); java_field }).clone()).map(|index| index as i32).unwrap_or(-1)).clone(); java_value };
         }
         if endIndex < 0 {
             return categoryPath.clone();
@@ -208,9 +210,9 @@ impl AbPathUtilOld {
     // throws Exception
     // synchronized
     pub fn removeNameFromPath(&mut self, mut categoryPath: String) -> Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> {
-        let mut endIndex: i32 = categoryPath.rfind(&{ let java_field = jcall!(self.abPathData).SEPARATOR.clone(); java_field }.clone()).map(|index| index as i32).unwrap_or(-1);
+        let mut endIndex: i32 = categoryPath.rfind(&({ let java_field = jcall!(self.abPathData).SEPARATOR.clone(); java_field }).clone()).map(|index| index as i32).unwrap_or(-1);
         if endIndex < 0 {
-            endIndex = { let java_value = (categoryPath.rfind({ let java_field = jcall!(self.filePathData).SEPARATORCHAR.clone(); java_field }.clone()).map(|index| index as i32).unwrap_or(-1)).clone(); java_value };
+            endIndex = { let java_value = (categoryPath.rfind(({ let java_field = jcall!(self.filePathData).SEPARATORCHAR.clone(); java_field }).clone()).map(|index| index as i32).unwrap_or(-1)).clone(); java_value };
         }
         if endIndex < 0 {
             return AbPath::createAbPath();
@@ -219,7 +221,7 @@ impl AbPathUtilOld {
             return { let java_arguments = (categoryPath[(0) as usize..(endIndex - 1) as usize].to_string(),); self.removeNameFromPath(java_arguments.0) };
         } else {
             let mut categoryName: String = categoryPath[(0) as usize..(endIndex) as usize].to_string();
-            return AbPath::new(categoryName.clone(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+            return AbPath::new(categoryName.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
         }
     }
 }

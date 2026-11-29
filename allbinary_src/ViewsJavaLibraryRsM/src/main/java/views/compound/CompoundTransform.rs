@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package views.compound
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -27,6 +27,8 @@ use crate::org::allbinary::logic::system::security::licensing::ServiceClientInfo
 use crate::org::allbinary::logic::visual::transform::AbTransformer::AbTransformer;
 use crate::org::allbinary::logic::visual::transform::info::TransformInfoInterface::TransformInfoInterface;
 use crate::views::compound::objectConfig::CompoundContextTransformInfoObjectConfig::CompoundContextTransformInfoObjectConfig;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 
 // Borrows the object of a Java reference
@@ -60,8 +62,8 @@ impl CompoundTransform {
         // super(...) is in the struct literal above
         { let java_arguments = ((StoreUriResolver::new(this.getTransformInfoInterface(), (this.getURIResolver()).clone())).clone() /* as URIResolver */,); this.setURIResolver(java_arguments.0) };
         let mut objectConfig: Option<Rc<RefCell<CompoundContextTransformInfoObjectConfig>>> = CompoundContextTransformInfoObjectConfig::new3(this.abeClientInformation.clone(), this.getTransformInfoInterface(), { let java_argument = jcall!(jcall!(this.getTransformInfoInterface()).getObjectConfigInterface()).toXmlDoc(); java_argument });
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
-            { let java_receiver = this.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("\nObjectConfig: \n"), jcall!(objectConfig).toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
+            { let java_receiver = this.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("\nObjectConfig: \n"), jcall!(objectConfig).toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         }
         let mut templateInputStream: Option<Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>> = jcall!(objectConfig).createInputStream();
         this.setInputStream(templateInputStream.clone());

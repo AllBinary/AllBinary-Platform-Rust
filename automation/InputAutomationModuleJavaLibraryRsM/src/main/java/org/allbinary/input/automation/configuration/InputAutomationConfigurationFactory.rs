@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.configuration
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -79,13 +79,13 @@ impl InputAutomationConfigurationFactory {
         let mut INPUT_AUTOMATION_CONFIGURATION: String = String::from("InputAutomationConfiguration");
         let mut file: Option<Rc<RefCell<File>>> = InputAutomationConfiguration::getFile();
         if jcall!(file).isFile() {
-            jcall!(logUtil).putF(String::from("LoadingConfiguration"), crate::java_into_object(INPUT_AUTOMATION_CONFIGURATION.clone()), { let java_field = jcall!(commonStrings).INIT.clone(); java_field }.clone());
+            jcall!(logUtil).putF(String::from("LoadingConfiguration"), crate::java_into_object(INPUT_AUTOMATION_CONFIGURATION.clone()), ({ let java_field = jcall!(commonStrings).INIT.clone(); java_field }).clone());
             let mut jaxbContext: Option<Rc<RefCell<JAXBContext>>> = JAXBContext::newInstance(std::any::type_name::<InputAutomationConfiguration>());
             let mut unmarshaller: Option<Rc<RefCell<Unmarshaller>>> = jcall!(jaxbContext).createUnmarshaller();
             let mut root: Option<Rc<RefCell<JAXBElement<Option<Rc<RefCell<InputAutomationConfiguration>>>>>>> = jcall!(unmarshaller).unmarshal(StreamSource::new(FileInputStream::new(file.clone()).map(|reference| reference as Rc<RefCell<dyn crate::java::io::FileInputStream::FileInputStreamDyn>>)), std::any::type_name::<InputAutomationConfiguration>());
             self.inputAutomationConfiguration = { let java_value = ((jcall!(root).getValue()).clone()).clone(); java_value };
             let mut inputAutomationModuleConfigurationList: Option<Rc<RefCell<dyn List<Option<Rc<RefCell<InputAutomationModuleConfiguration>>>>>>> = jcall!(self.inputAutomationConfiguration).getInputAutomationModuleConfigurationList();
-            jcall!(logUtil).putF(format!("{}{}", format!("{}{}", format!("{}{}", String::from("isInstalled: "), jcall!(self.inputAutomationConfiguration).isInstalled()), String::from(" inputAutomationModuleConfigurationList: ")), inputAutomationModuleConfigurationList), crate::java_into_object(INPUT_AUTOMATION_CONFIGURATION.clone()), { let java_field = jcall!(commonStrings).INIT.clone(); java_field }.clone());
+            jcall!(logUtil).putF(format!("{}{}", format!("{}{}", format!("{}{}", String::from("isInstalled: "), jcall!(self.inputAutomationConfiguration).isInstalled()), String::from(" inputAutomationModuleConfigurationList: ")), inputAutomationModuleConfigurationList), crate::java_into_object(INPUT_AUTOMATION_CONFIGURATION.clone()), ({ let java_field = jcall!(commonStrings).INIT.clone(); java_field }).clone());
             if inputAutomationModuleConfigurationList.is_some() {
                 let mut size: i32 = jcall!(inputAutomationModuleConfigurationList).size();
                 let mut inputAutomationModuleConfiguration: Option<Rc<RefCell<InputAutomationModuleConfiguration>>> = None;
@@ -94,9 +94,9 @@ impl InputAutomationConfigurationFactory {
                     jcall!(inputAutomationModuleConfiguration).init(abeClientInformation.clone());
                 }
             }
-            jcall!(logUtil).putF(String::from("LoadedConfiguration"), crate::java_into_object(INPUT_AUTOMATION_CONFIGURATION.clone()), { let java_field = jcall!(commonStrings).INIT.clone(); java_field }.clone());
+            jcall!(logUtil).putF(String::from("LoadedConfiguration"), crate::java_into_object(INPUT_AUTOMATION_CONFIGURATION.clone()), ({ let java_field = jcall!(commonStrings).INIT.clone(); java_field }).clone());
         } else {
-            jcall!(logUtil).putF(String::from("New Configuration"), crate::java_into_object(INPUT_AUTOMATION_CONFIGURATION.clone()), { let java_field = jcall!(commonStrings).INIT.clone(); java_field }.clone());
+            jcall!(logUtil).putF(String::from("New Configuration"), crate::java_into_object(INPUT_AUTOMATION_CONFIGURATION.clone()), ({ let java_field = jcall!(commonStrings).INIT.clone(); java_field }).clone());
             self.inputAutomationConfiguration = InputAutomationConfiguration::new();
         }
     }

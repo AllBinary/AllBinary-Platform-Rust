@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.identification
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -93,7 +93,7 @@ impl GroupFactory {
         let mut size: i32 = jcall!(self.list).size();
         let mut name: String = String::new();
         while size < ((groups) as i32) {
-            name = { let java_value = ({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone(); java_value }.clone();
+            name = { let java_value = (({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field })).clone(); java_value }.clone();
             if size < (nameArray.len() as i32) {
                 name = { let java_value = (nameArray[(size) as usize]).clone(); java_value }.clone();
             } else {

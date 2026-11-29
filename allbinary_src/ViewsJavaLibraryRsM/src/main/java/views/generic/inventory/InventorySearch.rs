@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package views.generic.inventory
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -36,6 +36,8 @@ use crate::org::allbinary::logic::system::security::licensing::ServiceClientInfo
 use crate::org::allbinary::string::CommonSeps::CommonSeps;
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::views::admin::inventory::listings::InventoryViewSearchInterface::InventoryViewSearchInterface;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::InventorySearchUtil::InventorySearchUtil;
 
@@ -93,9 +95,9 @@ impl InventorySearch {
             let mut storeFront: Option<Rc<RefCell<dyn StoreFrontInterface>>> = jcall!(self.searchRequest).getStoreFront();
             let mut searchParams: Option<Rc<RefCell<SearchParams>>> = jcall!(self.searchRequest).getParams();
             let mut columnValueHashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(searchParams).get();
-            let mut file: String = jcall!(StaticPagesEntity::new()).getFile(jcall!(storeFront).getName(), jcall!(Replace::new2(String::from("-"), { let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone())).all({ let java_object = (jcall!(columnValueHashMap).get(crate::java_into_object({ let java_field = jcall!(self.basicItemData).KEYWORDS.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }));
+            let mut file: String = jcall!(StaticPagesEntity::new()).getFile(jcall!(storeFront).getName(), jcall!(Replace::new2(String::from("-"), ({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone())).all({ let java_object = (jcall!(columnValueHashMap).get(crate::java_into_object(({ let java_field = jcall!(self.basicItemData).KEYWORDS.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }));
             if jcall!(StringValidationUtil::getInstance()).isEmpty(file.clone()) {
-                return Some(None);
+                return Some(String::new());
             } else {
                 let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
                 jcall!(stringBuffer).append(jcall!(storeFront).getCurrentHostName());
@@ -103,9 +105,9 @@ impl InventorySearch {
                 jcall!(stringBuffer).append(jcall!(storeFront).getStaticPath());
                 jcall!(stringBuffer).append(file.clone());
                 jcall!(stringBuffer).append(jcall!(jcall!(self.searchRequest).getParams()).getEndPage());
-                jcall!(stringBuffer).append({ let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }.clone());
-                jcall!(stringBuffer).append({ let java_field = jcall!(InputOutputTypeData::getInstance()).DEFAULT.clone(); java_field }.clone());
-                let mut filePath: String = jcall!(Replace::new2({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone(), String::from("%20"))).all(jcall!(stringBuffer).toString());
+                jcall!(stringBuffer).append(({ let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }).clone());
+                jcall!(stringBuffer).append(({ let java_field = jcall!(InputOutputTypeData::getInstance()).DEFAULT.clone(); java_field }).clone());
+                let mut filePath: String = jcall!(Replace::new2(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone(), String::from("%20"))).all(jcall!(stringBuffer).toString());
                 return Some(filePath.clone());
             }None
         })) {
@@ -113,8 +115,8 @@ impl InventorySearch {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).PRODUCTSEARCHLOGGING.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).FAILURE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("searchSingleStaticPage"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRODUCTSEARCHLOGGING.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).FAILURE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("searchSingleStaticPage"), crate::java_into_object(e.clone()));
             }
             panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("Failed retrieve Single Product Page Static"))));
             None
@@ -133,8 +135,8 @@ impl InventorySearch {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).PRODUCTSEARCHLOGGINGERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).FAILURE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("searchSingleDynamicPage"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRODUCTSEARCHLOGGINGERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).FAILURE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("searchSingleDynamicPage"), crate::java_into_object(e.clone()));
             }
             panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("Failed retrieve Single Product Page Dynamically"))));
             None

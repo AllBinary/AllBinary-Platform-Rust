@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.transform.info.objectConfig
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -25,6 +25,8 @@ use crate::org::allbinary::logic::string::StringValidationUtil::StringValidation
 use crate::org::allbinary::logic::system::security::licensing::AbeClientInformationInterface::AbeClientInformationInterface;
 use crate::org::allbinary::logic::visual::transform::info::TransformInfoInterface::TransformInfoInterface;
 use crate::org::w3c::dom::Document::Document;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::TransformInfoObjectConfigAndManipulatorFactoryBase::TransformInfoObjectConfigAndManipulatorFactoryBase;
 use super::TransformInfoObjectConfigInterface::TransformInfoObjectConfigInterface;
@@ -44,6 +46,11 @@ pub struct TransformInfoObjectConfigAndManipulatorFactory {
 }
 
 pub static TransformInfoObjectConfigAndManipulatorFactory_instance: crate::JavaStatic<Option<Rc<RefCell<TransformInfoObjectConfigAndManipulatorFactory>>>> = crate::JavaStatic::new(|| TransformInfoObjectConfigAndManipulatorFactory::new());
+impl crate::org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactoryInterface::TransformInfoObjectConfigAndManipulatorFactoryInterface for TransformInfoObjectConfigAndManipulatorFactory {
+    fn getInstance3(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut transformInfoInterface: Option<Rc<RefCell<dyn TransformInfoInterface>>>, mut objectConfigFileAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>>) -> Option<Rc<RefCell<dyn TransformInfoObjectConfigInterface>>> { Self::getInstance3(self, abeClientInformation, transformInfoInterface, objectConfigFileAbPath) }
+    fn getInstance(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut transformInfoInterface: Option<Rc<RefCell<dyn TransformInfoInterface>>>) -> Option<Rc<RefCell<dyn TransformInfoObjectConfigInterface>>> { Self::getInstance2(self, abeClientInformation, transformInfoInterface) }
+    fn getInstance3_AbeClientInformationInterface_TransformInfoInterface_Document(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut transformInfoInterface: Option<Rc<RefCell<dyn TransformInfoInterface>>>, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<dyn TransformInfoObjectConfigInterface>>> { Self::getInstance3_AbeClientInformationInterface_TransformInfoInterface_Document(self, abeClientInformation, transformInfoInterface, document) }
+}
 
 impl TransformInfoObjectConfigAndManipulatorFactory {
     
@@ -71,15 +78,15 @@ impl TransformInfoObjectConfigAndManipulatorFactory {
     // Java overloaded method: Rust needs a different name
     pub fn getInstance3(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut transformInfoInterface: Option<Rc<RefCell<dyn TransformInfoInterface>>>, mut objectConfigFileAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>>) -> Option<Rc<RefCell<dyn TransformInfoObjectConfigInterface>>> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut data: String = jcall!(CryptFileReader::new({ let java_field = jcall!(TransformInfoObjectConfigData::TransformInfoObjectConfigData::getInstance()).UNCRYPTED_EXTENSION.clone(); java_field }.clone(), { let java_field = jcall!(TransformInfoObjectConfigData::TransformInfoObjectConfigData::getInstance()).ENCRYPTED_EXTENSION.clone(); java_field }.clone())).get(objectConfigFileAbPath.clone());
+            let mut data: String = jcall!(CryptFileReader::new(({ let java_field = jcall!(TransformInfoObjectConfigData::TransformInfoObjectConfigData::getInstance()).UNCRYPTED_EXTENSION.clone(); java_field }).clone(), ({ let java_field = jcall!(TransformInfoObjectConfigData::TransformInfoObjectConfigData::getInstance()).ENCRYPTED_EXTENSION.clone(); java_field }).clone())).get(objectConfigFileAbPath.clone());
             return Some({ let java_arguments = (abeClientInformation.clone(), transformInfoInterface.clone(), DomDocumentHelper::create1_String(data.clone()),); self.getInstance3_AbeClientInformationInterface_TransformInfoInterface_Document(java_arguments.0, java_arguments.1, java_arguments.2) });
         })) {
             Ok(java_return) => java_return,
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEWERROR.clone(); java_field }.clone()) {
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (String::from("Could Not Load Object Config"), crate::java_into_object(Self::getInstance()), { let java_field = jcall!(self.commonStrings).GET_INSTANCE.clone(); java_field }.clone(), crate::java_into_object(e.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEWERROR.clone(); java_field }).clone())) {
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (String::from("Could Not Load Object Config"), crate::java_into_object(Self::getInstance()), ({ let java_field = jcall!(self.commonStrings).GET_INSTANCE.clone(); java_field }).clone(), crate::java_into_object(e.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
             }
             panic!("{:?}", e);
             None
@@ -94,9 +101,9 @@ impl TransformInfoObjectConfigAndManipulatorFactory {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut stringValidationUtil: Option<Rc<RefCell<StringValidationUtil>>> = StringValidationUtil::getInstance();
             if transformInfoInterface.is_some() && !jcall!(stringValidationUtil).isEmpty(jcall!(transformInfoInterface).getStoreName()) {
-                return Some((GenericStoreTransformInfoObjectConfig::new2(abeClientInformation.clone(), transformInfoInterface.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::info::objectConfig::GenericStoreTransformInfoObjectConfig::GenericStoreTransformInfoObjectConfigDyn>>)).clone() /* as TransformInfoObjectConfigInterface */);
+                return Some((GenericStoreTransformInfoObjectConfig::new2(abeClientInformation.clone(), transformInfoInterface.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::info::objectConfig::GenericStoreTransformInfoObjectConfig::GenericStoreTransformInfoObjectConfigDyn>>)).clone().map(|_java_reference| -> Rc<RefCell<dyn TransformInfoObjectConfigInterface>> { panic!("ClassCastException: the Rust trait of GenericStoreTransformInfoObjectConfig does not have TransformInfoObjectConfigInterface as a base trait") }));
             } else {
-                return Some((TransformInfoObjectConfig::new1(transformInfoInterface.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfig::TransformInfoObjectConfigDyn>>)).clone() /* as TransformInfoObjectConfigInterface */);
+                return Some((TransformInfoObjectConfig::new1(transformInfoInterface.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfig::TransformInfoObjectConfigDyn>>)).clone().map(|_java_reference| -> Rc<RefCell<dyn TransformInfoObjectConfigInterface>> { panic!("ClassCastException: the Rust trait of TransformInfoObjectConfig does not have TransformInfoObjectConfigInterface as a base trait") }));
             }None
         })) {
             Ok(java_return) => java_return,
@@ -107,8 +114,8 @@ impl TransformInfoObjectConfigAndManipulatorFactory {
             if transformInfoInterface.is_some() {
                 error = { let java_value = (format!("{}{}", error, jcall!(transformInfoInterface).getName())).clone(); java_value };
             }
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).TAGHELPERFACTORYERROR.clone(); java_field }.clone()) {
-                { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_field = jcall!(self.base.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(Self::getInstance()), { let java_field = jcall!(self.base.commonStrings).GET_INSTANCE.clone(); java_field }.clone(), crate::java_into_object(e.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).TAGHELPERFACTORYERROR.clone(); java_field }).clone())) {
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (({ let java_field = jcall!(self.base.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(Self::getInstance()), ({ let java_field = jcall!(self.base.commonStrings).GET_INSTANCE.clone(); java_field }).clone(), crate::java_into_object(e.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
             }
             panic!("{:?}", e);
             None
@@ -123,9 +130,9 @@ impl TransformInfoObjectConfigAndManipulatorFactory {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut stringValidationUtil: Option<Rc<RefCell<StringValidationUtil>>> = StringValidationUtil::getInstance();
             if transformInfoInterface.is_some() && !jcall!(stringValidationUtil).isEmpty(jcall!(transformInfoInterface).getStoreName()) {
-                return Some((GenericStoreTransformInfoObjectConfig::new3(abeClientInformation.clone(), transformInfoInterface.clone(), document.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::info::objectConfig::GenericStoreTransformInfoObjectConfig::GenericStoreTransformInfoObjectConfigDyn>>)).clone() /* as TransformInfoObjectConfigInterface */);
+                return Some((GenericStoreTransformInfoObjectConfig::new3(abeClientInformation.clone(), transformInfoInterface.clone(), document.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::info::objectConfig::GenericStoreTransformInfoObjectConfig::GenericStoreTransformInfoObjectConfigDyn>>)).clone().map(|_java_reference| -> Rc<RefCell<dyn TransformInfoObjectConfigInterface>> { panic!("ClassCastException: the Rust trait of GenericStoreTransformInfoObjectConfig does not have TransformInfoObjectConfigInterface as a base trait") }));
             } else {
-                return Some((TransformInfoObjectConfig::new2(transformInfoInterface.clone(), document.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfig::TransformInfoObjectConfigDyn>>)).clone() /* as TransformInfoObjectConfigInterface */);
+                return Some((TransformInfoObjectConfig::new2(transformInfoInterface.clone(), document.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfig::TransformInfoObjectConfigDyn>>)).clone().map(|_java_reference| -> Rc<RefCell<dyn TransformInfoObjectConfigInterface>> { panic!("ClassCastException: the Rust trait of TransformInfoObjectConfig does not have TransformInfoObjectConfigInterface as a base trait") }));
             }None
         })) {
             Ok(java_return) => java_return,
@@ -136,8 +143,8 @@ impl TransformInfoObjectConfigAndManipulatorFactory {
             if transformInfoInterface.is_some() {
                 error = { let java_value = (format!("{}{}", error, jcall!(transformInfoInterface).getName())).clone(); java_value };
             }
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).TAGHELPERFACTORYERROR.clone(); java_field }.clone()) {
-                { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_field = jcall!(self.base.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(Self::getInstance()), String::from("getInstance(document)"), crate::java_into_object(e.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).TAGHELPERFACTORYERROR.clone(); java_field }).clone())) {
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (({ let java_field = jcall!(self.base.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(Self::getInstance()), String::from("getInstance(document)"), crate::java_into_object(e.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
             }
             panic!("{:?}", e);
             None

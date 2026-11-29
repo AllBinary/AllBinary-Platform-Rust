@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.media.graphics.geography.map
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -91,7 +91,7 @@ impl GeographicMapCellHistory {
         this.animation = TextAnimation::new(this.MISSED_INFO.clone(), AnimationBehavior::getInstance()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
         this.halfWidth = 0;
         this.fontHeight = 0;
-        this.RED = jcall!({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field }).intValue();
+        this.RED = jcall!(({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field })).intValue();
         this.list = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         this.visitedList = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         this.init();
@@ -142,7 +142,7 @@ impl GeographicMapCellHistory {
     pub fn track(&mut self, mut geographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>) {
         if !jcall!(self.list).contains(crate::java_into_object(geographicMapCellPosition.clone())) {
             jcall!(self.list).add(crate::java_into_object(geographicMapCellPosition.clone()));
-            jcall!(self.visitedList).add(crate::java_into_object({ let java_field = jcall!(self.booleanFactory).FALSE.clone(); java_field }.clone()));
+            jcall!(self.visitedList).add(crate::java_into_object(({ let java_field = jcall!(self.booleanFactory).FALSE.clone(); java_field }).clone()));
         }
     }
     
@@ -174,7 +174,7 @@ impl GeographicMapCellHistory {
         let mut value: Option<bool> = None;
         for index in (0..size) {
             value = { let java_value = ({ let java_object = (jcall!(self.visitedList).get(index.clone())).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<bool>().copied().or_else(|| object.downcast_ref::<Option<bool>>().copied().flatten()).expect("ClassCastException") }) }).clone(); java_value };
-            if value == { let java_field = jcall!(self.booleanFactory).FALSE.clone(); java_field } {
+            if value == ({ let java_field = jcall!(self.booleanFactory).FALSE.clone(); java_field }) {
                 return { let java_object = (jcall!(localList).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>>().expect("ClassCastException").clone()) };
             }
         }
@@ -188,7 +188,7 @@ impl GeographicMapCellHistory {
         let mut value: Option<bool> = None;
         for index in (0..size) {
             value = { let java_value = ({ let java_object = (jcall!(self.visitedList).get(index.clone())).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<bool>().copied().or_else(|| object.downcast_ref::<Option<bool>>().copied().flatten()).expect("ClassCastException") }) }).clone(); java_value };
-            if value == { let java_field = jcall!(self.booleanFactory).FALSE.clone(); java_field } {
+            if value == ({ let java_field = jcall!(self.booleanFactory).FALSE.clone(); java_field }) {
                 return index.clone();
             }
         }
@@ -215,7 +215,7 @@ impl GeographicMapCellHistory {
         let mut index: i32 = jcall!(self.list).indexOf(crate::java_into_object(geographicMapCellPosition.clone()));
         if index != -1 {
             let mut value: Option<bool> = { let java_object = (jcall!(self.visitedList).get(index.clone())).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<bool>().copied().or_else(|| object.downcast_ref::<Option<bool>>().copied().flatten()).expect("ClassCastException") }) };
-            if value == { let java_field = jcall!(self.booleanFactory).TRUE.clone(); java_field } {
+            if value == ({ let java_field = jcall!(self.booleanFactory).TRUE.clone(); java_field }) {
                 return true;
             }
         } else {
@@ -229,7 +229,7 @@ impl GeographicMapCellHistory {
         let mut value: Option<bool> = None;
         if index != -1 {
             value = { let java_value = ({ let java_object = (jcall!(self.visitedList).get(index.clone())).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<bool>().copied().or_else(|| object.downcast_ref::<Option<bool>>().copied().flatten()).expect("ClassCastException") }) }).clone(); java_value };
-            let mut TRUE: Option<bool> = { let java_field = jcall!(self.booleanFactory).TRUE.clone(); java_field }.clone();
+            let mut TRUE: Option<bool> = ({ let java_field = jcall!(self.booleanFactory).TRUE.clone(); java_field }).clone();
             if value != TRUE {
                 jcall!(self.visitedList).set(index.clone(), crate::java_into_object((TRUE.clone()).expect("NullPointerException")));
                 self.totalVisited += 1;
@@ -277,7 +277,7 @@ impl GeographicMapCellHistory {
     // throws Exception
     pub fn reset(&mut self) {
         let mut localVisitedList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = self.visitedList.clone();
-        let mut localFalseBoolean: Option<bool> = { let java_field = jcall!(self.booleanFactory).FALSE.clone(); java_field }.clone();
+        let mut localFalseBoolean: Option<bool> = ({ let java_field = jcall!(self.booleanFactory).FALSE.clone(); java_field }).clone();
         let mut size: i32 = jcall!(localVisitedList).size();
         for index in (0..=size - 1).rev() {
             jcall!(localVisitedList).set(index.clone(), crate::java_into_object((localFalseBoolean.clone()).expect("NullPointerException")));
@@ -321,7 +321,7 @@ impl GeographicMapCellHistory {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(self.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("paintNotVisited"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("paintNotVisited"), crate::java_into_object(e.clone()));
             }
         }
     }

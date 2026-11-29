@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.string.regex.replace
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -26,6 +26,7 @@ use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::allbinary::logic::string::StringMaker::StringMaker;
 use crate::org::allbinary::logic::string::StringUtil::StringUtil;
 use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
 use crate::java::lang::Exception::*;
 
 // Borrows the object of a Java reference
@@ -145,7 +146,7 @@ impl Replace {
             let mut nextSecondKey: String = String::new();
             let mut begin2: i32 = 0;
             while index < (replace.chars().count() as i32) {
-                let mut begin: i32 = { let java_from = (index).max(0) as usize; replace.get(java_from..).and_then(|java_rest| java_rest.find(keys[(0) as usize])).map(|index| (index + java_from) as i32).unwrap_or(-1) };
+                let mut begin: i32 = { let java_from = (index).max(0) as usize; replace.get(java_from..).and_then(|java_rest| java_rest.find(&keys[(0) as usize])).map(|index| (index + java_from) as i32).unwrap_or(-1) };
                 if begin != -1 {
                     foundTotal += 1;
                     if foundTotal % 100_i64 == 0_i64 {
@@ -182,7 +183,7 @@ impl Replace {
             }
         }
         if totalNumberOfReplaces > 0 {
-            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).REPLACE.clone(); java_field }.clone())) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).REPLACE.clone(); java_field }).clone())) {
                 jcall!(self.logUtil).putF(format!("{}{}", String::from("Total Number Of Replaces: "), totalNumberOfReplaces), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.ALL.clone());
             }
         }
@@ -219,7 +220,7 @@ impl Replace {
                 }
             }
         }
-        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).REPLACE.clone(); java_field }.clone())) {
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).REPLACE.clone(); java_field }).clone())) {
             jcall!(self.logUtil).putF(format!("{}{}", String::from("Total Number Of Replaces: "), totalNumberOfReplaces), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.ALL.clone());
         }
         return replace.clone();
@@ -237,7 +238,7 @@ impl Replace {
             println!("{}", format!("{}{}", String::from("Old String: "), testString));
             testString = { let java_value = (jcall!(replace).all(testString.clone())).clone(); java_value };
             println!("{}", format!("{}{}", String::from("New String: "), testString));
-            let mut replaceCat: Option<Rc<RefCell<Replace>>> = Replace::new2(String::from("abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz"), { let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone());
+            let mut replaceCat: Option<Rc<RefCell<Replace>>> = Replace::new2(String::from("abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz"), ({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone());
             testString = { let java_value = (jcall!(replaceCat).all(testString.clone())).clone(); java_value };
             println!("{}", format!("{}{}", String::from("New String: "), testString));
         })) {

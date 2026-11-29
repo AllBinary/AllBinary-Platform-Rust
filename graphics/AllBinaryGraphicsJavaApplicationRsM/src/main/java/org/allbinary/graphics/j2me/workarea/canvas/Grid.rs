@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.j2me.workarea.canvas
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -74,9 +74,9 @@ impl Grid {
         this.isGridPossible = false;
         this.zoom = 3;
         this.isChanged = true;
-        this.grid = { let java_value = ({ let java_field = jcall!(grid).grid.clone(); java_field }).clone(); java_value }.clone();
-        { let java_arguments = ({ let java_field = jcall!(grid).isGridOn.clone(); java_field }.clone(),); this.showGrid(java_arguments.0) };
-        this.isGridPossible = { let java_value = ({ let java_field = jcall!(grid).isGridPossible.clone(); java_field }).clone(); java_value }.clone();
+        this.grid = { let java_value = (({ let java_field = jcall!(grid).grid.clone(); java_field })).clone(); java_value }.clone();
+        { let java_arguments = (({ let java_field = jcall!(grid).isGridOn.clone(); java_field }).clone(),); this.showGrid(java_arguments.0) };
+        this.isGridPossible = { let java_value = (({ let java_field = jcall!(grid).isGridPossible.clone(); java_field })).clone(); java_value }.clone();
         { let java_arguments = (jcall!(grid).getZoom(),); this.setZoom(java_arguments.0) };
         this
     }

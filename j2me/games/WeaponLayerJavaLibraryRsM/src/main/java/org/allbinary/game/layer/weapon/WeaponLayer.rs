@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.weapon
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -64,7 +64,12 @@ pub struct WeaponLayer {
     pub collidableWeaponBehavior: Option<Rc<RefCell<CollidableWeaponBehavior>>>,
 }
 
-// impl TickableInterface for WeaponLayer with the methods of the trait
+impl TickableInterface for WeaponLayer {
+    fn processTick(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) { Self::processTick(self, allBinaryLayerManager) }
+}
+impl crate::org::allbinary::layer::NamedInterface::NamedInterface for WeaponLayer {
+    fn getName(&mut self) -> String { crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::getName(crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::as_AllBinaryLayer_mut(self)) }
+}
 impl crate::org::allbinary::game::combat::damage::DamageableInterface::DamageableInterface for WeaponLayer {
     fn damage(&mut self, mut damage: i32, mut damageType: i32) { Self::damage(self, damage, damageType) }
     fn getDamage(&mut self, mut damageType: i32) -> i32 { Self::getDamage(self, damageType) }
@@ -103,9 +108,6 @@ impl crate::org::allbinary::layer::LayerInterface::LayerInterface for WeaponLaye
     fn implmentsArtificialIntelligenceCompositeInterface(&mut self) -> bool { crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::implmentsArtificialIntelligenceCompositeInterface(crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::as_AllBinaryLayer_mut(self)) }
     fn getType(&mut self) -> i32 { Self::getType(self) }
 }
-impl crate::org::allbinary::layer::NamedInterface::NamedInterface for WeaponLayer {
-    fn getName(&mut self) -> String { crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::getName(crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::as_AllBinaryLayer_mut(self)) }
-}
 impl crate::org::allbinary::layer::PositionInterface::PositionInterface for WeaponLayer {
     fn setPosition(&mut self, p1: i32, p2: i32, p3: i32) { crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::setPosition(crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::as_AllBinaryLayer_mut(self), p1, p2, p3) }
 }
@@ -131,7 +133,7 @@ impl WeaponLayer {
 
     pub fn new_struct(mut name: String, mut remoteInfo: Option<Rc<RefCell<RemoteInfo>>>, mut multiPlayerType: i32, mut movement: Option<Rc<RefCell<dyn crate::org::allbinary::physics::movement::Movement::MovementDyn>>>, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut destroyedAnimationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>>) -> Self {
         let mut this = Self {
-            base: MultiPlayerGameLayer::new_struct(remoteInfo.clone(), { let java_field = jcall!(BasicGroupFactory::getInstance()).NONE_ARRAY.clone(); java_field }.clone(), name.clone(), rectangle.clone(), viewPosition.clone()),
+            base: MultiPlayerGameLayer::new_struct(remoteInfo.clone(), ({ let java_field = jcall!(BasicGroupFactory::getInstance()).NONE_ARRAY.clone(); java_field }).clone(), name.clone(), rectangle.clone(), viewPosition.clone()),
             animationInterface: None,
             initAnimationInterface: None,
             destroyedAnimationInterface: None,
@@ -199,8 +201,8 @@ impl WeaponLayer {
 
     pub fn setGroupInterfaces(&mut self) {
         let mut basicGroupFactory: Option<Rc<RefCell<BasicGroupFactory>>> = BasicGroupFactory::getInstance();
-        if match (&jcall!(self.sourceLayerInterface).getGroupInterface()[(0) as usize], &{ let java_field = jcall!(basicGroupFactory).ENEMY.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            { let java_arguments = ({ let java_field = jcall!(basicGroupFactory).ENEMY_ARRAY.clone(); java_field }.clone(),); self.setGroupInterface(java_arguments.0) };
+        if match (&jcall!(self.sourceLayerInterface).getGroupInterface()[(0) as usize], &({ let java_field = jcall!(basicGroupFactory).ENEMY.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            { let java_arguments = (({ let java_field = jcall!(basicGroupFactory).ENEMY_ARRAY.clone(); java_field }).clone(),); self.setGroupInterface(java_arguments.0) };
         } else {
             { let java_arguments = (jcall!(self.sourceLayerInterface).getGroupInterface(),); self.setGroupInterface(java_arguments.0) };
         }
@@ -211,7 +213,7 @@ impl WeaponLayer {
     pub fn processTick(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) {
         if self.isExhausted() && !self.isDestroyed() {
             if self.isReadyForExplosion() {
-                let mut indexedAnimationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>> { panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation") })();
+                let mut indexedAnimationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>> = panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation");
                 let mut currentFrame: i32 = jcall!(indexedAnimationInterface).getFrame();
                 if currentFrame < jcall!(indexedAnimationInterface).getAnimationSize() - 1 {
                     jcall!(indexedAnimationInterface).nextFrame();
@@ -319,13 +321,13 @@ impl WeaponLayer {
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
         let mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>> = self.getViewPosition();
-        { let java_receiver = self.animationInterface.clone(); let java_arguments = (graphics.clone(), { let java_value = jcall!(viewPosition).getX(); java_value } - self.getHalfWidth(), { let java_value = jcall!(viewPosition).getY(); java_value } - self.getHalfHeight(),); jcall!(java_receiver).paintXY(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.animationInterface.clone(); let java_arguments = (graphics.clone(), ({ let java_value = jcall!(viewPosition).getX(); java_value }) - self.getHalfWidth(), ({ let java_value = jcall!(viewPosition).getY(); java_value }) - self.getHalfHeight(),); jcall!(java_receiver).paintXY(java_arguments.0, java_arguments.1, java_arguments.2); };
     }
     
 
     pub fn paintThreed(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
         let mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>> = self.getViewPosition();
-        { let java_receiver = self.animationInterface.clone(); let java_arguments = (graphics.clone(), { let java_value = jcall!(viewPosition).getX(); java_value } - self.getHalfWidth(), { let java_value = jcall!(viewPosition).getY(); java_value } - self.getHalfHeight(), { let java_value = jcall!(viewPosition).getZ(); java_value } - self.getHalfDepth(),); jcall!(java_receiver).paintThreedXYZ(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+        { let java_receiver = self.animationInterface.clone(); let java_arguments = (graphics.clone(), ({ let java_value = jcall!(viewPosition).getX(); java_value }) - self.getHalfWidth(), ({ let java_value = jcall!(viewPosition).getY(); java_value }) - self.getHalfHeight(), ({ let java_value = jcall!(viewPosition).getZ(); java_value }) - self.getHalfDepth(),); jcall!(java_receiver).paintThreedXYZ(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
     }
     
 

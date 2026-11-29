@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.motion.gesture.observer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -55,8 +55,8 @@ impl MotionEventCircularPool {
             MIN: 0,
             eventPool: None,
         };
-        this.MIN = jcall!({ let java_field = jcall!(TouchMotionGestureFactory::getInstance()).LAST_MOTION.clone(); java_field }).getId();
-        this.eventPool = AllBinaryEventCircularPool::new(({ let java_field = jcall!(InputFactory::getInstance()).MAX.clone(); java_field } - 1) - this.MIN);
+        this.MIN = jcall!(({ let java_field = jcall!(TouchMotionGestureFactory::getInstance()).LAST_MOTION.clone(); java_field })).getId();
+        this.eventPool = AllBinaryEventCircularPool::new((({ let java_field = jcall!(InputFactory::getInstance()).MAX.clone(); java_field }) - 1) - this.MIN);
         jcall!(this.eventPool).initAllBinaryEventCircularPool(MotionEventFactory::new(crate::java_into_object(this.eventPool.clone()), id.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObjectFactoryInterface::AllBinaryEventObjectFactoryInterface>>));
         this
     }

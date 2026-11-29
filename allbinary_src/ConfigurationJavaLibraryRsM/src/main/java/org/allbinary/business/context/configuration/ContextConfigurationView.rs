@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.context.configuration
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -88,8 +88,8 @@ impl ContextConfigurationView {
 
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
-        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement({ let java_field = jcall!(ContextConfigurationData::ContextConfigurationData::getInstance()).NAME.clone(); java_field }.clone());
-        let mut emailServerConfigurationView: Option<Rc<RefCell<EmailServerConfigurationView>>> = EmailServerConfigurationView::new1({ let java_argument = jcall!(self.getContextConfigurationInterface()).getEmailServerConfigurationInterface(); java_argument });
+        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(({ let java_field = jcall!(ContextConfigurationData::ContextConfigurationData::getInstance()).NAME.clone(); java_field }).clone());
+        let mut emailServerConfigurationView: Option<Rc<RefCell<EmailServerConfigurationView>>> = EmailServerConfigurationView::new1_EmailServerConfigurationInterface({ let java_argument = jcall!(self.getContextConfigurationInterface()).getEmailServerConfigurationInterface(); java_argument });
         jcall!(node).appendChild(jcall!(emailServerConfigurationView).toXmlNode(document.clone()));
         return node.clone();
     }

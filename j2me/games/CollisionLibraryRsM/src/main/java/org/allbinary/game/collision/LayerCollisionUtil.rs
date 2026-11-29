@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.collision
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -56,7 +56,7 @@ impl LayerCollisionUtil {
         };
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
         let mut gameFeatureFactory: Option<Rc<RefCell<GameFeatureFactory>>> = GameFeatureFactory::getInstance();
-        if jcall!(OpenGLFeatureUtil::getInstance()).isAnyThreed() && !jcall!(features).isFeature({ let java_field = jcall!(gameFeatureFactory).COLLISIONS_FORCED_TWO_DIMENSIONAL.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+        if jcall!(OpenGLFeatureUtil::getInstance()).isAnyThreed() && !jcall!(features).isFeature(({ let java_field = jcall!(gameFeatureFactory).COLLISIONS_FORCED_TWO_DIMENSIONAL.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
             this.collisionProcessor = CollisionThreedProcessor::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::collision::CollisionProcessor::CollisionProcessorDyn>>);
         } else {
             this.collisionProcessor = Collision2DProcessor::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::collision::CollisionProcessor::CollisionProcessorDyn>>);

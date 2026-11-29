@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.animation
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -43,6 +43,12 @@ impl ShapeTypeFactory {
     pub fn toString(&mut self) -> String {
         String::from(std::any::type_name::<Self>())
     }
+    
+
+    pub fn getInstance() -> Option<Rc<RefCell<ShapeTypeFactory>>> {
+        return ShapeTypeFactory_instance.with(Clone::clone).clone();
+    }
+    
 
     pub fn new_struct() -> Self {
         let mut this = Self {
@@ -66,11 +72,6 @@ impl ShapeTypeFactory {
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
         Some(Rc::new(RefCell::new(Self::new_struct())))
-    }
-    
-
-    pub fn getInstance() -> Option<Rc<RefCell<ShapeTypeFactory>>> {
-        return ShapeTypeFactory_instance.with(Clone::clone).clone();
     }
 }
 

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.configuration
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -71,8 +71,8 @@ impl crate::javax::microedition::lcdui::Item::ItemDyn for GameConfigurationGauge
     fn getHeight(&mut self) -> i32 { crate::javax::microedition::lcdui::Gauge::Gauge::getHeight(crate::javax::microedition::lcdui::Gauge::GaugeDyn::as_Gauge_mut(self)) }
     fn isFocusable(&mut self) -> bool { crate::javax::microedition::lcdui::Gauge::Gauge::isFocusable(crate::javax::microedition::lcdui::Gauge::GaugeDyn::as_Gauge_mut(self)) }
     fn keyPressed(&mut self, p1: i32) { crate::javax::microedition::lcdui::Gauge::Gauge::keyPressed(crate::javax::microedition::lcdui::Gauge::GaugeDyn::as_Gauge_mut(self), p1) }
-    fn paintItem(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) -> i32 { crate::javax::microedition::lcdui::Gauge::Gauge::paintItem(crate::javax::microedition::lcdui::Gauge::GaugeDyn::as_Gauge_mut(self), p1) }
-    fn traverseItem(&mut self, p1: i32, p2: i32, p3: i32, p4: bool) -> i32 { crate::javax::microedition::lcdui::Gauge::Gauge::traverseItem(crate::javax::microedition::lcdui::Gauge::GaugeDyn::as_Gauge_mut(self), p1, p2, p3, p4) }
+    fn paint(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) -> i32 { crate::javax::microedition::lcdui::Gauge::Gauge::paint(crate::javax::microedition::lcdui::Gauge::GaugeDyn::as_Gauge_mut(self), p1) }
+    fn traverse(&mut self, p1: i32, p2: i32, p3: i32, p4: bool) -> i32 { crate::javax::microedition::lcdui::Gauge::Gauge::traverse(crate::javax::microedition::lcdui::Gauge::GaugeDyn::as_Gauge_mut(self), p1, p2, p3, p4) }
 }
 
 

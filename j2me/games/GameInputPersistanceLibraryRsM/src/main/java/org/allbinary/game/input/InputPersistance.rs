@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.input
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -100,7 +100,7 @@ impl InputPersistance {
             while jcall!(recordEnum).hasNextElement() {
                 let mut id: i32 = jcall!(recordEnum).nextRecordId();
                 jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).append({ let java_field = jcall!(self.persistanceStrings).LOADING_ID.clone(); java_field }.clone()).appendint(id.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.persistanceStrings).LOAD_ALL.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).append(({ let java_field = jcall!(self.persistanceStrings).LOADING_ID.clone(); java_field }).clone()).appendint(id.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.persistanceStrings).LOAD_ALL.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 recordAsBytes = { let java_value = (jcall!(self.tsUtil).getRecord(crate::java_into_object(recordStore.clone()), id.clone())).clone(); java_value };
                 if !recordAsBytes.is_empty() {
                     byteArrayInputStream = crate::java::io::InputStream::InputStream::new1(recordAsBytes.clone()).map(|reference| reference as Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>);
@@ -116,22 +116,22 @@ impl InputPersistance {
                         inputId = ((value) as i64);
                         gameActionInput = { let java_value = (jcall!(gameKeyFactory).getGameKey(((gameActionInputId) as i32))).clone(); java_value }.map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>);
                         input = { let java_value = (jcall!(inputFactory).getInstanceById(((inputId) as i32))).clone(); java_value };
-                        if match (&input, &{ let java_field = jcall!(inputFactory).NO_INPUT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || gameActionInput.is_none() {
+                        if match (&input, &({ let java_field = jcall!(inputFactory).NO_INPUT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || gameActionInput.is_none() {
                             jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
-                            if match (&input, &{ let java_field = jcall!(inputFactory).NO_INPUT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                                jcall!(stringBuffer).append({ let java_field = jcall!(self.persistanceStrings).ERROR_LOADING_ID.clone(); java_field }.clone());
+                            if match (&input, &({ let java_field = jcall!(inputFactory).NO_INPUT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+                                jcall!(stringBuffer).append(({ let java_field = jcall!(self.persistanceStrings).ERROR_LOADING_ID.clone(); java_field }).clone());
                                 jcall!(stringBuffer).appendlong(inputId.clone());
-                                jcall!(stringBuffer).append({ let java_field = jcall!(self.persistanceStrings).GAME_ACTION_INPUT.clone(); java_field }.clone());
+                                jcall!(stringBuffer).append(({ let java_field = jcall!(self.persistanceStrings).GAME_ACTION_INPUT.clone(); java_field }).clone());
                                 jcall!(stringBuffer).appendlong(gameActionInputId.clone());
-                                PreLogUtil::put(jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.persistanceStrings).LOAD_ALL.clone(); java_field }.clone());
+                                PreLogUtil::put(jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.persistanceStrings).LOAD_ALL.clone(); java_field }).clone());
                             }
                             if gameActionInput.is_none() {
                                 jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
-                                jcall!(stringBuffer).append({ let java_field = jcall!(self.persistanceStrings).ERROR_LOADING.clone(); java_field }.clone());
+                                jcall!(stringBuffer).append(({ let java_field = jcall!(self.persistanceStrings).ERROR_LOADING.clone(); java_field }).clone());
                                 jcall!(stringBuffer).appendlong(gameActionInputId.clone());
-                                jcall!(stringBuffer).append({ let java_field = jcall!(self.persistanceStrings).ID.clone(); java_field }.clone());
+                                jcall!(stringBuffer).append(({ let java_field = jcall!(self.persistanceStrings).ID.clone(); java_field }).clone());
                                 jcall!(stringBuffer).appendlong(inputId.clone());
-                                PreLogUtil::put(jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.persistanceStrings).LOAD_ALL.clone(); java_field }.clone());
+                                PreLogUtil::put(jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.persistanceStrings).LOAD_ALL.clone(); java_field }).clone());
                             }
                         } else {
                         }
@@ -152,7 +152,7 @@ impl InputPersistance {
         }
         { // finally
             if recordStore.is_some() {
-                PreLogUtil::put({ let java_field = jcall!(self.persistanceStrings).CLOSING_RECORDSTORE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.persistanceStrings).LOAD_ALL.clone(); java_field }.clone());
+                PreLogUtil::put(({ let java_field = jcall!(self.persistanceStrings).CLOSING_RECORDSTORE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.persistanceStrings).LOAD_ALL.clone(); java_field }).clone());
                 jcall!(recordStore).closeRecordStore();
             }
         }
@@ -164,7 +164,7 @@ impl InputPersistance {
         let mut recordStore: Option<Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>> = unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordStore::NullRecordStore_NULL_RECORD_STORE.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>);
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-            PreLogUtil::put(jcall!(stringBuffer).append({ let java_field = jcall!(self.persistanceStrings).SAVING.clone(); java_field }.clone()).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(hashtable.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).SAVE.clone(); java_field }.clone());
+            PreLogUtil::put(jcall!(stringBuffer).append(({ let java_field = jcall!(self.persistanceStrings).SAVING.clone(); java_field }).clone()).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(hashtable.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).SAVE.clone(); java_field }).clone());
             recordStore = { let java_value = (RecordStore::openRecordStore(self.getRecordId(abeClientInformation.clone()), true)).clone(); java_value };
             let mut byteArrayOutputStream: Option<Rc<RefCell<crate::java::io::OutputStream::OutputStream>>> = crate::java::io::OutputStream::OutputStream::new();
             let mut outputStream: Option<Rc<RefCell<DataOutputStream>>> = DataOutputStream::new(byteArrayOutputStream.clone());
@@ -182,7 +182,7 @@ impl InputPersistance {
                 for index2 in (0..{ let java_bound = jcall!(list).size(); java_bound }) {
                     let mut gameActionInputIdAsString: String = (jcall!(smallIntegerSingletonFactory).getAt(jcall!(gameActionInput).getId())).expect("NullPointerException").to_string();
                     jcall!(outputStream).writeUTF(gameActionInputIdAsString.clone());
-                    jcall!(outputStream).writeUTF({ let java_field = jcall!(commonSeps).EQUALS.clone(); java_field }.clone());
+                    jcall!(outputStream).writeUTF(({ let java_field = jcall!(commonSeps).EQUALS.clone(); java_field }).clone());
                     input = { let java_value = ({ let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index2) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
                     let mut inputIdAsString: String = (jcall!(smallIntegerSingletonFactory).getAt(jcall!(input).getId())).expect("NullPointerException").to_string();
                     jcall!(outputStream).writeUTF(inputIdAsString.clone());
@@ -200,7 +200,7 @@ impl InputPersistance {
         }
         { // finally
             if recordStore.is_some() {
-                PreLogUtil::put({ let java_field = jcall!(self.persistanceStrings).CLOSING_RECORDSTORE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).SAVE.clone(); java_field }.clone());
+                PreLogUtil::put(({ let java_field = jcall!(self.persistanceStrings).CLOSING_RECORDSTORE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).SAVE.clone(); java_field }).clone());
                 jcall!(recordStore).closeRecordStore();
             }
         }

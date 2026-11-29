@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.paint.help
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -92,19 +92,19 @@ impl InputMappingHelpPaintable {
         this.commonSeps = CommonSeps::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.basicColorFactory = BasicColorFactory::getInstance();
-        this.NONE = { let java_field = jcall!(GameKeyFactory::getInstance()).NONE.clone(); java_field }.clone();
-        this.EMPTY_STRING = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        this.NONE = ({ let java_field = jcall!(GameKeyFactory::getInstance()).NONE.clone(); java_field }).clone();
+        this.EMPTY_STRING = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         this.keyMappingArray = vec![None; (0) as usize];
-        this.actionBasicColor = { let java_field = jcall!(BasicColorUtil::getInstance()).ZERO_ARRAY.clone(); java_field }.clone();
+        this.actionBasicColor = ({ let java_field = jcall!(BasicColorUtil::getInstance()).ZERO_ARRAY.clone(); java_field }).clone();
         this.inputBasicColorArray = vec![vec![None; (0) as usize]; (0) as usize];
         this.updateMyFontProperties = UpdateMyFontProperties::new();
         // super(...) is in the struct literal above
         this.gameInputMappingArray = gameInputMappingArray.clone();
         { let java_arguments = (this.NONE.clone(), this.NONE.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>),); this.update(java_arguments.0, java_arguments.1) };
-        if match (&backgroundBasicColor, &{ let java_field = jcall!(this.basicColorFactory).WHITE.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || match (&basicColor, &{ let java_field = jcall!(this.basicColorFactory).WHITE.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            this.selectedBasicColor = { let java_value = ({ let java_field = jcall!(this.basicColorFactory).RED.clone(); java_field }).clone(); java_value }.clone();
+        if match (&backgroundBasicColor, &({ let java_field = jcall!(this.basicColorFactory).WHITE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || match (&basicColor, &({ let java_field = jcall!(this.basicColorFactory).WHITE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            this.selectedBasicColor = { let java_value = (({ let java_field = jcall!(this.basicColorFactory).RED.clone(); java_field })).clone(); java_value }.clone();
         } else {
-            this.selectedBasicColor = { let java_value = ({ let java_field = jcall!(this.basicColorFactory).WHITE.clone(); java_field }).clone(); java_value }.clone();
+            this.selectedBasicColor = { let java_value = (({ let java_field = jcall!(this.basicColorFactory).WHITE.clone(); java_field })).clone(); java_value }.clone();
         }
         this
     }
@@ -136,7 +136,7 @@ impl InputMappingHelpPaintable {
             list = { let java_value = (self.keyMappingArray[(index) as usize]).clone(); java_value }.clone();
             keyMappings = self.get(list.clone());
             jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
-            actionString = { let java_value = (jcall!(stringMaker).append(inputInfo[(index) as usize].clone()).append({ let java_field = jcall!(self.commonSeps).COLON.clone(); java_field }.clone()).append({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }.clone()).append({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }.clone()).toString()).clone(); java_value };
+            actionString = { let java_value = (jcall!(stringMaker).append(inputInfo[(index) as usize].clone()).append(({ let java_field = jcall!(self.commonSeps).COLON.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }).clone()).toString()).clone(); java_value };
             jcall!(updateMyFontProperties).actionStringArray[(index) as usize] = actionString.clone();
             jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
             jcall!(updateMyFontProperties).keymappingBeginWidthArray[(index) as usize] = (jcall!(font).stringWidth(jcall!(stringMaker).append(jcall!(updateMyFontProperties).actionStringArray[(index) as usize].clone()).append(keyMappings.clone()).toString()) >> 1);
@@ -151,12 +151,12 @@ impl InputMappingHelpPaintable {
                 jcall!(updateMyFontProperties).sepArray[(index) as usize][(index2) as usize] = self.EMPTY_STRING.clone();
                 if index2 + 1 < jcall!(list).size() {
                     if jcall!(list).size() == 2 {
-                        jcall!(updateMyFontProperties).sepArray[(index) as usize][(index2) as usize] = InputMappingHelpPaintable_AND.with(Clone::clone).clone();
+                        jcall!(updateMyFontProperties).sepArray[(index) as usize][(index2) as usize] = { let java_value = (InputMappingHelpPaintable_AND.with(Clone::clone)).clone(); java_value }.clone();
                     } else {
                         if index2 + 2 == jcall!(list).size() {
-                            jcall!(updateMyFontProperties).sepArray[(index) as usize][(index2) as usize] = InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_AND.with(Clone::clone).clone();
+                            jcall!(updateMyFontProperties).sepArray[(index) as usize][(index2) as usize] = { let java_value = (InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_AND.with(Clone::clone)).clone(); java_value }.clone();
                         } else {
-                            jcall!(updateMyFontProperties).sepArray[(index) as usize][(index2) as usize] = InputMappingHelpPaintable_SEP.with(Clone::clone).clone();
+                            jcall!(updateMyFontProperties).sepArray[(index) as usize][(index2) as usize] = { let java_value = (InputMappingHelpPaintable_SEP.with(Clone::clone)).clone(); java_value }.clone();
                         }
                     }
                 }
@@ -172,7 +172,7 @@ impl InputMappingHelpPaintable {
 
     pub fn update(&mut self, mut selectedGameKey: Option<Rc<RefCell<GameKey>>>, mut selectedInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) {
         let mut stringMaker: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).append({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }.clone()).append(String::from("selected GameKey: ")).append(jcall!(self.stringUtil).toString(crate::java_into_object(selectedGameKey.clone()))).append(String::from(" Input: ")).append(jcall!(self.stringUtil).toString(crate::java_into_object(selectedInput.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).append(({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }).clone()).append(String::from("selected GameKey: ")).append(jcall!(self.stringUtil).toString(crate::java_into_object(selectedGameKey.clone()))).append(String::from(" Input: ")).append(jcall!(self.stringUtil).toString(crate::java_into_object(selectedInput.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         let mut gameKeyMapping: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>>> = jcall!(PlatformInputMappingFactory::getInstance()).getPersistentInputMappingInstance();
         let mut size: i32 = (self.gameInputMappingArray.len() as i32).clone();
         let mut keyInfo: Vec<String> = vec![String::new(); (size) as usize];
@@ -189,20 +189,20 @@ impl InputMappingHelpPaintable {
             let mut size2: i32 = jcall!(list).size();
             inputBasicColorArray[(index) as usize] = vec![None; (size2) as usize];
             for index2 in (0..size2) {
-                inputBasicColorArray[(index) as usize][(index2) as usize] = self.basicColor.clone();
+                inputBasicColorArray[(index) as usize][(index2) as usize] = { let java_value = (self.basicColor).clone(); java_value }.clone();
             }
             if match (&gameKey, &selectedGameKey) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).append(String::from("Found: selected GameKey: ")).append(jcall!(self.stringUtil).toString(crate::java_into_object(selectedGameKey.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).append(String::from("Found: selected GameKey: ")).append(jcall!(self.stringUtil).toString(crate::java_into_object(selectedGameKey.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 actionBasicColor[(index) as usize] = self.selectedBasicColor.clone();
                 let mut indexOfSelectedInput: i32 = jcall!(list).indexOf(crate::java_into_object(selectedInput.clone()));
                 if indexOfSelectedInput >= 0 {
                     jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
-                    { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).append(String::from("Found: selected Input: ")).append(jcall!(self.stringUtil).toString(crate::java_into_object(selectedInput.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                    { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).append(String::from("Found: selected Input: ")).append(jcall!(self.stringUtil).toString(crate::java_into_object(selectedInput.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                     inputBasicColorArray[(index) as usize][(indexOfSelectedInput) as usize] = self.selectedBasicColor.clone();
                 }
             } else {
-                actionBasicColor[(index) as usize] = self.basicColor.clone();
+                actionBasicColor[(index) as usize] = { let java_value = (self.basicColor).clone(); java_value }.clone();
             }
             keyInfo[(index) as usize] = jcall!(gameInputMapping).getName();
             keyMappingArray[(index) as usize] = list.clone();
@@ -211,7 +211,7 @@ impl InputMappingHelpPaintable {
         self.actionBasicColor = actionBasicColor.clone();
         self.inputBasicColorArray = inputBasicColorArray.clone();
         { let java_arguments = (keyInfo.clone(),); self.base.setInputInfoP(java_arguments.0) };
-        self.myFontProcessor = self.updateMyFontProcessor.clone();
+        self.myFontProcessor = { let java_value = (self.updateMyFontProcessor).clone(); java_value }.clone();
     }
     
 
@@ -242,7 +242,7 @@ impl InputMappingHelpPaintable {
         jcall!(self.myFontProcessor).process(graphics.clone());
         let mut halfWidth: i32 = jcall!(self.displayInfo).getLastHalfWidth();
         jcall!(graphics).setColor(jcall!(self.basicColor).intValue());
-        jcall!(graphics).drawString(self.title.clone(), halfWidth - self.titleBeginWidth, { let java_field = jcall!(self.updateMyFontProperties).charHeight.clone(); java_field }.clone(), self.anchor.clone());
+        jcall!(graphics).drawString(self.title.clone(), halfWidth - self.titleBeginWidth, ({ let java_field = jcall!(self.updateMyFontProperties).charHeight.clone(); java_field }).clone(), self.anchor.clone());
         let mut inputInfo: Vec<String> = self.inputInfo.clone();
         let mut size: i32 = (inputInfo.len() as i32).clone();
         let mut y: i32 = 0;
@@ -254,7 +254,7 @@ impl InputMappingHelpPaintable {
         let mut sep: String = String::new();
         let mut beginWidth: i32 = 0;
         for index in (0..size) {
-            y = { let java_value = ((index + 3) * { let java_field = jcall!(self.updateMyFontProperties).charHeight.clone(); java_field }).clone(); java_value };
+            y = { let java_value = ((index + 3) * ({ let java_field = jcall!(self.updateMyFontProperties).charHeight.clone(); java_field })).clone(); java_value };
             deltaX = 0;
             list = { let java_value = (self.keyMappingArray[(index) as usize]).clone(); java_value }.clone();
             size2 = { let java_value = (jcall!(list).size()).clone(); java_value };

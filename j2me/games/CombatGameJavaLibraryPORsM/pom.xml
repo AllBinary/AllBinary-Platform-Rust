@@ -48,7 +48,7 @@
         <module>../../../allbinary_src/licensing/ClientInfoLicensingJavaLibraryRsM</module>
 
         <module>../../games/licensing/PartnerJ2MEJavaLibraryRsM</module>
-        <module>../../games/licensing/PartnerHTMLJavaLibraryRsM</module>
+        <!--<module>../../games/licensing/PartnerHTMLJavaLibraryRsM</module>-->
         <!--<module>../../games/licensing/PartnerAndroidJavaLibraryRsM</module>-->
         <module>../../games/licensing/NoGameLicensingJavaLibraryRsM</module>
         <module>../../games/licensing/GameLicensingOnlyDemoJavaLibraryRsM</module>

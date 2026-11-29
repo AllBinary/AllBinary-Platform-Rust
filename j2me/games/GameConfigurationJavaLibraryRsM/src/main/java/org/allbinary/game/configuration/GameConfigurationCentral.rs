@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.configuration
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -58,13 +58,13 @@ pub struct GameConfigurationCentral {
     pub gameControlFidelity: i32,
 }
 
-pub static mut GameConfigurationCentral_SINGLETON: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone());
+pub static mut GameConfigurationCentral_SINGLETON: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
 impl GameConfigurationCentral {
     
 
     pub fn getInstance() -> Option<Rc<RefCell<GameConfigurationCentral>>> {
-        if match (&unsafe { GameConfigurationCentral_SINGLETON.clone() }, &{ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&unsafe { GameConfigurationCentral_SINGLETON.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             unsafe { *GameConfigurationCentral_SINGLETON = crate::java_into_object(GameConfigurationCentral::new()) };
         }
         return { let java_object = (unsafe { GameConfigurationCentral_SINGLETON.clone() }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<GameConfigurationCentral>>>>().expect("ClassCastException").clone()) };
@@ -131,14 +131,14 @@ impl GameConfigurationCentral {
                 let mut value: String = { let java_object = (jcall!(hashtable).get(anyType.clone())).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
                 { let java_receiver = self.SCALE.clone(); let java_arguments = (jcall!(smallIntegerSingletonFactory).getAt(((Some((value.clone()).trim().parse::<i32>().expect("NumberFormatException"))).unwrap() as i32)),); jcall!(java_receiver).setValue(java_arguments.0); };
             } else {
-                jcall!(self.logUtil).putF(String::from("No Game Configuration To Load"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).LOAD.clone(); java_field }.clone());
+                jcall!(self.logUtil).putF(String::from("No Game Configuration To Load"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).LOAD.clone(); java_field }).clone());
             }
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).LOAD.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).LOAD.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -157,57 +157,57 @@ impl GameConfigurationCentral {
     pub fn toString(&mut self) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         let mut commonStrings: Option<Rc<RefCell<CommonSeps>>> = CommonSeps::getInstance();
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(self.SCALE).getName());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(((jcall!(self.SCALE).getValue()).unwrap() as i32));
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(self.ORIENTATION).getName());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(((jcall!(self.ORIENTATION).getValue()).unwrap() as i32));
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(self.SENSOR_UPDATE_RATE).getName());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(((jcall!(self.SENSOR_UPDATE_RATE).getValue()).unwrap() as i32));
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(self.VIBRATION).getName());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(((jcall!(self.VIBRATION).getValue()).unwrap() as i32));
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(self.CHALLENGE_LEVEL).getName());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(((jcall!(self.CHALLENGE_LEVEL).getValue()).unwrap() as i32));
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(self.COLLIDE_DAMAGE).getName());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(((jcall!(self.COLLIDE_DAMAGE).getValue()).unwrap() as i32));
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(self.DURABILITY_CHALLENGE_LEVEL).getName());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(((jcall!(self.DURABILITY_CHALLENGE_LEVEL).getValue()).unwrap() as i32));
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(self.SPEED_CHALLENGE_LEVEL).getName());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(((jcall!(self.SPEED_CHALLENGE_LEVEL).getValue()).unwrap() as i32));
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(self.ATTACK_CHALLENGE_LEVEL).getName());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(((jcall!(self.ATTACK_CHALLENGE_LEVEL).getValue()).unwrap() as i32));
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(self.CONTROL_LEVEL).getName());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(((jcall!(self.CONTROL_LEVEL).getValue()).unwrap() as i32));
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(self.SPEED).getName());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(((jcall!(self.SPEED).getValue()).unwrap() as i32));
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(self.MAX_GAME_OBJECTS).getName());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(((jcall!(self.MAX_GAME_OBJECTS).getValue()).unwrap() as i32));
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).COMMA_SEP.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(self.MAX_LAYERS).getName());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonStrings).EQUALS.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(((jcall!(self.MAX_LAYERS).getValue()).unwrap() as i32));
         return jcall!(stringBuffer).toString();
     }

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.smtp.configuration.user.event
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -20,6 +20,8 @@ use super::*;
 use crate::java::util::HashMap::HashMap;
 use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::allbinary::logic::string::StringUtil::StringUtil;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use super::UserEmailEventConfigurationInterface::UserEmailEventConfigurationInterface;
 
 // Borrows the object of a Java reference
@@ -57,9 +59,9 @@ impl UserEmailEventConfiguration {
             eventListenerClassPath: String::new(),
         };
         this.logUtil = LogUtil::getInstance();
-        { let java_arguments = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(),); this.setName(java_arguments.0) };
-        { let java_arguments = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(),); this.setEventListenerClassPath(java_arguments.0) };
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).EMAILLOGGING.clone(); java_field }.clone()) {
+        { let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(),); this.setName(java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(),); this.setEventListenerClassPath(java_arguments.0) };
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).EMAILLOGGING.clone(); java_field }).clone())) {
             jcall!(this.logUtil).putF(String::from("New"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from(" Constructor"));
         }
         this
@@ -77,9 +79,9 @@ impl UserEmailEventConfiguration {
             eventListenerClassPath: String::new(),
         };
         this.logUtil = LogUtil::getInstance();
-        { let java_arguments = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(UserEmailEventConfigurationData_NAME.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); this.setName(java_arguments.0) };
-        { let java_arguments = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(UserEmailEventConfigurationData_LISTENER_CLASSPATH.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); this.setEventListenerClassPath(java_arguments.0) };
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).EMAILLOGGING.clone(); java_field }.clone()) {
+        { let java_arguments = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(crate::org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::UserEmailEventConfigurationData_NAME.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); this.setName(java_arguments.0) };
+        { let java_arguments = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(crate::org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::UserEmailEventConfigurationData_LISTENER_CLASSPATH.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); this.setEventListenerClassPath(java_arguments.0) };
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).EMAILLOGGING.clone(); java_field }).clone())) {
             { let java_receiver = this.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Log: "), this.log()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from(" Constructor"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         }
         this

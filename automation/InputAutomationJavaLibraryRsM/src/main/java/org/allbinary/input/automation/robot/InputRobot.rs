@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.robot
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -25,6 +25,7 @@ use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::allbinary::logic::string::StringMaker::StringMaker;
 use crate::org::allbinary::logic::string::StringUtil::StringUtil;
 use crate::java::lang::Exception::*;
+use super::InputRobotInterface::InputRobotInterface;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -39,7 +40,29 @@ pub struct InputRobot {
 }
 
 pub static InputRobot_NAME: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("Java Robot"));
-// impl InputRobotInterface for InputRobot with the methods of the trait
+impl InputRobotInterface for InputRobot {
+    fn getName(&mut self) -> String { Self::getName(self) }
+    fn getHelpSet(&mut self) -> Option<Rc<RefCell<HelpSet>>> { Self::getHelpSet(self) }
+    fn createScreenCapture(&mut self, mut screenRect: Option<Rc<RefCell<Rectangle>>>) -> Option<Rc<RefCell<BufferedImage>>> { Self::createScreenCapture(self, screenRect) }
+    fn delay(&mut self, mut ms: Option<i32>) { Self::delay(self, ms) }
+    fn getAutoDelay(&mut self) -> Option<i32> { Self::getAutoDelay(self) }
+    fn getPixelColor(&mut self, mut x: Option<i32>, mut y: Option<i32>) -> Option<Rc<RefCell<Color>>> { Self::getPixelColor(self, x, y) }
+    fn isAutoWaitForIdle(&mut self) -> bool { Self::isAutoWaitForIdle(self) }
+    fn keyPress(&mut self, mut keycode: Option<i32>) { Self::keyPress(self, keycode) }
+    fn keyRelease(&mut self, mut keycode: Option<i32>) { Self::keyRelease(self, keycode) }
+    fn getMousePoint(&mut self) -> Option<Rc<RefCell<Point>>> { Self::getMousePoint(self) }
+    fn mouseMove2(&mut self, mut x: Option<i32>, mut y: Option<i32>) { Self::mouseMove2_Integer_Integer(self, x, y) }
+    fn mousePress(&mut self, mut buttons: Option<i32>) { Self::mousePress(self, buttons) }
+    fn mouseRelease(&mut self, mut buttons: Option<i32>) { Self::mouseRelease(self, buttons) }
+    fn mouseWheel(&mut self, mut wheelAmt: Option<i32>) { Self::mouseWheel(self, wheelAmt) }
+    fn setAutoDelay(&mut self, mut ms: Option<i32>) { Self::setAutoDelay(self, ms) }
+    fn setAutoWaitForIdle(&mut self, mut isOn: bool) { Self::setAutoWaitForIdle(self, isOn) }
+    fn toString(&mut self) -> String { Self::toString(self) }
+    fn waitForIdle(&mut self) { Self::waitForIdle(self) }
+    fn mouseMove(&mut self, mut point: Option<Rc<RefCell<Point>>>) { Self::mouseMove(self, point) }
+    fn mouseMoveToTarget(&mut self, mut rectangle: Option<Rc<RefCell<Rectangle>>>) { Self::mouseMoveToTarget(self, rectangle) }
+    fn mouseMoveToTarget3(&mut self, mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut x: Option<i32>, mut y: Option<i32>) { Self::mouseMoveToTarget3(self, rectangle, x, y) }
+}
 
 impl InputRobot {
     
@@ -78,14 +101,14 @@ impl InputRobot {
     // throws Exception
     pub fn mouseMoveToTarget3(&mut self, mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut x: Option<i32>, mut y: Option<i32>) {
         let mut point: Option<Rc<RefCell<Point>>> = PointHelper::getCenterPoint(rectangle.clone());
-        jcall!(self.robot).mouseMove({ let java_field = jcall!(point).x.clone(); java_field } + x, { let java_field = jcall!(point).y.clone(); java_field } + y);
-        let mut message: String = jcall!(StringMaker::new()).append(String::from("Moved Mouse To: x: ")).appendint((({ let java_field = jcall!(point).x.clone(); java_field }) as i32).clone()).append(String::from(" y: ")).appendint((({ let java_field = jcall!(point).y.clone(); java_field }) as i32).clone()).append(String::from(" in the middle of: ")).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(rectangle.clone()))).toString();
+        jcall!(self.robot).mouseMove(({ let java_field = jcall!(point).x.clone(); java_field }) + x, ({ let java_field = jcall!(point).y.clone(); java_field }) + y);
+        let mut message: String = jcall!(StringMaker::new()).append(String::from("Moved Mouse To: x: ")).appendint(((({ let java_field = jcall!(point).x.clone(); java_field })) as i32).clone()).append(String::from(" y: ")).appendint(((({ let java_field = jcall!(point).y.clone(); java_field })) as i32).clone()).append(String::from(" in the middle of: ")).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(rectangle.clone()))).toString();
         jcall!(self.logUtil).putF(message.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("moveMouseToTarget"));
     }
     
 
     pub fn mouseMove(&mut self, mut point: Option<Rc<RefCell<Point>>>) {
-        { let java_arguments = ({ let java_field = jcall!(point).x.clone(); java_field }.clone(), { let java_field = jcall!(point).y.clone(); java_field }.clone(),); self.mouseMove2(java_arguments.0, java_arguments.1) };
+        { let java_arguments = (({ let java_field = jcall!(point).x.clone(); java_field }).clone(), ({ let java_field = jcall!(point).y.clone(); java_field }).clone(),); self.mouseMove2(java_arguments.0, java_arguments.1) };
     }
     
 
@@ -100,7 +123,7 @@ impl InputRobot {
     // throws Exception
     // Java overloaded method: Rust needs a different name
     pub fn mouseMoveToTarget(&mut self, mut rectangle: Option<Rc<RefCell<Rectangle>>>) {
-        self.mouseMoveToTarget3(rectangle.clone(), 0, 0);
+        self.mouseMoveToTarget3(rectangle.clone(), Some(0).clone(), Some(0).clone());
     }
     
 

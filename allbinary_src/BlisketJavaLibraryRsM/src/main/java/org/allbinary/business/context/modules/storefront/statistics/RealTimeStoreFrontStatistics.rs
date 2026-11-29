@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.context.modules.storefront.statistics
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -64,10 +64,10 @@ impl RealTimeStoreFrontStatistics {
             storeFrontInventoryStatisticsInterface: None,
             storeFrontOrderHistoryStatisticsInterface: None,
         };
-        this.storeFrontAdvertisementsStatisticsInterface = (StoreFrontAdvertisementsStatistics::new(storeFrontInterface.clone())).clone() /* as StoreFrontAdvertisementsStatisticsInterface */;
-        this.storeFrontUsersStatisticsInterface = (StoreFrontUsersStatistics::new(storeFrontInterface.clone())).clone() /* as StoreFrontUsersStatisticsInterface */;
-        this.storeFrontInventoryStatisticsInterface = (StoreFrontInventoryStatistics::new(storeFrontInterface.clone())).clone() /* as StoreFrontInventoryStatisticsInterface */;
-        this.storeFrontOrderHistoryStatisticsInterface = (StoreFrontOrdersHistoryStatistics::new(storeFrontInterface.clone())).clone() /* as StoreFrontOrdersHistoryStatisticsInterface */;
+        this.storeFrontAdvertisementsStatisticsInterface = (StoreFrontAdvertisementsStatistics::new(storeFrontInterface.clone())).clone().map(|reference| reference as Rc<RefCell<dyn StoreFrontAdvertisementsStatisticsInterface>>);
+        this.storeFrontUsersStatisticsInterface = (StoreFrontUsersStatistics::new(storeFrontInterface.clone())).clone().map(|reference| reference as Rc<RefCell<dyn StoreFrontUsersStatisticsInterface>>);
+        this.storeFrontInventoryStatisticsInterface = (StoreFrontInventoryStatistics::new(storeFrontInterface.clone())).clone().map(|reference| reference as Rc<RefCell<dyn StoreFrontInventoryStatisticsInterface>>);
+        this.storeFrontOrderHistoryStatisticsInterface = (StoreFrontOrdersHistoryStatistics::new(storeFrontInterface.clone())).clone().map(|reference| reference as Rc<RefCell<dyn StoreFrontOrdersHistoryStatisticsInterface>>);
         this
     }
 

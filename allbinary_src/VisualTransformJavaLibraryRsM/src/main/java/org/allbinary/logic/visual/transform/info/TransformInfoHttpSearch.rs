@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.transform.info
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -50,7 +50,7 @@ impl TransformInfoHttpSearch {
         if true {
             { let java_arguments = (jcall!(jcall!(searchRequest).getStoreFront()).getName(),); this.setStoreName(java_arguments.0) };
         } else {
-            { let java_arguments = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(),); this.setStoreName(java_arguments.0) };
+            { let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(),); this.setStoreName(java_arguments.0) };
         }
         let mut dataFileName: String = jcall!(searchRequest).getXslFile();
         this.setTemplateFile(dataFileName.clone());
@@ -66,9 +66,9 @@ impl TransformInfoHttpSearch {
     pub fn getPath(&mut self) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(URLGLOBALS::getMainPath());
-        jcall!(stringBuffer).append({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).XSLPATH.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).XSLPATH.clone(); java_field }).clone());
         jcall!(stringBuffer).append(self.getStoreName());
-        jcall!(stringBuffer).append({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone());
         return jcall!(stringBuffer).toString();
     }
     

@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -108,9 +108,9 @@ impl UpgradableRTSLayerHudPaintable {
     pub fn update(&mut self) {
         self.base.update();
         let mut commonButtons: Option<Rc<RefCell<CommonButtons>>> = CommonButtons::getInstance();
-        self.costY = { let java_value = ((self.y + { let java_field = jcall!(commonButtons).STANDARD_BUTTON_SIZE.clone(); java_field })).clone(); java_value };
-        self.costY1 = { let java_value = ((self.y + { let java_field = jcall!(commonButtons).STANDARD_BUTTON_SIZE.clone(); java_field } - self.charHeight)).clone(); java_value };
-        self.percentCompleteX2 = { let java_value = (self.imageX + { let java_field = jcall!(commonButtons).STANDARD_BUTTON_SIZE.clone(); java_field } - self.charWidth).clone(); java_value };
+        self.costY = { let java_value = ((self.y + ({ let java_field = jcall!(commonButtons).STANDARD_BUTTON_SIZE.clone(); java_field }))).clone(); java_value };
+        self.costY1 = { let java_value = ((self.y + ({ let java_field = jcall!(commonButtons).STANDARD_BUTTON_SIZE.clone(); java_field }) - self.charHeight)).clone(); java_value };
+        self.percentCompleteX2 = { let java_value = (self.imageX + ({ let java_field = jcall!(commonButtons).STANDARD_BUTTON_SIZE.clone(); java_field }) - self.charWidth).clone(); java_value };
         let mut displayInfoSingleton: Option<Rc<RefCell<DisplayInfoSingleton>>> = DisplayInfoSingleton::getInstance();
         if jcall!(displayInfoSingleton).getLastWidth() > 320 {
             self.rtsLayerCompositePaintableLateInit = UpgradableWideRTSLayerPaintable::new(None /* Java this: a &mut self method has no Rc of itself */).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayerCompositePaintable::RTSLayerCompositePaintableDyn>>);
@@ -121,7 +121,7 @@ impl UpgradableRTSLayerHudPaintable {
     
 
     pub fn updateSelectionInfo(&mut self) {
-        let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> { panic!("ClassCastException: a Rust dyn CollidableDestroyableDamageableLayer cannot be cast to RTSLayer") })();
+        let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> = panic!("ClassCastException: a Rust dyn CollidableDestroyableDamageableLayer cannot be cast to RTSLayer");
         jcall!(self.rtsLayerCompositePaintableLateInit).update(rtsLayer.clone());
         { let java_arguments = (jcall!(rtsLayer).getVerticleBuildAnimationInterface(),); self.setAnimationInterface(java_arguments.0) };
         { let java_arguments = (jcall!(rtsLayer).getName(),); self.setName(java_arguments.0) };
@@ -129,7 +129,7 @@ impl UpgradableRTSLayerHudPaintable {
     
 
     pub fn updateInfo(&mut self) {
-        let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> { panic!("ClassCastException: a Rust dyn CollidableDestroyableDamageableLayer cannot be cast to RTSLayer") })();
+        let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> = panic!("ClassCastException: a Rust dyn CollidableDestroyableDamageableLayer cannot be cast to RTSLayer");
         self.percentComplete = { let java_value = (jcall!(rtsLayer).as_RTSLayer_mut().getPercentComplete()).clone(); java_value };
         if self.percentComplete < 10 {
             self.percentCompleteX = 32;

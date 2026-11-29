@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module.configuration
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -64,7 +64,7 @@ impl InputAutomationModuleConfigurations {
         let mut length: i32 = jcall!(idFile).as_FileInputStream_mut().read1(bytes.clone());
         let mut data: String = String::from_utf8(bytes.clone().iter().map(|value| *value as u8).collect()).unwrap();
         let mut endIndex: i32 = data.rfind('>').map(|index| index as i32).unwrap_or(-1);
-        let mut document: Option<Rc<RefCell<Document>>> = DomDocumentHelper::create1(data[(0) as usize..(endIndex + 1) as usize].to_string());
+        let mut document: Option<Rc<RefCell<Document>>> = DomDocumentHelper::create1_String(data[(0) as usize..(endIndex + 1) as usize].to_string());
         let mut nodeList: Option<Rc<RefCell<NodeList>>> = jcall!(document).getElementsByTagName(unsafe { crate::org::allbinary::input::automation::module::NewInputAutomationModulesData::NewInputAutomationModulesData_NAME.clone() }.clone());
         if jcall!(nodeList).getLength() > 0 {
             let mut nameNodeList: Option<Rc<RefCell<NodeList>>> = jcall!(document).getElementsByTagName(unsafe { crate::org::allbinary::input::automation::module::InputAutomationModuleData::InputAutomationModuleData_NAME.clone() }.clone());

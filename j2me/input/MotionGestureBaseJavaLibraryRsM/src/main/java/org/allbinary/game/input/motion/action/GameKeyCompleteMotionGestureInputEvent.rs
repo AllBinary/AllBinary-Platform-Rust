@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.input.motion.action
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -65,7 +65,7 @@ impl GameKeyCompleteMotionGestureInputEvent {
             inputToGameKeyMapping: None,
         };
         this.gameKeyEventFactory = GameKeyEventFactory::getInstance();
-        this.SOURCE_ID = { let java_field = jcall!(this.gameKeyEventFactory).MOTION_GESTURE_SOURCE_ID.clone(); java_field }.clone();
+        this.SOURCE_ID = ({ let java_field = jcall!(this.gameKeyEventFactory).MOTION_GESTURE_SOURCE_ID.clone(); java_field }).clone();
         this.gameKey = crate::org::allbinary::game::input::GameKey::GameKey_NULL_GAME_KEY.with(Clone::clone).clone();
         this.gameKeyEvent = crate::org::allbinary::game::input::event::GameKeyEvent::GameKeyEvent_NONE.with(Clone::clone).clone();
         // super(...) is in the struct literal above
@@ -96,7 +96,7 @@ impl GameKeyCompleteMotionGestureInputEvent {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(self.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).UPDATE.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).UPDATE.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }

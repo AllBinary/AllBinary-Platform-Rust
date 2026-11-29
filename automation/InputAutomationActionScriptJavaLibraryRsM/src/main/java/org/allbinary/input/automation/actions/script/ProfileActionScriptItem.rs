@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.actions.script
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -26,6 +26,7 @@ use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::org::w3c::dom::Node::Node;
 use crate::java::lang::Exception::*;
 use crate::java::lang::RuntimeException::*;
+use super::ProfileActionScriptItemInterface::ProfileActionScriptItemInterface;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -72,7 +73,7 @@ impl ProfileActionScriptItem {
         this.commonStrings = CommonStrings::getInstance();
         // super(...) is in the struct literal above
         this.init();
-        jcall!(this.logUtil).putF(format!("{}{}", String::from("Label: "), label), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+        jcall!(this.logUtil).putF(format!("{}{}", String::from("Label: "), label), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         this
     }
 
@@ -92,7 +93,7 @@ impl ProfileActionScriptItem {
         this.commonStrings = CommonStrings::getInstance();
         // super(...) is in the struct literal above
         this.init();
-        jcall!(this.logUtil).putF(format!("{}{}", String::from("Label: "), label), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+        jcall!(this.logUtil).putF(format!("{}{}", String::from("Label: "), label), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         this
     }
 

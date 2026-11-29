@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -78,7 +78,7 @@ impl CellPositionFactory {
         jcall!(stringBuffer).appendint(columns.clone());
         jcall!(stringBuffer).append(String::from(" rows: "));
         jcall!(stringBuffer).appendint(rows.clone());
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).INIT.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).INIT.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         self.cellPositionArray = vec![vec![None; (rows) as usize]; (columns) as usize];
         self.columns = columns.clone();
         self.rows = rows.clone();
@@ -99,7 +99,7 @@ impl CellPositionFactory {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(String::from("columns: ")).appendint(self.getColumns()).append(String::from(" rows: ")).appendint(self.getRows()).append(String::from(" col: ")).appendint(i_column.clone()).append(String::from(" row: ")).appendint(i_row.clone()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).GET_INSTANCE.clone(); java_field }.clone(), crate::java_into_object(e.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(String::from("columns: ")).appendint(self.getColumns()).append(String::from(" rows: ")).appendint(self.getRows()).append(String::from(" col: ")).appendint(i_column.clone()).append(String::from(" row: ")).appendint(i_row.clone()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).GET_INSTANCE.clone(); java_field }).clone(), crate::java_into_object(e.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
             return self.NONE.clone();
             None
             }
@@ -111,7 +111,7 @@ impl CellPositionFactory {
         let mut cellPositionCanBeNull: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>> = self.cellPositionArray[(i_column) as usize][(i_row) as usize].clone();
         if cellPositionCanBeNull.is_none() {
             cellPositionCanBeNull = CellPosition::new(i_column.clone(), i_row.clone(), self.columns.clone(), self.rows.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>);
-            { let java_index = (i_row) as usize; self.cellPositionArray[(i_column) as usize][java_index] = cellPositionCanBeNull.clone(); };
+            { let java_index0 = (i_column) as usize; { let java_index = (i_row) as usize; self.cellPositionArray[java_index0][java_index] = cellPositionCanBeNull.clone(); } };
         }
         return cellPositionCanBeNull.clone();
     }

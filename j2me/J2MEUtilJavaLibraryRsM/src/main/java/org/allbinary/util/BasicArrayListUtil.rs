@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.util
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -100,7 +100,7 @@ impl BasicArrayListUtil {
         let mut S_LABEL: String = String::from(" s: ");
         let mut size: i32 = jcall!(list).size();
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        jcall!(stringBuffer).append({ let java_field = jcall!(CommonLabels::getInstance()).TOTAL_LABEL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(CommonLabels::getInstance()).TOTAL_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(size.clone());
         for index in (0..=size - 1).rev() {
             let mut usedList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>().expect("ClassCastException").clone()) };
@@ -119,15 +119,15 @@ impl BasicArrayListUtil {
     pub fn main(mut args: Vec<String>) {
         let mut commonPhoneStrings: Option<Rc<RefCell<CommonPhoneStrings>>> = CommonPhoneStrings::getInstance();
         let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
-        jcall!(list).add(crate::java_into_object({ let java_field = jcall!(commonPhoneStrings).ONE.clone(); java_field }.clone()));
-        jcall!(list).add(crate::java_into_object({ let java_field = jcall!(commonPhoneStrings).TWO.clone(); java_field }.clone()));
-        jcall!(list).add(crate::java_into_object({ let java_field = jcall!(commonPhoneStrings).THREE.clone(); java_field }.clone()));
-        jcall!(list).add(crate::java_into_object({ let java_field = jcall!(commonPhoneStrings).FOUR.clone(); java_field }.clone()));
-        jcall!(list).add(crate::java_into_object({ let java_field = jcall!(commonPhoneStrings).FIVE.clone(); java_field }.clone()));
-        jcall!(list).add(crate::java_into_object({ let java_field = jcall!(commonPhoneStrings).SIX.clone(); java_field }.clone()));
-        jcall!(list).add(crate::java_into_object({ let java_field = jcall!(commonPhoneStrings).SEVEN.clone(); java_field }.clone()));
-        jcall!(list).add(crate::java_into_object({ let java_field = jcall!(commonPhoneStrings).EIGHT.clone(); java_field }.clone()));
-        jcall!(list).add(crate::java_into_object({ let java_field = jcall!(commonPhoneStrings).NINE.clone(); java_field }.clone()));
+        jcall!(list).add(crate::java_into_object(({ let java_field = jcall!(commonPhoneStrings).ONE.clone(); java_field }).clone()));
+        jcall!(list).add(crate::java_into_object(({ let java_field = jcall!(commonPhoneStrings).TWO.clone(); java_field }).clone()));
+        jcall!(list).add(crate::java_into_object(({ let java_field = jcall!(commonPhoneStrings).THREE.clone(); java_field }).clone()));
+        jcall!(list).add(crate::java_into_object(({ let java_field = jcall!(commonPhoneStrings).FOUR.clone(); java_field }).clone()));
+        jcall!(list).add(crate::java_into_object(({ let java_field = jcall!(commonPhoneStrings).FIVE.clone(); java_field }).clone()));
+        jcall!(list).add(crate::java_into_object(({ let java_field = jcall!(commonPhoneStrings).SIX.clone(); java_field }).clone()));
+        jcall!(list).add(crate::java_into_object(({ let java_field = jcall!(commonPhoneStrings).SEVEN.clone(); java_field }).clone()));
+        jcall!(list).add(crate::java_into_object(({ let java_field = jcall!(commonPhoneStrings).EIGHT.clone(); java_field }).clone()));
+        jcall!(list).add(crate::java_into_object(({ let java_field = jcall!(commonPhoneStrings).NINE.clone(); java_field }).clone()));
         jcall!(BasicArrayListUtil::getInstance()).reverse(list.clone());
         println!("{}", jcall!(list).toString());
     }

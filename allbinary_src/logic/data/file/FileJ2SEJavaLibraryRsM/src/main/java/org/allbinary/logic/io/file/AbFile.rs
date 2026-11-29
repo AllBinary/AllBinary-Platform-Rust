@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.io.file
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -43,7 +43,7 @@ pub struct AbFile {
     pub file: Option<Rc<RefCell<File>>>,
 }
 
-pub static AbFile_NULL_FILE: crate::JavaStatic<Option<Rc<RefCell<AbFile>>>> = crate::JavaStatic::new(|| AbFile::createAbFileFromRawPath({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()));
+pub static AbFile_NULL_FILE: crate::JavaStatic<Option<Rc<RefCell<AbFile>>>> = crate::JavaStatic::new(|| AbFile::createAbFileFromRawPath(({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()));
 impl AbFileInterface for AbFile {
     fn canRead(&mut self) -> bool { Self::canRead(self) }
     fn canWrite(&mut self) -> bool { Self::canWrite(self) }
@@ -82,13 +82,13 @@ impl AbFile {
 
     // throws Exception
     pub fn createAbFile(mut filePath: String) -> Option<Rc<RefCell<AbFile>>> {
-        return AbFile::new(File::new1(jcall!(AbPath::new(filePath.clone(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).toFileSystemString()));
+        return AbFile::new(File::new1(jcall!(AbPath::new(filePath.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).toFileSystemString()));
     }
     
 
     // throws Exception
     pub fn createAbFilePathAndName(mut filePath: String, mut fileName: String) -> Option<Rc<RefCell<AbFile>>> {
-        return AbFile::new(File::new2(jcall!(AbPath::new(filePath.clone(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).toFileSystemString(), fileName.clone()));
+        return AbFile::new(File::new2(jcall!(AbPath::new(filePath.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).toFileSystemString(), fileName.clone()));
     }
     
 

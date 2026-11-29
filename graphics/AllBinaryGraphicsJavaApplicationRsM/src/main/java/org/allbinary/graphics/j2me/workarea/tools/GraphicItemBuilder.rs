@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.j2me.workarea.tools
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -54,7 +54,7 @@ impl GraphicItemBuilder {
     // throws Exception
     pub fn getInstance(mut node: Option<Rc<RefCell<Node>>>) -> Option<Rc<RefCell<dyn GraphicItemInterface>>> {
         let mut graphicItemName: String = jcall!(node).getNodeName();
-        if (graphicItemName.cmp(&{ let java_field = jcall!(PointsDomUtil::PointsDomUtil::getInstance()).LINES.clone(); java_field }.clone()) as i32) == 0 {
+        if (graphicItemName.cmp(&({ let java_field = jcall!(PointsDomUtil::PointsDomUtil::getInstance()).LINES.clone(); java_field }).clone()) as i32) == 0 {
             return LinesGraphicItem::new1(node.clone()).map(|reference| reference as Rc<RefCell<dyn GraphicItemInterface>>).map(|reference| reference as Rc<RefCell<dyn GraphicItemInterface>>);
         } else {
             panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", String::from("Graphic Item Does Not Exist: "), graphicItemName))));

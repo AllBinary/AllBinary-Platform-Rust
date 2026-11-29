@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package admin.tags
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -25,6 +25,8 @@ use crate::org::allbinary::business::context::modules::storefront::StoreFrontDat
 use crate::org::allbinary::logic::communication::http::request::AbResponseHandler::AbResponseHandler;
 use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::allbinary::logic::system::security::licensing::LicensingException::LicensingException;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::TableTag::TableTag;
 
@@ -91,8 +93,8 @@ impl QuoteRequestTag {
     pub fn doStartTag(&mut self) -> i32 {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             if true {
-                jcall!(self.getPropertiesHashMap()).put(crate::java_into_object({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object(self.storeName.clone()));
-                if { let java_value = (self.getCommand().cmp(&String::from("EMAIL")) as i32); java_value } == 0 {
+                jcall!(self.getPropertiesHashMap()).put(crate::java_into_object(({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(self.storeName.clone()));
+                if ({ let java_value = (self.getCommand().cmp(&String::from("EMAIL")) as i32); java_value }) == 0 {
                     self.email();
                     return Some(self.EVAL_BODY_INCLUDE.clone());
                 } else {

@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.animation
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -44,25 +44,25 @@ impl PathParser {
         for i in (0..(d.chars().count() as i32)) {
             let mut c: char = d.chars().nth((i.clone()) as usize).unwrap();
             if c == ' ' || c == ',' || c == '\t' || c == '\n' || c == '\r' {
-                if jcall!(sb).length() > 0 {
-                    jcall!(tokens).add(crate::java_into_object(jcall!(sb).toString()));
-                    jcall!(sb).setLength(0);
+                if ((sb).chars().count() as i32) > 0 {
+                    jcall!(tokens).add(crate::java_into_object((sb).clone()));
+                    { let java_length = (0) as usize; sb.truncate(java_length) };
                 }
             } else if c == 'M' || c == 'm' || c == 'L' || c == 'l' || c == 'V' || c == 'v' || c == 'C' || c == 'c' || c == 'Z' || c == 'z' {
-                if jcall!(sb).length() > 0 {
-                    jcall!(tokens).add(crate::java_into_object(jcall!(sb).toString()));
-                    jcall!(sb).setLength(0);
+                if ((sb).chars().count() as i32) > 0 {
+                    jcall!(tokens).add(crate::java_into_object((sb).clone()));
+                    { let java_length = (0) as usize; sb.truncate(java_length) };
                 }
                 jcall!(tokens).add(crate::java_into_object((c.clone()).to_string()));
             } else {
-                jcall!(sb).append(c.clone());
+                { let java_builder = &mut sb; java_builder.push_str(&format!("{}", c)); };
             }
         }
-        if jcall!(sb).length() > 0 {
-            jcall!(tokens).add(crate::java_into_object(jcall!(sb).toString()));
+        if ((sb).chars().count() as i32) > 0 {
+            jcall!(tokens).add(crate::java_into_object((sb).clone()));
         }
         let mut res: Vec<String> = vec![String::new(); (jcall!(tokens).size()) as usize];
-        jcall!(tokens).toArrayType(res.clone());
+        { let java_objects = jcall!(tokens).toArrayType(vec![None; res.len()]); for (java_index, java_object) in java_objects.into_iter().enumerate() { if java_index < res.len() { if let Some(java_reference) = java_object { if let Some(java_string) = java_reference.borrow().as_ref().downcast_ref::<String>() { res[java_index] = java_string.clone(); } } } } };
         return res.clone();
     }
     

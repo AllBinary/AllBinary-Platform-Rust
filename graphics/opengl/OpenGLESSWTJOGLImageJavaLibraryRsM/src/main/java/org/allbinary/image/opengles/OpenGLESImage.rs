@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.image.opengles
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -69,7 +69,7 @@ impl OpenGLESImage {
 
     pub fn new_struct(mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut bitmapFactory: Option<Rc<RefCell<dyn crate::org::allbinary::platform::graphics::PlatformBitmapBaseFactory::PlatformBitmapBaseFactoryDyn>>>, mut textureFactory: Option<Rc<RefCell<dyn crate::org::allbinary::platform::opengles::PlatformTextureBaseFactory::PlatformTextureBaseFactoryDyn>>>) -> Self {
         let mut this = Self {
-            base: Image::new_struct(jcall!(image).getName(), crate::javax::microedition::lcdui::PostLoadImageProcessor::PostLoadImageProcessor_NULL_POST_LOAD_IMAGE_PROCESSOR.with(Clone::clone).clone()),
+            base: Image::new_struct2(jcall!(image).getName(), crate::javax::microedition::lcdui::PostLoadImageProcessor::PostLoadImageProcessor_NULL_POST_LOAD_IMAGE_PROCESSOR.with(Clone::clone).clone()),
             logUtil: None,
             commonStrings: None,
             textureFactory: None,
@@ -98,18 +98,18 @@ impl OpenGLESImage {
     
 
     pub fn getHeight(&mut self) -> i32 {
-        return (((((jcall!(self.openGLBitmap).getHeight()) as f32) * { let java_field = jcall!(self.openGLESImageProperties).scaleY2.clone(); java_field })) as i32);
+        return (((((jcall!(self.openGLBitmap).getHeight()) as f32) * ({ let java_field = jcall!(self.openGLESImageProperties).scaleY2.clone(); java_field }))) as i32);
     }
     
 
     pub fn getWidth(&mut self) -> i32 {
-        return (((((jcall!(self.openGLBitmap).getWidth()) as f32) * { let java_field = jcall!(self.openGLESImageProperties).scaleX2.clone(); java_field })) as i32);
+        return (((((jcall!(self.openGLBitmap).getWidth()) as f32) * ({ let java_field = jcall!(self.openGLESImageProperties).scaleX2.clone(); java_field }))) as i32);
     }
     
 
     // throws Exception
     pub fn set(&mut self, mut gl: Option<Rc<RefCell<dyn GL>>>) {
-        panic!("{:?}", format!("{}: {:?}", "Exception", ({ let java_field = jcall!(self.commonStrings).NOT_IMPLEMENTED.clone(); java_field }.clone())));
+        panic!("{:?}", format!("{}: {:?}", "Exception", (({ let java_field = jcall!(self.commonStrings).NOT_IMPLEMENTED.clone(); java_field }).clone())));
     }
     
 
@@ -118,16 +118,16 @@ impl OpenGLESImage {
             jcall!(OpenGLESImage_texture2dList.with(Clone::clone)).add(None /* Java this: a &mut self method has no Rc of itself */);
             let mut textures: Vec<i32> = vec![0; (1) as usize];
             jcall!(gl).glEnable(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone());
-            if { let java_field = jcall!(self.openGLESImageProperties).textureID.clone(); java_field } != -1 {
-                textures[(0) as usize] = { let java_field = jcall!(self.openGLESImageProperties).textureID.clone(); java_field }.clone();
+            if ({ let java_field = jcall!(self.openGLESImageProperties).textureID.clone(); java_field }) != -1 {
+                textures[(0) as usize] = ({ let java_field = jcall!(self.openGLESImageProperties).textureID.clone(); java_field }).clone();
                 jcall!(gl).glDeleteTextures3(1, textures.clone(), 0);
             }
             jcall!(gl).glGenTextures3(1, textures.clone(), 0);
             jcall!(self.openGLESImageProperties).textureID = { let java_value = (textures[(0) as usize]).clone(); java_value }.clone();
-            jcall!(gl).glBindTexture(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone(), { let java_field = jcall!(self.openGLESImageProperties).textureID.clone(); java_field }.clone());
-            jcall!(gl).glTexParameterf(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone(), crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_MIN_FILTER.with(Clone::clone).clone(), crate::javax::microedition::khronos::opengles::GL10::GL10_GL_NEAREST.with(Clone::clone).clone());
-            jcall!(gl).glTexParameterf(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone(), crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_WRAP_S.with(Clone::clone).clone(), crate::javax::microedition::khronos::opengles::GL10::GL10_GL_CLAMP_TO_EDGE.with(Clone::clone).clone());
-            jcall!(gl).glTexParameterf(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone(), crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_WRAP_T.with(Clone::clone).clone(), crate::javax::microedition::khronos::opengles::GL10::GL10_GL_CLAMP_TO_EDGE.with(Clone::clone).clone());
+            jcall!(gl).glBindTexture(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone(), ({ let java_field = jcall!(self.openGLESImageProperties).textureID.clone(); java_field }).clone());
+            jcall!(gl).glTexParameterf(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone(), crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_MIN_FILTER.with(Clone::clone).clone(), ((crate::javax::microedition::khronos::opengles::GL10::GL10_GL_NEAREST.with(Clone::clone)) as f32).clone());
+            jcall!(gl).glTexParameterf(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone(), crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_WRAP_S.with(Clone::clone).clone(), ((crate::javax::microedition::khronos::opengles::GL10::GL10_GL_CLAMP_TO_EDGE.with(Clone::clone)) as f32).clone());
+            jcall!(gl).glTexParameterf(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone(), crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_WRAP_T.with(Clone::clone).clone(), ((crate::javax::microedition::khronos::opengles::GL10::GL10_GL_CLAMP_TO_EDGE.with(Clone::clone)) as f32).clone());
             return true;
         }
         return false;
@@ -149,7 +149,7 @@ impl OpenGLESImage {
 
     pub fn toString(&mut self) -> String {
         let mut graphicsStrings: Option<Rc<RefCell<GraphicsStrings>>> = GraphicsStrings::getInstance();
-        return jcall!(StringMaker::new()).append(self.getName()).append(self.base.toString()).append({ let java_field = jcall!(graphicsStrings).OPACITY.clone(); java_field }.clone()).appendfloat({ let java_field = jcall!(self.openGLESImageProperties).alphaf.clone(); java_field }.clone()).toString();
+        return jcall!(StringMaker::new()).append(self.getName()).append(self.base.toString()).append(({ let java_field = jcall!(graphicsStrings).OPACITY.clone(); java_field }).clone()).appendfloat(({ let java_field = jcall!(self.openGLESImageProperties).alphaf.clone(); java_field }).clone()).toString();
     }
 }
 impl std::ops::Deref for OpenGLESImage {

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.category.properties.root.store.theme
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -102,18 +102,18 @@ impl RootStoreThemeCategoryProperties {
 
     // throws Exception
     pub fn initPath(&mut self) {
-        let mut transformInfoHttpStoreInterface: Option<Rc<RefCell<dyn TransformInfoHttpStoreInterface>>> = (|| -> Option<Rc<RefCell<dyn TransformInfoHttpStoreInterface>>> { panic!("ClassCastException: a Rust dyn TransformInfoInterface cannot be cast to TransformInfoHttpStoreInterface") })();
+        let mut transformInfoHttpStoreInterface: Option<Rc<RefCell<dyn TransformInfoHttpStoreInterface>>> = panic!("ClassCastException: a Rust dyn TransformInfoInterface cannot be cast to TransformInfoHttpStoreInterface");
         let mut storeFrontInterface: Option<Rc<RefCell<dyn StoreFrontInterface>>> = StoreFrontFactory::getInstance(jcall!(transformInfoHttpStoreInterface).getStoreName()).map(|reference| reference as Rc<RefCell<dyn StoreFrontInterface>>);
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        jcall!(stringBuffer).append({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).XSLPATH.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).XSLPATH.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(storeFrontInterface).getName());
-        jcall!(stringBuffer).append({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).THEMEPATH.clone(); java_field }.clone());
-        let mut abPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(jcall!(stringBuffer).toString(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+        jcall!(stringBuffer).append(({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).THEMEPATH.clone(); java_field }).clone());
+        let mut abPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(jcall!(stringBuffer).toString(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
         let mut httpServletRequest: Option<Rc<RefCell<HttpServletRequest>>> = (jcall!(jcall!(transformInfoHttpStoreInterface).getPageContext()).getRequest()).clone() /* as HttpServletRequest */;
-        self.webAppAbPath = { let java_value = (AbPath::new(format!("{}{}", jcall!(httpServletRequest).getContextPath(), jcall!(abPath).toString()), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
-        { let java_arguments = (AbPath::new(format!("{}{}", URLGLOBALS::getMainPath(), jcall!(abPath).toString()), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>),); self.setRootFilePath(java_arguments.0) };
+        self.webAppAbPath = { let java_value = (AbPath::new(format!("{}{}", jcall!(httpServletRequest).getContextPath(), jcall!(abPath).toString()), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
+        { let java_arguments = (AbPath::new(format!("{}{}", URLGLOBALS::getMainPath(), jcall!(abPath).toString()), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>),); self.setRootFilePath(java_arguments.0) };
     }
 }
 impl std::ops::Deref for RootStoreThemeCategoryProperties {

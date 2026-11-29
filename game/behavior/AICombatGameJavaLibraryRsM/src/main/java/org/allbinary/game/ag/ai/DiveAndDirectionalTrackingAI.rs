@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.ai
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -125,21 +125,21 @@ impl DiveAndDirectionalTrackingAI {
         this.directionOfTarget = Direction::getInstance(0);
         this.MIN_DISTANCE = 40;
         this.lastTrackingLayerInterface = crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer_NULL_ALLBINARY_LAYER.with(Clone::clone).clone();
-        this.lastDirection = { let java_field = jcall!(DirectionFactory::getInstance()).NO_DIRECTION.clone(); java_field }.clone();
+        this.lastDirection = ({ let java_field = jcall!(DirectionFactory::getInstance()).NO_DIRECTION.clone(); java_field }).clone();
         // super(...) is in the struct literal above
         this.aiVistor = visitor.clone();
         this.artificialIntelligenceInterface = artificialIntelligenceInterface.clone();
-        let mut directionalCompositeInterface: Option<Rc<RefCell<dyn DirectionalCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn DirectionalCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to DirectionalCompositeInterface") })();
+        let mut directionalCompositeInterface: Option<Rc<RefCell<dyn DirectionalCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to DirectionalCompositeInterface");
         this.directionalInterface = { let java_value = (jcall!(directionalCompositeInterface).getDirectionalInterface()).clone(); java_value };
-        let mut velocityInterfaceCompositeInterface: Option<Rc<RefCell<dyn VelocityInterfaceCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn VelocityInterfaceCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to VelocityInterfaceCompositeInterface") })();
+        let mut velocityInterfaceCompositeInterface: Option<Rc<RefCell<dyn VelocityInterfaceCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to VelocityInterfaceCompositeInterface");
         this.velocityInterface = { let java_value = (jcall!(velocityInterfaceCompositeInterface).getVelocityProperties()).clone(); java_value };
         this
     }
 
     pub fn new(mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut artificialIntelligenceInterface: Option<Rc<RefCell<dyn ArtificialIntelligenceInterface>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>, mut visitor: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>>>) -> Option<Rc<RefCell<Self>>> {
         let this = Some(Rc::new(RefCell::new(Self::new_struct(ownerLayerInterface.clone(), artificialIntelligenceInterface.clone(), gameInput.clone(), visitor.clone()))));
-            let mut directionalCompositeInterface: Option<Rc<RefCell<dyn DirectionalCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn DirectionalCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to DirectionalCompositeInterface") })();
-            let mut velocityInterfaceCompositeInterface: Option<Rc<RefCell<dyn VelocityInterfaceCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn VelocityInterfaceCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to VelocityInterfaceCompositeInterface") })();
+            let mut directionalCompositeInterface: Option<Rc<RefCell<dyn DirectionalCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to DirectionalCompositeInterface");
+            let mut velocityInterfaceCompositeInterface: Option<Rc<RefCell<dyn VelocityInterfaceCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to VelocityInterfaceCompositeInterface");
             jcall!(DestroyedEventHandler::getInstance()).addListenerInterface(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>>));
             jcall!(this).init();
         this
@@ -164,7 +164,7 @@ impl DiveAndDirectionalTrackingAI {
 
     pub fn init(&mut self) {
         self.diveP = false;
-        self.directionOfTarget = { let java_value = ({ let java_field = jcall!(DirectionFactory::getInstance()).NOT_BORDERED_WITH.clone(); java_field }).clone(); java_value }.clone();
+        self.directionOfTarget = { let java_value = (({ let java_field = jcall!(DirectionFactory::getInstance()).NOT_BORDERED_WITH.clone(); java_field })).clone(); java_value }.clone();
         jcall!(TrackingEventHandler::getInstance()).addListenerInterface(None /* Java this: a &mut self method has no Rc of itself */);
     }
     
@@ -190,24 +190,24 @@ impl DiveAndDirectionalTrackingAI {
         let mut directionFactory: Option<Rc<RefCell<DirectionFactory>>> = DirectionFactory::getInstance();
         if jcall!(self.mathUtil).abs(yDistance.clone()) > jcall!(self.mathUtil).abs(xDistance.clone()) {
             if yDistance > self.MIN_DISTANCE {
-                self.directionOfTarget = { let java_value = ({ let java_field = jcall!(directionFactory).UP.clone(); java_field }).clone(); java_value }.clone();
+                self.directionOfTarget = { let java_value = (({ let java_field = jcall!(directionFactory).UP.clone(); java_field })).clone(); java_value }.clone();
             } else if yDistance < -self.MIN_DISTANCE {
-                self.directionOfTarget = { let java_value = ({ let java_field = jcall!(directionFactory).DOWN.clone(); java_field }).clone(); java_value }.clone();
+                self.directionOfTarget = { let java_value = (({ let java_field = jcall!(directionFactory).DOWN.clone(); java_field })).clone(); java_value }.clone();
             }
         } else {
             if xDistance > self.MIN_DISTANCE {
-                self.directionOfTarget = { let java_value = ({ let java_field = jcall!(directionFactory).LEFT.clone(); java_field }).clone(); java_value }.clone();
+                self.directionOfTarget = { let java_value = (({ let java_field = jcall!(directionFactory).LEFT.clone(); java_field })).clone(); java_value }.clone();
             } else if xDistance < -self.MIN_DISTANCE {
-                self.directionOfTarget = { let java_value = ({ let java_field = jcall!(directionFactory).RIGHT.clone(); java_field }).clone(); java_value }.clone();
+                self.directionOfTarget = { let java_value = (({ let java_field = jcall!(directionFactory).RIGHT.clone(); java_field })).clone(); java_value }.clone();
             }
         }
-        if !self.initialDropped && !match (&self.directionOfTarget, &{ let java_field = jcall!(directionFactory).NOT_BORDERED_WITH.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if !self.initialDropped && !match (&self.directionOfTarget, &({ let java_field = jcall!(directionFactory).NOT_BORDERED_WITH.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             self.drop();
         }
         if self.initialDropped {
-            if match (&self.directionOfTarget, &{ let java_field = jcall!(directionFactory).UP.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || match (&self.directionOfTarget, &{ let java_field = jcall!(directionFactory).DOWN.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if match (&self.directionOfTarget, &({ let java_field = jcall!(directionFactory).UP.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || match (&self.directionOfTarget, &({ let java_field = jcall!(directionFactory).DOWN.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 self.verticalTargeting(x.clone());
-            } else if match (&self.directionOfTarget, &{ let java_field = jcall!(directionFactory).LEFT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || match (&self.directionOfTarget, &{ let java_field = jcall!(directionFactory).RIGHT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            } else if match (&self.directionOfTarget, &({ let java_field = jcall!(directionFactory).LEFT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || match (&self.directionOfTarget, &({ let java_field = jcall!(directionFactory).RIGHT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 self.horizontalTargeting(y.clone());
             } else {
                 jcall!(self.artificialIntelligenceInterface).processAI(allBinaryLayerManager.clone());
@@ -255,7 +255,7 @@ impl DiveAndDirectionalTrackingAI {
 
     // throws Exception
     pub fn moveRight(&mut self) {
-        { let java_arguments = ({ let java_field = jcall!(self.directionFactory).RIGHT.clone(); java_field }.clone(),); self.setLastDirection(java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(self.directionFactory).RIGHT.clone(); java_field }).clone(),); self.setLastDirection(java_arguments.0) };
         jcall!(self.directionalInterface).setFrameByDirection(self.lastDirection.clone());
         jcall!(self.aiVistor).as_Visitor_mut().visit(None /* Java this: a &mut self method has no Rc of itself */);
     }
@@ -263,7 +263,7 @@ impl DiveAndDirectionalTrackingAI {
 
     // throws Exception
     pub fn moveLeft(&mut self) {
-        { let java_arguments = ({ let java_field = jcall!(self.directionFactory).LEFT.clone(); java_field }.clone(),); self.setLastDirection(java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(self.directionFactory).LEFT.clone(); java_field }).clone(),); self.setLastDirection(java_arguments.0) };
         jcall!(self.directionalInterface).setFrameByDirection(self.lastDirection.clone());
         jcall!(self.aiVistor).as_Visitor_mut().visit(None /* Java this: a &mut self method has no Rc of itself */);
     }
@@ -271,7 +271,7 @@ impl DiveAndDirectionalTrackingAI {
 
     // throws Exception
     pub fn moveDown(&mut self) {
-        { let java_arguments = ({ let java_field = jcall!(self.directionFactory).DOWN.clone(); java_field }.clone(),); self.setLastDirection(java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(self.directionFactory).DOWN.clone(); java_field }).clone(),); self.setLastDirection(java_arguments.0) };
         jcall!(self.directionalInterface).setFrameByDirection(self.lastDirection.clone());
         jcall!(self.aiVistor).as_Visitor_mut().visit(None /* Java this: a &mut self method has no Rc of itself */);
     }
@@ -279,7 +279,7 @@ impl DiveAndDirectionalTrackingAI {
 
     // throws Exception
     pub fn moveUp(&mut self) {
-        { let java_arguments = ({ let java_field = jcall!(self.directionFactory).UP.clone(); java_field }.clone(),); self.setLastDirection(java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(self.directionFactory).UP.clone(); java_field }).clone(),); self.setLastDirection(java_arguments.0) };
         jcall!(self.directionalInterface).setFrameByDirection(self.lastDirection.clone());
         jcall!(self.aiVistor).as_Visitor_mut().visit(None /* Java this: a &mut self method has no Rc of itself */);
     }
@@ -300,7 +300,7 @@ impl DiveAndDirectionalTrackingAI {
 
     // throws Exception
     pub fn drop(&mut self) {
-        if jcall!(self.timeDelayHelper).isTime({ let java_field = jcall!(self.gameTickTimeDelayHelper).startTime.clone(); java_field }.clone()) {
+        if jcall!(self.timeDelayHelper).isTime(({ let java_field = jcall!(self.gameTickTimeDelayHelper).startTime.clone(); java_field }).clone()) {
             self.initialDropped = true;
             jcall!(self.aiVistor).as_Visitor_mut().visit(None /* Java this: a &mut self method has no Rc of itself */);
         }
@@ -308,26 +308,26 @@ impl DiveAndDirectionalTrackingAI {
     
 
     pub fn isBeyondTarget(&mut self) -> bool {
-        if match (&self.directionOfTarget, &{ let java_field = jcall!(self.directionFactory).DOWN.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            if { let java_value = jcall!(self.getOwnerLayerInterface()).getYP(); java_value } > jcall!(self.lastTrackingLayerInterface).getYP() + self.MIN_DISTANCE {
+        if match (&self.directionOfTarget, &({ let java_field = jcall!(self.directionFactory).DOWN.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if ({ let java_value = jcall!(self.getOwnerLayerInterface()).getYP(); java_value }) > jcall!(self.lastTrackingLayerInterface).getYP() + self.MIN_DISTANCE {
                 return true;
             } else {
                 return false;
             }
-        } else if match (&self.directionOfTarget, &{ let java_field = jcall!(self.directionFactory).UP.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            if { let java_value = jcall!(self.getOwnerLayerInterface()).getYP(); java_value } < jcall!(self.lastTrackingLayerInterface).getYP() + self.MIN_DISTANCE {
+        } else if match (&self.directionOfTarget, &({ let java_field = jcall!(self.directionFactory).UP.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if ({ let java_value = jcall!(self.getOwnerLayerInterface()).getYP(); java_value }) < jcall!(self.lastTrackingLayerInterface).getYP() + self.MIN_DISTANCE {
                 return true;
             } else {
                 return false;
             }
-        } else if match (&self.directionOfTarget, &{ let java_field = jcall!(self.directionFactory).RIGHT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            if { let java_value = jcall!(self.getOwnerLayerInterface()).getXP(); java_value } > jcall!(self.lastTrackingLayerInterface).getXP() + self.MIN_DISTANCE {
+        } else if match (&self.directionOfTarget, &({ let java_field = jcall!(self.directionFactory).RIGHT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if ({ let java_value = jcall!(self.getOwnerLayerInterface()).getXP(); java_value }) > jcall!(self.lastTrackingLayerInterface).getXP() + self.MIN_DISTANCE {
                 return true;
             } else {
                 return false;
             }
-        } else if match (&self.directionOfTarget, &{ let java_field = jcall!(self.directionFactory).LEFT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            if { let java_value = jcall!(self.getOwnerLayerInterface()).getXP(); java_value } < jcall!(self.lastTrackingLayerInterface).getXP() + self.MIN_DISTANCE {
+        } else if match (&self.directionOfTarget, &({ let java_field = jcall!(self.directionFactory).LEFT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if ({ let java_value = jcall!(self.getOwnerLayerInterface()).getXP(); java_value }) < jcall!(self.lastTrackingLayerInterface).getXP() + self.MIN_DISTANCE {
                 return true;
             } else {
                 return false;
@@ -339,7 +339,7 @@ impl DiveAndDirectionalTrackingAI {
     
 
     pub fn onEvent(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) {
-        ForcedLogUtil::log({ let java_field = jcall!(EventStrings::getInstance()).PERFORMANCE_MESSAGE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
+        ForcedLogUtil::log(({ let java_field = jcall!(EventStrings::getInstance()).PERFORMANCE_MESSAGE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
     }
     
 
@@ -349,7 +349,7 @@ impl DiveAndDirectionalTrackingAI {
     
 
     pub fn onDestroyed(&mut self, mut destroyedEvent: Option<Rc<RefCell<DestroyedEvent>>>) {
-        if match (&self.getOwnerLayerInterface(), &{ let java_value = jcall!(destroyedEvent).getLayerInterface(); java_value }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&self.getOwnerLayerInterface(), &({ let java_value = jcall!(destroyedEvent).getLayerInterface(); java_value })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             jcall!(TrackingEventHandler::getInstance()).removeListener(None /* Java this: a &mut self method has no Rc of itself */);
             jcall!(DestroyedEventHandler::getInstance()).removeListener(None /* Java this: a &mut self method has no Rc of itself */);
         }
@@ -368,13 +368,13 @@ impl DiveAndDirectionalTrackingAI {
     pub fn setLastKey(&mut self, mut lastKey: i32) {
         { let java_arguments = (lastKey.clone(),); self.base.setLastKey(java_arguments.0) };
         if self.getLastKey() == crate::javax::microedition::lcdui::Canvas::Canvas_LEFT.with(Clone::clone) {
-            self.lastDirection = { let java_value = ({ let java_field = jcall!(DirectionFactory::getInstance()).LEFT.clone(); java_field }).clone(); java_value }.clone();
+            self.lastDirection = { let java_value = (({ let java_field = jcall!(DirectionFactory::getInstance()).LEFT.clone(); java_field })).clone(); java_value }.clone();
         } else if self.getLastKey() == crate::javax::microedition::lcdui::Canvas::Canvas_DOWN.with(Clone::clone) {
-            self.lastDirection = { let java_value = ({ let java_field = jcall!(DirectionFactory::getInstance()).DOWN.clone(); java_field }).clone(); java_value }.clone();
+            self.lastDirection = { let java_value = (({ let java_field = jcall!(DirectionFactory::getInstance()).DOWN.clone(); java_field })).clone(); java_value }.clone();
         } else if self.getLastKey() == crate::javax::microedition::lcdui::Canvas::Canvas_UP.with(Clone::clone) {
-            self.lastDirection = { let java_value = ({ let java_field = jcall!(DirectionFactory::getInstance()).UP.clone(); java_field }).clone(); java_value }.clone();
+            self.lastDirection = { let java_value = (({ let java_field = jcall!(DirectionFactory::getInstance()).UP.clone(); java_field })).clone(); java_value }.clone();
         } else if self.getLastKey() == crate::javax::microedition::lcdui::Canvas::Canvas_RIGHT.with(Clone::clone) {
-            self.lastDirection = { let java_value = ({ let java_field = jcall!(DirectionFactory::getInstance()).RIGHT.clone(); java_field }).clone(); java_value }.clone();
+            self.lastDirection = { let java_value = (({ let java_field = jcall!(DirectionFactory::getInstance()).RIGHT.clone(); java_field })).clone(); java_value }.clone();
         }
     }
     

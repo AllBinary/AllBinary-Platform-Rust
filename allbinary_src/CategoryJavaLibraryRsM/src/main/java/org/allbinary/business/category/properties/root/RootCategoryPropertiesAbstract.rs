@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.category.properties.root
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -43,7 +43,10 @@ pub struct RootCategoryPropertiesAbstract {
     pub fileName: String,
 }
 
-// impl RootCategoryPropertiesInterface for RootCategoryPropertiesAbstract with the methods of the trait
+impl RootCategoryPropertiesInterface for RootCategoryPropertiesAbstract {
+    fn setRootFilePath(&mut self, mut value: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>>) { Self::setRootFilePath(self, value) }
+    fn getRootFilePath(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> { Self::getRootFilePath(self) }
+}
 
 impl RootCategoryPropertiesAbstract {
 
@@ -57,8 +60,8 @@ impl RootCategoryPropertiesAbstract {
             category: String::new(),
             fileName: String::new(),
         };
-        this.category = { let java_field = jcall!(CategoryData::getInstance()).ROOTCATEGORY.clone(); java_field }.clone();
-        this.fileName = format!("{}{}", format!("{}{}", this.category, { let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }), { let java_field = jcall!(CategoryData::getInstance()).UNCRYPTED_EXTENSION.clone(); java_field });
+        this.category = ({ let java_field = jcall!(CategoryData::getInstance()).ROOTCATEGORY.clone(); java_field }).clone();
+        this.fileName = format!("{}{}", format!("{}{}", this.category, ({ let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field })), ({ let java_field = jcall!(CategoryData::getInstance()).UNCRYPTED_EXTENSION.clone(); java_field }));
         this
     }
 
@@ -137,7 +140,7 @@ impl RootCategoryPropertiesAbstract {
 
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut categoryHashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        jcall!(categoryHashMap).put(crate::java_into_object({ let java_field = jcall!(CategoryData::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object(self.category.clone()));
+        jcall!(categoryHashMap).put(crate::java_into_object(({ let java_field = jcall!(CategoryData::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(self.category.clone()));
         return categoryHashMap.clone();
     }
     
@@ -163,7 +166,7 @@ impl RootCategoryPropertiesAbstract {
 
     // throws Exception
     pub fn validationInfo(&mut self) -> String {
-        return None;
+        return String::new();
     }
 }
 

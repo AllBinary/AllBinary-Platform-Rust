@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.role
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -58,11 +58,11 @@ impl StoreRoleFactory {
         this.subscriberRoles = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         this.wholesaleRoles = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         let mut basicUserRoleFactory: Option<Rc<RefCell<BasicUserRoleFactory>>> = BasicUserRoleFactory::getInstance();
-        jcall!(this.roles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).CUSTOMER.clone(); java_field }.clone()));
-        jcall!(this.roles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).SUBSCRIBERCUSTOMER.clone(); java_field }.clone()));
-        jcall!(this.roles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).WHOLESALECUSTOMER.clone(); java_field }.clone()));
-        jcall!(this.subscriberRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).SUBSCRIBERCUSTOMER.clone(); java_field }.clone()));
-        jcall!(this.wholesaleRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).WHOLESALECUSTOMER.clone(); java_field }.clone()));
+        jcall!(this.roles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).CUSTOMER.clone(); java_field }).clone()));
+        jcall!(this.roles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).SUBSCRIBERCUSTOMER.clone(); java_field }).clone()));
+        jcall!(this.roles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).WHOLESALECUSTOMER.clone(); java_field }).clone()));
+        jcall!(this.subscriberRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).SUBSCRIBERCUSTOMER.clone(); java_field }).clone()));
+        jcall!(this.wholesaleRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).WHOLESALECUSTOMER.clone(); java_field }).clone()));
         this
     }
 

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.ai
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -66,8 +66,8 @@ impl TopUBoundBounceAIFactory {
 
     // throws Exception
     pub fn getInstance(&mut self, mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>, mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>) -> Option<Rc<RefCell<dyn ArtificialIntelligenceInterface>>> {
-        let mut velocityInterfaceCompositeInterface: Option<Rc<RefCell<dyn VelocityInterfaceCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn VelocityInterfaceCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to VelocityInterfaceCompositeInterface") })();
-        let mut velocityInterface: Option<Rc<RefCell<dyn VelocityInterface>>> = (|| -> Option<Rc<RefCell<dyn VelocityInterface>>> { panic!("ClassCastException: a Rust dyn BasicVelocityProperties cannot be cast to VelocityInterface") })();
+        let mut velocityInterfaceCompositeInterface: Option<Rc<RefCell<dyn VelocityInterfaceCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to VelocityInterfaceCompositeInterface");
+        let mut velocityInterface: Option<Rc<RefCell<dyn VelocityInterface>>> = panic!("ClassCastException: a Rust dyn BasicVelocityProperties cannot be cast to VelocityInterface");
         let mut maxDistancePerTick: i32 = (jcall!(velocityInterface).getMaxForwardVelocity() >> jcall!(jcall!(velocityInterface).getVelocityXBasicDecimalP()).getScaledFactor());
         let mut halfWidth: i32 = jcall!(ownerLayerInterface).getWidth() * 2 + maxDistancePerTick + 1;
         let mut halfHeight: i32 = jcall!(ownerLayerInterface).getHeight() * 2 + maxDistancePerTick + 1;

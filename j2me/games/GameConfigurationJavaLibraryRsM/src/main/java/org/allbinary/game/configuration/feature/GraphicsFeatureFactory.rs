@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.configuration.feature
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -65,7 +65,7 @@ impl GraphicsFeatureFactory {
             VECTOR_GRAPHICS: None,
             VECTOR_TO_IMAGE_GRAPHICS: None,
         };
-        this.NONE = GraphicsFeature::new({ let java_field = jcall!(StringUtil::getInstance()).NULL_STRING.clone(); java_field }.clone());
+        this.NONE = GraphicsFeature::new(({ let java_field = jcall!(StringUtil::getInstance()).NULL_STRING.clone(); java_field }).clone());
         this.TRANSPARENT_IMAGE_CREATION = GraphicsFeature::new(String::from("Transparent Image Creation"));
         this.IMAGE_GRAPHICS = GraphicsFeature::new(String::from("Image Graphics"));
         this.IMAGE_ROTATION_ON_THE_FLY = GraphicsFeature::new(String::from("Image Rotated On The Fly"));

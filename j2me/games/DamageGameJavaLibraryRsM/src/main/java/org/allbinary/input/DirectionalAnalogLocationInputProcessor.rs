@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -85,19 +85,19 @@ impl DirectionalAnalogLocationInputProcessor {
     pub fn new(mut inputProcessorArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>>>) -> Option<Rc<RefCell<Self>>> {
         let this = Some(Rc::new(RefCell::new(Self::new_struct(inputProcessorArray.clone()))));
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(this).leftGameKeyEvent = { let java_value = (jcall!(GameKeyEventFactory::getInstance()).getInstanceForInput(this.clone().map(|reference| reference as Rc<RefCell<dyn GameKeyEventSourceInterface>>), { let java_field = jcall!(jcall!(this).gameKeyFactory).LEFT.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>))).clone(); java_value };
-            jcall!(this).rightGameKeyEvent = { let java_value = (jcall!(GameKeyEventFactory::getInstance()).getInstanceForInput(this.clone().map(|reference| reference as Rc<RefCell<dyn GameKeyEventSourceInterface>>), { let java_field = jcall!(jcall!(this).gameKeyFactory).RIGHT.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>))).clone(); java_value };
-            jcall!(this).upGameKeyEvent = { let java_value = (jcall!(GameKeyEventFactory::getInstance()).getInstanceForInput(this.clone().map(|reference| reference as Rc<RefCell<dyn GameKeyEventSourceInterface>>), { let java_field = jcall!(jcall!(this).gameKeyFactory).UP.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>))).clone(); java_value };
-            jcall!(this).downGameKeyEvent = { let java_value = (jcall!(GameKeyEventFactory::getInstance()).getInstanceForInput(this.clone().map(|reference| reference as Rc<RefCell<dyn GameKeyEventSourceInterface>>), { let java_field = jcall!(jcall!(this).gameKeyFactory).DOWN.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>))).clone(); java_value };
-            jcall!(this).leftTriggerGameKeyEvent = { let java_value = (jcall!(GameKeyEventFactory::getInstance()).getInstanceForInput(this.clone().map(|reference| reference as Rc<RefCell<dyn GameKeyEventSourceInterface>>), { let java_field = jcall!(jcall!(this).gameKeyFactory).KEY_NUM0.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>))).clone(); java_value };
-            jcall!(this).rightTriggerGameKeyEvent = { let java_value = (jcall!(GameKeyEventFactory::getInstance()).getInstanceForInput(this.clone().map(|reference| reference as Rc<RefCell<dyn GameKeyEventSourceInterface>>), { let java_field = jcall!(jcall!(this).gameKeyFactory).KEY_NUM5.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>))).clone(); java_value };
+            jcall!(this).leftGameKeyEvent = { let java_value = (jcall!(GameKeyEventFactory::getInstance()).getInstanceForInput(this.clone().map(|reference| reference as Rc<RefCell<dyn GameKeyEventSourceInterface>>), ({ let java_field = jcall!(jcall!(this).gameKeyFactory).LEFT.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>))).clone(); java_value };
+            jcall!(this).rightGameKeyEvent = { let java_value = (jcall!(GameKeyEventFactory::getInstance()).getInstanceForInput(this.clone().map(|reference| reference as Rc<RefCell<dyn GameKeyEventSourceInterface>>), ({ let java_field = jcall!(jcall!(this).gameKeyFactory).RIGHT.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>))).clone(); java_value };
+            jcall!(this).upGameKeyEvent = { let java_value = (jcall!(GameKeyEventFactory::getInstance()).getInstanceForInput(this.clone().map(|reference| reference as Rc<RefCell<dyn GameKeyEventSourceInterface>>), ({ let java_field = jcall!(jcall!(this).gameKeyFactory).UP.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>))).clone(); java_value };
+            jcall!(this).downGameKeyEvent = { let java_value = (jcall!(GameKeyEventFactory::getInstance()).getInstanceForInput(this.clone().map(|reference| reference as Rc<RefCell<dyn GameKeyEventSourceInterface>>), ({ let java_field = jcall!(jcall!(this).gameKeyFactory).DOWN.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>))).clone(); java_value };
+            jcall!(this).leftTriggerGameKeyEvent = { let java_value = (jcall!(GameKeyEventFactory::getInstance()).getInstanceForInput(this.clone().map(|reference| reference as Rc<RefCell<dyn GameKeyEventSourceInterface>>), ({ let java_field = jcall!(jcall!(this).gameKeyFactory).KEY_NUM0.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>))).clone(); java_value };
+            jcall!(this).rightTriggerGameKeyEvent = { let java_value = (jcall!(GameKeyEventFactory::getInstance()).getInstanceForInput(this.clone().map(|reference| reference as Rc<RefCell<dyn GameKeyEventSourceInterface>>), ({ let java_field = jcall!(jcall!(this).gameKeyFactory).KEY_NUM5.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>))).clone(); java_value };
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(jcall!(this).logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(jcall!(this).logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
         this
@@ -134,7 +134,7 @@ impl DirectionalAnalogLocationInputProcessor {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(self.logUtil).put(String::from("Unable to process analog input"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).PROCESS.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(String::from("Unable to process analog input"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).PROCESS.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }

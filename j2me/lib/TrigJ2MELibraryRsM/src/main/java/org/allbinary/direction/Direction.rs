@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.direction
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -54,13 +54,13 @@ impl Direction {
 
     pub fn new(mut name: String, mut otherName: String, mut value: i32, mut frameFactor: i32) -> Option<Rc<RefCell<Self>>> {
         let this = Some(Rc::new(RefCell::new(Self::new_struct(name.clone(), otherName.clone(), value.clone(), frameFactor.clone()))));
-            unsafe { (*Direction_directionArray)[(value) as usize] = this.clone() };
+            ({ unsafe { &mut *std::ptr::addr_of_mut!(Direction_directionArray) } })[(value) as usize] = this.clone();
         this
     }
     
 
     pub fn getInstance(mut direction: i32) -> Option<Rc<RefCell<Direction>>> {
-        return unsafe { Direction_directionArray.clone() }[(direction) as usize].clone();
+        return (unsafe { Direction_directionArray.clone() })[(direction) as usize].clone();
     }
     
 

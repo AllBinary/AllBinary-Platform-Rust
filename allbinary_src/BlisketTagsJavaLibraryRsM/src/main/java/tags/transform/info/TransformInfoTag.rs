@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package tags.transform.info
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -26,6 +26,8 @@ use crate::org::allbinary::logic::io::OutputTypeData::OutputTypeData;
 use crate::org::allbinary::logic::visual::transform::info::TransformInfoData::TransformInfoData;
 use crate::taghelpers::transform::info::TransformInfoRequestHelperFactory::TransformInfoRequestHelperFactory;
 use crate::tags::ModifyTag::ModifyTag;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 
 // Borrows the object of a Java reference
@@ -109,68 +111,68 @@ impl TransformInfoTag {
 
     pub fn setName(&mut self, mut value: String) {
         self.name = value.clone();
-        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object({ let java_field = jcall!(TransformInfoData::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object(self.name.clone()));
+        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object(({ let java_field = jcall!(TransformInfoData::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(self.name.clone()));
     }
     
 
     pub fn setStoreName(&mut self, mut value: String) {
         self.storeName = value.clone();
-        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object(self.storeName.clone()));
+        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object(({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(self.storeName.clone()));
     }
     
 
     pub fn setObjectFile(&mut self, mut value: String) {
         self.objectFile = value.clone();
-        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object({ let java_field = jcall!(TransformInfoData::getInstance()).OBJECTFILENAME.clone(); java_field }.clone()), crate::java_into_object(self.objectFile.clone()));
+        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object(({ let java_field = jcall!(TransformInfoData::getInstance()).OBJECTFILENAME.clone(); java_field }).clone()), crate::java_into_object(self.objectFile.clone()));
     }
     
 
     pub fn setObject(&mut self, mut value: String) {
         self.anyType = value.clone();
-        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object({ let java_field = jcall!(TransformInfoData::getInstance()).OBJECT.clone(); java_field }.clone()), crate::java_into_object(self.anyType.clone()));
+        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object(({ let java_field = jcall!(TransformInfoData::getInstance()).OBJECT.clone(); java_field }).clone()), crate::java_into_object(self.anyType.clone()));
     }
     
 
     pub fn setTemplateFile(&mut self, mut value: String) {
         self.templateFile = value.clone();
-        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object({ let java_field = jcall!(TransformInfoData::getInstance()).TEMPLATEFILENAME.clone(); java_field }.clone()), crate::java_into_object(self.templateFile.clone()));
+        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object(({ let java_field = jcall!(TransformInfoData::getInstance()).TEMPLATEFILENAME.clone(); java_field }).clone()), crate::java_into_object(self.templateFile.clone()));
     }
     
 
     pub fn setTemplate(&mut self, mut value: String) {
         self.template = value.clone();
-        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object({ let java_field = jcall!(TransformInfoData::getInstance()).TEMPLATE.clone(); java_field }.clone()), crate::java_into_object(self.template.clone()));
+        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object(({ let java_field = jcall!(TransformInfoData::getInstance()).TEMPLATE.clone(); java_field }).clone()), crate::java_into_object(self.template.clone()));
     }
     
 
     pub fn setDataFile(&mut self, mut value: String) {
         self.dataFile = value.clone();
-        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object({ let java_field = jcall!(TransformInfoData::getInstance()).DATAFILENAME.clone(); java_field }.clone()), crate::java_into_object(self.dataFile.clone()));
+        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object(({ let java_field = jcall!(TransformInfoData::getInstance()).DATAFILENAME.clone(); java_field }).clone()), crate::java_into_object(self.dataFile.clone()));
     }
     
 
     pub fn setData(&mut self, mut value: String) {
         self.data = value.clone();
-        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object({ let java_field = jcall!(TransformInfoData::getInstance()).DATA.clone(); java_field }.clone()), crate::java_into_object(self.data.clone()));
+        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object(({ let java_field = jcall!(TransformInfoData::getInstance()).DATA.clone(); java_field }).clone()), crate::java_into_object(self.data.clone()));
     }
     
 
     pub fn setObjectConfigFile(&mut self, mut value: String) {
         self.objectConfigFile = value.clone();
-        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object({ let java_field = jcall!(TransformInfoData::getInstance()).OBJECTCONFIGFILENAME.clone(); java_field }.clone()), crate::java_into_object(self.objectConfigFile.clone()));
+        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object(({ let java_field = jcall!(TransformInfoData::getInstance()).OBJECTCONFIGFILENAME.clone(); java_field }).clone()), crate::java_into_object(self.objectConfigFile.clone()));
     }
     
 
     pub fn setObjectConfig(&mut self, mut value: String) {
         self.objectConfig = value.clone();
-        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object({ let java_field = jcall!(TransformInfoData::getInstance()).OBJECTCONFIG.clone(); java_field }.clone()), crate::java_into_object(self.objectConfig.clone()));
+        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object(({ let java_field = jcall!(TransformInfoData::getInstance()).OBJECTCONFIG.clone(); java_field }).clone()), crate::java_into_object(self.objectConfig.clone()));
     }
     
 
     pub fn setType(&mut self, mut value: String) {
         self.r#type = value.clone();
-        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object({ let java_field = jcall!(OutputTypeData::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object(self.r#type.clone()));
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).JSPTAG.clone(); java_field }.clone()) {
+        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object(({ let java_field = jcall!(OutputTypeData::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(self.r#type.clone()));
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).JSPTAG.clone(); java_field }).clone())) {
             jcall!(self.logUtil).putF(format!("{}{}", String::from("TransformInfoTag type set: "), self.r#type), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setType"));
         }
     }

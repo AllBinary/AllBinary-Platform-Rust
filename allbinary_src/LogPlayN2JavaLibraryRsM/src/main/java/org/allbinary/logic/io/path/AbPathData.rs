@@ -12,11 +12,12 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.logic.io.path
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
+use crate::jsinterop::annotations::JsType;
 use crate::org::allbinary::logic::io::file::FilePathData::FilePathData;
 use crate::org::allbinary::logic::string::StringUtil::StringUtil;
 use crate::org::allbinary::string::CommonSeps::CommonSeps;
@@ -28,6 +29,7 @@ macro_rules! jcall {
     };
 }
 
+//Used to correct user input for paths
 pub struct AbPathData {
     pub EXTENSION_SEP: String,
     pub SEPARATORCHAR: char,
@@ -54,9 +56,9 @@ impl AbPathData {
             SEPARATORCHAR: '\0',
             SEPARATOR: String::new(),
         };
-        this.EXTENSION_SEP = { let java_field = jcall!(CommonSeps::getInstance()).PERIOD.clone(); java_field }.clone();
+        this.EXTENSION_SEP = ({ let java_field = jcall!(CommonSeps::getInstance()).PERIOD.clone(); java_field }).clone();
         this.SEPARATORCHAR = '/';
-        this.SEPARATOR = { let java_field = jcall!(CommonSeps::getInstance()).FORWARD_SLASH.clone(); java_field }.clone();
+        this.SEPARATOR = ({ let java_field = jcall!(CommonSeps::getInstance()).FORWARD_SLASH.clone(); java_field }).clone();
         this
     }
 
@@ -80,7 +82,7 @@ impl AbPathData {
 
     pub fn getExtensionWithDot(&mut self, mut filePath: String) -> String {
         let mut indexOfFileExtensionDelmiter: i32 = self.getExtensionIndex(filePath.clone());
-        let mut extension: String = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        let mut extension: String = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         if indexOfFileExtensionDelmiter >= 0 {
             extension = { let java_value = (filePath[(indexOfFileExtensionDelmiter.clone()) as usize..].to_string()).clone(); java_value };
         }
@@ -90,7 +92,7 @@ impl AbPathData {
 
     pub fn getExtension(&mut self, mut filePath: String) -> String {
         let mut indexOfFileExtensionDelmiter: i32 = self.getExtensionIndex(filePath.clone());
-        let mut extension: String = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        let mut extension: String = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         if indexOfFileExtensionDelmiter >= 0 {
             extension = { let java_value = (filePath[(indexOfFileExtensionDelmiter + 1) as usize..].to_string()).clone(); java_value };
         }
@@ -101,7 +103,7 @@ impl AbPathData {
     pub fn getNameFromPath(&mut self, mut path: String) -> String {
         let mut endIndex: i32 = path.rfind(self.SEPARATORCHAR.clone()).map(|index| index as i32).unwrap_or(-1);
         if endIndex < 0 {
-            endIndex = { let java_value = (path.rfind({ let java_field = jcall!(FilePathData::getInstance()).SEPARATORCHAR.clone(); java_field }.clone()).map(|index| index as i32).unwrap_or(-1)).clone(); java_value };
+            endIndex = { let java_value = (path.rfind(({ let java_field = jcall!(FilePathData::getInstance()).SEPARATORCHAR.clone(); java_field }).clone()).map(|index| index as i32).unwrap_or(-1)).clone(); java_value };
         }
         if endIndex < 0 {
             return path.clone();
@@ -119,10 +121,10 @@ impl AbPathData {
     pub fn removeNameFromPath(&mut self, mut path: String) -> String {
         let mut endIndex: i32 = path.rfind(self.SEPARATORCHAR.clone()).map(|index| index as i32).unwrap_or(-1);
         if endIndex < 0 {
-            endIndex = { let java_value = (path.rfind({ let java_field = jcall!(FilePathData::getInstance()).SEPARATORCHAR.clone(); java_field }.clone()).map(|index| index as i32).unwrap_or(-1)).clone(); java_value };
+            endIndex = { let java_value = (path.rfind(({ let java_field = jcall!(FilePathData::getInstance()).SEPARATORCHAR.clone(); java_field }).clone()).map(|index| index as i32).unwrap_or(-1)).clone(); java_value };
         }
         if endIndex < 0 {
-            return { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+            return ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         }
         if (path.chars().count() as i32) == endIndex + 1 {
             return { let java_arguments = (path[(0) as usize..(endIndex - 1) as usize].to_string(),); self.removeNameFromPath(java_arguments.0) };

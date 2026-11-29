@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.log
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -72,26 +72,26 @@ impl LogUtil {
         let mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(log).getObject();
         let mut functionName: String = jcall!(log).getFunctionName();
         let mut exception: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(log).getThrowable();
-        self.put(specialMessage.clone(), anyType.clone(), functionName.clone(), exception.clone());
+        self.put(specialMessage.clone(), crate::java_into_object(anyType.clone()), functionName.clone(), crate::java_into_object(exception.clone()));
     }
     
 
     pub fn putF(&mut self, mut specialMessage: String, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut functionName: String) {
-        { let java_arguments = (specialMessage.clone(), anyType.clone(), functionName.clone(), { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone(),); self.put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3) };
+        { let java_arguments = (specialMessage.clone(), crate::java_into_object(anyType.clone()), functionName.clone(), crate::java_into_object(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone()),); self.put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3) };
     }
     
 
     pub fn putFS(&mut self, mut specialMessage: String, mut className: String, mut functionName: String) {
-        { let java_arguments = (specialMessage.clone(), className.clone(), functionName.clone(), { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone(),); self.putS(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3) };
+        { let java_arguments = (specialMessage.clone(), className.clone(), functionName.clone(), crate::java_into_object(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone()),); self.putS(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3) };
     }
     
 
     pub fn put(&mut self, mut specialMessage: String, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut functionName: String, mut exception: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut className: String = { let java_field = jcall!(CommonStrings::getInstance()).EMPTY.clone(); java_field }.clone();
+            let mut className: String = ({ let java_field = jcall!(CommonStrings::getInstance()).EMPTY.clone(); java_field }).clone();
             let mut clazz: &'static str = std::any::type_name_of_val(&anyType);
             if true {
-                className = { let java_value = (clazz.to_string()).clone(); java_value };
+                className = { let java_value = ({ let java_type: &str = &clazz; let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }).clone(); java_value };
             }
             let mut message: String = jcall!(self.logFormatUtil).getS(className.clone(), functionName.clone(), specialMessage.clone());
             if exception.is_some() {

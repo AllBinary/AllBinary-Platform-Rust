@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.canvas
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -60,14 +60,14 @@ impl SpecialMessageUtil {
     pub fn get(&mut self) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(Memory::getInfo());
-        jcall!(stringBuffer).append({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(GameStatisticsFactory::GameStatisticsFactory::getInstance()).toString());
-        jcall!(stringBuffer).append({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(String::from(" Option: "));
-        if jcall!(Features::getInstance()).isDefault({ let java_field = jcall!(OpenGLFeatureFactory::getInstance()).OPENGL_AUTO_SELECT.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
-            jcall!(stringBuffer).append(jcall!({ let java_field = jcall!(OpenGLFeatureFactory::getInstance()).OPENGL_AUTO_SELECT.clone(); java_field }).getName());
+        if jcall!(Features::getInstance()).isDefault(({ let java_field = jcall!(OpenGLFeatureFactory::getInstance()).OPENGL_AUTO_SELECT.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+            jcall!(stringBuffer).append(jcall!(({ let java_field = jcall!(OpenGLFeatureFactory::getInstance()).OPENGL_AUTO_SELECT.clone(); java_field })).getName());
         } else {
-            jcall!(stringBuffer).append(jcall!({ let java_field = jcall!(OpenGLFeatureFactory::getInstance()).OPENGL_MINIMUM.clone(); java_field }).getName());
+            jcall!(stringBuffer).append(jcall!(({ let java_field = jcall!(OpenGLFeatureFactory::getInstance()).OPENGL_MINIMUM.clone(); java_field })).getName());
         }
         return jcall!(stringBuffer).toString();
     }

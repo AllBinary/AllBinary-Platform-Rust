@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -50,10 +50,10 @@ impl PointFactory {
     
 
     pub fn getInstance(mut x: i32, mut y: i32) -> Option<Rc<RefCell<Point>>> {
-        let mut point: Option<Rc<RefCell<Point>>> = unsafe { PointFactory_pointArray.clone() }[(x) as usize][(y) as usize].clone();
+        let mut point: Option<Rc<RefCell<Point>>> = (unsafe { PointFactory_pointArray.clone() })[(x) as usize][(y) as usize].clone();
         if point.is_none() {
-            unsafe { (*PointFactory_pointArray)[(x) as usize][(y) as usize] = Point::new(x.clone(), y.clone()) };
-            point = unsafe { PointFactory_pointArray.clone() }[(x) as usize][(y) as usize];
+            (unsafe { PointFactory_pointArray.clone() })[(x) as usize][(y) as usize] = Point::new(x.clone(), y.clone());
+            point = ((unsafe { PointFactory_pointArray.clone() })[(x) as usize][(y) as usize]).clone();
         }
         return point.clone();
     }

@@ -12,7 +12,7 @@
 // 
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.displayable.screen
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -79,7 +79,7 @@ impl WebCommandProcessor {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut context: Option<Rc<RefCell<Context>>> = (jcall!(self.aboutCommandProcessor).getContext()).clone() /* as Context */;
             let mut intent: Option<Rc<RefCell<Intent>>> = Intent::new(context.clone(), jcall!(jcall!(TsUtil::getInstance()).getClassClassLoader(None /* Java this: a &mut self method has no Rc of itself */)).loadClass(self.WEB_VIEW_ACTIVITY.clone()));
-            jcall!(intent).putExtra({ let java_field = jcall!(self.aboutCommandProcessor).URL.clone(); java_field }.clone(), { let java_object = (jcall!(self.list).removeAt(0)).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() });
+            jcall!(intent).putExtra(({ let java_field = jcall!(self.aboutCommandProcessor).URL.clone(); java_field }).clone(), { let java_object = (jcall!(self.list).removeAt(0)).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() });
             jcall!(intent).setFlags(unsafe { crate::android::content::Intent::Intent_FLAG_ACTIVITY_NEW_TASK.clone() }.clone());
             jcall!(context).startActivity(intent.clone());
         })) {
@@ -88,7 +88,7 @@ impl WebCommandProcessor {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(self.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("process"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("process"), crate::java_into_object(e.clone()));
             }
         }
     }

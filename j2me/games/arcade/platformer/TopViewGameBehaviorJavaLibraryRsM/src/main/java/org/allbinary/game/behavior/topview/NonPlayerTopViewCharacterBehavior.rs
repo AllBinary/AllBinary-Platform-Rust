@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.behavior.topview
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -57,7 +57,7 @@ impl NonPlayerTopViewCharacterBehavior {
             CLIFF: None,
         };
         this.geographicMapBehavior = MultiGeographicMapBehavior::new();
-        this.CLIFF = BasicTerrainInfo::new({ let java_field = jcall!(AngleFactory::getInstance()).DOWN.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>));
+        this.CLIFF = BasicTerrainInfo::new(({ let java_field = jcall!(AngleFactory::getInstance()).DOWN.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>));
         this
     }
 
@@ -72,9 +72,9 @@ impl NonPlayerTopViewCharacterBehavior {
         if jcall!(geographicMapCellPosition).getColumn() > 0 && jcall!(geographicMapCellPosition).getColumn() < maxColumns {
             let mut nextTerrainGeographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
             let mut geographicMapCellPositionFactory: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory::BasicGeographicMapCellPositionFactoryDyn>>> = jcall!(geographicMapInterfaceArray[(0) as usize]).getGeographicMapCellPositionFactory();
-            if match (&direction, &{ let java_field = jcall!(DirectionFactory::getInstance()).LEFT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if match (&direction, &({ let java_field = jcall!(DirectionFactory::getInstance()).LEFT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 nextTerrainGeographicMapCellPosition = { let java_value = (jcall!(geographicMapCellPositionFactory).getAt(jcall!(geographicMapCellPosition).getColumn() - 1, jcall!(geographicMapCellPosition).getRow())).clone(); java_value };
-            } else if match (&direction, &{ let java_field = jcall!(DirectionFactory::getInstance()).RIGHT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            } else if match (&direction, &({ let java_field = jcall!(DirectionFactory::getInstance()).RIGHT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 nextTerrainGeographicMapCellPosition = { let java_value = (jcall!(geographicMapCellPositionFactory).getAt(jcall!(geographicMapCellPosition).getColumn() + 1, jcall!(geographicMapCellPosition).getRow())).clone(); java_value };
             }
             jcall!(self.geographicMapBehavior).getCellTypeAt(geographicMapInterfaceArray.clone(), geographicMapCellTypeArray.clone(), nextTerrainGeographicMapCellPosition.clone());

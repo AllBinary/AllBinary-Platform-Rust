@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.animation.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -75,7 +75,7 @@ impl LazyImageRotationAnimation {
 
     pub fn new_struct(mut layoutIndex: i32, mut instanceId: i32, mut scaleProperties: Option<Rc<RefCell<ScaleProperties>>>, mut animationInterfaceFactoryInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::image::BaseImageAnimationFactory::BaseImageAnimationFactoryDyn>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Self {
         let mut this = Self {
-            base: RotationAnimation::new_struct(AngleInfo::getInstance({ let java_field = jcall!(AngleFactory::getInstance()).QUARTER_TOTAL_ANGLE.clone(); java_field }.clone()), CircularIndexUtil::createInstance(4), animationBehavior.clone()),
+            base: RotationAnimation::new_struct(AngleInfo::getInstance(({ let java_field = jcall!(AngleFactory::getInstance()).QUARTER_TOTAL_ANGLE.clone(); java_field }).clone()), CircularIndexUtil::createInstance(4), animationBehavior.clone()),
             logUtil: None,
             layoutIndex: 0,
             instanceId: 0,
@@ -99,119 +99,8 @@ impl LazyImageRotationAnimation {
             let mut imageCache: Option<Rc<RefCell<dyn crate::org::allbinary::image::ImageCache::ImageCacheDyn>>> = ImageCacheFactory::getInstance();
             jcall!(imageCache).add(this.clone());
             jcall!(this).scaleProperties = scaleProperties.clone();
-            jcall!(this).NULL_INDEX_ANIMATION = { let java_value = ((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>> { panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation") })()).clone(); java_value };
-            /* Java local class: move it out of the function
-pub struct ActualRotationAnimation {
-    pub base: RotationAnimation,
-    pub lazyImageRotationAnimation: Option<Rc<RefCell<LazyImageRotationAnimation>>>,
-    pub index: i32,
-}
-
-impl crate::org::allbinary::animation::AnimationInterface::AnimationInterface for ActualRotationAnimation {
-    fn nextFrame(&mut self) { crate::org::allbinary::animation::Animation::Animation::nextFrame(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self)) }
-    fn paintThreedXYZ(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32, mut z: i32) { Self::paintThreedXYZ(self, graphics, x, y, z) }
-}
-impl crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface for ActualRotationAnimation {
-    fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) { Self::paintXY(self, graphics, x, y) }
-}
-impl crate::org::allbinary::direction::DirectionalInterface::DirectionalInterface for ActualRotationAnimation {
-    fn setFrameByDirection(&mut self, p1: Option<Rc<RefCell<crate::org::allbinary::direction::Direction::Direction>>>) { crate::org::allbinary::animation::RotationAnimation::RotationAnimation::setFrameByDirection(crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn::as_RotationAnimation_mut(self), p1) }
-    fn setFrameToAngle(&mut self, p1: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>>) { crate::org::allbinary::animation::RotationAnimation::RotationAnimation::setFrameToAngle(crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn::as_RotationAnimation_mut(self), p1) }
-    fn adjustFrameToAngle(&mut self, p1: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>>) { crate::org::allbinary::animation::RotationAnimation::RotationAnimation::adjustFrameToAngle(crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn::as_RotationAnimation_mut(self), p1) }
-    fn adjustFrame(&mut self, p1: i16) { crate::org::allbinary::animation::RotationAnimation::RotationAnimation::adjustFrame(crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn::as_RotationAnimation_mut(self), p1) }
-}
-
-impl ActualRotationAnimation {
-            
-
-            pub fn new_struct(mut lazyImageRotationAnimation: Option<Rc<RefCell<LazyImageRotationAnimation>>>) -> Self {
-                let mut this = Self {
-            base: RotationAnimation::new_struct(AngleInfo::getInstance({ let java_field = jcall!(AngleFactory::getInstance()).QUARTER_TOTAL_ANGLE.clone(); java_field }.clone()), CircularIndexUtil::createInstance(4), jcall!(this).base.animationBehavior.clone()),
-            lazyImageRotationAnimation: None,
-            index: 0,
-                };
-                // super(...) is in the struct literal above
-                jcall!(this).lazyImageRotationAnimation = lazyImageRotationAnimation.clone();
-                this
-            }
-
-            pub fn new(mut lazyImageRotationAnimation: Option<Rc<RefCell<LazyImageRotationAnimation>>>) -> Option<Rc<RefCell<Self>>> {
-                Some(Rc::new(RefCell::new(Self::new_struct(lazyImageRotationAnimation))))
-            }
-            
-
-            pub fn setFrame(&mut self, mut index: i32) {
-                self.index = index.clone();
-            }
-            
-
-            pub fn getFrame(&mut self) -> i32 {
-                return self.index.clone();
-            }
-            
-
-            pub fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) {
-                match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                    jcall!(ImageCacheFactory::getInstance()).insertFirst(self);
-                    jcall!(self.lazyImageRotationAnimation).animation = { let java_field = jcall!(self.lazyImageRotationAnimation).NULL_INDEX_ANIMATION.clone(); java_field }.clone();
-                })) {
-                    Ok(_) => {}
-                    Err(e) => {
-            let e: String = crate::java::lang::Exception::java_panic_message(&e);
-
-                    let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
-                    jcall!(logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
-                    }
-                }
-            }
-            
-
-            pub fn paintThreedXYZ(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32, mut z: i32) {
-                match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                    jcall!(ImageCacheFactory::getInstance()).insertFirst(self);
-                    jcall!(self.lazyImageRotationAnimation).animation = { let java_field = jcall!(self.lazyImageRotationAnimation).NULL_INDEX_ANIMATION.clone(); java_field }.clone();
-                })) {
-                    Ok(_) => {}
-                    Err(e) => {
-            let e: String = crate::java::lang::Exception::java_panic_message(&e);
-
-                    let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
-                    jcall!(logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
-                    }
-                }
-            }
-}
-impl std::ops::Deref for ActualRotationAnimation {
-    type Target = RotationAnimation;
-    fn deref(&self) -> &Self::Target { &self.base }
-}
-impl std::ops::DerefMut for ActualRotationAnimation {
-    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
-}
-
-impl crate::org::allbinary::animation::Animation::AnimationDyn for ActualRotationAnimation {
-    fn as_Animation(&self) -> &crate::org::allbinary::animation::Animation::Animation { &self.base.base.base }
-    fn as_Animation_mut(&mut self) -> &mut crate::org::allbinary::animation::Animation::Animation { &mut self.base.base.base }
-    fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) { Self::paintXY(self, graphics, x, y) }
-    fn paintThreedXYZ(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32, mut z: i32) { Self::paintThreedXYZ(self, graphics, x, y, z) }
-}
-impl crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn for ActualRotationAnimation {
-    fn as_IndexedAnimation(&self) -> &crate::org::allbinary::animation::IndexedAnimation::IndexedAnimation { &self.base.base }
-    fn as_IndexedAnimation_mut(&mut self) -> &mut crate::org::allbinary::animation::IndexedAnimation::IndexedAnimation { &mut self.base.base }
-    fn setFrame(&mut self, mut index: i32) { Self::setFrame(self, index) }
-    fn getFrame(&mut self) -> i32 { Self::getFrame(self) }
-    fn getSize(&mut self) -> i32 { crate::org::allbinary::animation::RotationAnimation::RotationAnimation::getSize(crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn::as_RotationAnimation_mut(self)) }
-}
-impl crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn for ActualRotationAnimation {
-    fn as_RotationAnimation(&self) -> &crate::org::allbinary::animation::RotationAnimation::RotationAnimation { &self.base }
-    fn as_RotationAnimation_mut(&mut self) -> &mut crate::org::allbinary::animation::RotationAnimation::RotationAnimation { &mut self.base }
-}
-impl crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface for ActualRotationAnimation {
-    fn set(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::khronos::opengles::GL::GL>>>) { crate::org::allbinary::animation::Animation::Animation::set(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self), p1) }
-}
-
-*/
-            jcall!(this).animation = ActualRotationAnimation::new(this.clone());
+            jcall!(this).NULL_INDEX_ANIMATION = { let java_value = (panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation")).clone(); java_value };
+            jcall!(this).animation = ActualRotationAnimation::new(Option::as_ref(&this).expect("outer object").as_ptr(), this.clone(), this.clone(), animationBehavior.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>);
         this
     }
     
@@ -220,14 +109,14 @@ impl crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::Open
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut animation: Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>> = self.animation.clone();
             jcall!(self.animationInterfaceFactoryInterface).setInitialScale(self.scaleProperties.clone());
-            self.animation = { let java_value = ((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>> { panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation") })()).clone(); java_value };
+            self.animation = { let java_value = (panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation")).clone(); java_value };
             jcall!(self.animation).setState(animation.clone());
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), LazyImageRotationAnimation_SET_REAL_ANIMATION.with(Clone::clone).clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), LazyImageRotationAnimation_SET_REAL_ANIMATION.with(Clone::clone).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -410,7 +299,7 @@ impl crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::Open
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -424,7 +313,7 @@ impl crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::Open
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -433,7 +322,7 @@ impl crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::Open
     pub fn toString(&mut self) -> String {
         let mut commonSeps: Option<Rc<RefCell<CommonSeps>>> = CommonSeps::getInstance();
         let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = jcall!(self.animationInterfaceFactoryInterface).getImage();
-        return jcall!(StringMaker::new()).append(self.base.toString()).append({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }.clone()).append(jcall!(image).getName()).append({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }.clone()).appendint(jcall!(image).getWidth()).append({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }.clone()).appendint(jcall!(image).getHeight()).toString();
+        return jcall!(StringMaker::new()).append(self.base.toString()).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone()).append(jcall!(image).getName()).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone()).appendint(jcall!(image).getWidth()).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone()).appendint(jcall!(image).getHeight()).toString();
     }
 }
 impl std::ops::Deref for LazyImageRotationAnimation {
@@ -491,6 +380,123 @@ impl crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn f
 }
 impl crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface for LazyImageRotationAnimation {
     fn set(&mut self, mut gl: Option<Rc<RefCell<dyn GL>>>) { Self::set(self, gl) }
+}
+
+
+pub struct ActualRotationAnimation {
+    pub base: RotationAnimation,
+    pub animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>,
+    pub lazyImageRotationAnimation: Option<Rc<RefCell<LazyImageRotationAnimation>>>,
+    pub index: i32,
+    pub jouter: *mut LazyImageRotationAnimation,
+    pub jouter_rc: Option<Rc<RefCell<LazyImageRotationAnimation>>>,
+}
+
+impl crate::org::allbinary::animation::AnimationInterface::AnimationInterface for ActualRotationAnimation {
+    fn nextFrame(&mut self) { crate::org::allbinary::animation::Animation::Animation::nextFrame(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self)) }
+    fn paintThreedXYZ(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32, mut z: i32) { Self::paintThreedXYZ(self, graphics, x, y, z) }
+}
+impl crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface for ActualRotationAnimation {
+    fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) { Self::paintXY(self, graphics, x, y) }
+}
+impl crate::org::allbinary::direction::DirectionalInterface::DirectionalInterface for ActualRotationAnimation {
+    fn setFrameByDirection(&mut self, p1: Option<Rc<RefCell<crate::org::allbinary::direction::Direction::Direction>>>) { crate::org::allbinary::animation::RotationAnimation::RotationAnimation::setFrameByDirection(crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn::as_RotationAnimation_mut(self), p1) }
+    fn setFrameToAngle(&mut self, p1: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>>) { crate::org::allbinary::animation::RotationAnimation::RotationAnimation::setFrameToAngle(crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn::as_RotationAnimation_mut(self), p1) }
+    fn adjustFrameToAngle(&mut self, p1: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>>) { crate::org::allbinary::animation::RotationAnimation::RotationAnimation::adjustFrameToAngle(crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn::as_RotationAnimation_mut(self), p1) }
+    fn adjustFrame(&mut self, p1: i16) { crate::org::allbinary::animation::RotationAnimation::RotationAnimation::adjustFrame(crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn::as_RotationAnimation_mut(self), p1) }
+}
+
+impl ActualRotationAnimation {
+        
+
+        pub fn new_struct(jouter: *mut LazyImageRotationAnimation, jouter_rc: Option<Rc<RefCell<LazyImageRotationAnimation>>>, mut lazyImageRotationAnimation: Option<Rc<RefCell<LazyImageRotationAnimation>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Self {
+            let mut this = Self {
+            base: RotationAnimation::new_struct(AngleInfo::getInstance(({ let java_field = jcall!(AngleFactory::getInstance()).QUARTER_TOTAL_ANGLE.clone(); java_field }).clone()), CircularIndexUtil::createInstance(4), animationBehavior.clone()),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+            animationBehavior: None,
+            lazyImageRotationAnimation: None,
+            index: 0,
+            };
+            // super(...) is in the struct literal above
+            this.animationBehavior = animationBehavior.clone();
+            this.lazyImageRotationAnimation = lazyImageRotationAnimation.clone();
+            this
+        }
+
+        pub fn new(jouter: *mut LazyImageRotationAnimation, jouter_rc: Option<Rc<RefCell<LazyImageRotationAnimation>>>, mut lazyImageRotationAnimation: Option<Rc<RefCell<LazyImageRotationAnimation>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Option<Rc<RefCell<Self>>> {
+            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), lazyImageRotationAnimation, animationBehavior))))
+        }
+        
+
+        pub fn setFrame(&mut self, mut index: i32) {
+            self.index = index.clone();
+        }
+        
+
+        pub fn getFrame(&mut self) -> i32 {
+            return self.index.clone();
+        }
+        
+
+        pub fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) {
+            match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                jcall!(ImageCacheFactory::getInstance()).insertFirst(self.jouter_rc.clone());
+                jcall!(self.lazyImageRotationAnimation).animation = { let java_value = (({ let java_field = jcall!(self.lazyImageRotationAnimation).NULL_INDEX_ANIMATION.clone(); java_field })).clone(); java_value }.clone();
+            })) {
+                Ok(_) => {}
+                Err(e) => {
+            let e: String = crate::java::lang::Exception::java_panic_message(&e);
+
+                let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
+                jcall!(logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
+                }
+            }
+        }
+        
+
+        pub fn paintThreedXYZ(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32, mut z: i32) {
+            match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                jcall!(ImageCacheFactory::getInstance()).insertFirst(self.jouter_rc.clone());
+                jcall!(self.lazyImageRotationAnimation).animation = { let java_value = (({ let java_field = jcall!(self.lazyImageRotationAnimation).NULL_INDEX_ANIMATION.clone(); java_field })).clone(); java_value }.clone();
+            })) {
+                Ok(_) => {}
+                Err(e) => {
+            let e: String = crate::java::lang::Exception::java_panic_message(&e);
+
+                let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
+                jcall!(logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
+                }
+            }
+        }
+}
+impl std::ops::Deref for ActualRotationAnimation {
+    type Target = RotationAnimation;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for ActualRotationAnimation {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+impl crate::org::allbinary::animation::Animation::AnimationDyn for ActualRotationAnimation {
+    fn as_Animation(&self) -> &crate::org::allbinary::animation::Animation::Animation { &self.base.base.base }
+    fn as_Animation_mut(&mut self) -> &mut crate::org::allbinary::animation::Animation::Animation { &mut self.base.base.base }
+    fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) { Self::paintXY(self, graphics, x, y) }
+    fn paintThreedXYZ(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32, mut z: i32) { Self::paintThreedXYZ(self, graphics, x, y, z) }
+}
+impl crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn for ActualRotationAnimation {
+    fn as_IndexedAnimation(&self) -> &crate::org::allbinary::animation::IndexedAnimation::IndexedAnimation { &self.base.base }
+    fn as_IndexedAnimation_mut(&mut self) -> &mut crate::org::allbinary::animation::IndexedAnimation::IndexedAnimation { &mut self.base.base }
+    fn setFrame(&mut self, mut index: i32) { Self::setFrame(self, index) }
+    fn getFrame(&mut self) -> i32 { Self::getFrame(self) }
+    fn getSize(&mut self) -> i32 { crate::org::allbinary::animation::RotationAnimation::RotationAnimation::getSize(crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn::as_RotationAnimation_mut(self)) }
+}
+impl crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn for ActualRotationAnimation {
+    fn as_RotationAnimation(&self) -> &crate::org::allbinary::animation::RotationAnimation::RotationAnimation { &self.base }
+    fn as_RotationAnimation_mut(&mut self) -> &mut crate::org::allbinary::animation::RotationAnimation::RotationAnimation { &mut self.base }
+}
+impl crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface for ActualRotationAnimation {
+    fn set(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::khronos::opengles::GL::GL>>>) { crate::org::allbinary::animation::Animation::Animation::set(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self), p1) }
 }
 
 

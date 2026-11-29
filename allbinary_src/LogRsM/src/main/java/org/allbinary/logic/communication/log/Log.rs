@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.log
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -81,10 +81,10 @@ impl Log {
     
 
     pub fn toString(&mut self) -> String {
-        let mut className: String = { let java_field = jcall!(CommonStrings::getInstance()).EMPTY.clone(); java_field }.clone();
+        let mut className: String = ({ let java_field = jcall!(CommonStrings::getInstance()).EMPTY.clone(); java_field }).clone();
         let mut clazz: &'static str = std::any::type_name_of_val(&self.anyType);
         if true {
-            className = { let java_value = (clazz.to_string()).clone(); java_value };
+            className = { let java_value = ({ let java_type: &str = &clazz; let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }).clone(); java_value };
         }
         return jcall!(self.logFormatUtil).get(className.clone(), self.functionName.clone(), self.specialMessage.clone(), crate::java_into_object(self.exception.clone()));
     }

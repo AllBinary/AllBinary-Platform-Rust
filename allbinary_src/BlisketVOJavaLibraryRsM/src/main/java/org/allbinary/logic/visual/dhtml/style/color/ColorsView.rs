@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.dhtml.style.color
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -73,45 +73,45 @@ impl ColorsView {
     pub fn getColorNode(&mut self, mut document: Option<Rc<RefCell<Document>>>, mut redIndex: i32, mut greenIndex: i32, mut blueIndex: i32) -> Option<Rc<RefCell<Node>>> {
         let mut hexColorStringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         if redIndex < self.HEXRADIX {
-            jcall!(hexColorStringBuffer).append({ let java_field = jcall!(self.commonPhoneStrings).ZERO.clone(); java_field }.clone());
+            jcall!(hexColorStringBuffer).append(({ let java_field = jcall!(self.commonPhoneStrings).ZERO.clone(); java_field }).clone());
         }
-        jcall!(hexColorStringBuffer).append(Integer::Integer::toString(redIndex.clone(), self.HEXRADIX.clone()));
+        jcall!(hexColorStringBuffer).append(crate::java::lang::Number::java_to_string_radix((redIndex) as i64,(self.HEXRADIX) as i32));
         if greenIndex < self.HEXRADIX {
-            jcall!(hexColorStringBuffer).append({ let java_field = jcall!(self.commonPhoneStrings).ZERO.clone(); java_field }.clone());
+            jcall!(hexColorStringBuffer).append(({ let java_field = jcall!(self.commonPhoneStrings).ZERO.clone(); java_field }).clone());
         }
-        jcall!(hexColorStringBuffer).append(Integer::Integer::toString(greenIndex.clone(), self.HEXRADIX.clone()));
+        jcall!(hexColorStringBuffer).append(crate::java::lang::Number::java_to_string_radix((greenIndex) as i64,(self.HEXRADIX) as i32));
         if blueIndex < self.HEXRADIX {
-            jcall!(hexColorStringBuffer).append({ let java_field = jcall!(self.commonPhoneStrings).ZERO.clone(); java_field }.clone());
+            jcall!(hexColorStringBuffer).append(({ let java_field = jcall!(self.commonPhoneStrings).ZERO.clone(); java_field }).clone());
         }
-        jcall!(hexColorStringBuffer).append(Integer::Integer::toString(blueIndex.clone(), self.HEXRADIX.clone()));
-        let mut colorNode: Option<Rc<RefCell<Node>>> = ModDomHelper::createNameValueNodes_Document_String_HashMap(document.clone(), { let java_field = jcall!(ColorData::ColorData::getInstance()).NAME.clone(); java_field }.clone(), jcall!(hexColorStringBuffer).toString());
+        jcall!(hexColorStringBuffer).append(crate::java::lang::Number::java_to_string_radix((blueIndex) as i64,(self.HEXRADIX) as i32));
+        let mut colorNode: Option<Rc<RefCell<Node>>> = ModDomHelper::createNameValueNodes(document.clone(), ({ let java_field = jcall!(ColorData::ColorData::getInstance()).NAME.clone(); java_field }).clone(), jcall!(hexColorStringBuffer).toString());
         return colorNode.clone();
     }
     
 
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
-        let mut node: Option<Rc<RefCell<Node>>> = ModDomHelper::createNameValueNodes(document.clone(), { let java_field = jcall!(ColorsData::ColorsData::getInstance()).NAME.clone(); java_field }.clone(), String::from("RGB Colors In Hex"));
-        let mut blackNode: Option<Rc<RefCell<Node>>> = ModDomHelper::createNameValueNodes(document.clone(), { let java_field = jcall!(ColorData::ColorData::getInstance()).NAME.clone(); java_field }.clone(), String::from("000000"));
+        let mut node: Option<Rc<RefCell<Node>>> = ModDomHelper::createNameValueNodes(document.clone(), ({ let java_field = jcall!(ColorsData::ColorsData::getInstance()).NAME.clone(); java_field }).clone(), String::from("RGB Colors In Hex"));
+        let mut blackNode: Option<Rc<RefCell<Node>>> = ModDomHelper::createNameValueNodes(document.clone(), ({ let java_field = jcall!(ColorData::ColorData::getInstance()).NAME.clone(); java_field }).clone(), String::from("000000"));
         jcall!(node).appendChild(blackNode.clone());
         for index in (0..self.MAX).step_by((self.delta) as usize) {
             let mut hexColorStringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             if index < self.HEXRADIX {
-                jcall!(hexColorStringBuffer).append({ let java_field = jcall!(self.commonPhoneStrings).ZERO.clone(); java_field }.clone());
+                jcall!(hexColorStringBuffer).append(({ let java_field = jcall!(self.commonPhoneStrings).ZERO.clone(); java_field }).clone());
             }
-            jcall!(hexColorStringBuffer).append(Integer::Integer::toString(index.clone(), self.HEXRADIX.clone()));
+            jcall!(hexColorStringBuffer).append(crate::java::lang::Number::java_to_string_radix((index) as i64,(self.HEXRADIX) as i32));
             if index < self.HEXRADIX {
-                jcall!(hexColorStringBuffer).append({ let java_field = jcall!(self.commonPhoneStrings).ZERO.clone(); java_field }.clone());
+                jcall!(hexColorStringBuffer).append(({ let java_field = jcall!(self.commonPhoneStrings).ZERO.clone(); java_field }).clone());
             }
-            jcall!(hexColorStringBuffer).append(Integer::Integer::toString(index.clone(), self.HEXRADIX.clone()));
+            jcall!(hexColorStringBuffer).append(crate::java::lang::Number::java_to_string_radix((index) as i64,(self.HEXRADIX) as i32));
             if index < self.HEXRADIX {
-                jcall!(hexColorStringBuffer).append({ let java_field = jcall!(self.commonPhoneStrings).ZERO.clone(); java_field }.clone());
+                jcall!(hexColorStringBuffer).append(({ let java_field = jcall!(self.commonPhoneStrings).ZERO.clone(); java_field }).clone());
             }
-            jcall!(hexColorStringBuffer).append(Integer::Integer::toString(index.clone(), self.HEXRADIX.clone()));
-            let mut colorNode: Option<Rc<RefCell<Node>>> = ModDomHelper::createNameValueNodes_Document_String_HashMap(document.clone(), { let java_field = jcall!(ColorData::ColorData::getInstance()).NAME.clone(); java_field }.clone(), jcall!(hexColorStringBuffer).toString());
+            jcall!(hexColorStringBuffer).append(crate::java::lang::Number::java_to_string_radix((index) as i64,(self.HEXRADIX) as i32));
+            let mut colorNode: Option<Rc<RefCell<Node>>> = ModDomHelper::createNameValueNodes(document.clone(), ({ let java_field = jcall!(ColorData::ColorData::getInstance()).NAME.clone(); java_field }).clone(), jcall!(hexColorStringBuffer).toString());
             jcall!(node).appendChild(colorNode.clone());
         }
-        let mut whiteNode: Option<Rc<RefCell<Node>>> = ModDomHelper::createNameValueNodes(document.clone(), { let java_field = jcall!(ColorData::ColorData::getInstance()).NAME.clone(); java_field }.clone(), String::from("FFFFFF"));
+        let mut whiteNode: Option<Rc<RefCell<Node>>> = ModDomHelper::createNameValueNodes(document.clone(), ({ let java_field = jcall!(ColorData::ColorData::getInstance()).NAME.clone(); java_field }).clone(), String::from("FFFFFF"));
         jcall!(node).appendChild(whiteNode.clone());
         for blueIndex in (self.MAX / 2..self.MAX).step_by((self.delta) as usize) {
             for greenIndex in (0..self.MAX / 2).step_by((self.delta) as usize) {

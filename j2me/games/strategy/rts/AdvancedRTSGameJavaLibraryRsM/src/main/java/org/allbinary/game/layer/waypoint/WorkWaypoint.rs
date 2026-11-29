@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.waypoint
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -86,14 +86,14 @@ impl WorkWaypoint {
                 }
                 }
             }
-            let mut waypointInfoHudPaintable: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::waypoint::WaypointInfoHudPaintable::WaypointInfoHudPaintableDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::waypoint::WaypointInfoHudPaintable::WaypointInfoHudPaintableDyn>>> { panic!("ClassCastException: a Rust dyn SelectionHudPaintable cannot be cast to WaypointInfoHudPaintable") })();
+            let mut waypointInfoHudPaintable: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::waypoint::WaypointInfoHudPaintable::WaypointInfoHudPaintableDyn>>> = panic!("ClassCastException: a Rust dyn SelectionHudPaintable cannot be cast to WaypointInfoHudPaintable");
             if match (&self.ownerLayer, &jcall!(waypointInfoHudPaintable).getRtsLayer()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 jcall!(waypointInfoHudPaintable).updateSelectionInfo();
             }
             if !outOfResources {
-                let mut unitWaypointBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::unit::UnitWaypointBehavior::UnitWaypointBehaviorDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::unit::UnitWaypointBehavior::UnitWaypointBehaviorDyn>>> { panic!("ClassCastException: a Rust dyn WaypointBehaviorBase cannot be cast to UnitWaypointBehavior") })();
+                let mut unitWaypointBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::unit::UnitWaypointBehavior::UnitWaypointBehaviorDyn>>> = panic!("ClassCastException: a Rust dyn WaypointBehaviorBase cannot be cast to UnitWaypointBehavior");
                 let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> = None;
-                while { let java_value = jcall!(self.getConnectedWaypointList()).size(); java_value } > 0 {
+                while ({ let java_value = jcall!(self.getConnectedWaypointList()).size(); java_value }) > 0 {
                     rtsLayer = { let java_value = ({ let java_object = (jcall!(self.getConnectedWaypointList()).get(0)).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
                     if jcall!(rtsLayer).isDestroyed() {
                         jcall!(self.getConnectedWaypointList()).remove(crate::java_into_object(rtsLayer.clone()));

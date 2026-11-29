@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.weapon
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -55,6 +55,9 @@ impl WeaponLayerArrayLayerCircularStaticPool {
         };
         this.MAX = 5;
         this.circularIndexUtil = CircularIndexUtil::createInstance(this.MAX.clone());
+        this.WEAPONLAYER_ARRAY = vec![Vec::new(); (this.MAX * 2) as usize];
+        this.TWO_WEAPONLAYER_ARRAY = vec![Vec::new(); (this.MAX) as usize];
+        this.THREE_WEAPONLAYER_ARRAY = vec![Vec::new(); (this.MAX) as usize];
         this
     }
 
@@ -69,17 +72,14 @@ impl WeaponLayerArrayLayerCircularStaticPool {
     
 
     pub fn init(&mut self) {
-        let mut WEAPONLAYER_ARRAY: Vec<Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>>>>> = vec![Vec::new(); (self.MAX * 2) as usize];
-        let mut TWO_WEAPONLAYER_ARRAY: Vec<Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>>>>> = vec![Vec::new(); (self.MAX) as usize];
-        let mut THREE_WEAPONLAYER_ARRAY: Vec<Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>>>>> = vec![Vec::new(); (self.MAX) as usize];
         for index in (0..self.MAX) {
-            WEAPONLAYER_ARRAY[(index) as usize] = vec![None; (1) as usize];
-            TWO_WEAPONLAYER_ARRAY[(index) as usize] = vec![None; (2) as usize];
-            THREE_WEAPONLAYER_ARRAY[(index) as usize] = vec![None; (3) as usize];
+            { let java_index = (index) as usize; self.WEAPONLAYER_ARRAY[java_index] = vec![None; (1) as usize]; };
+            { let java_index = (index) as usize; self.TWO_WEAPONLAYER_ARRAY[java_index] = vec![None; (2) as usize]; };
+            { let java_index = (index) as usize; self.THREE_WEAPONLAYER_ARRAY[java_index] = vec![None; (3) as usize]; };
         }
-        self.WEAPONLAYER_ARRAY = WEAPONLAYER_ARRAY.clone();
-        self.TWO_WEAPONLAYER_ARRAY = TWO_WEAPONLAYER_ARRAY.clone();
-        self.THREE_WEAPONLAYER_ARRAY = THREE_WEAPONLAYER_ARRAY.clone();
+        self.WEAPONLAYER_ARRAY = self.WEAPONLAYER_ARRAY.clone();
+        self.TWO_WEAPONLAYER_ARRAY = self.TWO_WEAPONLAYER_ARRAY.clone();
+        self.THREE_WEAPONLAYER_ARRAY = self.THREE_WEAPONLAYER_ARRAY.clone();
     }
     
 

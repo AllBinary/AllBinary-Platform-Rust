@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.graphics.geography.map
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -48,7 +48,7 @@ impl ColorFromEventUtil {
             YELLOW: None,
             COLOR_INT: 0,
         };
-        this.YELLOW = { let java_field = jcall!(BasicColorFactory::getInstance()).YELLOW.clone(); java_field }.clone();
+        this.YELLOW = ({ let java_field = jcall!(BasicColorFactory::getInstance()).YELLOW.clone(); java_field }).clone();
         this.COLOR_INT = jcall!(this.YELLOW).intValue();
         this
     }
@@ -65,7 +65,7 @@ impl ColorFromEventUtil {
 
     pub fn getForegroundColor(&mut self, mut gameCanvasInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>) -> Option<Rc<RefCell<BasicColor>>> {
         let mut color: Option<Rc<RefCell<BasicColor>>> = self.YELLOW.clone();
-        let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface") })();
+        let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface");
         let mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>> = jcall!(geographicMapCompositeInterface).getGeographicMapInterface()[(0) as usize].clone();
         if geographicMapInterface.is_some() {
             let mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>> = jcall!(geographicMapInterface).getForegroundBasicColor();

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.part.weapon
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -97,9 +97,9 @@ impl StraightMultiProjectileWeaponPart {
         let mut next: i32 = -halfWidth;
         for index in (0..self.total) {
             sine = { let java_value = ((((next) as i64) * jcall!(self.noDecimalTrigTable).sin(((angle) as i32)))).clone(); java_value };
-            beamX = { let java_value = ((((sine / (({ let java_field = jcall!(self.noDecimalTrigTable).SCALE.clone(); java_field }) as i64))) as i32)).clone(); java_value };
+            beamX = { let java_value = ((((sine / ((({ let java_field = jcall!(self.noDecimalTrigTable).SCALE.clone(); java_field })) as i64))) as i32)).clone(); java_value };
             cosine = { let java_value = ((((next) as i64) * jcall!(self.noDecimalTrigTable).cos(((angle) as i32)))).clone(); java_value };
-            beamY = { let java_value = (-(((cosine / (({ let java_field = jcall!(self.noDecimalTrigTable).SCALE.clone(); java_field }) as i64))) as i32)).clone(); java_value };
+            beamY = { let java_value = (-(((cosine / ((({ let java_field = jcall!(self.noDecimalTrigTable).SCALE.clone(); java_field })) as i64))) as i32)).clone(); java_value };
             weaponLayer = { let java_value = (jcall!(self.weaponLayerCircularStaticPool).getInstanceWeaponLayer(sourceLayerInterface.clone(), x + beamX, y + beamY, 0, ((angle) as i32), ((otherAngle) as i32), weaponProperties.clone(), scoreableInterface.clone())).clone(); java_value };
             jcall!(allbinaryLayerManager).append(weaponLayer.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>));
             next += increment.clone();

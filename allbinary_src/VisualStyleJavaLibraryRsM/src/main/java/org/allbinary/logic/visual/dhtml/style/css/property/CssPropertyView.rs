@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.dhtml.style.css.property
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -74,6 +74,21 @@ impl CssPropertyView {
 
     pub fn new1_Node(mut node: Option<Rc<RefCell<Node>>>) -> Option<Rc<RefCell<Self>>> {
         Some(Rc::new(RefCell::new(Self::new_struct1_Node(node))))
+    }
+    
+
+    pub fn new_struct1_CssProperty(mut cssProperty: Option<Rc<RefCell<CssProperty>>>) -> Self {
+        let mut this = Self {
+            commonStrings: None,
+            cssProperty: None,
+        };
+        this.commonStrings = CommonStrings::getInstance();
+        this.cssProperty = cssProperty.clone();
+        this
+    }
+
+    pub fn new1_CssProperty(mut cssProperty: Option<Rc<RefCell<CssProperty>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct1_CssProperty(cssProperty))))
     }
     
 

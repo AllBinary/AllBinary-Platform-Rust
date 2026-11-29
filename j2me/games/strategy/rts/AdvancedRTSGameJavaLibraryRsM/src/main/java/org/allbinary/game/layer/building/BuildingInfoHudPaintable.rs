@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.building
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -87,251 +87,26 @@ impl BuildingInfoHudPaintable {
         this.rtsLayer = crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayer_NULL_PATH_FINDING_LAYER.with(Clone::clone).clone().map(|_java_reference| -> Rc<RefCell<dyn PathFindingLayerInterface>> { panic!("ClassCastException: the Rust trait of NullPathFindingLayer does not have PathFindingLayerInterface as a base trait") });
         this.currentHealth = 0;
         let mut numberStringHudFactory: Option<Rc<RefCell<NumberStringHudFactory>>> = NumberStringHudFactory::getInstance();
-        let mut productivityHud: Option<Rc<RefCell<dyn crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn>>> = { let java_field = jcall!(numberStringHudFactory).NULL_NUMBER_STRING_HUD.clone(); java_field }.clone();
-        let mut efficiencyHud: Option<Rc<RefCell<dyn crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn>>> = { let java_field = jcall!(numberStringHudFactory).NULL_NUMBER_STRING_HUD.clone(); java_field }.clone();
-        let mut healthHud: Option<Rc<RefCell<dyn crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn>>> = { let java_field = jcall!(numberStringHudFactory).NULL_NUMBER_STRING_HUD.clone(); java_field }.clone();
-        let mut maxHealthHud: Option<Rc<RefCell<dyn crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn>>> = { let java_field = jcall!(numberStringHudFactory).NULL_NUMBER_STRING_HUD.clone(); java_field }.clone();
+        let mut productivityHud: Option<Rc<RefCell<dyn crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn>>> = ({ let java_field = jcall!(numberStringHudFactory).NULL_NUMBER_STRING_HUD.clone(); java_field }).clone();
+        let mut efficiencyHud: Option<Rc<RefCell<dyn crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn>>> = ({ let java_field = jcall!(numberStringHudFactory).NULL_NUMBER_STRING_HUD.clone(); java_field }).clone();
+        let mut healthHud: Option<Rc<RefCell<dyn crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn>>> = ({ let java_field = jcall!(numberStringHudFactory).NULL_NUMBER_STRING_HUD.clone(); java_field }).clone();
+        let mut maxHealthHud: Option<Rc<RefCell<dyn crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn>>> = ({ let java_field = jcall!(numberStringHudFactory).NULL_NUMBER_STRING_HUD.clone(); java_field }).clone();
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut index: i32 = 0;
             let mut basicHudFactory: Option<Rc<RefCell<BasicHudFactory>>> = BasicHudFactory::getInstance();
             let mut basicColor: Option<Rc<RefCell<BasicColor>>> = this.getBasicColorP();
             let mut textX: i32 = this.textX.clone();
             let mut y: i32 = this.y.clone();
-            let mut firstIndex: i32 = index.clone();
-            /* Java local class: move it out of the function
-pub struct ProductivityNumberStringHud {
-    pub base: NumberStringHud,
-}
-
-
-impl ProductivityNumberStringHud {
-                
-
-                pub fn new_struct() -> Self {
-                    let mut this = Self {
-            base: NumberStringHud::new_struct(String::from("Productivity:"), 999, { let java_field = jcall!(this.base.basicHudFactory).ABSOLUTE.clone(); java_field }.clone(), { let java_field = jcall!(this.base.basicHudFactory).HORIZONTAL.clone(); java_field }.clone(), 0, this.base.basicColor.clone()),
-                    };
-                    // super(...) is in the struct literal above
-                    this
-                }
-
-                pub fn new() -> Option<Rc<RefCell<Self>>> {
-                    Some(Rc::new(RefCell::new(Self::new_struct())))
-                }
-                
-
-                pub fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-                    let mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = jcall!(graphics).getFont();
-                    self.updateMaxWidth = self.base.textX.clone();
-                    self.updateMaxHeight = { let java_value = (self.base.y + ((self.base.firstIndex + 1) * jcall!(font).getHeight())).clone(); java_value };
-                    { let java_arguments = (graphics.clone(),); self.base.updateMeasurement(java_arguments.0) };
-                }
-}
-impl std::ops::Deref for ProductivityNumberStringHud {
-    type Target = NumberStringHud;
-    fn deref(&self) -> &Self::Target { &self.base }
-}
-impl std::ops::DerefMut for ProductivityNumberStringHud {
-    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
-}
-
-impl crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn for ProductivityNumberStringHud {
-    fn as_NumberStringHud(&self) -> &crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHud { &self.base }
-    fn as_NumberStringHud_mut(&mut self) -> &mut crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHud { &mut self.base }
-}
-impl crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn for ProductivityNumberStringHud {
-    fn as_BasicHud(&self) -> &crate::org::allbinary::game::graphics::hud::BasicHud::BasicHud { &self.base.base }
-    fn as_BasicHud_mut(&mut self) -> &mut crate::org::allbinary::game::graphics::hud::BasicHud::BasicHud { &mut self.base.base }
-}
-impl crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface for ProductivityNumberStringHud {
-    fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::updateMeasurement(self, graphics) }
-}
-impl crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface for ProductivityNumberStringHud {
-    fn paint(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHud::paint(crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn::as_NumberStringHud_mut(self), p1) }
-    fn paintThreed(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHud::paintThreed(crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn::as_NumberStringHud_mut(self), p1) }
-}
-
-*/
-            productivityHud = ProductivityNumberStringHud::new();
-            index += 1;
-            let mut secondIndex: i32 = index.clone();
-            /* Java local class: move it out of the function
-pub struct EfficiencyNumberStringHud {
-    pub base: NumberStringHud,
-}
-
-
-impl EfficiencyNumberStringHud {
-                
-
-                pub fn new_struct() -> Self {
-                    let mut this = Self {
-            base: NumberStringHud::new_struct(String::from("Efficiency:"), 999, { let java_field = jcall!(this.base.basicHudFactory).ABSOLUTE.clone(); java_field }.clone(), { let java_field = jcall!(this.base.basicHudFactory).HORIZONTAL.clone(); java_field }.clone(), 0, this.base.basicColor.clone()),
-                    };
-                    // super(...) is in the struct literal above
-                    this
-                }
-
-                pub fn new() -> Option<Rc<RefCell<Self>>> {
-                    Some(Rc::new(RefCell::new(Self::new_struct())))
-                }
-                
-
-                pub fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-                    { let java_arguments = (graphics.clone(),); self.base.updateMeasurement(java_arguments.0) };
-                    let mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = jcall!(graphics).getFont();
-                    self.updateMaxWidth = self.base.textX.clone();
-                    self.updateMaxHeight = { let java_value = (self.base.y + ((self.base.secondIndex + 1) * jcall!(font).getHeight())).clone(); java_value };
-                }
-}
-impl std::ops::Deref for EfficiencyNumberStringHud {
-    type Target = NumberStringHud;
-    fn deref(&self) -> &Self::Target { &self.base }
-}
-impl std::ops::DerefMut for EfficiencyNumberStringHud {
-    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
-}
-
-impl crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn for EfficiencyNumberStringHud {
-    fn as_NumberStringHud(&self) -> &crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHud { &self.base }
-    fn as_NumberStringHud_mut(&mut self) -> &mut crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHud { &mut self.base }
-}
-impl crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn for EfficiencyNumberStringHud {
-    fn as_BasicHud(&self) -> &crate::org::allbinary::game::graphics::hud::BasicHud::BasicHud { &self.base.base }
-    fn as_BasicHud_mut(&mut self) -> &mut crate::org::allbinary::game::graphics::hud::BasicHud::BasicHud { &mut self.base.base }
-}
-impl crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface for EfficiencyNumberStringHud {
-    fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::updateMeasurement(self, graphics) }
-}
-impl crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface for EfficiencyNumberStringHud {
-    fn paint(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHud::paint(crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn::as_NumberStringHud_mut(self), p1) }
-    fn paintThreed(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHud::paintThreed(crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn::as_NumberStringHud_mut(self), p1) }
-}
-
-*/
-            efficiencyHud = EfficiencyNumberStringHud::new();
-            index += 1;
-            let mut HEALTH: String = this.HEALTH.clone();
-            let mut thirdIndex: i32 = index.clone();
-            /* Java local class: move it out of the function
-pub struct HealthNumberStringHud {
-    pub base: NumberStringHud,
-}
-
-
-impl HealthNumberStringHud {
-                
-
-                pub fn new_struct() -> Self {
-                    let mut this = Self {
-            base: NumberStringHud::new_struct(this.HEALTH.clone(), 99999, { let java_field = jcall!(this.base.basicHudFactory).ABSOLUTE.clone(); java_field }.clone(), { let java_field = jcall!(this.base.basicHudFactory).HORIZONTAL.clone(); java_field }.clone(), 0, this.base.basicColor.clone()),
-                    };
-                    // super(...) is in the struct literal above
-                    this
-                }
-
-                pub fn new() -> Option<Rc<RefCell<Self>>> {
-                    Some(Rc::new(RefCell::new(Self::new_struct())))
-                }
-                
-
-                pub fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-                    let mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = jcall!(graphics).getFont();
-                    self.updateMaxWidth = self.base.textX.clone();
-                    self.updateMaxHeight = { let java_value = (self.base.y + ((self.base.thirdIndex + 1) * jcall!(font).getHeight())).clone(); java_value };
-                    { let java_arguments = (graphics.clone(),); self.base.updateMeasurement(java_arguments.0) };
-                }
-}
-impl std::ops::Deref for HealthNumberStringHud {
-    type Target = NumberStringHud;
-    fn deref(&self) -> &Self::Target { &self.base }
-}
-impl std::ops::DerefMut for HealthNumberStringHud {
-    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
-}
-
-impl crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn for HealthNumberStringHud {
-    fn as_NumberStringHud(&self) -> &crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHud { &self.base }
-    fn as_NumberStringHud_mut(&mut self) -> &mut crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHud { &mut self.base }
-}
-impl crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn for HealthNumberStringHud {
-    fn as_BasicHud(&self) -> &crate::org::allbinary::game::graphics::hud::BasicHud::BasicHud { &self.base.base }
-    fn as_BasicHud_mut(&mut self) -> &mut crate::org::allbinary::game::graphics::hud::BasicHud::BasicHud { &mut self.base.base }
-}
-impl crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface for HealthNumberStringHud {
-    fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::updateMeasurement(self, graphics) }
-}
-impl crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface for HealthNumberStringHud {
-    fn paint(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHud::paint(crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn::as_NumberStringHud_mut(self), p1) }
-    fn paintThreed(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHud::paintThreed(crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn::as_NumberStringHud_mut(self), p1) }
-}
-
-*/
-            let mut totalLength: i32 = (HEALTH.chars().count() as i32) + 1;
-            healthHud = HealthNumberStringHud::new();
-            let mut fourthIndex: i32 = index.clone();
-            /* Java local class: move it out of the function
-pub struct MaxHealthNumberStringHud {
-    pub base: NumberStringHud,
-}
-
-
-impl MaxHealthNumberStringHud {
-                
-
-                pub fn new_struct() -> Self {
-                    let mut this = Self {
-            base: NumberStringHud::new_struct(String::from("/ "), 99999, { let java_field = jcall!(this.base.basicHudFactory).ABSOLUTE.clone(); java_field }.clone(), { let java_field = jcall!(this.base.basicHudFactory).HORIZONTAL.clone(); java_field }.clone(), 0, this.base.basicColor.clone()),
-                    };
-                    // super(...) is in the struct literal above
-                    this
-                }
-
-                pub fn new() -> Option<Rc<RefCell<Self>>> {
-                    Some(Rc::new(RefCell::new(Self::new_struct())))
-                }
-                
-
-                pub fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-                    { let java_arguments = (graphics.clone(),); self.base.updateMeasurement(java_arguments.0) };
-                    let mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = jcall!(graphics).getFont();
-                    self.updateMaxWidth = { let java_value = (self.base.textX + (self.base.totalLength * jcall!(font).getHeight())).clone(); java_value };
-                    self.updateMaxHeight = { let java_value = (self.base.y + ((self.base.fourthIndex + 1) * jcall!(font).getHeight())).clone(); java_value };
-                }
-}
-impl std::ops::Deref for MaxHealthNumberStringHud {
-    type Target = NumberStringHud;
-    fn deref(&self) -> &Self::Target { &self.base }
-}
-impl std::ops::DerefMut for MaxHealthNumberStringHud {
-    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
-}
-
-impl crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn for MaxHealthNumberStringHud {
-    fn as_NumberStringHud(&self) -> &crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHud { &self.base }
-    fn as_NumberStringHud_mut(&mut self) -> &mut crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHud { &mut self.base }
-}
-impl crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn for MaxHealthNumberStringHud {
-    fn as_BasicHud(&self) -> &crate::org::allbinary::game::graphics::hud::BasicHud::BasicHud { &self.base.base }
-    fn as_BasicHud_mut(&mut self) -> &mut crate::org::allbinary::game::graphics::hud::BasicHud::BasicHud { &mut self.base.base }
-}
-impl crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface for MaxHealthNumberStringHud {
-    fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::updateMeasurement(self, graphics) }
-}
-impl crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface for MaxHealthNumberStringHud {
-    fn paint(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHud::paint(crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn::as_NumberStringHud_mut(self), p1) }
-    fn paintThreed(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHud::paintThreed(crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn::as_NumberStringHud_mut(self), p1) }
-}
-
-*/
-            maxHealthHud = MaxHealthNumberStringHud::new();
+            productivityHud = BuildingNumberHud::new(String::from("Productivity:"), 999, basicHudFactory.clone(), basicColor.clone(), textX.clone(), y.clone(), 1, 0, true).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn>>);
+            efficiencyHud = BuildingNumberHud::new(String::from("Efficiency:"), 999, basicHudFactory.clone(), basicColor.clone(), textX.clone(), y.clone(), 2, 0, false).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn>>);
+            healthHud = BuildingNumberHud::new(this.HEALTH.clone(), 99999, basicHudFactory.clone(), basicColor.clone(), textX.clone(), y.clone(), 3, 0, true).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn>>);
+            maxHealthHud = { let java_value = (BuildingNumberHud::new(String::from("/ "), 99999, basicHudFactory.clone(), basicColor.clone(), textX.clone(), y.clone(), 3, (this.HEALTH.chars().count() as i32) + 1, false).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn>>)).clone(); java_value };
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(this.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(this.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
         this.productivityHud = productivityHud.clone();
@@ -382,7 +157,7 @@ impl crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterf
         { let java_receiver = self.efficiencyHud.clone(); let java_arguments = (jcall!(buildingLayer).getEfficiency() / 100,); jcall!(java_receiver).set(java_arguments.0); };
         self.currentHealth = { let java_value = (jcall!(jcall!(buildingLayer).getHealthInterface()).getHealth()).clone(); java_value };
         jcall!(self.healthHud).set(self.currentHealth.clone());
-        self.myFontProcessor = self.updateMyFontProcessor.clone();
+        self.myFontProcessor = { let java_value = (self.updateMyFontProcessor).clone(); java_value }.clone();
         { let java_receiver = self.maxHealthHud.clone(); let java_arguments = (jcall!(jcall!(buildingLayer).getHealthInterface()).getMaxHealth(),); jcall!(java_receiver).set(java_arguments.0); };
     }
     
@@ -420,6 +195,79 @@ impl crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontI
 impl crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface for BuildingInfoHudPaintable {
     fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::paint(self, graphics) }
     fn paintThreed(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { crate::org::allbinary::graphics::paint::Paintable::Paintable::paintThreed(crate::org::allbinary::graphics::paint::Paintable::PaintableDyn::as_Paintable_mut(self), p1) }
+}
+
+
+pub struct BuildingNumberHud {
+    pub base: NumberStringHud,
+    pub baseTextX: i32,
+    pub baseY: i32,
+    pub row: i32,
+    pub prefixLength: i32,
+    pub positionBeforeMeasurement: bool,
+}
+
+
+impl BuildingNumberHud {
+        
+
+        pub fn new_struct(mut label: String, mut maximum: i32, mut basicHudFactory: Option<Rc<RefCell<BasicHudFactory>>>, mut basicColor: Option<Rc<RefCell<BasicColor>>>, mut baseTextX: i32, mut baseY: i32, mut row: i32, mut prefixLength: i32, mut positionBeforeMeasurement: bool) -> Self {
+            let mut this = Self {
+            base: NumberStringHud::new_struct(label.clone(), maximum.clone(), ({ let java_field = jcall!(basicHudFactory).ABSOLUTE.clone(); java_field }).clone(), ({ let java_field = jcall!(basicHudFactory).HORIZONTAL.clone(); java_field }).clone(), 0, basicColor.clone()),
+            baseTextX: 0,
+            baseY: 0,
+            row: 0,
+            prefixLength: 0,
+            positionBeforeMeasurement: false,
+            };
+            // super(...) is in the struct literal above
+            this.baseTextX = baseTextX.clone();
+            this.baseY = baseY.clone();
+            this.row = row.clone();
+            this.prefixLength = prefixLength.clone();
+            this.positionBeforeMeasurement = positionBeforeMeasurement.clone();
+            this
+        }
+
+        pub fn new(mut label: String, mut maximum: i32, mut basicHudFactory: Option<Rc<RefCell<BasicHudFactory>>>, mut basicColor: Option<Rc<RefCell<BasicColor>>>, mut baseTextX: i32, mut baseY: i32, mut row: i32, mut prefixLength: i32, mut positionBeforeMeasurement: bool) -> Option<Rc<RefCell<Self>>> {
+            Some(Rc::new(RefCell::new(Self::new_struct(label, maximum, basicHudFactory, basicColor, baseTextX, baseY, row, prefixLength, positionBeforeMeasurement))))
+        }
+        
+
+        pub fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
+            if !self.positionBeforeMeasurement {
+                { let java_arguments = (graphics.clone(),); self.base.updateMeasurement(java_arguments.0) };
+            }
+            let mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = jcall!(graphics).getFont();
+            self.updateMaxWidth = { let java_value = (self.baseTextX + self.prefixLength * jcall!(font).getHeight()).clone(); java_value };
+            self.updateMaxHeight = { let java_value = (self.baseY + self.row * jcall!(font).getHeight()).clone(); java_value };
+            if self.positionBeforeMeasurement {
+                { let java_arguments = (graphics.clone(),); self.base.updateMeasurement(java_arguments.0) };
+            }
+        }
+}
+impl std::ops::Deref for BuildingNumberHud {
+    type Target = NumberStringHud;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for BuildingNumberHud {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+impl crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn for BuildingNumberHud {
+    fn as_NumberStringHud(&self) -> &crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHud { &self.base }
+    fn as_NumberStringHud_mut(&mut self) -> &mut crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHud { &mut self.base }
+}
+impl crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn for BuildingNumberHud {
+    fn as_BasicHud(&self) -> &crate::org::allbinary::game::graphics::hud::BasicHud::BasicHud { &self.base.base }
+    fn as_BasicHud_mut(&mut self) -> &mut crate::org::allbinary::game::graphics::hud::BasicHud::BasicHud { &mut self.base.base }
+}
+impl crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface for BuildingNumberHud {
+    fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::updateMeasurement(self, graphics) }
+}
+impl crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface for BuildingNumberHud {
+    fn paint(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHud::paint(crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn::as_NumberStringHud_mut(self), p1) }
+    fn paintThreed(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHud::paintThreed(crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn::as_NumberStringHud_mut(self), p1) }
 }
 
 

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.modules.configuration
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -60,7 +60,7 @@ impl UserConfiguration {
             timeCreated: None,
             timeLastModified: None,
         };
-        this.userEmailConfigurationInterface = (UserEmailConfiguration::new()).clone() /* as UserEmailConfigurationInterface */;
+        this.userEmailConfigurationInterface = (UserEmailConfiguration::new()).clone().map(|reference| reference as Rc<RefCell<dyn UserEmailConfigurationInterface>>);
         this.timeCreated = TimeCreated::new1(0);
         this.timeLastModified = TimeLastModified::new1(0);
         this
@@ -77,9 +77,9 @@ impl UserConfiguration {
             timeCreated: None,
             timeLastModified: None,
         };
-        this.userEmailConfigurationInterface = (UserEmailConfiguration::new1(hashMap.clone())).clone() /* as UserEmailConfigurationInterface */;
-        this.timeCreated = { let java_value = (TimeCreated::new1({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(EntryData::getInstance()).TIMECREATED.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
-        this.timeLastModified = { let java_value = (TimeLastModified::new1({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(EntryData::getInstance()).LASTMODIFIED.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
+        this.userEmailConfigurationInterface = (UserEmailConfiguration::new1(hashMap.clone())).clone().map(|reference| reference as Rc<RefCell<dyn UserEmailConfigurationInterface>>);
+        this.timeCreated = { let java_value = (TimeCreated::new1({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(EntryData::getInstance()).TIMECREATED.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
+        this.timeLastModified = { let java_value = (TimeLastModified::new1({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(EntryData::getInstance()).LASTMODIFIED.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
         this
     }
 

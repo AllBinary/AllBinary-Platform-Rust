@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.animation.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -41,10 +41,26 @@ pub struct ImageArraySpecialAnimation {
     pub loopCountTotal: i32,
 }
 
-// impl SpecialAnimationInterface for ImageArraySpecialAnimation with the methods of the trait
+impl SpecialAnimationInterface for ImageArraySpecialAnimation {
+    fn setLastFrame(&mut self) { Self::setLastFrame(self) }
+    fn isComplete(&mut self) -> bool { Self::isComplete(self) }
+}
 impl crate::org::allbinary::animation::AnimationInterface::AnimationInterface for ImageArraySpecialAnimation {
     fn nextFrame(&mut self) { Self::nextFrame(self) }
     fn paintThreedXYZ(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, p2: i32, p3: i32, p4: i32) { crate::org::allbinary::animation::Animation::Animation::paintThreedXYZ(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self), p1, p2, p3, p4) }
+}
+impl crate::org::allbinary::animation::IndexedAnimationInterface::IndexedAnimationInterface for ImageArraySpecialAnimation {
+    fn reset(&mut self) { Self::reset(self) }
+    fn setFrame(&mut self, p1: i32) { crate::org::allbinary::animation::image::ImageArrayAnimation::ImageArrayAnimation::setFrame(crate::org::allbinary::animation::image::ImageArrayAnimation::ImageArrayAnimationDyn::as_ImageArrayAnimation_mut(self), p1) }
+    fn getFrame(&mut self) -> i32 { crate::org::allbinary::animation::image::ImageArrayAnimation::ImageArrayAnimation::getFrame(crate::org::allbinary::animation::image::ImageArrayAnimation::ImageArrayAnimationDyn::as_ImageArrayAnimation_mut(self)) }
+}
+impl crate::org::allbinary::animation::SequenceInterface::SequenceInterface for ImageArraySpecialAnimation {
+    fn setSequence(&mut self, p1: Vec<i32>) { crate::org::allbinary::animation::image::ImageArrayAnimation::ImageArrayAnimation::setSequence(crate::org::allbinary::animation::image::ImageArrayAnimation::ImageArrayAnimationDyn::as_ImageArrayAnimation_mut(self), p1) }
+    fn getSequence(&mut self) -> Vec<i32> { crate::org::allbinary::animation::image::ImageArrayAnimation::ImageArrayAnimation::getSequence(crate::org::allbinary::animation::image::ImageArrayAnimation::ImageArrayAnimationDyn::as_ImageArrayAnimation_mut(self)) }
+}
+impl crate::org::allbinary::animation::SequentialAnimationInterface::SequentialAnimationInterface for ImageArraySpecialAnimation {
+    fn getSize(&mut self) -> i32 { crate::org::allbinary::animation::image::ImageArrayAnimation::ImageArrayAnimation::getSize(crate::org::allbinary::animation::image::ImageArrayAnimation::ImageArrayAnimationDyn::as_ImageArrayAnimation_mut(self)) }
+    fn previousFrame(&mut self) { crate::org::allbinary::animation::image::ImageArrayAnimation::ImageArrayAnimation::previousFrame(crate::org::allbinary::animation::image::ImageArrayAnimation::ImageArrayAnimationDyn::as_ImageArrayAnimation_mut(self)) }
 }
 impl crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface for ImageArraySpecialAnimation {
     fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) { Self::paintXY(self, graphics, x, y) }
@@ -91,7 +107,7 @@ impl ImageArraySpecialAnimation {
 
     pub fn nextFrame(&mut self) {
         if self.getFrame() > 0 {
-            if { let java_receiver = self.timeDelayHelper.clone(); let java_arguments = ({ let java_field = jcall!(GameTickTimeDelayHelperFactory::getInstance()).startTime.clone(); java_field }.clone(),); let java_result = jcall!(java_receiver).isTime(java_arguments.0); java_result } {
+            if { let java_receiver = self.timeDelayHelper.clone(); let java_arguments = (({ let java_field = jcall!(GameTickTimeDelayHelperFactory::getInstance()).startTime.clone(); java_field }).clone(),); let java_result = jcall!(java_receiver).isTime(java_arguments.0); java_result } {
                 self.previousFrame();
                 if self.getFrame() == 0 {
                     self.loopCount += 1;
@@ -111,7 +127,7 @@ impl ImageArraySpecialAnimation {
     
 
     pub fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) {
-        x = { let java_value = ({ let java_value = jcall!(DisplayInfoSingleton::getInstance()).getLastHalfWidth(); java_value } - ({ let java_value = jcall!({ let java_arguments = (jcall!(self.circularIndexUtil).getIndex(),); self.getImage(java_arguments.0) }).getWidth(); java_value } >> 1)).clone(); java_value };
+        x = { let java_value = (({ let java_value = jcall!(DisplayInfoSingleton::getInstance()).getLastHalfWidth(); java_value }) - (({ let java_value = jcall!({ let java_arguments = (jcall!(self.circularIndexUtil).getIndex(),); self.getImage(java_arguments.0) }).getWidth(); java_value }) >> 1)).clone(); java_value };
         y = 5;
         { let java_arguments = (graphics.clone(), x.clone(), y.clone(),); self.base.paintXY(java_arguments.0, java_arguments.1, java_arguments.2) };
     }

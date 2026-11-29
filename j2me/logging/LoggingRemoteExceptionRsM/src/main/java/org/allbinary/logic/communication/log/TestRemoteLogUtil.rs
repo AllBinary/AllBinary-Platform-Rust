@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.log
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -44,10 +44,10 @@ impl TestRemoteLogUtil {
     pub fn new_struct() -> Self {
         let mut this = Self {
         };
-        jcall!(Globals::getInstance()).init({ let java_argument = jcall!(std::any::type_name_of_val(&this)).getClassLoader(); java_argument }, TestRemoteLogUtil_PATH.with(Clone::clone).clone());
+        jcall!(Globals::getInstance()).init({ let java_argument = crate::java::lang::ClassLoader::ClassLoader::getSystemClassLoader(); java_argument }, TestRemoteLogUtil_PATH.with(Clone::clone).clone());
         let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
         let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-        jcall!(logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from("Test")), String::from("TestClass"), crate::java_into_object(format!("{}: {:?}", "Exception", (String::from("Pretend Exception")))));
+        jcall!(logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from("Test")), String::from("TestClass"), crate::java_into_object(format!("{}: {:?}", "Exception", (String::from("Pretend Exception")))));
         this
     }
 

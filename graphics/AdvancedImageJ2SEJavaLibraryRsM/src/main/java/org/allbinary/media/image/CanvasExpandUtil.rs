@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.media.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -75,7 +75,7 @@ impl CanvasExpandUtil {
         for index in (0..size) {
             bufferedImage = { let java_value = (bufferedImageArray[(index) as usize]).clone(); java_value }.clone();
             subBufferedImageArray[(index) as usize] = jcall!(imageUtil).createBufferedImage(bufferedImage.clone(), jcall!(bufferedImage).getWidth() + increaseX, jcall!(bufferedImage).getHeight() + increaseY, false);
-            jcall!(visitor).visit(subBufferedImageArray[(index) as usize].clone(), { let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }.clone(), index.clone());
+            jcall!(visitor).visit(subBufferedImageArray[(index) as usize].clone(), ({ let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }).clone(), index.clone());
         }
     }
 }

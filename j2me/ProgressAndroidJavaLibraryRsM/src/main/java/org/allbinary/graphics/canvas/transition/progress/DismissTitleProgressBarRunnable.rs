@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.canvas.transition.progress
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -49,7 +49,7 @@ impl DismissTitleProgressBarRunnable {
             ZOOM_OUT_AND_IN: Vec::new(),
         };
         this.logUtil = LogUtil::getInstance();
-        this.ZOOM_OUT_AND_IN = vec![{ let java_field = jcall!(TransistionTypes::getInstance()).ZOOM_OUT.clone(); java_field }.clone(), { let java_field = jcall!(TransistionTypes::getInstance()).ZOOM_IN.clone(); java_field }.clone()];
+        this.ZOOM_OUT_AND_IN = vec![({ let java_field = jcall!(TransistionTypes::getInstance()).ZOOM_OUT.clone(); java_field }).clone(), ({ let java_field = jcall!(TransistionTypes::getInstance()).ZOOM_IN.clone(); java_field }).clone()];
         // super(...) is in the struct literal above
         this
     }
@@ -68,7 +68,7 @@ impl DismissTitleProgressBarRunnable {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(self.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).RUN.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -82,12 +82,12 @@ impl std::ops::DerefMut for DismissTitleProgressBarRunnable {
 }
 
 impl crate::org::allbinary::graphics::canvas::transition::progress::ProgressRunnable::ProgressRunnableDyn for DismissTitleProgressBarRunnable {
-    fn as_ProgressRunnable(&self) -> &crate::org::allbinary::graphics::canvas::transition::progress::ProgressRunnable::ProgressRunnable { &self.base }
-    fn as_ProgressRunnable_mut(&mut self) -> &mut crate::org::allbinary::graphics::canvas::transition::progress::ProgressRunnable::ProgressRunnable { &mut self.base }
+    fn as_ProgressRunnable(&self) -> &crate::org::allbinary::graphics::canvas::transition::progress::ProgressRunnable::ProgressRunnable { &self }
+    fn as_ProgressRunnable_mut(&mut self) -> &mut crate::org::allbinary::graphics::canvas::transition::progress::ProgressRunnable::ProgressRunnable { &mut self }
 }
 impl crate::org::allbinary::thread::ARunnable::ARunnableDyn for DismissTitleProgressBarRunnable {
-    fn as_ARunnable(&self) -> &crate::org::allbinary::thread::ARunnable::ARunnable { &self.base.base }
-    fn as_ARunnable_mut(&mut self) -> &mut crate::org::allbinary::thread::ARunnable::ARunnable { &mut self.base.base }
+    fn as_ARunnable(&self) -> &crate::org::allbinary::thread::ARunnable::ARunnable { &self }
+    fn as_ARunnable_mut(&mut self) -> &mut crate::org::allbinary::thread::ARunnable::ARunnable { &mut self }
 }
 impl crate::Runnable for DismissTitleProgressBarRunnable {
     fn run(&mut self) { Self::run(self) }

@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.data.tables.generator
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -54,7 +54,7 @@ impl IdGeneratorEntityFactory {
 
     pub fn getInstance() -> Option<Rc<RefCell<dyn IdGeneratorEntityInterface>>> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            return Some((IdGeneratorEntity::new()).clone() /* as IdGeneratorEntityInterface */);
+            return Some((IdGeneratorEntity::new()).clone().map(|reference| reference as Rc<RefCell<dyn IdGeneratorEntityInterface>>));
         })) {
             Ok(java_return) => java_return,
             Err(e) => {
@@ -62,7 +62,7 @@ impl IdGeneratorEntityFactory {
 
             let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from("ServerLicenseRequestEntityFactory")), { let java_field = jcall!(commonStrings).GET_INSTANCE.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from("ServerLicenseRequestEntityFactory")), ({ let java_field = jcall!(commonStrings).GET_INSTANCE.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             return None;
             None
             }

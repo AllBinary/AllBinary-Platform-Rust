@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.logic.io.file
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -58,8 +58,8 @@ impl FileUnamedUtil {
 
     pub fn process(&mut self, mut string: String) -> String {
         let mut simplifiedString: String = string.to_lowercase();
-        simplifiedString = { let java_value = (simplifiedString.replace(&({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }).to_string(), &({ let java_field = jcall!(self.commonSeps).UNDERSCORE.clone(); java_field }).to_string())).clone(); java_value };
-        simplifiedString = { let java_value = (simplifiedString.replace(&({ let java_field = jcall!(self.commonSeps).DASH.clone(); java_field }).to_string(), &({ let java_field = jcall!(self.commonSeps).UNDERSCORE.clone(); java_field }).to_string())).clone(); java_value };
+        simplifiedString = { let java_value = (simplifiedString.replace(&(({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field })).to_string(), &(({ let java_field = jcall!(self.commonSeps).UNDERSCORE.clone(); java_field })).to_string())).clone(); java_value };
+        simplifiedString = { let java_value = (simplifiedString.replace(&(({ let java_field = jcall!(self.commonSeps).DASH.clone(); java_field })).to_string(), &(({ let java_field = jcall!(self.commonSeps).UNDERSCORE.clone(); java_field })).to_string())).clone(); java_value };
         return simplifiedString.clone();
     }
 }

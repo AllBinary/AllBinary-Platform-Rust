@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module.actions.script.condition.processors.output
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -64,7 +64,7 @@ impl ImageActionScriptOutputProcessor {
     pub fn process(mut imageActionScriptOutputInterface: Option<Rc<RefCell<dyn ImageActionScriptOutputInterface>>>, mut frame: Option<i64>) {
         let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
         let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-        jcall!(logUtil).putF(format!("{}{}", String::from("Start - Processing at: "), jcall!(imageActionScriptOutputInterface).toString()), crate::java_into_object(String::from("ImageActionScriptOutputProcessor")), { let java_field = jcall!(commonStrings).PROCESS.clone(); java_field }.clone());
+        jcall!(logUtil).putF(format!("{}{}", String::from("Start - Processing at: "), jcall!(imageActionScriptOutputInterface).toString()), crate::java_into_object(String::from("ImageActionScriptOutputProcessor")), ({ let java_field = jcall!(commonStrings).PROCESS.clone(); java_field }).clone());
         let mut imageTypes: Option<Rc<RefCell<ImageTypes>>> = jcall!(imageActionScriptOutputInterface).getImageTypes();
         let mut vector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(imageTypes).getVector();
         let mut size: i32 = jcall!(vector).size();

@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.logic.io
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -88,7 +88,7 @@ impl LineReader {
 
     pub fn hasNext(&mut self) -> bool {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut nextIndex: i32 = { let java_from = (self.index).max(0) as usize; self.string.get(java_from..).and_then(|java_rest| java_rest.find(&{ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field })).map(|index| (index + java_from) as i32).unwrap_or(-1) };
+            let mut nextIndex: i32 = { let java_from = (self.index).max(0) as usize; self.string.get(java_from..).and_then(|java_rest| java_rest.find(&({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }))).map(|index| (index + java_from) as i32).unwrap_or(-1) };
             if nextIndex == -1 {
                 return Some(false);
             }
@@ -98,7 +98,7 @@ impl LineReader {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("hasNext"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("hasNext"), crate::java_into_object(e.clone()));
             {
             }
             return false;
@@ -111,7 +111,7 @@ impl LineReader {
     // throws Exception
     pub fn next(&mut self) -> String {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut nextIndex: i32 = { let java_from = (self.index).max(0) as usize; self.string.get(java_from..).and_then(|java_rest| java_rest.find(&{ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field })).map(|index| (index + java_from) as i32).unwrap_or(-1) };
+            let mut nextIndex: i32 = { let java_from = (self.index).max(0) as usize; self.string.get(java_from..).and_then(|java_rest| java_rest.find(&({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }))).map(|index| (index + java_from) as i32).unwrap_or(-1) };
             if nextIndex == -1 {
                 panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("next() should have been called first"))));
             }
@@ -123,7 +123,7 @@ impl LineReader {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("next"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("next"), crate::java_into_object(e.clone()));
             {
             }
             panic!("{:?}", e);

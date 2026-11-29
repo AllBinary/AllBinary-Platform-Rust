@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.pickup
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -49,7 +49,7 @@ pub struct PickupBehavior {
     pub ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>,
 }
 
-pub static mut PickupBehavior_NULL_PICKUP_BEHAVIOR: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone());
+pub static mut PickupBehavior_NULL_PICKUP_BEHAVIOR: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 impl PickupBehaviorInterface for PickupBehavior {
     fn doPickup(&mut self, mut pickupProcessorInterface: Option<Rc<RefCell<dyn PickupProcessorInterface>>>) { Self::doPickup(self, pickupProcessorInterface) }
     fn doPickupLayer(&mut self, mut pickupLayerInterface: Option<Rc<RefCell<dyn PickedUpLayerInterface>>>) { Self::doPickupLayer(self, pickupLayerInterface) }
@@ -63,7 +63,7 @@ impl PickupBehavior {
     
 
     pub fn getNullInstance() -> Option<Rc<RefCell<PickupBehavior>>> {
-        if match (&unsafe { PickupBehavior_NULL_PICKUP_BEHAVIOR.clone() }, &{ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&unsafe { PickupBehavior_NULL_PICKUP_BEHAVIOR.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             unsafe { *PickupBehavior_NULL_PICKUP_BEHAVIOR = crate::java_into_object(PickupBehavior::new(CollidableCompositeLayer::getNullInstance(), 0)) };
         }
         return { let java_object = (unsafe { PickupBehavior_NULL_PICKUP_BEHAVIOR.clone() }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<PickupBehavior>>>>().expect("ClassCastException").clone()) };
@@ -89,7 +89,7 @@ impl PickupBehavior {
 
     pub fn doPickup(&mut self, mut pickupProcessorInterface: Option<Rc<RefCell<dyn PickupProcessorInterface>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut healthInterfaceCompositeInterface: Option<Rc<RefCell<dyn HealthInterfaceCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn HealthInterfaceCompositeInterface>>> { panic!("ClassCastException: a Rust dyn CollidableCompositeLayer cannot be cast to HealthInterfaceCompositeInterface") })();
+            let mut healthInterfaceCompositeInterface: Option<Rc<RefCell<dyn HealthInterfaceCompositeInterface>>> = panic!("ClassCastException: a Rust dyn CollidableCompositeLayer cannot be cast to HealthInterfaceCompositeInterface");
             if jcall!(jcall!(healthInterfaceCompositeInterface).getHealthInterface()).isAlive() {
                 jcall!(pickupProcessorInterface).process(self.ownerLayerInterface.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>));
             }
@@ -99,7 +99,7 @@ impl PickupBehavior {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(self.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("doPickup"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("doPickup"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -110,12 +110,12 @@ impl PickupBehavior {
             let mut pickedUpLayerInterfaceFactoryInterface: Option<Rc<RefCell<dyn PickedUpLayerInterfaceFactoryInterface>>> = jcall!(pickupLayerInterface).getPickedUpLayerInterfaceFactoryInterface();
             let mut pickedUpLayerType: Option<Rc<RefCell<PickedUpLayerType>>> = jcall!(pickedUpLayerInterfaceFactoryInterface).getPickedUpLayerType();
             let mut pickedUpLayerTypeFactory: Option<Rc<RefCell<PickedUpLayerTypeFactory>>> = PickedUpLayerTypeFactory::getInstance();
-            if match (&pickedUpLayerType, &{ let java_field = jcall!(pickedUpLayerTypeFactory).BEAM.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || match (&pickedUpLayerType, &{ let java_field = jcall!(pickedUpLayerTypeFactory).MINE.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || match (&pickedUpLayerType, &{ let java_field = jcall!(pickedUpLayerTypeFactory).PROJECTILE.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || match (&pickedUpLayerType, &{ let java_field = jcall!(pickedUpLayerTypeFactory).ENHANCEMENT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if match (&pickedUpLayerType, &({ let java_field = jcall!(pickedUpLayerTypeFactory).BEAM.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || match (&pickedUpLayerType, &({ let java_field = jcall!(pickedUpLayerTypeFactory).MINE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || match (&pickedUpLayerType, &({ let java_field = jcall!(pickedUpLayerTypeFactory).PROJECTILE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || match (&pickedUpLayerType, &({ let java_field = jcall!(pickedUpLayerTypeFactory).ENHANCEMENT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 self.add((|| -> Option<Rc<RefCell<dyn CountedPickedUpLayerInterfaceFactoryInterface>>> { panic!("ClassCastException: a Rust dyn PickedUpLayerInterfaceFactoryInterface cannot be cast to dyn CountedPickedUpLayerInterfaceFactoryInterface") })());
-            } else if match (&jcall!(pickedUpLayerInterfaceFactoryInterface).getPickedUpLayerType(), &{ let java_field = jcall!(pickedUpLayerTypeFactory).PART.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                let mut collidableDestroyableDamageableLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>> { panic!("ClassCastException: a Rust dyn CollidableCompositeLayer cannot be cast to CollidableDestroyableDamageableLayer") })();
+            } else if match (&jcall!(pickedUpLayerInterfaceFactoryInterface).getPickedUpLayerType(), &({ let java_field = jcall!(pickedUpLayerTypeFactory).PART.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+                let mut collidableDestroyableDamageableLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>> = panic!("ClassCastException: a Rust dyn CollidableCompositeLayer cannot be cast to CollidableDestroyableDamageableLayer");
                 jcall!(collidableDestroyableDamageableLayer).addPart(pickedUpLayerInterfaceFactoryInterface.clone());
-            } else if match (&pickedUpLayerType, &{ let java_field = jcall!(pickedUpLayerTypeFactory).NONE.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            } else if match (&pickedUpLayerType, &({ let java_field = jcall!(pickedUpLayerTypeFactory).NONE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             } else {
                 let mut pickupProcessorInterface: Option<Rc<RefCell<dyn PickupProcessorInterface>>> = (|| -> Option<Rc<RefCell<dyn PickupProcessorInterface>>> { panic!("ClassCastException: a Rust dyn PickedUpLayerInterfaceFactoryInterface cannot be cast to dyn PickupProcessorInterface") })();
                 self.doPickup(pickupProcessorInterface.clone());
@@ -127,7 +127,7 @@ impl PickupBehavior {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            PreLogUtil::putOE({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("doPickup"), crate::java_into_object(e.clone()));
+            PreLogUtil::putOE(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("doPickup"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -140,14 +140,14 @@ impl PickupBehavior {
     
 
     pub fn addAt(&mut self, mut countedPickedUpLayerInterfaceFactoryInterface: Option<Rc<RefCell<dyn CountedPickedUpLayerInterfaceFactoryInterface>>>, mut partIndex: i32) {
-        let mut collidableDestroyableDamageableLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>> { panic!("ClassCastException: a Rust dyn CollidableCompositeLayer cannot be cast to CollidableDestroyableDamageableLayer") })();
+        let mut collidableDestroyableDamageableLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>> = panic!("ClassCastException: a Rust dyn CollidableCompositeLayer cannot be cast to CollidableDestroyableDamageableLayer");
         let mut countedLayerInterfaceFactory: Option<Rc<RefCell<CountedLayerInterfaceFactoryPart>>> = (jcall!(collidableDestroyableDamageableLayer).getPartInterfaceArray()[(partIndex) as usize]).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<CountedLayerInterfaceFactoryPart>() }, "ClassCastException: not a CountedLayerInterfaceFactoryPart"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<CountedLayerInterfaceFactoryPart>) } });
         jcall!(countedLayerInterfaceFactory).setTotal(jcall!(countedLayerInterfaceFactory).getTotal() + jcall!(countedPickedUpLayerInterfaceFactoryInterface).getTotal());
     }
     
 
     pub fn getFirstAvailableCountedLayerInterfaceFactory(&mut self, mut pickedUpLayerTypeArray: Vec<Option<Rc<RefCell<PickedUpLayerType>>>>) -> Option<Rc<RefCell<CountedLayerInterfaceFactoryPart>>> {
-        let mut collidableDestroyableDamageableLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>> { panic!("ClassCastException: a Rust dyn CollidableCompositeLayer cannot be cast to CollidableDestroyableDamageableLayer") })();
+        let mut collidableDestroyableDamageableLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>> = panic!("ClassCastException: a Rust dyn CollidableCompositeLayer cannot be cast to CollidableDestroyableDamageableLayer");
         let mut partInterfaceArray: Vec<Option<Rc<RefCell<dyn PartInterface>>>> = jcall!(collidableDestroyableDamageableLayer).getPartInterfaceArray();
         let mut size: i32 = (partInterfaceArray.len() as i32).clone();
         let mut nextCountedLayerInterfaceFactory: Option<Rc<RefCell<CountedLayerInterfaceFactoryPart>>> = None;
@@ -173,7 +173,7 @@ impl PickupBehavior {
     // throws Exception
     pub fn getCountedLayerInterfaceFactoryForSlot(&mut self, mut slotIndex: i32) -> Option<Rc<RefCell<CountedLayerInterfaceFactoryPart>>> {
         let mut currentSlot: i32 = 0;
-        let mut collidableDestroyableDamageableLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>> { panic!("ClassCastException: a Rust dyn CollidableCompositeLayer cannot be cast to CollidableDestroyableDamageableLayer") })();
+        let mut collidableDestroyableDamageableLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>> = panic!("ClassCastException: a Rust dyn CollidableCompositeLayer cannot be cast to CollidableDestroyableDamageableLayer");
         let mut partInterfaceArray: Vec<Option<Rc<RefCell<dyn PartInterface>>>> = jcall!(collidableDestroyableDamageableLayer).getPartInterfaceArray();
         let mut size: i32 = (partInterfaceArray.len() as i32).clone();
         let mut nextCountedLayerInterfaceFactory: Option<Rc<RefCell<CountedLayerInterfaceFactoryPart>>> = None;

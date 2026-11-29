@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.logic.math
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -62,10 +62,10 @@ impl MathData {
         this.PLUS = String::from("+");
         this.GREATER_THAN = String::from(">");
         let mut commonSeps: Option<Rc<RefCell<CommonSeps>>> = CommonSeps::getInstance();
-        this.EQUALS = { let java_value = ({ let java_field = jcall!(commonSeps).EQUALS.clone(); java_field }).clone(); java_value }.clone();
-        this.MINUS = { let java_value = ({ let java_field = jcall!(commonSeps).DASH.clone(); java_field }).clone(); java_value }.clone();
-        this.DIVIDE = { let java_value = ({ let java_field = jcall!(commonSeps).FORWARD_SLASH.clone(); java_field }).clone(); java_value }.clone();
-        this.MULTIPLY = { let java_value = ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).STAR.clone(); java_field }).clone(); java_value }.clone();
+        this.EQUALS = { let java_value = (({ let java_field = jcall!(commonSeps).EQUALS.clone(); java_field })).clone(); java_value }.clone();
+        this.MINUS = { let java_value = (({ let java_field = jcall!(commonSeps).DASH.clone(); java_field })).clone(); java_value }.clone();
+        this.DIVIDE = { let java_value = (({ let java_field = jcall!(commonSeps).FORWARD_SLASH.clone(); java_field })).clone(); java_value }.clone();
+        this.MULTIPLY = { let java_value = (({ let java_field = jcall!(CommonPhoneStrings::getInstance()).STAR.clone(); java_field })).clone(); java_value }.clone();
         this
     }
 

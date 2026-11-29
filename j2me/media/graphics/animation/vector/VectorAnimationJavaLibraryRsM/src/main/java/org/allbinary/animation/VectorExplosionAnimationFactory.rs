@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.animation
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -60,7 +60,7 @@ impl VectorExplosionAnimationFactory {
             animationBehaviorFactory: None,
         };
         this.vectorExplosionGenerator = VectorExplosionGenerator::getInstance();
-        this.basicColor = { let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }.clone();
+        this.basicColor = ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone();
         this.animationBehaviorFactory = animationBehaviorFactory.clone();
         this.setBasicColorP(basicColor.clone());
         this
@@ -73,10 +73,10 @@ impl VectorExplosionAnimationFactory {
 
     // throws Exception
     pub fn getInstanceAnimation(&mut self, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> {
-        let mut vectorRotationAnimationInterface: Option<Rc<RefCell<dyn VectorAnimationInterface>>> = (|| -> Option<Rc<RefCell<dyn VectorAnimationInterface>>> { panic!("ClassCastException: a Rust dyn Animation cannot be cast to VectorAnimationInterface") })();
+        let mut vectorRotationAnimationInterface: Option<Rc<RefCell<dyn VectorAnimationInterface>>> = panic!("ClassCastException: a Rust dyn Animation cannot be cast to VectorAnimationInterface");
         let mut frame: i32 = jcall!(vectorRotationAnimationInterface).getFrame();
         let mut framePoints: Vec<Vec<i32>> = jcall!(vectorRotationAnimationInterface).getPoints(frame.clone());
-        let mut points: Vec<Vec<Vec<i32>>> = jcall!(self.vectorExplosionGenerator).getInstance3(framePoints.clone(), 6, { let java_field = jcall!(self.vectorExplosionGenerator).ROTATION.clone(); java_field }.clone());
+        let mut points: Vec<Vec<Vec<i32>>> = jcall!(self.vectorExplosionGenerator).getInstance3(framePoints.clone(), 6, ({ let java_field = jcall!(self.vectorExplosionGenerator).ROTATION.clone(); java_field }).clone());
         return VectorRotationAnimation::new(points.clone(), self.getBasicColorP(), { let java_argument = jcall!(self.animationBehaviorFactory).getOrCreateInstance(); java_argument }).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
     }
     

@@ -12,7 +12,7 @@
 // 
 // Generated Code Do Not Modify
 // package org.allbinary.media.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -68,20 +68,20 @@ impl AndroidImageUtil {
     
 
     pub fn paint(&mut self, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut originalImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut paint: Option<Rc<RefCell<Paint>>>) {
-        let mut androidImage: Option<Rc<RefCell<dyn AndroidImageInterface>>> = (|| -> Option<Rc<RefCell<dyn AndroidImageInterface>>> { panic!("ClassCastException: a Rust dyn Image cannot be cast to AndroidImageInterface") })();
+        let mut androidImage: Option<Rc<RefCell<dyn AndroidImageInterface>>> = panic!("ClassCastException: a Rust dyn Image cannot be cast to AndroidImageInterface");
         jcall!(jcall!(androidImage).getBitmap()).eraseColor(unsafe { crate::android::graphics::Color::Color_TRANSPARENT.clone() }.clone());
         let mut canvas: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>> = jcall!(androidImage).getCanvas();
-        let mut originalAndroidImage: Option<Rc<RefCell<dyn AndroidImageInterface>>> = (|| -> Option<Rc<RefCell<dyn AndroidImageInterface>>> { panic!("ClassCastException: a Rust dyn Image cannot be cast to AndroidImageInterface") })();
+        let mut originalAndroidImage: Option<Rc<RefCell<dyn AndroidImageInterface>>> = panic!("ClassCastException: a Rust dyn Image cannot be cast to AndroidImageInterface");
         jcall!(canvas).as_Canvas_mut().drawBitmap(jcall!(originalAndroidImage).getBitmap(), 0.0_f32, 0.0_f32, paint.clone());
     }
     
 
     pub fn rotate(&mut self, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut originalImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut matrix: Option<Rc<RefCell<Matrix>>>, mut paint: Option<Rc<RefCell<Paint>>>) {
-        let mut androidImage: Option<Rc<RefCell<dyn AndroidImageInterface>>> = (|| -> Option<Rc<RefCell<dyn AndroidImageInterface>>> { panic!("ClassCastException: a Rust dyn Image cannot be cast to AndroidImageInterface") })();
+        let mut androidImage: Option<Rc<RefCell<dyn AndroidImageInterface>>> = panic!("ClassCastException: a Rust dyn Image cannot be cast to AndroidImageInterface");
         jcall!(jcall!(androidImage).getBitmap()).eraseColor(unsafe { crate::android::graphics::Color::Color_TRANSPARENT.clone() }.clone());
         let mut canvas: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>> = jcall!(androidImage).getCanvas();
         jcall!(canvas).as_Canvas_mut().concat(matrix.clone());
-        let mut originalAndroidImage: Option<Rc<RefCell<dyn AndroidImageInterface>>> = (|| -> Option<Rc<RefCell<dyn AndroidImageInterface>>> { panic!("ClassCastException: a Rust dyn Image cannot be cast to AndroidImageInterface") })();
+        let mut originalAndroidImage: Option<Rc<RefCell<dyn AndroidImageInterface>>> = panic!("ClassCastException: a Rust dyn Image cannot be cast to AndroidImageInterface");
         jcall!(canvas).as_Canvas_mut().drawBitmap(jcall!(originalAndroidImage).getBitmap(), 0.0_f32, 0.0_f32, paint.clone());
     }
 }

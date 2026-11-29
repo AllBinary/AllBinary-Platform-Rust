@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.http.request.session
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -34,6 +34,7 @@ use crate::org::allbinary::business::user::role::UserRoleB::UserRoleB;
 use crate::org::allbinary::business::user::role::UserRoleData::UserRoleData;
 use crate::org::allbinary::logic::java::bool::BooleanFactory::BooleanFactory;
 use crate::org::allbinary::logic::string::StringValidationUtil::StringValidationUtil;
+use crate::org::allbinary::globals::GLOBALS2::GLOBALS2;
 use crate::java::lang::Exception::*;
 use super::WeblisketSessionInterface::WeblisketSessionInterface;
 
@@ -101,7 +102,7 @@ impl WeblisketSession {
         let mut request: Option<Rc<RefCell<HttpServletRequest>>> = httpServletRequest.clone();
         this.session = { let java_value = (jcall!(request).getSession(true)).clone(); java_value };
         if false {
-            { let java_arguments = ({ let java_object = (jcall!(propertiesHashMap).get(crate::java_into_object({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); this.setStoreName(java_arguments.0) };
+            { let java_arguments = ({ let java_object = (jcall!(propertiesHashMap).get(crate::java_into_object(({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); this.setStoreName(java_arguments.0) };
         }
         this
     }
@@ -132,7 +133,7 @@ impl WeblisketSession {
     
 
     pub fn setAuthenticated(&mut self) {
-        { let java_receiver = self.session.clone(); let java_arguments = (WeblisketSessionData_AUTHENTICATED.with(Clone::clone).clone(), { let java_field = jcall!(BooleanFactory::getInstance()).TRUE_STRING.clone(); java_field }.clone(),); jcall!(java_receiver).setAttribute(java_arguments.0, java_arguments.1); };
+        { let java_receiver = self.session.clone(); let java_arguments = (crate::org::allbinary::logic::communication::http::request::session::WeblisketSessionData::WeblisketSessionData_AUTHENTICATED.with(Clone::clone).clone(), ({ let java_field = jcall!(BooleanFactory::getInstance()).TRUE_STRING.clone(); java_field }).clone(),); jcall!(java_receiver).setAttribute(java_arguments.0, java_arguments.1); };
     }
     
 
@@ -142,22 +143,22 @@ impl WeblisketSession {
     
 
     pub fn setAttempts(&mut self, mut value: Option<i32>) {
-        jcall!(self.session).setAttribute(WeblisketSessionData_ATTEMPTS.with(Clone::clone).clone(), value.clone());
+        jcall!(self.session).setAttribute(crate::org::allbinary::logic::communication::http::request::session::WeblisketSessionData::WeblisketSessionData_ATTEMPTS.with(Clone::clone).clone(), value.clone());
     }
     
 
     pub fn setTimeout(&mut self, mut value: String) {
-        jcall!(self.session).setAttribute(WeblisketSessionData_TIMEOUT.with(Clone::clone).clone(), value.clone());
+        jcall!(self.session).setAttribute(crate::org::allbinary::logic::communication::http::request::session::WeblisketSessionData::WeblisketSessionData_TIMEOUT.with(Clone::clone).clone(), value.clone());
     }
     
 
     pub fn setStoreName(&mut self, mut value: String) {
-        { let java_receiver = self.session.clone(); let java_arguments = ({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }.clone(), value.clone(),); jcall!(java_receiver).setAttribute(java_arguments.0, java_arguments.1); };
+        { let java_receiver = self.session.clone(); let java_arguments = (({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }).clone(), value.clone(),); jcall!(java_receiver).setAttribute(java_arguments.0, java_arguments.1); };
     }
     
 
     pub fn getWebAppPath(&mut self) -> String {
-        return (jcall!(self.session).getAttribute({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).GLOBALS2.clone(); java_field }).WEBAPPPATH.clone(); java_field }.clone())).clone() /* as String */;
+        return (jcall!(self.session).getAttribute(crate::org::allbinary::globals::GLOBALS2::GLOBALS2_WEBAPPPATH.with(Clone::clone).clone())).clone() /* as String */;
     }
     
 
@@ -177,22 +178,22 @@ impl WeblisketSession {
     
 
     pub fn getAuthentication(&mut self) -> String {
-        return (jcall!(self.session).getAttribute(WeblisketSessionData_AUTHENTICATED.with(Clone::clone).clone())).clone() /* as String */;
+        return (jcall!(self.session).getAttribute(crate::org::allbinary::logic::communication::http::request::session::WeblisketSessionData::WeblisketSessionData_AUTHENTICATED.with(Clone::clone).clone())).clone() /* as String */;
     }
     
 
     pub fn getAttempts(&mut self) -> Option<i32> {
-        return (jcall!(self.session).getAttribute(WeblisketSessionData_ATTEMPTS.with(Clone::clone).clone())).clone() /* as Integer */;
+        return (jcall!(self.session).getAttribute(crate::org::allbinary::logic::communication::http::request::session::WeblisketSessionData::WeblisketSessionData_ATTEMPTS.with(Clone::clone).clone())).clone() /* as Integer */;
     }
     
 
     pub fn getTimeout(&mut self) -> String {
-        return (jcall!(self.session).getAttribute(WeblisketSessionData_TIMEOUT.with(Clone::clone).clone())).clone() /* as String */;
+        return (jcall!(self.session).getAttribute(crate::org::allbinary::logic::communication::http::request::session::WeblisketSessionData::WeblisketSessionData_TIMEOUT.with(Clone::clone).clone())).clone() /* as String */;
     }
     
 
     pub fn getStoreName(&mut self) -> String {
-        return ({ let java_receiver = self.session.clone(); let java_arguments = ({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }.clone(),); let java_result = jcall!(java_receiver).getAttribute(java_arguments.0); java_result }).clone() /* as String */;
+        return ({ let java_receiver = self.session.clone(); let java_arguments = (({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }).clone(),); let java_result = jcall!(java_receiver).getAttribute(java_arguments.0); java_result }).clone() /* as String */;
     }
     
 
@@ -214,7 +215,7 @@ impl WeblisketSession {
         if !jcall!(StringValidationUtil::getInstance()).isEmpty(basketName.clone()) {
             let mut orderInterface: Option<Rc<RefCell<dyn OrderInterface>>> = (jcall!(self.session).getAttribute(basketName.clone())).clone();
             if orderInterface.is_none() {
-                orderInterface = (Order::new1(Basket::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::business::user::commerce::inventory::basket::BasketInterface::BasketInterface>>)).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::business::user::commerce::inventory::order::Order::OrderDyn>>)).clone() /* as OrderInterface */;
+                orderInterface = (Order::new1(Basket::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::business::user::commerce::inventory::basket::BasketInterface::BasketInterface>>)).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::business::user::commerce::inventory::order::Order::OrderDyn>>)).clone().map(|reference| reference as Rc<RefCell<dyn OrderInterface>>);
             }
             jcall!(self.session).setAttribute(basketName.clone(), orderInterface.clone());
             return orderInterface.clone();
@@ -226,13 +227,13 @@ impl WeblisketSession {
 
     // Java overloaded method: Rust needs a different name
     pub fn setAuthenticated1(&mut self, mut value: bool) {
-        { let java_receiver = self.session.clone(); let java_arguments = (WeblisketSessionData_AUTHENTICATED.with(Clone::clone).clone(), { let java_field = jcall!(BooleanFactory::getInstance()).FALSE_STRING.clone(); java_field }.clone(),); jcall!(java_receiver).setAttribute(java_arguments.0, java_arguments.1); };
+        { let java_receiver = self.session.clone(); let java_arguments = (crate::org::allbinary::logic::communication::http::request::session::WeblisketSessionData::WeblisketSessionData_AUTHENTICATED.with(Clone::clone).clone(), ({ let java_field = jcall!(BooleanFactory::getInstance()).FALSE_STRING.clone(); java_field }).clone(),); jcall!(java_receiver).setAttribute(java_arguments.0, java_arguments.1); };
     }
     
 
     pub fn clear(&mut self) {
-        jcall!(self.session).removeAttribute(WeblisketSessionData_AUTHENTICATED.with(Clone::clone).clone());
-        jcall!(self.session).removeAttribute(WeblisketSessionData_TIMEOUT.with(Clone::clone).clone());
+        jcall!(self.session).removeAttribute(crate::org::allbinary::logic::communication::http::request::session::WeblisketSessionData::WeblisketSessionData_AUTHENTICATED.with(Clone::clone).clone());
+        jcall!(self.session).removeAttribute(crate::org::allbinary::logic::communication::http::request::session::WeblisketSessionData::WeblisketSessionData_TIMEOUT.with(Clone::clone).clone());
         { let java_receiver = self.session.clone(); let java_arguments = (crate::org::allbinary::business::user::role::UserRoleData::UserRoleData_NAME.with(Clone::clone).clone(),); jcall!(java_receiver).removeAttribute(java_arguments.0); };
         jcall!(self.session).removeAttribute(crate::org::allbinary::business::user::UserData::UserData_USERNAME.with(Clone::clone).clone());
     }

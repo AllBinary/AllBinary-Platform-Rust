@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.http
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -56,9 +56,9 @@ impl HttpData {
         };
         this.URL_LABEL = String::from("Url: ");
         let mut commonSeps: Option<Rc<RefCell<CommonSeps>>> = CommonSeps::getInstance();
-        this.EQUALS = { let java_value = ({ let java_field = jcall!(commonSeps).EQUALS.clone(); java_field }).clone(); java_value }.clone();
-        this.PARAM_SEP = { let java_value = ({ let java_field = jcall!(commonSeps).AMPERSAND.clone(); java_field }).clone(); java_value }.clone();
-        this.URL_PARAM_SEP = { let java_value = ({ let java_field = jcall!(commonSeps).QUESTION.clone(); java_field }).clone(); java_value }.clone();
+        this.EQUALS = { let java_value = (({ let java_field = jcall!(commonSeps).EQUALS.clone(); java_field })).clone(); java_value }.clone();
+        this.PARAM_SEP = { let java_value = (({ let java_field = jcall!(commonSeps).AMPERSAND.clone(); java_field })).clone(); java_value }.clone();
+        this.URL_PARAM_SEP = { let java_value = (({ let java_field = jcall!(commonSeps).QUESTION.clone(); java_field })).clone(); java_value }.clone();
         this
     }
 

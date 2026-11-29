@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.animation.compound
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -67,7 +67,7 @@ impl SimultaneousCompoundIndexedAnimation {
         {
             let mut index: i32 = (self.animationInterfaceArray.len() as i32).clone();
             while { index -= 1; index } >= 0 {
-            indexedAnimation = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>> { panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation") })();
+            indexedAnimation = panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation");
             jcall!(indexedAnimation).setFrame(frameIndex.clone());
             }
         }
@@ -75,13 +75,13 @@ impl SimultaneousCompoundIndexedAnimation {
     
 
     pub fn getFrame(&mut self) -> i32 {
-        let mut indexedAnimation: Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>> { panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation") })();
+        let mut indexedAnimation: Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>> = panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation");
         return jcall!(indexedAnimation).getFrame();
     }
     
 
     pub fn getSize(&mut self) -> i32 {
-        let mut indexedAnimation: Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>> { panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation") })();
+        let mut indexedAnimation: Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>> = panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation");
         return jcall!(indexedAnimation).getSize();
     }
     
@@ -91,7 +91,7 @@ impl SimultaneousCompoundIndexedAnimation {
         {
             let mut index: i32 = (self.animationInterfaceArray.len() as i32).clone();
             while { index -= 1; index } >= 0 {
-            indexedAnimation = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>> { panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation") })();
+            indexedAnimation = panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation");
             jcall!(indexedAnimation).previousFrame();
             }
         }

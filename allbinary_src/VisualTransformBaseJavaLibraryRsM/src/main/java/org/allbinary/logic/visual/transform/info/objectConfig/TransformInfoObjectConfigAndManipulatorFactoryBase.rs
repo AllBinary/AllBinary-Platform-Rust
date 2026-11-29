@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.transform.info.objectConfig
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -38,7 +38,11 @@ pub struct TransformInfoObjectConfigAndManipulatorFactoryBase {
     pub commonStrings: Option<Rc<RefCell<CommonStrings>>>,
 }
 
-// impl TransformInfoObjectConfigAndManipulatorFactoryInterface for TransformInfoObjectConfigAndManipulatorFactoryBase with the methods of the trait
+impl TransformInfoObjectConfigAndManipulatorFactoryInterface for TransformInfoObjectConfigAndManipulatorFactoryBase {
+    fn getInstance3(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut transformInfoInterface: Option<Rc<RefCell<dyn TransformInfoInterface>>>, mut objectConfigFileAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>>) -> Option<Rc<RefCell<dyn TransformInfoObjectConfigInterface>>> { Self::getInstance3(self, abeClientInformation, transformInfoInterface, objectConfigFileAbPath) }
+    fn getInstance(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut transformInfoInterface: Option<Rc<RefCell<dyn TransformInfoInterface>>>) -> Option<Rc<RefCell<dyn TransformInfoObjectConfigInterface>>> { Self::getInstance(self, abeClientInformation, transformInfoInterface) }
+    fn getInstance3_AbeClientInformationInterface_TransformInfoInterface_Document(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut transformInfoInterface: Option<Rc<RefCell<dyn TransformInfoInterface>>>, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<dyn TransformInfoObjectConfigInterface>>> { Self::getInstance3_AbeClientInformationInterface_TransformInfoInterface_Document(self, abeClientInformation, transformInfoInterface, document) }
+}
 
 impl TransformInfoObjectConfigAndManipulatorFactoryBase {
 

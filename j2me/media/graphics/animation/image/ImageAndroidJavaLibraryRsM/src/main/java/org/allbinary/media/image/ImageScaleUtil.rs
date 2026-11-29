@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -103,7 +103,7 @@ impl ImageScaleUtil {
 
     // throws Exception
     pub fn createImage(&mut self, mut imageCache: Option<Rc<RefCell<dyn crate::org::allbinary::image::ImageCache::ImageCacheDyn>>>, mut originalImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut scaleX: f32, mut scaleY: f32, mut cached: bool) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> {
-        let mut originalAndroidImage: Option<Rc<RefCell<dyn AndroidImageInterface>>> = (|| -> Option<Rc<RefCell<dyn AndroidImageInterface>>> { panic!("ClassCastException: a Rust dyn Image cannot be cast to AndroidImageInterface") })();
+        let mut originalAndroidImage: Option<Rc<RefCell<dyn AndroidImageInterface>>> = panic!("ClassCastException: a Rust dyn Image cannot be cast to AndroidImageInterface");
         let mut originalBitmap: Option<Rc<RefCell<Bitmap>>> = jcall!(originalAndroidImage).getBitmap();
         let mut width: i32 = (((jcall!(originalBitmap).getWidth() * scaleX)) as i32);
         let mut height: i32 = (((jcall!(originalBitmap).getHeight() * scaleY)) as i32);
@@ -135,9 +135,9 @@ impl ImageScaleUtil {
     pub fn getScaledImage(&mut self, mut imageCache: Option<Rc<RefCell<dyn crate::org::allbinary::image::ImageCache::ImageCacheDyn>>>, mut originalImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut scaleX: f32, mut scaleY: f32, mut width: i32, mut height: i32, mut cached: bool) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> {
         let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = crate::javax::microedition::lcdui::NullImage::NullImage_NULL_IMAGE.with(Clone::clone).clone();
         if cached {
-            image = { let java_value = (jcall!(imageCache).get({ let java_argument = std::any::type_name_of_val(&self).to_string(); java_argument }, width.clone(), height.clone())).clone(); java_value };
+            image = { let java_value = (jcall!(imageCache).get({ let java_argument = { let java_type: &str = &std::any::type_name::<Self>(); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }; java_argument }, width.clone(), height.clone())).clone(); java_value };
         } else {
-            image = { let java_value = (jcall!(imageCache).get({ let java_field = jcall!(self.commonStrings).CREATE_IMAGE.clone(); java_field }.clone(), width.clone(), height.clone())).clone(); java_value };
+            image = { let java_value = (jcall!(imageCache).get(({ let java_field = jcall!(self.commonStrings).CREATE_IMAGE.clone(); java_field }).clone(), width.clone(), height.clone())).clone(); java_value };
         }
         if jcall!(image).isMutable() {
             let mut matrix: Option<Rc<RefCell<Matrix>>> = Matrix::new();

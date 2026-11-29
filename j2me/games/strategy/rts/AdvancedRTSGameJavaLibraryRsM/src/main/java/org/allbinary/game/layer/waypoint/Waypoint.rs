@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.waypoint
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -83,7 +83,7 @@ impl Waypoint {
         this.logUtil = LogUtil::getInstance();
         this.basicArrayListUtil = BasicArrayListUtil::getInstance();
         this.endList = jcall!(this.basicArrayListUtil).getImmutableInstance();
-        this.paths = { let java_field = jcall!(this.basicArrayListUtil).NULL_ARRAY_OF_ARRAY.clone(); java_field }.clone();
+        this.paths = ({ let java_field = jcall!(this.basicArrayListUtil).NULL_ARRAY_OF_ARRAY.clone(); java_field }).clone();
         // super(...) is in the struct literal above
         this.ownerLayer = ownerLayer.clone();
         this
@@ -97,10 +97,10 @@ impl Waypoint {
     // throws Exception
     pub fn setAllBinaryGameLayerManager(&mut self, mut allBinaryGameLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>>) {
         { let java_arguments = (allBinaryGameLayerManager.clone(),); self.base.setAllBinaryGameLayerManager(java_arguments.0) };
-        let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface") })();
+        let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface");
         let mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>> = jcall!(geographicMapCompositeInterface).getGeographicMapInterface()[(0) as usize].clone();
         let mut tiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = jcall!(geographicMapInterface).getAllBinaryTiledLayer();
-        if !match (&self.paths, &{ let java_field = jcall!(self.basicArrayListUtil).NULL_ARRAY_OF_ARRAY.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if !crate::java::lang::Object::java_array_same(&self.paths, &({ let java_field = jcall!(self.basicArrayListUtil).NULL_ARRAY_OF_ARRAY.clone(); java_field })) {
             panic!("{:?}", format!("{}: {:?}", "RuntimeException", ()));
         }
         self.endList = { let java_value = (jcall!(self.ownerLayer).getEndGeographicMapCellPositionList()).clone(); java_value };
@@ -138,7 +138,7 @@ impl Waypoint {
         let mut pathsList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = self.paths[(jcall!(geographicMapCellPosition).getColumn()) as usize][(jcall!(geographicMapCellPosition).getRow()) as usize].clone();
         if match (&pathsList, &jcall!(self.basicArrayListUtil).getImmutableInstance()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             pathsList = self.createPaths(geographicMapCellPosition.clone());
-            { let java_index = (jcall!(geographicMapCellPosition).getRow()) as usize; self.paths[(jcall!(geographicMapCellPosition).getColumn()) as usize][java_index] = pathsList.clone(); };
+            { let java_index0 = (jcall!(geographicMapCellPosition).getColumn()) as usize; { let java_index = (jcall!(geographicMapCellPosition).getRow()) as usize; self.paths[java_index0][java_index] = pathsList.clone(); } };
         }
         return pathsList.clone();
     }
@@ -174,7 +174,7 @@ impl Waypoint {
                 panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", String::from("Start should not be End: "), jcall!(self.endList).size()))));
             }
         }
-        let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface") })();
+        let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface");
         let mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>> = jcall!(geographicMapCompositeInterface).getGeographicMapInterface()[(0) as usize].clone();
         let mut raceTrackGeographicMap: Option<Rc<RefCell<RaceTrackGeographicMap>>> = (geographicMapInterface).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<RaceTrackGeographicMap>() }, "ClassCastException: not a RaceTrackGeographicMap"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<RaceTrackGeographicMap>) } });
         let mut raceTrackGeographicMapCellTypeFactory: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory::GeographicMapCellTypeFactoryDyn>>> = jcall!(raceTrackGeographicMap).getGeographicMapCellTypeFactory();
@@ -193,7 +193,7 @@ impl Waypoint {
     
 
     pub fn onEvent(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) {
-        ForcedLogUtil::log({ let java_field = jcall!(EventStrings::getInstance()).PERFORMANCE_MESSAGE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
+        ForcedLogUtil::log(({ let java_field = jcall!(EventStrings::getInstance()).PERFORMANCE_MESSAGE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
     }
     
 
@@ -210,7 +210,7 @@ impl Waypoint {
             {
                 let mut rowIndex: i32 = (self.paths.len() as i32).clone();
                 while { rowIndex -= 1; rowIndex } >= 0 {
-                { let java_index = (rowIndex) as usize; self.paths[(columnIndex) as usize][java_index] = jcall!(self.basicArrayListUtil).getImmutableInstance(); };
+                { let java_index0 = (columnIndex) as usize; { let java_index = (rowIndex) as usize; self.paths[java_index0][java_index] = jcall!(self.basicArrayListUtil).getImmutableInstance(); } };
                 }
             }
             }
@@ -231,8 +231,8 @@ impl Waypoint {
         }
         let mut size: i32 = jcall!(self.getConnectedWaypointList()).size();
         if size > 0 {
-            let mut unitWaypointBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::unit::UnitWaypointBehavior::UnitWaypointBehaviorDyn>>> = (jcall!(unitLayer).getWaypointBehavior()).clone();
-            while { let java_value = jcall!(self.getConnectedWaypointList()).size(); java_value } > 0 {
+            let mut unitWaypointBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::unit::UnitWaypointBehavior::UnitWaypointBehaviorDyn>>> = panic!("ClassCastException: a Rust dyn WaypointBehaviorBase cannot be cast to UnitWaypointBehavior");
+            while ({ let java_value = jcall!(self.getConnectedWaypointList()).size(); java_value }) > 0 {
                 let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>> = { let java_object = (jcall!(self.getConnectedWaypointList()).get(0)).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>>>().expect("ClassCastException").clone()) };
                 if jcall!(rtsLayer).isDestroyed() {
                     jcall!(self.getConnectedWaypointList()).remove(crate::java_into_object(rtsLayer.clone()));

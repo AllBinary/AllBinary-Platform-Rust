@@ -12,13 +12,13 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.media.audio
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
-// use crate::javax::sound::sampled::Control::Control;
-use super::Type::Type;
+use crate::javax::sound::sampled::Control::Control;
+use crate::javax::sound::sampled::Control::Type;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -55,5 +55,9 @@ impl std::ops::DerefMut for NullJ2SEControl {
     fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
 }
 
+impl crate::javax::sound::sampled::Control::ControlDyn for NullJ2SEControl {
+    fn as_Control(&self) -> &crate::javax::sound::sampled::Control::Control { &self.base }
+    fn as_Control_mut(&mut self) -> &mut crate::javax::sound::sampled::Control::Control { &mut self.base }
+}
 
 

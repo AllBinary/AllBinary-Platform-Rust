@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.gyro
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -31,7 +31,7 @@ macro_rules! jcall {
 pub struct GyroSensorFactory {
 }
 
-pub static mut GyroSensorFactory_allBinaryGyroSensor: std::cell::LazyCell<Option<Rc<RefCell<dyn crate::org::allbinary::input::gyro::AllBinaryOrientationSensor::AllBinaryOrientationSensorDyn>>>> = std::cell::LazyCell::new(|| AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSOR.with(Clone::clone).clone());
+pub static mut GyroSensorFactory_allBinaryGyroSensor: std::cell::LazyCell<Option<Rc<RefCell<dyn crate::org::allbinary::input::gyro::AllBinaryOrientationSensor::AllBinaryOrientationSensorDyn>>>> = std::cell::LazyCell::new(|| crate::org::allbinary::input::gyro::AllBinaryOrientationSensor::AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSOR.with(Clone::clone).clone());
 
 impl GyroSensorFactory {
 

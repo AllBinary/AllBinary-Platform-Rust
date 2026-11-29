@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.graphics.geography.map.event
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -45,7 +45,7 @@ impl GeographicMapCellPositionEvent {
             base: AllBinaryEventObject::new_struct(crate::java_into_object(anyType.clone())),
             geographicMapCellPosition: None,
         };
-        this.geographicMapCellPosition = { let java_field = jcall!(CellPositionFactory::getInstance()).NONE.clone(); java_field }.clone();
+        this.geographicMapCellPosition = ({ let java_field = jcall!(CellPositionFactory::getInstance()).NONE.clone(); java_field }).clone();
         // super(...) is in the struct literal above
         this.geographicMapCellPosition = geographicMapCellPosition.clone();
         this
@@ -67,7 +67,7 @@ impl GeographicMapCellPositionEvent {
     
 
     pub fn getGeographicMapCellPosition(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> {
-        return (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> { panic!("ClassCastException: a Rust dyn CellPosition cannot be cast to GeographicMapCellPosition") })();
+        return panic!("ClassCastException: a Rust dyn CellPosition cannot be cast to GeographicMapCellPosition");
     }
     
 

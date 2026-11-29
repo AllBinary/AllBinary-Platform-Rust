@@ -4,7 +4,7 @@
 // and open the template in the editor.  
 // Generated Code Do Not Modify
 // package org.allbinary.game.multiplayer.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -22,7 +22,7 @@ pub struct RemoteInfo {
 }
 
 pub static RemoteInfo_NEW_PLAYER_ID: crate::JavaStatic<i32> = crate::JavaStatic::new(|| 0);
-pub static RemoteInfo_REMOTE_INFO: crate::JavaStatic<Option<Rc<RefCell<RemoteInfo>>>> = crate::JavaStatic::new(|| RemoteInfo::new({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(), -1, -1, RemoteInfo_NEW_PLAYER_ID.with(Clone::clone).clone()));
+pub static RemoteInfo_REMOTE_INFO: crate::JavaStatic<Option<Rc<RefCell<RemoteInfo>>>> = crate::JavaStatic::new(|| RemoteInfo::new(({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), -1, -1, RemoteInfo_NEW_PLAYER_ID.with(Clone::clone).clone()));
 
 impl RemoteInfo {
 

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.graphics.geography.map
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -64,8 +64,8 @@ impl SimpleGeographicMap {
             geographicMapCellTypeFactory: None,
         };
         this.commonStrings = CommonStrings::getInstance();
-        this.foregroundBasicColor = { let java_field = jcall!(BasicColorFactory::getInstance()).NULL_COLOR.clone(); java_field }.clone();
-        this.backgroundBasicColor = { let java_field = jcall!(BasicColorFactory::getInstance()).NULL_COLOR.clone(); java_field }.clone();
+        this.foregroundBasicColor = ({ let java_field = jcall!(BasicColorFactory::getInstance()).NULL_COLOR.clone(); java_field }).clone();
+        this.backgroundBasicColor = ({ let java_field = jcall!(BasicColorFactory::getInstance()).NULL_COLOR.clone(); java_field }).clone();
         this.geographicMapCellTypeFactory = GeographicMapCellTypeFactory::getInstance();
         this.id = id.clone();
         this.name = name.clone();

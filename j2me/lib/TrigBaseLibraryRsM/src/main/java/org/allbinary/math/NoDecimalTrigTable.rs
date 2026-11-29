@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.math
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -69,7 +69,7 @@ impl NoDecimalTrigTable {
         };
         this.mathUtil = MathUtil::getInstance();
         this.SCALE = 10000;
-        let mut TOTAL_ANGLE: i32 = (({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field }) as i32);
+        let mut TOTAL_ANGLE: i32 = ((({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field })) as i32);
         let mut MAX_VALUE: i64 = (((i32::MAX) as i64));
         this.noDecimalSin = vec![0_i64; (TOTAL_ANGLE) as usize];
         this.noDecimalCos = vec![0_i64; (TOTAL_ANGLE) as usize];
@@ -1226,11 +1226,11 @@ impl NoDecimalTrigTable {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(String::from("Invalid Ratio: "));
         jcall!(stringBuffer).appendlong(ratio.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(PositionStrings::PositionStrings::getInstance()).DX_LABEL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(PositionStrings::PositionStrings::getInstance()).DX_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(dx.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(PositionStrings::PositionStrings::getInstance()).DX_LABEL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(PositionStrings::PositionStrings::getInstance()).DX_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(dy.clone());
         panic!("{:?}", format!("{}: {:?}", "Exception", (jcall!(stringBuffer).toString())));
     }
@@ -1264,7 +1264,7 @@ impl NoDecimalTrigTable {
                 angleOfTarget = self.antiTan(dx[(index) as usize].clone(), dy[(index2) as usize].clone());
                 angle = { let java_value = (jcall!(angleFactory).getAt(((angleOfTarget) as i32))).clone(); java_value };
                 jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
-                PreLogUtil::put(jcall!(stringMaker).append({ let java_field = jcall!(CommonLabels::getInstance()).INDEX_LABEL.clone(); java_field }.clone()).appendint(index.clone()).append(String::from(" index2: ")).appendint(index2.clone()).append({ let java_field = jcall!(PositionStrings::PositionStrings::getInstance()).DX_LABEL.clone(); java_field }.clone()).appendint(dx[(index) as usize].clone()).append({ let java_field = jcall!(PositionStrings::PositionStrings::getInstance()).DY_LABEL.clone(); java_field }.clone()).appendint(dy[(index2) as usize].clone()).append(TARGET_ANGLE.clone()).appendshort(angleOfTarget.clone()).append({ let java_field = jcall!(CommonSeps::getInstance()).EQUALS.clone(); java_field }.clone()).appendshort(jcall!(angle).getValue()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), METHOD_NAME.clone());
+                PreLogUtil::put(jcall!(stringMaker).append(({ let java_field = jcall!(CommonLabels::getInstance()).INDEX_LABEL.clone(); java_field }).clone()).appendint(index.clone()).append(String::from(" index2: ")).appendint(index2.clone()).append(({ let java_field = jcall!(PositionStrings::PositionStrings::getInstance()).DX_LABEL.clone(); java_field }).clone()).appendint(dx[(index) as usize].clone()).append(({ let java_field = jcall!(PositionStrings::PositionStrings::getInstance()).DY_LABEL.clone(); java_field }).clone()).appendint(dy[(index2) as usize].clone()).append(TARGET_ANGLE.clone()).appendshort(angleOfTarget.clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).EQUALS.clone(); java_field }).clone()).appendshort(jcall!(angle).getValue()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), METHOD_NAME.clone());
             }
         }
         angleOfTarget = self.antiTan(dx[(0) as usize].clone(), dy[(0) as usize].clone());

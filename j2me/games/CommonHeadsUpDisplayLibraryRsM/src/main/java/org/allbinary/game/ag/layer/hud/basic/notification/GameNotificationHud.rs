@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.layer.hud.basic.notification
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -42,7 +42,7 @@ pub struct GameNotificationHud {
     pub lastGameNotificationEvent: Option<Rc<RefCell<GameNotificationEvent>>>,
 }
 
-pub static GameNotificationHud_NULL_GAME_NOTIFICATION: crate::JavaStatic<Option<Rc<RefCell<dyn GameNotificationHudDyn>>>> = crate::JavaStatic::new(|| GameNotificationHud::new({ let java_field = jcall!(BasicHudFactory::getInstance()).TOPCENTER.clone(); java_field }.clone(), { let java_field = jcall!(BasicHudFactory::getInstance()).HORIZONTAL.clone(); java_field }.clone(), 0, { let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn GameNotificationHudDyn>>));
+pub static GameNotificationHud_NULL_GAME_NOTIFICATION: crate::JavaStatic<Option<Rc<RefCell<dyn GameNotificationHudDyn>>>> = crate::JavaStatic::new(|| GameNotificationHud::new(({ let java_field = jcall!(BasicHudFactory::getInstance()).TOPCENTER.clone(); java_field }).clone(), ({ let java_field = jcall!(BasicHudFactory::getInstance()).HORIZONTAL.clone(); java_field }).clone(), 0, ({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn GameNotificationHudDyn>>));
 impl GameNotificationListenerInterface for GameNotificationHud {
     fn onGameNotificationEvent(&mut self, mut gameNotificationEvent: Option<Rc<RefCell<GameNotificationEvent>>>) { Self::onGameNotificationEvent(self, gameNotificationEvent) }
 }
@@ -60,7 +60,7 @@ impl GameNotificationHud {
             lastGameNotificationEvent: None,
         };
         this.METHOD_NAME = String::from("onGameNotificationEvent");
-        this.lastGameNotificationEvent = GameNotification_NULL_GAME_NOTIFICATION_EVENT.with(Clone::clone).clone();
+        this.lastGameNotificationEvent = crate::org::allbinary::game::ag::layer::hud::basic::notification::GameNotification::GameNotification_NULL_GAME_NOTIFICATION_EVENT.with(Clone::clone).clone();
         // super(...) is in the struct literal above
         this
     }
@@ -71,7 +71,7 @@ impl GameNotificationHud {
     
 
     pub fn onEvent(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) {
-        ForcedLogUtil::log({ let java_field = jcall!(EventStrings::getInstance()).PERFORMANCE_MESSAGE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
+        ForcedLogUtil::log(({ let java_field = jcall!(EventStrings::getInstance()).PERFORMANCE_MESSAGE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
     }
     
 

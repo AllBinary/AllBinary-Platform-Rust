@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.resources
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -43,7 +43,7 @@ pub struct GameGraphicsResourceUtil {
     pub name: String,
 }
 
-pub static mut GameGraphicsResourceUtil_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone());
+pub static mut GameGraphicsResourceUtil_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
 impl GameGraphicsResourceUtil {
 
@@ -53,7 +53,7 @@ impl GameGraphicsResourceUtil {
     
 
     pub fn getInstance() -> Option<Rc<RefCell<GameGraphicsResourceUtil>>> {
-        if match (&unsafe { GameGraphicsResourceUtil_instance.clone() }, &{ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&unsafe { GameGraphicsResourceUtil_instance.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             unsafe { *GameGraphicsResourceUtil_instance = crate::java_into_object(GameGraphicsResourceUtil::new()) };
         }
         return { let java_object = (unsafe { GameGraphicsResourceUtil_instance.clone() }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<GameGraphicsResourceUtil>>>>().expect("ClassCastException").clone()) };
@@ -70,7 +70,7 @@ impl GameGraphicsResourceUtil {
         this.logUtil = LogUtil::getInstance();
         this.SPRITE = String::from("_sprite");
         this.QUARTER = String::from("_quarter");
-        this.name = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        this.name = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             this.name = this.getString();
         })) {
@@ -79,7 +79,7 @@ impl GameGraphicsResourceUtil {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(this.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(this.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
         this
@@ -93,16 +93,16 @@ impl GameGraphicsResourceUtil {
     // throws Exception
     pub fn getString(&mut self) -> String {
         let mut graphicsFeatureFactory: Option<Rc<RefCell<GraphicsFeatureFactory>>> = GraphicsFeatureFactory::getInstance();
-        let mut graphicsFeature: Option<Rc<RefCell<GraphicsFeature>>> = { let java_field = jcall!(graphicsFeatureFactory).NONE.clone(); java_field }.clone();
+        let mut graphicsFeature: Option<Rc<RefCell<GraphicsFeature>>> = ({ let java_field = jcall!(graphicsFeatureFactory).NONE.clone(); java_field }).clone();
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
-        if jcall!(features).isFeature({ let java_field = jcall!(graphicsFeatureFactory).IMAGE_TO_ARRAY_GRAPHICS.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
-            graphicsFeature = { let java_value = ({ let java_field = jcall!(graphicsFeatureFactory).IMAGE_TO_ARRAY_GRAPHICS.clone(); java_field }).clone(); java_value }.clone();
-        } else if jcall!(features).isFeature({ let java_field = jcall!(graphicsFeatureFactory).SPRITE_FULL_GRAPHICS.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
-            graphicsFeature = { let java_value = ({ let java_field = jcall!(graphicsFeatureFactory).SPRITE_FULL_GRAPHICS.clone(); java_field }).clone(); java_value }.clone();
-        } else if jcall!(features).isFeature({ let java_field = jcall!(graphicsFeatureFactory).SPRITE_QUARTER_ROTATION_GRAPHICS.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
-            graphicsFeature = { let java_value = ({ let java_field = jcall!(graphicsFeatureFactory).SPRITE_QUARTER_ROTATION_GRAPHICS.clone(); java_field }).clone(); java_value }.clone();
-        } else if jcall!(features).isFeature({ let java_field = jcall!(graphicsFeatureFactory).IMAGE_ROTATION_ON_THE_FLY.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
-            graphicsFeature = { let java_value = ({ let java_field = jcall!(graphicsFeatureFactory).IMAGE_ROTATION_ON_THE_FLY.clone(); java_field }).clone(); java_value }.clone();
+        if jcall!(features).isFeature(({ let java_field = jcall!(graphicsFeatureFactory).IMAGE_TO_ARRAY_GRAPHICS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+            graphicsFeature = { let java_value = (({ let java_field = jcall!(graphicsFeatureFactory).IMAGE_TO_ARRAY_GRAPHICS.clone(); java_field })).clone(); java_value }.clone();
+        } else if jcall!(features).isFeature(({ let java_field = jcall!(graphicsFeatureFactory).SPRITE_FULL_GRAPHICS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+            graphicsFeature = { let java_value = (({ let java_field = jcall!(graphicsFeatureFactory).SPRITE_FULL_GRAPHICS.clone(); java_field })).clone(); java_value }.clone();
+        } else if jcall!(features).isFeature(({ let java_field = jcall!(graphicsFeatureFactory).SPRITE_QUARTER_ROTATION_GRAPHICS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+            graphicsFeature = { let java_value = (({ let java_field = jcall!(graphicsFeatureFactory).SPRITE_QUARTER_ROTATION_GRAPHICS.clone(); java_field })).clone(); java_value }.clone();
+        } else if jcall!(features).isFeature(({ let java_field = jcall!(graphicsFeatureFactory).IMAGE_ROTATION_ON_THE_FLY.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+            graphicsFeature = { let java_value = (({ let java_field = jcall!(graphicsFeatureFactory).IMAGE_ROTATION_ON_THE_FLY.clone(); java_field })).clone(); java_value }.clone();
         }
         return self.getStringForFeature(graphicsFeature.clone());
     }
@@ -114,19 +114,19 @@ impl GameGraphicsResourceUtil {
         let mut graphicsFeatureFactory: Option<Rc<RefCell<GraphicsFeatureFactory>>> = GraphicsFeatureFactory::getInstance();
         jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
-        if jcall!(features).isFeature({ let java_field = jcall!(graphicsFeatureFactory).VECTOR_GRAPHICS.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
-        } else if jcall!(features).isFeature({ let java_field = jcall!(graphicsFeatureFactory).IMAGE_GRAPHICS.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
-            if match (&graphicsFeature, &{ let java_field = jcall!(graphicsFeatureFactory).IMAGE_TO_ARRAY_GRAPHICS.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || match (&graphicsFeature, &{ let java_field = jcall!(graphicsFeatureFactory).IMAGE_ROTATION_ON_THE_FLY.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            } else if match (&graphicsFeature, &{ let java_field = jcall!(graphicsFeatureFactory).SPRITE_FULL_GRAPHICS.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if jcall!(features).isFeature(({ let java_field = jcall!(graphicsFeatureFactory).VECTOR_GRAPHICS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+        } else if jcall!(features).isFeature(({ let java_field = jcall!(graphicsFeatureFactory).IMAGE_GRAPHICS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+            if match (&graphicsFeature, &({ let java_field = jcall!(graphicsFeatureFactory).IMAGE_TO_ARRAY_GRAPHICS.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || match (&graphicsFeature, &({ let java_field = jcall!(graphicsFeatureFactory).IMAGE_ROTATION_ON_THE_FLY.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            } else if match (&graphicsFeature, &({ let java_field = jcall!(graphicsFeatureFactory).SPRITE_FULL_GRAPHICS.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 jcall!(stringBuffer).append(self.SPRITE.clone());
-            } else if match (&graphicsFeature, &{ let java_field = jcall!(graphicsFeatureFactory).SPRITE_QUARTER_ROTATION_GRAPHICS.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            } else if match (&graphicsFeature, &({ let java_field = jcall!(graphicsFeatureFactory).SPRITE_QUARTER_ROTATION_GRAPHICS.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 jcall!(stringBuffer).append(self.QUARTER.clone());
                 jcall!(stringBuffer).append(self.SPRITE.clone());
             } else {
                 panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("None/Unknown Sub Image Resource Type Specified"))));
             }
         } else if jcall!(OpenGLFeatureUtil::getInstance()).isAnyThreed() {
-            jcall!(stringBuffer).append({ let java_field = jcall!(CanvasStrings::getInstance()).OBJ_MODEL.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(CanvasStrings::getInstance()).OBJ_MODEL.clone(); java_field }).clone());
         } else {
             panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("None/Unknown Main Image Resource Type Specified"))));
         }

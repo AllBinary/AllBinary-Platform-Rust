@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -35,7 +35,7 @@ pub struct AllBinaryVibration {
     pub vibrator: Option<Rc<RefCell<Vibrator>>>,
 }
 
-pub static mut AllBinaryVibration_VIBRATION: std::cell::LazyCell<Option<Rc<RefCell<dyn crate::org::allbinary::media::AllBinaryVibrationME::AllBinaryVibrationMEDyn>>>> = std::cell::LazyCell::new(|| unsafe { AllBinaryNoVibration_NO_VIBRATION.clone() }.clone());
+pub static mut AllBinaryVibration_VIBRATION: std::cell::LazyCell<Option<Rc<RefCell<dyn crate::org::allbinary::media::AllBinaryVibrationME::AllBinaryVibrationMEDyn>>>> = std::cell::LazyCell::new(|| unsafe { crate::org::allbinary::media::AllBinaryNoVibration::AllBinaryNoVibration_NO_VIBRATION.clone() }.clone());
 
 impl AllBinaryVibration {
     
@@ -60,8 +60,8 @@ impl AllBinaryVibration {
     
 
     pub fn init() {
-        if ((jcall!({ let java_field = jcall!(GameConfigurationCentral::getInstance()).VIBRATION.clone(); java_field }).getValue()).unwrap() as i32) == 0 {
-            unsafe { *AllBinaryVibration_VIBRATION = unsafe { AllBinaryNoVibration_NO_VIBRATION.clone() }.clone() };
+        if ((jcall!(({ let java_field = jcall!(GameConfigurationCentral::getInstance()).VIBRATION.clone(); java_field })).getValue()).unwrap() as i32) == 0 {
+            unsafe { *AllBinaryVibration_VIBRATION = { let java_value = (unsafe { crate::org::allbinary::media::AllBinaryNoVibration::AllBinaryNoVibration_NO_VIBRATION.clone() }).clone(); java_value }.clone() };
         } else {
             unsafe { *AllBinaryVibration_VIBRATION = AllBinaryVibration::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::AllBinaryVibrationME::AllBinaryVibrationMEDyn>>) };
         }

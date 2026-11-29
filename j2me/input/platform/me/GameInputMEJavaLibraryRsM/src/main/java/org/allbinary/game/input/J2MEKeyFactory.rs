@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.input
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -61,7 +61,7 @@ impl J2MEKeyFactory {
     
 
     pub fn init(&mut self) {
-        let mut gameKeyArray: Vec<Option<Rc<RefCell<GameKey>>>> = vec![{ let java_field = jcall!(self.gameKeyFactory).DOWN.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).FIRE.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).GAME_A.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).GAME_B.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).GAME_C.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).GAME_D.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).KEY_NUM0.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).KEY_NUM1.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).KEY_NUM2.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).KEY_NUM3.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).KEY_NUM4.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).KEY_NUM5.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).KEY_NUM6.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).KEY_NUM7.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).KEY_NUM8.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).KEY_NUM9.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).KEY_POUND.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).KEY_STAR.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).LEFT.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).LEVEL_DOWN.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).LEVEL_UP.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).NONE.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).RIGHT.clone(); java_field }.clone(), { let java_field = jcall!(self.gameKeyFactory).UP.clone(); java_field }.clone()];
+        let mut gameKeyArray: Vec<Option<Rc<RefCell<GameKey>>>> = vec![({ let java_field = jcall!(self.gameKeyFactory).DOWN.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).FIRE.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).GAME_A.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).GAME_B.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).GAME_C.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).GAME_D.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).KEY_NUM0.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).KEY_NUM1.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).KEY_NUM2.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).KEY_NUM3.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).KEY_NUM4.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).KEY_NUM5.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).KEY_NUM6.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).KEY_NUM7.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).KEY_NUM8.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).KEY_NUM9.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).KEY_POUND.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).KEY_STAR.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).LEFT.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).LEVEL_DOWN.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).LEVEL_UP.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).NONE.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).RIGHT.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gameKeyFactory).UP.clone(); java_field }).clone()];
         let mut inputFactory: Option<Rc<RefCell<InputFactory>>> = InputFactory::getInstance();
         {
             let mut index: i32 = (gameKeyArray.len() as i32).clone();
@@ -73,7 +73,7 @@ impl J2MEKeyFactory {
     
 
     pub fn isSubmission(&mut self, mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) -> bool {
-        if match (&input, &{ let java_field = jcall!(self.gameKeyFactory).FIRE.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&input, &({ let java_field = jcall!(self.gameKeyFactory).FIRE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             return true;
         }
         return false;
@@ -81,7 +81,7 @@ impl J2MEKeyFactory {
     
 
     pub fn isDelete(&mut self, mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) -> bool {
-        if match (&input, &{ let java_field = jcall!(self.gameKeyFactory).GAME_D.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&input, &({ let java_field = jcall!(self.gameKeyFactory).GAME_D.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             return true;
         }
         return false;
@@ -94,7 +94,7 @@ impl J2MEKeyFactory {
     
 
     pub fn isUp(&mut self, mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) -> bool {
-        if match (&input, &{ let java_field = jcall!(self.gameKeyFactory).UP.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&input, &({ let java_field = jcall!(self.gameKeyFactory).UP.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             return true;
         }
         return false;
@@ -102,7 +102,7 @@ impl J2MEKeyFactory {
     
 
     pub fn isDown(&mut self, mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) -> bool {
-        if match (&input, &{ let java_field = jcall!(self.gameKeyFactory).DOWN.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&input, &({ let java_field = jcall!(self.gameKeyFactory).DOWN.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             return true;
         }
         return false;
@@ -110,7 +110,7 @@ impl J2MEKeyFactory {
     
 
     pub fn isLeft(&mut self, mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) -> bool {
-        if match (&input, &{ let java_field = jcall!(self.gameKeyFactory).LEFT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&input, &({ let java_field = jcall!(self.gameKeyFactory).LEFT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             return true;
         }
         return false;
@@ -118,7 +118,7 @@ impl J2MEKeyFactory {
     
 
     pub fn isRight(&mut self, mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) -> bool {
-        if match (&input, &{ let java_field = jcall!(self.gameKeyFactory).RIGHT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&input, &({ let java_field = jcall!(self.gameKeyFactory).RIGHT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             return true;
         }
         return false;
@@ -126,7 +126,7 @@ impl J2MEKeyFactory {
     
 
     pub fn isEnter(&mut self, mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) -> bool {
-        if match (&input, &{ let java_field = jcall!(self.gameKeyFactory).FIRE.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&input, &({ let java_field = jcall!(self.gameKeyFactory).FIRE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             return true;
         }
         return false;

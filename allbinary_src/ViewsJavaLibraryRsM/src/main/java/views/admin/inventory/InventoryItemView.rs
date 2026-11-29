@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package views.admin.inventory
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -43,6 +43,8 @@ use crate::org::allbinary::logic::visual::media::MediaData::MediaData;
 use crate::org::allbinary::logic::visual::transform::info::TransformInfoInterface::TransformInfoInterface;
 use crate::org::apache::commons::fileupload::FileItem::FileItem;
 use crate::views::business::context::modules::storefront::HttpStoreComponentView::HttpStoreComponentView;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::InventoryUploadMediaUtil::InventoryUploadMediaUtil;
 
@@ -70,7 +72,7 @@ impl RequestMapInterface for InventoryItemView {
     fn getRequestHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> { Self::getRequestHashMap(self) }
 }
 impl crate::org::allbinary::logic::visual::transform::info::CompositeTransformInfoInterface::CompositeTransformInfoInterface for InventoryItemView {
-    fn getTransformInfoInterface(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::info::TransformInfoInterface::TransformInfoInterface>>> { crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite::TransformInfoHttpComposite::getTransformInfoInterface(crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite::TransformInfoHttpCompositeDyn::as_TransformInfoHttpComposite_mut(self)) }
+    fn getTransformInfoInterface(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::info::TransformInfoInterface::TransformInfoInterface>>> { crate::views::HttpComponentView::HttpComponentView::getTransformInfoInterface(crate::views::HttpComponentView::HttpComponentViewDyn::as_HttpComponentView_mut(self)) }
 }
 
 impl InventoryItemView {
@@ -133,7 +135,7 @@ impl InventoryItemView {
     // throws Exception
     pub fn getFormData(&mut self) {
         { let java_arguments = (jcall!(MultipartRequestParams::new1(self.request.clone())).toHashMap(),); self.setRequestHashMap(java_arguments.0) };
-        let mut imageFileItemObject: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(self.getRequestHashMap()).get(crate::java_into_object({ let java_field = jcall!(self.basicItemData).IMAGE.clone(); java_field }.clone()));
+        let mut imageFileItemObject: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(self.getRequestHashMap()).get(crate::java_into_object(({ let java_field = jcall!(self.basicItemData).IMAGE.clone(); java_field }).clone()));
         if jcall!(HttpFileUploadUtil::getInstance()).isValid(crate::java_into_object(imageFileItemObject.clone())) {
             let mut fileItem: Option<Rc<RefCell<FileItem>>> = (imageFileItemObject).clone() /* as FileItem */;
             if fileItem.is_some() && jcall!(fileItem).getSize() > 1 {
@@ -142,7 +144,7 @@ impl InventoryItemView {
                 let mut pathUtil: Option<Rc<RefCell<PathUtil>>> = PathUtil::getInstance();
                 self.mediaData = { let java_value = (MediaData::get(jcall!(pathData).getExtension(self.imageFileName.clone()))).clone(); java_value };
                 self.imageFileName = { let java_value = (jcall!(pathUtil).getWithoutExtension(self.imageFileName.clone())).clone(); java_value };
-                if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEWERROR.clone(); java_field }.clone()) {
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEWERROR.clone(); java_field }).clone())) {
                     let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
                     jcall!(stringBuffer).append(String::from("Uploaded File Data: "));
                     jcall!(stringBuffer).append(self.imageFileName.clone());
@@ -152,7 +154,7 @@ impl InventoryItemView {
                 }
             }
         }
-        self.itemInterface = (BasicItem::new1(self.getRequestHashMap()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::business::user::commerce::inventory::item::BasicItem::BasicItemDyn>>)).clone() /* as ItemInterface */;
+        self.itemInterface = (BasicItem::new1(self.getRequestHashMap()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::business::user::commerce::inventory::item::BasicItem::BasicItemDyn>>)).clone().map(|_java_reference| -> Rc<RefCell<dyn ItemInterface>> { panic!("ClassCastException: the Rust trait of BasicItem does not have ItemInterface as a base trait") });
     }
     
 
@@ -183,8 +185,8 @@ impl InventoryItemView {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEWERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("view()"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEWERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("view()"), crate::java_into_object(e.clone()));
             }
             panic!("{:?}", e);
             None
@@ -195,15 +197,15 @@ impl InventoryItemView {
 
     // throws Exception
     pub fn processImageFiles(&mut self) {
-        let mut set: Option<Rc<RefCell<dyn Set>>> = jcall!(self.getRequestHashMap()).keySet();
+        let mut set: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(self.getRequestHashMap()).keySet();
         let mut fieldNameArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(set).toArray();
         let mut size: i32 = (fieldNameArray.len() as i32).clone();
         for index in (0..size) {
             let mut fieldName: String = { let java_object = (fieldNameArray[(index) as usize]).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
-            if (fieldName.cmp(&{ let java_field = jcall!(self.basicItemData).IMAGE.clone(); java_field }.clone()) as i32) == 0 {
+            if (fieldName.cmp(&({ let java_field = jcall!(self.basicItemData).IMAGE.clone(); java_field }).clone()) as i32) == 0 {
                 let mut storeFrontInterface: Option<Rc<RefCell<dyn StoreFrontInterface>>> = StoreFrontFactory::getInstance({ let java_argument = jcall!(self.getWeblisketSession()).getStoreName(); java_argument }).map(|reference| reference as Rc<RefCell<dyn StoreFrontInterface>>);
                 let mut inventoryUploadMediaUtil: Option<Rc<RefCell<InventoryUploadMediaUtil>>> = InventoryUploadMediaUtil::new(storeFrontInterface.clone(), self.itemInterface.clone());
-                let mut fileItem: Option<Rc<RefCell<FileItem>>> = (jcall!(self.getRequestHashMap()).get(crate::java_into_object({ let java_field = jcall!(self.basicItemData).IMAGE.clone(); java_field }.clone()))).clone() /* as FileItem */;
+                let mut fileItem: Option<Rc<RefCell<FileItem>>> = (jcall!(self.getRequestHashMap()).get(crate::java_into_object(({ let java_field = jcall!(self.basicItemData).IMAGE.clone(); java_field }).clone()))).clone() /* as FileItem */;
                 self.itemInterface = { let java_value = (jcall!(inventoryUploadMediaUtil).saveFiles(jcall!(fileItem).get(), self.imageFileName.clone(), self.mediaData.clone())).clone(); java_value };
             }
         }
@@ -245,6 +247,7 @@ impl InventoryItemViewDyn for InventoryItemView {
 impl crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite::TransformInfoHttpCompositeDyn for InventoryItemView {
     fn as_TransformInfoHttpComposite(&self) -> &crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite::TransformInfoHttpComposite { &self.base.base.base }
     fn as_TransformInfoHttpComposite_mut(&mut self) -> &mut crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite::TransformInfoHttpComposite { &mut self.base.base.base }
+    fn getTransformInfoInterface(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::info::TransformInfoInterface::TransformInfoInterface>>> { crate::views::HttpComponentView::HttpComponentView::getTransformInfoInterface(crate::views::HttpComponentView::HttpComponentViewDyn::as_HttpComponentView_mut(self)) }
 }
 impl crate::views::business::context::modules::storefront::HttpStoreComponentView::HttpStoreComponentViewDyn for InventoryItemView {
     fn as_HttpStoreComponentView(&self) -> &crate::views::business::context::modules::storefront::HttpStoreComponentView::HttpStoreComponentView { &self.base }

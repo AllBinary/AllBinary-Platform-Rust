@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.unit
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -127,17 +127,19 @@ impl UnitWaypointBehavior2 {
         this.nextUnvisitedPathGeographicMapCellPosition = crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
         this.afterNextUnvisitedPathGeographicMapCellPosition = crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
         this.targetWithoutCachedPathLayerInterface = CollidableDestroyableDamageableLayer::getNullInstance();
-        this.buildingSteeringVisitor = BuildingSteeringVisitor::new();
         // super(...) is in the struct literal above
         this.progressTimeDelayHelper = TimeDelayHelper::new(5000).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>);
         this.wanderPathsList = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
-        this.waypointPathRunnable = { let java_value = ((if J2MEUtil::isHTML() { MultipassWaypointPathRunnable::new() } else { WaypointPathRunnable::new() })).clone(); java_value };
+        this.waypointPathRunnable = { let java_value = ((if J2MEUtil::isHTML() { MultipassWaypointPathRunnable::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::WaypointPathRunnableBase::WaypointPathRunnableBaseDyn>>) } else { (WaypointPathRunnable::new()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::WaypointPathRunnableBase::WaypointPathRunnableBaseDyn>>) })).clone(); java_value };
         this
     }
 
     pub fn new(mut ownerAdvancedRTSGameLayer: Option<Rc<RefCell<UnitLayer>>>, mut fakeWaypoint: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(ownerAdvancedRTSGameLayer, fakeWaypoint))))
+        let this = Some(Rc::new(RefCell::new(Self::new_struct(ownerAdvancedRTSGameLayer.clone(), fakeWaypoint.clone()))));
+        jcall!(this).buildingSteeringVisitor = BuildingSteeringVisitor::new(Option::as_ref(&this).expect("outer object").as_ptr(), this.clone());
+            let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
+        this
     }
     
 
@@ -145,7 +147,7 @@ impl UnitWaypointBehavior2 {
         { let java_arguments = (weaponRange.clone(),); self.base.initRange(java_arguments.0) };
         self.closeRange = weaponRange.clone();
         self.sensorRange = weaponRange * 4;
-        jcall!({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field }).initRange(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), self.closeRange.clone(), self.sensorRange.clone());
+        jcall!(({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field })).initRange(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), self.closeRange.clone(), self.sensorRange.clone());
     }
     
 
@@ -171,7 +173,7 @@ impl UnitWaypointBehavior2 {
                 if self.waitingOnTargetPath {
                     self.setTargetPath();
                 } else if self.waitingOnWaypointPath {
-                    { let java_arguments = ((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> { panic!("ClassCastException: a Rust dyn PathFindingLayerInterface cannot be cast to AdvancedRTSGameLayer") })(),); self.setWaypointPath(java_arguments.0) };
+                    { let java_arguments = ((|| -> _ { panic!("ClassCastException: a Rust dyn PathFindingLayerInterface cannot be cast to AdvancedRTSGameLayer") })(),); self.setWaypointPath(java_arguments.0) };
                 } else {
                     panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("Should not happen"))));
                 }
@@ -213,12 +215,12 @@ impl UnitWaypointBehavior2 {
     pub fn processPossibleTarget(&mut self, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>>, mut anotherTargetDistance: i32) {
         let mut isShorterThanCurrentTargetDistance: bool = self.getCurrentTargetDistance() > anotherTargetDistance;
         let mut isCurrentTargetDestroyed: bool = !match (&self.currentTargetLayerInterfaceP, &CollidableDestroyableDamageableLayer::getNullInstance()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } && jcall!(self.currentTargetLayerInterfaceP).isDestroyed();
-        jcall!({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field }).processPossibleTarget(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), None /* Java this: a &mut self method has no Rc of itself */, layerInterface.clone().map(|_java_reference| -> Rc<RefCell<dyn PathFindingLayerInterface>> { panic!("ClassCastException: the Rust trait of AdvancedRTSGameLayer does not have PathFindingLayerInterface as a base trait") }), anotherTargetDistance.clone(), isShorterThanCurrentTargetDistance.clone(), isCurrentTargetDestroyed.clone());
+        jcall!(({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field })).processPossibleTarget(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), None /* Java this: a &mut self method has no Rc of itself */, layerInterface.clone().map(|_java_reference| -> Rc<RefCell<dyn PathFindingLayerInterface>> { panic!("ClassCastException: the Rust trait of AdvancedRTSGameLayer does not have PathFindingLayerInterface as a base trait") }), anotherTargetDistance.clone(), isShorterThanCurrentTargetDistance.clone(), isCurrentTargetDestroyed.clone());
         if self.isWaypointListEmptyOrOnlyTargets() && self.isInSensorRange(layerInterface.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>), anotherTargetDistance.clone()) && (isShorterThanCurrentTargetDistance || isCurrentTargetDestroyed) {
-            jcall!({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field }).processSetTarget(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), None /* Java this: a &mut self method has no Rc of itself */, layerInterface.clone().map(|_java_reference| -> Rc<RefCell<dyn PathFindingLayerInterface>> { panic!("ClassCastException: the Rust trait of AdvancedRTSGameLayer does not have PathFindingLayerInterface as a base trait") }), anotherTargetDistance.clone());
+            jcall!(({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field })).processSetTarget(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), None /* Java this: a &mut self method has no Rc of itself */, layerInterface.clone().map(|_java_reference| -> Rc<RefCell<dyn PathFindingLayerInterface>> { panic!("ClassCastException: the Rust trait of AdvancedRTSGameLayer does not have PathFindingLayerInterface as a base trait") }), anotherTargetDistance.clone());
             self.setTarget(layerInterface.clone(), anotherTargetDistance.clone());
         } else if self.isCloseRange(layerInterface.clone(), anotherTargetDistance.clone()) && (isShorterThanCurrentTargetDistance || isCurrentTargetDestroyed) {
-            jcall!({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field }).processPossibleTargetCloser(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), None /* Java this: a &mut self method has no Rc of itself */, layerInterface.clone().map(|_java_reference| -> Rc<RefCell<dyn PathFindingLayerInterface>> { panic!("ClassCastException: the Rust trait of AdvancedRTSGameLayer does not have PathFindingLayerInterface as a base trait") }), anotherTargetDistance.clone());
+            jcall!(({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field })).processPossibleTargetCloser(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), None /* Java this: a &mut self method has no Rc of itself */, layerInterface.clone().map(|_java_reference| -> Rc<RefCell<dyn PathFindingLayerInterface>> { panic!("ClassCastException: the Rust trait of AdvancedRTSGameLayer does not have PathFindingLayerInterface as a base trait") }), anotherTargetDistance.clone());
             self.setTarget(layerInterface.clone(), anotherTargetDistance.clone());
         }
     }
@@ -226,7 +228,7 @@ impl UnitWaypointBehavior2 {
 
     // throws Exception
     pub fn teleportIfNoProgress(&mut self) {
-        if self.isTrackingWaypoint() || { let java_value = jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getParentLayer()).isDestroyed(); java_value } {
+        if self.isTrackingWaypoint() || ({ let java_value = jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getParentLayer()).isDestroyed(); java_value }) {
             if jcall!(self.progressTimeDelayHelper).isTimeTNT() && !match (&self.nextUnvisitedPathGeographicMapCellPosition, &crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 jcall!(self.associatedAdvancedRTSGameLayer).teleportTo(self.nextUnvisitedPathGeographicMapCellPosition.clone());
             }
@@ -240,8 +242,8 @@ impl UnitWaypointBehavior2 {
 
     // throws Exception
     pub fn setTarget(&mut self, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>>, mut anotherTargetDistance: i32) {
-        jcall!({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field }).setTarget(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), None /* Java this: a &mut self method has no Rc of itself */, layerInterface.clone().map(|_java_reference| -> Rc<RefCell<dyn PathFindingLayerInterface>> { panic!("ClassCastException: the Rust trait of AdvancedRTSGameLayer does not have PathFindingLayerInterface as a base trait") }), anotherTargetDistance.clone());
-        jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getCaptionAnimationHelper()).update({ let java_field = jcall!(self.unitWaypointStrings).TARGET.clone(); java_field }.clone(), { let java_field = jcall!(BasicColorFactory::getInstance()).GREEN.clone(); java_field }.clone());
+        jcall!(({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field })).setTarget(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), None /* Java this: a &mut self method has no Rc of itself */, layerInterface.clone().map(|_java_reference| -> Rc<RefCell<dyn PathFindingLayerInterface>> { panic!("ClassCastException: the Rust trait of AdvancedRTSGameLayer does not have PathFindingLayerInterface as a base trait") }), anotherTargetDistance.clone());
+        jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getCaptionAnimationHelper()).update(({ let java_field = jcall!(self.unitWaypointStrings).TARGET.clone(); java_field }).clone(), ({ let java_field = jcall!(BasicColorFactory::getInstance()).GREEN.clone(); java_field }).clone());
         jcall!(self.associatedAdvancedRTSGameLayer).setLoad(0);
         self.setCurrentTargetDistance(anotherTargetDistance.clone());
         self.setCurrentTargetLayerInterface(layerInterface.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>));
@@ -254,7 +256,7 @@ impl UnitWaypointBehavior2 {
             let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(waypoint).getPathsListFromCacheOnly(geographicMapCellPosition.clone());
             self.setWaypointPathsList(list.clone());
             if self.waypointPathsListP.is_none() {
-                self.targetWithoutCachedPathLayerInterface = self.currentTargetLayerInterfaceP.clone();
+                self.targetWithoutCachedPathLayerInterface = { let java_value = (self.currentTargetLayerInterfaceP).clone(); java_value }.clone();
             } else if jcall!(self.waypointPathsListP).size() != 0 {
                 self.setTargetPath();
             }
@@ -266,13 +268,13 @@ impl UnitWaypointBehavior2 {
     pub fn setTargetPath(&mut self) {
         if !match (&self.currentTargetLayerInterfaceP, &CollidableDestroyableDamageableLayer::getNullInstance()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             if jcall!(self.currentTargetLayerInterfaceP).isDestroyed() {
-                jcall!({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field }).setTargetPath(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>));
-                jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getCaptionAnimationHelper()).update({ let java_field = jcall!(self.unitWaypointStrings).KILL.clone(); java_field }.clone(), { let java_field = jcall!(self.basicColorFactory).ORANGE.clone(); java_field }.clone());
+                jcall!(({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field })).setTargetPath(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>));
+                jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getCaptionAnimationHelper()).update(({ let java_field = jcall!(self.unitWaypointStrings).KILL.clone(); java_field }).clone(), ({ let java_field = jcall!(self.basicColorFactory).ORANGE.clone(); java_field }).clone());
                 self.clearTarget();
                 return;
             }
             if match (&self.currentTargetLayerInterfaceP, &jcall!(self.waypointPathRunnable).getTargetLayer()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                jcall!({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field }).setTargetPathIgnoreNewPath(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), None /* Java this: a &mut self method has no Rc of itself */);
+                jcall!(({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field })).setTargetPathIgnoreNewPath(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), None /* Java this: a &mut self method has no Rc of itself */);
                 { let java_arguments = (0, self.currentTargetLayerInterfaceP.clone(),); self.insertWaypoint(java_arguments.0, java_arguments.1) };
                 { let java_arguments = (self.waypointPathsListP.clone(),); self.setRandomGeographicMapCellHistory(java_arguments.0) };
             }
@@ -293,29 +295,29 @@ impl UnitWaypointBehavior2 {
         let mut size: i32 = jcall!(self.targetList).size();
         if size > 0 {
             let mut targetLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> = { let java_object = (jcall!(self.targetList).get(0)).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>>>().expect("ClassCastException").clone()) };
-            jcall!({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field }).processWaypoint(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), None /* Java this: a &mut self method has no Rc of itself */, targetLayer.clone().map(|_java_reference| -> Rc<RefCell<dyn PathFindingLayerInterface>> { panic!("ClassCastException: the Rust trait of AdvancedRTSGameLayer does not have PathFindingLayerInterface as a base trait") }), size.clone());
+            jcall!(({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field })).processWaypoint(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), None /* Java this: a &mut self method has no Rc of itself */, targetLayer.clone().map(|_java_reference| -> Rc<RefCell<dyn PathFindingLayerInterface>> { panic!("ClassCastException: the Rust trait of AdvancedRTSGameLayer does not have PathFindingLayerInterface as a base trait") }), size.clone());
             if jcall!(targetLayer).isDestroyed() {
-                jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getCaptionAnimationHelper()).update({ let java_field = jcall!(self.unitWaypointStrings).WAYPOINT_DESTROYED_SHORT.clone(); java_field }.clone(), { let java_field = jcall!(self.basicColorFactory).YELLOW.clone(); java_field }.clone());
-                { let java_arguments = (targetLayer.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>), { let java_field = jcall!(self.unitWaypointStrings).WAYPOINT_DESTROYED.clone(); java_field }.clone(),); self.removeWaypoint(java_arguments.0, java_arguments.1) };
+                jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getCaptionAnimationHelper()).update(({ let java_field = jcall!(self.unitWaypointStrings).WAYPOINT_DESTROYED_SHORT.clone(); java_field }).clone(), ({ let java_field = jcall!(self.basicColorFactory).YELLOW.clone(); java_field }).clone());
+                { let java_arguments = (targetLayer.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>), ({ let java_field = jcall!(self.unitWaypointStrings).WAYPOINT_DESTROYED.clone(); java_field }).clone(),); self.removeWaypoint(java_arguments.0, java_arguments.1) };
             } else {
                 let mut geographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = jcall!(self.associatedAdvancedRTSGameLayer).getCurrentGeographicMapCellPosition();
                 if self.isTrackingWaypoint() {
-                    jcall!({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field }).processWaypointTracked(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), None /* Java this: a &mut self method has no Rc of itself */);
+                    jcall!(({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field })).processWaypointTracked(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), None /* Java this: a &mut self method has no Rc of itself */);
                     if self.visitIfAtMidPoint(geographicMapCellPosition.clone()) {
-                        jcall!({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field }).processWaypointTrackedVisit(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), geographicMapCellPosition.clone());
+                        jcall!(({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field })).processWaypointTrackedVisit(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), geographicMapCellPosition.clone());
                     }
                     if jcall!(self.currentGeographicMapCellHistoryP).isAllVisited2() && !match (&self.currentTargetLayerInterfaceP, &CollidableDestroyableDamageableLayer::getNullInstance()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                        let mut oldWaypointLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> { panic!("ClassCastException: a Rust dyn CollidableDestroyableDamageableLayer cannot be cast to AdvancedRTSGameLayer") })();
+                        let mut oldWaypointLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> = panic!("ClassCastException: a Rust dyn CollidableDestroyableDamageableLayer cannot be cast to AdvancedRTSGameLayer");
                         jcall!(jcall!(jcall!(oldWaypointLayer).getWaypointBehavior()).getWaypoint()).visit(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>));
-                        jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getCaptionAnimationHelper()).update({ let java_field = jcall!(self.unitWaypointStrings).ALL_VISITED_SHORT.clone(); java_field }.clone(), { let java_field = jcall!(self.basicColorFactory).GREEN.clone(); java_field }.clone());
-                        { let java_arguments = ((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> { panic!("ClassCastException: a Rust dyn CollidableDestroyableDamageableLayer cannot be cast to AdvancedRTSGameLayer") })(), { let java_field = jcall!(self.unitWaypointStrings).ALL_VISITED.clone(); java_field }.clone(),); self.removeWaypoint(java_arguments.0, java_arguments.1) };
+                        jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getCaptionAnimationHelper()).update(({ let java_field = jcall!(self.unitWaypointStrings).ALL_VISITED_SHORT.clone(); java_field }).clone(), ({ let java_field = jcall!(self.basicColorFactory).GREEN.clone(); java_field }).clone());
+                        { let java_arguments = ((|| -> _ { panic!("ClassCastException: a Rust dyn CollidableDestroyableDamageableLayer cannot be cast to AdvancedRTSGameLayer") })(), ({ let java_field = jcall!(self.unitWaypointStrings).ALL_VISITED.clone(); java_field }).clone(),); self.removeWaypoint(java_arguments.0, java_arguments.1) };
                     }
                 } else if self.currentTargetLayerInterfaceP.is_none() || self.waypointOverridesAttacking {
                     let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(jcall!(jcall!(targetLayer).getWaypointBehavior()).getWaypoint()).getPathsListFromCacheOnly(geographicMapCellPosition.clone());
                     self.setWaypointPathsList(list.clone());
                     if self.waypointPathsListP.is_none() {
                         self.waitingOnWaypointPath = true;
-                        jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getCaptionAnimationHelper()).update({ let java_field = jcall!(self.unitWaypointStrings).THINKING.clone(); java_field }.clone(), { let java_field = jcall!(self.basicColorFactory).GREEN.clone(); java_field }.clone());
+                        jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getCaptionAnimationHelper()).update(({ let java_field = jcall!(self.unitWaypointStrings).THINKING.clone(); java_field }).clone(), ({ let java_field = jcall!(self.basicColorFactory).GREEN.clone(); java_field }).clone());
                         self.runWaypointPathTask(targetLayer.clone());
                         return;
                     }
@@ -329,15 +331,15 @@ impl UnitWaypointBehavior2 {
     // throws Exception
     pub fn wander(&mut self) {
         if jcall!(self.currentGeographicMapCellHistoryP).isAllVisited2() {
-            jcall!({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field }).wander(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>));
-            jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getCaptionAnimationHelper()).update({ let java_field = jcall!(self.unitWaypointStrings).WANDERING.clone(); java_field }.clone(), { let java_field = jcall!(self.basicColorFactory).RED.clone(); java_field }.clone());
+            jcall!(({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field })).wander(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>));
+            jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getCaptionAnimationHelper()).update(({ let java_field = jcall!(self.unitWaypointStrings).WANDERING.clone(); java_field }).clone(), ({ let java_field = jcall!(self.basicColorFactory).RED.clone(); java_field }).clone());
             jcall!(self.wanderPathsList).clear();
             { let java_receiver = self.wanderPathsList.clone(); let java_arguments = (crate::java_into_object(jcall!(self.associatedAdvancedRTSGameLayer).getSurroundingGeographicMapCellPositionList()),); jcall!(java_receiver).add(java_arguments.0); };
             { let java_arguments = (self.wanderPathsList.clone(),); self.setRandomGeographicMapCellHistory(java_arguments.0) };
         }
         { let java_arguments = (self.getCurrentPathGeographicMapCellPosition(),); self.visitIfAtMidPoint(java_arguments.0) };
         self.updateCurrentPathGeographicMapCellPosition();
-        jcall!(self.associatedAdvancedRTSGameLayer).trackTo({ let java_field = jcall!(self.unitWaypointStrings).NEXT_PATH_NODE.clone(); java_field }.clone());
+        jcall!(self.associatedAdvancedRTSGameLayer).trackTo(({ let java_field = jcall!(self.unitWaypointStrings).NEXT_PATH_NODE.clone(); java_field }).clone());
     }
     
 
@@ -378,7 +380,7 @@ impl UnitWaypointBehavior2 {
     // throws Exception
     pub fn processTargetList(&mut self) {
         self.targetWithoutCachedPathLayerInterface = { let java_value = (CollidableDestroyableDamageableLayer::getNullInstance()).clone(); java_value };
-        for index in (0..={ let java_bound = { let java_value = jcall!(self.getPossibleTargetList()).size(); java_value } - 1; java_bound }).rev() {
+        for index in (0..={ let java_bound = ({ let java_value = jcall!(self.getPossibleTargetList()).size(); java_value }) - 1; java_bound }).rev() {
             let mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> = { let java_object = (jcall!(self.getPossibleTargetList()).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>>>().expect("ClassCastException").clone()) };
             if jcall!(layerInterface).isDestroyed() {
                 jcall!(self.getPossibleTargetList()).remove(crate::java_into_object(layerInterface.clone()));
@@ -388,8 +390,8 @@ impl UnitWaypointBehavior2 {
         }
         if !match (&self.targetWithoutCachedPathLayerInterface, &CollidableDestroyableDamageableLayer::getNullInstance()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             self.waitingOnTargetPath = true;
-            jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getCaptionAnimationHelper()).update({ let java_field = jcall!(self.unitWaypointStrings).THINKING_ABOUT_TARGET.clone(); java_field }.clone(), { let java_field = jcall!(self.basicColorFactory).GREEN.clone(); java_field }.clone());
-            { let java_arguments = ((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> { panic!("ClassCastException: a Rust dyn CollidableDestroyableDamageableLayer cannot be cast to AdvancedRTSGameLayer") })(),); self.runWaypointPathTask(java_arguments.0) };
+            jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getCaptionAnimationHelper()).update(({ let java_field = jcall!(self.unitWaypointStrings).THINKING_ABOUT_TARGET.clone(); java_field }).clone(), ({ let java_field = jcall!(self.basicColorFactory).GREEN.clone(); java_field }).clone());
+            { let java_arguments = ((|| -> _ { panic!("ClassCastException: a Rust dyn CollidableDestroyableDamageableLayer cannot be cast to AdvancedRTSGameLayer") })(),); self.runWaypointPathTask(java_arguments.0) };
         }
         jcall!(self.getPossibleTargetList()).clear();
     }
@@ -399,8 +401,8 @@ impl UnitWaypointBehavior2 {
     pub fn processTargeting(&mut self) {
         if !match (&self.currentTargetLayerInterfaceP, &CollidableDestroyableDamageableLayer::getNullInstance()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } && ({ let java_arguments = (self.currentTargetLayerInterfaceP.clone(), self.getCurrentTargetDistance(),); self.isInSensorRange(java_arguments.0, java_arguments.1) } || self.isTrackingWaypoint()) {
             if jcall!(self.currentTargetLayerInterfaceP).isDestroyed() {
-                jcall!({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field }).targetDestroyed(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>));
-                jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getCaptionAnimationHelper()).update({ let java_field = jcall!(self.unitWaypointStrings).KILL.clone(); java_field }.clone(), { let java_field = jcall!(self.basicColorFactory).ORANGE.clone(); java_field }.clone());
+                jcall!(({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field })).targetDestroyed(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>));
+                jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getCaptionAnimationHelper()).update(({ let java_field = jcall!(self.unitWaypointStrings).KILL.clone(); java_field }).clone(), ({ let java_field = jcall!(self.basicColorFactory).ORANGE.clone(); java_field }).clone());
                 self.clearTarget();
                 return;
             }
@@ -411,9 +413,9 @@ impl UnitWaypointBehavior2 {
                 let mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = jcall!(self.nextUnvisitedPathGeographicMapCellPosition).getMidPoint();
                 dx = { let java_value = (jcall!(self.associatedAdvancedRTSGameLayer).getXP() + jcall!(self.associatedAdvancedRTSGameLayer).getHalfWidth() - jcall!(point).getX()).clone(); java_value };
                 dy = { let java_value = (jcall!(self.associatedAdvancedRTSGameLayer).getYP() + jcall!(self.associatedAdvancedRTSGameLayer).getHalfHeight() - jcall!(point).getY()).clone(); java_value };
-                jcall!({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field }).processTargeting(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), dx.clone(), dy.clone());
+                jcall!(({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field })).processTargeting(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), dx.clone(), dy.clone());
             } else {
-                jcall!({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field }).processTargetingNonWayPoint(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), dx.clone(), dy.clone());
+                jcall!(({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field })).processTargetingNonWayPoint(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), dx.clone(), dy.clone());
                 dx = { let java_value = ((jcall!(self.associatedAdvancedRTSGameLayer).getXP() + jcall!(self.associatedAdvancedRTSGameLayer).getHalfWidth()) - (jcall!(self.currentTargetLayerInterfaceP).getXP() + jcall!(self.currentTargetLayerInterfaceP).getHalfWidth())).clone(); java_value };
                 dy = { let java_value = ((jcall!(self.associatedAdvancedRTSGameLayer).getYP() + jcall!(self.associatedAdvancedRTSGameLayer).getHalfHeight()) - (jcall!(self.currentTargetLayerInterfaceP).getYP() + jcall!(self.currentTargetLayerInterfaceP).getHalfHeight())).clone(); java_value };
             }
@@ -422,8 +424,8 @@ impl UnitWaypointBehavior2 {
             if jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getParentLayer()).isDestroyed() {
                 self.wander();
             } else {
-                if { let java_field = jcall!(self.associatedAdvancedRTSGameLayer).showMoreCaptionStates.clone(); java_field } {
-                    jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getCaptionAnimationHelper()).update({ let java_field = jcall!(self.unitWaypointStrings).STOP.clone(); java_field }.clone(), { let java_field = jcall!(self.basicColorFactory).YELLOW.clone(); java_field }.clone());
+                if ({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).showMoreCaptionStates.clone(); java_field }) {
+                    jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getCaptionAnimationHelper()).update(({ let java_field = jcall!(self.unitWaypointStrings).STOP.clone(); java_field }).clone(), ({ let java_field = jcall!(self.basicColorFactory).YELLOW.clone(); java_field }).clone());
                 }
                 jcall!(self.associatedAdvancedRTSGameLayer).allStop();
             }
@@ -451,8 +453,8 @@ impl UnitWaypointBehavior2 {
             { let java_arguments = (self.waypointPathsListP.clone(),); self.setRandomGeographicMapCellHistory(java_arguments.0) };
         } else {
             jcall!(jcall!(jcall!(waypointLayer).getWaypointBehavior()).getWaypoint()).visit(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>));
-            jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getCaptionAnimationHelper()).update({ let java_field = jcall!(self.unitWaypointStrings).ALREADY_THERE_SHORT.clone(); java_field }.clone(), { let java_field = jcall!(self.basicColorFactory).YELLOW.clone(); java_field }.clone());
-            { let java_arguments = (waypointLayer.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>), { let java_field = jcall!(self.unitWaypointStrings).ALREADY_THERE.clone(); java_field }.clone(),); self.removeWaypoint(java_arguments.0, java_arguments.1) };
+            jcall!(jcall!(self.associatedAdvancedRTSGameLayer).getCaptionAnimationHelper()).update(({ let java_field = jcall!(self.unitWaypointStrings).ALREADY_THERE_SHORT.clone(); java_field }).clone(), ({ let java_field = jcall!(self.basicColorFactory).YELLOW.clone(); java_field }).clone());
+            { let java_arguments = (waypointLayer.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>), ({ let java_field = jcall!(self.unitWaypointStrings).ALREADY_THERE.clone(); java_field }).clone(),); self.removeWaypoint(java_arguments.0, java_arguments.1) };
         }
     }
     
@@ -472,11 +474,11 @@ impl UnitWaypointBehavior2 {
 
     // throws Exception
     pub fn removeWaypoint(&mut self, mut waypointLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>>, mut reason: String) {
-        jcall!({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field }).removeWaypoint(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), None /* Java this: a &mut self method has no Rc of itself */, waypointLayer.clone().map(|_java_reference| -> Rc<RefCell<dyn PathFindingLayerInterface>> { panic!("ClassCastException: the Rust trait of RTSLayer does not have PathFindingLayerInterface as a base trait") }), reason.clone());
+        jcall!(({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field })).removeWaypoint(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), None /* Java this: a &mut self method has no Rc of itself */, waypointLayer.clone().map(|_java_reference| -> Rc<RefCell<dyn PathFindingLayerInterface>> { panic!("ClassCastException: the Rust trait of RTSLayer does not have PathFindingLayerInterface as a base trait") }), reason.clone());
         jcall!(self.targetList).remove(crate::java_into_object(waypointLayer.clone()));
-        jcall!({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field }).removeWaypointList(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), None /* Java this: a &mut self method has no Rc of itself */, self.targetList.clone());
+        jcall!(({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field })).removeWaypointList(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), None /* Java this: a &mut self method has no Rc of itself */, self.targetList.clone());
         if match (&self.currentTargetLayerInterfaceP, &waypointLayer) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            jcall!({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field }).removeWaypointClear(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>));
+            jcall!(({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field })).removeWaypointClear(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>));
             self.clearTarget();
         }
     }
@@ -484,7 +486,7 @@ impl UnitWaypointBehavior2 {
 
     // throws Exception
     pub fn clearTarget(&mut self) {
-        jcall!({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field }).clearTarget(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>));
+        jcall!(({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field })).clearTarget(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>));
         { let java_arguments = (CollidableDestroyableDamageableLayer::getNullInstance(),); self.setCurrentTargetLayerInterface(java_arguments.0) };
         self.setTrackingWaypoint(false);
         let mut MAX: i32 = i32::MAX.clone();
@@ -522,11 +524,11 @@ impl UnitWaypointBehavior2 {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         if !match (&self.currentTargetLayerInterfaceP, &CollidableDestroyableDamageableLayer::getNullInstance()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             jcall!(stringBuffer).append(UnitWaypointBehavior2_TARGET_LAYER.with(Clone::clone).clone());
-            jcall!(stringBuffer).append({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }).clone());
             jcall!(stringBuffer).append(jcall!(self.currentTargetLayerInterfaceP).getName());
             jcall!(stringBuffer).append(String::from(" with "));
             jcall!(stringBuffer).append(UnitWaypointBehavior2_TARGET_DISTANCE.with(Clone::clone).clone());
-            jcall!(stringBuffer).append({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }).clone());
             jcall!(stringBuffer).appendint(self.getCurrentTargetDistance());
         }
         return jcall!(stringBuffer).toString();
@@ -536,9 +538,9 @@ impl UnitWaypointBehavior2 {
     // throws Exception
     pub fn addWaypointFromUser(&mut self, mut advancedRTSGameLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>>) {
         if jcall!(advancedRTSGameLayer).isDestroyed() {
-            panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", String::from("Trying to add a dead: "), advancedRTSGameLayer))));
+            panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", String::from("Trying to add a dead: "), { match (advancedRTSGameLayer).clone() { Some(java_reference) => format!("{:p}", Rc::as_ptr(&java_reference)), None => String::from("null") } }))));
         }
-        jcall!({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field }).addWaypointFromUser(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), advancedRTSGameLayer.clone().map(|_java_reference| -> Rc<RefCell<dyn PathFindingLayerInterface>> { panic!("ClassCastException: the Rust trait of AdvancedRTSGameLayer does not have PathFindingLayerInterface as a base trait") }));
+        jcall!(({ let java_field = jcall!(self.associatedAdvancedRTSGameLayer).waypoint2LogHelperP.clone(); java_field })).addWaypointFromUser(self.associatedAdvancedRTSGameLayer.clone().map(|reference| reference as Rc<RefCell<dyn PathFindingLayerInterface>>), advancedRTSGameLayer.clone().map(|_java_reference| -> Rc<RefCell<dyn PathFindingLayerInterface>> { panic!("ClassCastException: the Rust trait of AdvancedRTSGameLayer does not have PathFindingLayerInterface as a base trait") }));
         jcall!(self.targetList).clear();
         jcall!(self.targetList).add(crate::java_into_object(advancedRTSGameLayer.clone()));
         self.clearTarget();
@@ -549,7 +551,7 @@ impl UnitWaypointBehavior2 {
     pub fn addBuildingChase(&mut self, mut allbinaryLayer: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>) {
         if !jcall!(jcall!(self.buildingSteeringVisitor).getList()).contains(crate::java_into_object(allbinaryLayer.clone())) {
             jcall!(jcall!(self.buildingSteeringVisitor).getList()).add(crate::java_into_object(allbinaryLayer.clone()));
-            jcall!(jcall!(self.buildingSteeringVisitor).getPositionList()).add(cellPosition.clone());
+            jcall!(jcall!(self.buildingSteeringVisitor).getPositionList()).add(crate::java_into_object(cellPosition.clone()));
         }
         if !jcall!(self.getSteeringVisitorList()).contains(crate::java_into_object(self.buildingSteeringVisitor.clone())) {
             jcall!(self.getSteeringVisitorList()).add(crate::java_into_object(self.buildingSteeringVisitor.clone()));
@@ -602,48 +604,52 @@ impl crate::org::allbinary::game::layer::WaypointBehaviorBase::WaypointBehaviorB
 pub struct BuildingSteeringVisitor {
     pub base: SteeringVisitor,
     pub positionList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
+    pub jouter: *mut UnitWaypointBehavior2,
+    pub jouter_rc: Option<Rc<RefCell<UnitWaypointBehavior2>>>,
 }
 
 
 impl BuildingSteeringVisitor {
 
-    pub fn new_struct() -> Self {
+    pub fn new_struct(jouter: *mut UnitWaypointBehavior2, jouter_rc: Option<Rc<RefCell<UnitWaypointBehavior2>>>) -> Self {
         let mut this = Self {
             base: SteeringVisitor::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
             positionList: None,
         };
         this.positionList = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         this
     }
 
-    pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+    pub fn new(jouter: *mut UnitWaypointBehavior2, jouter_rc: Option<Rc<RefCell<UnitWaypointBehavior2>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
     }
         
 
         pub fn visit(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
             let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
             let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                if { let java_value = jcall!(self.getList()).size(); java_value } > 0 {
-                    let mut allbinaryLayer: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = (jcall!(self.getList()).get(0)).clone();
-                    let mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = (jcall!(self.getPositionList()).get(0)).clone();
-                    let mut clear: bool = self.buildingChase(allbinaryLayer.clone(), cellPosition.clone());
+                if ({ let java_value = jcall!(self.getList()).size(); java_value }) > 0 {
+                    let mut allbinaryLayer: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = { let java_object = (jcall!(self.getList()).get(0)).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>>().expect("ClassCastException").clone()) };
+                    let mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = { let java_object = (jcall!(self.getPositionList()).get(0)).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>>().expect("ClassCastException").clone()) };
+                    let mut clear: bool = (unsafe { &mut *self.jouter }).buildingChase(allbinaryLayer.clone(), cellPosition.clone());
                     if clear {
                         jcall!(self.getList()).clear();
                         jcall!(self.positionList).clear();
-                        return Some({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone());
+                        return Some(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
                     }
-                    return Some(crate::java_into_object({ let java_field = jcall!(BooleanFactory::getInstance()).FALSE.clone(); java_field }.clone()));
+                    return Some(crate::java_into_object(({ let java_field = jcall!(BooleanFactory::getInstance()).FALSE.clone(); java_field }).clone()));
                 }
-                return Some({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone());
+                return Some(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
             })) {
                 Ok(java_return) => java_return,
                 Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
                 let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-                jcall!(logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("visit"), crate::java_into_object(e.clone()));
-                return { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone();
+                jcall!(logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("visit"), crate::java_into_object(e.clone()));
+                return ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone();
                 None
                 }
             };if let Some(java_return) = java_try_result { return java_return; }unreachable!("try statement")

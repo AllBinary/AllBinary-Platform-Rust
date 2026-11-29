@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -58,7 +58,7 @@ impl ImageJ2SERotationUtil {
         };
         this.imageUtil = ImageUtil::getInstance();
         this.imageJ2SEUtil = ImageJ2SEUtil::getInstance();
-        this.TWO_PIE = 2 * unsafe { Math_PI.clone() };
+        this.TWO_PIE = 2.0 * std::f64::consts::PI;
         this
     }
 
@@ -88,7 +88,7 @@ impl ImageJ2SERotationUtil {
 
     pub fn rotateImage(&mut self, mut bufferedImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut newBufferedImage: Option<Rc<RefCell<BufferedImage>>>, mut totalAngle: i32) -> Option<Rc<RefCell<BufferedImage>>> {
         let mut g: Option<Rc<RefCell<Graphics2D>>> = jcall!(newBufferedImage).createGraphics();
-        jcall!(g).setBackground({ let java_field = jcall!(self.imageJ2SEUtil).TRANSPARENT_COLOR.clone(); java_field }.clone());
+        jcall!(g).setBackground(({ let java_field = jcall!(self.imageJ2SEUtil).TRANSPARENT_COLOR.clone(); java_field }).clone());
         jcall!(g).clearRect(0, 0, jcall!(newBufferedImage).getWidth(), jcall!(newBufferedImage).getHeight());
         return self.drawRotatedImageRadians(bufferedImage.clone(), newBufferedImage.clone(), g.clone(), self.TWO_PIE * ((totalAngle) as f64) / 360.0);
     }

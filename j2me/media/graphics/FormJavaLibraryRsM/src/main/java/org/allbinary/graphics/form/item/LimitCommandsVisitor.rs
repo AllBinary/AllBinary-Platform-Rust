@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.form.item
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -46,7 +46,7 @@ impl LimitCommandsVisitor {
             isNotSmallDisplay: false,
         };
         let mut displayInfo: Option<Rc<RefCell<DisplayInfoSingleton>>> = DisplayInfoSingleton::getInstance();
-        this.isNotSmallDisplay = { let java_value = ((jcall!(displayInfo).isPortrait() && jcall!(displayInfo).getLastHeight() > { let java_field = jcall!(ScreenInfo::getInstance()).SMALL_WIDTH.clone(); java_field }) || (!jcall!(displayInfo).isPortrait() && jcall!(displayInfo).getLastHeight() > { let java_field = jcall!(ScreenInfo::getInstance()).SMALL_HEIGHT.clone(); java_field })).clone(); java_value };
+        this.isNotSmallDisplay = { let java_value = ((jcall!(displayInfo).isPortrait() && jcall!(displayInfo).getLastHeight() > ({ let java_field = jcall!(ScreenInfo::getInstance()).SMALL_WIDTH.clone(); java_field })) || (!jcall!(displayInfo).isPortrait() && jcall!(displayInfo).getLastHeight() > ({ let java_field = jcall!(ScreenInfo::getInstance()).SMALL_HEIGHT.clone(); java_field }))).clone(); java_value };
         this
     }
 
@@ -58,10 +58,10 @@ impl LimitCommandsVisitor {
     pub fn visit(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
         let mut command: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>> = { let java_object = (anyType).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>>().expect("ClassCastException").clone()) };
         let mut booleanFactory: Option<Rc<RefCell<BooleanFactory>>> = BooleanFactory::getInstance();
-        if self.isNotSmallDisplay || jcall!(command).getPriority() == 1 || match (&command, &{ let java_field = jcall!(GameCommandsFactory::getInstance()).EXIT_COMMAND.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || match (&command, &{ let java_field = jcall!(GameCommandsFactory::getInstance()).EXIT_WITHOUT_PROGRESS_COMMAND.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            return crate::java_into_object({ let java_field = jcall!(booleanFactory).TRUE.clone(); java_field }.clone());
+        if self.isNotSmallDisplay || jcall!(command).getPriority() == 1 || match (&command, &({ let java_field = jcall!(GameCommandsFactory::getInstance()).EXIT_COMMAND.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || match (&command, &({ let java_field = jcall!(GameCommandsFactory::getInstance()).EXIT_WITHOUT_PROGRESS_COMMAND.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            return crate::java_into_object(({ let java_field = jcall!(booleanFactory).TRUE.clone(); java_field }).clone());
         } else {
-            return crate::java_into_object({ let java_field = jcall!(booleanFactory).FALSE.clone(); java_field }.clone());
+            return crate::java_into_object(({ let java_field = jcall!(booleanFactory).FALSE.clone(); java_field }).clone());
         }
     }
 }

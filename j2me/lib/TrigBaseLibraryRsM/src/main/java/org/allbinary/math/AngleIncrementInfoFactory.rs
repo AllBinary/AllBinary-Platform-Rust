@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.math
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -42,7 +42,7 @@ impl AngleIncrementInfoFactory {
         let mut this = Self {
             angleIncrementInfo: Vec::new(),
         };
-        this.angleIncrementInfo = vec![None; ((({ let java_field = jcall!(AngleFactory::AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field }) as i32)) as usize];
+        this.angleIncrementInfo = vec![None; (((({ let java_field = jcall!(AngleFactory::AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field })) as i32)) as usize];
         this
     }
 

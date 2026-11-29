@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.dhtml.html.head.meta
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -50,7 +50,7 @@ impl HtmlMetaAttributeData {
     
 
     pub fn equals(&mut self, mut htmlMetaAttributeData: Option<Rc<RefCell<HtmlMetaAttributeData>>>) -> bool {
-        if { let java_field = jcall!(htmlMetaAttributeData).id.clone(); java_field } == self.id {
+        if ({ let java_field = jcall!(htmlMetaAttributeData).id.clone(); java_field }) == self.id {
             return true;
         } else {
             return false;

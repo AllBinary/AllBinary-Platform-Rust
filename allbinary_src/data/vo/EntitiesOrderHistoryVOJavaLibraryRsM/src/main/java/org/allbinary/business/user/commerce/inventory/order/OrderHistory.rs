@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.commerce.inventory.order
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -66,7 +66,35 @@ pub struct OrderHistory {
     pub total: Option<Rc<RefCell<Money>>>,
 }
 
-// impl OrderHistoryInterface for OrderHistory with the methods of the trait
+impl OrderHistoryInterface for OrderHistory {
+    fn setUserName(&mut self, mut value: String) { Self::setUserName(self, value) }
+    fn setDefaultShippingAddress(&mut self, mut shippingAddress: Option<Rc<RefCell<StreetAddress>>>) { Self::setDefaultShippingAddress(self, shippingAddress) }
+    fn setBillingAddress(&mut self, mut billingAddress: Option<Rc<RefCell<StreetAddress>>>) { Self::setBillingAddress(self, billingAddress) }
+    fn setPaymentInfo(&mut self, mut payment: Option<Rc<RefCell<Payment>>>) { Self::setPaymentInfo(self, payment) }
+    fn setShipDate(&mut self, mut value: String) { Self::setShipDate(self, value) }
+    fn setOrderDate(&mut self, mut value: String) { Self::setOrderDate(self, value) }
+    fn setTransDate(&mut self, mut value: String) { Self::setTransDate(self, value) }
+    fn setCancelDate(&mut self, mut value: String) { Self::setCancelDate(self, value) }
+    fn setStatus(&mut self, mut value: String) { Self::setStatus(self, value) }
+    fn setSubTotal(&mut self, mut value: Option<Rc<RefCell<Money>>>) { Self::setSubTotal(self, value) }
+    fn setShippingCost(&mut self, mut value: Option<Rc<RefCell<Money>>>) { Self::setShippingCost(self, value) }
+    fn setTaxes(&mut self, mut value: Option<Rc<RefCell<Money>>>) { Self::setTaxes(self, value) }
+    fn setTotal(&mut self, mut value: Option<Rc<RefCell<Money>>>) { Self::setTotal(self, value) }
+    fn getUserName(&mut self) -> String { Self::getUserName(self) }
+    fn getShippingAddress(&mut self) -> Option<Rc<RefCell<StreetAddress>>> { Self::getShippingAddress(self) }
+    fn getBillingAddress(&mut self) -> Option<Rc<RefCell<StreetAddress>>> { Self::getBillingAddress(self) }
+    fn getPaymentInfo(&mut self) -> Option<Rc<RefCell<Payment>>> { Self::getPaymentInfo(self) }
+    fn getShipDate(&mut self) -> String { Self::getShipDate(self) }
+    fn getOrderDate(&mut self) -> String { Self::getOrderDate(self) }
+    fn getTransDate(&mut self) -> String { Self::getTransDate(self) }
+    fn getCancelDate(&mut self) -> String { Self::getCancelDate(self) }
+    fn getStatus(&mut self) -> String { Self::getStatus(self) }
+    fn getSubTotal(&mut self) -> Option<Rc<RefCell<Money>>> { Self::getSubTotal(self) }
+    fn getShippingCost(&mut self) -> Option<Rc<RefCell<Money>>> { Self::getShippingCost(self) }
+    fn getTaxes(&mut self) -> Option<Rc<RefCell<Money>>> { Self::getTaxes(self) }
+    fn getTotal(&mut self) -> Option<Rc<RefCell<Money>>> { Self::getTotal(self) }
+    fn getPaymentMethod(&mut self) -> String { Self::getPaymentMethod(self) }
+}
 
 impl OrderHistory {
     
@@ -142,7 +170,7 @@ impl OrderHistory {
 
     pub fn new_struct2_BasketInterface_HashMap(mut basketInterface: Option<Rc<RefCell<dyn BasketInterface>>>, mut orderHistoryHashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>) -> Self {
         let mut this = Self {
-            base: Order::new_struct6({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }, basketInterface.clone(), { let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(OrderData_ID.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }, { let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::commerce::shipping::ShippingMethodData::ShippingMethodData_NAME.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }, { let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object({ let java_field = jcall!(EntryData::getInstance()).SPECIAL.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }, { let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::commerce::money::payment::PaymentData::PaymentData_METHOD.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }),
+            base: Order::new_struct6({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }, basketInterface.clone(), { let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderData::OrderData_ID.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }, { let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::commerce::shipping::ShippingMethodData::ShippingMethodData_NAME.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }, { let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(({ let java_field = jcall!(EntryData::getInstance()).SPECIAL.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }, { let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::commerce::money::payment::PaymentData::PaymentData_METHOD.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }),
             userName: String::new(),
             shippingAddress: None,
             billingAddress: None,
@@ -162,19 +190,19 @@ impl OrderHistory {
         this.billingAddress = { let java_value = (StreetAddress::new6({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::address::BillingAddressData::BillingAddressData_NAME.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }, { let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::address::BillingAddressData::BillingAddressData_STREET.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }, { let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::address::BillingAddressData::BillingAddressData_CITY.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }, { let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::address::BillingAddressData::BillingAddressData_STATE.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }, { let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::address::BillingAddressData::BillingAddressData_CODE.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }, { let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::address::BillingAddressData::BillingAddressData_COUNTRY.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
         this.payment = Payment::new1(orderHistoryHashMap.clone());
         this.userName = { let java_value = ({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::UserData::UserData_USERNAME.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.orderDate = { let java_value = ({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(OrderHistoryData_ORDERDATE.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.shipDate = { let java_value = ({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(OrderHistoryData_SHIPPEDDATE.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.transDate = { let java_value = ({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(OrderHistoryData_TRANSDATE.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.cancelDate = { let java_value = ({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(OrderHistoryData_CANCELDATE.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.status = { let java_value = ({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(OrderHistoryData_STATUS.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.subTotal = { let java_value = (Money::new1_String({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(OrderHistoryData_SUBTOTAL.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
-        this.total = { let java_value = (Money::new1_String({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(OrderHistoryData_TOTAL.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
-        this.shippingCost = { let java_value = (Money::new1_String({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(OrderHistoryData_SHIPPINGCOST.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
-        this.taxes = { let java_value = (Money::new1_String({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(OrderHistoryData_TAX.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
-        { let java_arguments = ({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(OrderData_CUSTOMERCOMMENT.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); this.base.setUserComments(java_arguments.0) };
-        { let java_arguments = ({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(OrderData_CUSTOMERCANCELCOMMENT.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); this.base.setUserCancelComments(java_arguments.0) };
-        { let java_arguments = ({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(OrderData_STORECOMMENT.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); this.base.setStoreComments(java_arguments.0) };
-        { let java_arguments = ({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(OrderData_STORECANCELCOMMENT.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); this.base.setStoreCancelComments(java_arguments.0) };
+        this.orderDate = { let java_value = ({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_ORDERDATE.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.shipDate = { let java_value = ({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_SHIPPEDDATE.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.transDate = { let java_value = ({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_TRANSDATE.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.cancelDate = { let java_value = ({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_CANCELDATE.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.status = { let java_value = ({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_STATUS.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.subTotal = { let java_value = (Money::new1_String({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_SUBTOTAL.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
+        this.total = { let java_value = (Money::new1_String({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_TOTAL.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
+        this.shippingCost = { let java_value = (Money::new1_String({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_SHIPPINGCOST.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
+        this.taxes = { let java_value = (Money::new1_String({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_TAX.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
+        { let java_arguments = ({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderData::OrderData_CUSTOMERCOMMENT.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); this.base.setUserComments(java_arguments.0) };
+        { let java_arguments = ({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderData::OrderData_CUSTOMERCANCELCOMMENT.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); this.base.setUserCancelComments(java_arguments.0) };
+        { let java_arguments = ({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderData::OrderData_STORECOMMENT.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); this.base.setStoreComments(java_arguments.0) };
+        { let java_arguments = ({ let java_object = (jcall!(orderHistoryHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderData::OrderData_STORECANCELCOMMENT.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); this.base.setStoreCancelComments(java_arguments.0) };
         this
     }
 
@@ -316,19 +344,19 @@ impl OrderHistory {
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
         jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::UserData::UserData_USERNAME.with(Clone::clone).clone()), crate::java_into_object(self.userName.clone()));
-        jcall!(hashMap).put(crate::java_into_object(OrderHistoryData_ORDERDATE.with(Clone::clone).clone()), crate::java_into_object(self.orderDate.clone()));
-        jcall!(hashMap).put(crate::java_into_object(OrderHistoryData_SHIPPEDDATE.with(Clone::clone).clone()), crate::java_into_object(self.shipDate.clone()));
-        jcall!(hashMap).put(crate::java_into_object(OrderHistoryData_TRANSDATE.with(Clone::clone).clone()), crate::java_into_object(self.transDate.clone()));
-        jcall!(hashMap).put(crate::java_into_object(OrderHistoryData_CANCELDATE.with(Clone::clone).clone()), crate::java_into_object(self.cancelDate.clone()));
-        jcall!(hashMap).put(crate::java_into_object(OrderHistoryData_ORDERDATEFORMATTED.with(Clone::clone).clone()), crate::java_into_object(jcall!(Date::new(((Some((self.orderDate.clone()).trim().parse::<i64>().expect("NumberFormatException"))).unwrap() as i64))).toString()));
-        jcall!(hashMap).put(crate::java_into_object(OrderHistoryData_SHIPPEDDATEFORMATTED.with(Clone::clone).clone()), crate::java_into_object(jcall!(Date::new(((Some((self.shipDate.clone()).trim().parse::<i64>().expect("NumberFormatException"))).unwrap() as i64))).toString()));
-        jcall!(hashMap).put(crate::java_into_object(OrderHistoryData_TRANSDATEFORMATTED.with(Clone::clone).clone()), crate::java_into_object(jcall!(Date::new(((Some((self.transDate.clone()).trim().parse::<i64>().expect("NumberFormatException"))).unwrap() as i64))).toString()));
-        jcall!(hashMap).put(crate::java_into_object(OrderHistoryData_CANCELDATEFORMATTED.with(Clone::clone).clone()), crate::java_into_object(jcall!(Date::new(((Some((self.cancelDate.clone()).trim().parse::<i64>().expect("NumberFormatException"))).unwrap() as i64))).toString()));
-        jcall!(hashMap).put(crate::java_into_object(OrderHistoryData_STATUS.with(Clone::clone).clone()), crate::java_into_object(self.status.clone()));
-        jcall!(hashMap).put(crate::java_into_object(OrderHistoryData_SUBTOTAL.with(Clone::clone).clone()), crate::java_into_object(jcall!(self.subTotal).toString()));
-        jcall!(hashMap).put(crate::java_into_object(OrderHistoryData_TOTAL.with(Clone::clone).clone()), crate::java_into_object(jcall!(self.total).toString()));
-        jcall!(hashMap).put(crate::java_into_object(OrderHistoryData_SHIPPINGCOST.with(Clone::clone).clone()), crate::java_into_object(jcall!(self.shippingCost).toString()));
-        jcall!(hashMap).put(crate::java_into_object(OrderHistoryData_TAX.with(Clone::clone).clone()), crate::java_into_object(jcall!(self.taxes).toString()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_ORDERDATE.with(Clone::clone).clone()), crate::java_into_object(self.orderDate.clone()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_SHIPPEDDATE.with(Clone::clone).clone()), crate::java_into_object(self.shipDate.clone()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_TRANSDATE.with(Clone::clone).clone()), crate::java_into_object(self.transDate.clone()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_CANCELDATE.with(Clone::clone).clone()), crate::java_into_object(self.cancelDate.clone()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_ORDERDATEFORMATTED.with(Clone::clone).clone()), crate::java_into_object(jcall!(Date::new1(((Some((self.orderDate.clone()).trim().parse::<i64>().expect("NumberFormatException"))).unwrap() as i64))).toString()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_SHIPPEDDATEFORMATTED.with(Clone::clone).clone()), crate::java_into_object(jcall!(Date::new1(((Some((self.shipDate.clone()).trim().parse::<i64>().expect("NumberFormatException"))).unwrap() as i64))).toString()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_TRANSDATEFORMATTED.with(Clone::clone).clone()), crate::java_into_object(jcall!(Date::new1(((Some((self.transDate.clone()).trim().parse::<i64>().expect("NumberFormatException"))).unwrap() as i64))).toString()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_CANCELDATEFORMATTED.with(Clone::clone).clone()), crate::java_into_object(jcall!(Date::new1(((Some((self.cancelDate.clone()).trim().parse::<i64>().expect("NumberFormatException"))).unwrap() as i64))).toString()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_STATUS.with(Clone::clone).clone()), crate::java_into_object(self.status.clone()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_SUBTOTAL.with(Clone::clone).clone()), crate::java_into_object(jcall!(self.subTotal).toString()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_TOTAL.with(Clone::clone).clone()), crate::java_into_object(jcall!(self.total).toString()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_SHIPPINGCOST.with(Clone::clone).clone()), crate::java_into_object(jcall!(self.shippingCost).toString()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_TAX.with(Clone::clone).clone()), crate::java_into_object(jcall!(self.taxes).toString()));
         return hashMap.clone();
     }
     
@@ -336,10 +364,10 @@ impl OrderHistory {
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = self.toHashMap();
-        let mut keySet: Option<Rc<RefCell<dyn Set>>> = jcall!(hashMap).keySet();
+        let mut keySet: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(hashMap).keySet();
         let mut keyArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(keySet).toArray();
         let mut size: i32 = (keyArray.len() as i32).clone();
-        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(OrderHistoryData_ORDERHISTORY.with(Clone::clone).clone());
+        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_ORDERHISTORY.with(Clone::clone).clone());
         jcall!(node).appendChild({ let java_arguments = (document.clone(),); self.base.toXmlNode(java_arguments.0) });
         let mut billingAddressNode: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(crate::org::allbinary::business::user::address::BillingAddressData::BillingAddressData_BILLINGADDRESS.with(Clone::clone).clone());
         jcall!(billingAddressNode).appendChild(jcall!(self.billingAddress).toXmlNode(document.clone()));
@@ -355,6 +383,11 @@ impl OrderHistory {
             jcall!(node).appendChild(ModDomHelper::createNameValueNodes(document.clone(), name.clone(), value.clone()));
         }
         return node.clone();
+    }
+    
+
+    pub fn getPaymentMethod(&mut self) -> String {
+        return self.base.getPaymentMethod();
     }
 }
 impl std::ops::Deref for OrderHistory {
@@ -381,7 +414,7 @@ impl crate::org::allbinary::business::user::commerce::inventory::order::OrderInt
     fn setStoreCancelComments(&mut self, p1: String) { crate::org::allbinary::business::user::commerce::inventory::order::Order::Order::setStoreCancelComments(crate::org::allbinary::business::user::commerce::inventory::order::Order::OrderDyn::as_Order_mut(self), p1) }
     fn getBasket(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::business::user::commerce::inventory::basket::BasketInterface::BasketInterface>>> { crate::org::allbinary::business::user::commerce::inventory::order::Order::Order::getBasket(crate::org::allbinary::business::user::commerce::inventory::order::Order::OrderDyn::as_Order_mut(self)) }
     fn getShippingMethod(&mut self) -> String { crate::org::allbinary::business::user::commerce::inventory::order::Order::Order::getShippingMethod(crate::org::allbinary::business::user::commerce::inventory::order::Order::OrderDyn::as_Order_mut(self)) }
-    fn getPaymentMethod(&mut self) -> String { crate::org::allbinary::business::user::commerce::inventory::order::Order::Order::getPaymentMethod(crate::org::allbinary::business::user::commerce::inventory::order::Order::OrderDyn::as_Order_mut(self)) }
+    fn getPaymentMethod(&mut self) -> String { Self::getPaymentMethod(self) }
     fn getSpecial(&mut self) -> String { crate::org::allbinary::business::user::commerce::inventory::order::Order::Order::getSpecial(crate::org::allbinary::business::user::commerce::inventory::order::Order::OrderDyn::as_Order_mut(self)) }
     fn getId(&mut self) -> String { crate::org::allbinary::business::user::commerce::inventory::order::Order::Order::getId(crate::org::allbinary::business::user::commerce::inventory::order::Order::OrderDyn::as_Order_mut(self)) }
     fn getStoreName(&mut self) -> String { crate::org::allbinary::business::user::commerce::inventory::order::Order::Order::getStoreName(crate::org::allbinary::business::user::commerce::inventory::order::Order::OrderDyn::as_Order_mut(self)) }

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.graphics.geography.map.racetrack
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -58,7 +58,7 @@ impl BasicGeographicMapFactory {
 
     // throws Exception
     pub fn getInstance(&mut self, mut raceTrackInfo: Option<Rc<RefCell<RaceTrackInfo>>>, mut raceTrackData: Option<Rc<RefCell<RaceTrackData>>>, mut tiledLayerFactoryInterface: Option<Rc<RefCell<dyn AllBinaryTiledLayerFactoryInterface>>>, mut geographicMapCellPositionFactoryInterface: Option<Rc<RefCell<dyn GeographicMapCellPositionFactoryInterface>>>, mut geographicMapCellTypeFactory: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory::GeographicMapCellTypeFactoryDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>> {
-        return BasicGeographicMap::new(jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(((jcall!(raceTrackInfo).getId()).unwrap() as i32) + 100 + 1), jcall!(raceTrackInfo).getName(), jcall!(raceTrackData).getCellTypeIdToGeographicMapCellTypeArray(), jcall!(tiledLayerFactoryInterface).getMiniInstance(raceTrackData.clone()), { let java_field = jcall!(BasicColorFactory::getInstance()).CLEAR_COLOR.clone(); java_field }.clone(), { let java_field = jcall!(BasicColorFactory::getInstance()).CLEAR_COLOR.clone(); java_field }.clone(), geographicMapCellPositionFactoryInterface.clone(), GeographicMapCellPositionBaseFactory::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPositionBaseFactory::GeographicMapCellPositionBaseFactoryDyn>>), geographicMapCellTypeFactory.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>);
+        return BasicGeographicMap::new(jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(((jcall!(raceTrackInfo).getId()).unwrap() as i32) + 100 + 1), jcall!(raceTrackInfo).getName(), jcall!(raceTrackData).getCellTypeIdToGeographicMapCellTypeArray(), jcall!(tiledLayerFactoryInterface).getMiniInstance(raceTrackData.clone()), ({ let java_field = jcall!(BasicColorFactory::getInstance()).CLEAR_COLOR.clone(); java_field }).clone(), ({ let java_field = jcall!(BasicColorFactory::getInstance()).CLEAR_COLOR.clone(); java_field }).clone(), geographicMapCellPositionFactoryInterface.clone(), GeographicMapCellPositionBaseFactory::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPositionBaseFactory::GeographicMapCellPositionBaseFactoryDyn>>), geographicMapCellTypeFactory.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>);
     }
 }
 

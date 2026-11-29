@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.xmlrpc
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -102,9 +102,9 @@ impl XmlRpcAbeClient {
         this.client = crate::org::apache::xmlrpc::NullXmlRpcHandler::NullXmlRpcHandler_NULL_XML_RPC_HANDLER.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn XmlRpcHandler>>);
         this.START_SERVER = String::from("Start With Server #");
         this.TRYING = String::from("Trying Server #");
-        this.SEP = { let java_field = jcall!(CommonLabels::getInstance()).COLON_SEP.clone(); java_field }.clone();
+        this.SEP = ({ let java_field = jcall!(CommonLabels::getInstance()).COLON_SEP.clone(); java_field }).clone();
         this.CLIENT_INFO = String::from("Client Info: \n");
-        this.RESULT = format!("{}{}", { let java_field = jcall!(CommonLabels::getInstance()).RESULT_.clone(); java_field }, { let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field });
+        this.RESULT = format!("{}{}", ({ let java_field = jcall!(CommonLabels::getInstance()).RESULT_.clone(); java_field }), ({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }));
         this.INVALID = String::from("License data is Invalid Trying Other Servers");
         this.EXCEPTION_IN_CLIENT = String::from("Exception in client");
         this.SERVER_REPORTED_ERROR = String::from("Server reported error");
@@ -129,7 +129,7 @@ impl XmlRpcAbeClient {
         jcall!(stringBuffer).appendint(this.getServer());
         jcall!(stringBuffer).append(this.SEP.clone());
         jcall!(stringBuffer).append({ let java_argument = jcall!(clientInfo).getLicenseServer(this.getServer()); java_argument });
-        { let java_receiver = this.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = this.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         this
     }
 
@@ -140,8 +140,8 @@ impl XmlRpcAbeClient {
 
     // throws Exception
     pub fn get(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
-        ForcedLogUtil::log({ let java_field = jcall!(self.commonStrings).NOT_IMPLEMENTED.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
-        return { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone();
+        ForcedLogUtil::log(({ let java_field = jcall!(self.commonStrings).NOT_IMPLEMENTED.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
+        return ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone();
     }
     
 
@@ -153,7 +153,7 @@ impl XmlRpcAbeClient {
             self.setServer(0);
         }
         if self.getServer() != self.getStart() && !self.isIsDone() {
-            return self.get(anyType.clone());
+            return self.get(crate::java_into_object(anyType.clone()));
         } else {
             self.setIsDone(true);
         }

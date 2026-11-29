@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.content
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -69,7 +69,7 @@ impl NotificationUtil {
         if SDK_VERSION > 22 {
             this.notificationBuilder = NotificationBuilderAPI23::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::content::NotificationBuilder::NotificationBuilderDyn>>);
         } else {
-            this.notificationBuilder = { let java_value = (NotificationBuilder_NULL_NOTIFICATION_BUILDER.with(Clone::clone)).clone(); java_value }.clone();
+            this.notificationBuilder = { let java_value = (crate::org::allbinary::content::NotificationBuilder::NotificationBuilder_NULL_NOTIFICATION_BUILDER.with(Clone::clone)).clone(); java_value }.clone();
         }
         this
     }
@@ -88,7 +88,7 @@ impl NotificationUtil {
         let mut pendingIntent: Option<Rc<RefCell<PendingIntent>>> = PendingIntent::getActivity(context.clone(), 0, intent.clone(), (if SDK_VERSION > 22 { FLAG_IMMUTABLE.clone() } else { 0 }));
         if self.notificationBuilder.is_none() {
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(self.logUtil).putF({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).NOT_IMPLEMENTED.clone(); java_field }.clone());
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).NOT_IMPLEMENTED.clone(); java_field }).clone());
             return;
         }
         jcall!(self.notificationBuilder).build(context.clone(), command.clone(), message.clone(), integer.clone(), pendingIntent.clone());

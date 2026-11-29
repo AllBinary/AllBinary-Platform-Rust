@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.init
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -56,22 +56,24 @@ impl GameInitializationUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        { let this = Some(Rc::new(RefCell::new(Self::new_struct())));
+        jcall!(this).EVENT = GameInitializedEvent::new((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()));
+        this }
     }
     
 
     // throws Exception
     pub fn initDemo(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut canvas: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>>>, mut gameInitializationInterfaceFactoryInterface: Option<Rc<RefCell<BasicBuildGameInitializerFactory>>>) {
         let mut mainFeatureFactory: Option<Rc<RefCell<MainFeatureFactory>>> = MainFeatureFactory::getInstance();
-        if jcall!(ChangedGameFeatureListener::getInstance()).isChangedFeature({ let java_field = jcall!(mainFeatureFactory).STATIC.clone(); java_field }.clone()) {
+        if jcall!(ChangedGameFeatureListener::getInstance()).isChangedFeature(({ let java_field = jcall!(mainFeatureFactory).STATIC.clone(); java_field }).clone()) {
             let mut gameInitializationInterface: Option<Rc<RefCell<dyn GameInitializationInterface>>> = jcall!(gameInitializationInterfaceFactoryInterface).getInstance();
             let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
-            if jcall!(features).isFeature({ let java_field = jcall!(mainFeatureFactory).LOAD_ALL.clone(); java_field }.clone()) {
+            if jcall!(features).isFeature(({ let java_field = jcall!(mainFeatureFactory).LOAD_ALL.clone(); java_field }).clone()) {
                 self.initGame(abeClientInformation.clone(), canvas.clone(), gameInitializationInterfaceFactoryInterface.clone());
-            } else if jcall!(features).isFeature({ let java_field = jcall!(mainFeatureFactory).LOAD_ONDEMAND.clone(); java_field }.clone()) {
+            } else if jcall!(features).isFeature(({ let java_field = jcall!(mainFeatureFactory).LOAD_ONDEMAND.clone(); java_field }).clone()) {
                 let mut resourceLoadingLevelFactory: Option<Rc<RefCell<ResourceLoadingLevelFactory>>> = ResourceLoadingLevelFactory::getInstance();
-                jcall!(gameInitializationInterface).init(abeClientInformation.clone(), jcall!(canvas).getCustomCommandListener(), jcall!({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_EARLY.clone(); java_field }).getLevel());
-                jcall!(self.EVENT).setResourceLoadingLevel({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_EARLY.clone(); java_field }.clone());
+                jcall!(gameInitializationInterface).init(abeClientInformation.clone(), jcall!(canvas).getCustomCommandListener(), jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_EARLY.clone(); java_field })).getLevel());
+                jcall!(self.EVENT).setResourceLoadingLevel(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_EARLY.clone(); java_field }).clone());
             } else {
                 panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("No Loading Feature Available"))));
             }
@@ -82,13 +84,13 @@ impl GameInitializationUtil {
 
     // throws Exception
     pub fn initGame(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut canvas: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>>>, mut gameInitializationInterfaceFactoryInterface: Option<Rc<RefCell<BasicBuildGameInitializerFactory>>>) {
-        if jcall!(ChangedGameFeatureListener::getInstance()).isChangedFeature({ let java_field = jcall!(MainFeatureFactory::getInstance()).STATIC.clone(); java_field }.clone()) {
+        if jcall!(ChangedGameFeatureListener::getInstance()).isChangedFeature(({ let java_field = jcall!(MainFeatureFactory::getInstance()).STATIC.clone(); java_field }).clone()) {
             let mut gameInitializationInterface: Option<Rc<RefCell<dyn GameInitializationInterface>>> = jcall!(gameInitializationInterfaceFactoryInterface).getInstance();
             let mut resourceLoadingLevelFactory: Option<Rc<RefCell<ResourceLoadingLevelFactory>>> = ResourceLoadingLevelFactory::getInstance();
-            jcall!(gameInitializationInterface).init(abeClientInformation.clone(), jcall!(canvas).getCustomCommandListener(), jcall!({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_ALL.clone(); java_field }).getLevel());
-            jcall!(self.EVENT).setResourceLoadingLevel({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_ALL.clone(); java_field }.clone());
+            jcall!(gameInitializationInterface).init(abeClientInformation.clone(), jcall!(canvas).getCustomCommandListener(), jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_ALL.clone(); java_field })).getLevel());
+            jcall!(self.EVENT).setResourceLoadingLevel(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_ALL.clone(); java_field }).clone());
             jcall!(GameInitializedEventHandler::getInstance()).fireEvent(self.EVENT.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
-            jcall!(ChangedGameFeatureListener::getInstance()).remove({ let java_field = jcall!(MainFeatureFactory::getInstance()).STATIC.clone(); java_field }.clone());
+            jcall!(ChangedGameFeatureListener::getInstance()).remove(({ let java_field = jcall!(MainFeatureFactory::getInstance()).STATIC.clone(); java_field }).clone());
         }
     }
     

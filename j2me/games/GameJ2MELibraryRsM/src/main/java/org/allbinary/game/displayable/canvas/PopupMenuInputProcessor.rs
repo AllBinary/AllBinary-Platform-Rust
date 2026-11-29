@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.displayable.canvas
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -102,7 +102,7 @@ impl PopupMenuInputProcessor {
     // throws Exception
     pub fn processInput(&mut self, mut key: i32) -> i32 {
         if key == crate::javax::microedition::lcdui::Canvas::Canvas_KEY_STAR.with(Clone::clone) {
-            let mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>> { panic!("ClassCastException: a Rust dyn MyCanvas cannot be cast to AllBinaryGameCanvas") })();
+            let mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>> = panic!("ClassCastException: a Rust dyn MyCanvas cannot be cast to AllBinaryGameCanvas");
             jcall!(gameCanvas).as_AllBinaryGameCanvas_mut().toggleMenu();
             return 1;
         }
@@ -138,7 +138,7 @@ impl PopupMenuInputProcessor {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(GameInputStrings::getInstance()).PROCESS_INPUT.clone(); java_field }.clone(), crate::java_into_object(e.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = (({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(GameInputStrings::getInstance()).PROCESS_INPUT.clone(); java_field }).clone(), crate::java_into_object(e.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
             return -1;
             None
             }
@@ -161,17 +161,17 @@ impl PopupMenuInputProcessor {
     // throws Exception
     pub fn processMotionInput(&mut self, mut motionGestureEvent: Option<Rc<RefCell<MotionGestureEvent>>>) {
         if motionGestureEvent.is_none() {
-            jcall!(self.logUtil).putF(String::from("Exception: Bug"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.gameInputStrings).PROCESS_MOTION_INPUT.clone(); java_field }.clone());
+            jcall!(self.logUtil).putF(String::from("Exception: Bug"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.gameInputStrings).PROCESS_MOTION_INPUT.clone(); java_field }).clone());
             return;
         }
         let mut touchMotionGestureFactory: Option<Rc<RefCell<TouchMotionGestureFactory>>> = TouchMotionGestureFactory::getInstance();
         let mut motionGestureInput: Option<Rc<RefCell<MotionGestureInput>>> = jcall!(motionGestureEvent).getMotionGesture();
-        if match (&motionGestureInput, &{ let java_field = jcall!(touchMotionGestureFactory).RELEASED.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&motionGestureInput, &({ let java_field = jcall!(touchMotionGestureFactory).RELEASED.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             let mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = jcall!(motionGestureEvent).getCurrentPoint();
             let mut rectPoint: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = jcall!(self.rectangle).getPoint();
             if { let java_receiver = self.rectangleCollisionUtil.clone(); let java_arguments = (jcall!(rectPoint).getX(), jcall!(rectPoint).getY(), jcall!(self.rectangle).getMaxX() + 20, jcall!(self.rectangle).getMaxY(), jcall!(point).getX(), jcall!(point).getY(),); let java_result = jcall!(java_receiver).isInside(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result } {
                 if jcall!(self.clickTimeHelper).isTimeTNT() {
-                    let mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>> { panic!("ClassCastException: a Rust dyn MyCanvas cannot be cast to AllBinaryGameCanvas") })();
+                    let mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>> = panic!("ClassCastException: a Rust dyn MyCanvas cannot be cast to AllBinaryGameCanvas");
                     jcall!(gameCanvas).as_AllBinaryGameCanvas_mut().toggleMenu();
                 }
             }

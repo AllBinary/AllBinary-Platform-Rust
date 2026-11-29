@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.image.opengles
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -59,7 +59,7 @@ impl OpenGLESGL11ExtImage {
         };
         this.logUtil = LogUtil::getInstance();
         // super(...) is in the struct literal above
-        { let java_arguments = ({ let java_field = jcall!(DisplayInfoSingleton::getInstance()).displayChangeEvent.clone(); java_field }.clone(),); this.onDisplayChangeEvent(java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(DisplayInfoSingleton::getInstance()).displayChangeEvent.clone(); java_field }).clone(),); this.onDisplayChangeEvent(java_arguments.0) };
         this.rectangle = vec![0, this.getHeight(), this.getWidth(), -this.getHeight()];
         this
     }
@@ -71,21 +71,21 @@ impl OpenGLESGL11ExtImage {
 
     pub fn onDisplayChangeEvent(&mut self, mut displayChangeEvent: Option<Rc<RefCell<DisplayChangeEvent>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onResize"));
-            self.a = { let java_value = ({ let java_value = jcall!(DisplayInfoSingleton::getInstance()).getLastHeight(); java_value } - self.getHeight()).clone(); java_value };
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onResize"));
+            self.a = { let java_value = (({ let java_value = jcall!(DisplayInfoSingleton::getInstance()).getLastHeight(); java_value }) - self.getHeight()).clone(); java_value };
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onResize"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onResize"), crate::java_into_object(e.clone()));
             }
         }
     }
     
 
     pub fn set(&mut self, mut gl: Option<Rc<RefCell<dyn GL>>>) {
-        { let java_arguments = ({ let java_field = jcall!(DisplayInfoSingleton::getInstance()).displayChangeEvent.clone(); java_field }.clone(),); self.onDisplayChangeEvent(java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(DisplayInfoSingleton::getInstance()).displayChangeEvent.clone(); java_field }).clone(),); self.onDisplayChangeEvent(java_arguments.0) };
         let mut gl11: Option<Rc<RefCell<dyn GL11>>> = (|| -> Option<Rc<RefCell<dyn GL11>>> { panic!("ClassCastException: a Rust dyn GL cannot be cast to dyn GL11") })();
         if { let java_arguments = (gl11.clone().map(|reference| reference as Rc<RefCell<dyn GL10>>),); self.base.initTexture(java_arguments.0) } {
             jcall!(self.textureFactory).load(gl11.clone().map(|reference| reference as Rc<RefCell<dyn GL10>>), crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone(), 0, None /* Java this: a &mut self method has no Rc of itself */, 0, true);
@@ -98,7 +98,7 @@ impl OpenGLESGL11ExtImage {
 
     pub fn draw(&mut self, mut gl: Option<Rc<RefCell<dyn GL10>>>, mut x: i32, mut y: i32, mut z: i32) {
         jcall!(gl).glEnable(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone());
-        jcall!(gl).glBindTexture(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone(), { let java_field = jcall!(self.openGLESImageProperties).textureID.clone(); java_field }.clone());
+        jcall!(gl).glBindTexture(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone(), ({ let java_field = jcall!(self.openGLESImageProperties).textureID.clone(); java_field }).clone());
         let mut gl11Ext: Option<Rc<RefCell<dyn GL11Ext>>> = (|| -> Option<Rc<RefCell<dyn GL11Ext>>> { panic!("ClassCastException: a Rust dyn GL10 cannot be cast to dyn GL11Ext") })();
         jcall!(gl11Ext).glDrawTexfOES(((x) as f32), (((self.a - y)) as f32), ((z) as f32), ((self.getWidth()) as f32), ((self.getHeight()) as f32));
         jcall!(gl).glDisable(crate::javax::microedition::khronos::opengles::GL10::GL10_GL_TEXTURE_2D.with(Clone::clone).clone());

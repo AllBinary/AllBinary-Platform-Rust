@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.context.configuration
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -67,7 +67,7 @@ impl ContextConfigurationInterfaceFactory {
     // Java overloaded method: Rust needs a different name
     pub fn getInstance1(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<dyn ContextConfigurationInterface>>> {
         let mut contextConfigurationData: Option<Rc<RefCell<ContextConfigurationData>>> = ContextConfigurationData::getInstance();
-        let mut contextConfigurationNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode({ let java_field = jcall!(contextConfigurationData).NAME.clone(); java_field }.clone(), jcall!(document).getChildNodes());
+        let mut contextConfigurationNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(({ let java_field = jcall!(contextConfigurationData).NAME.clone(); java_field }).clone(), jcall!(document).getChildNodes());
         return (jcall!(ContextConfigurationView::new1(contextConfigurationNode.clone())).getContextConfigurationInterface()).clone();
     }
     
@@ -77,7 +77,7 @@ impl ContextConfigurationInterfaceFactory {
     pub fn getInstance1_String(&mut self, mut contextName: String) -> Option<Rc<RefCell<dyn ContextConfigurationInterface>>> {
         let mut abPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = ContextConfigurationPathUtil::ContextConfigurationPathUtil::getAbPath(contextName.clone());
         let mut contextConfigurationData: Option<Rc<RefCell<ContextConfigurationData>>> = ContextConfigurationData::getInstance();
-        let mut documentString: String = jcall!(CryptFileReader::new({ let java_field = jcall!(contextConfigurationData).UNCRYPTED_EXTENSION.clone(); java_field }.clone(), { let java_field = jcall!(contextConfigurationData).ENCRYPTED_EXTENSION.clone(); java_field }.clone())).get(abPath.clone());
+        let mut documentString: String = jcall!(CryptFileReader::new(({ let java_field = jcall!(contextConfigurationData).UNCRYPTED_EXTENSION.clone(); java_field }).clone(), ({ let java_field = jcall!(contextConfigurationData).ENCRYPTED_EXTENSION.clone(); java_field }).clone())).get(abPath.clone());
         let mut document: Option<Rc<RefCell<Document>>> = DomDocumentHelper::create1_String(documentString.clone());
         return self.getInstance1(document.clone());
     }

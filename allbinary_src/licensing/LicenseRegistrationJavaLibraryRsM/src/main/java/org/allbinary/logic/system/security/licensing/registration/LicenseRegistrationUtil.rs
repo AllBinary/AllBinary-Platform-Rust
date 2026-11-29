@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.security.licensing.registration
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -60,12 +60,12 @@ impl LicenseRegistrationUtil {
     pub fn process(mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut registrationId: String) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            PreLogUtil::put(format!("{}{}", { let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }, String::from("License Registration")), crate::java_into_object(String::from("LicenseRegistrationUtil")), { let java_field = jcall!(commonStrings).PROCESS.clone(); java_field }.clone());
+            PreLogUtil::put(format!("{}{}", ({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }), String::from("License Registration")), crate::java_into_object(String::from("LicenseRegistrationUtil")), ({ let java_field = jcall!(commonStrings).PROCESS.clone(); java_field }).clone());
             let mut registrationConfiguration: Option<Rc<RefCell<RegistrationConfiguration>>> = RegistrationConfiguration::getInstance();
             jcall!(registrationConfiguration).setRegistrationCode(registrationId.clone());
             jcall!(registrationConfiguration).write();
             let mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> = jcall!(abeClientInformation).toHashtable();
-            jcall!(hashtable).put(crate::java_into_object({ let java_field = jcall!(RegistrationConfiguration::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object(registrationId.clone()));
+            jcall!(hashtable).put(crate::java_into_object(({ let java_field = jcall!(RegistrationConfiguration::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(registrationId.clone()));
             jcall!(hashtable).put(crate::java_into_object(String::from("message")), crate::java_into_object(jcall!(SpecialMessageUtil::getInstance()).get()));
             jcall!(XmlRpcRemoteLicenseRegistrationClient::new(abeClientInformation.clone())).get(hashtable.clone());
         })) {

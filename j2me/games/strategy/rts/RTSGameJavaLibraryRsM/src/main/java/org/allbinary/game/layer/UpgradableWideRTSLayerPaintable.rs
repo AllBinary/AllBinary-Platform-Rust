@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -46,7 +46,7 @@ impl UpgradableWideRTSLayerPaintable {
             base: RTSLayerCompositePaintable::new_struct(upgradableRTSLayerHudPaintable.clone()),
             cost: String::new(),
         };
-        this.cost = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        this.cost = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         // super(...) is in the struct literal above
         this
     }
@@ -58,12 +58,12 @@ impl UpgradableWideRTSLayerPaintable {
 
     pub fn update(&mut self, mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>>) {
         { let java_arguments = (rtsLayer.clone(),); self.base.update(java_arguments.0) };
-        { let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(self.getUpgradeCost()).append({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone()).append(self.getDownGradeCost()).toString(); java_argument },); self.setCost(java_arguments.0) };
+        { let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(self.getUpgradeCost()).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone()).append(self.getDownGradeCost()).toString(); java_argument },); self.setCost(java_arguments.0) };
     }
     
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        jcall!(graphics).drawString(self.getCost(), { let java_field = jcall!(self.upgradableRTSLayerHudPaintable).textX.clone(); java_field }.clone(), { let java_field = jcall!(self.upgradableRTSLayerHudPaintable).costY.clone(); java_field }.clone(), 0);
+        jcall!(graphics).drawString(self.getCost(), ({ let java_field = jcall!(self.upgradableRTSLayerHudPaintable).textX.clone(); java_field }).clone(), ({ let java_field = jcall!(self.upgradableRTSLayerHudPaintable).costY.clone(); java_field }).clone(), 0);
     }
     
 

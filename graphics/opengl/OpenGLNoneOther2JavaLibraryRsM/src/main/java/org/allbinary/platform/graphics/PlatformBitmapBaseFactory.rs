@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.platform.graphics
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -50,7 +50,7 @@ impl PlatformBitmapBaseFactory {
     
 
     pub fn createBitmap(&mut self, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::platform::graphics::PlatformBitmapBase::PlatformBitmapBaseDyn>>> {
-        return PlatformBitmapBase_NULL_PLATFORM_BITMAP_BASE.with(Clone::clone).clone();
+        return crate::org::allbinary::platform::graphics::PlatformBitmapBase::PlatformBitmapBase_NULL_PLATFORM_BITMAP_BASE.with(Clone::clone).clone();
     }
 }
 pub trait PlatformBitmapBaseFactoryDyn: std::any::Any {

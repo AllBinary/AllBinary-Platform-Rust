@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module.osgi
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -39,7 +39,12 @@ pub struct InputAutomationModuleOSGIServiceVisitor {
     pub commonStrings: Option<Rc<RefCell<CommonStrings>>>,
 }
 
-// impl OSGIServiceVisitorInterface for InputAutomationModuleOSGIServiceVisitor with the methods of the trait
+impl OSGIServiceVisitorInterface for InputAutomationModuleOSGIServiceVisitor {
+    fn visit(&mut self, mut osgiServiceInterface: Option<Rc<RefCell<dyn OSGIServiceInterface>>>) -> Option<bool> { Self::visit_OSGIServiceInterface(self, osgiServiceInterface) }
+}
+impl crate::org::allbinary::logic::util::visitor::VisitorInterface::VisitorInterface for InputAutomationModuleOSGIServiceVisitor {
+    fn visit(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> { Self::visit(self, anyType) }
+}
 
 impl InputAutomationModuleOSGIServiceVisitor {
 
@@ -74,7 +79,7 @@ impl InputAutomationModuleOSGIServiceVisitor {
             let mut inputAutomationModuleService: Option<Rc<RefCell<InputAutomationModuleService>>> = (osgiServiceInterface).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<InputAutomationModuleService>() }, "ClassCastException: not a InputAutomationModuleService"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<InputAutomationModuleService>) } });
             let mut inputAutomationModuleInterfaceArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface::InputAutomationModuleFactoryInterfaceDyn>>>> = jcall!(inputAutomationModuleService).getInputAutomationModuleInterfaceArray();
             for index in (0..(inputAutomationModuleInterfaceArray.len() as i32)) {
-                jcall!(InputAutomationJFrame::getInstance()).onAdd(InputAutomationConfigurationUtil::getChangeEvent(inputAutomationModuleInterfaceArray[(index) as usize].clone()));
+                jcall!(InputAutomationJFrame::getInstance()).onAdd_InputAutomationConfigurationModuleChangeEvent(InputAutomationConfigurationUtil::getChangeEvent(inputAutomationModuleInterfaceArray[(index) as usize].clone()));
             }
             return Some(true);
         })) {
@@ -82,7 +87,7 @@ impl InputAutomationModuleOSGIServiceVisitor {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("visit"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("visit"), crate::java_into_object(e.clone()));
             return false;
             None
             }

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.java.array
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -62,7 +62,7 @@ impl IntArrayUtil {
         for index in (0..(array.len() as i32)) {
             jcall!(stringBuffer).append(String::from("{"));
             for index2 in (0..(array[(index) as usize].len() as i32)) {
-                jcall!(stringBuffer).appendint(((array[(index) as usize][(index2) as usize]) as i32).clone());
+                jcall!(stringBuffer).appendint(array[(index) as usize][(index2) as usize].clone());
                 if index2 < (array[(index) as usize].len() as i32) - 1 {
                     jcall!(stringBuffer).append(String::from(", "));
                 }
@@ -84,7 +84,7 @@ impl IntArrayUtil {
             for index2 in (0..(array[(index) as usize].len() as i32)) {
                 jcall!(stringBuffer).append(String::from("{"));
                 for index3 in (0..(array[(index) as usize][(index2) as usize].len() as i32)) {
-                    jcall!(stringBuffer).appendint(((array[(index) as usize][(index2) as usize][(index3) as usize]) as i32).clone());
+                    jcall!(stringBuffer).appendint(array[(index) as usize][(index2) as usize][(index3) as usize].clone());
                     if index3 < (array[(index) as usize][(index2) as usize].len() as i32) - 1 {
                         jcall!(stringBuffer).append(String::from(", "));
                     }

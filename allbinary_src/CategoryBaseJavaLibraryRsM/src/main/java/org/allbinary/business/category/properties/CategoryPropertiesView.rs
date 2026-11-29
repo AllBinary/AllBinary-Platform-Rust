@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.category.properties
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -62,9 +62,9 @@ impl CategoryPropertiesView {
 
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
-        let mut categoryNode: Option<Rc<RefCell<Node>>> = jcall!(document).createElement({ let java_field = jcall!(CategoryData::getInstance()).NAME.clone(); java_field }.clone());
+        let mut categoryNode: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(({ let java_field = jcall!(CategoryData::getInstance()).NAME.clone(); java_field }).clone());
         let mut newCategoryNode: Option<Rc<RefCell<Element>>> = (categoryNode).clone() /* as Element */;
-        jcall!(newCategoryNode).setAttribute({ let java_field = jcall!(CategoryData::getInstance()).LABEL.clone(); java_field }.clone(), jcall!(self.categoryPropertiesInterface).getValue());
+        jcall!(newCategoryNode).setAttribute(({ let java_field = jcall!(CategoryData::getInstance()).LABEL.clone(); java_field }).clone(), jcall!(self.categoryPropertiesInterface).getValue());
         return categoryNode.clone();
     }
 }

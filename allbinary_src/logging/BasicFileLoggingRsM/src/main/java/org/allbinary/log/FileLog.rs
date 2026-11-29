@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.log
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -101,16 +101,17 @@ impl FileLog {
     pub fn createLogFileBackup() -> bool {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut stringMaker: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-            unsafe { *FileLog_logFileBak = File::new2(FileLog_logPath.with(Clone::clone).clone(), jcall!(stringMaker).append(FileLog_backupFileName.with(Clone::clone).clone()).append({ let java_field = jcall!(CommonSeps::getInstance()).PERIOD.clone(); java_field }.clone()).appendint(unsafe { FileLog_backupIndex.clone() }.clone()).toString()) };
+            unsafe { *FileLog_logFileBak = File::new2(FileLog_logPath.with(Clone::clone).clone(), jcall!(stringMaker).append(FileLog_backupFileName.with(Clone::clone).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).PERIOD.clone(); java_field }).clone()).appendint(unsafe { FileLog_backupIndex.clone() }.clone()).toString()) };
             while jcall!(unsafe { FileLog_logFileBak.clone() }).isFile() {
                 unsafe { *FileLog_backupIndex += 1 };
                 jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
-                unsafe { *FileLog_logFileBak = File::new2(FileLog_logPath.with(Clone::clone).clone(), jcall!(stringMaker).append(FileLog_backupFileName.with(Clone::clone).clone()).append({ let java_field = jcall!(CommonSeps::getInstance()).PERIOD.clone(); java_field }.clone()).appendint(unsafe { FileLog_backupIndex.clone() }.clone()).toString()) };
+                unsafe { *FileLog_logFileBak = File::new2(FileLog_logPath.with(Clone::clone).clone(), jcall!(stringMaker).append(FileLog_backupFileName.with(Clone::clone).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).PERIOD.clone(); java_field }).clone()).appendint(unsafe { FileLog_backupIndex.clone() }.clone()).toString()) };
             }
             let mut line: String = String::new();
             let mut tmpOut: Option<Rc<RefCell<BufferedWriter>>> = BufferedWriter::new(FileWriter::new1(unsafe { FileLog_logFileBak.clone() }.clone()));
             let mut tmpIn: Option<Rc<RefCell<BufferedReader>>> = BufferedReader::new(FileReader::new(unsafe { FileLog_logFile.clone() }.clone()));
-            while ({ line = { let java_value = (jcall!(tmpIn).readLine()).clone(); java_value }; line.clone() }).is_some() {
+            while jcall!(tmpIn).ready() {
+                line = { let java_value = (jcall!(tmpIn).readLine()).clone(); java_value };
                 jcall!(tmpOut).write3(line.clone(), 0, (line.chars().count() as i32));
                 jcall!(tmpOut).newLine();
             }
@@ -134,7 +135,7 @@ impl FileLog {
 
     // synchronized
     pub fn put(mut specialMessage: String, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut functionName: String) -> String {
-        return FileLog::put4(specialMessage.clone(), anyType.clone(), functionName.clone(), None);
+        return FileLog::put4(specialMessage.clone(), crate::java_into_object(anyType.clone()), functionName.clone(), String::new());
     }
     
 
@@ -154,15 +155,15 @@ impl FileLog {
                     return Some(String::from("Couldn't Create a Backup file").clone());
                 }
             }
-            let mut className: String = { let java_field = jcall!(FileLog_stringUtil.with(Clone::clone)).NULL_STRING.clone(); java_field }.clone().clone();
+            let mut className: String = ({ let java_field = jcall!(FileLog_stringUtil.with(Clone::clone)).NULL_STRING.clone(); java_field }).clone().clone();
             if false {
-                functionName = { let java_value = ({ let java_field = jcall!(FileLog_stringUtil.with(Clone::clone)).NULL_STRING.clone(); java_field }.clone().clone()).clone(); java_value };
+                functionName = { let java_value = (({ let java_field = jcall!(FileLog_stringUtil.with(Clone::clone)).NULL_STRING.clone(); java_field }).clone().clone()).clone(); java_value };
             }
             if false {
-                specialMessage = { let java_value = ({ let java_field = jcall!(FileLog_stringUtil.with(Clone::clone)).NULL_STRING.clone(); java_field }.clone().clone()).clone(); java_value };
+                specialMessage = { let java_value = (({ let java_field = jcall!(FileLog_stringUtil.with(Clone::clone)).NULL_STRING.clone(); java_field }).clone().clone()).clone(); java_value };
             }
             if true {
-                className = { let java_value = (std::any::type_name_of_val(&anyType).to_string().clone()).clone(); java_value };
+                className = { let java_value = ({ let java_type: &str = &std::any::type_name_of_val(&anyType); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }.clone()).clone(); java_value };
             }
             let mut message: String = jcall!(LogFormatUtil::getInstance()).get(className.clone(), functionName.clone(), specialMessage.clone(), crate::java_into_object(exception.clone()));
             jcall!(unsafe { FileLog_fileOut.clone() }).write3(message.clone(), 0, (message.chars().count() as i32));
@@ -184,7 +185,7 @@ impl FileLog {
     // Java overloaded method: Rust needs a different name
     // synchronized
     pub fn put_String_String_String(mut specialMessage: String, mut className: String, mut functionName: String) -> String {
-        return FileLog::put4_String_String_String_Exception(specialMessage.clone(), className.clone(), functionName.clone(), None);
+        return FileLog::put4_String_String_String_Exception(specialMessage.clone(), className.clone(), functionName.clone(), String::new());
     }
     
 
@@ -205,10 +206,10 @@ impl FileLog {
                 }
             }
             if false {
-                functionName = { let java_value = ({ let java_field = jcall!(FileLog_stringUtil.with(Clone::clone)).NULL_STRING.clone(); java_field }.clone().clone()).clone(); java_value };
+                functionName = { let java_value = (({ let java_field = jcall!(FileLog_stringUtil.with(Clone::clone)).NULL_STRING.clone(); java_field }).clone().clone()).clone(); java_value };
             }
             if false {
-                specialMessage = { let java_value = ({ let java_field = jcall!(FileLog_stringUtil.with(Clone::clone)).NULL_STRING.clone(); java_field }.clone().clone()).clone(); java_value };
+                specialMessage = { let java_value = (({ let java_field = jcall!(FileLog_stringUtil.with(Clone::clone)).NULL_STRING.clone(); java_field }).clone().clone()).clone(); java_value };
             }
             let mut message: String = jcall!(LogFormatUtil::getInstance()).get(className.clone(), functionName.clone(), specialMessage.clone(), crate::java_into_object(exception.clone()));
             jcall!(unsafe { FileLog_fileOut.clone() }).write3(message.clone(), 0, (message.chars().count() as i32));

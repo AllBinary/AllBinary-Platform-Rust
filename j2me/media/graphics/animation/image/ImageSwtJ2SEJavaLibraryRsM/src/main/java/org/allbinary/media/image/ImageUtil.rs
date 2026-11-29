@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.media.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -32,8 +32,8 @@ use crate::org::eclipse::swt::events::PaintListener::PaintListener;
 use crate::org::eclipse::swt::graphics::Transform::Transform;
 use crate::org::eclipse::swt::widgets::Display::Display;
 use crate::org::microemu::app::BareMain::BareMain;
+use crate::org::eclipse::swt::graphics::Image::Image;
 use crate::java::lang::Exception::*;
-use super::Image::Image;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -74,13 +74,13 @@ impl ImageUtil {
         this.IIOIMAGE_POOL_NAME = String::from("IIOIMAGE_POOL_NAME");
         this.CREATE_BUFFERED_IMAGE = String::from("createBufferedImage");
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(this.logUtil).putF({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+            jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(this.logUtil).put({ let java_field = jcall!(this.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(this.logUtil).put(({ let java_field = jcall!(this.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
         this
@@ -91,23 +91,23 @@ impl ImageUtil {
     }
     
 
-    pub fn create(&mut self, mut width: i32, mut height: i32) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> {
+    pub fn create(&mut self, mut width: i32, mut height: i32) -> Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>> {
         let mut display: Option<Rc<RefCell<Display>>> = jcall!(unsafe { crate::org::microemu::app::BareMain::BareMain_shell.clone() }).getDisplay();
-        return Image::new3(display.clone(), width.clone(), height.clone()).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>);
+        return Image::new3(display.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Device::DeviceDyn>>), width.clone(), height.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>);
     }
     
 
     // throws Exception
-    pub fn createBufferedImage(&mut self, mut bufferedImageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>, mut percent: i32, mut scale: bool) -> Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>> {
+    pub fn createBufferedImage(&mut self, mut bufferedImageArray: Vec<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>>, mut percent: i32, mut scale: bool) -> Vec<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>> {
         let mut size: i32 = (bufferedImageArray.len() as i32).clone();
-        let mut scaledBufferedImageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>> = vec![None; (size) as usize];
-        let mut bufferedImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = None;
+        let mut scaledBufferedImageArray: Vec<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>> = vec![None; (size) as usize];
+        let mut bufferedImage: Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>> = None;
         let mut imageData: Option<Rc<RefCell<ImageData>>> = None;
         for index in (0..size) {
             bufferedImage = { let java_value = (bufferedImageArray[(index) as usize]).clone(); java_value }.clone();
-            imageData = { let java_value = (jcall!(bufferedImage).as_Image_mut().getImageData()).clone(); java_value };
-            let mut newWidth: i32 = ((({ let java_field = jcall!(imageData).width.clone(); java_field } * percent / 100)) as i32);
-            let mut newHeight: i32 = ((({ let java_field = jcall!(imageData).height.clone(); java_field } * percent / 100)) as i32);
+            imageData = { let java_value = (jcall!(bufferedImage).getImageData()).clone(); java_value };
+            let mut newWidth: i32 = (({ let java_field = jcall!(imageData).width.clone(); java_field }) * percent / 100);
+            let mut newHeight: i32 = (({ let java_field = jcall!(imageData).height.clone(); java_field }) * percent / 100);
             scaledBufferedImageArray[(index) as usize] = self.createBufferedImage5(bufferedImage.clone(), newWidth.clone(), newHeight.clone(), scale.clone());
         }
         return scaledBufferedImageArray.clone();
@@ -115,16 +115,16 @@ impl ImageUtil {
     
 
     // throws Exception
-    pub fn createBufferedImage2(&mut self, mut bufferedImageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>, mut percent: f32, mut scale: bool) -> Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>> {
+    pub fn createBufferedImage2(&mut self, mut bufferedImageArray: Vec<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>>, mut percent: f32, mut scale: bool) -> Vec<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>> {
         let mut size: i32 = (bufferedImageArray.len() as i32).clone();
-        let mut scaledBufferedImageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>> = vec![None; (size) as usize];
-        let mut bufferedImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = None;
+        let mut scaledBufferedImageArray: Vec<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>> = vec![None; (size) as usize];
+        let mut bufferedImage: Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>> = None;
         let mut imageData: Option<Rc<RefCell<ImageData>>> = None;
         for index in (0..size) {
             bufferedImage = { let java_value = (bufferedImageArray[(index) as usize]).clone(); java_value }.clone();
-            imageData = { let java_value = (jcall!(bufferedImage).as_Image_mut().getImageData()).clone(); java_value };
-            let mut newWidth: i32 = ((({ let java_field = jcall!(imageData).width.clone(); java_field } * percent)) as i32);
-            let mut newHeight: i32 = ((({ let java_field = jcall!(imageData).height.clone(); java_field } * percent)) as i32);
+            imageData = { let java_value = (jcall!(bufferedImage).getImageData()).clone(); java_value };
+            let mut newWidth: i32 = (((((({ let java_field = jcall!(imageData).width.clone(); java_field })) as f32) * percent)) as i32);
+            let mut newHeight: i32 = (((((({ let java_field = jcall!(imageData).height.clone(); java_field })) as f32) * percent)) as i32);
             scaledBufferedImageArray[(index) as usize] = self.createBufferedImage5(bufferedImage.clone(), newWidth.clone(), newHeight.clone(), scale.clone());
         }
         return scaledBufferedImageArray.clone();
@@ -132,9 +132,9 @@ impl ImageUtil {
     
 
     // throws Exception
-    pub fn createBufferedImage3(&mut self, mut bufferedImageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>, mut width: i32, mut height: i32, mut scale: bool) -> Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>> {
+    pub fn createBufferedImage3(&mut self, mut bufferedImageArray: Vec<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>>, mut width: i32, mut height: i32, mut scale: bool) -> Vec<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>> {
         let mut size: i32 = (bufferedImageArray.len() as i32).clone();
-        let mut scaledBufferedImageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>> = vec![None; (size) as usize];
+        let mut scaledBufferedImageArray: Vec<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>> = vec![None; (size) as usize];
         for index in (0..size) {
             scaledBufferedImageArray[(index) as usize] = self.createBufferedImage5(bufferedImageArray[(index) as usize].clone(), width.clone(), height.clone(), scale.clone());
         }
@@ -143,22 +143,22 @@ impl ImageUtil {
     
 
     // throws Exception
-    pub fn createBufferedImage4(&mut self, mut bufferedImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut newWidth: i32, mut newHeight: i32) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> {
+    pub fn createBufferedImage4(&mut self, mut bufferedImage: Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>, mut newWidth: i32, mut newHeight: i32) -> Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>> {
         return self.createBufferedImage5(bufferedImage.clone(), newWidth.clone(), newHeight.clone(), true);
     }
     
 
     // throws Exception
-    pub fn createBufferedImage5(&mut self, mut bufferedImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut newWidth: i32, mut newHeight: i32, mut scale: bool) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> {
+    pub fn createBufferedImage5(&mut self, mut bufferedImage: Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>, mut newWidth: i32, mut newHeight: i32, mut scale: bool) -> Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>> {
         return self.createBufferedImage6(bufferedImage.clone(), newWidth.clone(), newHeight.clone(), scale.clone(), false);
     }
     
 
     // throws Exception
-    pub fn createBufferedImage6(&mut self, mut bufferedImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut newWidth: i32, mut newHeight: i32, mut scale: bool, mut allowTranslate: bool) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> {
-        let mut imageData: Option<Rc<RefCell<ImageData>>> = jcall!(bufferedImage).as_Image_mut().getImageData();
-        let mut width: f32 = { let java_field = jcall!(imageData).width.clone(); java_field }.clone();
-        let mut height: f32 = { let java_field = jcall!(imageData).height.clone(); java_field }.clone();
+    pub fn createBufferedImage6(&mut self, mut bufferedImage: Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>, mut newWidth: i32, mut newHeight: i32, mut scale: bool, mut allowTranslate: bool) -> Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>> {
+        let mut imageData: Option<Rc<RefCell<ImageData>>> = jcall!(bufferedImage).getImageData();
+        let mut width: f32 = ((({ let java_field = jcall!(imageData).width.clone(); java_field })) as f32).clone();
+        let mut height: f32 = ((({ let java_field = jcall!(imageData).height.clone(); java_field })) as f32).clone();
         let mut d_newWidth: f32 = ((newWidth) as f32).clone();
         let mut d_newHeight: f32 = ((newHeight) as f32).clone();
         let mut widthRatio: f32 = d_newWidth / width;
@@ -169,7 +169,7 @@ impl ImageUtil {
             ratioX = widthRatio.clone();
             ratioY = heightRatio.clone();
         }
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).appendfloat(width.clone()).append({ let java_field = jcall!(self.commonSeps).FORWARD_SLASH.clone(); java_field }.clone()).appendfloat(height.clone()).append({ let java_field = jcall!(self.commonSeps).COLON.clone(); java_field }.clone()).appendint(newWidth.clone()).append({ let java_field = jcall!(self.commonSeps).FORWARD_SLASH.clone(); java_field }.clone()).appendint(newHeight.clone()).append({ let java_field = jcall!(self.commonSeps).COLON.clone(); java_field }.clone()).appendfloat(widthRatio.clone()).append({ let java_field = jcall!(self.commonSeps).FORWARD_SLASH.clone(); java_field }.clone()).appendfloat(heightRatio.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.CREATE_BUFFERED_IMAGE.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).appendfloat(width.clone()).append(({ let java_field = jcall!(self.commonSeps).FORWARD_SLASH.clone(); java_field }).clone()).appendfloat(height.clone()).append(({ let java_field = jcall!(self.commonSeps).COLON.clone(); java_field }).clone()).appendint(newWidth.clone()).append(({ let java_field = jcall!(self.commonSeps).FORWARD_SLASH.clone(); java_field }).clone()).appendint(newHeight.clone()).append(({ let java_field = jcall!(self.commonSeps).COLON.clone(); java_field }).clone()).appendfloat(widthRatio.clone()).append(({ let java_field = jcall!(self.commonSeps).FORWARD_SLASH.clone(); java_field }).clone()).appendfloat(heightRatio.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.CREATE_BUFFERED_IMAGE.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         let mut dx: f32 = 0.0_f32;
         let mut dy: f32 = 0.0_f32;
         if !scale && allowTranslate {
@@ -177,50 +177,95 @@ impl ImageUtil {
             dy = (((newHeight) as f32) - height) / 2.0_f32;
             { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("Translate dx: ")).appendfloat(dx.clone()).append(String::from(" dy: ")).appendfloat(dy.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.CREATE_BUFFERED_IMAGE.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         }
-        let mut newBufferedImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = Image::new3(jcall!(unsafe { crate::org::microemu::app::BareMain::BareMain_shell.clone() }).getDisplay(), newWidth.clone(), newHeight.clone()).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>);
-        let mut gc: Option<Rc<RefCell<GC>>> = GC::new(newBufferedImage.clone());
-        let mut affineTransform: Option<Rc<RefCell<Transform>>> = Transform::new(jcall!(gc).getDevice());
+        let mut newBufferedImage: Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>> = Image::new3(jcall!(unsafe { crate::org::microemu::app::BareMain::BareMain_shell.clone() }).getDisplay().map(|reference| reference as Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Device::DeviceDyn>>), newWidth.clone(), newHeight.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>);
+        let mut gc: Option<Rc<RefCell<GC>>> = GC::new1(newBufferedImage.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Drawable::Drawable>>));
+        let mut affineTransform: Option<Rc<RefCell<Transform>>> = Transform::new1(jcall!(gc).getDevice());
         jcall!(affineTransform).scale(ratioX.clone(), ratioY.clone());
         jcall!(affineTransform).translate(dx.clone(), dy.clone());
         jcall!(gc).setTransform(affineTransform.clone());
-        jcall!(gc).setAntialias(unsafe { crate::org::eclipse::swt::SWT::SWT_ON.clone() }.clone());
-        jcall!(gc).setInterpolation(unsafe { crate::org::eclipse::swt::SWT::SWT_HIGH.clone() }.clone());
-        jcall!(gc).drawImage(bufferedImage.clone(), 0, 0, { let java_field = jcall!(jcall!(bufferedImage).as_Image_mut().getBounds()).width.clone(); java_field }.clone(), { let java_field = jcall!(jcall!(bufferedImage).as_Image_mut().getBounds()).height.clone(); java_field }.clone(), 0, 0, newWidth.clone(), newHeight.clone());
+        jcall!(gc).setAntialias(crate::org::eclipse::swt::SWT::SWT_ON.with(Clone::clone).clone());
+        jcall!(gc).setInterpolation(crate::org::eclipse::swt::SWT::SWT_HIGH.with(Clone::clone).clone());
+        jcall!(gc).drawImage9(bufferedImage.clone(), 0, 0, ({ let java_field = jcall!(jcall!(bufferedImage).getBounds()).width.clone(); java_field }).clone(), ({ let java_field = jcall!(jcall!(bufferedImage).getBounds()).height.clone(); java_field }).clone(), 0, 0, newWidth.clone(), newHeight.clone());
         jcall!(gc).dispose();
         return newBufferedImage.clone();
     }
     
 
-    pub fn drawTransformedImage(&mut self, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut parent: Option<Rc<RefCell<Composite>>>, mut dx: i32, mut dy: i32, mut width: i32, mut height: i32) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>> {
-        let mut imageCanvas: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>> = Canvas::new(parent.clone(), unsafe { crate::org::eclipse::swt::SWT::SWT_NONE.clone() }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>);
-        jcall!(imageCanvas).as_Canvas_mut().addPaintListener(PaintListener::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn paintControl(&mut self, mut event: Option<Rc<RefCell<PaintEvent>>>) {
-                let mut gc: Option<Rc<RefCell<GC>>> = { let java_field = jcall!(event).gc.clone(); java_field }.clone();
-                let mut affineTransform: Option<Rc<RefCell<Transform>>> = Transform::new(jcall!(gc).getDevice());
-                jcall!(affineTransform).translate(dx.clone(), dy.clone());
-                jcall!(gc).setAntialias(unsafe { crate::org::eclipse::swt::SWT::SWT_ON.clone() }.clone());
-                jcall!(gc).setInterpolation(unsafe { crate::org::eclipse::swt::SWT::SWT_HIGH.clone() }.clone());
-                jcall!(gc).drawImage(image.clone(), 0, 0, { let java_field = jcall!(jcall!(image).as_Image_mut().getBounds()).width.clone(); java_field }.clone(), { let java_field = jcall!(jcall!(image).as_Image_mut().getBounds()).height.clone(); java_field }.clone(), 0, 0, width.clone(), height.clone());
-            }
-*/);
+    pub fn drawTransformedImage(&mut self, mut image: Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>, mut parent: Option<Rc<RefCell<dyn crate::org::eclipse::swt::widgets::Composite::CompositeDyn>>>, mut dx: i32, mut dy: i32, mut width: i32, mut height: i32) -> Option<Rc<RefCell<dyn crate::org::eclipse::swt::widgets::Canvas::CanvasDyn>>> {
+        let mut imageCanvas: Option<Rc<RefCell<dyn crate::org::eclipse::swt::widgets::Canvas::CanvasDyn>>> = Canvas::new2(parent.clone(), crate::org::eclipse::swt::SWT::SWT_NONE.with(Clone::clone).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::eclipse::swt::widgets::Canvas::CanvasDyn>>);
+        jcall!(imageCanvas).addPaintListener(ImageUtilAnonymous1::new(self as *const Self as *mut Self, None, dx.clone(), dy.clone(), image.clone(), width.clone(), height.clone()).map(|reference| reference as Rc<RefCell<dyn PaintListener>>));
         return imageCanvas.clone();
     }
     
 
-    pub fn toString(&mut self, mut bufferedImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>) -> String {
+    pub fn toString(&mut self, mut bufferedImage: Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>) -> String {
         let mut commonLabels: Option<Rc<RefCell<CommonLabels>>> = CommonLabels::getInstance();
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        let mut imageData: Option<Rc<RefCell<ImageData>>> = jcall!(bufferedImage).as_Image_mut().getImageData();
+        let mut imageData: Option<Rc<RefCell<ImageData>>> = jcall!(bufferedImage).getImageData();
         jcall!(stringBuffer).append(String::from(" org.eclipse.swt.graphics.Image: "));
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonLabels).WIDTH_LABEL.clone(); java_field }.clone());
-        jcall!(stringBuffer).appendint((({ let java_field = jcall!(imageData).width.clone(); java_field }) as i32).clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonLabels).HEIGHT_LABEL.clone(); java_field }.clone());
-        jcall!(stringBuffer).appendint((({ let java_field = jcall!(imageData).height.clone(); java_field }) as i32).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonLabels).WIDTH_LABEL.clone(); java_field }).clone());
+        jcall!(stringBuffer).appendint(({ let java_field = jcall!(imageData).width.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonLabels).HEIGHT_LABEL.clone(); java_field }).clone());
+        jcall!(stringBuffer).appendint(({ let java_field = jcall!(imageData).height.clone(); java_field }).clone());
         jcall!(stringBuffer).append(String::from(" Type: "));
-        jcall!(stringBuffer).appendint((({ let java_field = jcall!(imageData).r#type.clone(); java_field }) as i32).clone());
+        jcall!(stringBuffer).appendint(({ let java_field = jcall!(imageData).r#type.clone(); java_field }).clone());
         return jcall!(stringBuffer).toString();
     }
+}
+
+pub struct ImageUtilAnonymous1 {
+    pub dx: i32,
+    pub dy: i32,
+    pub image: Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>,
+    pub width: i32,
+    pub height: i32,
+    pub jouter: *mut ImageUtil,
+    pub jouter_rc: Option<Rc<RefCell<ImageUtil>>>,
+}
+
+impl PaintListener for ImageUtilAnonymous1 {
+    fn paintControl(&mut self, mut event: Option<Rc<RefCell<PaintEvent>>>) { Self::paintControl(self, event) }
+}
+impl crate::org::eclipse::swt::internal::SWTEventListener::SWTEventListener for ImageUtilAnonymous1 {
+}
+
+impl ImageUtilAnonymous1 {
+
+    pub fn toString(&mut self) -> String {
+        String::from(std::any::type_name::<Self>())
+    }
+        
+
+        pub fn new_struct(jouter: *mut ImageUtil, jouter_rc: Option<Rc<RefCell<ImageUtil>>>, mut dx: i32, mut dy: i32, mut image: Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>, mut width: i32, mut height: i32) -> Self {
+            let mut this = Self {
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+            dx: 0,
+            dy: 0,
+            image: None,
+            width: 0,
+            height: 0,
+            };
+            this.dx = dx.clone();
+            this.dy = dy.clone();
+            this.image = image.clone();
+            this.width = width.clone();
+            this.height = height.clone();
+            this
+        }
+
+        pub fn new(jouter: *mut ImageUtil, jouter_rc: Option<Rc<RefCell<ImageUtil>>>, mut dx: i32, mut dy: i32, mut image: Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>, mut width: i32, mut height: i32) -> Option<Rc<RefCell<Self>>> {
+            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), dx, dy, image, width, height))))
+        }
+        
+
+        pub fn paintControl(&mut self, mut event: Option<Rc<RefCell<PaintEvent>>>) {
+            let mut gc: Option<Rc<RefCell<GC>>> = ({ let java_field = jcall!(event).gc.clone(); java_field }).clone();
+            let mut affineTransform: Option<Rc<RefCell<Transform>>> = Transform::new1(jcall!(gc).getDevice());
+            jcall!(affineTransform).translate(((self.dx) as f32).clone(), ((self.dy) as f32).clone());
+            jcall!(gc).setAntialias(crate::org::eclipse::swt::SWT::SWT_ON.with(Clone::clone).clone());
+            jcall!(gc).setInterpolation(crate::org::eclipse::swt::SWT::SWT_HIGH.with(Clone::clone).clone());
+            jcall!(gc).drawImage9(self.image.clone(), 0, 0, ({ let java_field = jcall!(jcall!(self.image).getBounds()).width.clone(); java_field }).clone(), ({ let java_field = jcall!(jcall!(self.image).getBounds()).height.clone(); java_field }).clone(), 0, 0, self.width.clone(), self.height.clone());
+        }
 }
 

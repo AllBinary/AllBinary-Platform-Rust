@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -122,7 +122,6 @@ impl ImageCache {
         this.totalLoaded = 0;
         this.progressEnded = false;
         this.hasAnyLazyAnimationFactories = false;
-        this.processor = FirstProcessor::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>);
         this.endProcessor = Processor::getInstance();
         this.LOAD_IMAGE_FOR_ANIMATION = String::from("Load Image Animation");
         this
@@ -131,6 +130,7 @@ impl ImageCache {
     pub fn new() -> Option<Rc<RefCell<Self>>> {
         let this = Some(Rc::new(RefCell::new(Self::new_struct())));
         jcall!(this).concurrentImageLoadingProcessor = ConcurrentImageLoadingProcessor::new(this.clone().map(|reference| reference as Rc<RefCell<dyn ImageCacheDyn>>)).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::thread::BaseImageLoadingProcessor::BaseImageLoadingProcessorDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::thread::BaseImageLoadingProcessor::BaseImageLoadingProcessorDyn>>);
+        jcall!(this).processor = FirstProcessor::new(Option::as_ref(&this).expect("outer object").as_ptr(), this.clone().map(|reference| reference as Rc<RefCell<dyn ImageCacheDyn>>)).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>);
         this
     }
     
@@ -140,10 +140,10 @@ impl ImageCache {
         let mut isHTML: bool = J2MEUtil::isHTML();
         if isHTML {
             self.processor = { let java_value = (Processor::getInstance()).clone(); java_value };
-            self.endProcessor = HTMLEndProcessor::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>);
+            self.endProcessor = HTMLEndProcessor::new(self as *const Self as *mut Self, None).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>);
         } else {
-            self.processor = NotHTMLProcessor::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>);
-            self.endProcessor = NotHTMLEndProcessor::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>);
+            self.processor = NotHTMLProcessor::new(self as *const Self as *mut Self, None).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>);
+            self.endProcessor = NotHTMLEndProcessor::new(self as *const Self as *mut Self, None).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>);
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 self.runTask();
             })) {
@@ -151,7 +151,7 @@ impl ImageCache {
                 Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-                jcall!(logUtil).putF({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).END_METHOD_NAME.clone(); java_field }.clone());
+                jcall!(logUtil).putF(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).END_METHOD_NAME.clone(); java_field }).clone());
                 }
             }
         }
@@ -166,7 +166,7 @@ impl ImageCache {
     pub fn waitForLoadNow(&mut self) {
         if self.firstTime {
             let mut abToGBUtil: Option<Rc<RefCell<ABToGBUtil>>> = ABToGBUtil::getInstance();
-            let mut abCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>> { panic!("ClassCastException: a Rust dyn Canvas cannot be cast to AllBinaryGameCanvas") })();
+            let mut abCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>> = panic!("ClassCastException: a Rust dyn Canvas cannot be cast to AllBinaryGameCanvas");
             while jcall!(self.loadNowList).isEmpty() && (!jcall!(abCanvas).isInitialized() || (jcall!(abCanvas).isInitialized() && self.hasAnyLazyAnimationFactories)) && !self.progressEnded {
                 std::thread::sleep(std::time::Duration::from_millis((120) as u64));
             }
@@ -184,7 +184,7 @@ impl ImageCache {
                 if jcall!(self.loadSoonList).isEmpty() {
                     if jcall!(self.loadAfterList).isEmpty() {
                         if self.firstTime {
-                        } else if { let java_field = jcall!(self.gameGlobalsFactory).newCanvas.clone(); java_field } {
+                        } else if ({ let java_field = jcall!(self.gameGlobalsFactory).newCanvas.clone(); java_field }) {
                         } else {
                             self.loadNextImage();
                         }
@@ -209,7 +209,7 @@ impl ImageCache {
             { // synchronized (self.lock)
                 jcall!(self.loadNowList).remove(crate::java_into_object(lazyImageRotationAnimation.clone()));
             }
-            if { let java_field = jcall!(lazyImageRotationAnimation).layoutIndex.clone(); java_field } != 0 {
+            if ({ let java_field = jcall!(lazyImageRotationAnimation).layoutIndex.clone(); java_field }) != 0 {
                 let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = self.getAssociated(lazyImageRotationAnimation.clone());
                 { // synchronized (self.lock)
                     let mut size: i32 = jcall!(list).size();
@@ -269,7 +269,7 @@ impl ImageCache {
 
     // throws Exception
     pub fn loadImageForLazyAnimation(&mut self, mut lazyImageRotationAnimation: Option<Rc<RefCell<LazyImageRotationAnimation>>>) -> bool {
-        let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = jcall!({ let java_field = jcall!(lazyImageRotationAnimation).animationInterfaceFactoryInterface.clone(); java_field }).getImage();
+        let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = jcall!(({ let java_field = jcall!(lazyImageRotationAnimation).animationInterfaceFactoryInterface.clone(); java_field })).getImage();
         if self.loadImage(image.clone()) {
             jcall!(lazyImageRotationAnimation).setRealAnimation();
             return true;
@@ -293,12 +293,12 @@ impl ImageCache {
 
     // throws Exception
     pub fn loadImage(&mut self, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>) -> bool {
-        if jcall!(image).as_Image_mut().isReady() {
+        if jcall!(image).isReady() {
             return true;
         } else {
             if jcall!(image).getImage().is_some() {
-                if jcall!(image).as_Image_mut().setReady() {
-                    if jcall!(image).as_Image_mut().isReady() {
+                if jcall!(image).setReady() {
+                    if jcall!(image).isReady() {
                         self.totalLoaded += 1;
                         return true;
                     }
@@ -306,11 +306,11 @@ impl ImageCache {
             } else {
                 let mut key: String = jcall!(image).getName();
                 let mut image2: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = self.creatImage(key.clone());
-                if jcall!(image2).as_Image_mut().isReady() {
+                if jcall!(image2).isReady() {
                     self.init(image.clone(), image2.clone());
                     return true;
                 } else {
-                    jcall!(image).as_Image_mut().setImage(jcall!(image2).getImage());
+                    jcall!(image).setImage(crate::java_into_object(jcall!(image2).getImage()));
                 }
             }
         }
@@ -320,7 +320,7 @@ impl ImageCache {
 
     // throws Exception
     pub fn init(&mut self, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut image2: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>) {
-        jcall!(image).as_Image_mut().init(jcall!(image2).getImage());
+        jcall!(image).init(crate::java_into_object(jcall!(image2).getImage()));
     }
     
 
@@ -364,19 +364,19 @@ impl ImageCache {
         if match (&image, &crate::javax::microedition::lcdui::NullImage::NullImage_NULL_IMAGE.with(Clone::clone)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             let mut inputStream: Option<Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>> = None;
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                image = self.createImageFromInputStream(key.clone(), inputStream.clone());
+                image = self.createImageFromInputStream(crate::java_into_object(key.clone()), inputStream.clone());
             })) {
                 Ok(_) => {}
                 Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-                jcall!(self.logUtil).put(String::from("Exception: Trying Again After GC"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).GET.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("InputStream: ")).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(inputStream.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).GET.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                jcall!(self.logUtil).put(String::from("Exception: Trying Again After GC"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).GET.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("InputStream: ")).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(inputStream.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).GET.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 jcall!(self.tsUtil).gc();
                 jcall!(self.tsUtil).gc();
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (Memory::getInfo(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).GET.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (Memory::getInfo(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).GET.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 std::thread::sleep(std::time::Duration::from_millis((100) as u64));
-                image = self.createImageFromInputStream(key.clone(), inputStream.clone());
+                image = self.createImageFromInputStream(crate::java_into_object(key.clone()), inputStream.clone());
                 }
             }
             jcall!(self.hashtable).put(key.clone(), crate::java_into_object(image.clone()));
@@ -387,14 +387,14 @@ impl ImageCache {
 
     pub fn getIndex(&mut self, mut key: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> i32 {
         let mut gdResources: Option<Rc<RefCell<GDResources>>> = GDResources::getInstance();
-        let mut resourceStringArray: Vec<String> = { let java_field = jcall!(gdResources).resourceStringArray.clone(); java_field }.clone();
+        let mut resourceStringArray: Vec<String> = ({ let java_field = jcall!(gdResources).resourceStringArray.clone(); java_field }).clone();
         let mut size: i32 = (resourceStringArray.len() as i32).clone();
         for index in (0..size) {
             if crate::java_object_equals(&crate::java_into_object((resourceStringArray[(index) as usize]).clone()), &(key)) {
                 return index.clone();
             }
         }
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("unable to find key: ")).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(key.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("unable to find key: ")).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(key.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         panic!("{:?}", format!("{}: {:?}", "RuntimeException", ()));
     }
     
@@ -402,7 +402,7 @@ impl ImageCache {
     // throws Exception
     pub fn createImageFromInputStream(&mut self, mut key: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut inputStream: Option<Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>>) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> {
         let mut gdLazyResources: Option<Rc<RefCell<GDLazyResources>>> = GDLazyResources::getInstance();
-        let mut resourceStringArray: Vec<String> = { let java_field = jcall!(gdLazyResources).requiredResourcesBeforeLoadingArray.clone(); java_field }.clone();
+        let mut resourceStringArray: Vec<String> = ({ let java_field = jcall!(gdLazyResources).requiredResourcesBeforeLoadingArray.clone(); java_field }).clone();
         let mut size: i32 = (resourceStringArray.len() as i32).clone();
         for index in (0..size) {
             if crate::java_object_equals(&crate::java_into_object((resourceStringArray[(index) as usize]).clone()), &(key)) {
@@ -410,7 +410,7 @@ impl ImageCache {
             }
         }
         self.runTask();
-        let mut index: i32 = self.getIndex(key.clone());
+        let mut index: i32 = self.getIndex(crate::java_into_object(key.clone()));
         let mut width: i32 = jcall!(gdLazyResources).imageResourceWidthArray[(index) as usize].clone();
         let mut height: i32 = jcall!(gdLazyResources).imageResourceHeightArray[(index) as usize].clone();
         let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = self.createImageLater({ let java_object = (key).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }, width.clone(), height.clone());
@@ -434,7 +434,7 @@ impl ImageCache {
             let mut size: i32 = jcall!(self.loadAfterList).size();
             for index in (0..size) {
                 lazyImageRotationAnimation2 = { let java_value = ({ let java_object = (jcall!(self.loadAfterList).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<LazyImageRotationAnimation>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
-                if { let java_field = jcall!(lazyImageRotationAnimation2).instanceId.clone(); java_field } == { let java_field = jcall!(lazyImageRotationAnimation).instanceId.clone(); java_field } {
+                if ({ let java_field = jcall!(lazyImageRotationAnimation2).instanceId.clone(); java_field }) == ({ let java_field = jcall!(lazyImageRotationAnimation).instanceId.clone(); java_field }) {
                     jcall!(list).add(crate::java_into_object(lazyImageRotationAnimation2.clone()));
                 }
             }
@@ -538,25 +538,29 @@ impl crate::org::allbinary::image::ImageCacheBase::ImageCacheBaseDyn for ImageCa
 
 pub struct NotHTMLProcessor {
     pub base: Processor,
+    pub jouter: *mut ImageCache,
+    pub jouter_rc: Option<Rc<RefCell<dyn ImageCacheDyn>>>,
 }
 
 
 impl NotHTMLProcessor {
 
-    pub fn new_struct() -> Self {
+    pub fn new_struct(jouter: *mut ImageCache, jouter_rc: Option<Rc<RefCell<dyn ImageCacheDyn>>>) -> Self {
         let mut this = Self {
             base: Processor::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
         };
         this
     }
 
-    pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+    pub fn new(jouter: *mut ImageCache, jouter_rc: Option<Rc<RefCell<dyn ImageCacheDyn>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
     }
         
 
         pub fn process(&mut self) {
-            jcall!(self.concurrentImageLoadingProcessor).runTask();
+            jcall!((unsafe { &mut *self.jouter }).concurrentImageLoadingProcessor).runTask();
         }
 }
 impl std::ops::Deref for NotHTMLProcessor {
@@ -576,20 +580,24 @@ impl crate::org::allbinary::canvas::Processor::ProcessorDyn for NotHTMLProcessor
 
 pub struct NotHTMLEndProcessor {
     pub base: Processor,
+    pub jouter: *mut ImageCache,
+    pub jouter_rc: Option<Rc<RefCell<dyn ImageCacheDyn>>>,
 }
 
 
 impl NotHTMLEndProcessor {
 
-    pub fn new_struct() -> Self {
+    pub fn new_struct(jouter: *mut ImageCache, jouter_rc: Option<Rc<RefCell<dyn ImageCacheDyn>>>) -> Self {
         let mut this = Self {
             base: Processor::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
         };
         this
     }
 
-    pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+    pub fn new(jouter: *mut ImageCache, jouter_rc: Option<Rc<RefCell<dyn ImageCacheDyn>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
     }
         
 
@@ -615,32 +623,36 @@ impl crate::org::allbinary::canvas::Processor::ProcessorDyn for NotHTMLEndProces
 
 pub struct HTMLEndProcessor {
     pub base: Processor,
+    pub jouter: *mut ImageCache,
+    pub jouter_rc: Option<Rc<RefCell<dyn ImageCacheDyn>>>,
 }
 
 
 impl HTMLEndProcessor {
 
-    pub fn new_struct() -> Self {
+    pub fn new_struct(jouter: *mut ImageCache, jouter_rc: Option<Rc<RefCell<dyn ImageCacheDyn>>>) -> Self {
         let mut this = Self {
             base: Processor::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
         };
         this
     }
 
-    pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+    pub fn new(jouter: *mut ImageCache, jouter_rc: Option<Rc<RefCell<dyn ImageCacheDyn>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
     }
         
 
         pub fn process(&mut self) {
-            let mut size: i32 = { let java_field = jcall!(self.gdResources).currentLayoutRequiredTotal.clone(); java_field }.clone();
+            let mut size: i32 = ({ let java_field = jcall!((unsafe { &mut *self.jouter }).gdResources).currentLayoutRequiredTotal.clone(); java_field }).clone();
             if size == 0 {
                 let mut progressCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>>> = ProgressCanvasFactory::getInstance();
                 jcall!(progressCanvas).endIfPaintedSinceStart();
-            } else if self.totalLoaded > size / 12 {
+            } else if (unsafe { &mut *self.jouter }).totalLoaded > size / 12 {
                 let mut progressCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>>> = ProgressCanvasFactory::getInstance();
                 jcall!(progressCanvas).endIfPaintedSinceStart();
-                self.endProcessor = NotHTMLEndProcessor::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>);
+                (unsafe { &mut *self.jouter }).endProcessor = NotHTMLEndProcessor::new(self.jouter, self.jouter_rc.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>);
             }
         }
 }
@@ -661,25 +673,29 @@ impl crate::org::allbinary::canvas::Processor::ProcessorDyn for HTMLEndProcessor
 
 pub struct FirstProcessor {
     pub base: Processor,
+    pub jouter: *mut ImageCache,
+    pub jouter_rc: Option<Rc<RefCell<dyn ImageCacheDyn>>>,
 }
 
 
 impl FirstProcessor {
 
-    pub fn new_struct() -> Self {
+    pub fn new_struct(jouter: *mut ImageCache, jouter_rc: Option<Rc<RefCell<dyn ImageCacheDyn>>>) -> Self {
         let mut this = Self {
             base: Processor::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
         };
         this
     }
 
-    pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+    pub fn new(jouter: *mut ImageCache, jouter_rc: Option<Rc<RefCell<dyn ImageCacheDyn>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
     }
         
 
         pub fn process(&mut self) {
-            self.firstProcess();
+            (unsafe { &mut *self.jouter }).firstProcess();
         }
 }
 impl std::ops::Deref for FirstProcessor {

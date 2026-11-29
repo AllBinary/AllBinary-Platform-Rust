@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.event
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -50,8 +50,8 @@ impl VirtualKeyboardEventHandler {
             SHOW_EVENT: None,
             HIDE_EVENT: None,
         };
-        this.SHOW_EVENT = VirtualKeyboardEvent::new(crate::java_into_object({ let java_field = jcall!(BooleanFactory::getInstance()).TRUE.clone(); java_field }.clone()));
-        this.HIDE_EVENT = VirtualKeyboardEvent::new(crate::java_into_object({ let java_field = jcall!(BooleanFactory::getInstance()).FALSE.clone(); java_field }.clone()));
+        this.SHOW_EVENT = VirtualKeyboardEvent::new(crate::java_into_object(({ let java_field = jcall!(BooleanFactory::getInstance()).TRUE.clone(); java_field }).clone()));
+        this.HIDE_EVENT = VirtualKeyboardEvent::new(crate::java_into_object(({ let java_field = jcall!(BooleanFactory::getInstance()).FALSE.clone(); java_field }).clone()));
         this
     }
 
@@ -81,7 +81,7 @@ impl VirtualKeyboardEventHandler {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("open"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("open"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -97,7 +97,7 @@ impl VirtualKeyboardEventHandler {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).CLOSE.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).CLOSE.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.motion.button
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -49,7 +49,7 @@ impl TouchButtonLocationHelper {
             columnsRemainderHalf: 0,
             rowsRemainderHalf: 0,
         };
-        let mut buttonSize: i32 = { let java_field = jcall!(CommonButtons::CommonButtons::getInstance()).STANDARD_BUTTON_SIZE.clone(); java_field }.clone();
+        let mut buttonSize: i32 = ({ let java_field = jcall!(CommonButtons::CommonButtons::getInstance()).STANDARD_BUTTON_SIZE.clone(); java_field }).clone();
         let mut displayInfo: Option<Rc<RefCell<DisplayInfoSingleton>>> = DisplayInfoSingleton::getInstance();
         this.totalColumns = { let java_value = (((((jcall!(displayInfo).getLastWidth()) as f32) / ((buttonSize) as f32)) as f32).round() as i32).clone(); java_value };
         this.totalRows = { let java_value = (((((jcall!(displayInfo).getLastHeight()) as f32) / ((buttonSize) as f32)) as f32).round() as i32).clone(); java_value };

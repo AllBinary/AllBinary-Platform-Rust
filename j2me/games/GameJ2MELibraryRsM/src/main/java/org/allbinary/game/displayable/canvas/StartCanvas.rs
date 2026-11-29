@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.displayable.canvas
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -156,7 +156,41 @@ pub struct StartCanvas {
 
 pub static StartCanvas_id: crate::JavaStatic<i32> = crate::JavaStatic::new(|| 0);
 pub static StartCanvas_BOT_GAME_STATS: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("Bot Game Statistics: "));
-// impl GameCanvasRunnableInterface for StartCanvas with the methods of the trait
+impl GameCanvasRunnableInterface for StartCanvas {
+    fn getTitle(&mut self) -> String { Self::getTitle(self) }
+    fn isInitialized(&mut self) -> bool { Self::isInitialized(self) }
+    fn isPaused(&mut self) -> bool { Self::isPaused(self) }
+    fn unPause(&mut self) { Self::unPause(self) }
+    fn pause(&mut self) { Self::pause(self) }
+    fn isHighScoreSubmitted(&mut self) -> bool { Self::isHighScoreSubmitted(self) }
+    fn setHighScoreSubmitted(&mut self, mut isNotUsed: bool) { Self::setHighScoreSubmitted(self, isNotUsed) }
+    fn processGameOver(&mut self) { Self::processGameOver(self) }
+    fn isGameOver(&mut self) -> bool { Self::isGameOver(self) }
+    fn initCommands(&mut self, mut cmdListener: Option<Rc<RefCell<dyn CommandListener>>>) { Self::initCommands(self, cmdListener) }
+    fn getCurrentStateHashtable(&mut self) -> Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> { Self::getCurrentStateHashtable(self) }
+    fn getLoadStateHashtable(&mut self) -> Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> { Self::getLoadStateHashtable(self) }
+    fn setLoadStateHashtable(&mut self, mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>) { Self::setLoadStateHashtable(self, hashtable) }
+    fn getType(&mut self) -> i32 { Self::getType(self) }
+}
+impl crate::javax::microedition::lcdui::ItemStateListener::ItemStateListener for StartCanvas {
+    fn itemStateChanged(&mut self, mut item: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Item::ItemDyn>>>) { Self::itemStateChanged(self, item) }
+}
+impl crate::org::allbinary::game::state::GameStateCompositeInterface::GameStateCompositeInterface for StartCanvas {
+    fn setGameState(&mut self, mut gameState: Option<Rc<RefCell<GameState>>>) { Self::setGameState(self, gameState) }
+    fn getGameState(&mut self) -> Option<Rc<RefCell<GameState>>> { Self::getGameState(self) }
+}
+impl PaintableInterface for StartCanvas {
+    fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::paint(self, graphics) }
+    fn paintThreed(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::paintThreed(self, graphics) }
+}
+impl crate::org::allbinary::thread::RunnableInterface::RunnableInterface for StartCanvas {
+    fn isRunning(&mut self) -> bool { crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvas::isRunning(crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn::as_RunnableCanvas_mut(self)) }
+    fn setRunning(&mut self, mut running: bool) { Self::setRunning(self, running) }
+    fn setThread(&mut self, p1: Option<Rc<RefCell<crate::java::lang::Thread::Thread>>>) { crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvas::setThread(crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn::as_RunnableCanvas_mut(self), p1) }
+}
+impl crate::Runnable for StartCanvas {
+    fn run(&mut self) { Self::run(self) }
+}
 impl MenuListener for StartCanvas {
     fn open(&mut self) { Self::open(self) }
     fn close(&mut self) { Self::close(self) }
@@ -170,21 +204,13 @@ impl DisplayChangeEventListener for StartCanvas {
 impl crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface for StartCanvas {
     fn onEvent(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) { Self::onEvent(self, eventObject) }
 }
-impl crate::org::allbinary::thread::RunnableInterface::RunnableInterface for StartCanvas {
-    fn isRunning(&mut self) -> bool { crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvas::isRunning(crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn::as_RunnableCanvas_mut(self)) }
-    fn setRunning(&mut self, mut running: bool) { Self::setRunning(self, running) }
-    fn setThread(&mut self, p1: Option<Rc<RefCell<crate::java::lang::Thread::Thread>>>) { crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvas::setThread(crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn::as_RunnableCanvas_mut(self), p1) }
-}
-impl crate::Runnable for StartCanvas {
-    fn run(&mut self) { Self::run(self) }
-}
 
 impl StartCanvas {
     
 
     pub fn new_struct(mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>, mut highScoresFactoryInterface: Option<Rc<RefCell<dyn HighScoresFactoryInterface>>>, mut paintable: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>>, mut overlayPaintable: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::paint::InitUpdatePaintable::InitUpdatePaintableDyn>>>, mut gameInitializationInterfaceFactoryInterface: Option<Rc<RefCell<BasicBuildGameInitializerFactory>>>, mut isContinue: bool) -> Self {
         let mut this = Self {
-            base: RunnableCanvas::new_struct(commandListener.clone(), { let java_field = jcall!(CurrentDisplayableFactory::getInstance()).DEFAULT_CHILD_NAME_LIST.clone(); java_field }.clone(), true),
+            base: RunnableCanvas::new_struct(commandListener.clone(), ({ let java_field = jcall!(CurrentDisplayableFactory::getInstance()).DEFAULT_CHILD_NAME_LIST.clone(); java_field }).clone(), true),
             basicColorFactory: None,
             features: None,
             openGLFeatureFactory: None,
@@ -241,17 +267,17 @@ impl StartCanvas {
         this.menuForm = ScrollSelectionForm::getNullScrollSelectionForm();
         this.defaultPaintableInterface = NullPaintable::getInstance();
         this.paintableInterface = NullPaintable::getInstance().map(|reference| reference as Rc<RefCell<dyn PaintableInterface>>);
-        this.tempWait = { let java_field = jcall!(NullWaitGameRunnable::NullWaitGameRunnable::getInstance()).as_GameRunnable_mut().WAIT.clone(); java_field }.clone();
+        this.tempWait = ({ let java_field = jcall!(NullWaitGameRunnable::NullWaitGameRunnable::getInstance()).as_GameRunnable_mut().WAIT.clone(); java_field }).clone();
         this.inputToGameKeyMapping = jcall!(jcall!(PlatformInputMappingFactory::getInstance()).getPersistentInputMappingInstance()).getInputMapping();
         this.gameRunnable = NullWaitGameRunnable::NullWaitGameRunnable::getInstance();
         this.progressPaintable = ProgressCanvasFactory::getLazyInstance();
-        this.isSingleKeyRepeatableProcessing = { let java_receiver = this.features.clone(); let java_arguments = ({ let java_field = jcall!(InputFeatureFactory::getInstance()).SINGLE_KEY_REPEAT_PRESS.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>),); let java_result = jcall!(java_receiver).isFeature(java_arguments.0); java_result };
-        this.NONE = { let java_field = jcall!(GameKeyFactory::getInstance()).NONE.clone(); java_field }.clone();
+        this.isSingleKeyRepeatableProcessing = { let java_receiver = this.features.clone(); let java_arguments = (({ let java_field = jcall!(InputFeatureFactory::getInstance()).SINGLE_KEY_REPEAT_PRESS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>),); let java_result = jcall!(java_receiver).isFeature(java_arguments.0); java_result };
+        this.NONE = ({ let java_field = jcall!(GameKeyFactory::getInstance()).NONE.clone(); java_field }).clone();
         this.gameKeyEventFactory = GameKeyEventFactory::getInstance();
         this.SET_STATE = String::from("setState");
         this.baseGameStatistics = GameStatisticsFactory::getInstance().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::canvas::BaseGameStatistics::BaseGameStatisticsDyn>>);
         // super(...) is in the struct literal above
-        { let java_arguments = ({ let java_field = jcall!(NullWaitGameRunnable::NullWaitGameRunnable::getInstance()).as_GameRunnable_mut().WAIT.clone(); java_field }.clone(),); this.setWait(java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(NullWaitGameRunnable::NullWaitGameRunnable::getInstance()).as_GameRunnable_mut().WAIT.clone(); java_field }).clone(),); this.setWait(java_arguments.0) };
         this.gameInitializationInterfaceFactoryInterface = gameInitializationInterfaceFactoryInterface.clone();
         this
     }
@@ -265,9 +291,9 @@ impl StartCanvas {
             jcall!(this).setDefaultPaintableInterface(paintable.clone());
             { let java_arguments = (jcall!(this).getDefaultPaintableInterface().map(|reference| reference as Rc<RefCell<dyn PaintableInterface>>),); jcall!(this).setPaintableInterface(java_arguments.0) };
             if isContinue {
-            { let java_arguments = ({ let java_field = jcall!(GameCommandsFactory::getInstance()).CONTINUE_COMMAND.clone(); java_field }.clone(),); jcall!(this).addCommand(java_arguments.0) };
+            { let java_arguments = (({ let java_field = jcall!(GameCommandsFactory::getInstance()).CONTINUE_COMMAND.clone(); java_field }).clone(),); jcall!(this).addCommand(java_arguments.0) };
         }
-            if jcall!(ChangedGameFeatureListener::getInstance()).isChangedFeature({ let java_field = jcall!(GameFeatureFactory::getInstance()).SOUND.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+            if jcall!(ChangedGameFeatureListener::getInstance()).isChangedFeature(({ let java_field = jcall!(GameFeatureFactory::getInstance()).SOUND.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
             jcall!(this).mediaInit();
         }
             jcall!(DisplayChangeEventHandler::getInstance()).addListenerInterface(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>>));
@@ -276,7 +302,7 @@ impl StartCanvas {
     
 
     pub fn onEvent(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) {
-        ForcedLogUtil::log({ let java_field = jcall!(EventStrings::getInstance()).PERFORMANCE_MESSAGE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
+        ForcedLogUtil::log(({ let java_field = jcall!(EventStrings::getInstance()).PERFORMANCE_MESSAGE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
     }
     
 
@@ -294,7 +320,7 @@ impl StartCanvas {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.canvasStrings).ON_DISPLAY_CHANGE_EVENT.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.canvasStrings).ON_DISPLAY_CHANGE_EVENT.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -303,27 +329,27 @@ impl StartCanvas {
     pub fn getCustomCommands(&mut self) -> Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> {
         let mut gameCommandsFactory: Option<Rc<RefCell<GameCommandsFactory>>> = GameCommandsFactory::getInstance();
         if J2MEUtil::isHTML() {
-            let mut commandArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = vec![crate::java_into_object({ let java_field = jcall!(gameCommandsFactory).START_COMMAND.clone(); java_field }.clone()), crate::java_into_object({ let java_field = jcall!(HighScoreCommands::getInstance()).DISPLAY.clone(); java_field }.clone()), crate::java_into_object(GameInputMappingCanvas_DISPLAY.with(Clone::clone).clone()), crate::java_into_object({ let java_field = jcall!(gameCommandsFactory).DISPLAY_ABOUT.clone(); java_field }.clone())];
+            let mut commandArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = vec![crate::java_into_object(({ let java_field = jcall!(gameCommandsFactory).START_COMMAND.clone(); java_field }).clone()), crate::java_into_object(({ let java_field = jcall!(HighScoreCommands::getInstance()).DISPLAY.clone(); java_field }).clone()), crate::java_into_object(crate::org::allbinary::game::displayable::canvas::GameInputMappingCanvas::GameInputMappingCanvas_DISPLAY.with(Clone::clone).clone()), crate::java_into_object(({ let java_field = jcall!(gameCommandsFactory).DISPLAY_ABOUT.clone(); java_field }).clone())];
             return commandArray.clone();
         } else {
             let mut commandList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
-            jcall!(commandList).add(crate::java_into_object({ let java_field = jcall!(gameCommandsFactory).START_COMMAND.clone(); java_field }.clone()));
+            jcall!(commandList).add(crate::java_into_object(({ let java_field = jcall!(gameCommandsFactory).START_COMMAND.clone(); java_field }).clone()));
             let mut inApplicationPurchaseFactory: Option<Rc<RefCell<InApplicationPurchaseFactory>>> = InApplicationPurchaseFactory::getInstance();
             if jcall!(inApplicationPurchaseFactory).isEnabled() {
                 let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(LockableFeatureFactory::getInstance()).getList();
                 if jcall!(list).size() > 0 && !jcall!(inApplicationPurchaseFactory).isPurchased({ let java_object = (jcall!(list).get(0)).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<LockableFeature>>>>().expect("ClassCastException").clone()) }) {
-                    jcall!(commandList).add(crate::java_into_object({ let java_field = jcall!(gameCommandsFactory).BUY_COMMAND.clone(); java_field }.clone()));
+                    jcall!(commandList).add(crate::java_into_object(({ let java_field = jcall!(gameCommandsFactory).BUY_COMMAND.clone(); java_field }).clone()));
                 }
             }
-            jcall!(commandList).add(crate::java_into_object({ let java_field = jcall!(HighScoreCommands::getInstance()).DISPLAY.clone(); java_field }.clone()));
+            jcall!(commandList).add(crate::java_into_object(({ let java_field = jcall!(HighScoreCommands::getInstance()).DISPLAY.clone(); java_field }).clone()));
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 let mut isOverScan: bool = jcall!(jcall!(OperatingSystemFactory::getInstance()).getOperatingSystemInstance()).as_GenericOperatingSystem_mut().isOverScan();
                 if unsafe { crate::org::allbinary::game::layer::SWTUtil::SWTUtil_isSWT.clone() } {
-                    jcall!(commandList).add(crate::java_into_object(GameInputMappingCanvas_DISPLAY.with(Clone::clone).clone()));
+                    jcall!(commandList).add(crate::java_into_object(crate::org::allbinary::game::displayable::canvas::GameInputMappingCanvas::GameInputMappingCanvas_DISPLAY.with(Clone::clone).clone()));
                 } else if !isOverScan {
-                    jcall!(commandList).add(crate::java_into_object({ let java_field = jcall!(gameCommandsFactory).DISPLAY_OPTIONS.clone(); java_field }.clone()));
-                    jcall!(commandList).add(crate::java_into_object({ let java_field = jcall!(gameCommandsFactory).DISPLAY_LOAD_FORM.clone(); java_field }.clone()));
-                    jcall!(commandList).add(crate::java_into_object(GameInputMappingCanvas_DISPLAY.with(Clone::clone).clone()));
+                    jcall!(commandList).add(crate::java_into_object(({ let java_field = jcall!(gameCommandsFactory).DISPLAY_OPTIONS.clone(); java_field }).clone()));
+                    jcall!(commandList).add(crate::java_into_object(({ let java_field = jcall!(gameCommandsFactory).DISPLAY_LOAD_FORM.clone(); java_field }).clone()));
+                    jcall!(commandList).add(crate::java_into_object(crate::org::allbinary::game::displayable::canvas::GameInputMappingCanvas::GameInputMappingCanvas_DISPLAY.with(Clone::clone).clone()));
                 }
             })) {
                 Ok(_) => {}
@@ -332,7 +358,7 @@ impl StartCanvas {
 
                 }
             }
-            jcall!(commandList).add(crate::java_into_object({ let java_field = jcall!(gameCommandsFactory).DISPLAY_ABOUT.clone(); java_field }.clone()));
+            jcall!(commandList).add(crate::java_into_object(({ let java_field = jcall!(gameCommandsFactory).DISPLAY_ABOUT.clone(); java_field }).clone()));
             let mut commandArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(commandList).toArray();
             return commandArray.clone();
         }
@@ -363,7 +389,7 @@ impl StartCanvas {
     
 
     pub fn itemStateChanged(&mut self, mut item: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Item::ItemDyn>>>) {
-        ForcedLogUtil::log({ let java_field = jcall!(self.commonStrings).NOT_IMPLEMENTED.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
+        ForcedLogUtil::log(({ let java_field = jcall!(self.commonStrings).NOT_IMPLEMENTED.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
     }
     
 
@@ -430,14 +456,14 @@ impl StartCanvas {
                 let mut gameKeyEvent: Option<Rc<RefCell<GameKeyEvent>>> = jcall!(self.gameKeyEventFactory).getInstanceForInput(None /* Java this: a &mut self method has no Rc of itself */, gameKey.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>));
                 jcall!(DownGameKeyEventHandler::getInstance()).fireEvent(gameKeyEvent.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
             } else {
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append({ let java_field = jcall!(self.gameInputStrings).NO_KEY.clone(); java_field }.clone()).appendint(keyCode.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.gameInputStrings).ADD_KEY_EVENT.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.gameInputStrings).NO_KEY.clone(); java_field }).clone()).appendint(keyCode.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.gameInputStrings).ADD_KEY_EVENT.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             }
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put(String::from("Key Event Error"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.gameInputStrings).ADD_KEY_EVENT.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(String::from("Key Event Error"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.gameInputStrings).ADD_KEY_EVENT.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -450,14 +476,14 @@ impl StartCanvas {
                 let mut gameKeyEvent: Option<Rc<RefCell<GameKeyEvent>>> = jcall!(self.gameKeyEventFactory).getInstanceForInput(None /* Java this: a &mut self method has no Rc of itself */, gameKey.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>));
                 jcall!(UpGameKeyEventHandler::getInstance()).fireEvent(gameKeyEvent.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
             } else {
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append({ let java_field = jcall!(self.gameInputStrings).NO_KEY.clone(); java_field }.clone()).appendint(keyCode.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.gameInputStrings).REMOVE_KEY_EVENT.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.gameInputStrings).NO_KEY.clone(); java_field }).clone()).appendint(keyCode.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.gameInputStrings).REMOVE_KEY_EVENT.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             }
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put(String::from("Key Event Error"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.gameInputStrings).REMOVE_KEY_EVENT.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(String::from("Key Event Error"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.gameInputStrings).REMOVE_KEY_EVENT.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -487,7 +513,7 @@ impl StartCanvas {
     
 
     pub fn isGameOver(&mut self) -> bool {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append({ let java_field = jcall!(self.commonStrings).NOT_IMPLEMENTED.clone(); java_field }.clone()).append(String::from(" since not a game")).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("isGameOver"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.commonStrings).NOT_IMPLEMENTED.clone(); java_field }).clone()).append(String::from(" since not a game")).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("isGameOver"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         return false;
     }
     
@@ -501,14 +527,14 @@ impl StartCanvas {
     // throws Exception
     pub fn getLoadStateHashtable(&mut self) -> Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> {
         jcall!(self.logUtil).putF(String::from("Trying to continue a demo lol - only continue a game canvas not the demo"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getLoadStateHashtable"));
-        return { let java_field = jcall!(self.stdUtil).NULL_TABLE.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(self.stdUtil).NULL_TABLE.clone(); java_field }).clone();
     }
     
 
     // throws Exception
     pub fn getCurrentStateHashtable(&mut self) -> Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> {
         jcall!(self.logUtil).putF(String::from("Trying to save the AI lol"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getCurrentStateHashtable"));
-        return { let java_field = jcall!(self.stdUtil).NULL_TABLE.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(self.stdUtil).NULL_TABLE.clone(); java_field }).clone();
     }
     
 
@@ -578,19 +604,19 @@ impl StartCanvas {
 
     // throws Exception
     pub fn getNextRandom(&mut self) -> i32 {
-        panic!("{:?}", format!("{}: {:?}", "Exception", ({ let java_field = jcall!(self.commonStrings).NOT_IMPLEMENTED.clone(); java_field }.clone())));
+        panic!("{:?}", format!("{}: {:?}", "Exception", (({ let java_field = jcall!(self.commonStrings).NOT_IMPLEMENTED.clone(); java_field }).clone())));
     }
     
 
     // throws Exception
     pub fn createGameLayerManager(&mut self, mut randomValue: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>> {
-        panic!("{:?}", format!("{}: {:?}", "Exception", ({ let java_field = jcall!(self.commonStrings).NOT_IMPLEMENTED.clone(); java_field }.clone())));
+        panic!("{:?}", format!("{}: {:?}", "Exception", (({ let java_field = jcall!(self.commonStrings).NOT_IMPLEMENTED.clone(); java_field }).clone())));
     }
     
 
     // throws Exception
     pub fn createRunnable(&mut self, mut randomLevel: i32) -> Option<Rc<RefCell<dyn GameCanvasRunnableInterface>>> {
-        panic!("{:?}", format!("{}: {:?}", "Exception", ({ let java_field = jcall!(self.commonStrings).NOT_IMPLEMENTED.clone(); java_field }.clone())));
+        panic!("{:?}", format!("{}: {:?}", "Exception", (({ let java_field = jcall!(self.commonStrings).NOT_IMPLEMENTED.clone(); java_field }).clone())));
     }
     
 
@@ -617,10 +643,10 @@ impl StartCanvas {
         self.preDemoProcess();
         if self.state == 0 {
             let mut indexedAnimationBehavior: Option<Rc<RefCell<IndexedAnimationBehavior>>> = (jcall!(self.getSpecialAnimationInterface()).getAnimationBehavior()).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<IndexedAnimationBehavior>() }, "ClassCastException: not a IndexedAnimationBehavior"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<IndexedAnimationBehavior>) } });
-            if { let java_field = jcall!(indexedAnimationBehavior).loopIndex.clone(); java_field } < 1 {
+            if ({ let java_field = jcall!(indexedAnimationBehavior).loopIndex.clone(); java_field }) < 1 {
                 jcall!(self.timeDelayHelper).setStartTimeTNT();
             }
-            let mut demoGameMidlet: Option<Rc<RefCell<dyn crate::org::allbinary::game::midlet::DemoGameMidlet::DemoGameMidletDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::midlet::DemoGameMidlet::DemoGameMidletDyn>>> { panic!("ClassCastException: a Rust dyn CommandListener cannot be cast to DemoGameMidlet") })();
+            let mut demoGameMidlet: Option<Rc<RefCell<dyn crate::org::allbinary::game::midlet::DemoGameMidlet::DemoGameMidletDyn>>> = panic!("ClassCastException: a Rust dyn CommandListener cannot be cast to DemoGameMidlet");
         }
     }
     
@@ -639,13 +665,13 @@ impl StartCanvas {
     
 
     pub fn run(&mut self) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START_RUNNABLE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }.clone());
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START_RUNNABLE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone());
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut progressCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>>> = ProgressCanvasFactory::getInstance();
             jcall!(progressCanvas).addNormalPortion(50, String::from("Demo Thread"));
             self.setCurrentThread();
             self.setRunning(true);
-            if { let java_receiver = self.features.clone(); let java_arguments = ({ let java_field = jcall!(MainFeatureFactory::getInstance()).LOAD_ONDEMAND.clone(); java_field }.clone(),); let java_result = jcall!(java_receiver).isFeature(java_arguments.0); java_result } {
+            if { let java_receiver = self.features.clone(); let java_arguments = (({ let java_field = jcall!(MainFeatureFactory::getInstance()).LOAD_ONDEMAND.clone(); java_field }).clone(),); let java_result = jcall!(java_receiver).isFeature(java_arguments.0); java_result } {
                 jcall!(progressCanvas).end();
             } else {
                 jcall!(progressCanvas).addNormalPortion(50, String::from("Demo Thread Running"));
@@ -654,10 +680,10 @@ impl StartCanvas {
             self.initMenu();
             self.initPostPaint();
             self.updateDemoState();
-            if jcall!(self.features).isDefault({ let java_field = jcall!(self.openGLFeatureFactory).OPENGL_AS_GAME_THREAD.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+            if jcall!(self.features).isDefault(({ let java_field = jcall!(self.openGLFeatureFactory).OPENGL_AS_GAME_THREAD.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
                 jcall!(OpenGLThreadUtil::getInstance()).onResume();
             }
-            if jcall!(self.features).isDefault({ let java_field = jcall!(self.openGLFeatureFactory).OPENGL_AS_GAME_THREAD.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) || J2MEUtil::isHTML() {
+            if jcall!(self.features).isDefault(({ let java_field = jcall!(self.openGLFeatureFactory).OPENGL_AS_GAME_THREAD.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) || J2MEUtil::isHTML() {
             } else {
                 while self.isRunning() {
                     jcall!(self.loopTimeHelper).setStartTimeTNT();
@@ -671,17 +697,17 @@ impl StartCanvas {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).END_RUNNABLE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }.clone());
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).END_RUNNABLE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone());
     }
     
 
     pub fn setRunning(&mut self, mut running: bool) {
         { let java_arguments = (running.clone(),); self.base.setRunning(java_arguments.0) };
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            if (jcall!(self.features).isDefault({ let java_field = jcall!(self.openGLFeatureFactory).OPENGL.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) || J2MEUtil::isHTML()) && !running {
+            if (jcall!(self.features).isDefault(({ let java_field = jcall!(self.openGLFeatureFactory).OPENGL.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) || J2MEUtil::isHTML()) && !running {
                 let mut currentDisplayableFactory: Option<Rc<RefCell<CurrentDisplayableFactory>>> = CurrentDisplayableFactory::getInstance();
                 jcall!(currentDisplayableFactory).clearRunnable();
                 self.end();
@@ -691,7 +717,7 @@ impl StartCanvas {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.SET_RUNNING.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.SET_RUNNING.clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -700,12 +726,12 @@ impl StartCanvas {
     // throws Exception
     pub fn end(&mut self) {
         let mut progressCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>>> = ProgressCanvasFactory::getInstance();
-        { let java_receiver = self.baseGameStatistics.clone(); let java_arguments = (jcall!(StringMaker::new()).append(StartCanvas_BOT_GAME_STATS.with(Clone::clone).clone()).append(jcall!(self.baseGameStatistics).toString()).append({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }.clone()).toString(),); jcall!(java_receiver).add(java_arguments.0); };
+        { let java_receiver = self.baseGameStatistics.clone(); let java_arguments = (jcall!(StringMaker::new()).append(StartCanvas_BOT_GAME_STATS.with(Clone::clone).clone()).append(jcall!(self.baseGameStatistics).toString()).append(({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }).clone()).toString(),); jcall!(java_receiver).add(java_arguments.0); };
         jcall!(self.baseGameStatistics).init();
-        if { let java_receiver = self.features.clone(); let java_arguments = ({ let java_field = jcall!(MainFeatureFactory::getInstance()).LOAD_ONDEMAND.clone(); java_field }.clone(),); let java_result = jcall!(java_receiver).isFeature(java_arguments.0); java_result } {
+        if { let java_receiver = self.features.clone(); let java_arguments = (({ let java_field = jcall!(MainFeatureFactory::getInstance()).LOAD_ONDEMAND.clone(); java_field }).clone(),); let java_result = jcall!(java_receiver).isFeature(java_arguments.0); java_result } {
             jcall!(progressCanvas).start();
         }
-        jcall!(self.logUtil).putF(String::from("Demo End"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }.clone());
+        jcall!(self.logUtil).putF(String::from("Demo End"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone());
         self.close();
         jcall!(DisplayChangeEventHandler::getInstance()).removeListener(None /* Java this: a &mut self method has no Rc of itself */);
     }
@@ -716,7 +742,7 @@ impl StartCanvas {
     
 
     pub fn getGameState(&mut self) -> Option<Rc<RefCell<GameState>>> {
-        return { let java_field = jcall!(self.gameStateFactory).PLAYING_GAME_STATE.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(self.gameStateFactory).PLAYING_GAME_STATE.clone(); java_field }).clone();
     }
     
 
@@ -835,7 +861,7 @@ impl StartCanvas {
     pub fn isRunningInAnotherThread(&mut self) -> bool {
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
         let mut openGLFeatureFactory: Option<Rc<RefCell<OpenGLFeatureFactory>>> = OpenGLFeatureFactory::getInstance();
-        if jcall!(features).isDefault({ let java_field = jcall!(openGLFeatureFactory).OPENGL_AS_GAME_THREAD.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+        if jcall!(features).isDefault(({ let java_field = jcall!(openGLFeatureFactory).OPENGL_AS_GAME_THREAD.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
             return true;
         } else {
             return self.isRunning();
@@ -883,7 +909,6 @@ impl crate::javax::microedition::lcdui::Displayable::DisplayableDyn for StartCan
     fn getHeight(&mut self) -> i32 { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::getHeight(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self)) }
     fn getTitle(&mut self) -> String { Self::getTitle(self) }
     fn setCommandListener(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::CommandListener::CommandListener>>>) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::setCommandListener(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1) }
-    fn setFullScreenMode(&mut self, p1: bool) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::setFullScreenMode(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1) }
     fn hideNotify(&mut self) { crate::javax::microedition::lcdui::Canvas::Canvas::hideNotify(crate::javax::microedition::lcdui::Canvas::CanvasDyn::as_Canvas_mut(self)) }
     fn keyPressed(&mut self, mut keyCode: i32) { Self::keyPressed(self, keyCode) }
     fn keyRepeated(&mut self, mut keyCode: i32) { Self::keyRepeated(self, keyCode) }
@@ -891,11 +916,14 @@ impl crate::javax::microedition::lcdui::Displayable::DisplayableDyn for StartCan
     fn pointerPressed(&mut self, p1: i32, p2: i32) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::pointerPressed(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1, p2) }
     fn pointerReleased(&mut self, p1: i32, p2: i32) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::pointerReleased(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1, p2) }
     fn pointerDragged(&mut self, p1: i32, p2: i32) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::pointerDragged(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1, p2) }
+    fn paintThreed(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::paintThreed(self, graphics) }
     fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::paint(self, graphics) }
     fn repaint(&mut self) { crate::javax::microedition::lcdui::Canvas::Canvas::repaint(crate::javax::microedition::lcdui::Canvas::CanvasDyn::as_Canvas_mut(self)) }
-    fn repaintXYWH(&mut self, p1: i32, p2: i32, p3: i32, p4: i32) { crate::javax::microedition::lcdui::Canvas::Canvas::repaintXYWH(crate::javax::microedition::lcdui::Canvas::CanvasDyn::as_Canvas_mut(self), p1, p2, p3, p4) }
-    fn sizeChanged(&mut self, p1: i32, p2: i32) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::sizeChanged(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1, p2) }
+    fn repaint4(&mut self, p1: i32, p2: i32, p3: i32, p4: i32) { crate::javax::microedition::lcdui::Canvas::Canvas::repaint4(crate::javax::microedition::lcdui::Canvas::CanvasDyn::as_Canvas_mut(self), p1, p2, p3, p4) }
+    fn sizeChanged2(&mut self, p1: i32, p2: i32) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::sizeChanged2(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1, p2) }
     fn showNotify(&mut self) { crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvas::showNotify(crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn::as_RunnableCanvas_mut(self)) }
+    fn setFullScreenMode(&mut self, p1: bool) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::setFullScreenMode(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1) }
+    fn getTypeAsInt(&mut self) -> i32 { crate::javax::microedition::lcdui::Canvas::Canvas::getTypeAsInt(crate::javax::microedition::lcdui::Canvas::CanvasDyn::as_Canvas_mut(self)) }
 }
 impl crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn for StartCanvas {
     fn as_RunnableCanvas(&self) -> &crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvas { &self.base }

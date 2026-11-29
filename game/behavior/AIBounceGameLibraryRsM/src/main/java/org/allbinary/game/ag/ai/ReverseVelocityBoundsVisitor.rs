@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.ai
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -61,7 +61,7 @@ impl ReverseVelocityBoundsVisitor {
         this.logUtil = LogUtil::getInstance();
         this.layerInterface = layerInterface.clone();
         let mut velocityInterfaceCompositeInterface: Option<Rc<RefCell<dyn VelocityInterfaceCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn VelocityInterfaceCompositeInterface>>> { panic!("ClassCastException: a Rust dyn LayerInterface cannot be cast to dyn VelocityInterfaceCompositeInterface") })();
-        this.velocityInterface = { let java_value = ((|| -> Option<Rc<RefCell<dyn VelocityInterface>>> { panic!("ClassCastException: a Rust dyn BasicVelocityProperties cannot be cast to VelocityInterface") })()).clone(); java_value };
+        this.velocityInterface = { let java_value = (panic!("ClassCastException: a Rust dyn BasicVelocityProperties cannot be cast to VelocityInterface")).clone(); java_value };
         this
     }
 
@@ -81,28 +81,28 @@ impl ReverseVelocityBoundsVisitor {
     
 
     pub fn minX(&mut self) {
-        if jcall!(jcall!(self.velocityInterface).getVelocityXBasicDecimalP()).getUnscaled() < 0 {
+        if jcall!(jcall!(self.velocityInterface).getVelocityXBasicDecimalP()).getUnscaled() < 0_i64 {
             jcall!(jcall!(self.velocityInterface).getVelocityXBasicDecimalP()).multiplyint(-1);
         }
     }
     
 
     pub fn maxX(&mut self) {
-        if jcall!(jcall!(self.velocityInterface).getVelocityXBasicDecimalP()).getUnscaled() > 0 {
+        if jcall!(jcall!(self.velocityInterface).getVelocityXBasicDecimalP()).getUnscaled() > 0_i64 {
             jcall!(jcall!(self.velocityInterface).getVelocityXBasicDecimalP()).multiplyint(-1);
         }
     }
     
 
     pub fn minY(&mut self) {
-        if jcall!(jcall!(self.velocityInterface).getVelocityYBasicDecimalP()).getUnscaled() < 0 {
+        if jcall!(jcall!(self.velocityInterface).getVelocityYBasicDecimalP()).getUnscaled() < 0_i64 {
             jcall!(jcall!(self.velocityInterface).getVelocityYBasicDecimalP()).multiplyint(-1);
         }
     }
     
 
     pub fn maxY(&mut self) {
-        if jcall!(jcall!(self.velocityInterface).getVelocityYBasicDecimalP()).getUnscaled() > 0 {
+        if jcall!(jcall!(self.velocityInterface).getVelocityYBasicDecimalP()).getUnscaled() > 0_i64 {
             jcall!(jcall!(self.velocityInterface).getVelocityYBasicDecimalP()).multiplyint(-1);
         }
     }

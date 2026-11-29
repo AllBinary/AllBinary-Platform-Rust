@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.category.properties.root.store
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -40,6 +40,8 @@ use crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpInte
 use crate::org::allbinary::logic::visual::transform::info::TransformInfoInterface::TransformInfoInterface;
 use crate::org::w3c::dom::Document::Document;
 use crate::org::w3c::dom::Node::Node;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 
 // Borrows the object of a Java reference
@@ -107,7 +109,7 @@ impl RootStoreCategoryProperties {
         this.pathData = AbPathData::getInstance();
         this.transformInfoInterface = transformInfoInterface.clone();
         this.abPath = { let java_value = (AbPath::createAbPath()).clone(); java_value };
-        this.category = { let java_value = ({ let java_field = jcall!(CategoryData::getInstance()).ROOTCATEGORY.clone(); java_field }).clone(); java_value }.clone();
+        this.category = { let java_value = (({ let java_field = jcall!(CategoryData::getInstance()).ROOTCATEGORY.clone(); java_field })).clone(); java_value }.clone();
         this.isRealRoot = true;
         this.initPath();
         this.log();
@@ -137,7 +139,7 @@ impl RootStoreCategoryProperties {
         this.category = { let java_value = ({ let java_receiver = this.pathData.clone(); let java_arguments = (jcall!(categoryAbPath).toString(),); let java_result = jcall!(java_receiver).getNameFromPath(java_arguments.0); java_result }).clone(); java_value };
         if jcall!(StringValidationUtil::getInstance()).isEmpty(this.category.clone()) {
             this.isRealRoot = true;
-            this.category = { let java_value = ({ let java_field = jcall!(CategoryData::getInstance()).ROOTCATEGORY.clone(); java_field }).clone(); java_value }.clone();
+            this.category = { let java_value = (({ let java_field = jcall!(CategoryData::getInstance()).ROOTCATEGORY.clone(); java_field })).clone(); java_value }.clone();
         }
         this.initPath();
         this.log();
@@ -164,11 +166,11 @@ impl RootStoreCategoryProperties {
         this.pathData = AbPathData::getInstance();
         this.transformInfoInterface = transformInfoInterface.clone();
         let mut categoryPath: String = CategoryUtil::getNameFromNode(node.clone());
-        this.abPath = { let java_value = (AbPath::new(categoryPath.clone(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
+        this.abPath = { let java_value = (AbPath::new(categoryPath.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
         this.category = { let java_value = (jcall!(this.pathData).getNameFromPath(categoryPath.clone())).clone(); java_value };
         if jcall!(StringValidationUtil::getInstance()).isEmpty(this.category.clone()) {
             this.isRealRoot = true;
-            this.category = { let java_value = ({ let java_field = jcall!(CategoryData::getInstance()).ROOTCATEGORY.clone(); java_field }).clone(); java_value }.clone();
+            this.category = { let java_value = (({ let java_field = jcall!(CategoryData::getInstance()).ROOTCATEGORY.clone(); java_field })).clone(); java_value }.clone();
         }
         this.initPath();
         this.log();
@@ -194,12 +196,12 @@ impl RootStoreCategoryProperties {
         this.logUtil = LogUtil::getInstance();
         this.pathData = AbPathData::getInstance();
         this.transformInfoInterface = transformInfoInterface.clone();
-        let mut categoryPath: String = { let java_object = (jcall!(categoryPropertiesHashMap).get(crate::java_into_object({ let java_field = jcall!(CategoryData::getInstance()).NAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }.clone();
-        this.abPath = { let java_value = (AbPath::new(categoryPath.clone(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
+        let mut categoryPath: String = { let java_object = (jcall!(categoryPropertiesHashMap).get(crate::java_into_object(({ let java_field = jcall!(CategoryData::getInstance()).NAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }.clone();
+        this.abPath = { let java_value = (AbPath::new(categoryPath.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
         this.category = { let java_value = (jcall!(this.pathData).getNameFromPath(categoryPath.clone())).clone(); java_value };
         if jcall!(StringValidationUtil::getInstance()).isEmpty(this.category.clone()) {
             this.isRealRoot = true;
-            this.category = { let java_value = ({ let java_field = jcall!(CategoryData::getInstance()).ROOTCATEGORY.clone(); java_field }).clone(); java_value }.clone();
+            this.category = { let java_value = (({ let java_field = jcall!(CategoryData::getInstance()).ROOTCATEGORY.clone(); java_field })).clone(); java_value }.clone();
         }
         this.initPath();
         this.log();
@@ -213,12 +215,12 @@ impl RootStoreCategoryProperties {
 
     // throws Exception
     pub fn initPath(&mut self) {
-        let mut transformInfoHttpStoreInterface: Option<Rc<RefCell<dyn TransformInfoHttpInterface>>> = (|| -> Option<Rc<RefCell<dyn TransformInfoHttpInterface>>> { panic!("ClassCastException: a Rust dyn TransformInfoInterface cannot be cast to TransformInfoHttpInterface") })();
+        let mut transformInfoHttpStoreInterface: Option<Rc<RefCell<dyn TransformInfoHttpInterface>>> = panic!("ClassCastException: a Rust dyn TransformInfoInterface cannot be cast to TransformInfoHttpInterface");
         let mut storeFrontInterface: Option<Rc<RefCell<dyn StoreFrontInterface>>> = StoreFrontFactory::getInstance(jcall!(transformInfoHttpStoreInterface).getStoreName()).map(|reference| reference as Rc<RefCell<dyn StoreFrontInterface>>);
         let mut postPath: String = format!("{}{}", jcall!(storeFrontInterface).getCurrentHostNamePath(), jcall!(storeFrontInterface).getCategoryPath());
         let mut httpServletRequest: Option<Rc<RefCell<HttpServletRequest>>> = (jcall!(jcall!(transformInfoHttpStoreInterface).getPageContext()).getRequest()).clone() /* as HttpServletRequest */;
-        self.webAppAbPath = { let java_value = (AbPath::new(format!("{}{}", jcall!(httpServletRequest).getContextPath(), postPath), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
-        { let java_arguments = (AbPath::new(format!("{}{}", URLGLOBALS::getMainPath(), postPath), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>),); self.setRootFilePath(java_arguments.0) };
+        self.webAppAbPath = { let java_value = (AbPath::new(format!("{}{}", jcall!(httpServletRequest).getContextPath(), postPath), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
+        { let java_arguments = (AbPath::new(format!("{}{}", URLGLOBALS::getMainPath(), postPath), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>),); self.setRootFilePath(java_arguments.0) };
     }
     
 
@@ -269,7 +271,7 @@ impl RootStoreCategoryProperties {
     
 
     pub fn getFileName(&mut self) -> String {
-        return format!("{}{}", format!("{}{}", self.getValue(), { let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }), { let java_field = jcall!(CategoryData::getInstance()).UNCRYPTED_EXTENSION.clone(); java_field });
+        return format!("{}{}", format!("{}{}", self.getValue(), ({ let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field })), ({ let java_field = jcall!(CategoryData::getInstance()).UNCRYPTED_EXTENSION.clone(); java_field }));
     }
     
 
@@ -285,7 +287,7 @@ impl RootStoreCategoryProperties {
 
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut categoryHashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        jcall!(categoryHashMap).put(crate::java_into_object({ let java_field = jcall!(CategoryData::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object(self.getValue()));
+        jcall!(categoryHashMap).put(crate::java_into_object(({ let java_field = jcall!(CategoryData::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(self.getValue()));
         return categoryHashMap.clone();
     }
     
@@ -311,12 +313,12 @@ impl RootStoreCategoryProperties {
 
     // throws Exception
     pub fn validationInfo(&mut self) -> String {
-        return None;
+        return String::new();
     }
     
 
     pub fn log(&mut self) {
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).CATEGORY.clone(); java_field }.clone()) {
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).CATEGORY.clone(); java_field }).clone())) {
             { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("filePath = ")).append(jcall!(self.fileAbPath).toString()).append(String::from("\npath = ")).append(jcall!(self.abPath).toString()).append(String::from("\ncategory = ")).append(self.category.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("log()"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         }
     }

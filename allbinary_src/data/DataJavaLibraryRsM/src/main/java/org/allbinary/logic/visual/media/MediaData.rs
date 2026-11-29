@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.media
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -47,7 +47,7 @@ impl MediaData {
         };
         this.name = a_Name.clone();
         this.extension = format!("{}{}", String::from("."), this.name);
-        this.r#type = { let java_value = ({ let java_field = jcall!(MediaTypeData::MediaTypeData::getInstance()).NOT_RESIZABLE_MEDIA.clone(); java_field }).clone(); java_value }.clone();
+        this.r#type = { let java_value = (({ let java_field = jcall!(MediaTypeData::MediaTypeData::getInstance()).NOT_RESIZABLE_MEDIA.clone(); java_field })).clone(); java_value }.clone();
         this
     }
 
@@ -74,7 +74,7 @@ impl MediaData {
     
 
     pub fn isConvertableTo(&mut self, mut mediaData: Option<Rc<RefCell<MediaData>>>) -> bool {
-        if match &({ let java_field = jcall!(MediaDataFactory::MediaDataFactory::getInstance()).GIF.clone(); java_field }) { Some(reference) => std::ptr::addr_eq(&*self as *const Self, reference.as_ptr()), None => false } && match (&mediaData, &{ let java_field = jcall!(MediaDataFactory::MediaDataFactory::getInstance()).JPG.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match &(({ let java_field = jcall!(MediaDataFactory::MediaDataFactory::getInstance()).GIF.clone(); java_field })) { Some(reference) => std::ptr::addr_eq(&*self as *const Self, reference.as_ptr()), None => false } && match (&mediaData, &({ let java_field = jcall!(MediaDataFactory::MediaDataFactory::getInstance()).JPG.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             return true;
         }
         return false;
@@ -98,7 +98,7 @@ impl MediaData {
     
 
     pub fn getDefault() -> Option<Rc<RefCell<MediaData>>> {
-        return { let java_field = jcall!(MediaDataFactory::MediaDataFactory::getInstance()).JPG.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(MediaDataFactory::MediaDataFactory::getInstance()).JPG.clone(); java_field }).clone();
     }
     
 

@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.time
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -57,7 +57,7 @@ impl StupidTimer {
     
 
     pub fn visitBool(&mut self, mut visitorInterface: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>>>) -> bool {
-        let mut result: Option<bool> = { let java_object = (jcall!(visitorInterface).as_Visitor_mut().visit(crate::java_into_object({ let java_field = jcall!(self.nullUtil).NULL_OBJECT.clone(); java_field }.clone()))).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<bool>().copied().or_else(|| object.downcast_ref::<Option<bool>>().copied().flatten()).expect("ClassCastException") }) };
+        let mut result: Option<bool> = { let java_object = (jcall!(visitorInterface).as_Visitor_mut().visit(crate::java_into_object(({ let java_field = jcall!(self.nullUtil).NULL_OBJECT.clone(); java_field }).clone()))).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<bool>().copied().or_else(|| object.downcast_ref::<Option<bool>>().copied().flatten()).expect("ClassCastException") }) };
         let mut result2: bool = result.unwrap();
         return result2.clone();
     }
@@ -67,15 +67,15 @@ impl StupidTimer {
     pub fn visit(&mut self, mut visitorInterface: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>>>, mut timeDelayHelper: Option<Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>>) {
         let mut tookTooLong: bool = false;
         let mut WAITING_FOR: String = String::from("Waiting for: ");
-        PreLogUtil::put(jcall!(StringMaker::new()).append(WAITING_FOR.clone()).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(visitorInterface.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).VISIT.clone(); java_field }.clone());
+        PreLogUtil::put(jcall!(StringMaker::new()).append(WAITING_FOR.clone()).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(visitorInterface.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).VISIT.clone(); java_field }).clone());
         let mut index: i32 = 0;
         while self.visitBool(visitorInterface.clone()) {
             if index % 10 == 0 {
-                PreLogUtil::put(jcall!(StringMaker::new()).append(WAITING_FOR.clone()).appendint(index.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).VISIT.clone(); java_field }.clone());
+                PreLogUtil::put(jcall!(StringMaker::new()).append(WAITING_FOR.clone()).appendint(index.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).VISIT.clone(); java_field }).clone());
             }
             index += 1;
             { // synchronized (self)
-                jcall!(self.threadObjectUtil).waitObjectFor(None /* Java this: a &mut self method has no Rc of itself */, 1800);
+                jcall!(self.threadObjectUtil).waitObjectFor(None /* Java this: a &mut self method has no Rc of itself */, 1800_i64.clone());
             }
             if jcall!(timeDelayHelper).isTimeTNT() {
                 tookTooLong = true;
@@ -83,9 +83,9 @@ impl StupidTimer {
             }
         }
         if tookTooLong {
-            { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).VISIT.clone(); java_field }.clone(), crate::java_into_object(format!("{}: {:?}", "Exception", (jcall!(StringMaker::new()).append(String::from("Took Too Long: ")).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(visitorInterface.clone()))).toString()))),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = (({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).VISIT.clone(); java_field }).clone(), crate::java_into_object(format!("{}: {:?}", "Exception", (jcall!(StringMaker::new()).append(String::from("Took Too Long: ")).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(visitorInterface.clone()))).toString()))),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
         } else {
-            PreLogUtil::put(jcall!(timeDelayHelper).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).VISIT.clone(); java_field }.clone());
+            PreLogUtil::put(jcall!(timeDelayHelper).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).VISIT.clone(); java_field }).clone());
         }
     }
     

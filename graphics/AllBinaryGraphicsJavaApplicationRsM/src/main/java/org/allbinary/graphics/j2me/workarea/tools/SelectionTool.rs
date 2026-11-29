@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.j2me.workarea.tools
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -30,7 +30,11 @@ use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::allbinary::math::RectangleCollisionPointUtil::RectangleCollisionPointUtil;
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::org::w3c::dom::Node::Node;
+use crate::java::awt::event::KeyEvent::KeyEvent;
+// use crate::java::awt::event::MouseEvent::MouseEvent;
 use crate::java::lang::Exception::*;
+use super::GraphicItemInterface::GraphicItemInterface;
+use super::Points::Points;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -106,8 +110,8 @@ impl SelectionTool {
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
         this.active = true;
-        this.rectColor = Color::new(jcall!({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field }).intValue());
-        this.startPoint = { let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }.clone();
+        this.rectColor = Color::new(jcall!(({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field })).intValue());
+        this.startPoint = ({ let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }).clone();
         this.endPoint = this.startPoint.clone();
         this.canvasJPanel = canvasJPanel.clone();
         this
@@ -279,14 +283,14 @@ impl SelectionTool {
     
 
     pub fn mousePressed(&mut self, mut mouseEvent: Option<Rc<RefCell<MouseEvent>>>, mut xPixelsPerCell: i32, mut yPixelsPerCell: i32) {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(MouseStrings::MouseStrings::getInstance()).MOUSE_PRESSED.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(MouseStrings::MouseStrings::getInstance()).MOUSE_PRESSED.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         self.startPoint = { let java_value = (jcall!(PointFactory::getInstance()).createXY(jcall!(mouseEvent).getX(), jcall!(mouseEvent).getY())).clone(); java_value };
         self.endPoint = self.startPoint.clone();
     }
     
 
     pub fn mouseReleased(&mut self, mut mouseEvent: Option<Rc<RefCell<MouseEvent>>>, mut xPixelsPerCell: i32, mut yPixelsPerCell: i32) {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(MouseStrings::MouseStrings::getInstance()).MOUSE_RELEASED.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(MouseStrings::MouseStrings::getInstance()).MOUSE_RELEASED.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         self.endPoint = { let java_value = (jcall!(PointFactory::getInstance()).createXY(jcall!(mouseEvent).getX(), jcall!(mouseEvent).getY())).clone(); java_value };
         self.active = false;
         self.makeSelection();
@@ -299,14 +303,14 @@ impl SelectionTool {
     
 
     pub fn keyPressed(&mut self, mut keyEvent: Option<Rc<RefCell<KeyEvent>>>) {
-        if match (&jcall!(keyEvent).getKeyCode(), &{ let java_field = jcall!(keyEvent).VK_CONTROL.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&jcall!(keyEvent).getKeyCode(), &({ let java_field = jcall!(keyEvent).VK_CONTROL.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             self.controlIdDown = true;
         }
     }
     
 
     pub fn keyReleased(&mut self, mut keyEvent: Option<Rc<RefCell<KeyEvent>>>) {
-        if match (&jcall!(keyEvent).getKeyCode(), &{ let java_field = jcall!(keyEvent).VK_CONTROL.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&jcall!(keyEvent).getKeyCode(), &({ let java_field = jcall!(keyEvent).VK_CONTROL.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             self.controlIdDown = false;
         }
     }

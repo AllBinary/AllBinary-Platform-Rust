@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.os
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -68,7 +68,7 @@ impl GenericOperatingSystem {
         this.scalable = false;
         let mut systemProperties: Option<Rc<RefCell<SystemProperties>>> = SystemProperties::getInstance();
         let mut stringValidationUtil: Option<Rc<RefCell<StringValidationUtil>>> = StringValidationUtil::getInstance();
-        let mut EMPTY_STRING: String = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        let mut EMPTY_STRING: String = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         if jcall!(stringValidationUtil).isEmpty(jcall!(systemProperties).getName()) {
             this.osName = EMPTY_STRING.clone();
         } else {
@@ -138,7 +138,7 @@ impl GenericOperatingSystem {
     
 
     pub fn toString(&mut self) -> String {
-        let mut NEW_LINE: String = { let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }.clone();
+        let mut NEW_LINE: String = ({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }).clone();
         let mut osBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(osBuffer).append(String::from("Operating System Info: \n"));
         jcall!(osBuffer).append(self.getName());

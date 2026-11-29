@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.io.file.filter
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -34,7 +34,9 @@ pub struct VisitorFileFilter {
     pub booleanVisitorInterface: Option<Rc<RefCell<dyn VisitorInterface>>>,
 }
 
-// impl FileFilter for VisitorFileFilter with the methods of the trait
+impl FileFilter for VisitorFileFilter {
+    fn accept(&mut self, mut file: Option<Rc<RefCell<File>>>) -> bool { Self::accept(self, file) }
+}
 
 impl VisitorFileFilter {
 

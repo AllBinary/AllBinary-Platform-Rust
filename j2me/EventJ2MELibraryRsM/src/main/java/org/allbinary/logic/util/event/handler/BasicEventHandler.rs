@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.util.event.handler
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -138,7 +138,7 @@ impl BasicEventHandler {
                 Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.eventStrings).FIRE_EVENT.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.eventStrings).FIRE_EVENT.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
                 }
             }
             index += 1;
@@ -159,21 +159,21 @@ impl BasicEventHandler {
 
     pub fn toString(&mut self) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.eventStrings).TOTAL_LISTENERS.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.eventStrings).TOTAL_LISTENERS.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(jcall!(self.eventListenerInterfaceList).size());
         let mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>> = None;
         let mut index: i32 = 0;
         while index < jcall!(self.eventListenerInterfaceList).size() {
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 eventListenerInterface = { let java_value = ({ let java_object = (jcall!(self.eventListenerInterfaceList).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn EventListenerInterface>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
-                jcall!(stringBuffer).append({ let java_field = jcall!(self.eventStrings).LISTENER_LABEL.clone(); java_field }.clone());
+                jcall!(stringBuffer).append(({ let java_field = jcall!(self.eventStrings).LISTENER_LABEL.clone(); java_field }).clone());
                 jcall!(stringBuffer).append(jcall!(eventListenerInterface).toString());
             })) {
                 Ok(_) => {}
                 Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).TOSTRING.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).TOSTRING.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
                 }
             }
             index += 1;

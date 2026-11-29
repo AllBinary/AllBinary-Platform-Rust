@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.layer.hud.basic.time
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -65,7 +65,7 @@ impl TimeHudWidget {
         };
         this.TIME_STRING = String::from("Time ");
         this.TIME_CHAR_ARRAY = vec!['T', 'i', 'm', 'e', ' '];
-        this.string = { let java_field = jcall!(PrimitiveLongSingleton::getInstance()).ZERO.clone(); java_field }.clone();
+        this.string = ({ let java_field = jcall!(PrimitiveLongSingleton::getInstance()).ZERO.clone(); java_field }).clone();
         this.totalDigits = 1;
         // super(...) is in the struct literal above
         this.timer = timer.clone();

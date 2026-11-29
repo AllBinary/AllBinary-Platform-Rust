@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -79,9 +79,9 @@ impl PathAnimation {
         };
         this.logUtil = LogUtil::getInstance();
         this.allBinaryGameLayerManagerP = AllBinaryGameLayerManager::getNullInstance();
-        this.startColor = { let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field }.clone();
-        this.middleColor = { let java_field = jcall!(BasicColorFactory::getInstance()).BLUE.clone(); java_field }.clone();
-        this.endColor = { let java_field = jcall!(BasicColorFactory::getInstance()).GREEN.clone(); java_field }.clone();
+        this.startColor = ({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field }).clone();
+        this.middleColor = ({ let java_field = jcall!(BasicColorFactory::getInstance()).BLUE.clone(); java_field }).clone();
+        this.endColor = ({ let java_field = jcall!(BasicColorFactory::getInstance()).GREEN.clone(); java_field }).clone();
         this.pathFindingLayer = pathFindingLayer.clone();
         this.linePathAnimation = linePathAnimation.clone();
         this
@@ -111,7 +111,7 @@ impl PathAnimation {
                 let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(geographicMapCellHistory).getTracked();
                 let mut size: i32 = jcall!(list).size();
                 if size > 0 {
-                    let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface") })();
+                    let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface");
                     let mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>> = jcall!(geographicMapCompositeInterface).getGeographicMapInterface()[(0) as usize].clone();
                     let mut tiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = jcall!(geographicMapInterface).getAllBinaryTiledLayer();
                     let mut geographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
@@ -142,7 +142,7 @@ impl PathAnimation {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (String::from("Cleared Target"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(CanvasStrings::getInstance()).PAINT.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = (String::from("Cleared Target"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(CanvasStrings::getInstance()).PAINT.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             }
         }
     }

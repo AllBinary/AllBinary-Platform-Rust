@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.motion.gesture.observer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -62,9 +62,9 @@ impl MotionGestureEvent {
             currentPoint: None,
             commonLabels: None,
         };
-        this.motionGesture = { let java_field = jcall!(TouchMotionGestureFactory::getInstance()).NO_MOTION.clone(); java_field }.clone();
-        this.previousPoint = { let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }.clone();
-        this.currentPoint = { let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }.clone();
+        this.motionGesture = ({ let java_field = jcall!(TouchMotionGestureFactory::getInstance()).NO_MOTION.clone(); java_field }).clone();
+        this.previousPoint = ({ let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }).clone();
+        this.currentPoint = ({ let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }).clone();
         this.commonLabels = CommonLabels::getInstance();
         // super(...) is in the struct literal above
         this.id = id.clone();
@@ -111,7 +111,7 @@ impl MotionGestureEvent {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
         jcall!(stringBuffer).append(jcall!(stringUtil).toString(crate::java_into_object(self.motionGesture.clone())));
-        jcall!(stringBuffer).append({ let java_field = jcall!(self.commonLabels).CURRENT.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonLabels).CURRENT.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(stringUtil).toString(crate::java_into_object(self.currentPoint.clone())));
         jcall!(stringBuffer).append(MotionGestureEvent_PREVIOUS.with(Clone::clone).clone());
         jcall!(stringBuffer).append(jcall!(stringUtil).toString(crate::java_into_object(self.previousPoint.clone())));

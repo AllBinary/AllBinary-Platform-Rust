@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module.generic.configuration.profile
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -39,7 +39,7 @@ pub struct GenericProfileDataWorkerType {
 }
 
 pub static mut GenericProfileDataWorkerType_hashMap: std::cell::LazyCell<Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>> = std::cell::LazyCell::new(|| jcall!(StdUtil::getInstance()).createHashMap());
-pub static mut GenericProfileDataWorkerType_SAVED_CAPTURE: std::cell::LazyCell<Option<Rc<RefCell<dyn GenericProfileDataWorkerTypeDyn>>>> = std::cell::LazyCell::new(|| unsafe { SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTURE.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn GenericProfileDataWorkerTypeDyn>>));
+pub static mut GenericProfileDataWorkerType_SAVED_CAPTURE: std::cell::LazyCell<Option<Rc<RefCell<dyn GenericProfileDataWorkerTypeDyn>>>> = std::cell::LazyCell::new(|| unsafe { crate::org::allbinary::input::automation::module::generic::configuration::profile::SavedCaptureGenericProfileDataWorkerType::SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTURE.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn GenericProfileDataWorkerTypeDyn>>));
 pub static mut GenericProfileDataWorkerType_SCREEN_CAPTURE: std::cell::LazyCell<Option<Rc<RefCell<dyn GenericProfileDataWorkerTypeDyn>>>> = std::cell::LazyCell::new(|| GenericProfileDataWorkerType::new(format!("{}{}", String::from("Screen "), jcall!(unsafe { crate::org::allbinary::input::media::image::InputImageType::InputImageType_CAPTURE.clone() }).getName())).map(|reference| reference as Rc<RefCell<dyn GenericProfileDataWorkerTypeDyn>>));
 pub static mut GenericProfileDataWorkerType_COMPARISON: std::cell::LazyCell<Option<Rc<RefCell<dyn GenericProfileDataWorkerTypeDyn>>>> = std::cell::LazyCell::new(|| GenericProfileDataWorkerType::new(jcall!(unsafe { crate::org::allbinary::input::media::image::InputImageType::InputImageType_COMPARISON.clone() }).getName()).map(|reference| reference as Rc<RefCell<dyn GenericProfileDataWorkerTypeDyn>>));
 pub static mut GenericProfileDataWorkerType_MOTION: std::cell::LazyCell<Option<Rc<RefCell<dyn GenericProfileDataWorkerTypeDyn>>>> = std::cell::LazyCell::new(|| GenericProfileDataWorkerType::new(jcall!(unsafe { crate::org::allbinary::input::media::image::InputImageType::InputImageType_MOTION.clone() }).getName()).map(|reference| reference as Rc<RefCell<dyn GenericProfileDataWorkerTypeDyn>>));
@@ -80,7 +80,7 @@ impl GenericProfileDataWorkerType {
 
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
-        let mut node: Option<Rc<RefCell<Node>>> = ModDomHelper::createTextNode(document.clone(), unsafe { GenericProfileDataWorkerData_NAME.clone() }.clone(), self.name.clone());
+        let mut node: Option<Rc<RefCell<Node>>> = ModDomHelper::createTextNode(document.clone(), unsafe { crate::org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerData::GenericProfileDataWorkerData_NAME.clone() }.clone(), self.name.clone());
         return node.clone();
     }
     

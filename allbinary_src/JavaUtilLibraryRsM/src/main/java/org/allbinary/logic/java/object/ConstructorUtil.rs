@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.java.anyType
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -69,9 +69,9 @@ impl ConstructorUtil {
             jcall!(stringBuffer).append(jcall!(constructor).getName());
             let mut classes: Vec<&'static str> = jcall!(constructor).getParameterTypes();
             for index in (0..(classes.len() as i32)) {
-                jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }.clone());
-                jcall!(stringBuffer).append(classes[(index) as usize].to_string());
-                jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).COLON.clone(); java_field }.clone());
+                jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone());
+                jcall!(stringBuffer).append({ let java_type: &str = &classes[(index) as usize]; let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } });
+                jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).COLON.clone(); java_field }).clone());
                 jcall!(stringBuffer).appendint(index.clone());
             }
             jcall!(stringBuffer).append(lineBreak.clone());

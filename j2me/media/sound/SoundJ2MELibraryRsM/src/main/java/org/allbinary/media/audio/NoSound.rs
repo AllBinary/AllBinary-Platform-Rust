@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.media.audio
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -43,10 +43,10 @@ impl NoSound {
 
     pub fn new_struct() -> Self {
         let mut this = Self {
-            base: Sound::new_struct({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()),
+            base: Sound::new_struct(({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()),
         };
         // super(...) is in the struct literal above
-        { let java_arguments = (NoPlayer_NO_PLAYER.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::media::Player::Player>>),); this.setPlayerP(java_arguments.0) };
+        { let java_arguments = (crate::org::allbinary::media::audio::NoPlayer::NoPlayer_NO_PLAYER.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::media::Player::Player>>),); this.setPlayerP(java_arguments.0) };
         this
     }
 

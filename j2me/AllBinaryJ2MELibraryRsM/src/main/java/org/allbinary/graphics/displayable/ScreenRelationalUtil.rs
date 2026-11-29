@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.displayable
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -55,8 +55,8 @@ impl ScreenRelationalUtil {
     pub fn getScaleWHA(&mut self, mut aWidth: i32, mut aHeight: i32, mut add: i32) -> f32 {
         let mut displayInfoSingleton: Option<Rc<RefCell<DisplayInfoSingleton>>> = DisplayInfoSingleton::getInstance();
         let mut last: Vec<i32> = jcall!(displayInfoSingleton).getLast();
-        let mut width: f32 = ((last[({ let java_field = jcall!(displayInfoSingleton).WIDTH.clone(); java_field }) as usize]) as f32);
-        let mut height: f32 = ((last[({ let java_field = jcall!(displayInfoSingleton).HEIGHT.clone(); java_field }) as usize]) as f32);
+        let mut width: f32 = ((last[(({ let java_field = jcall!(displayInfoSingleton).WIDTH.clone(); java_field })) as usize]) as f32);
+        let mut height: f32 = ((last[(({ let java_field = jcall!(displayInfoSingleton).HEIGHT.clone(); java_field })) as usize]) as f32);
         let mut largestSize: f32 = width.clone();
         if largestSize < height {
             largestSize = height.clone();

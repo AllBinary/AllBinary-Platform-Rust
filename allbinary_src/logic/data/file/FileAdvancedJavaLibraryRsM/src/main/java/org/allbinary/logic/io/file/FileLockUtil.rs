@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.io.file
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -106,7 +106,7 @@ impl FileLockUtil {
     // throws Exception
     pub fn getLock(&mut self, mut file: Option<Rc<RefCell<AbFile>>>) -> Option<Rc<RefCell<FileLock>>> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            return Some({ let java_arguments = (AbFileOutputStream::createFromAbFileAppend(file.clone(), true),); self.getLock(java_arguments.0) });
+            return Some({ let java_arguments = (AbFileOutputStream::createFromAbFileAppend(file.clone(), true),); self.getLock_AbFileOutputStream(java_arguments.0) });
         })) {
             Ok(java_return) => java_return,
             Err(e) => {

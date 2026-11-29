@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.canvas.transition.progress
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -98,7 +98,7 @@ impl ProgressCanvas {
 
     pub fn new_struct(mut title: String, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Self {
         let mut this = Self {
-            base: RunnableCanvas::new_struct(crate::javax::microedition::lcdui::NullCommandListener::NullCommandListener_NULL_COMMAND_LISTENER.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn CommandListener>>), { let java_field = jcall!(CanvasStrings::getInstance()).EMPTY_CHILD_NAME_LIST.clone(); java_field }.clone(), false),
+            base: RunnableCanvas::new_struct(crate::javax::microedition::lcdui::NullCommandListener::NullCommandListener_NULL_COMMAND_LISTENER.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn CommandListener>>), ({ let java_field = jcall!(CanvasStrings::getInstance()).EMPTY_CHILD_NAME_LIST.clone(); java_field }).clone(), false),
             hasPainted: false,
             backgroundBasicColor: None,
             GAUGE_PAINTABLE: None,
@@ -122,31 +122,22 @@ impl ProgressCanvas {
             ADD_EARLY_PORTION: String::new(),
         };
         this.maxValue = 100.0_f32;
-        this.TEXT = { let java_field = jcall!(this.commonStrings).LOADING.clone(); java_field }.clone();
+        this.TEXT = ({ let java_field = jcall!(this.commonStrings).LOADING.clone(); java_field }).clone();
         this.myFontProcessor = this.updateMyFontProcessor.clone();
         this.allbinaryMidlet = AllBinaryMidlet::getNullInstance();
         this.text = this.TEXT.clone();
         this.background = true;
         this.paintable = this.GAUGE_PAINTABLE.clone().map(|reference| reference as Rc<RefCell<dyn PaintableInterface>>);
         this.inProgress = false;
-        this.IN_GAME_PROCESSOR = Processor::new() /* Java anonymous class body: implement it as a named type
-        pathFindingThreadPool: PathFindingThreadPool::getInstance(),
-        
-
-        // throws Exception
-        pub fn process(&mut self) {
-            jcall!(this.pathFindingThreadPool).runAPriorityTask();
-        }
-*/.map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>);
         this.inGameProcessor = Processor::getInstance();
-        this.progressEndListener = ProgressEndListener_instance.with(Clone::clone).clone();
+        this.progressEndListener = crate::org::allbinary::graphics::canvas::transition::progress::ProgressEndListener::ProgressEndListener_instance.with(Clone::clone).clone();
         this.backgroundLabel = String::from("Background AI Game Loading...");
         this.START_BACKGROUND = String::from("startBackground");
         this.ADD_PORTION = String::from("addPortion");
         this.ADD_EARLY_PORTION = String::from("addEarlyPortion");
         // super(...) is in the struct literal above
         this.backgroundBasicColor = backgroundBasicColor.clone();
-        this.gauge = { let java_value = (ABCustomGaugeItem::new({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(), ((this.maxValue) as i32), 0, backgroundBasicColor.clone(), foregroundBasicColor.clone())).clone(); java_value };
+        this.gauge = { let java_value = (ABCustomGaugeItem::new(({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), ((this.maxValue) as i32), 0, backgroundBasicColor.clone(), foregroundBasicColor.clone())).clone(); java_value };
         this
     }
 
@@ -154,6 +145,7 @@ impl ProgressCanvas {
         let this = Some(Rc::new(RefCell::new(Self::new_struct(title.clone(), backgroundBasicColor.clone(), foregroundBasicColor.clone()))));
         jcall!(this).GAUGE_PAINTABLE = ProgressPaintable::new(this.clone().map(|reference| reference as Rc<RefCell<dyn ProgressCanvasDyn>>)).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>);
         jcall!(this).updateMyFontProcessor = UpdateMyFontProcessor::new(this.clone().map(|reference| reference as Rc<RefCell<dyn UpdateMyFontInterface>>)).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>);
+        jcall!(this).IN_GAME_PROCESSOR = ProgressCanvasAnonymous1::new(Option::as_ref(&this).expect("outer object").as_ptr(), this.clone().map(|reference| reference as Rc<RefCell<dyn ProgressCanvasDyn>>)).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>);
         this
     }
     
@@ -185,10 +177,10 @@ impl ProgressCanvas {
     
 
     pub fn start(&mut self) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).START_METHOD_NAME.clone(); java_field }.clone());
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).START_METHOD_NAME.clone(); java_field }).clone());
         self.setBackground(true);
         jcall!(self.gauge).setHeight(30);
-        jcall!(self.gauge).setLabel({ let java_field = jcall!(self.commonStrings).PLEASE_WAIT.clone(); java_field }.clone());
+        jcall!(self.gauge).setLabel(({ let java_field = jcall!(self.commonStrings).PLEASE_WAIT.clone(); java_field }).clone());
         { let java_arguments = (self.TEXT.clone(),); self.setText(java_arguments.0) };
         self.setValue(0);
         self.inGameProcessor = { let java_value = (Processor::getInstance()).clone(); java_value };
@@ -198,7 +190,7 @@ impl ProgressCanvas {
     
 
     pub fn startBackground(&mut self, mut background: bool) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.START_BACKGROUND.clone());
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.START_BACKGROUND.clone());
         self.setBackground(background.clone());
         self.myFontProcessor = self.updateMyFontProcessor.clone();
         jcall!(self.gauge).setLabel(self.backgroundLabel.clone());
@@ -210,7 +202,7 @@ impl ProgressCanvas {
     
 
     pub fn endActual(&mut self) {
-        { let java_receiver = self.allbinaryMidlet.clone(); let java_arguments = ({ let java_field = jcall!(GameCommandsFactory::getInstance()).SHOW_GAME_CANVAS.clone(); java_field }.clone(), crate::javax::microedition::lcdui::NullCanvas::NullCanvas_NULL_CANVAS.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>),); jcall!(java_receiver).as_AllBinaryMidlet_mut().commandAction(java_arguments.0, java_arguments.1); };
+        { let java_receiver = self.allbinaryMidlet.clone(); let java_arguments = (({ let java_field = jcall!(GameCommandsFactory::getInstance()).SHOW_GAME_CANVAS.clone(); java_field }).clone(), crate::javax::microedition::lcdui::NullCanvas::NullCanvas_NULL_CANVAS.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>),); jcall!(java_receiver).as_AllBinaryMidlet_mut().commandAction(java_arguments.0, java_arguments.1); };
         self.inProgress = false;
         self.inGame();
     }
@@ -223,7 +215,7 @@ impl ProgressCanvas {
     
 
     pub fn end(&mut self) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).END_METHOD_NAME.clone(); java_field }.clone());
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).END_METHOD_NAME.clone(); java_field }).clone());
         { let java_receiver = self.gauge.clone(); let java_arguments = (self.getMaxValue(),); jcall!(java_receiver).setValue(java_arguments.0); };
         self.endActual();
         self.paintable = { let java_value = (NullPaintable::getInstance()).clone(); java_value }.map(|reference| reference as Rc<RefCell<dyn PaintableInterface>>);
@@ -251,14 +243,14 @@ impl ProgressCanvas {
 
     pub fn addEarlyPortion(&mut self, mut value: i32, mut text: String, mut index: i32) {
         { let java_arguments = (jcall!(StringMaker::new()).append(text.clone()).append((jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(index.clone())).expect("NullPointerException").to_string()).toString(),); self.setText(java_arguments.0) };
-        { let java_receiver = self.gauge.clone(); let java_arguments = ({ let java_value = jcall!(self.gauge).getValue(); java_value } + self.getMaxValue() / ((value) as f32),); jcall!(java_receiver).setValue(java_arguments.0); };
+        { let java_receiver = self.gauge.clone(); let java_arguments = (({ let java_value = jcall!(self.gauge).getValue(); java_value }) + self.getMaxValue() / ((value) as f32),); jcall!(java_receiver).setValue(java_arguments.0); };
     }
     
 
     pub fn addPortion(&mut self, mut value: i32, mut text: String, mut index: i32) {
         { let java_arguments = (jcall!(StringMaker::new()).append(text.clone()).append((jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(index.clone())).expect("NullPointerException").to_string()).toString(),); self.setText(java_arguments.0) };
         PreLogUtil::put(self.text.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.ADD_PORTION.clone());
-        { let java_receiver = self.gauge.clone(); let java_arguments = ({ let java_value = jcall!(self.gauge).getValue(); java_value } + self.getMaxValue() / ((value) as f32),); jcall!(java_receiver).setValue(java_arguments.0); };
+        { let java_receiver = self.gauge.clone(); let java_arguments = (({ let java_value = jcall!(self.gauge).getValue(); java_value }) + self.getMaxValue() / ((value) as f32),); jcall!(java_receiver).setValue(java_arguments.0); };
     }
     
 
@@ -267,7 +259,7 @@ impl ProgressCanvas {
             PreLogUtil::put(text.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.ADD_PORTION.clone());
         }
         self.setText(text.clone());
-        { let java_receiver = self.gauge.clone(); let java_arguments = ({ let java_value = jcall!(self.gauge).getValue(); java_value } + self.getMaxValue() / ((value) as f32),); jcall!(java_receiver).setValue(java_arguments.0); };
+        { let java_receiver = self.gauge.clone(); let java_arguments = (({ let java_value = jcall!(self.gauge).getValue(); java_value }) + self.getMaxValue() / ((value) as f32),); jcall!(java_receiver).setValue(java_arguments.0); };
     }
     
 
@@ -369,7 +361,6 @@ impl crate::javax::microedition::lcdui::Displayable::DisplayableDyn for Progress
     fn getWidth(&mut self) -> i32 { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::getWidth(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self)) }
     fn getHeight(&mut self) -> i32 { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::getHeight(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self)) }
     fn setCommandListener(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::CommandListener::CommandListener>>>) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::setCommandListener(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1) }
-    fn setFullScreenMode(&mut self, p1: bool) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::setFullScreenMode(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1) }
     fn hideNotify(&mut self) { crate::javax::microedition::lcdui::Canvas::Canvas::hideNotify(crate::javax::microedition::lcdui::Canvas::CanvasDyn::as_Canvas_mut(self)) }
     fn keyPressed(&mut self, p1: i32) { crate::javax::microedition::lcdui::Canvas::Canvas::keyPressed(crate::javax::microedition::lcdui::Canvas::CanvasDyn::as_Canvas_mut(self), p1) }
     fn keyRepeated(&mut self, p1: i32) { crate::javax::microedition::lcdui::Canvas::Canvas::keyRepeated(crate::javax::microedition::lcdui::Canvas::CanvasDyn::as_Canvas_mut(self), p1) }
@@ -377,11 +368,14 @@ impl crate::javax::microedition::lcdui::Displayable::DisplayableDyn for Progress
     fn pointerPressed(&mut self, p1: i32, p2: i32) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::pointerPressed(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1, p2) }
     fn pointerReleased(&mut self, p1: i32, p2: i32) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::pointerReleased(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1, p2) }
     fn pointerDragged(&mut self, p1: i32, p2: i32) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::pointerDragged(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1, p2) }
+    fn paintThreed(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::paintThreed(self, graphics) }
     fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::paint(self, graphics) }
     fn repaint(&mut self) { crate::javax::microedition::lcdui::Canvas::Canvas::repaint(crate::javax::microedition::lcdui::Canvas::CanvasDyn::as_Canvas_mut(self)) }
-    fn repaintXYWH(&mut self, p1: i32, p2: i32, p3: i32, p4: i32) { crate::javax::microedition::lcdui::Canvas::Canvas::repaintXYWH(crate::javax::microedition::lcdui::Canvas::CanvasDyn::as_Canvas_mut(self), p1, p2, p3, p4) }
-    fn sizeChanged(&mut self, p1: i32, p2: i32) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::sizeChanged(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1, p2) }
+    fn repaint4(&mut self, p1: i32, p2: i32, p3: i32, p4: i32) { crate::javax::microedition::lcdui::Canvas::Canvas::repaint4(crate::javax::microedition::lcdui::Canvas::CanvasDyn::as_Canvas_mut(self), p1, p2, p3, p4) }
+    fn sizeChanged2(&mut self, p1: i32, p2: i32) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::sizeChanged2(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1, p2) }
     fn showNotify(&mut self) { crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvas::showNotify(crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn::as_RunnableCanvas_mut(self)) }
+    fn setFullScreenMode(&mut self, p1: bool) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::setFullScreenMode(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1) }
+    fn getTypeAsInt(&mut self) -> i32 { crate::javax::microedition::lcdui::Canvas::Canvas::getTypeAsInt(crate::javax::microedition::lcdui::Canvas::CanvasDyn::as_Canvas_mut(self)) }
 }
 impl crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn for ProgressCanvas {
     fn as_RunnableCanvas(&self) -> &crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvas { &self.base }
@@ -402,6 +396,52 @@ impl crate::org::allbinary::graphics::displayable::DisplayableInterface::Display
 impl crate::org::allbinary::graphics::displayable::command::MyCommandInterface::MyCommandInterface for ProgressCanvas {
     fn addCommand(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::addCommand(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1) }
     fn removeAllCommands(&mut self) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::removeAllCommands(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self)) }
+}
+
+
+pub struct ProgressCanvasAnonymous1 {
+    pub base: Processor,
+    pub pathFindingThreadPool: Option<Rc<RefCell<dyn crate::org::allbinary::thread::ThreadPool::ThreadPoolDyn>>>,
+    pub jouter: *mut ProgressCanvas,
+    pub jouter_rc: Option<Rc<RefCell<dyn ProgressCanvasDyn>>>,
+}
+
+
+impl ProgressCanvasAnonymous1 {
+
+    pub fn new_struct(jouter: *mut ProgressCanvas, jouter_rc: Option<Rc<RefCell<dyn ProgressCanvasDyn>>>) -> Self {
+        let mut this = Self {
+            base: Processor::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+            pathFindingThreadPool: None,
+        };
+        this.pathFindingThreadPool = PathFindingThreadPool::getInstance();
+        this
+    }
+
+    pub fn new(jouter: *mut ProgressCanvas, jouter_rc: Option<Rc<RefCell<dyn ProgressCanvasDyn>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        // throws Exception
+        pub fn process(&mut self) {
+            jcall!(self.pathFindingThreadPool).runAPriorityTask();
+        }
+}
+impl std::ops::Deref for ProgressCanvasAnonymous1 {
+    type Target = Processor;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for ProgressCanvasAnonymous1 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+impl crate::org::allbinary::canvas::Processor::ProcessorDyn for ProgressCanvasAnonymous1 {
+    fn as_Processor(&self) -> &crate::org::allbinary::canvas::Processor::Processor { &self.base }
+    fn as_Processor_mut(&mut self) -> &mut crate::org::allbinary::canvas::Processor::Processor { &mut self.base }
+    fn process(&mut self) { Self::process(self) }
 }
 
 

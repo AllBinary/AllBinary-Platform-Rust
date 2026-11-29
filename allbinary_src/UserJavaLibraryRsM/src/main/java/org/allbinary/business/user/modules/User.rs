@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.modules
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -45,6 +45,8 @@ use crate::org::allbinary::logic::string::StringValidationUtil::StringValidation
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::org::w3c::dom::Document::Document;
 use crate::org::w3c::dom::Node::Node;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 
 // Borrows the object of a Java reference
@@ -181,7 +183,7 @@ impl User {
         };
         this.logUtil = LogUtil::getInstance();
         this.userConfigurationInterface = { let java_value = (UserConfigurationInterfaceFactory::getInstance()).clone(); java_value };
-        this.password = { let java_value = (Password::new({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone())).clone(); java_value };
+        this.password = { let java_value = (Password::new(({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone())).clone(); java_value };
         this
     }
 
@@ -219,7 +221,7 @@ impl User {
         };
         this.logUtil = LogUtil::getInstance();
         { let java_arguments = (jcall!(RequestParams::new1(request.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::communication::http::request::RequestParams::RequestParamsDyn>>)).toHashMap(),); this.getFormData(java_arguments.0) };
-        this.userConfigurationInterface = { let java_value = (UserConfigurationInterfaceFactory::getInstance1(this.getRole())).clone(); java_value };
+        this.userConfigurationInterface = { let java_value = (UserConfigurationInterfaceFactory::getInstance1_UserRole(this.getRole())).clone(); java_value };
         this
     }
 
@@ -257,7 +259,7 @@ impl User {
         };
         this.logUtil = LogUtil::getInstance();
         this.getFormData(userHashMap.clone());
-        this.userConfigurationInterface = { let java_value = (UserConfigurationInterfaceFactory::getInstance1(this.getRole())).clone(); java_value };
+        this.userConfigurationInterface = { let java_value = (UserConfigurationInterfaceFactory::getInstance1_UserRole(this.getRole())).clone(); java_value };
         this
     }
 
@@ -276,7 +278,7 @@ impl User {
             self.userName = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(userHashMap).get(crate::java_into_object(crate::org::allbinary::logic::communication::http::request::session::WeblisketSessionData::WeblisketSessionData_REMOVABLEUSERNAME.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
             passwordString = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(userHashMap).get(crate::java_into_object(crate::org::allbinary::logic::communication::http::request::session::WeblisketSessionData::WeblisketSessionData_REMOVABLEPASSWORD.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
         }
-        let mut encryption: String = jcall!(stringUtil).getNonNull({ let java_object = (jcall!(userHashMap).get(crate::java_into_object({ let java_field = jcall!(EntryData::getInstance()).ENCRYPTION.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() });
+        let mut encryption: String = jcall!(stringUtil).getNonNull({ let java_object = (jcall!(userHashMap).get(crate::java_into_object(({ let java_field = jcall!(EntryData::getInstance()).ENCRYPTION.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() });
         let mut secret: String = jcall!(stringUtil).getNonNull({ let java_object = (jcall!(userHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::UserData::UserData_SECRET.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() });
         self.password = Password::new(passwordString.clone());
         self.prefixName = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(userHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::UserData::UserData_PREFIXNAME.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
@@ -296,12 +298,12 @@ impl User {
         self.fax = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(userHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::UserData::UserData_FAX.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
         self.role = { let java_value = (UserRoleB::getRole({ let java_object = (jcall!(userHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::role::UserRoleData::UserRoleData_NAME.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
         self.permissions = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(userHashMap).get(crate::java_into_object(crate::org::allbinary::business::user::UserData::UserData_PERMISSIONS.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
-        if !jcall!(stringValidationUtil).isEmpty(self.permissions.clone()) && (self.permissions.cmp(&{ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }.clone()) as i32) == 0 {
-            self.permissions = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(userHashMap).get(crate::java_into_object({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
+        if !jcall!(stringValidationUtil).isEmpty(self.permissions.clone()) && (self.permissions.cmp(&({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }).clone()) as i32) == 0 {
+            self.permissions = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(userHashMap).get(crate::java_into_object(({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
         } else if false {
             self.permissions = String::from("No Permissions");
         }
-        self.enable = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(userHashMap).get(crate::java_into_object({ let java_field = jcall!(EntryData::getInstance()).ENABLE.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
+        self.enable = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(userHashMap).get(crate::java_into_object(({ let java_field = jcall!(EntryData::getInstance()).ENABLE.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
     }
     
 
@@ -330,9 +332,9 @@ impl User {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VALIDATIONERROR.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VALIDATIONERROR.clone(); java_field }).clone())) {
                 let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-                jcall!(self.logUtil).put(String::from("Failed to validate form"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).IS_VALID.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+                jcall!(self.logUtil).put(String::from("Failed to validate form"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).IS_VALID.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
             return false;
             None
@@ -362,7 +364,7 @@ impl User {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLTAGSERROR.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLTAGSERROR.clone(); java_field }).clone())) {
                 jcall!(self.logUtil).put(String::from("Failed to generate validation error info"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("validationInfo()"), crate::java_into_object(e.clone()));
             }
             return String::from("Error Validating Form");
@@ -656,10 +658,10 @@ impl User {
         jcall!(values).put(crate::java_into_object(crate::org::allbinary::business::user::UserData::UserData_CONFIGURATION.with(Clone::clone).clone()), crate::java_into_object(jcall!(userConfigurationDomDocumentMapping).toDomDocumentString()));
         jcall!(values).put(crate::java_into_object(crate::org::allbinary::business::user::UserData::UserData_PERMISSIONS.with(Clone::clone).clone()), crate::java_into_object(self.permissions.clone()));
         jcall!(values).putAll(jcall!(self.password).toHashMap(self.secret.clone()));
-        jcall!(values).put(crate::java_into_object({ let java_field = jcall!(EntryData::getInstance()).ENABLE.clone(); java_field }.clone()), crate::java_into_object(self.enable.clone()));
+        jcall!(values).put(crate::java_into_object(({ let java_field = jcall!(EntryData::getInstance()).ENABLE.clone(); java_field }).clone()), crate::java_into_object(self.enable.clone()));
         let mut calendar: Option<Rc<RefCell<Calendar>>> = Calendar::getInstance();
         let mut time: String = (Some((jcall!(calendar).getTimeInMillis()) as i64)).expect("NullPointerException").to_string().clone();
-        jcall!(values).put(crate::java_into_object({ let java_field = jcall!(EntryData::getInstance()).LASTMODIFIED.clone(); java_field }.clone()), crate::java_into_object(time.clone()));
+        jcall!(values).put(crate::java_into_object(({ let java_field = jcall!(EntryData::getInstance()).LASTMODIFIED.clone(); java_field }).clone()), crate::java_into_object(time.clone()));
         return values.clone();
     }
     

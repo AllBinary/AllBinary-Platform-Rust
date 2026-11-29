@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.displayable.canvas
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -52,15 +52,15 @@ impl CanvasUtil {
     pub fn getKeyName(mut key: i32) -> String {
         let mut commonPhoneStrings: Option<Rc<RefCell<CommonPhoneStrings>>> = CommonPhoneStrings::getInstance();
         if key == crate::javax::microedition::lcdui::Canvas::Canvas_UP.with(Clone::clone) {
-            return { let java_field = jcall!(commonPhoneStrings).UP.clone(); java_field }.clone();
+            return ({ let java_field = jcall!(commonPhoneStrings).UP.clone(); java_field }).clone();
         } else if key == crate::javax::microedition::lcdui::Canvas::Canvas_DOWN.with(Clone::clone) {
-            return { let java_field = jcall!(commonPhoneStrings).DOWN.clone(); java_field }.clone();
+            return ({ let java_field = jcall!(commonPhoneStrings).DOWN.clone(); java_field }).clone();
         } else if key == crate::javax::microedition::lcdui::Canvas::Canvas_RIGHT.with(Clone::clone) {
-            return { let java_field = jcall!(commonPhoneStrings).RIGHT.clone(); java_field }.clone();
+            return ({ let java_field = jcall!(commonPhoneStrings).RIGHT.clone(); java_field }).clone();
         } else if key == crate::javax::microedition::lcdui::Canvas::Canvas_LEFT.with(Clone::clone) {
-            return { let java_field = jcall!(commonPhoneStrings).LEFT.clone(); java_field }.clone();
+            return ({ let java_field = jcall!(commonPhoneStrings).LEFT.clone(); java_field }).clone();
         } else if key == crate::javax::microedition::lcdui::Canvas::Canvas_FIRE.with(Clone::clone) {
-            return { let java_field = jcall!(commonPhoneStrings).FIRE.clone(); java_field }.clone();
+            return ({ let java_field = jcall!(commonPhoneStrings).FIRE.clone(); java_field }).clone();
         }
         return String::from("UNKNOWN KEY");
     }

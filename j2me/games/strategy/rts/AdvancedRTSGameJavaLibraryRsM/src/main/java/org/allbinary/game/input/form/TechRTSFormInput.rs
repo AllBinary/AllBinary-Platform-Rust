@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.input.form
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -75,7 +75,7 @@ impl TechRTSFormInput {
         let this = Some(Rc::new(RefCell::new(Self::new_struct(groupInterface.clone()))));
         jcall!(this).EVENT = AllBinaryEventObject::new((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone())).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>);
             let mut basicColorFactory: Option<Rc<RefCell<BasicColorFactory>>> = BasicColorFactory::getInstance();
-            jcall!(this).noMoneyGameNotificationEvent = { let java_value = (GameNotificationEvent::new((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()), { let java_field = jcall!(RTSGameStrings::getInstance()).NO_MONEY.clone(); java_field }.clone(), jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(2), { let java_field = jcall!(basicColorFactory).WHITE.clone(); java_field }.clone(), { let java_field = jcall!(BooleanFactory::getInstance()).FALSE.clone(); java_field }.clone())).clone(); java_value };
+            jcall!(this).noMoneyGameNotificationEvent = { let java_value = (GameNotificationEvent::new((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()), ({ let java_field = jcall!(RTSGameStrings::getInstance()).NO_MONEY.clone(); java_field }).clone(), jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(2), ({ let java_field = jcall!(basicColorFactory).WHITE.clone(); java_field }).clone(), ({ let java_field = jcall!(BooleanFactory::getInstance()).FALSE.clone(); java_field }).clone())).clone(); java_value };
         this
     }
     
@@ -83,7 +83,7 @@ impl TechRTSFormInput {
     // throws Exception
     pub fn setAllBinaryGameLayerManager(&mut self, mut allBinaryGameLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>>) {
         { let java_arguments = (allBinaryGameLayerManager.clone(),); self.base.setAllBinaryGameLayerManager(java_arguments.0) };
-        let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface") })();
+        let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface");
         let mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>> = jcall!(geographicMapCompositeInterface).getGeographicMapInterface()[(0) as usize].clone();
         { let java_receiver = self.noMoneyGameNotificationEvent.clone(); let java_arguments = (jcall!(geographicMapInterface).getForegroundBasicColor(),); jcall!(java_receiver).setBasicColorP(java_arguments.0); };
     }
@@ -96,12 +96,12 @@ impl TechRTSFormInput {
         let mut stringMaker: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         let mut technologyRTSInterfaceImageItem: Option<Rc<RefCell<TechnologyRTSInterfaceImageItem>>> = (item).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<TechnologyRTSInterfaceImageItem>() }, "ClassCastException: not a TechnologyRTSInterfaceImageItem"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<TechnologyRTSInterfaceImageItem>) } });
         let mut rtsInterface: Option<Rc<RefCell<dyn RTSInterface>>> = jcall!(technologyRTSInterfaceImageItem).getRtsInterface();
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).append(String::from("isUpgradeable: ")).appendboolean(jcall!(rtsInterface).isUpgradeable()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).PROCESS.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).append(String::from("isUpgradeable: ")).appendboolean(jcall!(rtsInterface).isUpgradeable()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).PROCESS.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         if jcall!(rtsInterface).isUpgradeable() {
             let mut cost: i32 = jcall!(rtsInterface).getUpgradeCost();
             let mut capital: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::capital::Capital::CapitalDyn>>> = jcall!(rtsPlayerLayerInterface).getCapital();
             jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).appendint(cost.clone()).append(String::from("<=")).appendint(jcall!(capital).getTotalMoney()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).PROCESS.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).appendint(cost.clone()).append(String::from("<=")).appendint(jcall!(capital).getTotalMoney()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).PROCESS.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             if cost <= jcall!(capital).getTotalMoney() {
                 jcall!(rtsPlayerLayerInterface).add(BuildingSound::getInstance());
                 jcall!(capital).removeMoney(cost.clone());

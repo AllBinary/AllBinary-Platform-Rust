@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.opengles.shader
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -44,7 +44,7 @@ pub struct CompositeShaderUpdater {
     pub attributeArray: Vec<String>,
 }
 
-pub static CompositeShaderUpdater_instanceC: crate::JavaStatic<Option<Rc<RefCell<dyn CompositeShaderUpdaterDyn>>>> = crate::JavaStatic::new(|| CompositeShaderUpdater::new(jcall!(StringUtil::getInstance()).getArrayInstance(), jcall!(StringUtil::getInstance()).getArrayInstance(), jcall!(StringUtil::getInstance()).getArrayInstance(), { let java_field = jcall!(NullUtil::getInstance()).NULL_INT_ARRAY.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn CompositeShaderUpdaterDyn>>));
+pub static CompositeShaderUpdater_instanceC: crate::JavaStatic<Option<Rc<RefCell<dyn CompositeShaderUpdaterDyn>>>> = crate::JavaStatic::new(|| CompositeShaderUpdater::new(jcall!(StringUtil::getInstance()).getArrayInstance(), jcall!(StringUtil::getInstance()).getArrayInstance(), jcall!(StringUtil::getInstance()).getArrayInstance(), ({ let java_field = jcall!(NullUtil::getInstance()).NULL_INT_ARRAY.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn CompositeShaderUpdaterDyn>>));
 
 impl CompositeShaderUpdater {
     

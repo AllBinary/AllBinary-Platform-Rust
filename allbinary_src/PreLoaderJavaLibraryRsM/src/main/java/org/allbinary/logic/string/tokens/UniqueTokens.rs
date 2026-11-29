@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.string.tokens
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -53,12 +53,12 @@ impl UniqueTokens {
         this.specialCharacters = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         jcall!(this.specialCharacters).add(crate::java_into_object(String::from("!")));
         jcall!(this.specialCharacters).add(crate::java_into_object(String::from("@")));
-        { let java_receiver = this.specialCharacters.clone(); let java_arguments = (crate::java_into_object({ let java_field = jcall!(CommonPhoneStrings::getInstance()).POUND.clone(); java_field }.clone()),); jcall!(java_receiver).add(java_arguments.0); };
+        { let java_receiver = this.specialCharacters.clone(); let java_arguments = (crate::java_into_object(({ let java_field = jcall!(CommonPhoneStrings::getInstance()).POUND.clone(); java_field }).clone()),); jcall!(java_receiver).add(java_arguments.0); };
         jcall!(this.specialCharacters).add(crate::java_into_object(String::from("$")));
         jcall!(this.specialCharacters).add(crate::java_into_object(String::from("%")));
         jcall!(this.specialCharacters).add(crate::java_into_object(String::from("^")));
-        { let java_receiver = this.specialCharacters.clone(); let java_arguments = (crate::java_into_object({ let java_field = jcall!(CommonSeps::getInstance()).AMPERSAND.clone(); java_field }.clone()),); jcall!(java_receiver).add(java_arguments.0); };
-        { let java_receiver = this.specialCharacters.clone(); let java_arguments = (crate::java_into_object({ let java_field = jcall!(CommonPhoneStrings::getInstance()).STAR.clone(); java_field }.clone()),); jcall!(java_receiver).add(java_arguments.0); };
+        { let java_receiver = this.specialCharacters.clone(); let java_arguments = (crate::java_into_object(({ let java_field = jcall!(CommonSeps::getInstance()).AMPERSAND.clone(); java_field }).clone()),); jcall!(java_receiver).add(java_arguments.0); };
+        { let java_receiver = this.specialCharacters.clone(); let java_arguments = (crate::java_into_object(({ let java_field = jcall!(CommonPhoneStrings::getInstance()).STAR.clone(); java_field }).clone()),); jcall!(java_receiver).add(java_arguments.0); };
         jcall!(this.specialCharacters).add(crate::java_into_object(String::from("(")));
         jcall!(this.specialCharacters).add(crate::java_into_object(String::from(")")));
         jcall!(this.specialCharacters).add(crate::java_into_object(String::from("-")));
@@ -67,7 +67,7 @@ impl UniqueTokens {
         jcall!(this.specialCharacters).add(crate::java_into_object(String::from("=")));
         jcall!(this.specialCharacters).add(crate::java_into_object(String::from("\\")));
         jcall!(this.specialCharacters).add(crate::java_into_object(String::from("|")));
-        { let java_receiver = this.specialCharacters.clone(); let java_arguments = (crate::java_into_object({ let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }.clone()),); jcall!(java_receiver).add(java_arguments.0); };
+        { let java_receiver = this.specialCharacters.clone(); let java_arguments = (crate::java_into_object(({ let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }).clone()),); jcall!(java_receiver).add(java_arguments.0); };
         jcall!(this.specialCharacters).add(crate::java_into_object(String::from(",")));
         jcall!(this.specialCharacters).add(crate::java_into_object(String::from("<")));
         jcall!(this.specialCharacters).add(crate::java_into_object(String::from(">")));
@@ -91,22 +91,22 @@ impl UniqueTokens {
             let mut commonSeps: Option<Rc<RefCell<CommonSeps>>> = CommonSeps::getInstance();
             while index < jcall!(stringVector).size() {
                 let mut keywords: String = { let java_object = (jcall!(stringVector).get(index.clone())).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
-                let mut tokenizer: Option<Rc<RefCell<Tokenizer>>> = Tokenizer::new({ let java_field = jcall!(commonSeps).COMMA.clone(); java_field }.clone());
+                let mut tokenizer: Option<Rc<RefCell<Tokenizer>>> = Tokenizer::new(({ let java_field = jcall!(commonSeps).COMMA.clone(); java_field }).clone());
                 let mut keywordVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(tokenizer).getTokensFromString(keywords.clone(), BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayListD::BasicArrayListDDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>));
                 for forIndex in (0..{ let java_bound = jcall!(keywordVector).size(); java_bound }) {
                     let mut cleanString: String = { let java_object = (jcall!(keywordVector).get(forIndex.clone())).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
                     cleanString = { let java_value = (cleanString.trim().to_string()).clone(); java_value };
                     if cleanString.find('-').map(|index| index as i32).unwrap_or(-1) != -1 {
-                        cleanString = { let java_value = (jcall!(Replace::new2(String::from("-"), { let java_field = jcall!(commonSeps).SPACE.clone(); java_field }.clone())).all(cleanString.clone())).clone(); java_value };
+                        cleanString = { let java_value = (jcall!(Replace::new2(String::from("-"), ({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone())).all(cleanString.clone())).clone(); java_value };
                     }
-                    jcall!(hashSet).add(cleanString.clone());
+                    jcall!(hashSet).add(crate::java_into_object(cleanString.clone()));
                     if cleanString.find(' ').map(|index| index as i32).unwrap_or(-1) != -1 {
-                        let mut spaceTokenizer: Option<Rc<RefCell<Tokenizer>>> = Tokenizer::new({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }.clone());
+                        let mut spaceTokenizer: Option<Rc<RefCell<Tokenizer>>> = Tokenizer::new(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone());
                         let mut subKeywordVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(spaceTokenizer).getTokensFromString(cleanString.clone(), BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayListD::BasicArrayListDDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>));
                         for spaceIndex in (0..{ let java_bound = jcall!(subKeywordVector).size(); java_bound }) {
                             let mut subCleanString: String = { let java_object = (jcall!(subKeywordVector).get(spaceIndex.clone())).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
                             if !self.isSpecialCharacter(subCleanString.clone()) && !self.numberOnly(subCleanString.clone()) {
-                                jcall!(hashSet).add(subCleanString.clone());
+                                jcall!(hashSet).add(crate::java_into_object(subCleanString.clone()));
                             }
                         }
                     }

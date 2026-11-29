@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.security.licensing
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -27,6 +27,7 @@ use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::allbinary::logic::system::security::licensing::client::XmlRpcAbeLicenseRetrievalClient::XmlRpcAbeLicenseRetrievalClient;
 use crate::org::allbinary::globals::PATH_GLOBALS::PATH_GLOBALS;
 use crate::org::allbinary::util::BasicArrayList::BasicArrayList;
+use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::java::lang::Exception::*;
 use super::BasicArrayListD::BasicArrayListD;
 use super::AbeClientInformationInterface::AbeClientInformationInterface;
@@ -59,21 +60,16 @@ impl LicenseClientAndServerTest {
         };
         this.logUtil = LogUtil::getInstance();
         this.vector = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
-        jcall!(LicenseInitInfoUtil::getInstance()).setFilePath(format!("{}{}", PrintLicenseInitInfo_PATH.with(Clone::clone), { let java_field = jcall!(PATH_GLOBALS::getInstance()).INIT_PATH.clone(); java_field }));
+        jcall!(LicenseInitInfoUtil::getInstance()).setFilePath(format!("{}{}", crate::org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PrintLicenseInitInfo_PATH.with(Clone::clone), ({ let java_field = jcall!(PATH_GLOBALS::getInstance()).INIT_PATH.clone(); java_field })));
         for index in (1..(options.len() as i32)) {
             jcall!(this.vector).add(crate::java_into_object(options[(index) as usize].clone()));
         }
         if (options.len() as i32) < 2 {
-            let mut file: Option<Rc<RefCell<File>>> = File::new1(format!("{}{}", PrintLicenseInitInfo_PATH.with(Clone::clone), String::from("testlicenseservers.txt")));
+            let mut file: Option<Rc<RefCell<File>>> = File::new1(format!("{}{}", crate::org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PrintLicenseInitInfo_PATH.with(Clone::clone), String::from("testlicenseservers.txt")));
             let mut reader: Option<Rc<RefCell<FileReader>>> = FileReader::new(file.clone());
             let mut lineNumberReader: Option<Rc<RefCell<LineNumberReader>>> = LineNumberReader::new(reader.clone());
-            while true {
-                let mut line: String = jcall!(lineNumberReader).readLine();
-                if true {
-                    jcall!(this.vector).add(crate::java_into_object(line.clone()));
-                } else {
-                    break;
-                }
+            while jcall!(lineNumberReader).ready() {
+                { let java_receiver = this.vector.clone(); let java_arguments = (crate::java_into_object(jcall!(lineNumberReader).readLine()),); jcall!(java_receiver).add(java_arguments.0); };
             }
         }
         this
@@ -143,7 +139,7 @@ impl LicenseClientAndServerTest {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from("main()")), String::from("main()"), crate::java_into_object(e.clone()));
+            jcall!(logUtil).put(({ let java_field = jcall!(CommonStrings::getInstance()).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from("main()")), String::from("main()"), crate::java_into_object(e.clone()));
             }
         }
     }

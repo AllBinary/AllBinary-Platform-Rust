@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.animation.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -108,9 +108,9 @@ impl BaseImageAnimationFactory {
 
     pub fn setInitialScale(&mut self, mut scaleProperties: Option<Rc<RefCell<ScaleProperties>>>) {
         self.scaleProperties = scaleProperties.clone();
-        if { let java_field = jcall!(self.scaleProperties).shouldScale.clone(); java_field } {
-            jcall!(self.scaleProperties).scaleWidth = ((((({ let java_field = jcall!(self.animationFactoryInitializationVisitor).width.clone(); java_field }) as f32) * { let java_field = jcall!(self.scaleProperties).scaleX.clone(); java_field })) as i32);
-            jcall!(self.scaleProperties).scaleHeight = ((((({ let java_field = jcall!(self.animationFactoryInitializationVisitor).height.clone(); java_field }) as f32) * { let java_field = jcall!(self.scaleProperties).scaleY.clone(); java_field })) as i32);
+        if ({ let java_field = jcall!(self.scaleProperties).shouldScale.clone(); java_field }) {
+            jcall!(self.scaleProperties).scaleWidth = (((((({ let java_field = jcall!(self.animationFactoryInitializationVisitor).width.clone(); java_field })) as f32) * ({ let java_field = jcall!(self.scaleProperties).scaleX.clone(); java_field }))) as i32);
+            jcall!(self.scaleProperties).scaleHeight = (((((({ let java_field = jcall!(self.animationFactoryInitializationVisitor).height.clone(); java_field })) as f32) * ({ let java_field = jcall!(self.scaleProperties).scaleY.clone(); java_field }))) as i32);
         } else {
         }
     }
@@ -131,9 +131,9 @@ impl BaseImageAnimationFactory {
         let mut commonLabels: Option<Rc<RefCell<CommonLabels>>> = CommonLabels::getInstance();
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(String::from(std::any::type_name::<Self>()));
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonLabels).HEIGHT_LABEL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonLabels).HEIGHT_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(jcall!(self.image).getHeight());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(self.animationFactoryInitializationVisitor).toString());
         return jcall!(stringBuffer).toString();
     }

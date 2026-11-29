@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.osgi.service
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -77,15 +77,15 @@ impl InputAutomationServiceConsumer {
 
     // throws Exception
     pub fn process(&mut self) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }.clone());
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
         let mut vector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_receiver = self.osgiServiceUtil.clone(); let java_arguments = (self.getBundleContext(), self.getServiceReferences(),); let java_result = jcall!(java_receiver).getServicesObjectVector(java_arguments.0, java_arguments.1); java_result };
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", format!("{}{}", String::from("Processing "), jcall!(vector).size()), String::from(" Services")), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", format!("{}{}", String::from("Processing "), jcall!(vector).size()), String::from(" Services")), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         let mut size: i32 = jcall!(vector).size();
         let mut osgiServiceInterface: Option<Rc<RefCell<dyn OSGIServiceInterface>>> = None;
         for index in (0..size) {
             osgiServiceInterface = { let java_value = ({ let java_object = (jcall!(vector).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn OSGIServiceInterface>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
             if !jcall!(self.getOsgiServiceVisitorInterface()).visit(osgiServiceInterface.clone()) {
-                panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", String::from("Unable to process service: "), osgiServiceInterface))));
+                panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", String::from("Unable to process service: "), { match (osgiServiceInterface).clone() { Some(java_reference) => format!("{:p}", Rc::as_ptr(&java_reference)), None => String::from("null") } }))));
             }
         }
     }
@@ -93,7 +93,7 @@ impl InputAutomationServiceConsumer {
 
     // throws Exception
     pub fn getServiceReferences(&mut self) -> Vec<Option<Rc<RefCell<dyn ServiceReference>>>> {
-        return jcall!(self.getBundleContext()).getServiceReferences(self.getRegistryName(), None);
+        return jcall!(self.getBundleContext()).getServiceReferences(self.getRegistryName(), String::new().clone());
     }
     
 

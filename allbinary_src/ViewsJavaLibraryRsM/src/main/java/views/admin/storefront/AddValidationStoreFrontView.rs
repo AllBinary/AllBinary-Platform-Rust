@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package views.admin.storefront
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -33,6 +33,9 @@ use crate::org::allbinary::logic::visual::transform::info::TransformInfoInterfac
 use crate::org::w3c::dom::Document::Document;
 use crate::org::w3c::dom::Node::Node;
 use crate::views::business::context::HttpContextView::HttpContextView;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
+use crate::views::ValidationOnlyTempUtil::ValidationOnlyTempUtil;
 use crate::java::lang::Exception::*;
 
 // Borrows the object of a Java reference
@@ -50,7 +53,7 @@ pub struct AddValidationStoreFrontView {
 
 // impl ValidationComponentInterface for AddValidationStoreFrontView with the methods of the trait
 impl crate::org::allbinary::logic::visual::transform::info::CompositeTransformInfoInterface::CompositeTransformInfoInterface for AddValidationStoreFrontView {
-    fn getTransformInfoInterface(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::info::TransformInfoInterface::TransformInfoInterface>>> { crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite::TransformInfoHttpComposite::getTransformInfoInterface(crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite::TransformInfoHttpCompositeDyn::as_TransformInfoHttpComposite_mut(self)) }
+    fn getTransformInfoInterface(&mut self) -> Option<Rc<RefCell<dyn TransformInfoInterface>>> { Self::getTransformInfoInterface(self) }
 }
 
 impl AddValidationStoreFrontView {
@@ -64,7 +67,7 @@ impl AddValidationStoreFrontView {
         };
         this.logUtil = LogUtil::getInstance();
         // super(...) is in the struct literal above
-        this.newStoreFrontInterface = { let java_value = ((StoreFront::new1((jcall!(this.getPageContext()).getRequest()).clone() /* as HttpServletRequest */)).clone() /* as StoreFrontInterface */).clone(); java_value };
+        this.newStoreFrontInterface = { let java_value = ((StoreFront::new1((jcall!(this.getPageContext()).getRequest()).clone() /* as HttpServletRequest */)).clone().map(|reference| reference as Rc<RefCell<dyn StoreFrontInterface>>)).clone(); java_value };
         if false {
             { let java_receiver = this.newStoreFrontInterface.clone(); let java_arguments = ({ let java_argument = jcall!(this.getWeblisketSession()).getStoreName(); java_argument },); let java_result = jcall!(java_receiver).setName(java_arguments.0); java_result };
         }
@@ -85,7 +88,7 @@ impl AddValidationStoreFrontView {
             if StoreFrontFactory::getInstance(jcall!(self.newStoreFrontInterface).getName()).is_some() {
                 valid = { let java_value = (false).clone(); java_value }.clone();
             }
-            if jcall!(AbFile::createAbFileFromAbPath(AbPath::new(self.getStoreViewsPath(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>))).isFile() {
+            if jcall!(AbFile::createAbFileFromAbPath(AbPath::new(self.getStoreViewsPath(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>))).isFile() {
                 valid = { let java_value = (false).clone(); java_value }.clone();
             }
             return Some(valid.clone());
@@ -94,8 +97,8 @@ impl AddValidationStoreFrontView {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEWERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put(String::from("Failed to validate form"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEWERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(String::from("Failed to validate form"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
             return false;
             None
@@ -108,7 +111,7 @@ impl AddValidationStoreFrontView {
     pub fn getStoreViewsPath(&mut self) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(URLGLOBALS::getMainPath());
-        jcall!(stringBuffer).append({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).XSLPATH.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).XSLPATH.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(self.newStoreFrontInterface).getName());
         return jcall!(stringBuffer).toString();
     }
@@ -123,7 +126,7 @@ impl AddValidationStoreFrontView {
             if StoreFrontFactory::getInstance(jcall!(self.newStoreFrontInterface).getName()).is_some() {
                 jcall!(stringBuffer).append(String::from("Store name already used<br/>"));
             }
-            if jcall!(AbFile::createAbFileFromAbPath(AbPath::new(self.getStoreViewsPath(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>))).isFile() {
+            if jcall!(AbFile::createAbFileFromAbPath(AbPath::new(self.getStoreViewsPath(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>))).isFile() {
                 jcall!(stringBuffer).append(String::from("Store name clashes with template name<br/>"));
             }
             return Some(jcall!(stringBuffer).toString());
@@ -132,7 +135,7 @@ impl AddValidationStoreFrontView {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEWERROR.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEWERROR.clone(); java_field }).clone())) {
                 jcall!(self.logUtil).put(String::from("Failed to generate validation error info"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("validationInfo()"), crate::java_into_object(e.clone()));
             }
             return String::from("Error Validating Form");
@@ -154,7 +157,13 @@ impl AddValidationStoreFrontView {
 
     // throws Exception
     pub fn view(&mut self) -> String {
-        return jcall!(jcall!({ let java_field = jcall!(self.base.views).ValidationOnlyTempUtil.clone(); java_field }).getInstance()).view(None /* Java this: a &mut self method has no Rc of itself */);
+        return jcall!(ValidationOnlyTempUtil::getInstance()).view(None /* Java this: a &mut self method has no Rc of itself */);
+    }
+    
+
+    // throws Exception
+    pub fn getTransformInfoInterface(&mut self) -> Option<Rc<RefCell<dyn TransformInfoInterface>>> {
+        return self.base.getTransformInfoInterface();
     }
 }
 impl std::ops::Deref for AddValidationStoreFrontView {
@@ -168,6 +177,7 @@ impl std::ops::DerefMut for AddValidationStoreFrontView {
 impl crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite::TransformInfoHttpCompositeDyn for AddValidationStoreFrontView {
     fn as_TransformInfoHttpComposite(&self) -> &crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite::TransformInfoHttpComposite { &self.base.base.base }
     fn as_TransformInfoHttpComposite_mut(&mut self) -> &mut crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite::TransformInfoHttpComposite { &mut self.base.base.base }
+    fn getTransformInfoInterface(&mut self) -> Option<Rc<RefCell<dyn TransformInfoInterface>>> { Self::getTransformInfoInterface(self) }
 }
 impl crate::views::business::context::HttpContextView::HttpContextViewDyn for AddValidationStoreFrontView {
     fn as_HttpContextView(&self) -> &crate::views::business::context::HttpContextView::HttpContextView { &self.base }

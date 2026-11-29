@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.java.vm.stats
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -60,23 +60,23 @@ impl JvmStatisticsMapping {
 
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        jcall!(hashMap).put(crate::java_into_object(JvmStatisticsData_FREE_MEMORY_BYTES.with(Clone::clone).clone()), crate::java_into_object(self.getFreeMemoryBytesString()));
-        jcall!(hashMap).put(crate::java_into_object(JvmStatisticsData_FREE_MEMORY_KILOBYTES.with(Clone::clone).clone()), crate::java_into_object(self.getFreeMemoryKilobytesString()));
-        jcall!(hashMap).put(crate::java_into_object(JvmStatisticsData_FREE_MEMORY_MEGABYTES.with(Clone::clone).clone()), crate::java_into_object(self.getFreeMemoryMegabytesString()));
-        jcall!(hashMap).put(crate::java_into_object(JvmStatisticsData_MAX_MEMORY_BYTES.with(Clone::clone).clone()), crate::java_into_object(self.getMaxMemoryBytesString()));
-        jcall!(hashMap).put(crate::java_into_object(JvmStatisticsData_MAX_MEMORY_KILOBYTES.with(Clone::clone).clone()), crate::java_into_object(self.getMaxMemoryKilobytesString()));
-        jcall!(hashMap).put(crate::java_into_object(JvmStatisticsData_MAX_MEMORY_MEGABYTES.with(Clone::clone).clone()), crate::java_into_object(self.getMaxMemoryMegabytesString()));
-        jcall!(hashMap).put(crate::java_into_object(JvmStatisticsData_NUMBER_OF_THREADS.with(Clone::clone).clone()), crate::java_into_object(self.getNumberOfThreadsString()));
-        jcall!(hashMap).put(crate::java_into_object(JvmStatisticsData_TOTAL_MEMORY_BYTES.with(Clone::clone).clone()), crate::java_into_object(self.getTotalMemoryBytesString()));
-        jcall!(hashMap).put(crate::java_into_object(JvmStatisticsData_TOTAL_MEMORY_KILOBYTES.with(Clone::clone).clone()), crate::java_into_object(self.getTotalMemoryKilobytesString()));
-        jcall!(hashMap).put(crate::java_into_object(JvmStatisticsData_TOTAL_MEMORY_MEGABYTES.with(Clone::clone).clone()), crate::java_into_object(self.getTotalMemoryMegabytesString()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JvmStatisticsData_FREE_MEMORY_BYTES.with(Clone::clone).clone()), crate::java_into_object(self.getFreeMemoryBytesString()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JvmStatisticsData_FREE_MEMORY_KILOBYTES.with(Clone::clone).clone()), crate::java_into_object(self.getFreeMemoryKilobytesString()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JvmStatisticsData_FREE_MEMORY_MEGABYTES.with(Clone::clone).clone()), crate::java_into_object(self.getFreeMemoryMegabytesString()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JvmStatisticsData_MAX_MEMORY_BYTES.with(Clone::clone).clone()), crate::java_into_object(self.getMaxMemoryBytesString()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JvmStatisticsData_MAX_MEMORY_KILOBYTES.with(Clone::clone).clone()), crate::java_into_object(self.getMaxMemoryKilobytesString()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JvmStatisticsData_MAX_MEMORY_MEGABYTES.with(Clone::clone).clone()), crate::java_into_object(self.getMaxMemoryMegabytesString()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JvmStatisticsData_NUMBER_OF_THREADS.with(Clone::clone).clone()), crate::java_into_object(self.getNumberOfThreadsString()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JvmStatisticsData_TOTAL_MEMORY_BYTES.with(Clone::clone).clone()), crate::java_into_object(self.getTotalMemoryBytesString()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JvmStatisticsData_TOTAL_MEMORY_KILOBYTES.with(Clone::clone).clone()), crate::java_into_object(self.getTotalMemoryKilobytesString()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JvmStatisticsData_TOTAL_MEMORY_MEGABYTES.with(Clone::clone).clone()), crate::java_into_object(self.getTotalMemoryMegabytesString()));
         return hashMap.clone();
     }
     
 
     // throws Exception
     pub fn getKey(&mut self) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
-        return crate::java_into_object(JvmStatisticsData_NAME.with(Clone::clone).clone());
+        return crate::java_into_object(crate::org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JvmStatisticsData_NAME.with(Clone::clone).clone());
     }
     
 

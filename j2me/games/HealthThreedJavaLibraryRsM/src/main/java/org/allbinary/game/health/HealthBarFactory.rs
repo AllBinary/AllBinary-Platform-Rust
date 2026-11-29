@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.health
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -58,7 +58,7 @@ impl HealthBarFactory {
     pub fn getInstance(&mut self, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut healthInterface: Option<Rc<RefCell<Health>>>, mut location: i32, mut direction: i32) -> Option<Rc<RefCell<HealthBar>>> {
         if jcall!(OpenGLFeatureUtil::getInstance()).isAnyThreed() {
             let mut featuredAnimationInterfaceFactoryInterfaceFactory: Option<Rc<RefCell<FeaturedAnimationInterfaceFactoryInterfaceFactory>>> = FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance();
-            let mut healthBarAnimationInterfaceFactory: Option<Rc<RefCell<HealthBarAnimationInterfaceFactory>>> = (jcall!(featuredAnimationInterfaceFactoryInterfaceFactory).get(Health_NAME.with(Clone::clone).clone())).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<HealthBarAnimationInterfaceFactory>() }, "ClassCastException: not a HealthBarAnimationInterfaceFactory"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<HealthBarAnimationInterfaceFactory>) } });
+            let mut healthBarAnimationInterfaceFactory: Option<Rc<RefCell<HealthBarAnimationInterfaceFactory>>> = (jcall!(featuredAnimationInterfaceFactoryInterfaceFactory).get(crate::org::allbinary::game::health::Health::Health_NAME.with(Clone::clone).clone())).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<HealthBarAnimationInterfaceFactory>() }, "ClassCastException: not a HealthBarAnimationInterfaceFactory"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<HealthBarAnimationInterfaceFactory>) } });
             return HealthBar::new(layerInterface.clone(), healthInterface.clone(), jcall!(healthBarAnimationInterfaceFactory).getInstanceByLocation(layerInterface.clone(), location.clone()), direction.clone());
         } else {
             return HealthBar::new(layerInterface.clone(), healthInterface.clone(), HealthBarTwodAnimation::new(layerInterface.clone(), location.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::health::HealthBarAnimation::HealthBarAnimationDyn>>), direction.clone());

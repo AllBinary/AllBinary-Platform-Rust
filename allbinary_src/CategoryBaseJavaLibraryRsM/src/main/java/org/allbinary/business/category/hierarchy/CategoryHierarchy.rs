@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.category.hierarchy
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -93,7 +93,7 @@ impl CategoryHierarchy {
             parentCategoryInterface: None,
             level: 0,
         };
-        let mut levelString: String = jcall!(StringUtil::getInstance()).getNonNull({ let java_object = (jcall!(categoryPropertiesHashMap).get(crate::java_into_object({ let java_field = jcall!(CategoryData::getInstance()).LEVEL.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() });
+        let mut levelString: String = jcall!(StringUtil::getInstance()).getNonNull({ let java_object = (jcall!(categoryPropertiesHashMap).get(crate::java_into_object(({ let java_field = jcall!(CategoryData::getInstance()).LEVEL.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() });
         this.level = { let java_value = (((Some((levelString.clone()).trim().parse::<i32>().expect("NumberFormatException"))).unwrap() as i32)).clone(); java_value };
         this.setRoot(rootCategoryInterface.clone());
         this.setParent(parentCategoryInterface.clone());

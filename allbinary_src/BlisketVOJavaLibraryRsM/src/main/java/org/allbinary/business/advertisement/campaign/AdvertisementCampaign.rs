@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.advertisement.campaign
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -68,7 +68,7 @@ impl AdvertisementCampaign {
     
 
     pub fn getName(&mut self) -> String {
-        return { let java_object = ({ let java_receiver = self.hashMap.clone(); let java_arguments = (crate::java_into_object({ let java_field = jcall!(AdvertisementCampaignData::AdvertisementCampaignData::getInstance()).NAME.clone(); java_field }.clone()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        return { let java_object = ({ let java_receiver = self.hashMap.clone(); let java_arguments = (crate::java_into_object(({ let java_field = jcall!(AdvertisementCampaignData::AdvertisementCampaignData::getInstance()).NAME.clone(); java_field }).clone()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
     }
     
 
@@ -78,7 +78,7 @@ impl AdvertisementCampaign {
     
 
     pub fn setName(&mut self, mut name: String) {
-        { let java_receiver = self.hashMap.clone(); let java_arguments = (crate::java_into_object({ let java_field = jcall!(AdvertisementCampaignData::AdvertisementCampaignData::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object(name.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
+        { let java_receiver = self.hashMap.clone(); let java_arguments = (crate::java_into_object(({ let java_field = jcall!(AdvertisementCampaignData::AdvertisementCampaignData::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(name.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
     }
     
 

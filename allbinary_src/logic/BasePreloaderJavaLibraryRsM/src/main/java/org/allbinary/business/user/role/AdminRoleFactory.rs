@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.role
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -82,41 +82,41 @@ impl AdminRoleFactory {
         this.shippingManagementRoles = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         this.webManagementRoles = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         let mut basicUserRoleFactory: Option<Rc<RefCell<BasicUserRoleFactory>>> = BasicUserRoleFactory::getInstance();
-        jcall!(this.adminRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).ADMINISTRATOR.clone(); java_field }.clone()));
-        jcall!(this.storeAdminRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).ADMINISTRATOR.clone(); java_field }.clone()));
-        jcall!(this.storeAdminRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).STOREMANAGER.clone(); java_field }.clone()));
-        jcall!(this.storeManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).ADMINISTRATOR.clone(); java_field }.clone()));
-        jcall!(this.storeManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).STOREMANAGER.clone(); java_field }.clone()));
-        jcall!(this.storeManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).CUSTOMERMANAGER.clone(); java_field }.clone()));
-        jcall!(this.storeManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).ADJUSTER.clone(); java_field }.clone()));
-        jcall!(this.storeManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).PRODUCTMANAGER.clone(); java_field }.clone()));
-        jcall!(this.storeManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).REVIEWER.clone(); java_field }.clone()));
-        jcall!(this.storeManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).SHIPPING.clone(); java_field }.clone()));
-        jcall!(this.productManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).ADMINISTRATOR.clone(); java_field }.clone()));
-        jcall!(this.productManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).STOREMANAGER.clone(); java_field }.clone()));
-        jcall!(this.productManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).PRODUCTMANAGER.clone(); java_field }.clone()));
-        jcall!(this.reviewManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).ADMINISTRATOR.clone(); java_field }.clone()));
-        jcall!(this.reviewManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).STOREMANAGER.clone(); java_field }.clone()));
-        jcall!(this.reviewManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).REVIEWER.clone(); java_field }.clone()));
-        jcall!(this.customerManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).ADMINISTRATOR.clone(); java_field }.clone()));
-        jcall!(this.customerManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).STOREMANAGER.clone(); java_field }.clone()));
-        jcall!(this.customerManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).CUSTOMERMANAGER.clone(); java_field }.clone()));
-        jcall!(this.workflowManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).ADMINISTRATOR.clone(); java_field }.clone()));
-        jcall!(this.workflowManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).STOREMANAGER.clone(); java_field }.clone()));
-        jcall!(this.workflowManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).WORKFLOWEDITOR.clone(); java_field }.clone()));
-        jcall!(this.orderManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).ADMINISTRATOR.clone(); java_field }.clone()));
-        jcall!(this.orderManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).STOREMANAGER.clone(); java_field }.clone()));
-        jcall!(this.adjusterManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).ADMINISTRATOR.clone(); java_field }.clone()));
-        jcall!(this.adjusterManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).STOREMANAGER.clone(); java_field }.clone()));
-        jcall!(this.adjusterManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).ADJUSTER.clone(); java_field }.clone()));
-        jcall!(this.shippingManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).ADMINISTRATOR.clone(); java_field }.clone()));
-        jcall!(this.shippingManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).STOREMANAGER.clone(); java_field }.clone()));
-        jcall!(this.shippingManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).SHIPPING.clone(); java_field }.clone()));
-        jcall!(this.webManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).ADMINISTRATOR.clone(); java_field }.clone()));
-        jcall!(this.webManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).STOREMANAGER.clone(); java_field }.clone()));
-        jcall!(this.webManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).WEBMANAGER.clone(); java_field }.clone()));
-        jcall!(this.webManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).WORKFLOWEDITOR.clone(); java_field }.clone()));
-        jcall!(this.webManagementRoles).add(crate::java_into_object({ let java_field = jcall!(basicUserRoleFactory).VIEWEDITOR.clone(); java_field }.clone()));
+        jcall!(this.adminRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).ADMINISTRATOR.clone(); java_field }).clone()));
+        jcall!(this.storeAdminRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).ADMINISTRATOR.clone(); java_field }).clone()));
+        jcall!(this.storeAdminRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).STOREMANAGER.clone(); java_field }).clone()));
+        jcall!(this.storeManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).ADMINISTRATOR.clone(); java_field }).clone()));
+        jcall!(this.storeManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).STOREMANAGER.clone(); java_field }).clone()));
+        jcall!(this.storeManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).CUSTOMERMANAGER.clone(); java_field }).clone()));
+        jcall!(this.storeManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).ADJUSTER.clone(); java_field }).clone()));
+        jcall!(this.storeManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).PRODUCTMANAGER.clone(); java_field }).clone()));
+        jcall!(this.storeManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).REVIEWER.clone(); java_field }).clone()));
+        jcall!(this.storeManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).SHIPPING.clone(); java_field }).clone()));
+        jcall!(this.productManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).ADMINISTRATOR.clone(); java_field }).clone()));
+        jcall!(this.productManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).STOREMANAGER.clone(); java_field }).clone()));
+        jcall!(this.productManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).PRODUCTMANAGER.clone(); java_field }).clone()));
+        jcall!(this.reviewManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).ADMINISTRATOR.clone(); java_field }).clone()));
+        jcall!(this.reviewManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).STOREMANAGER.clone(); java_field }).clone()));
+        jcall!(this.reviewManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).REVIEWER.clone(); java_field }).clone()));
+        jcall!(this.customerManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).ADMINISTRATOR.clone(); java_field }).clone()));
+        jcall!(this.customerManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).STOREMANAGER.clone(); java_field }).clone()));
+        jcall!(this.customerManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).CUSTOMERMANAGER.clone(); java_field }).clone()));
+        jcall!(this.workflowManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).ADMINISTRATOR.clone(); java_field }).clone()));
+        jcall!(this.workflowManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).STOREMANAGER.clone(); java_field }).clone()));
+        jcall!(this.workflowManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).WORKFLOWEDITOR.clone(); java_field }).clone()));
+        jcall!(this.orderManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).ADMINISTRATOR.clone(); java_field }).clone()));
+        jcall!(this.orderManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).STOREMANAGER.clone(); java_field }).clone()));
+        jcall!(this.adjusterManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).ADMINISTRATOR.clone(); java_field }).clone()));
+        jcall!(this.adjusterManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).STOREMANAGER.clone(); java_field }).clone()));
+        jcall!(this.adjusterManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).ADJUSTER.clone(); java_field }).clone()));
+        jcall!(this.shippingManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).ADMINISTRATOR.clone(); java_field }).clone()));
+        jcall!(this.shippingManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).STOREMANAGER.clone(); java_field }).clone()));
+        jcall!(this.shippingManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).SHIPPING.clone(); java_field }).clone()));
+        jcall!(this.webManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).ADMINISTRATOR.clone(); java_field }).clone()));
+        jcall!(this.webManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).STOREMANAGER.clone(); java_field }).clone()));
+        jcall!(this.webManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).WEBMANAGER.clone(); java_field }).clone()));
+        jcall!(this.webManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).WORKFLOWEDITOR.clone(); java_field }).clone()));
+        jcall!(this.webManagementRoles).add(crate::java_into_object(({ let java_field = jcall!(basicUserRoleFactory).VIEWEDITOR.clone(); java_field }).clone()));
         this
     }
 

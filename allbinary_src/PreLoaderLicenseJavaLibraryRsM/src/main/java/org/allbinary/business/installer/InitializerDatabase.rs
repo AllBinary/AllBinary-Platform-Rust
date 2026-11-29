@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.installer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -29,6 +29,8 @@ use crate::org::allbinary::logic::string::StringUtil::StringUtil;
 use crate::org::allbinary::logic::string::StringValidationUtil::StringValidationUtil;
 use crate::org::allbinary::logic::system::security::licensing::AbeClientInformationInterface::AbeClientInformationInterface;
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::DynamicInitDb::DynamicInitDb;
 use super::InitializerData::InitializerData;
@@ -77,7 +79,7 @@ impl InitializerDatabase {
         this.logUtil = LogUtil::getInstance();
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        let mut keys: Option<Rc<RefCell<dyn Set>>> = jcall!(map).keySet();
+        let mut keys: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(map).keySet();
         let mut keyArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(keys).toArray();
         let mut size: i32 = (keyArray.len() as i32).clone();
         for index in (0..size) {
@@ -124,14 +126,14 @@ impl InitializerDatabase {
     pub fn getFormData(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut initializerData: Option<Rc<RefCell<InitializerData>>> = InitializerData::getInstance();
-            { let java_arguments = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(initializerData).DBUSER.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); self.setAdminDbUserName(java_arguments.0) };
-            { let java_arguments = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(initializerData).DBPASSWORD.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); self.setAdminDbPassword(java_arguments.0) };
-            { let java_arguments = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(initializerData).ADMINJDBCDRIVER.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); self.setAdminJdbcDriver(java_arguments.0) };
-            { let java_arguments = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(initializerData).ADMINSCHEMA.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); self.setAdminSchema(java_arguments.0) };
-            { let java_arguments = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(initializerData).ADMINSERVER.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); self.setAdminServer(java_arguments.0) };
-            { let java_arguments = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(initializerData).ADMINPORT.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); self.setAdminPort(java_arguments.0) };
+            { let java_arguments = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(initializerData).DBUSER.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); self.setAdminDbUserName(java_arguments.0) };
+            { let java_arguments = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(initializerData).DBPASSWORD.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); self.setAdminDbPassword(java_arguments.0) };
+            { let java_arguments = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(initializerData).ADMINJDBCDRIVER.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); self.setAdminJdbcDriver(java_arguments.0) };
+            { let java_arguments = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(initializerData).ADMINSCHEMA.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); self.setAdminSchema(java_arguments.0) };
+            { let java_arguments = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(initializerData).ADMINSERVER.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); self.setAdminServer(java_arguments.0) };
+            { let java_arguments = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(initializerData).ADMINPORT.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() },); self.setAdminPort(java_arguments.0) };
             let mut dbConnectionInfo: Option<Rc<RefCell<dyn crate::org::allbinary::business::init::db::DbConnectionInfo::DbConnectionInfoDyn>>> = DbConnectionInfo::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::business::init::db::DbConnectionInfo::DbConnectionInfoDyn>>);
-            let mut adminDbName: String = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+            let mut adminDbName: String = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
             jcall!(dbConnectionInfo).as_DbConnectionInfo_mut().setJdbcDriver(self.getAdminJdbcDriver());
             jcall!(dbConnectionInfo).as_DbConnectionInfo_mut().setName(adminDbName.clone());
             jcall!(dbConnectionInfo).as_DbConnectionInfo_mut().setUserName(self.getAdminDbUserName());
@@ -139,7 +141,7 @@ impl InitializerDatabase {
             jcall!(dbConnectionInfo).as_DbConnectionInfo_mut().setSchema(self.getAdminSchema());
             jcall!(dbConnectionInfo).as_DbConnectionInfo_mut().setServer(self.getAdminServer());
             jcall!(dbConnectionInfo).as_DbConnectionInfo_mut().setPort(self.getAdminPort());
-            self.initDb = DynamicInitDb::new2(abeClientInformation.clone(), (|| -> Option<Rc<RefCell<dyn DatabaseConnectionInfoInterface>>> { panic!("ClassCastException: a Rust dyn DbConnectionInfo cannot be cast to DatabaseConnectionInfoInterface") })());
+            self.initDb = DynamicInitDb::new2(abeClientInformation.clone(), (|| -> _ { panic!("ClassCastException: a Rust dyn DbConnectionInfo cannot be cast to DatabaseConnectionInfoInterface") })());
         })) {
             Ok(_) => {}
             Err(e) => {
@@ -153,16 +155,16 @@ impl InitializerDatabase {
 
     pub fn isJdbcDriverValid(&mut self, mut jdbcDriverClassPathString: String) -> bool {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(Class::Class::forName(jdbcDriverClassPathString.clone())).newInstance();
+            jcall!(&*Box::leak((jdbcDriverClassPathString).clone().into_boxed_str())).newInstance();
             return Some(true);
         })) {
             Ok(java_return) => java_return,
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).PRELOADERERROR.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRELOADERERROR.clone(); java_field }).clone())) {
                 let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-                jcall!(self.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).IS_VALID.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+                jcall!(self.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).IS_VALID.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
             return false;
             None

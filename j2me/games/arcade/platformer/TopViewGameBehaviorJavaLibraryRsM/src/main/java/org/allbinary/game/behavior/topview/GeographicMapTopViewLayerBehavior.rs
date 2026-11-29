@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.behavior.topview
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -105,7 +105,7 @@ impl GeographicMapTopViewLayerBehavior {
         let mut basicTopViewGeographicMapCellTypeFactory: Option<Rc<RefCell<BasicTopViewGeographicMapCellTypeFactory>>> = None;
         for index in (0..size) {
             basicTopViewGeographicMapCellTypeFactory = { let java_value = ((jcall!(geographicMapInterfaceArray[(index) as usize]).getGeographicMapCellTypeFactory()).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<BasicTopViewGeographicMapCellTypeFactory>() }, "ClassCastException: not a BasicTopViewGeographicMapCellTypeFactory"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<BasicTopViewGeographicMapCellTypeFactory>) } })).clone(); java_value };
-            if jcall!({ let java_field = jcall!(basicTopViewGeographicMapCellTypeFactory).BLOCK_CELL_TYPE.clone(); java_field }).isType(geographicMapCellTypeArray[(index) as usize].clone()) {
+            if jcall!(({ let java_field = jcall!(basicTopViewGeographicMapCellTypeFactory).BLOCK_CELL_TYPE.clone(); java_field })).isType(geographicMapCellTypeArray[(index) as usize].clone()) {
                 return true;
             }
         }
@@ -118,7 +118,7 @@ impl GeographicMapTopViewLayerBehavior {
         let mut basicTopViewGeographicMapCellTypeFactory: Option<Rc<RefCell<BasicTopViewGeographicMapCellTypeFactory>>> = None;
         for index in (0..size) {
             basicTopViewGeographicMapCellTypeFactory = { let java_value = ((jcall!(geographicMapInterfaceArray[(index) as usize]).getGeographicMapCellTypeFactory()).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<BasicTopViewGeographicMapCellTypeFactory>() }, "ClassCastException: not a BasicTopViewGeographicMapCellTypeFactory"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<BasicTopViewGeographicMapCellTypeFactory>) } })).clone(); java_value };
-            if jcall!({ let java_field = jcall!(basicTopViewGeographicMapCellTypeFactory).OFF_MAP_CELL_TYPE.clone(); java_field }).isType(geographicMapCellTypeArray[(index) as usize].clone()) {
+            if jcall!(({ let java_field = jcall!(basicTopViewGeographicMapCellTypeFactory).OFF_MAP_CELL_TYPE.clone(); java_field })).isType(geographicMapCellTypeArray[(index) as usize].clone()) {
                 return true;
             }
         }

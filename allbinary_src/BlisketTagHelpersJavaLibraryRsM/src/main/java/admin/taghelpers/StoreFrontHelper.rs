@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package admin.taghelpers
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -53,16 +53,16 @@ impl StoreFrontHelper {
             currentLocation: String::new(),
             currentHomeLocation: String::new(),
         };
-        let mut storeName: String = { let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        let mut storeName: String = { let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
         if true {
             this.storeFrontInterface = { let java_value = (StoreFrontFactory::getInstance(storeName.clone())).clone(); java_value }.map(|reference| reference as Rc<RefCell<dyn StoreFrontInterface>>);
-            this.currentLocation = { let java_value = (jcall!(Replace::new2({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone(), String::from("%20"))).all(jcall!(this.storeFrontInterface).getCurrentHostName() + jcall!(this.storeFrontInterface).getCurrentHostNamePath())).clone(); java_value };
-            this.currentHomeLocation = { let java_value = (jcall!(Replace::new2({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone(), String::from("%20"))).all(jcall!(this.storeFrontInterface).getCurrentHomeHostName() + jcall!(this.storeFrontInterface).getCurrentHomeHostNamePath())).clone(); java_value };
+            this.currentLocation = { let java_value = (jcall!(Replace::new2(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone(), String::from("%20"))).all(jcall!(this.storeFrontInterface).getCurrentHostName() + jcall!(this.storeFrontInterface).getCurrentHostNamePath())).clone(); java_value };
+            this.currentHomeLocation = { let java_value = (jcall!(Replace::new2(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone(), String::from("%20"))).all(jcall!(this.storeFrontInterface).getCurrentHomeHostName() + jcall!(this.storeFrontInterface).getCurrentHomeHostNamePath())).clone(); java_value };
         } else {
             let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
             this.storeFrontInterface = StoreFront::new().map(|reference| reference as Rc<RefCell<dyn StoreFrontInterface>>);
-            this.currentLocation = { let java_value = ({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone(); java_value }.clone();
-            this.currentHomeLocation = { let java_value = ({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone(); java_value }.clone();
+            this.currentLocation = { let java_value = (({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field })).clone(); java_value }.clone();
+            this.currentHomeLocation = { let java_value = (({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field })).clone(); java_value }.clone();
         }
         this
     }

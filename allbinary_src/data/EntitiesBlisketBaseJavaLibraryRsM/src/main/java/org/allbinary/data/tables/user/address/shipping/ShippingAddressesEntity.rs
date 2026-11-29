@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.data.tables.user.address.shipping
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -33,7 +33,7 @@ pub struct ShippingAddressesEntity {
 
 impl crate::org::allbinary::data::tables::BasicDataTableInterface::BasicDataTableInterface for ShippingAddressesEntity {
     fn createTable(&mut self) -> String { crate::org::allbinary::data::tables::user::address::StreetAddressesEntity::StreetAddressesEntity::createTable(crate::org::allbinary::data::tables::user::address::StreetAddressesEntity::StreetAddressesEntityDyn::as_StreetAddressesEntity_mut(self)) }
-    fn dropTable(&mut self) -> String { crate::org::allbinary::logic::communication::sql::AbSqlTable::AbSqlTable::dropTable(crate::org::allbinary::logic::communication::sql::AbSqlTable::AbSqlTableDyn::as_AbSqlTable_mut(self)) }
+    fn dropTable(&mut self) -> String { crate::org::allbinary::data::tables::user::address::StreetAddressesEntity::StreetAddressesEntity::dropTable(crate::org::allbinary::data::tables::user::address::StreetAddressesEntity::StreetAddressesEntityDyn::as_StreetAddressesEntity_mut(self)) }
 }
 
 impl ShippingAddressesEntity {
@@ -85,6 +85,7 @@ impl crate::org::allbinary::logic::communication::sql::AbSqlRow::AbSqlRowDyn for
 impl crate::org::allbinary::logic::communication::sql::AbSqlTable::AbSqlTableDyn for ShippingAddressesEntity {
     fn as_AbSqlTable(&self) -> &crate::org::allbinary::logic::communication::sql::AbSqlTable::AbSqlTable { &self.base.base.base.base.base }
     fn as_AbSqlTable_mut(&mut self) -> &mut crate::org::allbinary::logic::communication::sql::AbSqlTable::AbSqlTable { &mut self.base.base.base.base.base }
+    fn dropTable(&mut self) -> String { crate::org::allbinary::data::tables::user::address::StreetAddressesEntity::StreetAddressesEntity::dropTable(crate::org::allbinary::data::tables::user::address::StreetAddressesEntity::StreetAddressesEntityDyn::as_StreetAddressesEntity_mut(self)) }
 }
 
 

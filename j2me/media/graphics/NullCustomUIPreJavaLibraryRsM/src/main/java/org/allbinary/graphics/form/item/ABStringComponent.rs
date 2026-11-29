@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.form.item
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -18,7 +18,7 @@ macro_rules! jcall {
 pub struct ABStringComponent {
 }
 
-pub static ABStringComponent_NULL_STRING_COMPONENT: crate::JavaStatic<Option<Rc<RefCell<ABStringComponent>>>> = crate::JavaStatic::new(|| ABStringComponent::new({ let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }.clone(), { let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }.clone()));
+pub static ABStringComponent_NULL_STRING_COMPONENT: crate::JavaStatic<Option<Rc<RefCell<ABStringComponent>>>> = crate::JavaStatic::new(|| ABStringComponent::new(({ let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }).clone(), ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone()));
 
 impl ABStringComponent {
 
@@ -28,7 +28,7 @@ impl ABStringComponent {
     
 
     pub fn getBackgroundBasicColor(&mut self) -> Option<Rc<RefCell<BasicColor>>> {
-        return { let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone();
     }
     
 
@@ -44,7 +44,7 @@ impl ABStringComponent {
     
 
     pub fn getForegroundBasicColor(&mut self) -> Option<Rc<RefCell<BasicColor>>> {
-        return { let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone();
     }
     
 

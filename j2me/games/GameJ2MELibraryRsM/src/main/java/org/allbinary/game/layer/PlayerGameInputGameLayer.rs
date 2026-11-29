@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -42,7 +42,16 @@ pub struct PlayerGameInputGameLayer {
     pub playerGameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>>>,
 }
 
-// impl PlayerGameInputCompositeInterface for PlayerGameInputGameLayer with the methods of the trait
+impl PlayerGameInputCompositeInterface for PlayerGameInputGameLayer {
+    fn getPlayerGameInput(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>>> { Self::getPlayerGameInput(self) }
+}
+impl crate::org::allbinary::layer::NamedInterface::NamedInterface for PlayerGameInputGameLayer {
+    fn getName(&mut self) -> String { crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::getName(crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::as_AllBinaryLayer_mut(self)) }
+}
+impl crate::org::allbinary::game::input::GameInputInterface::GameInputInterface for PlayerGameInputGameLayer {
+    fn processInput(&mut self, mut myManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) { Self::processInput(self, myManager) }
+    fn initInputProcessors(&mut self) { Self::initInputProcessors(self) }
+}
 impl crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface for PlayerGameInputGameLayer {
     fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::paint(self, graphics) }
     fn paintThreed(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::paintThreed(crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::as_AllBinaryLayer_mut(self), p1) }
@@ -67,9 +76,6 @@ impl crate::org::allbinary::layer::LayerInterface::LayerInterface for PlayerGame
     fn implmentsArtificialIntelligenceCompositeInterface(&mut self) -> bool { crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::implmentsArtificialIntelligenceCompositeInterface(crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::as_AllBinaryLayer_mut(self)) }
     fn getType(&mut self) -> i32 { crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::getType(crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::as_AllBinaryLayer_mut(self)) }
 }
-impl crate::org::allbinary::layer::NamedInterface::NamedInterface for PlayerGameInputGameLayer {
-    fn getName(&mut self) -> String { crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::getName(crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::as_AllBinaryLayer_mut(self)) }
-}
 impl crate::org::allbinary::layer::PositionInterface::PositionInterface for PlayerGameInputGameLayer {
     fn setPosition(&mut self, p1: i32, p2: i32, p3: i32) { crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::setPosition(crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::as_AllBinaryLayer_mut(self), p1, p2, p3) }
 }
@@ -88,13 +94,13 @@ impl PlayerGameInputGameLayer {
 
     pub fn new_struct(mut playerInputId: i32) -> Self {
         let mut this = Self {
-            base: AllBinaryGameLayer::new_struct({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(), Rectangle::new({ let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }.clone(), 0, 0), StaticViewPosition::new(0, 0, 0).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>)),
+            base: AllBinaryGameLayer::new_struct(({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), Rectangle::new(({ let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }).clone(), 0, 0), StaticViewPosition::new(0, 0, 0).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>)),
             playerGameInput: None,
         };
         // super(...) is in the struct literal above
         this.playerGameInput = PlayerGameInput::new(this.getGameKeyEventList(), BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayListD::BasicArrayListDDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>), playerInputId.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>>);
         let mut canvasStrings: Option<Rc<RefCell<CanvasStrings>>> = CanvasStrings::getInstance();
-        jcall!(this.logUtil).putF(String::from("Danger Danger Danger: Should Not Be Called Except For Testing Input"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(canvasStrings).PAINT.clone(); java_field }.clone());
+        jcall!(this.logUtil).putF(String::from("Danger Danger Danger: Should Not Be Called Except For Testing Input"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(canvasStrings).PAINT.clone(); java_field }).clone());
         this
     }
 

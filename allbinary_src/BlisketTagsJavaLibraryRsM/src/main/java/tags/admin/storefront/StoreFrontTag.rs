@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package tags.admin.storefront
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -21,6 +21,7 @@ use super::*;
 use crate::org::allbinary::logic::communication::http::request::AbResponseHandler::AbResponseHandler;
 use crate::org::allbinary::logic::system::security::licensing::LicensingException::LicensingException;
 use crate::tags::StoreValidationTransformTag::StoreValidationTransformTag;
+use crate::org::allbinary::globals::GLOBALS2::GLOBALS2;
 use crate::java::lang::Exception::*;
 
 // Borrows the object of a Java reference
@@ -54,27 +55,27 @@ impl StoreFrontTag {
     pub fn doStartTag(&mut self) -> i32 {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             if true {
-                if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!(self.commonStrings).INSERT.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                if ({ let java_value = (self.getCommand().cmp(&({ let java_field = jcall!(self.commonStrings).INSERT.clone(); java_field }).clone()) as i32); java_value }) == 0 {
                     self.setName(String::from("Add Validation StoreFront View"));
                     self.setObjectFile(String::from("views.admin.storefront.AddValidationStoreFrontView"));
-                } else if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).GLOBALS2.clone(); java_field }).VIEW.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                } else if ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::globals::GLOBALS2::GLOBALS2_VIEW.with(Clone::clone).clone()) as i32); java_value }) == 0 {
                     panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("View not implemented"))));
-                } else if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).GLOBALS2.clone(); java_field }).EDIT.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                } else if ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::globals::GLOBALS2::GLOBALS2_EDIT.with(Clone::clone).clone()) as i32); java_value }) == 0 {
                     self.setName(String::from("Edit Validation StoreFront View"));
                     self.setObjectFile(String::from("views.admin.storefront.EditValidationStoreFrontView"));
-                } else if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                } else if ({ let java_value = (self.getCommand().cmp(&({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone()) as i32); java_value }) == 0 {
                     self.setName(String::from("Update Validation StoreFront View"));
                     self.setObjectFile(String::from("views.admin.storefront.UpdateValidationStoreFrontView"));
-                } else if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!(self.commonStrings).DELETE.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                } else if ({ let java_value = (self.getCommand().cmp(&({ let java_field = jcall!(self.commonStrings).DELETE.clone(); java_field }).clone()) as i32); java_value }) == 0 {
                     self.setName(String::from("Delete Validation StoreFront View"));
                     self.setObjectFile(String::from("views.admin.storefront.DeleteValidationStoreFrontView"));
-                } else if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).GLOBALS2.clone(); java_field }).BACKUP.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                } else if ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::globals::GLOBALS2::GLOBALS2_BACKUP.with(Clone::clone).clone()) as i32); java_value }) == 0 {
                     panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("View not implemented"))));
-                } else if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).GLOBALS2.clone(); java_field }).RESTORE.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                } else if ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::globals::GLOBALS2::GLOBALS2_RESTORE.with(Clone::clone).clone()) as i32); java_value }) == 0 {
                     panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("View not implemented"))));
-                } else if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!(self.commonStrings).DROP.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                } else if ({ let java_value = (self.getCommand().cmp(&({ let java_field = jcall!(self.commonStrings).DROP.clone(); java_field }).clone()) as i32); java_value }) == 0 {
                     panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("View not implemented"))));
-                } else if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!(self.commonStrings).CREATE.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                } else if ({ let java_value = (self.getCommand().cmp(&({ let java_field = jcall!(self.commonStrings).CREATE.clone(); java_field }).clone()) as i32); java_value }) == 0 {
                     panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("View not implemented"))));
                 } else {
                     panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", String::from("No Such View Command: "), self.getCommand()))));

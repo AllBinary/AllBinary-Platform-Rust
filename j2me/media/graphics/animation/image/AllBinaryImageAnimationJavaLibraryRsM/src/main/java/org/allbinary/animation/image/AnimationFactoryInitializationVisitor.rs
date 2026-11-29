@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.animation.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -66,12 +66,12 @@ impl AnimationFactoryInitializationVisitor {
         let mut commonSeps: Option<Rc<RefCell<CommonSeps>>> = CommonSeps::getInstance();
         let mut commonLabels: Option<Rc<RefCell<CommonLabels>>> = CommonLabels::getInstance();
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        jcall!(stringBuffer).append({ let java_field = jcall!(PositionStrings::getInstance()).DX_LABEL.clone(); java_field }.clone()).appendfloat(((self.dx) as f32));
-        jcall!(stringBuffer).append({ let java_field = jcall!(PositionStrings::getInstance()).DY_LABEL.clone(); java_field }.clone()).appendfloat(((self.dy) as f32));
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonLabels).WIDTH_LABEL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(PositionStrings::getInstance()).DX_LABEL.clone(); java_field }).clone()).appendfloat(((self.dx) as f32));
+        jcall!(stringBuffer).append(({ let java_field = jcall!(PositionStrings::getInstance()).DY_LABEL.clone(); java_field }).clone()).appendfloat(((self.dy) as f32));
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonLabels).WIDTH_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(self.width.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonLabels).HEIGHT_LABEL.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonLabels).HEIGHT_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(self.height.clone());
         return jcall!(stringBuffer).toString();
     }

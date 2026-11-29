@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.actions.script.condition.processors.input
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -80,23 +80,23 @@ impl KeyboardActionScriptInput {
         this.logUtil = LogUtil::getInstance();
         this.keyArray = vec![KeySingletonFactory::getInstance(unsafe { crate::java::awt::event::KeyEvent::KeyEvent_VK_0.clone() }.clone())];
         // super(...) is in the struct literal above
-        jcall!(this.logUtil).putF({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
-        let mut actionNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(unsafe { KeyboardActionScriptInputData_NAME.clone() }.clone(), jcall!(node).getChildNodes());
+        jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
+        let mut actionNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(unsafe { crate::org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::KeyboardActionScriptInputData_NAME.clone() }.clone(), jcall!(node).getChildNodes());
         if actionNode.is_some() {
             let mut nodeList: Option<Rc<RefCell<NodeList>>> = jcall!(actionNode).getChildNodes();
             let mut vector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
             for index in (0..{ let java_bound = jcall!(nodeList).getLength(); java_bound }) {
                 let mut childNode: Option<Rc<RefCell<Node>>> = jcall!(nodeList).item(index.clone());
-                if jcall!(jcall!(childNode).getNodeName()).startsWith(unsafe { KeyboardActionScriptInputData_KEY.clone() }.clone()) {
+                if jcall!(jcall!(childNode).getNodeName()).startsWith(unsafe { crate::org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::KeyboardActionScriptInputData_KEY.clone() }.clone()) {
                     let mut keyString: String = DomNodeHelper::getTextNodeValue(childNode.clone());
                     jcall!(vector).add(crate::java_into_object(Some((keyString.clone()).trim().parse::<i32>().expect("NumberFormatException"))));
-                } else if jcall!(jcall!(childNode).getNodeName()).compareTo(unsafe { KeyboardActionScriptInputData_DELAY_BETWEEN_KEYS.clone() }.clone()) == 0 {
+                } else if jcall!(jcall!(childNode).getNodeName()).compareTo(unsafe { crate::org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::KeyboardActionScriptInputData_DELAY_BETWEEN_KEYS.clone() }.clone()) == 0 {
                     let mut time: String = DomNodeHelper::getTextNodeValue(childNode.clone());
                     { let java_arguments = (((Some((time.clone()).trim().parse::<i32>().expect("NumberFormatException"))).unwrap() as i32),); this.setDelayBetweenKeys(java_arguments.0) };
-                } else if jcall!(jcall!(childNode).getNodeName()).compareTo(unsafe { KeyboardActionScriptInputData_PRESS.clone() }.clone()) == 0 {
+                } else if jcall!(jcall!(childNode).getNodeName()).compareTo(unsafe { crate::org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::KeyboardActionScriptInputData_PRESS.clone() }.clone()) == 0 {
                     let mut value: String = DomNodeHelper::getTextNodeValue(childNode.clone());
                     { let java_arguments = (Some((value.clone()).eq_ignore_ascii_case("true")),); this.setPress(java_arguments.0) };
-                } else if jcall!(jcall!(childNode).getNodeName()).compareTo(unsafe { KeyboardActionScriptInputData_RELEASE.clone() }.clone()) == 0 {
+                } else if jcall!(jcall!(childNode).getNodeName()).compareTo(unsafe { crate::org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::KeyboardActionScriptInputData_RELEASE.clone() }.clone()) == 0 {
                     let mut value: String = DomNodeHelper::getTextNodeValue(childNode.clone());
                     { let java_arguments = (Some((value.clone()).eq_ignore_ascii_case("true")),); this.setRelease(java_arguments.0) };
                 } else {
@@ -116,7 +116,7 @@ impl KeyboardActionScriptInput {
 
     pub fn new1(mut node: Option<Rc<RefCell<Node>>>) -> Option<Rc<RefCell<Self>>> {
         let this = Some(Rc::new(RefCell::new(Self::new_struct1(node.clone()))));
-            let mut actionNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(unsafe { KeyboardActionScriptInputData_NAME.clone() }.clone(), jcall!(node).getChildNodes());
+            let mut actionNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(unsafe { crate::org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::KeyboardActionScriptInputData_NAME.clone() }.clone(), jcall!(node).getChildNodes());
             jcall!(this).keyboardActionScriptInputJPanel = KeyboardActionScriptInputJPanel::new(this.clone().map(|reference| reference as Rc<RefCell<dyn KeyboardActionScriptInputInterface>>));
         this
     }
@@ -198,7 +198,7 @@ impl KeyboardActionScriptInput {
 
     pub fn setKeyArray(&mut self, mut keyArray: Vec<Option<i32>>) {
         if !keyArray.is_empty() {
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", { let java_field = jcall!(CommonLabels::getInstance()).START.clone(); java_field }, (keyArray.len() as i32)), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setKeyArray"),); let java_result = jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); java_result };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", ({ let java_field = jcall!(CommonLabels::getInstance()).START.clone(); java_field }), (keyArray.len() as i32)), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setKeyArray"),); let java_result = jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); java_result };
         }
         self.keyArray = keyArray.clone();
     }
@@ -215,7 +215,7 @@ impl KeyboardActionScriptInput {
     
 
     pub fn setText(&mut self, mut text: String) {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", { let java_field = jcall!(CommonLabels::getInstance()).START.clone(); java_field }, text), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setText"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", ({ let java_field = jcall!(CommonLabels::getInstance()).START.clone(); java_field }), text), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setText"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         let mut integerArray: Vec<Option<i32>> = self.integerArrayValue(text.clone());
         self.setKeyArray(integerArray.clone());
     }
@@ -239,7 +239,7 @@ impl KeyboardActionScriptInput {
     
 
     pub fn integerArrayValue(&mut self, mut text: String) -> Vec<Option<i32>> {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", { let java_field = jcall!(CommonLabels::getInstance()).START.clone(); java_field }, text), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("integerArrayValue"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", ({ let java_field = jcall!(CommonLabels::getInstance()).START.clone(); java_field }), text), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("integerArrayValue"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         let mut vector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         let mut index: i32 = 0;
         while index < (text.chars().count() as i32) {
@@ -249,8 +249,8 @@ impl KeyboardActionScriptInput {
                     let mut endIndex: i32 = { let java_from = (index + 1).max(0) as usize; text.get(java_from..).and_then(|java_rest| java_rest.find(';')).map(|index| (index + java_from) as i32).unwrap_or(-1) };
                     if endIndex != -1 {
                         let mut nextCharString: String = text[(index + 2) as usize..(endIndex) as usize].to_string();
-                        { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", format!("{}{}", { let java_field = jcall!(CommonLabels::getInstance()).NEXT.clone(); java_field }, String::from(" Char String: ")), nextCharString), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("integerArrayValue"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-                        jcall!(vector).add(crate::java_into_object(Some((nextCharString[(index) as usize..((nextCharString.chars().count() as i32)) as usize].to_string()) as i32)));
+                        { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", format!("{}{}", ({ let java_field = jcall!(CommonLabels::getInstance()).NEXT.clone(); java_field }), String::from(" Char String: ")), nextCharString), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("integerArrayValue"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                        jcall!(vector).add(crate::java_into_object(Some((nextCharString[(index) as usize..((nextCharString.chars().count() as i32)) as usize].to_string()).trim().parse::<i32>().expect("NumberFormatException"))));
                         index = { let java_value = (index + (nextCharString.chars().count() as i32) + 3).clone(); java_value };
                         continue;
                     }
@@ -267,11 +267,11 @@ impl KeyboardActionScriptInput {
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
         for index in (0..(self.getKeyArray().len() as i32)) {
-            jcall!(hashMap).put(crate::java_into_object(format!("{}{}", unsafe { KeyboardActionScriptInputData_KEY.clone() }, index)), { let java_argument = crate::java_into_object((self.getKeyArray()[(index) as usize].clone()).to_string()); java_argument });
+            jcall!(hashMap).put(crate::java_into_object(format!("{}{}", unsafe { crate::org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::KeyboardActionScriptInputData_KEY.clone() }, index)), { let java_argument = crate::java_into_object((self.getKeyArray()[(index) as usize].clone()).to_string()); java_argument });
         }
-        jcall!(hashMap).put(crate::java_into_object(unsafe { KeyboardActionScriptInputData_DELAY_BETWEEN_KEYS.clone() }.clone()), { let java_argument = crate::java_into_object((self.getDelayBetweenKeys()).to_string()); java_argument });
-        jcall!(hashMap).put(crate::java_into_object(unsafe { KeyboardActionScriptInputData_PRESS.clone() }.clone()), { let java_argument = crate::java_into_object((self.isPress()).to_string()); java_argument });
-        jcall!(hashMap).put(crate::java_into_object(unsafe { KeyboardActionScriptInputData_RELEASE.clone() }.clone()), { let java_argument = crate::java_into_object((self.isRelease()).to_string()); java_argument });
+        jcall!(hashMap).put(crate::java_into_object(unsafe { crate::org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::KeyboardActionScriptInputData_DELAY_BETWEEN_KEYS.clone() }.clone()), { let java_argument = crate::java_into_object((self.getDelayBetweenKeys()).to_string()); java_argument });
+        jcall!(hashMap).put(crate::java_into_object(unsafe { crate::org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::KeyboardActionScriptInputData_PRESS.clone() }.clone()), { let java_argument = crate::java_into_object((self.isPress()).to_string()); java_argument });
+        jcall!(hashMap).put(crate::java_into_object(unsafe { crate::org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::KeyboardActionScriptInputData_RELEASE.clone() }.clone()), { let java_argument = crate::java_into_object((self.isRelease()).to_string()); java_argument });
         { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("HashMap: "), jcall!(hashMap).toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("toHashMap()"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         return hashMap.clone();
     }
@@ -280,7 +280,7 @@ impl KeyboardActionScriptInput {
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
         let mut node: Option<Rc<RefCell<Node>>> = { let java_arguments = (document.clone(),); self.base.toXmlNode(java_arguments.0) };
-        jcall!(node).appendChild({ let java_argument = ModDomHelper::createNodeWithValueNodes_Document_Node_HashMap(document.clone(), unsafe { KeyboardActionScriptInputData_NAME.clone() }.clone(), self.toHashMap()); java_argument });
+        jcall!(node).appendChild({ let java_argument = ModDomHelper::createNodeWithValueNodes(document.clone(), unsafe { crate::org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::KeyboardActionScriptInputData_NAME.clone() }.clone(), self.toHashMap()); java_argument });
         return node.clone();
     }
     

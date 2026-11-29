@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.input.media.image.capture
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -69,7 +69,7 @@ impl CapturedImageInputOutput {
     pub fn save(&mut self, mut frame: Option<i64>) {
         let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
         let mut capturedBufferedImageCacheable: Option<Rc<RefCell<BufferedImageFrameCacheable>>> = ((jcall!(((|| -> Option<Rc<RefCell<dyn AutomaticCacheInterface>>> { panic!("ClassCastException: a Rust dyn CacheInterface cannot be cast to dyn AutomaticCacheInterface") })())).get(crate::java_into_object((frame.clone()).expect("NullPointerException")))).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<BufferedImageFrameCacheable>() }, "ClassCastException: not a BufferedImageFrameCacheable"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<BufferedImageFrameCacheable>) } }));
-        { let java_receiver = self.logUtil.clone(); let java_arguments = ((format!("{}{}", String::from("Saving: "), jcall!(capturedBufferedImageCacheable).toString())).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).SAVE.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = ((format!("{}{}", String::from("Saving: "), jcall!(capturedBufferedImageCacheable).toString())).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).SAVE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         { let java_arguments = (jcall!(capturedBufferedImageCacheable).getBufferedImage(), frame.clone(),); self.save2(java_arguments.0, java_arguments.1) };
     }
     
@@ -81,9 +81,9 @@ impl CapturedImageInputOutput {
         let mut filePathStringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(filePathStringBuffer).append(crate::org::allbinary::input::automation::ImageOutputData::ImageOutputData_SAVE_PATH.with(Clone::clone).clone());
         jcall!(filePathStringBuffer).append(LongUtil::fillIn((frame).expect("NullPointerException").to_string()));
-        jcall!(filePathStringBuffer).append(jcall!({ let java_field = jcall!(MediaDataFactory::getInstance()).JPG.clone(); java_field }).getExtension());
+        jcall!(filePathStringBuffer).append(jcall!(({ let java_field = jcall!(MediaDataFactory::getInstance()).JPG.clone(); java_field })).getExtension());
         let mut filePath: String = jcall!(filePathStringBuffer).toString();
-        { let java_receiver = self.logUtil.clone(); let java_arguments = ((format!("{}{}", format!("{}{}", String::from("Image File Path: "), filePath), jcall!(imageUtil).toString(bufferedImage.clone()))).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).SAVE.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = ((format!("{}{}", format!("{}{}", String::from("Image File Path: "), filePath), jcall!(imageUtil).toString(bufferedImage.clone()))).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).SAVE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         let mut imagePersistanceUtil: Option<Rc<RefCell<ImagePersistanceUtil>>> = ImagePersistanceUtil::getInstance();
         jcall!(imagePersistanceUtil).saveWithImageIO(filePath.clone(), bufferedImage.clone());
     }

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.data.resource
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -64,7 +64,7 @@ impl ResourceUtil {
     
 
     pub fn setLoadingPaths(&mut self, mut path: String, mut ext: String) {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_field = jcall!(CommonStrings::getInstance()).NOT_IMPLEMENTED.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setLoadingPaths"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (({ let java_field = jcall!(CommonStrings::getInstance()).NOT_IMPLEMENTED.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setLoadingPaths"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
     }
     
 
@@ -91,7 +91,7 @@ impl ResourceUtil {
                                 jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
                                 resourcePath = { let java_value = (jcall!(stringMaker).append(String::from("/")).append(RES.clone()).append(resource[(index.clone()) as usize..].to_string()).toString()).clone(); java_value };
                                 inputStream = { let java_value = (crate::java::lang::ClassLoader::ClassLoader::getSystemResourceAsStream(resourcePath.clone())).clone(); java_value };
-                                let mut COLON: String = { let java_field = jcall!(CommonSeps::getInstance()).COLON.clone(); java_field }.clone();
+                                let mut COLON: String = ({ let java_field = jcall!(CommonSeps::getInstance()).COLON.clone(); java_field }).clone();
                                 if inputStream.is_none() {
                                     jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
                                     resourcePath = { let java_value = (jcall!(stringMaker).append(RES.clone()).append(COLON.clone()).append(resource[(index.clone()) as usize..].to_string()).toString()).clone(); java_value };
@@ -130,7 +130,7 @@ impl ResourceUtil {
     // throws Exception
     pub fn getResourceAsStreamAtStart(&mut self, mut resource: String, mut startIndex: i32) -> Option<Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>> {
         let mut stringMaker: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        let mut index: i32 = resource.find(&{ let java_field = jcall!(CommonSeps::getInstance()).COLON.clone(); java_field }.clone()).map(|index| index as i32).unwrap_or(-1);
+        let mut index: i32 = resource.find(&({ let java_field = jcall!(CommonSeps::getInstance()).COLON.clone(); java_field }).clone()).map(|index| index as i32).unwrap_or(-1);
         let mut resourcePath: String = resource[(index + startIndex) as usize..].to_string();
         let mut inputStream: Option<Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>> = crate::java::lang::ClassLoader::ClassLoader::getSystemResourceAsStream(resourcePath.clone());
         if inputStream.is_some() {

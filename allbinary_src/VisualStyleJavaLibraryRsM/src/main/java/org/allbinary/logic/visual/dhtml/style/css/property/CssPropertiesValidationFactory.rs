@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.dhtml.style.css.property
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -60,7 +60,7 @@ impl CssPropertiesValidationFactory {
         let mut propertiesVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         for index in (0..{ let java_bound = jcall!(nodeList).getLength(); java_bound }) {
             let mut node: Option<Rc<RefCell<Node>>> = jcall!(nodeList).item(index.clone());
-            if jcall!(jcall!(node).getNodeName()).compareTo({ let java_field = jcall!(CssPropertyData::CssPropertyData::getInstance()).NAME.clone(); java_field }.clone()) == 0 {
+            if jcall!(jcall!(node).getNodeName()).compareTo(({ let java_field = jcall!(CssPropertyData::CssPropertyData::getInstance()).NAME.clone(); java_field }).clone()) == 0 {
                 let mut cssPropertyValidationInterface: Option<Rc<RefCell<dyn ValidationInterface>>> = (CssPropertyValidationFactory::CssPropertyValidationFactory::getInstance(node.clone())).clone();
                 jcall!(propertiesVector).add(crate::java_into_object(cssPropertyValidationInterface.clone()));
             }

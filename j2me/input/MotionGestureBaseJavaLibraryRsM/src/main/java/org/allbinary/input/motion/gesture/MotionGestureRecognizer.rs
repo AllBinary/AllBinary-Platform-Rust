@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.motion.gesture
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -78,7 +78,7 @@ impl MotionGestureRecognizer {
         };
         this.logUtil = LogUtil::getInstance();
         this.j2seMath = J2SEMath::getInstance();
-        this.origin = { let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }.clone();
+        this.origin = ({ let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }).clone();
         this.previous = this.origin.clone();
         this.intermediate = this.origin.clone();
         this.line = Line::new(this.origin.clone(), this.origin.clone());
@@ -96,7 +96,7 @@ impl MotionGestureRecognizer {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(this.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(this.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
         this.motionGesturesHandler = (motionGesturesHandler).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<BasicMotionGesturesHandler>() }, "ClassCastException: not a BasicMotionGesturesHandler"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<BasicMotionGesturesHandler>) } });
@@ -114,7 +114,7 @@ impl MotionGestureRecognizer {
     pub fn processPressedMotionEvent(&mut self, mut current: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>, mut deviceId: i32, mut button: i32) -> bool {
         self.intermediate = self.origin.clone();
         self.previous = self.origin.clone();
-        let mut event: Option<Rc<RefCell<MotionGestureEvent>>> = { let java_receiver = self.motionEventCircularPool.clone(); let java_arguments = ({ let java_field = jcall!(TouchMotionGestureFactory::getInstance()).PRESSED.clone(); java_field }.clone(),); let java_result = jcall!(java_receiver).getInstance(java_arguments.0); java_result };
+        let mut event: Option<Rc<RefCell<MotionGestureEvent>>> = { let java_receiver = self.motionEventCircularPool.clone(); let java_arguments = (({ let java_field = jcall!(TouchMotionGestureFactory::getInstance()).PRESSED.clone(); java_field }).clone(),); let java_result = jcall!(java_receiver).getInstance(java_arguments.0); java_result };
         jcall!(event).setPreviousPoint(self.previous.clone());
         jcall!(event).setCurrentPoint(current.clone());
         jcall!(self.motionGesturesHandler).fireEvent(event.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
@@ -124,7 +124,7 @@ impl MotionGestureRecognizer {
 
     // throws Exception
     pub fn processReleasedMotionEvent(&mut self, mut current: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>, mut deviceId: i32, mut button: i32) -> bool {
-        let mut event: Option<Rc<RefCell<MotionGestureEvent>>> = { let java_receiver = self.motionEventCircularPool.clone(); let java_arguments = ({ let java_field = jcall!(TouchMotionGestureFactory::getInstance()).RELEASED.clone(); java_field }.clone(),); let java_result = jcall!(java_receiver).getInstance(java_arguments.0); java_result };
+        let mut event: Option<Rc<RefCell<MotionGestureEvent>>> = { let java_receiver = self.motionEventCircularPool.clone(); let java_arguments = (({ let java_field = jcall!(TouchMotionGestureFactory::getInstance()).RELEASED.clone(); java_field }).clone(),); let java_result = jcall!(java_receiver).getInstance(java_arguments.0); java_result };
         jcall!(event).setPreviousPoint(self.previous.clone());
         jcall!(event).setCurrentPoint(current.clone());
         jcall!(self.motionGesturesHandler).fireEvent(event.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
@@ -150,7 +150,7 @@ impl MotionGestureRecognizer {
         let mut absGradient: f64 = ((jcall!(self.j2seMath).abs(((gradient) as f32))) as f64);
         let mut conf: Option<Rc<RefCell<MotionGestureConfiguration>>> = MotionGestureConfigurationFactory::getInstance();
         let mut touchMotionGestureFactory: Option<Rc<RefCell<TouchMotionGestureFactory>>> = TouchMotionGestureFactory::getInstance();
-        let mut newMotionGesture: Option<Rc<RefCell<MotionGestureInput>>> = { let java_field = jcall!(touchMotionGestureFactory).NO_MOTION.clone(); java_field }.clone();
+        let mut newMotionGesture: Option<Rc<RefCell<MotionGestureInput>>> = ({ let java_field = jcall!(touchMotionGestureFactory).NO_MOTION.clone(); java_field }).clone();
         let mut diagonalToleranceHigher: f64 = 12.0;
         let mut diagonalToleranceLower: f64 = 12.0;
         if jcall!(conf).isDiagonalMotionGestureAllowed() {
@@ -159,29 +159,29 @@ impl MotionGestureRecognizer {
         }
         if absGradient > ((((diagonalToleranceHigher.clone()) as f64).to_radians()) as f64).tan() {
             if jcall!(self.line).getDeltaY() > 0.0 {
-                newMotionGesture = { let java_value = ({ let java_field = jcall!(touchMotionGestureFactory).UP.clone(); java_field }).clone(); java_value }.clone();
+                newMotionGesture = { let java_value = (({ let java_field = jcall!(touchMotionGestureFactory).UP.clone(); java_field })).clone(); java_value }.clone();
             } else {
-                newMotionGesture = { let java_value = ({ let java_field = jcall!(touchMotionGestureFactory).DOWN.clone(); java_field }).clone(); java_value }.clone();
+                newMotionGesture = { let java_value = (({ let java_field = jcall!(touchMotionGestureFactory).DOWN.clone(); java_field })).clone(); java_value }.clone();
             }
         } else {
             if absGradient < ((((diagonalToleranceLower.clone()) as f64).to_radians()) as f64).tan() {
                 if jcall!(self.line).getDeltaX() > 0.0 {
-                    newMotionGesture = { let java_value = ({ let java_field = jcall!(touchMotionGestureFactory).LEFT.clone(); java_field }).clone(); java_value }.clone();
+                    newMotionGesture = { let java_value = (({ let java_field = jcall!(touchMotionGestureFactory).LEFT.clone(); java_field })).clone(); java_value }.clone();
                 } else {
-                    newMotionGesture = { let java_value = ({ let java_field = jcall!(touchMotionGestureFactory).RIGHT.clone(); java_field }).clone(); java_value }.clone();
+                    newMotionGesture = { let java_value = (({ let java_field = jcall!(touchMotionGestureFactory).RIGHT.clone(); java_field })).clone(); java_value }.clone();
                 }
             } else {
                 if gradient > 0.0 {
                     if jcall!(self.line).getDeltaX() > 0.0 {
-                        newMotionGesture = { let java_value = ({ let java_field = jcall!(touchMotionGestureFactory).DIAGONAL_UP_LEFT.clone(); java_field }).clone(); java_value }.clone();
+                        newMotionGesture = { let java_value = (({ let java_field = jcall!(touchMotionGestureFactory).DIAGONAL_UP_LEFT.clone(); java_field })).clone(); java_value }.clone();
                     } else {
-                        newMotionGesture = { let java_value = ({ let java_field = jcall!(touchMotionGestureFactory).DIAGONAL_DOWN_RIGHT.clone(); java_field }).clone(); java_value }.clone();
+                        newMotionGesture = { let java_value = (({ let java_field = jcall!(touchMotionGestureFactory).DIAGONAL_DOWN_RIGHT.clone(); java_field })).clone(); java_value }.clone();
                     }
                 } else {
                     if jcall!(self.line).getDeltaX() > 0.0 {
-                        newMotionGesture = { let java_value = ({ let java_field = jcall!(touchMotionGestureFactory).DIAGONAL_DOWN_LEFT.clone(); java_field }).clone(); java_value }.clone();
+                        newMotionGesture = { let java_value = (({ let java_field = jcall!(touchMotionGestureFactory).DIAGONAL_DOWN_LEFT.clone(); java_field })).clone(); java_value }.clone();
                     } else {
-                        newMotionGesture = { let java_value = ({ let java_field = jcall!(touchMotionGestureFactory).DIAGONAL_UP_RIGHT.clone(); java_field }).clone(); java_value }.clone();
+                        newMotionGesture = { let java_value = (({ let java_field = jcall!(touchMotionGestureFactory).DIAGONAL_UP_RIGHT.clone(); java_field })).clone(); java_value }.clone();
                     }
                 }
             }
@@ -198,7 +198,7 @@ impl MotionGestureRecognizer {
 
     // throws Exception
     pub fn processMovedMotionEvent(&mut self, mut current: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>, mut deviceId: i32, mut button: i32) -> bool {
-        let mut event: Option<Rc<RefCell<MotionGestureEvent>>> = { let java_receiver = self.motionEventCircularPool.clone(); let java_arguments = ({ let java_field = jcall!(TouchMotionGestureFactory::getInstance()).NO_MOTION.clone(); java_field }.clone(),); let java_result = jcall!(java_receiver).getInstance(java_arguments.0); java_result };
+        let mut event: Option<Rc<RefCell<MotionGestureEvent>>> = { let java_receiver = self.motionEventCircularPool.clone(); let java_arguments = (({ let java_field = jcall!(TouchMotionGestureFactory::getInstance()).NO_MOTION.clone(); java_field }).clone(),); let java_result = jcall!(java_receiver).getInstance(java_arguments.0); java_result };
         jcall!(event).setPreviousPoint(self.previous.clone());
         jcall!(event).setCurrentPoint(current.clone());
         jcall!(self.movedMotionGesturesHandler).as_BasicEventHandler_mut().fireEvent(event.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
@@ -209,11 +209,11 @@ impl MotionGestureRecognizer {
     // throws Exception
     pub fn processScrolledMotionEvent(&mut self, mut current: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>, mut deviceId: i32, mut button: i32) -> bool {
         let mut touchMotionGestureFactory: Option<Rc<RefCell<TouchMotionGestureFactory>>> = TouchMotionGestureFactory::getInstance();
-        let mut newMotionGesture: Option<Rc<RefCell<MotionGestureInput>>> = { let java_field = jcall!(touchMotionGestureFactory).NO_MOTION.clone(); java_field }.clone();
+        let mut newMotionGesture: Option<Rc<RefCell<MotionGestureInput>>> = ({ let java_field = jcall!(touchMotionGestureFactory).NO_MOTION.clone(); java_field }).clone();
         if button > 0 {
-            newMotionGesture = { let java_value = ({ let java_field = jcall!(touchMotionGestureFactory).SCROLL_UP.clone(); java_field }).clone(); java_value }.clone();
+            newMotionGesture = { let java_value = (({ let java_field = jcall!(touchMotionGestureFactory).SCROLL_UP.clone(); java_field })).clone(); java_value }.clone();
         } else if button < 0 {
-            newMotionGesture = { let java_value = ({ let java_field = jcall!(touchMotionGestureFactory).SCROLL_DOWN.clone(); java_field }).clone(); java_value }.clone();
+            newMotionGesture = { let java_value = (({ let java_field = jcall!(touchMotionGestureFactory).SCROLL_DOWN.clone(); java_field })).clone(); java_value }.clone();
         }
         let mut event: Option<Rc<RefCell<MotionGestureEvent>>> = jcall!(self.motionEventCircularPool).getInstance(newMotionGesture.clone());
         jcall!(event).setPreviousPoint(self.previous.clone());

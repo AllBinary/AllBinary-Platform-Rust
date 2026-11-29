@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.canvas.transition.progress
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -47,7 +47,7 @@ impl ProgressRunnable {
             progressCanvas: None,
         };
         let mut midletActivity2: Option<Rc<RefCell<dyn crate::org::allbinary::android::activity::MidletActivityBase::MidletActivityBaseDyn>>> = (midletActivity).clone();
-        this.midletActivity = (|| -> Option<Rc<RefCell<dyn SimpleProgressActivityInterface>>> { panic!("ClassCastException: a Rust dyn MidletActivityBase cannot be cast to SimpleProgressActivityInterface") })();
+        this.midletActivity = panic!("ClassCastException: a Rust dyn MidletActivityBase cannot be cast to SimpleProgressActivityInterface");
         this.progressCanvas = progressCanvas.clone();
         this
     }

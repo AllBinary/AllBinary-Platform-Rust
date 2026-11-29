@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.java.anyType
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -57,7 +57,7 @@ impl InterfaceUtil {
         jcall!(stringBuffer).append(lineBreak.clone());
         for index in (0..(interfaces.len() as i32)) {
             jcall!(stringBuffer).append(String::from("Interface: "));
-            jcall!(stringBuffer).append(interfaces[(index) as usize].to_string());
+            jcall!(stringBuffer).append({ let java_type: &str = &interfaces[(index) as usize]; let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } });
             jcall!(stringBuffer).append(lineBreak.clone());
         }
         return jcall!(stringBuffer).toString();
@@ -67,7 +67,7 @@ impl InterfaceUtil {
     pub fn getClass(mut interfaceName: String, mut interfaces: Vec<&'static str>) -> &'static str {
         if true && !interfaces.is_empty() && (interfaces.len() as i32) > 0 {
             for index in (0..(interfaces.len() as i32)) {
-                if jcall!(interfaces[(index) as usize].to_string()).indexOf(interfaceName.clone()) >= 0 {
+                if jcall!({ let java_type: &str = &interfaces[(index) as usize]; let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }).indexOf(interfaceName.clone()) >= 0 {
                     return interfaces[(index) as usize].clone();
                 }
             }
@@ -79,7 +79,7 @@ impl InterfaceUtil {
     pub fn isImplemented(mut clazz: &'static str, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> bool {
         let mut classes: Vec<&'static str> = jcall!(std::any::type_name_of_val(&anyType)).getInterfaces();
         for index in (0..(classes.len() as i32)) {
-            if jcall!(clazz.to_string()).compareTo(classes[(index) as usize].to_string()) == 0 {
+            if jcall!({ let java_type: &str = &clazz; let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }).compareTo({ let java_type: &str = &classes[(index) as usize]; let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }) == 0 {
                 return true;
             }
         }
@@ -91,7 +91,7 @@ impl InterfaceUtil {
     pub fn isImplemented_String_Any(mut className: String, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> bool {
         let mut classes: Vec<&'static str> = jcall!(std::any::type_name_of_val(&anyType)).getInterfaces();
         for index in (0..(classes.len() as i32)) {
-            if jcall!(classes[(index) as usize].to_string()).indexOf(className.clone()) == 0 {
+            if jcall!({ let java_type: &str = &classes[(index) as usize]; let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }).indexOf(className.clone()) == 0 {
                 return true;
             }
         }
@@ -104,11 +104,11 @@ impl InterfaceUtil {
         let mut classes: Vec<&'static str> = jcall!(std::any::type_name_of_val(&anyType)).getInterfaces();
         jcall!(stringBuffer).append(String::from("isImplementedView: \n"));
         for index in (0..(classes.len() as i32)) {
-            jcall!(stringBuffer).append(clazz.to_string());
+            jcall!(stringBuffer).append({ let java_type: &str = &clazz; let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } });
             jcall!(stringBuffer).append(String::from(" should be = "));
-            jcall!(stringBuffer).append(classes[(index) as usize].to_string());
-            jcall!(stringBuffer).append(classes[(index) as usize].to_string());
-            jcall!(stringBuffer).append({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }.clone());
+            jcall!(stringBuffer).append({ let java_type: &str = &classes[(index) as usize]; let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } });
+            jcall!(stringBuffer).append({ let java_type: &str = &classes[(index) as usize]; let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } });
+            jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }).clone());
         }
         return jcall!(stringBuffer).toString();
     }

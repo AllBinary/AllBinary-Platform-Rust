@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.data.tree.dom
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -90,16 +90,16 @@ impl FileTableMapping {
         let mut pathUtil: Option<Rc<RefCell<PathUtil>>> = PathUtil::getInstance();
         let mut rootFileName: String = jcall!(pathData).getNameFromPath(jcall!(pathUtil).getWithoutExtension(jcall!(self.file).getPath()));
         let mut fileData: Option<Rc<RefCell<FileData>>> = FileData::getInstance();
-        jcall!(filePropertyHashMap).put(crate::java_into_object({ let java_field = jcall!(fileData).ROOT_NAME.clone(); java_field }.clone()), crate::java_into_object(rootFileName.clone()));
-        jcall!(filePropertyHashMap).put(crate::java_into_object({ let java_field = jcall!(fileData).ISFILE.clone(); java_field }.clone()), crate::java_into_object(jcall!(Some(jcall!(self.file).isFile())).toString()));
-        jcall!(filePropertyHashMap).put(crate::java_into_object({ let java_field = jcall!(fileData).ISDIRECTORY.clone(); java_field }.clone()), crate::java_into_object(jcall!(Some(jcall!(self.file).isDirectory())).toString()));
-        jcall!(filePropertyHashMap).put(crate::java_into_object({ let java_field = jcall!(fileData).ISHIDDEN.clone(); java_field }.clone()), crate::java_into_object(jcall!(Some(jcall!(self.file).isHidden())).toString()));
-        jcall!(filePropertyHashMap).put(crate::java_into_object({ let java_field = jcall!(fileData).ISABSOLUTE.clone(); java_field }.clone()), crate::java_into_object(jcall!(Some(jcall!(self.file).isAbsolute())).toString()));
-        jcall!(filePropertyHashMap).put(crate::java_into_object({ let java_field = jcall!(fileData).ABSOLUTE_PATH.clone(); java_field }.clone()), crate::java_into_object(jcall!(self.file).getAbsolutePath()));
-        jcall!(filePropertyHashMap).put(crate::java_into_object({ let java_field = jcall!(fileData).CANONICAL_PATH.clone(); java_field }.clone()), crate::java_into_object(jcall!(self.file).getCanonicalPath()));
-        jcall!(filePropertyHashMap).put(crate::java_into_object({ let java_field = jcall!(fileData).NAME.clone(); java_field }.clone()), crate::java_into_object(jcall!(self.file).getName()));
-        jcall!(filePropertyHashMap).put(crate::java_into_object({ let java_field = jcall!(fileData).PARENT.clone(); java_field }.clone()), crate::java_into_object(jcall!(self.file).getParent()));
-        jcall!(filePropertyHashMap).put(crate::java_into_object({ let java_field = jcall!(fileData).PATH.clone(); java_field }.clone()), crate::java_into_object(jcall!(self.file).getPath()));
+        jcall!(filePropertyHashMap).put(crate::java_into_object(({ let java_field = jcall!(fileData).ROOT_NAME.clone(); java_field }).clone()), crate::java_into_object(rootFileName.clone()));
+        jcall!(filePropertyHashMap).put(crate::java_into_object(({ let java_field = jcall!(fileData).ISFILE.clone(); java_field }).clone()), crate::java_into_object(jcall!(Some(jcall!(self.file).isFile())).toString()));
+        jcall!(filePropertyHashMap).put(crate::java_into_object(({ let java_field = jcall!(fileData).ISDIRECTORY.clone(); java_field }).clone()), crate::java_into_object(jcall!(Some(jcall!(self.file).isDirectory())).toString()));
+        jcall!(filePropertyHashMap).put(crate::java_into_object(({ let java_field = jcall!(fileData).ISHIDDEN.clone(); java_field }).clone()), crate::java_into_object(jcall!(Some(jcall!(self.file).isHidden())).toString()));
+        jcall!(filePropertyHashMap).put(crate::java_into_object(({ let java_field = jcall!(fileData).ISABSOLUTE.clone(); java_field }).clone()), crate::java_into_object(jcall!(Some(jcall!(self.file).isAbsolute())).toString()));
+        jcall!(filePropertyHashMap).put(crate::java_into_object(({ let java_field = jcall!(fileData).ABSOLUTE_PATH.clone(); java_field }).clone()), crate::java_into_object(jcall!(self.file).getAbsolutePath()));
+        jcall!(filePropertyHashMap).put(crate::java_into_object(({ let java_field = jcall!(fileData).CANONICAL_PATH.clone(); java_field }).clone()), crate::java_into_object(jcall!(self.file).getCanonicalPath()));
+        jcall!(filePropertyHashMap).put(crate::java_into_object(({ let java_field = jcall!(fileData).NAME.clone(); java_field }).clone()), crate::java_into_object(jcall!(self.file).getName()));
+        jcall!(filePropertyHashMap).put(crate::java_into_object(({ let java_field = jcall!(fileData).PARENT.clone(); java_field }).clone()), crate::java_into_object(jcall!(self.file).getParent()));
+        jcall!(filePropertyHashMap).put(crate::java_into_object(({ let java_field = jcall!(fileData).PATH.clone(); java_field }).clone()), crate::java_into_object(jcall!(self.file).getPath()));
         return filePropertyHashMap.clone();
     }
 }

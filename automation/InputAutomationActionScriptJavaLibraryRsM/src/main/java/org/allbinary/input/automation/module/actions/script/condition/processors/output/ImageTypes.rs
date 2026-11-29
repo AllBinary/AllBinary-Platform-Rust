@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module.actions.script.condition.processors.output
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -65,7 +65,7 @@ impl ImageTypes {
         let mut nodeList: Option<Rc<RefCell<NodeList>>> = jcall!(node).getChildNodes();
         for index in (0..{ let java_bound = jcall!(nodeList).getLength(); java_bound }) {
             let mut childNode: Option<Rc<RefCell<Node>>> = jcall!(nodeList).item(index.clone());
-            if jcall!(jcall!(childNode).getNodeName()).compareTo(unsafe { ImageActionScriptOutputData_TYPE.clone() }.clone()) == 0 {
+            if jcall!(jcall!(childNode).getNodeName()).compareTo(unsafe { crate::org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::ImageActionScriptOutputData_TYPE.clone() }.clone()) == 0 {
                 let mut nextImageTypeString: String = DomNodeHelper::getTextNodeValue(childNode.clone());
                 jcall!(this.getVector()).add(crate::java_into_object(InputImageType::getInstance(nextImageTypeString.clone())));
             } else {
@@ -97,11 +97,11 @@ impl ImageTypes {
 
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
-        let mut newNode: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(unsafe { ImageActionScriptOutputData_TYPES.clone() }.clone());
+        let mut newNode: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(unsafe { crate::org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::ImageActionScriptOutputData_TYPES.clone() }.clone());
         let mut size: i32 = jcall!(self.vector).size();
         for index in (0..size) {
             let mut imageType: Option<Rc<RefCell<InputImageType>>> = { let java_object = (jcall!(self.vector).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<InputImageType>>>>().expect("ClassCastException").clone()) };
-            jcall!(newNode).appendChild(ModDomHelper::createTextNode(document.clone(), unsafe { ImageActionScriptOutputData_TYPE.clone() }.clone(), jcall!(imageType).getName()));
+            jcall!(newNode).appendChild(ModDomHelper::createTextNode(document.clone(), unsafe { crate::org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::ImageActionScriptOutputData_TYPE.clone() }.clone(), jcall!(imageType).getName()));
         }
         return newNode.clone();
     }

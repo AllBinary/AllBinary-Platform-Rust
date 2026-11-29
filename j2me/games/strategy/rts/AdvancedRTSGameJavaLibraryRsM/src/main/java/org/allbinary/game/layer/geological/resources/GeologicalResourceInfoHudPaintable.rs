@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.geological.resources
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -76,8 +76,8 @@ impl GeologicalResourceInfoHudPaintable {
 
     pub fn updateSelectionInfo(&mut self) {
         self.base.updateSelectionInfo();
-        let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> { panic!("ClassCastException: a Rust dyn PathFindingLayerInterface cannot be cast to RTSLayer") })();
-        let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!({ let java_field = jcall!(rtsLayer).as_RTSLayer_mut().geographicMapCellPositionAreaBase.clone(); java_field }).as_GeographicMapCellPositionAreaBase_mut().getOccupyingGeographicMapCellPositionList();
+        let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> = panic!("ClassCastException: a Rust dyn PathFindingLayerInterface cannot be cast to RTSLayer");
+        let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(({ let java_field = jcall!(rtsLayer).as_RTSLayer_mut().geographicMapCellPositionAreaBase.clone(); java_field })).as_GeographicMapCellPositionAreaBase_mut().getOccupyingGeographicMapCellPositionList();
         let mut total: i32 = 0;
         {
             let mut index: i32 = jcall!(list).size();

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.globals
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -30,7 +30,7 @@ macro_rules! jcall {
 pub struct URLGLOBALS {
 }
 
-pub static mut URLGLOBALS_urlGlobalsInterface: std::cell::LazyCell<Option<Rc<RefCell<dyn crate::org::allbinary::globals::UrlGlobalsInterface::UrlGlobalsInterfaceDyn>>>> = std::cell::LazyCell::new(|| AppUrlGlobals_NULL_APP_URL_GLOBALS.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::globals::UrlGlobalsInterface::UrlGlobalsInterfaceDyn>>));
+pub static mut URLGLOBALS_urlGlobalsInterface: std::cell::LazyCell<Option<Rc<RefCell<dyn crate::org::allbinary::globals::UrlGlobalsInterface::UrlGlobalsInterfaceDyn>>>> = std::cell::LazyCell::new(|| crate::org::allbinary::globals::AppUrlGlobals::AppUrlGlobals_NULL_APP_URL_GLOBALS.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::globals::UrlGlobalsInterface::UrlGlobalsInterfaceDyn>>));
 
 impl URLGLOBALS {
 

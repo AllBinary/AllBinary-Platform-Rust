@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.j2me.workarea
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -57,7 +57,7 @@ impl WorkAreaDom {
             let mut numberOfworkAreas: i32 = jcall!(workAreaNodeList).getLength();
             if numberOfworkAreas == 1 {
                 let mut numberOfNodes: i32 = jcall!(workAreaNodeList).getLength();
-                let mut nameNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList(WorkAreaDom_NAME.with(Clone::clone).clone(), jcall!(jcall!(workAreaNodeList).item(0)).getChildNodes());
+                let mut nameNode: Option<Rc<RefCell<Node>>> = jcall!(DomHelper::getInstance()).searchNodeList_String_BasicArrayList(WorkAreaDom_NAME.with(Clone::clone).clone(), jcall!(jcall!(workAreaNodeList).item(0)).getChildNodes());
                 let mut nameTextNode: Option<Rc<RefCell<Node>>> = jcall!(nameNode).getFirstChild();
                 this.name = { let java_value = (jcall!(nameTextNode).getNodeValue()).clone(); java_value };
             } else {

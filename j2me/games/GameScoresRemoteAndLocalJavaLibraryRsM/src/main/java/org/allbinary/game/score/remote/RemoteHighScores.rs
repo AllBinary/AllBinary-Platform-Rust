@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.score.remote
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -108,7 +108,7 @@ impl RemoteHighScores {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(RemoteErrorHighScoresSingletonFactory::getInstance()), { let java_field = jcall!(commonStrings).GET_INSTANCE.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(RemoteErrorHighScoresSingletonFactory::getInstance()), ({ let java_field = jcall!(commonStrings).GET_INSTANCE.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             return RemoteErrorHighScoresSingletonFactory::getInstance();
             None
             }
@@ -123,7 +123,7 @@ impl RemoteHighScores {
 
     pub fn update(&mut self, mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>) {
         jcall!(self.getList()).clear();
-        let mut vector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_object = (jcall!(hashtable).get(crate::java_into_object(crate::java_into_object(({ let java_field = jcall!(RemoteHighScoresData::RemoteHighScoresData::getInstance()).HIGH_SCORES.clone(); java_field }).clone())))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>().expect("ClassCastException").clone()) };
+        let mut vector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_object = (jcall!(hashtable).get(crate::java_into_object(crate::java_into_object((({ let java_field = jcall!(RemoteHighScoresData::RemoteHighScoresData::getInstance()).HIGH_SCORES.clone(); java_field })).clone())))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>().expect("ClassCastException").clone()) };
         if vector.is_some() {
             let mut size: i32 = jcall!(vector).size();
             for index in (0..size) {
@@ -135,13 +135,13 @@ impl RemoteHighScores {
                 jcall!(self.getList()).add(crate::java_into_object(highScore.clone()));
             }
         } else {
-            let mut NEXT_ELEMENT: String = jcall!(StringMaker::new()).append({ let java_field = jcall!(CommonLabels::getInstance()).NEXT.clone(); java_field }.clone()).append(String::from("Element: ")).toString();
+            let mut NEXT_ELEMENT: String = jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonLabels::getInstance()).NEXT.clone(); java_field }).clone()).append(String::from("Element: ")).toString();
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
             let mut enumeration: Option<Rc<RefCell<dyn Enumeration>>> = jcall!(hashtable).elements();
             let mut nextElement: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = None;
             while jcall!(self.enumerationUtil).hasMoreElements(enumeration.clone()) {
                 nextElement = { let java_value = (jcall!(self.enumerationUtil).nextElement(enumeration.clone())).clone(); java_value };
-                jcall!(self.logUtil).putF(format!("{}{}", NEXT_ELEMENT, crate::java::lang::Object::java_object_string(&nextElement)), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).PROCESS.clone(); java_field }.clone());
+                jcall!(self.logUtil).putF(format!("{}{}", NEXT_ELEMENT, crate::java::lang::Object::java_object_string(&nextElement)), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).PROCESS.clone(); java_field }).clone());
             }
         }
     }

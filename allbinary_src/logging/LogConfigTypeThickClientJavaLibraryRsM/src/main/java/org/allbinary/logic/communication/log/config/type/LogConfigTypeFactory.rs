@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.log.config.type
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -73,8 +73,8 @@ impl LogConfigTypeFactory {
         this.REPLACE = LogConfigType::new(String::from("Replace"), this.NO_DESCRIPTION.clone());
         this.REPLACE_INFO = LogConfigType::new(String::from("Replace Info"), this.NO_DESCRIPTION.clone());
         this.REPLACEERROR = LogConfigType::new(String::from("Replace Error"), this.NO_DESCRIPTION.clone());
-        jcall!(unsafe { LogConfigTypes_LOGGING.clone() }).add(crate::java_into_object(this.OS.clone()));
-        jcall!(unsafe { LogConfigTypes_LOGGING.clone() }).add(crate::java_into_object(this.FACTORYERROR.clone()));
+        jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).add(crate::java_into_object(this.OS.clone()));
+        jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).add(crate::java_into_object(this.FACTORYERROR.clone()));
         this
     }
 

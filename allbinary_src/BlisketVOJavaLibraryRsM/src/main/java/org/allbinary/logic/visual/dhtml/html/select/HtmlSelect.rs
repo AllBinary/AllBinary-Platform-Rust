@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.dhtml.html.select
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -139,12 +139,12 @@ impl HtmlSelect {
 
     pub fn getOptions(&mut self) -> String {
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
-        let mut result: String = { let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone();
+        let mut result: String = ({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone();
         let mut optionsArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(self.options).toArray();
         let mut optionsSize: i32 = (optionsArray.len() as i32).clone();
         for i in (0..optionsSize) {
             let mut value: String = { let java_object = (optionsArray[(i) as usize]).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
-            if true && (value.cmp(&{ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()) as i32) != 0 {
+            if true && (value.cmp(&({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()) as i32) != 0 {
                 result += &self.STARTOPTION.clone();
                 result += &self.END.clone();
                 result += &value.clone();
@@ -157,7 +157,7 @@ impl HtmlSelect {
 
     pub fn toString(&mut self) -> String {
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
-        let mut result: String = { let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone();
+        let mut result: String = ({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone();
         let mut attributeKeys: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(jcall!(self.otherAttributes).keySet()).toArray();
         let mut attributeSize: i32 = (attributeKeys.len() as i32).clone();
         result = self.before.clone();
@@ -171,7 +171,7 @@ impl HtmlSelect {
         for i in (0..attributeSize) {
             let mut key: String = { let java_object = (attributeKeys[(i) as usize]).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
             let mut value: String = { let java_object = (jcall!(self.base.otherAttributes).get(crate::java_into_object(key.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
-            if true && (value.cmp(&{ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()) as i32) != 0 {
+            if true && (value.cmp(&({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()) as i32) != 0 {
                 result += &key.clone();
                 result += &String::from("=\"");
                 result += &value.clone();

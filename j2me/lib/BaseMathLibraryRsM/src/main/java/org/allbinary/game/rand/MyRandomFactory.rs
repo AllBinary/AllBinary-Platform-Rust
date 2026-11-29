@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.rand
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -34,6 +34,15 @@ impl Random {
     pub fn nextInt(&mut self) -> i32 {
         self.seed = self.seed.wrapping_mul(0x5DEECE66D).wrapping_add(11) & ((1u64 << 48) - 1);
         (self.seed >> 16) as u32 as i32
+    }
+    // Java nextBytes(bytes) fills the array: the converted code assigns the array these count random bytes
+    pub fn java_next_bytes(&mut self, count: usize) -> Vec<i8> {
+        let mut bytes: Vec<i8> = Vec::with_capacity(count);
+        while bytes.len() < count {
+            let value = self.nextInt();
+            for shift in 0..4 { if bytes.len() < count { bytes.push((value >> (8 * shift)) as i8); } }
+        }
+        bytes
     }
 }
 use crate::java::lang::RuntimeException::*;
@@ -155,7 +164,7 @@ impl MyRandomFactory {
         let mut commonSeps: Option<Rc<RefCell<CommonSeps>>> = CommonSeps::getInstance();
         let mut size2: i32 = 100;
         for index in (0..size2) {
-            jcall!(stringBuilder).appendint(jcall!(randomFactory).getAbsoluteNextInt(3)).append({ let java_field = jcall!(commonSeps).COMMA.clone(); java_field }.clone());
+            jcall!(stringBuilder).appendint(jcall!(randomFactory).getAbsoluteNextInt(3)).append(({ let java_field = jcall!(commonSeps).COMMA.clone(); java_field }).clone());
         }
         println!("{}", jcall!(stringBuilder).toString());
         jcall!(stringBuilder).delete(0, jcall!(stringBuilder).length());
@@ -168,12 +177,12 @@ impl MyRandomFactory {
         }
         jcall!(randomFactory).shuffle2(intArray.clone(), intArray2.clone());
         for index in (0..size) {
-            jcall!(stringBuilder).appendint(intArray[(index) as usize].clone()).append({ let java_field = jcall!(commonSeps).COMMA.clone(); java_field }.clone());
+            jcall!(stringBuilder).appendint(intArray[(index) as usize].clone()).append(({ let java_field = jcall!(commonSeps).COMMA.clone(); java_field }).clone());
         }
         println!("{}", jcall!(stringBuilder).toString());
         jcall!(stringBuilder).delete(0, jcall!(stringBuilder).length());
         for index in (0..size) {
-            jcall!(stringBuilder).appendint(intArray2[(index) as usize].clone()).append({ let java_field = jcall!(commonSeps).COMMA.clone(); java_field }.clone());
+            jcall!(stringBuilder).appendint(intArray2[(index) as usize].clone()).append(({ let java_field = jcall!(commonSeps).COMMA.clone(); java_field }).clone());
         }
         println!("{}", jcall!(stringBuilder).toString());
         let mut found: bool = false;

@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.modules.admin.configuration
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -66,8 +66,8 @@ impl AdminConfiguration {
         };
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
-        jcall!(this.logUtil).putF({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
-        this.contextConfigurationInterface = { let java_value = (jcall!(ContextConfigurationInterfaceFactory::getInstance()).getInstance1(AdminConfigurationData_CONTEXTNAME.with(Clone::clone).clone())).clone(); java_value };
+        jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
+        this.contextConfigurationInterface = { let java_value = (jcall!(ContextConfigurationInterfaceFactory::getInstance()).getInstance1_String(crate::org::allbinary::business::user::modules::admin::configuration::AdminConfigurationData::AdminConfigurationData_CONTEXTNAME.with(Clone::clone).clone())).clone(); java_value };
         this
     }
 
@@ -84,7 +84,7 @@ impl AdminConfiguration {
         };
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
-        jcall!(this.logUtil).putF({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+        jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         { let java_arguments = (jcall!(RequestParams::new1(request.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::communication::http::request::RequestParams::RequestParamsDyn>>)).toHashMap(),); this.getFormData(java_arguments.0) };
         this
     }
@@ -102,7 +102,7 @@ impl AdminConfiguration {
         };
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
-        jcall!(this.logUtil).putF({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+        jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         this.getFormData(storeHashMap.clone());
         this
     }
@@ -114,8 +114,8 @@ impl AdminConfiguration {
 
     // throws Exception
     pub fn getFormData(&mut self, mut storeHashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getFormData"));
-        self.setContextConfigurationInterface((ContextConfiguration::new1(storeHashMap.clone())).clone() /* as ContextConfigurationInterface */);
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getFormData"));
+        self.setContextConfigurationInterface((ContextConfiguration::new1(storeHashMap.clone())).clone().map(|reference| reference as Rc<RefCell<dyn ContextConfigurationInterface>>));
     }
     
 
@@ -123,8 +123,8 @@ impl AdminConfiguration {
     // synchronized
     pub fn write(&mut self) {
         let mut contextConfigurationDomDocumentMapping: Option<Rc<RefCell<ContextConfigurationDomDocumentMapping>>> = ContextConfigurationDomDocumentMapping::new(self.getContextConfigurationInterface());
-        let mut cryptFileWriter: Option<Rc<RefCell<CryptFileWriter>>> = CryptFileWriter::new({ let java_field = jcall!(ContextConfigurationData::getInstance()).UNCRYPTED_EXTENSION.clone(); java_field }.clone(), { let java_field = jcall!(ContextConfigurationData::getInstance()).ENCRYPTED_EXTENSION.clone(); java_field }.clone());
-        jcall!(cryptFileWriter).write(ContextConfigurationPathUtil::getAbPath(AdminConfigurationData_CONTEXTNAME.with(Clone::clone).clone()), jcall!(contextConfigurationDomDocumentMapping).toXmlDoc());
+        let mut cryptFileWriter: Option<Rc<RefCell<CryptFileWriter>>> = CryptFileWriter::new(({ let java_field = jcall!(ContextConfigurationData::getInstance()).UNCRYPTED_EXTENSION.clone(); java_field }).clone(), ({ let java_field = jcall!(ContextConfigurationData::getInstance()).ENCRYPTED_EXTENSION.clone(); java_field }).clone());
+        jcall!(cryptFileWriter).write(ContextConfigurationPathUtil::getAbPath(crate::org::allbinary::business::user::modules::admin::configuration::AdminConfigurationData::AdminConfigurationData_CONTEXTNAME.with(Clone::clone).clone()), jcall!(contextConfigurationDomDocumentMapping).toXmlDoc());
     }
     
 

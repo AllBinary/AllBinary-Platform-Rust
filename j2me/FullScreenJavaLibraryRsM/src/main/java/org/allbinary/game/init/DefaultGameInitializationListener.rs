@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.init
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -80,7 +80,7 @@ impl DefaultGameInitializationListener {
     
 
     pub fn onEvent(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) {
-        ForcedLogUtil::log({ let java_field = jcall!(EventStrings::getInstance()).PERFORMANCE_MESSAGE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
+        ForcedLogUtil::log(({ let java_field = jcall!(EventStrings::getInstance()).PERFORMANCE_MESSAGE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
     }
     
 
@@ -88,9 +88,9 @@ impl DefaultGameInitializationListener {
         let mut ON_GAME_INITIALIZED: String = String::from("onGameInitialized");
         let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ON_GAME_INITIALIZED.clone());
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ON_GAME_INITIALIZED.clone());
             while !jcall!(self.swtJOGLProcessor).isHolderCreated() {
-                jcall!(self.logUtil).putF({ let java_field = jcall!(commonStrings).UPDATE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ON_GAME_INITIALIZED.clone());
+                jcall!(self.logUtil).putF(({ let java_field = jcall!(commonStrings).UPDATE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ON_GAME_INITIALIZED.clone());
                 std::thread::sleep(std::time::Duration::from_millis((20) as u64));
             }
             jcall!(FeatureResourceInitializationUtil::getInstance()).init(jcall!(gameInitializedEvent).getLevel());
@@ -104,7 +104,7 @@ impl DefaultGameInitializationListener {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ON_GAME_INITIALIZED.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ON_GAME_INITIALIZED.clone(), crate::java_into_object(e.clone()));
             }
         }
     }

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.physics.movement
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -58,7 +58,7 @@ impl BasicGravityConstantVelocityMovement {
     // throws Exception
     pub fn process(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>>>) {
         { let java_arguments = (layer.clone(),); self.base.process(java_arguments.0) };
-        { let java_receiver = self.gravityUtil.clone(); let java_arguments = (self.getVelocityProperties(), { let java_field = jcall!(self.gravityUtil).GAME_GRAVITY_VELOCITY.clone(); java_field }.clone(),); jcall!(java_receiver).process(java_arguments.0, java_arguments.1); };
+        { let java_receiver = self.gravityUtil.clone(); let java_arguments = (self.getVelocityProperties(), ({ let java_field = jcall!(self.gravityUtil).GAME_GRAVITY_VELOCITY.clone(); java_field }).clone(),); jcall!(java_receiver).process(java_arguments.0, java_arguments.1); };
     }
 }
 impl std::ops::Deref for BasicGravityConstantVelocityMovement {

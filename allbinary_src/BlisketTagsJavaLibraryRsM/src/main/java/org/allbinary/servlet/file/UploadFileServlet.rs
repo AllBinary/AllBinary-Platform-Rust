@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.servlet.file
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -41,6 +41,8 @@ use crate::org::allbinary::logic::string::StringMaker::StringMaker;
 use crate::org::allbinary::servlet::BlisketServletUtil::BlisketServletUtil;
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::org::apache::commons::fileupload::FileItem::FileItem;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 
 // Borrows the object of a Java reference
@@ -86,7 +88,7 @@ impl UploadFileServlet {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             jcall!(BlisketServletUtil::getInstance()).init(request.clone());
             self.requestHashMap = { let java_value = (jcall!(MultipartRequestParams::new1(request.clone())).toHashMap()).clone(); java_value };
-            let mut filePath: String = { let java_object = ({ let java_receiver = self.requestHashMap.clone(); let java_arguments = (crate::java_into_object({ let java_field = jcall!(FileUploadData::getInstance()).UPLOAD_TO_FILE_PATH.clone(); java_field }.clone()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+            let mut filePath: String = { let java_object = ({ let java_receiver = self.requestHashMap.clone(); let java_arguments = (crate::java_into_object(({ let java_field = jcall!(FileUploadData::getInstance()).UPLOAD_TO_FILE_PATH.clone(); java_field }).clone()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
             if false {
                 isError = true;
                 jcall!(response).sendError(unsafe { crate::javax::servlet::http::HttpServletResponse::HttpServletResponse_SC_NOT_FOUND.clone() }.clone());
@@ -112,8 +114,8 @@ impl UploadFileServlet {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEWERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("processRequest()"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEWERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("processRequest()"), crate::java_into_object(e.clone()));
             }
             isError = true;
             jcall!(response).sendError(unsafe { crate::javax::servlet::http::HttpServletResponse::HttpServletResponse_SC_NOT_FOUND.clone() }.clone());
@@ -133,14 +135,14 @@ impl UploadFileServlet {
     pub fn saveFile(&mut self, mut filePath: String) {
         let mut fileOutputStream: Option<Rc<RefCell<AbFileOutputStream>>> = None;
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut fileItem: Option<Rc<RefCell<FileItem>>> = ({ let java_receiver = self.requestHashMap.clone(); let java_arguments = (crate::java_into_object({ let java_field = jcall!(FileUploadData::getInstance()).FILE_DATA.clone(); java_field }.clone()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone() /* as FileItem */;
+            let mut fileItem: Option<Rc<RefCell<FileItem>>> = ({ let java_receiver = self.requestHashMap.clone(); let java_arguments = (crate::java_into_object(({ let java_field = jcall!(FileUploadData::getInstance()).FILE_DATA.clone(); java_field }).clone()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone() /* as FileItem */;
             if fileItem.is_some() && jcall!(fileItem).getSize() > 1 {
                 self.fileName = { let java_value = (jcall!(HttpRequestUtil::getInstance()).generateFileName(jcall!(fileItem).getName())).clone(); java_value };
                 if filePath.ends_with(&String::from("/")) || filePath.ends_with(&String::from("\\")) {
                     filePath = format!("{}{}", filePath, self.fileName);
                 }
                 let mut file: Option<Rc<RefCell<AbFile>>> = AbFile::createAbFile(format!("{}{}", URLGLOBALS::getWebappPath(), filePath));
-                if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).HTTPREQUEST.clone(); java_field }.clone()) {
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).HTTPREQUEST.clone(); java_field }).clone())) {
                     let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
                     jcall!(stringBuffer).append(String::from("Uploaded File: "));
                     jcall!(stringBuffer).append(self.fileName.clone());

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.http.request
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -68,12 +68,12 @@ impl AbeHttpRequestInfo {
         this.abeHttpRequestInfoData = AbeHttpRequestInfoData::getInstance();
         this.commonSeps = CommonSeps::getInstance();
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
-        this.httpUserAgent = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(this.abeHttpRequestInfoData).HTTP_USER_AGENT.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
-        this.remoteAddress = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(this.abeHttpRequestInfoData).REMOTE_ADDRESS.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
-        this.remoteHost = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(this.abeHttpRequestInfoData).REMOTE_HOST.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
-        this.remoteHostByAddr = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(this.abeHttpRequestInfoData).REMOTE_HOST_BY_ADDRESS.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
-        this.remotePort = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(this.abeHttpRequestInfoData).REMOTE_PORT.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
-        this.requestedFilePath = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(this.abeHttpRequestInfoData).REQUEST_FILE_PATH.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
+        this.httpUserAgent = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(this.abeHttpRequestInfoData).HTTP_USER_AGENT.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
+        this.remoteAddress = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(this.abeHttpRequestInfoData).REMOTE_ADDRESS.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
+        this.remoteHost = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(this.abeHttpRequestInfoData).REMOTE_HOST.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
+        this.remoteHostByAddr = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(this.abeHttpRequestInfoData).REMOTE_HOST_BY_ADDRESS.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
+        this.remotePort = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(this.abeHttpRequestInfoData).REMOTE_PORT.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
+        this.requestedFilePath = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(this.abeHttpRequestInfoData).REQUEST_FILE_PATH.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
         this
     }
 
@@ -98,7 +98,7 @@ impl AbeHttpRequestInfo {
         this.abeHttpRequestInfoData = AbeHttpRequestInfoData::getInstance();
         this.commonSeps = CommonSeps::getInstance();
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
-        this.httpUserAgent = { let java_value = ({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone(); java_value }.clone();
+        this.httpUserAgent = { let java_value = (({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field })).clone(); java_value }.clone();
         let mut enumuration: Option<Rc<RefCell<dyn Enumeration>>> = jcall!(httpServletRequest).getHeaderNames();
         while jcall!(enumuration).hasMoreElements() {
             let mut key: String = { let java_object = (jcall!(enumuration).nextElement()).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
@@ -107,7 +107,7 @@ impl AbeHttpRequestInfo {
                 this.httpUserAgent = format!("{}{}", format!("{}{}", format!("{}{}", String::from("key: "), key), String::from(" value: ")), value);
             }
         }
-        this.remoteHostByAddr = { let java_value = ({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone(); java_value }.clone();
+        this.remoteHostByAddr = { let java_value = (({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field })).clone(); java_value }.clone();
         this.remoteAddress = { let java_value = (jcall!(httpServletRequest).getRemoteAddr()).clone(); java_value };
         this.remoteHost = { let java_value = (jcall!(httpServletRequest).getRemoteHost()).clone(); java_value };
         this.requestedFilePath = { let java_value = (jcall!(httpServletRequest).getServletPath()).clone(); java_value };
@@ -122,12 +122,12 @@ impl AbeHttpRequestInfo {
 
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(self.abeHttpRequestInfoData).HTTP_USER_AGENT.clone(); java_field }.clone()), crate::java_into_object(self.httpUserAgent.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(self.abeHttpRequestInfoData).REMOTE_ADDRESS.clone(); java_field }.clone()), crate::java_into_object(self.remoteAddress.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(self.abeHttpRequestInfoData).REMOTE_HOST.clone(); java_field }.clone()), crate::java_into_object(self.remoteHost.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(self.abeHttpRequestInfoData).REMOTE_HOST_BY_ADDRESS.clone(); java_field }.clone()), crate::java_into_object(self.remoteHostByAddr.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(self.abeHttpRequestInfoData).REMOTE_PORT.clone(); java_field }.clone()), crate::java_into_object(self.remotePort.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(self.abeHttpRequestInfoData).REQUEST_FILE_PATH.clone(); java_field }.clone()), crate::java_into_object(self.requestedFilePath.clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(self.abeHttpRequestInfoData).HTTP_USER_AGENT.clone(); java_field }).clone()), crate::java_into_object(self.httpUserAgent.clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(self.abeHttpRequestInfoData).REMOTE_ADDRESS.clone(); java_field }).clone()), crate::java_into_object(self.remoteAddress.clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(self.abeHttpRequestInfoData).REMOTE_HOST.clone(); java_field }).clone()), crate::java_into_object(self.remoteHost.clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(self.abeHttpRequestInfoData).REMOTE_HOST_BY_ADDRESS.clone(); java_field }).clone()), crate::java_into_object(self.remoteHostByAddr.clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(self.abeHttpRequestInfoData).REMOTE_PORT.clone(); java_field }).clone()), crate::java_into_object(self.remotePort.clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(self.abeHttpRequestInfoData).REQUEST_FILE_PATH.clone(); java_field }).clone()), crate::java_into_object(self.requestedFilePath.clone()));
         return hashMap.clone();
     }
     
@@ -145,7 +145,7 @@ impl AbeHttpRequestInfo {
     
 
     pub fn toString(&mut self) -> String {
-        return jcall!(StringMaker::new()).append(self.NAME.clone()).append({ let java_field = jcall!(self.commonSeps).COLON_SEP.clone(); java_field }.clone()).append({ let java_field = jcall!(self.abeHttpRequestInfoData).HTTP_USER_AGENT.clone(); java_field }.clone()).append({ let java_field = jcall!(self.commonSeps).COLON_SEP.clone(); java_field }.clone()).append(self.httpUserAgent.clone()).append({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }.clone()).append({ let java_field = jcall!(self.abeHttpRequestInfoData).REMOTE_ADDRESS.clone(); java_field }.clone()).append({ let java_field = jcall!(self.commonSeps).COLON_SEP.clone(); java_field }.clone()).append(self.remoteAddress.clone()).append({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }.clone()).append({ let java_field = jcall!(self.abeHttpRequestInfoData).REMOTE_HOST.clone(); java_field }.clone()).append({ let java_field = jcall!(self.commonSeps).COLON_SEP.clone(); java_field }.clone()).append(self.remoteHost.clone()).append({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }.clone()).append({ let java_field = jcall!(self.abeHttpRequestInfoData).REMOTE_HOST_BY_ADDRESS.clone(); java_field }.clone()).append({ let java_field = jcall!(self.commonSeps).COLON_SEP.clone(); java_field }.clone()).append(self.remoteHostByAddr.clone()).append({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }.clone()).append({ let java_field = jcall!(self.abeHttpRequestInfoData).REMOTE_PORT.clone(); java_field }.clone()).append({ let java_field = jcall!(self.commonSeps).COLON_SEP.clone(); java_field }.clone()).append(self.remotePort.clone()).append({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }.clone()).append({ let java_field = jcall!(self.abeHttpRequestInfoData).REQUEST_FILE_PATH.clone(); java_field }.clone()).append({ let java_field = jcall!(self.commonSeps).COLON_SEP.clone(); java_field }.clone()).append(self.requestedFilePath.clone()).toString();
+        return jcall!(StringMaker::new()).append(self.NAME.clone()).append(({ let java_field = jcall!(self.commonSeps).COLON_SEP.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.abeHttpRequestInfoData).HTTP_USER_AGENT.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.commonSeps).COLON_SEP.clone(); java_field }).clone()).append(self.httpUserAgent.clone()).append(({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.abeHttpRequestInfoData).REMOTE_ADDRESS.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.commonSeps).COLON_SEP.clone(); java_field }).clone()).append(self.remoteAddress.clone()).append(({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.abeHttpRequestInfoData).REMOTE_HOST.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.commonSeps).COLON_SEP.clone(); java_field }).clone()).append(self.remoteHost.clone()).append(({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.abeHttpRequestInfoData).REMOTE_HOST_BY_ADDRESS.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.commonSeps).COLON_SEP.clone(); java_field }).clone()).append(self.remoteHostByAddr.clone()).append(({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.abeHttpRequestInfoData).REMOTE_PORT.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.commonSeps).COLON_SEP.clone(); java_field }).clone()).append(self.remotePort.clone()).append(({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.abeHttpRequestInfoData).REQUEST_FILE_PATH.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.commonSeps).COLON_SEP.clone(); java_field }).clone()).append(self.requestedFilePath.clone()).toString();
     }
 }
 

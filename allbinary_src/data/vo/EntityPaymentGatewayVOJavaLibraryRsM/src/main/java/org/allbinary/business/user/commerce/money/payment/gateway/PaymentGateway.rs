@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.commerce.money.payment.gateway
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -208,32 +208,32 @@ impl PaymentGateway {
 
     pub fn getFormData(&mut self, mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>) {
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
-        let mut empty: String = { let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        self.storeName = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        self.name = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_NAME.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        self.enable = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(EntryData::getInstance()).ENABLE.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
+        let mut empty: String = ({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        self.storeName = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.name = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_NAME.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.enable = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(EntryData::getInstance()).ENABLE.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
         self.paymentMethod = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object(crate::org::allbinary::business::user::commerce::money::payment::PaymentData::PaymentData_METHOD.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
-        self.mode = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_MODE.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
-        self.testProtocol = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_TESTPROTOCOL.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
-        self.testServer = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_TESTSERVER.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
-        self.testPort = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_TESTPORT.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
-        self.testPath = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_TESTPATH.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.mode = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_MODE.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
+        self.testProtocol = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_TESTPROTOCOL.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
+        self.testServer = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_TESTSERVER.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
+        self.testPort = { let java_value = (jcall!(stringUtil).getNonNull({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_TESTPORT.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() })).clone(); java_value };
+        self.testPath = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_TESTPATH.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.testPath = empty.clone();
         }
-        self.serverProtocol = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_SERVERPROTOCOL.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.serverProtocol = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SERVERPROTOCOL.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.serverProtocol = empty.clone();
         }
-        self.server = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_SERVER.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.server = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SERVER.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.server = empty.clone();
         }
-        self.serverPort = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_SERVERPORT.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.serverPort = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SERVERPORT.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.serverPort = empty.clone();
         }
-        self.serverPath = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_SERVERPATH.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.serverPath = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SERVERPATH.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.serverPath = empty.clone();
         }
@@ -245,79 +245,79 @@ impl PaymentGateway {
         if false {
             self.password = empty.clone();
         }
-        self.timeout = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_TIMEOUT.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.timeout = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_TIMEOUT.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.timeout = empty.clone();
         }
-        self.proxyProtocol = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_PROXYPROTOCOL.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.proxyProtocol = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_PROXYPROTOCOL.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.proxyProtocol = empty.clone();
         }
-        self.proxyServer = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_PROXYSERVER.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.proxyServer = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_PROXYSERVER.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.proxyServer = empty.clone();
         }
-        self.proxyPort = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_PROXYPORT.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.proxyPort = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_PROXYPORT.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.proxyPort = empty.clone();
         }
-        self.proxyPath = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_PROXYPATH.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.proxyPath = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_PROXYPATH.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.proxyPath = empty.clone();
         }
-        self.proxyUserName = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_PROXYUSERNAME.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.proxyUserName = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_PROXYUSERNAME.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.proxyUserName = empty.clone();
         }
-        self.proxyPassword = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_PROXYPASSWORD.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.proxyPassword = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_PROXYPASSWORD.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.proxyPassword = empty.clone();
         }
-        self.proxyTimeout = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_PROXYTIMEOUT.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.proxyTimeout = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_PROXYTIMEOUT.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.proxyTimeout = empty.clone();
         }
-        self.special1 = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL1.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.special1 = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL1.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.special1 = empty.clone();
         }
-        self.special2 = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL2.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.special2 = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL2.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.special2 = empty.clone();
         }
-        self.special3 = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL3.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.special3 = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL3.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.special3 = empty.clone();
         }
-        self.special4 = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL4.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.special4 = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL4.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.special4 = empty.clone();
         }
-        self.special5 = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL5.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.special5 = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL5.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.special5 = empty.clone();
         }
-        self.special6 = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL6.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.special6 = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL6.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.special6 = empty.clone();
         }
-        self.special7 = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL7.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.special7 = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL7.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.special7 = empty.clone();
         }
-        self.special8 = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL8.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.special8 = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL8.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.special8 = empty.clone();
         }
-        self.special9 = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL9.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.special9 = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL9.with(Clone::clone)).toString()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.special9 = empty.clone();
         }
-        self.lastModified = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(EntryData::getInstance()).LASTMODIFIED.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.lastModified = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(EntryData::getInstance()).LASTMODIFIED.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.lastModified = empty.clone();
         }
-        self.timeEntered = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(EntryData::getInstance()).TIMECREATED.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.timeEntered = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(EntryData::getInstance()).TIMECREATED.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         if false {
             self.timeEntered = empty.clone();
         }
@@ -674,57 +674,57 @@ impl PaymentGateway {
     // Java overloaded method: Rust needs a different name
     pub fn toHashMap1(&mut self, mut isEncrypted: bool) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut paymentGatewayHashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        jcall!(paymentGatewayHashMap).put(crate::java_into_object({ let java_field = jcall!(EntryData::getInstance()).ENABLE.clone(); java_field }.clone()), crate::java_into_object(self.enable.clone()));
-        jcall!(paymentGatewayHashMap).put(crate::java_into_object({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object(self.storeName.clone()));
-        jcall!(paymentGatewayHashMap).put({ let java_argument = crate::java_into_object(jcall!(PaymentGatewayData_NAME.with(Clone::clone)).toString()); java_argument }, crate::java_into_object(self.getName()));
+        jcall!(paymentGatewayHashMap).put(crate::java_into_object(({ let java_field = jcall!(EntryData::getInstance()).ENABLE.clone(); java_field }).clone()), crate::java_into_object(self.enable.clone()));
+        jcall!(paymentGatewayHashMap).put(crate::java_into_object(({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(self.storeName.clone()));
+        jcall!(paymentGatewayHashMap).put({ let java_argument = crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_NAME.with(Clone::clone)).toString()); java_argument }, crate::java_into_object(self.getName()));
         jcall!(paymentGatewayHashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::money::payment::PaymentData::PaymentData_METHOD.with(Clone::clone).clone()), crate::java_into_object(self.paymentMethod.clone()));
-        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_MODE.with(Clone::clone)).toString()), crate::java_into_object(self.mode.clone()));
-        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_TESTPROTOCOL.with(Clone::clone)).toString()), crate::java_into_object(self.testProtocol.clone()));
-        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_TESTSERVER.with(Clone::clone)).toString()), crate::java_into_object(self.testServer.clone()));
-        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_TESTPORT.with(Clone::clone)).toString()), crate::java_into_object(self.testPort.clone()));
-        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_TESTPATH.with(Clone::clone)).toString()), crate::java_into_object(self.testPath.clone()));
-        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_SERVERPROTOCOL.with(Clone::clone)).toString()), crate::java_into_object(self.serverProtocol.clone()));
-        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_SERVER.with(Clone::clone)).toString()), crate::java_into_object(self.server.clone()));
-        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_SERVERPORT.with(Clone::clone)).toString()), crate::java_into_object(self.serverPort.clone()));
-        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_SERVERPATH.with(Clone::clone)).toString()), crate::java_into_object(self.serverPath.clone()));
+        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_MODE.with(Clone::clone)).toString()), crate::java_into_object(self.mode.clone()));
+        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_TESTPROTOCOL.with(Clone::clone)).toString()), crate::java_into_object(self.testProtocol.clone()));
+        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_TESTSERVER.with(Clone::clone)).toString()), crate::java_into_object(self.testServer.clone()));
+        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_TESTPORT.with(Clone::clone)).toString()), crate::java_into_object(self.testPort.clone()));
+        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_TESTPATH.with(Clone::clone)).toString()), crate::java_into_object(self.testPath.clone()));
+        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SERVERPROTOCOL.with(Clone::clone)).toString()), crate::java_into_object(self.serverProtocol.clone()));
+        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SERVER.with(Clone::clone)).toString()), crate::java_into_object(self.server.clone()));
+        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SERVERPORT.with(Clone::clone)).toString()), crate::java_into_object(self.serverPort.clone()));
+        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SERVERPATH.with(Clone::clone)).toString()), crate::java_into_object(self.serverPath.clone()));
         if isEncrypted {
-            let mut superCrypt: Option<Rc<RefCell<SuperCrypt>>> = SuperCrypt::new(PaymentGatewayData_CRYPTNUM.with(Clone::clone).clone());
+            let mut superCrypt: Option<Rc<RefCell<SuperCrypt>>> = SuperCrypt::new(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_CRYPTNUM.with(Clone::clone).clone());
             jcall!(paymentGatewayHashMap).put(crate::java_into_object(crate::org::allbinary::business::user::UserData::UserData_USERNAME.with(Clone::clone).clone()), crate::java_into_object(jcall!(superCrypt).encrypt(self.userName.clone())));
             jcall!(paymentGatewayHashMap).put(crate::java_into_object(crate::org::allbinary::business::user::UserData::UserData_PASSWORD.with(Clone::clone).clone()), crate::java_into_object(jcall!(superCrypt).encrypt(self.password.clone())));
         } else {
             jcall!(paymentGatewayHashMap).put(crate::java_into_object(crate::org::allbinary::business::user::UserData::UserData_USERNAME.with(Clone::clone).clone()), crate::java_into_object(self.userName.clone()));
             jcall!(paymentGatewayHashMap).put(crate::java_into_object(crate::org::allbinary::business::user::UserData::UserData_PASSWORD.with(Clone::clone).clone()), crate::java_into_object(self.password.clone()));
         }
-        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_TIMEOUT.with(Clone::clone)).toString()), crate::java_into_object(self.timeout.clone()));
-        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_PROXYPROTOCOL.with(Clone::clone)).toString()), crate::java_into_object(self.proxyProtocol.clone()));
-        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_PROXYSERVER.with(Clone::clone)).toString()), crate::java_into_object(self.proxyServer.clone()));
-        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_PROXYPORT.with(Clone::clone)).toString()), crate::java_into_object(self.proxyPort.clone()));
-        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_PROXYPATH.with(Clone::clone)).toString()), crate::java_into_object(self.proxyPath.clone()));
-        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_PROXYUSERNAME.with(Clone::clone)).toString()), crate::java_into_object(self.proxyUserName.clone()));
-        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_PROXYPASSWORD.with(Clone::clone)).toString()), crate::java_into_object(self.proxyPassword.clone()));
-        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_PROXYTIMEOUT.with(Clone::clone)).toString()), crate::java_into_object(self.proxyTimeout.clone()));
+        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_TIMEOUT.with(Clone::clone)).toString()), crate::java_into_object(self.timeout.clone()));
+        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_PROXYPROTOCOL.with(Clone::clone)).toString()), crate::java_into_object(self.proxyProtocol.clone()));
+        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_PROXYSERVER.with(Clone::clone)).toString()), crate::java_into_object(self.proxyServer.clone()));
+        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_PROXYPORT.with(Clone::clone)).toString()), crate::java_into_object(self.proxyPort.clone()));
+        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_PROXYPATH.with(Clone::clone)).toString()), crate::java_into_object(self.proxyPath.clone()));
+        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_PROXYUSERNAME.with(Clone::clone)).toString()), crate::java_into_object(self.proxyUserName.clone()));
+        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_PROXYPASSWORD.with(Clone::clone)).toString()), crate::java_into_object(self.proxyPassword.clone()));
+        jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_PROXYTIMEOUT.with(Clone::clone)).toString()), crate::java_into_object(self.proxyTimeout.clone()));
         if isEncrypted {
-            let mut superCrypt: Option<Rc<RefCell<SuperCrypt>>> = SuperCrypt::new(PaymentGatewayData_CRYPTNUM.with(Clone::clone).clone());
-            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL1.with(Clone::clone)).toString()), crate::java_into_object(jcall!(superCrypt).encrypt(self.special1.clone())));
-            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL2.with(Clone::clone)).toString()), crate::java_into_object(jcall!(superCrypt).encrypt(self.special2.clone())));
-            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL3.with(Clone::clone)).toString()), crate::java_into_object(jcall!(superCrypt).encrypt(self.special3.clone())));
-            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL4.with(Clone::clone)).toString()), crate::java_into_object(jcall!(superCrypt).encrypt(self.special4.clone())));
-            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL5.with(Clone::clone)).toString()), crate::java_into_object(jcall!(superCrypt).encrypt(self.special5.clone())));
-            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL6.with(Clone::clone)).toString()), crate::java_into_object(jcall!(superCrypt).encrypt(self.special6.clone())));
-            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL7.with(Clone::clone)).toString()), crate::java_into_object(jcall!(superCrypt).encrypt(self.special7.clone())));
-            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL8.with(Clone::clone)).toString()), crate::java_into_object(jcall!(superCrypt).encrypt(self.special8.clone())));
+            let mut superCrypt: Option<Rc<RefCell<SuperCrypt>>> = SuperCrypt::new(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_CRYPTNUM.with(Clone::clone).clone());
+            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL1.with(Clone::clone)).toString()), crate::java_into_object(jcall!(superCrypt).encrypt(self.special1.clone())));
+            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL2.with(Clone::clone)).toString()), crate::java_into_object(jcall!(superCrypt).encrypt(self.special2.clone())));
+            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL3.with(Clone::clone)).toString()), crate::java_into_object(jcall!(superCrypt).encrypt(self.special3.clone())));
+            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL4.with(Clone::clone)).toString()), crate::java_into_object(jcall!(superCrypt).encrypt(self.special4.clone())));
+            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL5.with(Clone::clone)).toString()), crate::java_into_object(jcall!(superCrypt).encrypt(self.special5.clone())));
+            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL6.with(Clone::clone)).toString()), crate::java_into_object(jcall!(superCrypt).encrypt(self.special6.clone())));
+            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL7.with(Clone::clone)).toString()), crate::java_into_object(jcall!(superCrypt).encrypt(self.special7.clone())));
+            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL8.with(Clone::clone)).toString()), crate::java_into_object(jcall!(superCrypt).encrypt(self.special8.clone())));
         } else {
-            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL1.with(Clone::clone)).toString()), crate::java_into_object(self.special1.clone()));
-            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL2.with(Clone::clone)).toString()), crate::java_into_object(self.special2.clone()));
-            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL3.with(Clone::clone)).toString()), crate::java_into_object(self.special3.clone()));
-            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL4.with(Clone::clone)).toString()), crate::java_into_object(self.special4.clone()));
-            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL5.with(Clone::clone)).toString()), crate::java_into_object(self.special5.clone()));
-            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL6.with(Clone::clone)).toString()), crate::java_into_object(self.special6.clone()));
-            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL7.with(Clone::clone)).toString()), crate::java_into_object(self.special7.clone()));
-            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL8.with(Clone::clone)).toString()), crate::java_into_object(self.special8.clone()));
-            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(PaymentGatewayData_SPECIAL9.with(Clone::clone)).toString()), crate::java_into_object(self.special9.clone()));
+            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL1.with(Clone::clone)).toString()), crate::java_into_object(self.special1.clone()));
+            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL2.with(Clone::clone)).toString()), crate::java_into_object(self.special2.clone()));
+            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL3.with(Clone::clone)).toString()), crate::java_into_object(self.special3.clone()));
+            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL4.with(Clone::clone)).toString()), crate::java_into_object(self.special4.clone()));
+            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL5.with(Clone::clone)).toString()), crate::java_into_object(self.special5.clone()));
+            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL6.with(Clone::clone)).toString()), crate::java_into_object(self.special6.clone()));
+            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL7.with(Clone::clone)).toString()), crate::java_into_object(self.special7.clone()));
+            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL8.with(Clone::clone)).toString()), crate::java_into_object(self.special8.clone()));
+            jcall!(paymentGatewayHashMap).put(crate::java_into_object(jcall!(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_SPECIAL9.with(Clone::clone)).toString()), crate::java_into_object(self.special9.clone()));
         }
-        jcall!(paymentGatewayHashMap).put(crate::java_into_object({ let java_field = jcall!(EntryData::getInstance()).LASTMODIFIED.clone(); java_field }.clone()), crate::java_into_object(self.lastModified.clone()));
+        jcall!(paymentGatewayHashMap).put(crate::java_into_object(({ let java_field = jcall!(EntryData::getInstance()).LASTMODIFIED.clone(); java_field }).clone()), crate::java_into_object(self.lastModified.clone()));
         return paymentGatewayHashMap.clone();
     }
     
@@ -751,7 +751,7 @@ impl PaymentGateway {
         jcall!(updateVector).add(crate::java_into_object(self.serverPort.clone()));
         jcall!(updateVector).add(crate::java_into_object(self.serverPath.clone()));
         if isEncrypted {
-            let mut superCrypt: Option<Rc<RefCell<SuperCrypt>>> = SuperCrypt::new(PaymentGatewayData_CRYPTNUM.with(Clone::clone).clone());
+            let mut superCrypt: Option<Rc<RefCell<SuperCrypt>>> = SuperCrypt::new(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_CRYPTNUM.with(Clone::clone).clone());
             jcall!(updateVector).add(crate::java_into_object(jcall!(superCrypt).encrypt(self.userName.clone())));
             jcall!(updateVector).add(crate::java_into_object(jcall!(superCrypt).encrypt(self.password.clone())));
         } else {
@@ -767,7 +767,7 @@ impl PaymentGateway {
         jcall!(updateVector).add(crate::java_into_object(self.proxyPassword.clone()));
         jcall!(updateVector).add(crate::java_into_object(self.proxyTimeout.clone()));
         if isEncrypted {
-            let mut superCrypt: Option<Rc<RefCell<SuperCrypt>>> = SuperCrypt::new(PaymentGatewayData_CRYPTNUM.with(Clone::clone).clone());
+            let mut superCrypt: Option<Rc<RefCell<SuperCrypt>>> = SuperCrypt::new(crate::org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PaymentGatewayData_CRYPTNUM.with(Clone::clone).clone());
             jcall!(updateVector).add(crate::java_into_object(jcall!(superCrypt).encrypt(self.special1.clone())));
             jcall!(updateVector).add(crate::java_into_object(jcall!(superCrypt).encrypt(self.special2.clone())));
             jcall!(updateVector).add(crate::java_into_object(jcall!(superCrypt).encrypt(self.special3.clone())));

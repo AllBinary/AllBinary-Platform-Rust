@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.transform.template.customizer.widgets.logo
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -73,7 +73,7 @@ impl LogoImageFileUtil {
         }
         let mut originalImageFile: Option<Rc<RefCell<AbFile>>> = AbFile::createAbFile(format!("{}{}", jcall!(self.imageFileAbPath).toString(), self.fileName));
         jcall!(originalImageFile).createNewFile();
-        jcall!(FileUtil::getInstance()).write(crate::java::io::InputStream::InputStream::new1(jcall!(fileItem).get()).map(|reference| reference as Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>), originalImageFile.clone());
+        jcall!(FileUtil::getInstance()).write(crate::java::io::InputStream::InputStream::new1(jcall!(fileItem).get()).map(|reference| reference as Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>), originalImageFile.clone());
     }
 }
 

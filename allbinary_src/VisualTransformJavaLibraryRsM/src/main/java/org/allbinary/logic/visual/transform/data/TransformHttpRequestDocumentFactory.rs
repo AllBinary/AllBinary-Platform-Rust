@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.transform.data
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -54,7 +54,7 @@ impl TransformHttpRequestDocumentFactory {
 
     // throws Exception
     pub fn getInstance(mut pageContext: Option<Rc<RefCell<PageContext>>>, mut weblisketSession: Option<Rc<RefCell<WeblisketSession>>>) -> Option<Rc<RefCell<dyn TransformDocumentInterface>>> {
-        return (TransformHttpRequestDocument::new2(pageContext.clone(), weblisketSession.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::data::TransformHttpRequestDocument::TransformHttpRequestDocumentDyn>>)).clone() /* as TransformDocumentInterface */;
+        return (TransformHttpRequestDocument::new2(pageContext.clone(), weblisketSession.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::data::TransformHttpRequestDocument::TransformHttpRequestDocumentDyn>>)).clone().map(|_java_reference| -> Rc<RefCell<dyn TransformDocumentInterface>> { panic!("ClassCastException: the Rust trait of TransformHttpRequestDocument does not have TransformDocumentInterface as a base trait") });
     }
 }
 

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.displayable.screen
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -49,8 +49,8 @@ pub struct LicenseRegistrationTextBox {
     pub paintable: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>>,
 }
 
-pub static LicenseRegistrationTextBox_DISPLAY_COMMAND: crate::JavaStatic<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>> = crate::JavaStatic::new(|| Command::new4(String::from("Register"), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(), crate::javax::microedition::lcdui::Command::Command_SCREEN.with(Clone::clone).clone(), 3).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>));
-pub static LicenseRegistrationTextBox_SUBMIT_COMMAND: crate::JavaStatic<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>> = crate::JavaStatic::new(|| Command::new4(String::from("Submit"), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(), crate::javax::microedition::lcdui::Command::Command_SCREEN.with(Clone::clone).clone(), 3).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>));
+pub static LicenseRegistrationTextBox_DISPLAY_COMMAND: crate::JavaStatic<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>> = crate::JavaStatic::new(|| Command::new4(String::from("Register"), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), crate::javax::microedition::lcdui::Command::Command_SCREEN.with(Clone::clone).clone(), 3).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>));
+pub static LicenseRegistrationTextBox_SUBMIT_COMMAND: crate::JavaStatic<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>> = crate::JavaStatic::new(|| Command::new4(String::from("Submit"), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), crate::javax::microedition::lcdui::Command::Command_SCREEN.with(Clone::clone).clone(), 3).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>));
 impl crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface for LicenseRegistrationTextBox {
     fn onEvent(&mut self, p1: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) { crate::org::allbinary::game::displayable::canvas::GameCommandCanvas::GameCommandCanvas::onEvent(crate::org::allbinary::game::displayable::canvas::GameCommandCanvas::GameCommandCanvasDyn::as_GameCommandCanvas_mut(self), p1) }
 }
@@ -70,13 +70,13 @@ impl LicenseRegistrationTextBox {
 
     pub fn new_struct(mut cmdListener: Option<Rc<RefCell<dyn CommandListener>>>, mut backgrounBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Self {
         let mut this = Self {
-            base: CustomTextBox::new_struct(cmdListener.clone(), String::from("Enter Registration Code:"), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(), 60, crate::javax::microedition::lcdui::TextField::TextField_ANY.with(Clone::clone).clone(), Font::getDefaultFont(), backgrounBasicColor.clone(), foregroundBasicColor.clone()),
+            base: CustomTextBox::new_struct(cmdListener.clone(), String::from("Enter Registration Code:"), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), 60, crate::javax::microedition::lcdui::TextField::TextField_ANY.with(Clone::clone).clone(), Font::getDefaultFont(), backgrounBasicColor.clone(), foregroundBasicColor.clone()),
             logUtil: None,
             pleaseWaitPaintable: None,
             paintable: None,
         };
         this.logUtil = LogUtil::getInstance();
-        this.pleaseWaitPaintable = SimpleTextPaintable::new({ let java_field = jcall!(this.base.commonStrings).PLEASE_WAIT.clone(); java_field }.clone(), { let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>);
+        this.pleaseWaitPaintable = SimpleTextPaintable::new(({ let java_field = jcall!(this.base.commonStrings).PLEASE_WAIT.clone(); java_field }).clone(), ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>);
         this.paintable = NullPaintable::getInstance();
         // super(...) is in the struct literal above
         this
@@ -89,8 +89,8 @@ impl LicenseRegistrationTextBox {
 
     pub fn initCommands(&mut self, mut cmdListener: Option<Rc<RefCell<dyn CommandListener>>>) {
         self.removeAllCommands();
-        { let java_arguments = ({ let java_field = jcall!(GameCommandsFactory::getInstance()).CLOSE_AND_SHOW_GAME_CANVAS.clone(); java_field }.clone(),); self.addCommand(java_arguments.0) };
-        { let java_arguments = ({ let java_field = jcall!(GameCommandsFactory::getInstance()).TOGGLE_KEYBOARD.clone(); java_field }.clone(),); self.addCommand(java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(GameCommandsFactory::getInstance()).CLOSE_AND_SHOW_GAME_CANVAS.clone(); java_field }).clone(),); self.addCommand(java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(GameCommandsFactory::getInstance()).TOGGLE_KEYBOARD.clone(); java_field }).clone(),); self.addCommand(java_arguments.0) };
         self.addCommand(LicenseRegistrationTextBox_SUBMIT_COMMAND.with(Clone::clone).clone());
         self.setCommandListener(cmdListener.clone());
     }
@@ -99,13 +99,13 @@ impl LicenseRegistrationTextBox {
     pub fn open(&mut self) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut virtualKeyboardEventHandler: Option<Rc<RefCell<VirtualKeyboardEventHandler>>> = VirtualKeyboardEventHandler::getInstance();
-            jcall!(virtualKeyboardEventHandler).fireEvent({ let java_field = jcall!(virtualKeyboardEventHandler).SHOW_EVENT.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+            jcall!(virtualKeyboardEventHandler).fireEvent(({ let java_field = jcall!(virtualKeyboardEventHandler).SHOW_EVENT.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.base.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("open"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.base.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("open"), crate::java_into_object(e.clone()));
             }
         }
         self.base.open();
@@ -118,13 +118,13 @@ impl LicenseRegistrationTextBox {
     pub fn close(&mut self) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut virtualKeyboardEventHandler: Option<Rc<RefCell<VirtualKeyboardEventHandler>>> = VirtualKeyboardEventHandler::getInstance();
-            jcall!(virtualKeyboardEventHandler).fireEvent({ let java_field = jcall!(virtualKeyboardEventHandler).HIDE_EVENT.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+            jcall!(virtualKeyboardEventHandler).fireEvent(({ let java_field = jcall!(virtualKeyboardEventHandler).HIDE_EVENT.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.base.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("open"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.base.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("open"), crate::java_into_object(e.clone()));
             }
         }
         self.paintable = self.pleaseWaitPaintable.clone();

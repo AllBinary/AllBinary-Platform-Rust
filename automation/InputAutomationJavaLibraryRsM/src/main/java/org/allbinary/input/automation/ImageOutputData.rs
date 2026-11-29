@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -30,7 +30,7 @@ macro_rules! jcall {
 pub struct ImageOutputData {
 }
 
-pub static ImageOutputData_SAVE_PATH: crate::JavaStatic<String> = crate::JavaStatic::new(|| jcall!(StringMaker::new()).append(match String::from("user.dir").as_str() { "os.name" => std::env::consts::OS.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), _ => String::new() }).appendchar({ let java_field = jcall!(FilePathData::getInstance()).SEPARATORCHAR.clone(); java_field }.clone()).append(String::from("saves")).appendchar({ let java_field = jcall!(FilePathData::getInstance()).SEPARATORCHAR.clone(); java_field }.clone()).toString());
+pub static ImageOutputData_SAVE_PATH: crate::JavaStatic<String> = crate::JavaStatic::new(|| jcall!(StringMaker::new()).append(match String::from("user.dir").as_str() { "os.name" => std::env::consts::OS.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), java_other => crate::java::lang::SystemProperties::java_system_get_property(java_other).unwrap_or_default() }).appendchar(({ let java_field = jcall!(FilePathData::getInstance()).SEPARATORCHAR.clone(); java_field }).clone()).append(String::from("saves")).appendchar(({ let java_field = jcall!(FilePathData::getInstance()).SEPARATORCHAR.clone(); java_field }).clone()).toString());
 
 impl ImageOutputData {
 

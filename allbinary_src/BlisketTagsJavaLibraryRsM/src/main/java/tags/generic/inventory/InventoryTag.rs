@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package tags.generic.inventory
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -24,6 +24,9 @@ use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::allbinary::logic::system::security::licensing::LicensingException::LicensingException;
 use crate::taghelpers::InventoryHelperFactory::InventoryHelperFactory;
 use crate::tags::StoreValidationTransformTag::StoreValidationTransformTag;
+use crate::org::allbinary::globals::GLOBALS2::GLOBALS2;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 
 // Borrows the object of a Java reference
@@ -99,17 +102,17 @@ impl InventoryTag {
     pub fn doStartTag(&mut self) -> i32 {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             if true {
-                if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).GLOBALS2.clone(); java_field }).SEARCH.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                if ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::globals::GLOBALS2::GLOBALS2_SEARCH.with(Clone::clone).clone()) as i32); java_value }) == 0 {
                     self.setName(String::from("Basic Search Inventory View"));
                     self.setObjectFile(String::from("views.generic.inventory.AutoSearchValidationInventoryView"));
                     self.search();
                     return Some(EVAL_BODY_INCLUDE.clone());
-                } else if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).GLOBALS2.clone(); java_field }).VIEWSUMMARY.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                } else if ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::globals::GLOBALS2::GLOBALS2_VIEWSUMMARY.with(Clone::clone).clone()) as i32); java_value }) == 0 {
                     self.setName(String::from("Basic Inventory View"));
                     self.setObjectFile(String::from("views.generic.inventory.AutoValidationInventoryView"));
                     self.viewSummary();
                     return Some(EVAL_BODY_INCLUDE.clone());
-                } else if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).GLOBALS2.clone(); java_field }).VIEW.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                } else if ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::globals::GLOBALS2::GLOBALS2_VIEW.with(Clone::clone).clone()) as i32); java_value }) == 0 {
                     self.setName(String::from("Basic Inventory View"));
                     self.setObjectFile(String::from("views.generic.inventory.AutoValidationInventoryView"));
                     return Some(self.base.doStartTag());

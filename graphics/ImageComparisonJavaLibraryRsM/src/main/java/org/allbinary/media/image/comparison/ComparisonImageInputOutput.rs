@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.image.comparison
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -71,16 +71,16 @@ impl ComparisonImageInputOutput {
     // throws Exception
     pub fn save(&mut self, mut frame: Option<i64>) {
         let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-        if frame > 0 {
+        if (frame).unwrap() > 0_i64 {
             let mut imageComparisonResultFrameCacheable: Option<Rc<RefCell<ImageComparisonResultFrameCacheable>>> = (jcall!(((|| -> Option<Rc<RefCell<dyn AutomaticCacheInterface>>> { panic!("ClassCastException: a Rust dyn CacheInterface cannot be cast to dyn AutomaticCacheInterface") })())).get(crate::java_into_object((frame.clone()).expect("NullPointerException")))).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<ImageComparisonResultFrameCacheable>() }, "ClassCastException: not a ImageComparisonResultFrameCacheable"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<ImageComparisonResultFrameCacheable>) } });
             if imageComparisonResultFrameCacheable.is_some() {
                 let mut imageComparisonResult: Option<Rc<RefCell<ImageComparisonResult>>> = jcall!(imageComparisonResultFrameCacheable).getImageComparisonResult();
                 { let java_arguments = (imageComparisonResult.clone(), jcall!(imageComparisonResultFrameCacheable).getFrame(),); self.save2(java_arguments.0, java_arguments.1) };
             } else {
-                jcall!(self.logUtil).putF(format!("{}{}", String::from("Comparison Results Not Available for Output: "), frame), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).SAVE.clone(); java_field }.clone());
+                jcall!(self.logUtil).putF(format!("{}{}", String::from("Comparison Results Not Available for Output: "), frame), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).SAVE.clone(); java_field }).clone());
             }
         } else {
-            jcall!(self.logUtil).putF(format!("{}{}", String::from("No Comparison Results: for first frame: "), frame), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).SAVE.clone(); java_field }.clone());
+            jcall!(self.logUtil).putF(format!("{}{}", String::from("No Comparison Results: for first frame: "), frame), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).SAVE.clone(); java_field }).clone());
         }
     }
     
@@ -96,16 +96,16 @@ impl ComparisonImageInputOutput {
         let mut filePathStringBuffer1: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(filePathStringBuffer1).append(jcall!(filePathStringBuffer).toString());
         jcall!(filePathStringBuffer1).append(String::from("_1"));
-        jcall!(filePathStringBuffer1).append(jcall!({ let java_field = jcall!(MediaDataFactory::getInstance()).JPG.clone(); java_field }).getExtension());
+        jcall!(filePathStringBuffer1).append(jcall!(({ let java_field = jcall!(MediaDataFactory::getInstance()).JPG.clone(); java_field })).getExtension());
         let mut filePath1: String = jcall!(filePathStringBuffer1).toString();
         let mut filePathStringBuffer2: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(filePathStringBuffer2).append(jcall!(filePathStringBuffer).toString());
         jcall!(filePathStringBuffer2).append(String::from("_2"));
-        jcall!(filePathStringBuffer2).append(jcall!({ let java_field = jcall!(MediaDataFactory::getInstance()).JPG.clone(); java_field }).getExtension());
+        jcall!(filePathStringBuffer2).append(jcall!(({ let java_field = jcall!(MediaDataFactory::getInstance()).JPG.clone(); java_field })).getExtension());
         let mut filePath2: String = jcall!(filePathStringBuffer2).toString();
         let mut bufferedImageCacheables: Vec<Option<Rc<RefCell<BufferedImageCacheable>>>> = ChangedPixelsUtil::ChangedPixelsUtil::generateBufferedImageChacheables(imageComparisonResult.clone());
-        jcall!(self.logUtil).putF(format!("{}{}", String::from("Comparison Image File Path 1: "), filePath1), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).SAVE.clone(); java_field }.clone());
-        jcall!(self.logUtil).putF(format!("{}{}", String::from("Comparison Image File Path 2: "), filePath2), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).SAVE.clone(); java_field }.clone());
+        jcall!(self.logUtil).putF(format!("{}{}", String::from("Comparison Image File Path 1: "), filePath1), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).SAVE.clone(); java_field }).clone());
+        jcall!(self.logUtil).putF(format!("{}{}", String::from("Comparison Image File Path 2: "), filePath2), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).SAVE.clone(); java_field }).clone());
         let mut bufferedImageArray: Vec<Option<Rc<RefCell<BufferedImage>>>> = vec![None; (2) as usize];
         bufferedImageArray[(0) as usize] = jcall!(bufferedImageCacheables[(0) as usize]).getBufferedImage();
         bufferedImageArray[(1) as usize] = jcall!(bufferedImageCacheables[(1) as usize]).getBufferedImage();

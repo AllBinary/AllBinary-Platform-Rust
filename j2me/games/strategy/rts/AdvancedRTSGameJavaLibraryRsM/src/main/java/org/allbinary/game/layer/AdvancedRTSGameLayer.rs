@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -36,7 +36,6 @@ use crate::org::allbinary::game::input::event::GameKeyEventFactory::GameKeyEvent
 use crate::org::allbinary::game::input::form::NullRTSFormInputFactory::NullRTSFormInputFactory;
 use crate::org::allbinary::game::input::form::RTSFormInput::RTSFormInput;
 use crate::org::allbinary::game::layer::building::event::BuildingEventHandler::BuildingEventHandler;
-use crate::org::allbinary::game::layer::unit::UnitLayer::UnitLayer;
 use crate::org::allbinary::game::layer::waypoint::Waypoint2LogHelper::Waypoint2LogHelper;
 use crate::org::allbinary::game::layer::waypoint::Waypoint2SelectedLogHelper::Waypoint2SelectedLogHelper;
 use crate::org::allbinary::game::layer::waypoint::WaypointBase::WaypointBase;
@@ -85,7 +84,12 @@ pub struct AdvancedRTSGameLayer {
     pub waypointBehaviorBase: Option<Rc<RefCell<dyn TickableInterface>>>,
 }
 
-// impl DestroyedEventListenerInterface for AdvancedRTSGameLayer with the methods of the trait
+impl DestroyedEventListenerInterface for AdvancedRTSGameLayer {
+    fn onDestroyed(&mut self, mut destroyedEvent: Option<Rc<RefCell<DestroyedEvent>>>) { Self::onDestroyed(self, destroyedEvent) }
+}
+impl crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface for AdvancedRTSGameLayer {
+    fn onEvent(&mut self, p1: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) { crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayer::onEvent(crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn::as_AllBinaryGameLayer_mut(self), p1) }
+}
 impl PathFindingLayerInterface for AdvancedRTSGameLayer {
     fn getEndGeographicMapCellPositionList(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> { crate::org::allbinary::game::layer::RTSLayer::RTSLayer::getEndGeographicMapCellPositionList(crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn::as_RTSLayer_mut(self)) }
     fn shouldHandleStartSameAsEnd(&mut self) -> bool { crate::org::allbinary::game::layer::RTSLayer::RTSLayer::shouldHandleStartSameAsEnd(crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn::as_RTSLayer_mut(self)) }
@@ -156,9 +160,6 @@ impl crate::org::allbinary::game::input::GameInputInterface::GameInputInterface 
     fn processInput(&mut self, p1: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) { crate::org::allbinary::game::layer::RTSLayer::RTSLayer::processInput(crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn::as_RTSLayer_mut(self), p1) }
     fn initInputProcessors(&mut self) { crate::org::allbinary::game::layer::RTSLayer::RTSLayer::initInputProcessors(crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn::as_RTSLayer_mut(self)) }
 }
-impl crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface for AdvancedRTSGameLayer {
-    fn onEvent(&mut self, p1: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) { crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayer::onEvent(crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn::as_AllBinaryGameLayer_mut(self), p1) }
-}
 impl crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface for AdvancedRTSGameLayer {
     fn paint(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { crate::org::allbinary::game::layer::RTSLayer::RTSLayer::paint(crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn::as_RTSLayer_mut(self), p1) }
     fn paintThreed(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::paintThreed(crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::as_AllBinaryLayer_mut(self), p1) }
@@ -195,7 +196,7 @@ impl AdvancedRTSGameLayer {
     pub fn createSimulated() -> Option<Rc<RefCell<dyn AdvancedRTSGameLayerDyn>>> {
         let mut nullAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>> = NullAnimationFactory::getFactoryInstance().map(|reference| reference as Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>);
         let mut nullIndexedAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>> = NullIndexedAnimationFactory::getFactoryInstance().map(|reference| reference as Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>);
-        return AdvancedRTSGameLayer::new(crate::org::allbinary::game::multiplayer::layer::RemoteInfo::RemoteInfo_REMOTE_INFO.with(Clone::clone).clone(), NullPathFindingLayer_NULL_PATH_FINDING_LAYER.with(Clone::clone).clone().map(|_java_reference| -> Rc<RefCell<dyn PathFindingLayerInterface>> { panic!("ClassCastException: the Rust trait of NullPathFindingLayer does not have PathFindingLayerInterface as a base trait") }), AdvancedRTSProperties::createPropertiesSimulated(), { let java_field = jcall!(GroupFactory::getInstance()).NULL_GROUP_ARRAY.clone(); java_field }.clone(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(), crate::org::allbinary::game::health::Health::Health_NULL_HEALTH.with(Clone::clone).clone(), NullRTSFormInputFactory::getInstance(), nullAnimationInterfaceFactoryInterface.clone(), nullIndexedAnimationInterfaceFactoryInterface.clone(), nullAnimationInterfaceFactoryInterface.clone(), nullAnimationInterfaceFactoryInterface.clone(), nullIndexedAnimationInterfaceFactoryInterface.clone(), NullIndexedAnimationFactory::getFactoryInstance().map(|reference| reference as Rc<RefCell<dyn ProceduralAnimationInterfaceFactoryInterface>>), crate::org::allbinary::graphics::RectangleFactory::RectangleFactory_SINGLETON.with(Clone::clone).clone(), 0, 0, TileLayerPositionIntoViewPosition::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>)).map(|reference| reference as Rc<RefCell<dyn AdvancedRTSGameLayerDyn>>);
+        return AdvancedRTSGameLayer::new(crate::org::allbinary::game::multiplayer::layer::RemoteInfo::RemoteInfo_REMOTE_INFO.with(Clone::clone).clone(), crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayer_NULL_PATH_FINDING_LAYER.with(Clone::clone).clone().map(|_java_reference| -> Rc<RefCell<dyn PathFindingLayerInterface>> { panic!("ClassCastException: the Rust trait of NullPathFindingLayer does not have PathFindingLayerInterface as a base trait") }), AdvancedRTSProperties::createPropertiesSimulated(), ({ let java_field = jcall!(GroupFactory::getInstance()).NULL_GROUP_ARRAY.clone(); java_field }).clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), crate::org::allbinary::game::health::Health::Health_NULL_HEALTH.with(Clone::clone).clone(), NullRTSFormInputFactory::getInstance(), nullAnimationInterfaceFactoryInterface.clone(), nullIndexedAnimationInterfaceFactoryInterface.clone(), nullAnimationInterfaceFactoryInterface.clone(), nullAnimationInterfaceFactoryInterface.clone(), nullIndexedAnimationInterfaceFactoryInterface.clone(), NullIndexedAnimationFactory::getFactoryInstance().map(|reference| reference as Rc<RefCell<dyn ProceduralAnimationInterfaceFactoryInterface>>), crate::org::allbinary::graphics::RectangleFactory::RectangleFactory_SINGLETON.with(Clone::clone).clone(), 0, 0, TileLayerPositionIntoViewPosition::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>)).map(|reference| reference as Rc<RefCell<dyn AdvancedRTSGameLayerDyn>>);
     }
     
 
@@ -208,14 +209,14 @@ impl AdvancedRTSGameLayer {
             parentLayer: None,
             waypointBehaviorBase: None,
         };
-        this.parentLayer = NullPathFindingLayer_NULL_PATH_FINDING_LAYER.with(Clone::clone).clone().map(|_java_reference| -> Rc<RefCell<dyn PathFindingLayerInterface>> { panic!("ClassCastException: the Rust trait of NullPathFindingLayer does not have PathFindingLayerInterface as a base trait") });
+        this.parentLayer = crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayer_NULL_PATH_FINDING_LAYER.with(Clone::clone).clone().map(|_java_reference| -> Rc<RefCell<dyn PathFindingLayerInterface>> { panic!("ClassCastException: the Rust trait of NullPathFindingLayer does not have PathFindingLayerInterface as a base trait") });
         this.waypointBehaviorBase = NullTickable::getInstance().map(|reference| reference as Rc<RefCell<dyn TickableInterface>>);
         // super(...) is in the struct literal above
         this.setVisible(false);
         this.setWaypointBehavior(WaypointBehaviorBase::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::WaypointBehaviorBase::WaypointBehaviorBaseDyn>>));
-        this.shakeListener = { let java_value = ({ let java_field = jcall!(advancedRTSProperties).shakeListener.clone(); java_field }).clone(); java_value }.clone();
-        this.vibration = { let java_value = ({ let java_field = jcall!(advancedRTSProperties).vibration.clone(); java_field }).clone(); java_value }.clone();
-        this.duration = { let java_value = ({ let java_field = jcall!(advancedRTSProperties).duration.clone(); java_field }).clone(); java_value }.clone();
+        this.shakeListener = { let java_value = (({ let java_field = jcall!(advancedRTSProperties).shakeListener.clone(); java_field })).clone(); java_value }.clone();
+        this.vibration = { let java_value = (({ let java_field = jcall!(advancedRTSProperties).vibration.clone(); java_field })).clone(); java_value }.clone();
+        this.duration = { let java_value = (({ let java_field = jcall!(advancedRTSProperties).duration.clone(); java_field })).clone(); java_value }.clone();
         this.setParentLayer(parentLayer.clone());
         this
     }
@@ -234,7 +235,7 @@ impl AdvancedRTSGameLayer {
 
     pub fn initVisibility(&mut self, mut rtsPlayerLayerInterface: Option<Rc<RefCell<dyn RTSPlayerLayerInterface>>>) {
         let mut advancedRTSPlayerLayerInterface: Option<Rc<RefCell<dyn AdvancedRTSPlayerLayerInterface>>> = (|| -> Option<Rc<RefCell<dyn AdvancedRTSPlayerLayerInterface>>> { panic!("ClassCastException: a Rust dyn RTSPlayerLayerInterface cannot be cast to dyn AdvancedRTSPlayerLayerInterface") })();
-        if jcall!(advancedRTSPlayerLayerInterface).isLocalPlayer() || match (&jcall!(advancedRTSPlayerLayerInterface).getGameType(), &{ let java_field = jcall!(GameTypeFactory::getInstance()).BOT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if jcall!(advancedRTSPlayerLayerInterface).isLocalPlayer() || match (&jcall!(advancedRTSPlayerLayerInterface).getGameType(), &({ let java_field = jcall!(GameTypeFactory::getInstance()).BOT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             self.setVisible(true);
         } else {
             self.setVisible(false);
@@ -273,7 +274,7 @@ impl AdvancedRTSGameLayer {
     
 
     pub fn getWaypointBehavior(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::WaypointBehaviorBase::WaypointBehaviorBaseDyn>>> {
-        return (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::WaypointBehaviorBase::WaypointBehaviorBaseDyn>>> { panic!("ClassCastException: a Rust dyn TickableInterface cannot be cast to WaypointBehaviorBase") })();
+        return panic!("ClassCastException: a Rust dyn TickableInterface cannot be cast to WaypointBehaviorBase");
     }
     
 
@@ -298,9 +299,9 @@ impl AdvancedRTSGameLayer {
     
 
     pub fn shouldAddWaypointFromBuilding(&mut self) -> bool {
-        if !match (&self.parentLayer, &NullPathFindingLayer_NULL_PATH_FINDING_LAYER.with(Clone::clone)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            let mut parentAdvancedRTSGameLayer: Option<Rc<RefCell<dyn AdvancedRTSGameLayerDyn>>> = (|| -> Option<Rc<RefCell<dyn AdvancedRTSGameLayerDyn>>> { panic!("ClassCastException: a Rust dyn PathFindingLayerInterface cannot be cast to AdvancedRTSGameLayer") })();
-            if jcall!(parentAdvancedRTSGameLayer).getType() != UnitLayer::getStaticType() {
+        if !match (&self.parentLayer, &crate::org::allbinary::game::layer::NullPathFindingLayer::NullPathFindingLayer_NULL_PATH_FINDING_LAYER.with(Clone::clone)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            let mut parentAdvancedRTSGameLayer: Option<Rc<RefCell<dyn AdvancedRTSGameLayerDyn>>> = panic!("ClassCastException: a Rust dyn PathFindingLayerInterface cannot be cast to AdvancedRTSGameLayer");
+            if jcall!(parentAdvancedRTSGameLayer).getType() != 1 {
                 return true;
             }
         }
@@ -309,7 +310,7 @@ impl AdvancedRTSGameLayer {
     
 
     pub fn isWaypointListEmptyOrOnlyTargets(&mut self) -> bool {
-        if self.getType() != { let java_value = UnitLayer::getStaticType(); java_value } {
+        if self.getType() != 1 {
             return true;
         }
         return false;
@@ -323,7 +324,7 @@ impl AdvancedRTSGameLayer {
         let mut angleInfo: Option<Rc<RefCell<AngleInfo>>> = jcall!(self.getRotationAnimationInterface()).getAngleInfoP();
         let mut angle: i32 = jcall!(FrameUtil::getInstance()).adjustAngleToFrameAngle(((jcall!(angleInfo).getAngle()) as i32) + 90);
         let mut gameKeyEventFactory: Option<Rc<RefCell<GameKeyEventFactory>>> = GameKeyEventFactory::getInstance();
-        if match (&buildingDirection, &{ let java_field = jcall!(DirectionFactory::getInstance()).UP.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&buildingDirection, &({ let java_field = jcall!(DirectionFactory::getInstance()).UP.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             jcall!(self.rtsLayer2LogHelper).buildingAbove(None /* Java this: a &mut self method has no Rc of itself */);
             if angle > 180 && angle < 360 {
                 jcall!(self.rtsLayer2LogHelper).buildingChaseLeft(None /* Java this: a &mut self method has no Rc of itself */, angle.clone());
@@ -338,7 +339,7 @@ impl AdvancedRTSGameLayer {
                     return true;
                 }
             }
-        } else if match (&buildingDirection, &{ let java_field = jcall!(DirectionFactory::getInstance()).DOWN.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        } else if match (&buildingDirection, &({ let java_field = jcall!(DirectionFactory::getInstance()).DOWN.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             jcall!(self.rtsLayer2LogHelper).buildingDown(None /* Java this: a &mut self method has no Rc of itself */);
             if angle > 180 && angle < 360 {
                 jcall!(self.rtsLayer2LogHelper).buildingChaseLeft(None /* Java this: a &mut self method has no Rc of itself */, angle.clone());
@@ -353,7 +354,7 @@ impl AdvancedRTSGameLayer {
                     return true;
                 }
             }
-        } else if match (&buildingDirection, &{ let java_field = jcall!(DirectionFactory::getInstance()).LEFT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        } else if match (&buildingDirection, &({ let java_field = jcall!(DirectionFactory::getInstance()).LEFT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             jcall!(self.rtsLayer2LogHelper).buildingLeft();
             if angle > 90 && angle < 270 {
                 jcall!(self.rtsLayer2LogHelper).buildingChaseDown(None /* Java this: a &mut self method has no Rc of itself */, angle.clone());
@@ -368,7 +369,7 @@ impl AdvancedRTSGameLayer {
                     return true;
                 }
             }
-        } else if match (&buildingDirection, &{ let java_field = jcall!(DirectionFactory::getInstance()).RIGHT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        } else if match (&buildingDirection, &({ let java_field = jcall!(DirectionFactory::getInstance()).RIGHT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             jcall!(self.rtsLayer2LogHelper).buildingRight();
             if angle > 90 && angle < 270 {
                 jcall!(self.rtsLayer2LogHelper).buildingChaseDown(None /* Java this: a &mut self method has no Rc of itself */, angle.clone());
@@ -392,7 +393,7 @@ impl AdvancedRTSGameLayer {
 
     // throws Exception
     pub fn getSurroundingGeographicMapCellPositionList(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
-        let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface") })();
+        let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface");
         let mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>> = jcall!(geographicMapCompositeInterface).getGeographicMapInterface()[(0) as usize].clone();
         jcall!(self.geographicMapCellPositionAreaBase).as_GeographicMapCellPositionAreaBase_mut().update(geographicMapInterface.clone());
         return jcall!(self.geographicMapCellPositionAreaBase).as_GeographicMapCellPositionAreaBase_mut().getSurroundingGeographicMapCellPositionList();
@@ -428,7 +429,7 @@ impl AdvancedRTSGameLayer {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onDestroyed"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onDestroyed"), crate::java_into_object(e.clone()));
             }
         }
     }

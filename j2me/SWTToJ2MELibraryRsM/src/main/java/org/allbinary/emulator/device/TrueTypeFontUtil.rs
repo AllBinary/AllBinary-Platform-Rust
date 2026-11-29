@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.emulator.device
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -23,7 +23,7 @@ use crate::javax::microedition::lcdui::Image::Image;
 use crate::org::eclipse::swt::SWT::SWT;
 use crate::org::eclipse::swt::graphics::ImageData::ImageData;
 use crate::org::eclipse::swt::graphics::ImageLoader::ImageLoader;
-use crate::org::microemu::device::swt::SwtMutableImage::SwtMutableImage;
+use crate::org::eclipse::swt::graphics::PaletteData::PaletteData;
 use crate::org::allbinary::AvianUtil::AvianUtil;
 use crate::org::allbinary::data::resource::ResourceUtil::ResourceUtil;
 use crate::org::allbinary::graphics::PointFactory::PointFactory;
@@ -99,19 +99,19 @@ impl TrueTypeFontUtil {
                 let mut openGLCapabilities: Option<Rc<RefCell<OpenGLCapabilities>>> = OpenGLCapabilities::getInstance();
                 if jcall!(openGLCapabilities).isTextureSizeValid(1024) && self.scale == 2 {
                     let mut FONT_ATLAS_1024: String = String::from("/font_1024.png");
-                    let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = Image::createImage(jcall!(ResourceUtil::getInstance()).getResourceAsStream(FONT_ATLAS_1024.clone()));
-                    jcall!(image).setName({ let java_field = jcall!(canvasStrings).FONT_ATLAS.clone(); java_field }.clone());
-                    self.fontImage = { let java_value = ((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImage::OpenGLESImageDyn>>> { panic!("ClassCastException: a Rust dyn Image cannot be cast to OpenGLESImage") })()).clone(); java_value };
+                    let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = Image::createImageFromInputStream(jcall!(ResourceUtil::getInstance()).getResourceAsStream(FONT_ATLAS_1024.clone()));
+                    jcall!(image).setName(({ let java_field = jcall!(canvasStrings).FONT_ATLAS.clone(); java_field }).clone());
+                    self.fontImage = { let java_value = (panic!("ClassCastException: a Rust dyn Image cannot be cast to OpenGLESImage")).clone(); java_value };
                 } else if jcall!(openGLCapabilities).isTextureSizeValid(512) {
                     let mut FONT_ATLAS_512: String = String::from("/font_512.png");
-                    let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = Image::createImage(jcall!(ResourceUtil::getInstance()).getResourceAsStream(FONT_ATLAS_512.clone()));
-                    jcall!(image).setName({ let java_field = jcall!(canvasStrings).FONT_ATLAS.clone(); java_field }.clone());
-                    self.fontImage = { let java_value = ((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImage::OpenGLESImageDyn>>> { panic!("ClassCastException: a Rust dyn Image cannot be cast to OpenGLESImage") })()).clone(); java_value };
+                    let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = Image::createImageFromInputStream(jcall!(ResourceUtil::getInstance()).getResourceAsStream(FONT_ATLAS_512.clone()));
+                    jcall!(image).setName(({ let java_field = jcall!(canvasStrings).FONT_ATLAS.clone(); java_field }).clone());
+                    self.fontImage = { let java_value = (panic!("ClassCastException: a Rust dyn Image cannot be cast to OpenGLESImage")).clone(); java_value };
                 } else {
                     let mut FONT_ATLAS_512: String = String::from("/font_512.png");
-                    let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = Image::createImage(jcall!(ResourceUtil::getInstance()).getResourceAsStream(FONT_ATLAS_512.clone()));
-                    jcall!(image).setName({ let java_field = jcall!(canvasStrings).FONT_ATLAS.clone(); java_field }.clone());
-                    self.fontImage = { let java_value = ((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImage::OpenGLESImageDyn>>> { panic!("ClassCastException: a Rust dyn Image cannot be cast to OpenGLESImage") })()).clone(); java_value };
+                    let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = Image::createImageFromInputStream(jcall!(ResourceUtil::getInstance()).getResourceAsStream(FONT_ATLAS_512.clone()));
+                    jcall!(image).setName(({ let java_field = jcall!(canvasStrings).FONT_ATLAS.clone(); java_field }).clone());
+                    self.fontImage = { let java_value = (panic!("ClassCastException: a Rust dyn Image cannot be cast to OpenGLESImage")).clone(); java_value };
                 }
                 return Some(self.fontImage.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>));
             } else {
@@ -123,7 +123,7 @@ impl TrueTypeFontUtil {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            PreLogUtil::putOE({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            PreLogUtil::putOE(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             panic!("{:?}", format!("{}: {:?}", "RuntimeException", ()));
             None
             }
@@ -132,12 +132,22 @@ impl TrueTypeFontUtil {
     
 
     pub fn saveFontAtlasAsFile(&mut self) {
-        let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = { let java_arguments = (None, self.base.cellSize.clone(), { let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }.clone(),); self.getFontBitmap(java_arguments.0, java_arguments.1, java_arguments.2) };
+        let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = { let java_arguments = (String::new().clone(), self.base.cellSize.clone(), ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone(),); self.getFontBitmap(java_arguments.0, java_arguments.1, java_arguments.2) };
         let mut imageLoader: Option<Rc<RefCell<ImageLoader>>> = ImageLoader::new();
-        let mut imageData: Option<Rc<RefCell<ImageData>>> = jcall!({ let java_field = jcall!(((image).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtMutableImage>() }, "ClassCastException: not a SwtMutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtMutableImage>) } }))).image.clone(); java_field }).as_Image_mut().getImageData();
+        let mut width: i32 = jcall!(image).getWidth();
+        let mut height: i32 = jcall!(image).getHeight();
+        let mut pixels: Vec<i32> = vec![0; (width * height) as usize];
+        jcall!(image).getRGB(pixels.clone(), 0, width.clone(), 0, 0, width.clone(), height.clone());
+        let mut imageData: Option<Rc<RefCell<ImageData>>> = ImageData::new4(width.clone(), height.clone(), 32, PaletteData::new3(0xFF0000, 0xFF00, 0xFF));
+        for index in (0..(pixels.len() as i32)) {
+            pixels[(index) as usize] &= 0xFFFFFF;
+        }
+        for row in (0..height) {
+            jcall!(imageData).setPixels_int_int_int_intArray_int(0, row.clone(), width.clone(), pixels.clone(), row * width);
+        }
         jcall!(imageData).transparentPixel = jcall!(imageData).getPixel(0, 0);
         jcall!(imageLoader).data = vec![imageData.clone()];
-        jcall!(imageLoader).save(format!("{}{}", { let java_field = jcall!(CommonSeps::getInstance()).PERIOD.clone(); java_field }, { let java_field = jcall!(CanvasStrings::getInstance()).FONT_ATLAS.clone(); java_field }), unsafe { crate::org::eclipse::swt::SWT::SWT_IMAGE_PNG.clone() }.clone());
+        jcall!(imageLoader).save_String_int(format!("{}{}", ({ let java_field = jcall!(CommonSeps::getInstance()).PERIOD.clone(); java_field }), ({ let java_field = jcall!(CanvasStrings::getInstance()).FONT_ATLAS.clone(); java_field })), crate::org::eclipse::swt::SWT::SWT_IMAGE_PNG.with(Clone::clone).clone());
     }
     
 
@@ -223,7 +233,7 @@ impl TrueTypeFontUtil {
                     { let java_index = (index) as usize; self.base._characterWidth[java_index] -= 2; };
                 }
             }
-            { let java_index = (index) as usize; self.base._characterWidth[java_index] *= self.widthScale.clone(); };
+            { let java_index = (index) as usize; self.base._characterWidth[java_index] = (((((self.base._characterWidth[(index) as usize]) as f32) * self.widthScale)) as i32); };
         }
         return self.base._characterWidth.clone();
     }

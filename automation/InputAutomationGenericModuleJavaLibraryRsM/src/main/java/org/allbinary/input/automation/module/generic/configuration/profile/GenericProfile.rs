@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module.generic.configuration.profile
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -63,10 +63,10 @@ impl GenericProfile {
         { let java_arguments = (DomNodeHelper::getTextNodeValue(node.clone()),); this.setName(java_arguments.0) };
         this.vector = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         let mut nodeList: Option<Rc<RefCell<NodeList>>> = jcall!(node).getChildNodes();
-        { let java_receiver = this.logUtil.clone(); let java_arguments = (format!("{}{}", format!("{}{}", format!("{}{}", String::from("Name: "), this.getName()), String::from(" Child Nodes: ")), { let java_value = jcall!(nodeList).getLength(); java_value }), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("Contructor"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = this.logUtil.clone(); let java_arguments = (format!("{}{}", format!("{}{}", format!("{}{}", String::from("Name: "), this.getName()), String::from(" Child Nodes: ")), ({ let java_value = jcall!(nodeList).getLength(); java_value })), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("Contructor"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         for index in (0..{ let java_bound = jcall!(nodeList).getLength(); java_bound }) {
             let mut profileNode: Option<Rc<RefCell<Node>>> = jcall!(nodeList).item(index.clone());
-            if jcall!(jcall!(profileNode).getNodeName()).compareTo(unsafe { GenericProfileDataWorkerData_NAME.clone() }.clone()) == 0 {
+            if jcall!(jcall!(profileNode).getNodeName()).compareTo(unsafe { crate::org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerData::GenericProfileDataWorkerData_NAME.clone() }.clone()) == 0 {
                 let mut genericProfileDataWorkerType: Option<Rc<RefCell<dyn crate::org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::GenericProfileDataWorkerTypeDyn>>> = GenericProfileDataWorkerType::getInstance(profileNode.clone());
                 { let java_receiver = this.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Adding GenericProfileDataWorkerType: "), jcall!(genericProfileDataWorkerType).toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("Contructor"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 jcall!(this.vector).add(crate::java_into_object(genericProfileDataWorkerType.clone()));
@@ -117,7 +117,7 @@ impl GenericProfile {
 
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
-        let mut node: Option<Rc<RefCell<Node>>> = ModDomHelper::createTextNode(document.clone(), unsafe { GenericProfileData_NAME.clone() }.clone(), self.name.clone());
+        let mut node: Option<Rc<RefCell<Node>>> = ModDomHelper::createTextNode(document.clone(), unsafe { crate::org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileData::GenericProfileData_NAME.clone() }.clone(), self.name.clone());
         let mut size: i32 = jcall!(self.vector).size();
         for index in (0..size) {
             let mut genericProfileDataWorkerType: Option<Rc<RefCell<dyn crate::org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::GenericProfileDataWorkerTypeDyn>>> = { let java_object = (jcall!(self.vector).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::GenericProfileDataWorkerTypeDyn>>>>().expect("ClassCastException").clone()) };

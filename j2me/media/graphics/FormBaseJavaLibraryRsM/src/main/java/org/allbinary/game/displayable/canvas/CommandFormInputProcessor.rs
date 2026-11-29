@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.displayable.canvas
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -101,7 +101,7 @@ impl CommandFormInputProcessor {
             PROCESS_COMMAND: String::new(),
             NAME_LABEL: String::new(),
         };
-        this.MOTION_GESTURE_SOURCE_ID = { let java_field = jcall!(GameKeyEventFactory::getInstance()).MOTION_GESTURE_SOURCE_ID.clone(); java_field }.clone();
+        this.MOTION_GESTURE_SOURCE_ID = ({ let java_field = jcall!(GameKeyEventFactory::getInstance()).MOTION_GESTURE_SOURCE_ID.clone(); java_field }).clone();
         this.CLICK_DELAY = 150;
         this.clickTimeHelper = TimeDelayHelper::new(this.CLICK_DELAY.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>);
         this.DOUBLE_CLICK_DELAY = 1200;
@@ -140,12 +140,12 @@ impl CommandFormInputProcessor {
         { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(command).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.PROCESS_COMMAND.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
         let mut openGLFeatureFactory: Option<Rc<RefCell<OpenGLFeatureFactory>>> = OpenGLFeatureFactory::getInstance();
-        if unsafe { crate::org::allbinary::game::layer::SWTUtil::SWTUtil_isSWT.clone() } && jcall!(features).isFeature({ let java_field = jcall!(openGLFeatureFactory).OPENGL.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) && !match (&command, &{ let java_field = jcall!(GameCommandsFactory::getInstance()).EXIT_COMMAND.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if unsafe { crate::org::allbinary::game::layer::SWTUtil::SWTUtil_isSWT.clone() } && jcall!(features).isFeature(({ let java_field = jcall!(openGLFeatureFactory).OPENGL.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) && !match (&command, &({ let java_field = jcall!(GameCommandsFactory::getInstance()).EXIT_COMMAND.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             jcall!(CommandRunnable::new(None /* Java this: a &mut self method has no Rc of itself */, command.clone())).run();
         } else {
             jcall!(PrimaryThreadPool::getInstance()).runTask(CommandRunnable::new(None /* Java this: a &mut self method has no Rc of itself */, command.clone()).map(|reference| reference as Rc<RefCell<dyn crate::Runnable>>));
         }
-        if match (&command, &{ let java_field = jcall!(GameCommandsFactory::getInstance()).QUIT_COMMAND.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&command, &({ let java_field = jcall!(GameCommandsFactory::getInstance()).QUIT_COMMAND.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             return -1;
         } else {
             return 1;
@@ -181,7 +181,7 @@ impl CommandFormInputProcessor {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.gameInputStrings).PROCESS_INPUT.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.gameInputStrings).PROCESS_INPUT.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             return -1;
             None
             }
@@ -205,7 +205,7 @@ impl CommandFormInputProcessor {
     pub fn processMotionInput(&mut self, mut motionGestureEvent: Option<Rc<RefCell<MotionGestureEvent>>>) {
         let mut touchMotionGestureFactory: Option<Rc<RefCell<TouchMotionGestureFactory>>> = TouchMotionGestureFactory::getInstance();
         let mut motionGestureInput: Option<Rc<RefCell<MotionGestureInput>>> = jcall!(motionGestureEvent).getMotionGesture();
-        if match (&motionGestureInput, &{ let java_field = jcall!(touchMotionGestureFactory).RELEASED.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&motionGestureInput, &({ let java_field = jcall!(touchMotionGestureFactory).RELEASED.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             let mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = jcall!(motionGestureEvent).getCurrentPoint();
             if jcall!(self.form).isInForm(point.clone()) {
                 let mut index: i32 = jcall!(self.form).getSelectedIndexForPoint(point.clone());
@@ -223,14 +223,14 @@ impl CommandFormInputProcessor {
             }
             if self.hasPressed {
                 if !jcall!(self.doubleClickTimeHelper).isTimeTNT() {
-                    jcall!(self.logUtil).putF(String::from("Double Press"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.gameInputStrings).PROCESS_MOTION_INPUT.clone(); java_field }.clone());
+                    jcall!(self.logUtil).putF(String::from("Double Press"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.gameInputStrings).PROCESS_MOTION_INPUT.clone(); java_field }).clone());
                     self.processCommand();
                 }
                 jcall!(self.doubleClickTimeHelper).as_TimeDelayHelper_mut().delay = self.DOUBLE_CLICK_DELAY.clone();
                 jcall!(self.doubleClickTimeHelper).setStartTimeTNT();
             }
             self.hasPressed = false;
-        } else if match (&motionGestureInput, &{ let java_field = jcall!(touchMotionGestureFactory).PRESSED.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        } else if match (&motionGestureInput, &({ let java_field = jcall!(touchMotionGestureFactory).PRESSED.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             jcall!(self.doubleClickTimeHelper).as_TimeDelayHelper_mut().delay = 0;
             self.hasPressed = true;
         }

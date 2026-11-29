@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.opengles
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -102,14 +102,14 @@ impl OpenGLUtil {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             if !self.created {
                 self.created = true;
-                PreLogUtil::put(format!("{}{}", { let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }, jcall!(OpenGLCapabilities::OpenGLCapabilities::getInstance()).toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.renderStrings).ON_SURFACE_CREATED.clone(); java_field }.clone());
+                PreLogUtil::put(format!("{}{}", ({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }), jcall!(OpenGLCapabilities::OpenGLCapabilities::getInstance()).toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.renderStrings).ON_SURFACE_CREATED.clone(); java_field }).clone());
             }
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.renderStrings).ON_SURFACE_CREATED.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.renderStrings).ON_SURFACE_CREATED.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -125,7 +125,7 @@ impl OpenGLUtil {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.renderStrings).ON_SURFACE_CREATED.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.renderStrings).ON_SURFACE_CREATED.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -169,7 +169,7 @@ impl OpenGLUtil {
         { // synchronized (self.lockObject)
             if !jcall!(self.runnableList).contains(crate::java_into_object(runnable.clone())) {
                 jcall!(self.runnableList).add(crate::java_into_object(runnable.clone()));
-                jcall!(self.displayInfoSingleton).add({ let java_field = jcall!(self.canvasStrings).SCALED_IMAGES.clone(); java_field }.clone());
+                jcall!(self.displayInfoSingleton).add(({ let java_field = jcall!(self.canvasStrings).SCALED_IMAGES.clone(); java_field }).clone());
             }
         }
     }

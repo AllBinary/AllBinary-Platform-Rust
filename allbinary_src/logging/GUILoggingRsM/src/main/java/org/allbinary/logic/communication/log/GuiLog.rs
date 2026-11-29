@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.log
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -20,7 +20,11 @@ use super::*;
 // use crate::java::awt::*;
 // use crate::javax::swing::*;
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
+// use crate::javax::swing::JLabel::JLabel;
+// use crate::javax::swing::JScrollPane::JScrollPane;
+// use crate::javax::swing::JTextArea::JTextArea;
 use crate::java::lang::Exception::*;
+use super::LogFormatUtil::LogFormatUtil;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -87,7 +91,7 @@ impl GuiLog {
 
     // synchronized
     pub fn put(&mut self, mut specialMessage: String, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut functionName: String) -> String {
-        return self.put4(specialMessage.clone(), anyType.clone(), functionName.clone(), None);
+        return self.put4(specialMessage.clone(), crate::java_into_object(anyType.clone()), functionName.clone(), None);
     }
     
 
@@ -95,7 +99,7 @@ impl GuiLog {
     // synchronized
     pub fn put4(&mut self, mut specialMessage: String, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut functionName: String, mut exception: String) -> String {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut data: String = { let java_receiver = self.logFormatUtil.clone(); let java_arguments = (specialMessage.clone(), std::any::type_name_of_val(&anyType).to_string(), functionName.clone(), crate::java_into_object(exception.clone()),); let java_result = jcall!(java_receiver).get(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); java_result };
+            let mut data: String = { let java_receiver = self.logFormatUtil.clone(); let java_arguments = (specialMessage.clone(), { let java_type: &str = &std::any::type_name_of_val(&anyType); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }, functionName.clone(), crate::java_into_object(exception.clone()),); let java_result = jcall!(java_receiver).get(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); java_result };
             self.showDialog(data.clone());
             println!("{}", data.clone());
             return Some(data.clone());
@@ -104,7 +108,7 @@ impl GuiLog {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            PreLogUtil::PreLogUtil::putOE({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("put"), crate::java_into_object(e.clone()));
+            PreLogUtil::PreLogUtil::putOE(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("put"), crate::java_into_object(e.clone()));
             return String::from("Logging Error");
             None
             }
@@ -132,7 +136,7 @@ impl GuiLog {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            PreLogUtil::PreLogUtil::putOE({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("put"), crate::java_into_object(e.clone()));
+            PreLogUtil::PreLogUtil::putOE(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("put"), crate::java_into_object(e.clone()));
             return String::from("Logging Error");
             None
             }

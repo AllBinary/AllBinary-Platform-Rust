@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.data.resource
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -72,8 +72,8 @@ impl ResourceUtil {
             hashMap: None,
         };
         this.logUtil = LogUtil::getInstance();
-        this.context = { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone();
-        this.resources = { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone();
+        this.context = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone();
+        this.resources = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone();
         this.hashMap = jcall!(StdUtil::getInstance()).createHashtable();
         this
     }
@@ -84,7 +84,7 @@ impl ResourceUtil {
     
 
     pub fn setLoadingPaths(&mut self, mut path: String, mut ext: String) {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_field = jcall!(CommonStrings::getInstance()).NOT_IMPLEMENTED.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setLoadingPaths"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (({ let java_field = jcall!(CommonStrings::getInstance()).NOT_IMPLEMENTED.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setLoadingPaths"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
     }
     
 
@@ -106,7 +106,7 @@ impl ResourceUtil {
     pub fn getResourceId(&mut self, mut resource: String) -> Option<i32> {
         let mut value: Option<i32> = { let java_object = (jcall!(self.hashMap).get(crate::java_into_object(resource.clone()))).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<i32>().copied().or_else(|| object.downcast_ref::<Option<i32>>().copied().flatten()).expect("ClassCastException") }) };
         if !match (&DebugFactory::getInstance(), &NoDebug::getInstance()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            PreLogUtil::put(jcall!(StringMaker::new()).append(resource.clone()).append({ let java_field = jcall!(CommonSeps::getInstance()).COLON.clone(); java_field }.clone()).append((value).expect("NullPointerException").to_string()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getResourceId"));
+            PreLogUtil::put(jcall!(StringMaker::new()).append(resource.clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).COLON.clone(); java_field }).clone()).append((value).expect("NullPointerException").to_string()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getResourceId"));
         }
         return value.clone();
     }
@@ -114,7 +114,7 @@ impl ResourceUtil {
 
     pub fn addResource(&mut self, mut resource: String, mut value: Option<i32>) {
         if !match (&DebugFactory::getInstance(), &NoDebug::getInstance()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            PreLogUtil::put(jcall!(StringMaker::new()).append(resource.clone()).append({ let java_field = jcall!(CommonSeps::getInstance()).COLON.clone(); java_field }.clone()).append((value).expect("NullPointerException").to_string()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("addResource"));
+            PreLogUtil::put(jcall!(StringMaker::new()).append(resource.clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).COLON.clone(); java_field }).clone()).append((value).expect("NullPointerException").to_string()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("addResource"));
             if self.containsDuplicate(resource.clone(), value.clone()) {
                 ForcedLogUtil::log(jcall!(StringMaker::new()).append(String::from("Found Duplicate Resource: ")).append(resource.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
             }
@@ -143,7 +143,7 @@ impl ResourceUtil {
     
 
     pub fn setResources(&mut self, mut resources: Option<Rc<RefCell<Resources>>>) {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("Resource Loader: ")).append(std::any::type_name_of_val(&resources).to_string()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setResources"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("Resource Loader: ")).append({ let java_type: &str = &std::any::type_name_of_val(&resources); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setResources"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         self.resources = crate::java_into_object(resources.clone());
     }
     

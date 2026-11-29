@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.log.config
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -44,7 +44,7 @@ pub struct LoggingInitInfo {
 }
 
 pub static LoggingInitInfo_INITFILENAME: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("logConfig.xml"));
-pub static LoggingInitInfo_PACKAGE: crate::JavaStatic<String> = crate::JavaStatic::new(|| { let java_field = jcall!(PATH_GLOBALS::getInstance()).INIT_PATH.clone(); java_field }.clone());
+pub static LoggingInitInfo_PACKAGE: crate::JavaStatic<String> = crate::JavaStatic::new(|| ({ let java_field = jcall!(PATH_GLOBALS::getInstance()).INIT_PATH.clone(); java_field }).clone());
 pub static mut LoggingInitInfo_logConfigInfoList: std::cell::LazyCell<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>> = std::cell::LazyCell::new(|| None);
 pub static mut LoggingInitInfo_hasRead: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| false);
 
@@ -68,7 +68,7 @@ impl LoggingInitInfo {
         let mut path: String = format!("{}{}", URLGLOBALS::getWebappPath(), LoggingInitInfo_PACKAGE.with(Clone::clone));
         let mut FILEABPATH: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(path.clone(), LoggingInitInfo_INITFILENAME.with(Clone::clone).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
         let mut file: Option<Rc<RefCell<AbFile>>> = AbFile::createAbFileFromAbPath(FILEABPATH.clone());
-        let mut document: Option<Rc<RefCell<Document>>> = DomDocumentHelper::create1(AbFileLocalInputStream::new(file.clone()));
+        let mut document: Option<Rc<RefCell<Document>>> = DomDocumentHelper::create1(AbFileLocalInputStream::new(file.clone()).map(|reference| reference as Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>));
         return document.clone();
     }
     
@@ -94,9 +94,9 @@ impl LoggingInitInfo {
     pub fn read() {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut document: Option<Rc<RefCell<Document>>> = LoggingInitInfo::getDoc();
-            let mut logConfigsNodeList: Option<Rc<RefCell<NodeList>>> = jcall!(document).getElementsByTagName({ let java_field = jcall!(LogConfigsData::LogConfigsData::getInstance()).NAME.clone(); java_field }.clone());
+            let mut logConfigsNodeList: Option<Rc<RefCell<NodeList>>> = jcall!(document).getElementsByTagName(({ let java_field = jcall!(LogConfigsData::LogConfigsData::getInstance()).NAME.clone(); java_field }).clone());
             let mut logConfigsNode: Option<Rc<RefCell<Node>>> = jcall!(logConfigsNodeList).item(0);
-            let mut logConfigNodeVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = DomSearchHelper::getAllNodes({ let java_field = jcall!(LogConfigData::LogConfigData::getInstance()).NAME.clone(); java_field }.clone(), jcall!(logConfigsNode).getChildNodes());
+            let mut logConfigNodeVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = DomSearchHelper::getAllNodes(({ let java_field = jcall!(LogConfigData::LogConfigData::getInstance()).NAME.clone(); java_field }).clone(), jcall!(logConfigsNode).getChildNodes());
             unsafe { *LoggingInitInfo_logConfigInfoList = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>) };
             let mut size: i32 = jcall!(logConfigNodeVector).size();
             for i in (0..size) {

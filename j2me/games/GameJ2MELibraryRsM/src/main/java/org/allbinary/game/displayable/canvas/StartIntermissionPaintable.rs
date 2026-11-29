@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.displayable.canvas
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -101,12 +101,12 @@ impl StartIntermissionPaintable {
         this.fontDebugFactory = FontDebugFactory::getInstance();
         this.basicSetColorUtil = BasicColorSetUtil::getInstance();
         this.myFontProcessor = this.updateMyFontProcessor.clone();
-        this.basicColor = { let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }.clone();
-        this.lineYOffsetArray = { let java_field = jcall!(NullUtil::getInstance()).NULL_INT_ARRAY.clone(); java_field }.clone();
+        this.basicColor = ({ let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }).clone();
+        this.lineYOffsetArray = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_INT_ARRAY.clone(); java_field }).clone();
         this.hasChanged = true;
         this.anchor = unsafe { crate::org::allbinary::graphics::Anchor::Anchor_TOP_LEFT.clone() }.clone();
         this.BEGIN_LEVEL = String::from("Begin Level ");
-        this.EMPTY_STRING = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        this.EMPTY_STRING = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         this.gameCanvas = gameCanvas.clone();
         this.stringArray = stringArray.clone();
         this.lastWidth = { let java_value = (vec![0; ((this.stringArray.len() as i32)) as usize]).clone(); java_value };

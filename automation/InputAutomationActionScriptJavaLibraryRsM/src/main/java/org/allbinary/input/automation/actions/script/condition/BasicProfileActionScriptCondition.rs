@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.actions.script.condition
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -39,6 +39,10 @@ use crate::org::w3c::dom::Document::Document;
 use crate::org::w3c::dom::Node::Node;
 use crate::org::w3c::dom::NodeList::NodeList;
 use crate::java::lang::Exception::*;
+use super::ProfileActionScriptConditionInterface::ProfileActionScriptConditionInterface;
+use super::TimeIntervalActionScriptCondition::TimeIntervalActionScriptCondition;
+use super::AlwaysActionScriptCondition::AlwaysActionScriptCondition;
+use super::ColorAtActionScriptCondition::ColorAtActionScriptCondition;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -76,7 +80,7 @@ impl BasicProfileActionScriptCondition {
         for index in (0..{ let java_bound = jcall!(nodeList).getLength(); java_bound }) {
             let mut actionItemNode: Option<Rc<RefCell<Node>>> = jcall!(nodeList).item(index.clone());
             if match (&jcall!(actionItemNode).getNodeType(), &unsafe { crate::org::w3c::dom::Node::Node_ELEMENT_NODE.clone() }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                if jcall!(jcall!(actionItemNode).getNodeName()).compareTo(unsafe { GenericProfileActionScriptConditionData_NAME.clone() }.clone()) == 0 {
+                if jcall!(jcall!(actionItemNode).getNodeName()).compareTo(unsafe { crate::org::allbinary::input::automation::actions::script::condition::GenericProfileActionScriptConditionData::GenericProfileActionScriptConditionData_NAME.clone() }.clone()) == 0 {
                     { let java_arguments = (ProfileActionScriptConditionFactory::ProfileActionScriptConditionFactory::getInstance(actionItemNode.clone()).map(|reference| reference as Rc<RefCell<dyn ProfileActionScriptNodeInterface>>),); this.addCondition(java_arguments.0) };
                 } else if jcall!(jcall!(actionItemNode).getNodeName()).compareTo(unsafe { crate::org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::GenericProfileActionScriptInputData_NAME.clone() }.clone()) == 0 {
                     { let java_arguments = (ProfileActionScriptInputFactory::getInstance(actionItemNode.clone()).map(|reference| reference as Rc<RefCell<dyn ProfileActionScriptProcessorInterface>>),); this.addProcessor(java_arguments.0) };
@@ -174,28 +178,28 @@ impl BasicProfileActionScriptCondition {
     
 
     pub fn addProcessor(&mut self, mut profileActionProcessorInterface: Option<Rc<RefCell<dyn ProfileActionScriptProcessorInterface>>>) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("addInput"));
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("addInput"));
         jcall!(self.getProfileActionProcessorInterfaceVector()).add(crate::java_into_object(profileActionProcessorInterface.clone()));
         self.add(profileActionProcessorInterface.clone());
     }
     
 
     pub fn removeProcessor(&mut self, mut profileActionProcessorInterface: Option<Rc<RefCell<dyn ProfileActionScriptProcessorInterface>>>) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("removeInput"));
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("removeInput"));
         jcall!(self.getProfileActionProcessorInterfaceVector()).remove(crate::java_into_object(profileActionProcessorInterface.clone()));
         self.remove(profileActionProcessorInterface.clone());
     }
     
 
     pub fn removeCondition(&mut self, mut profileActionScriptNodeInterface: Option<Rc<RefCell<dyn ProfileActionScriptNodeInterface>>>) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("removeCondition"));
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("removeCondition"));
         jcall!(self.getProfileActionConditionInterfaceVector()).remove(crate::java_into_object(profileActionScriptNodeInterface.clone()));
         self.remove(profileActionScriptNodeInterface.clone());
     }
     
 
     pub fn addCondition(&mut self, mut profileActionScriptNodeInterface: Option<Rc<RefCell<dyn ProfileActionScriptNodeInterface>>>) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("addCondition"));
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("addCondition"));
         jcall!(self.getProfileActionConditionInterfaceVector()).add(crate::java_into_object(profileActionScriptNodeInterface.clone()));
         self.add(profileActionScriptNodeInterface.clone());
     }
@@ -203,7 +207,7 @@ impl BasicProfileActionScriptCondition {
 
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
-        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(unsafe { GenericProfileActionScriptConditionData_NAME.clone() }.clone());
+        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(unsafe { crate::org::allbinary::input::automation::actions::script::condition::GenericProfileActionScriptConditionData::GenericProfileActionScriptConditionData_NAME.clone() }.clone());
         let mut profileActionConditionInterfaceVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = self.getProfileActionConditionInterfaceVector();
         let mut size: i32 = jcall!(profileActionConditionInterfaceVector).size();
         for index in (0..size) {
@@ -302,7 +306,7 @@ impl BasicProfileActionScriptCondition {
 
     // throws Exception
     pub fn process(&mut self, mut frame: Option<i64>) {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(String::from("Start - Processing ")).appendint({ let java_argument = jcall!(self.getProfileActionProcessorInterfaceVector()).size(); java_argument }).append(String::from(" inputs")).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(String::from("Start - Processing ")).appendint({ let java_argument = jcall!(self.getProfileActionProcessorInterfaceVector()).size(); java_argument }).append(String::from(" inputs")).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         let mut profileActionProcessorInterfaceVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = self.getProfileActionProcessorInterfaceVector();
         let mut size: i32 = jcall!(profileActionProcessorInterfaceVector).size();
         for index in (0..size) {

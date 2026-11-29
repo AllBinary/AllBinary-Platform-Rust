@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.device
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -46,7 +46,7 @@ impl OpenGLESGraphics {
             gl: None,
         };
         this.commonStrings = CommonStrings::getInstance();
-        this.gl = NullGL10_NULL_GL10.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn GL10>>);
+        this.gl = crate::org::allbinary::device::NullGL10::NullGL10_NULL_GL10.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn GL10>>);
         this
     }
 

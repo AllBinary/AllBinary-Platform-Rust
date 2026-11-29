@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.transform.info
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -25,6 +25,8 @@ use crate::org::w3c::dom::Attr::Attr;
 use crate::org::w3c::dom::NamedNodeMap::NamedNodeMap;
 use crate::org::w3c::dom::Node::Node;
 use crate::org::w3c::dom::NodeList::NodeList;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::TransformInfoInterface::TransformInfoInterface;
 use super::TransformInfoData::TransformInfoData;
@@ -58,16 +60,16 @@ impl TransformInfoDomNode {
             mappedName: String::new(),
         };
         this.logUtil = LogUtil::getInstance();
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
             { let java_receiver = this.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Constructing TransformInfo From TransformInfoDomNode: "), jcall!(node).getNodeName()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("TransformInfoDomNode(Node node)"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         }
         let mut transformInfoData: Option<Rc<RefCell<TransformInfoData>>> = TransformInfoData::getInstance();
         let mut attributes: Option<Rc<RefCell<NamedNodeMap>>> = jcall!(node).getAttributes();
-        let mut attrNode: Option<Rc<RefCell<Attr>>> = (jcall!(attributes).getNamedItem({ let java_field = jcall!(transformInfoData).NAME.clone(); java_field }.clone())).clone() /* as Attr */;
+        let mut attrNode: Option<Rc<RefCell<Attr>>> = (jcall!(attributes).getNamedItem(({ let java_field = jcall!(transformInfoData).NAME.clone(); java_field }).clone())).clone() /* as Attr */;
         let mut name: String = jcall!(attrNode).getValue();
         let mut nodeList: Option<Rc<RefCell<NodeList>>> = jcall!(node).getChildNodes();
         if jcall!(nodeList).getLength() > 1 {
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
                 let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
                 jcall!(stringBuffer).append(String::from("Constructing Complete TransformInfo Node For: "));
                 jcall!(stringBuffer).append(name.clone());
@@ -76,17 +78,17 @@ impl TransformInfoDomNode {
                 jcall!(stringBuffer).append(String::from(" children"));
                 { let java_receiver = this.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("TransformInfoObjectConfigComponent(Node node)"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             }
-            let mut objectFileNameNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode({ let java_field = jcall!(transformInfoData).OBJECTFILENAME.clone(); java_field }.clone(), nodeList.clone());
+            let mut objectFileNameNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(({ let java_field = jcall!(transformInfoData).OBJECTFILENAME.clone(); java_field }).clone(), nodeList.clone());
             let mut objectFileName: String = DomNodeHelper::getTextNodeValue(objectFileNameNode.clone());
-            let mut objectConfigFileNameNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode({ let java_field = jcall!(transformInfoData).OBJECTCONFIGFILENAME.clone(); java_field }.clone(), nodeList.clone());
+            let mut objectConfigFileNameNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(({ let java_field = jcall!(transformInfoData).OBJECTCONFIGFILENAME.clone(); java_field }).clone(), nodeList.clone());
             let mut objectConfigFileName: String = DomNodeHelper::getTextNodeValue(objectConfigFileNameNode.clone());
-            let mut templateFileNameNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode({ let java_field = jcall!(transformInfoData).TEMPLATEFILENAME.clone(); java_field }.clone(), nodeList.clone());
+            let mut templateFileNameNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(({ let java_field = jcall!(transformInfoData).TEMPLATEFILENAME.clone(); java_field }).clone(), nodeList.clone());
             let mut templateFileName: String = DomNodeHelper::getTextNodeValue(templateFileNameNode.clone());
-            let mut dataFileNameNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode({ let java_field = jcall!(transformInfoData).DATAFILENAME.clone(); java_field }.clone(), nodeList.clone());
+            let mut dataFileNameNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(({ let java_field = jcall!(transformInfoData).DATAFILENAME.clone(); java_field }).clone(), nodeList.clone());
             let mut dataFileName: String = DomNodeHelper::getTextNodeValue(dataFileNameNode.clone());
-            this.transformInfoInterface = (TransformInfo::new5(name.clone(), objectFileName.clone(), objectConfigFileName.clone(), templateFileName.clone(), dataFileName.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::info::TransformInfo::TransformInfoDyn>>)).clone() /* as TransformInfoInterface */;
+            this.transformInfoInterface = (TransformInfo::new5(name.clone(), objectFileName.clone(), objectConfigFileName.clone(), templateFileName.clone(), dataFileName.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::info::TransformInfo::TransformInfoDyn>>)).clone().map(|_java_reference| -> Rc<RefCell<dyn TransformInfoInterface>> { panic!("ClassCastException: the Rust trait of TransformInfo does not have TransformInfoInterface as a base trait") });
         } else {
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
                 let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
                 jcall!(stringBuffer).append(String::from("Constructing Partial TransformInfo Node For: "));
                 jcall!(stringBuffer).append(name.clone());
@@ -95,9 +97,9 @@ impl TransformInfoDomNode {
                 jcall!(stringBuffer).append(String::from(" children"));
                 { let java_receiver = this.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("TransformInfoObjectConfigComponent(Node node)"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             }
-            this.transformInfoInterface = (TransformInfo::new1(name.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::info::TransformInfo::TransformInfoDyn>>)).clone() /* as TransformInfoInterface */;
+            this.transformInfoInterface = (TransformInfo::new1(name.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::info::TransformInfo::TransformInfoDyn>>)).clone().map(|_java_reference| -> Rc<RefCell<dyn TransformInfoInterface>> { panic!("ClassCastException: the Rust trait of TransformInfo does not have TransformInfoInterface as a base trait") });
         }
-        let mut templateAttrNode: Option<Rc<RefCell<Attr>>> = (jcall!(attributes).getNamedItem({ let java_field = jcall!(transformInfoData).MAPPED.clone(); java_field }.clone())).clone() /* as Attr */;
+        let mut templateAttrNode: Option<Rc<RefCell<Attr>>> = (jcall!(attributes).getNamedItem(({ let java_field = jcall!(transformInfoData).MAPPED.clone(); java_field }).clone())).clone() /* as Attr */;
         if templateAttrNode.is_some() {
             this.mappedName = { let java_value = (jcall!(templateAttrNode).getValue()).clone(); java_value };
         } else {
@@ -178,7 +180,7 @@ impl TransformInfoDomNode {
         jcall!(stringBuffer).append(String::from("body"));
         jcall!(stringBuffer).append(String::from("\"/>"));
         let mut key: String = jcall!(stringBuffer).toString();
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
             jcall!(self.logUtil).putF(format!("{}{}", String::from("Component Key: "), key), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getReplaceKey()"));
         }
         return key.clone();

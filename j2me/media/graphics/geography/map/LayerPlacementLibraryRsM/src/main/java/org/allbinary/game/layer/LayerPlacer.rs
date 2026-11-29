@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -108,13 +108,13 @@ impl LayerPlacer {
     pub fn getPoint(&mut self, mut layerPlacementInterface: Option<Rc<RefCell<dyn LayerPlacementInterface>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> {
         let mut pointFactory: Option<Rc<RefCell<PointFactory>>> = PointFactory::getInstance();
         let mut layerPlacementType: Option<Rc<RefCell<LayerPlacementType>>> = jcall!(layerPlacementInterface).getLayerType();
-        if match (&layerPlacementType, &{ let java_field = jcall!(LayerPlacementTypeFactory::LayerPlacementTypeFactory::getInstance()).MAP.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&layerPlacementType, &({ let java_field = jcall!(LayerPlacementTypeFactory::LayerPlacementTypeFactory::getInstance()).MAP.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             let mut width: i32 = jcall!(layerPlacementInterface).getWidth();
             let mut height: i32 = jcall!(layerPlacementInterface).getHeight();
             let mut x: i32 = ((jcall!(self.dimension).getX() - width) / 2);
             let mut y: i32 = ((jcall!(self.dimension).getY() - height) / 2);
             return jcall!(pointFactory).createXY(x.clone(), y.clone());
-        } else if match (&layerPlacementType, &{ let java_field = jcall!(LayerPlacementTypeFactory::LayerPlacementTypeFactory::getInstance()).UP.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        } else if match (&layerPlacementType, &({ let java_field = jcall!(LayerPlacementTypeFactory::LayerPlacementTypeFactory::getInstance()).UP.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             let mut width: i32 = jcall!(layerPlacementInterface).getWidth();
             let mut height: i32 = jcall!(layerPlacementInterface).getHeight();
             let mut x: i32 = ((jcall!(self.dimension).getX() - width) / 2);

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.java.bool
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -69,9 +69,9 @@ impl BooleanUtil {
             return false;
         }
         let mut booleanStringLowerCase: String = booleanString.to_lowercase();
-        if { let left = (booleanStringLowerCase).clone(); let right = ({ let java_field = jcall!(booleanFactory).TRUE_STRING.clone(); java_field }).clone(); let mut left_units = left.encode_utf16(); let mut right_units = right.encode_utf16(); loop { match (left_units.next(), right_units.next()) { (Some(a), Some(b)) if a != b => break a as i32 - b as i32, (Some(_), Some(_)) => {}, (None, None) => break 0, _ => break left.encode_utf16().count() as i32 - right.encode_utf16().count() as i32 } } } == 0 {
+        if { let left = (booleanStringLowerCase).clone(); let right = (({ let java_field = jcall!(booleanFactory).TRUE_STRING.clone(); java_field })).clone(); let mut left_units = left.encode_utf16(); let mut right_units = right.encode_utf16(); loop { match (left_units.next(), right_units.next()) { (Some(a), Some(b)) if a != b => break a as i32 - b as i32, (Some(_), Some(_)) => {}, (None, None) => break 0, _ => break left.encode_utf16().count() as i32 - right.encode_utf16().count() as i32 } } } == 0 {
             return true;
-        } else if { let left = (booleanStringLowerCase).clone(); let right = ({ let java_field = jcall!(booleanFactory).FALSE_STRING.clone(); java_field }).clone(); let mut left_units = left.encode_utf16(); let mut right_units = right.encode_utf16(); loop { match (left_units.next(), right_units.next()) { (Some(a), Some(b)) if a != b => break a as i32 - b as i32, (Some(_), Some(_)) => {}, (None, None) => break 0, _ => break left.encode_utf16().count() as i32 - right.encode_utf16().count() as i32 } } } == 0 {
+        } else if { let left = (booleanStringLowerCase).clone(); let right = (({ let java_field = jcall!(booleanFactory).FALSE_STRING.clone(); java_field })).clone(); let mut left_units = left.encode_utf16(); let mut right_units = right.encode_utf16(); loop { match (left_units.next(), right_units.next()) { (Some(a), Some(b)) if a != b => break a as i32 - b as i32, (Some(_), Some(_)) => {}, (None, None) => break 0, _ => break left.encode_utf16().count() as i32 - right.encode_utf16().count() as i32 } } } == 0 {
             return false;
         } else {
             panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("Invalid booleanString - Must be true or false"))));
@@ -83,7 +83,7 @@ impl BooleanUtil {
     pub fn isStringBoolean(&mut self, mut booleanString: String) -> bool {
         let mut booleanFactory: Option<Rc<RefCell<BooleanFactory>>> = BooleanFactory::getInstance();
         let mut booleanStringLowerCase: String = booleanString.to_lowercase();
-        if (booleanStringLowerCase.cmp(&{ let java_field = jcall!(booleanFactory).TRUE_STRING.clone(); java_field }.clone()) as i32) == 0 || (booleanStringLowerCase.cmp(&{ let java_field = jcall!(booleanFactory).FALSE_STRING.clone(); java_field }.clone()) as i32) == 0 {
+        if (booleanStringLowerCase.cmp(&({ let java_field = jcall!(booleanFactory).TRUE_STRING.clone(); java_field }).clone()) as i32) == 0 || (booleanStringLowerCase.cmp(&({ let java_field = jcall!(booleanFactory).FALSE_STRING.clone(); java_field }).clone()) as i32) == 0 {
             return true;
         }
         return false;

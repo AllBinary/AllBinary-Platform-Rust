@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -29,7 +29,7 @@ macro_rules! jcall {
 pub struct RectangleFactory {
 }
 
-pub static RectangleFactory_SINGLETON: crate::JavaStatic<Option<Rc<RefCell<Rectangle>>>> = crate::JavaStatic::new(|| Rectangle::new({ let java_field = jcall!(PointFactory::PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }.clone(), 0, 0));
+pub static RectangleFactory_SINGLETON: crate::JavaStatic<Option<Rc<RefCell<Rectangle>>>> = crate::JavaStatic::new(|| Rectangle::new(({ let java_field = jcall!(PointFactory::PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }).clone(), 0, 0));
 pub static RectangleFactory_ARRAY_OF_ARRAYS: crate::JavaStatic<Vec<Vec<Option<Rc<RefCell<Rectangle>>>>>> = crate::JavaStatic::new(|| vec![vec![None; (0) as usize]; (0) as usize]);
 
 impl RectangleFactory {

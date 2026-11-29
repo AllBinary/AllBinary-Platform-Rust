@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.displayable.canvas
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -97,7 +97,7 @@ impl NullGameCanvasRunnable {
     
 
     pub fn getTitle(&mut self) -> String {
-        return { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
     }
     
 
@@ -145,13 +145,13 @@ impl NullGameCanvasRunnable {
 
     // throws Exception
     pub fn getCurrentStateHashtable(&mut self) -> Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> {
-        return { let java_field = jcall!(StdUtil::getInstance()).NULL_TABLE.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(StdUtil::getInstance()).NULL_TABLE.clone(); java_field }).clone();
     }
     
 
     // throws Exception
     pub fn getLoadStateHashtable(&mut self) -> Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> {
-        return { let java_field = jcall!(StdUtil::getInstance()).NULL_TABLE.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(StdUtil::getInstance()).NULL_TABLE.clone(); java_field }).clone();
     }
     
 
@@ -171,7 +171,7 @@ impl NullGameCanvasRunnable {
     
 
     pub fn getGameState(&mut self) -> Option<Rc<RefCell<GameState>>> {
-        return { let java_field = jcall!(self.gameStateFactory).NO_GAME_STATE.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(self.gameStateFactory).NO_GAME_STATE.clone(); java_field }).clone();
     }
     
 

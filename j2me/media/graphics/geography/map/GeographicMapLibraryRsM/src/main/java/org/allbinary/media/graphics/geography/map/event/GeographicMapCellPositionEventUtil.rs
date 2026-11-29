@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.graphics.geography.map.event
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -49,7 +49,7 @@ impl GeographicMapCellPositionEventUtil {
             geographicMapCellPositionEventHandler: None,
         };
         this.geographicMapCellPositionEventHandler = GeographicMapCellPositionEventHandler::getInstance();
-        this.geographicMapCellPositionEvent = { let java_value = (GeographicMapCellPositionEvent::new(crate::java_into_object(anyType.clone()), { let java_field = jcall!(CellPositionFactory::getInstance()).NONE.clone(); java_field }.clone())).clone(); java_value };
+        this.geographicMapCellPositionEvent = { let java_value = (GeographicMapCellPositionEvent::new(crate::java_into_object(anyType.clone()), ({ let java_field = jcall!(CellPositionFactory::getInstance()).NONE.clone(); java_field }).clone())).clone(); java_value };
         this
     }
 

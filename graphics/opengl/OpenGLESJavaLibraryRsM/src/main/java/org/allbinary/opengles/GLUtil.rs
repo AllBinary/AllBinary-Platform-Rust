@@ -12,14 +12,14 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.opengles
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
 use crate::java::nio::Buffer::Buffer;
 use crate::java::nio::ByteBuffer::ByteBuffer;
-// use crate::java::nio::ByteOrder::ByteOrder;
+use crate::java::nio::ByteOrder::ByteOrder;
 use crate::java::nio::FloatBuffer::FloatBuffer;
 
 // Borrows the object of a Java reference
@@ -69,7 +69,7 @@ impl GLUtil {
         jcall!(buffer).put(p_a.clone());
         jcall!(buffer).put(p_b.clone());
         jcall!(buffer).put(p_c.clone());
-        self.position(buffer.clone(), 0);
+        self.position(buffer.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>), 0);
         return buffer.clone();
     }
     
@@ -82,7 +82,7 @@ impl GLUtil {
         jcall!(buffer).put(p_b.clone());
         jcall!(buffer).put(p_c.clone());
         jcall!(buffer).put(p_d.clone());
-        self.position(buffer.clone(), 0);
+        self.position(buffer.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>), 0);
         return buffer.clone();
     }
     
@@ -98,13 +98,13 @@ impl GLUtil {
             v = (((unsigned) as f32)) / 255.0_f32;
             jcall!(buffer).put(v.clone());
         }
-        self.position(buffer.clone(), 0);
+        self.position(buffer.clone().map(|reference| reference as Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>), 0);
         return buffer.clone();
     }
     
 
-    pub fn position(&mut self, mut buffer: Option<Rc<RefCell<Buffer>>>, mut newPosition: i32) -> Option<Rc<RefCell<Buffer>>> {
-        return jcall!(buffer).position(newPosition.clone());
+    pub fn position(&mut self, mut buffer: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>, mut newPosition: i32) -> Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>> {
+        return { let java_chain = (buffer).clone(); jcall!(java_chain).as_Buffer_mut().position1(newPosition.clone()); java_chain };
     }
     
 

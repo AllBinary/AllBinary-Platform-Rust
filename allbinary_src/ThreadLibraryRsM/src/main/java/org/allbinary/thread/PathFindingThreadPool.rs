@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.thread
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -45,7 +45,7 @@ impl PathFindingThreadPool {
 
     pub fn new_struct(mut poolName: String, mut numThreads: i32, mut priority: i32) -> Self {
         let mut this = Self {
-            base: ThreadPool::new_struct(poolName.clone(), numThreads.clone(), ThreadPool_NORMAL_PRIORITY.with(Clone::clone).clone()),
+            base: ThreadPool::new_struct(poolName.clone(), numThreads.clone(), crate::org::allbinary::thread::ThreadPool::ThreadPool_NORMAL_PRIORITY.with(Clone::clone).clone()),
         };
         // super(...) is in the struct literal above
         this

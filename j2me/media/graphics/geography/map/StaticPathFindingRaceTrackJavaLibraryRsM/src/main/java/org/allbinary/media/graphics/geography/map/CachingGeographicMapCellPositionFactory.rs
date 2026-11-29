@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.graphics.geography.map
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -59,7 +59,7 @@ impl CachingGeographicMapCellPositionFactory {
         let mut cellPositionCanBeNull: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(hashtable).get(crate::java_into_object(cellPositionKey.clone()));
         if cellPositionCanBeNull.is_none() {
             cellPositionCanBeNull = crate::java_into_object({ let java_value = ({ let java_receiver = self.geographicMapCellPositionFactoryInterface.clone(); let java_arguments = (self.geographicMapInterface.clone(), i_column.clone(), i_row.clone(), self.getColumns(), self.getRows(), width.clone(), height.clone(),); let java_result = jcall!(java_receiver).getInstance(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5, java_arguments.6); java_result }).clone(); java_value });
-            { let java_index = (i_column) as usize; self.geographicMapCellPositionArray[(i_row) as usize][java_index] = { let java_object = (cellPositionCanBeNull).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>>().expect("ClassCastException").clone()) }; };
+            { let java_index0 = (i_row) as usize; { let java_index = (i_column) as usize; self.geographicMapCellPositionArray[java_index0][java_index] = { let java_object = (cellPositionCanBeNull).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>>().expect("ClassCastException").clone()) }; } };
             jcall!(hashtable).put(crate::java_into_object(cellPositionKey.clone()), cellPositionCanBeNull.clone());
         }
         return { let java_object = (cellPositionCanBeNull).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>>().expect("ClassCastException").clone()) };

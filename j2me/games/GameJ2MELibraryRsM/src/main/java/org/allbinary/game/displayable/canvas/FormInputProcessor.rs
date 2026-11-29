@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.displayable.canvas
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -90,7 +90,7 @@ impl FormInputProcessor {
 
     pub fn keyPressedByDevice(&mut self, mut keyCode: i32, mut deviceId: i32) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            PreLogUtil::put(jcall!(StringMaker::new()).append({ let java_field = jcall!(self.inputFactory).KEY_CODE_LABEL.clone(); java_field }.clone()).appendint(keyCode.clone()).append({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone()).append({ let java_field = jcall!(self.inputFactory).DEVICE_ID_LABEL.clone(); java_field }.clone()).appendint(deviceId.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.gameInputStrings).KEY_PRESSED.clone(); java_field }.clone());
+            PreLogUtil::put(jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.inputFactory).KEY_CODE_LABEL.clone(); java_field }).clone()).appendint(keyCode.clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.inputFactory).DEVICE_ID_LABEL.clone(); java_field }).clone()).appendint(deviceId.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.gameInputStrings).KEY_PRESSED.clone(); java_field }).clone());
             let mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>> = jcall!(self.inputFactory).getInstanceById(keyCode.clone());
             let mut gameKeyEvent: Option<Rc<RefCell<GameKeyEvent>>> = jcall!(self.gameKeyEventFactory).getInstanceForInput(self.allBinaryGameCanvas.clone().map(|_java_reference| -> Rc<RefCell<dyn GameKeyEventSourceInterface>> { panic!("ClassCastException: the Rust trait of AllBinaryGameCanvas does not have GameKeyEventSourceInterface as a base trait") }), input.clone());
             jcall!(self.downKeyEventHandler).fireEventForGameKeyEvent(gameKeyEvent.clone());
@@ -99,7 +99,7 @@ impl FormInputProcessor {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.gameInputStrings).ADD_KEY_EVENT.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.gameInputStrings).ADD_KEY_EVENT.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -109,9 +109,9 @@ impl FormInputProcessor {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>> = jcall!(self.inputFactory).getInstanceById(keyCode.clone());
             if jcall!(self.platformKeyFactory).isEnter(input.clone()) {
-                PreLogUtil::put(jcall!(StringMaker::new()).append({ let java_field = jcall!(self.inputFactory).KEY_CODE_LABEL.clone(); java_field }.clone()).appendint(keyCode.clone()).append({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone()).append({ let java_field = jcall!(self.inputFactory).DEVICE_ID_LABEL.clone(); java_field }.clone()).appendint(deviceId.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.gameInputStrings).KEY_RELEASED.clone(); java_field }.clone());
-                let mut gameKey: Option<Rc<RefCell<GameKey>>> = { let java_field = jcall!(GameKeyFactory::getInstance()).KEY_NUM0.clone(); java_field }.clone();
-                let mut gameKeyEventSourceInterface: Option<Rc<RefCell<dyn GameKeyEventSourceInterface>>> = (|| -> Option<Rc<RefCell<dyn GameKeyEventSourceInterface>>> { panic!("ClassCastException: a Rust dyn Canvas cannot be cast to GameKeyEventSourceInterface") })();
+                PreLogUtil::put(jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.inputFactory).KEY_CODE_LABEL.clone(); java_field }).clone()).appendint(keyCode.clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.inputFactory).DEVICE_ID_LABEL.clone(); java_field }).clone()).appendint(deviceId.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.gameInputStrings).KEY_RELEASED.clone(); java_field }).clone());
+                let mut gameKey: Option<Rc<RefCell<GameKey>>> = ({ let java_field = jcall!(GameKeyFactory::getInstance()).KEY_NUM0.clone(); java_field }).clone();
+                let mut gameKeyEventSourceInterface: Option<Rc<RefCell<dyn GameKeyEventSourceInterface>>> = panic!("ClassCastException: a Rust dyn Canvas cannot be cast to GameKeyEventSourceInterface");
                 let mut gameKeyEvent: Option<Rc<RefCell<GameKeyEvent>>> = jcall!(self.gameKeyEventFactory).getInstanceForInput(gameKeyEventSourceInterface.clone(), gameKey.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>));
                 jcall!(self.upGameKeyEventHandler).fireEvent(gameKeyEvent.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
                 jcall!(jcall!(self.upGameKeyEventHandler).getInstanceForDevice(deviceId.clone())).as_UpGameKeyEventHandlerBase_mut().fireEvent(gameKeyEvent.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
@@ -121,7 +121,7 @@ impl FormInputProcessor {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.gameInputStrings).ADD_KEY_EVENT.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.gameInputStrings).ADD_KEY_EVENT.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }

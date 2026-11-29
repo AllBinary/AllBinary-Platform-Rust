@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.thread
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -56,7 +56,7 @@ pub struct ThreadPool {
 }
 
 pub static ThreadPool_ROOT_NAME: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("-PooledThread-"));
-pub static ThreadPool_NORMAL_PRIORITY: crate::JavaStatic<i32> = crate::JavaStatic::new(|| unsafe { Thread_NORM_PRIORITY.clone() }.clone());
+pub static ThreadPool_NORMAL_PRIORITY: crate::JavaStatic<i32> = crate::JavaStatic::new(|| unsafe { crate::java::lang::Thread::Thread_NORM_PRIORITY.clone() }.clone());
 
 impl ThreadPool {
 
@@ -126,7 +126,7 @@ impl ThreadPool {
             if task.is_some() {
                 let mut size: i32 = jcall!(self.taskQueue).size();
                 let mut runnable: Option<Rc<RefCell<dyn PriorityRunnable>>> = None;
-                let mut lowerPriorityRunnable: Option<Rc<RefCell<dyn PriorityRunnable>>> = { let java_field = jcall!(self.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field }.clone();
+                let mut lowerPriorityRunnable: Option<Rc<RefCell<dyn PriorityRunnable>>> = ({ let java_field = jcall!(self.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field }).clone();
                 for index in (0..size) {
                     runnable = { let java_value = ({ let java_object = (jcall!(self.taskQueue).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn PriorityRunnable>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
                     if jcall!(runnable).getPriority() > jcall!(task).getPriority() {
@@ -134,7 +134,7 @@ impl ThreadPool {
                         break;
                     }
                 }
-                if match (&lowerPriorityRunnable, &{ let java_field = jcall!(self.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+                if match (&lowerPriorityRunnable, &({ let java_field = jcall!(self.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                     jcall!(self.taskQueue).add(crate::java_into_object(task.clone()));
                 } else {
                     let mut index: i32 = jcall!(self.taskQueue).indexOf(crate::java_into_object(lowerPriorityRunnable.clone()));

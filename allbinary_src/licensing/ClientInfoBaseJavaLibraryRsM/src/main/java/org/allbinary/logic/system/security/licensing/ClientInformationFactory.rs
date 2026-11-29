@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.security.licensing
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -53,9 +53,9 @@ impl ClientInformationFactory {
     pub fn getInstance(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn>>> {
         let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
         let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-        jcall!(logUtil).putF({ let java_field = jcall!(commonStrings).NOT_IMPLEMENTED.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).GET_INSTANCE.clone(); java_field }.clone());
+        jcall!(logUtil).putF(({ let java_field = jcall!(commonStrings).NOT_IMPLEMENTED.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).GET_INSTANCE.clone(); java_field }).clone());
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
-        return ClientInformation::new({ let java_field = jcall!(stringUtil).NULL_STRING.clone(); java_field }.clone(), { let java_field = jcall!(stringUtil).NULL_STRING.clone(); java_field }.clone(), { let java_field = jcall!(stringUtil).NULL_STRING.clone(); java_field }.clone(), { let java_field = jcall!(stringUtil).NULL_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn>>);
+        return ClientInformation::new(({ let java_field = jcall!(stringUtil).NULL_STRING.clone(); java_field }).clone(), ({ let java_field = jcall!(stringUtil).NULL_STRING.clone(); java_field }).clone(), ({ let java_field = jcall!(stringUtil).NULL_STRING.clone(); java_field }).clone(), ({ let java_field = jcall!(stringUtil).NULL_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn>>);
     }
 }
 

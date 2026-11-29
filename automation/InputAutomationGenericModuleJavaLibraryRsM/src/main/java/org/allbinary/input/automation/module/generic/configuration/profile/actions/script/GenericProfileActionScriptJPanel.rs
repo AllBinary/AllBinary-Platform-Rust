@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -26,6 +26,13 @@ use crate::org::allbinary::input::automation::actions::script::JTreeInterface::J
 use crate::org::allbinary::input::automation::actions::script::condition::CustomTreeNodeInterface::CustomTreeNodeInterface;
 use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
+// use crate::java::awt::Dimension::Dimension;
+// use crate::java::awt::GridLayout::GridLayout;
+// use crate::java::awt::event::MouseAdapter::MouseAdapter;
+// use crate::javax::swing::JPanel::JPanel;
+// use crate::javax::swing::JScrollPane::JScrollPane;
+// use crate::javax::swing::JTree::JTree;
+use super::GenericProfileActionScript::GenericProfileActionScript;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -65,7 +72,7 @@ impl GenericProfileActionScriptJPanel {
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
         this.defaultMutableTreeNode = DefaultMutableTreeNode::new(String::from("Root"));
-        jcall!(this.logUtil).putF({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+        jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         this.initComponents();
         this
     }
@@ -108,18 +115,7 @@ impl GenericProfileActionScriptJPanel {
         self.actionScriptJTree = JTree::new();
         self.setLayout(GridLayout::new(1, 0));
         jcall!(self.actionScriptJTree).setPreferredSize(Dimension::new(500, 500));
-        { let java_receiver = self.actionScriptJTree.clone(); let java_arguments = (MouseAdapter::new() /* Java anonymous class body: implement it as a named type
-            
-
-            pub fn mouseClicked(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
-                self.actionScriptJTreeMouseClicked(evt.clone());
-            }
-            
-
-            pub fn mouseReleased(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
-                self.actionScriptJTreeMouseReleased(evt.clone());
-            }
-*/,); jcall!(java_receiver).addMouseListener(java_arguments.0); };
+        jcall!(self.actionScriptJTree).addMouseListener(GenericProfileActionScriptJPanelAnonymous1::new(self as *const Self as *mut Self, None));
         jcall!(self.jScrollPane1).setViewportView(self.actionScriptJTree.clone());
         { let java_arguments = (self.jScrollPane1.clone(),); self.add(java_arguments.0) };
     }
@@ -149,6 +145,48 @@ impl std::ops::Deref for GenericProfileActionScriptJPanel {
     fn deref(&self) -> &Self::Target { &self.base }
 }
 impl std::ops::DerefMut for GenericProfileActionScriptJPanel {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+
+
+pub struct GenericProfileActionScriptJPanelAnonymous1 {
+    pub base: MouseAdapter,
+    pub jouter: *mut GenericProfileActionScriptJPanel,
+    pub jouter_rc: Option<Rc<RefCell<GenericProfileActionScriptJPanel>>>,
+}
+
+
+impl GenericProfileActionScriptJPanelAnonymous1 {
+
+    pub fn new_struct(jouter: *mut GenericProfileActionScriptJPanel, jouter_rc: Option<Rc<RefCell<GenericProfileActionScriptJPanel>>>) -> Self {
+        let mut this = Self {
+            base: MouseAdapter::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut GenericProfileActionScriptJPanel, jouter_rc: Option<Rc<RefCell<GenericProfileActionScriptJPanel>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn mouseClicked(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
+            (unsafe { &mut *self.jouter }).actionScriptJTreeMouseClicked(evt.clone());
+        }
+        
+
+        pub fn mouseReleased(&mut self, mut evt: Option<Rc<RefCell<MouseEvent>>>) {
+            (unsafe { &mut *self.jouter }).actionScriptJTreeMouseReleased(evt.clone());
+        }
+}
+impl std::ops::Deref for GenericProfileActionScriptJPanelAnonymous1 {
+    type Target = MouseAdapter;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for GenericProfileActionScriptJPanelAnonymous1 {
     fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
 }
 

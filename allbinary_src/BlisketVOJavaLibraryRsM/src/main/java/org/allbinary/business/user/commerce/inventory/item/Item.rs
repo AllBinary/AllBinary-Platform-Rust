@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.commerce.inventory.item
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -48,7 +48,20 @@ pub struct Item {
     pub special: String,
 }
 
-// impl OrderItemInterface for Item with the methods of the trait
+impl OrderItemInterface for Item {
+    fn setGroup(&mut self, mut value: String) { Self::setGroup(self, value) }
+    fn setTax(&mut self, mut value: String) { Self::setTax(self, value) }
+    fn setShippingType(&mut self, mut value: String) { Self::setShippingType(self, value) }
+    fn setShippingCost(&mut self, mut value: String) { Self::setShippingCost(self, value) }
+    fn setShippingAddress(&mut self, mut value: Option<Rc<RefCell<StreetAddress>>>) { Self::setShippingAddress(self, value) }
+    fn setSpecial(&mut self, mut value: String) { Self::setSpecial(self, value) }
+    fn getGroup(&mut self) -> String { Self::getGroup(self) }
+    fn getTax(&mut self) -> String { Self::getTax(self) }
+    fn getShippingType(&mut self) -> String { Self::getShippingType(self) }
+    fn getShippingCost(&mut self) -> String { Self::getShippingCost(self) }
+    fn getShippingAddress(&mut self) -> Option<Rc<RefCell<StreetAddress>>> { Self::getShippingAddress(self) }
+    fn getSpecial(&mut self) -> String { Self::getSpecial(self) }
+}
 impl crate::org::allbinary::business::user::commerce::inventory::item::ItemInterface::ItemInterface for Item {
     fn setId(&mut self, p1: String) { crate::org::allbinary::business::user::commerce::inventory::item::BasicItem::BasicItem::setId(crate::org::allbinary::business::user::commerce::inventory::item::BasicItem::BasicItemDyn::as_BasicItem_mut(self), p1) }
     fn setNumber(&mut self, p1: String) { crate::org::allbinary::business::user::commerce::inventory::item::BasicItem::BasicItem::setNumber(crate::org::allbinary::business::user::commerce::inventory::item::BasicItem::BasicItemDyn::as_BasicItem_mut(self), p1) }
@@ -151,7 +164,7 @@ impl Item {
             shippingAddress: None,
             special: String::new(),
         };
-        let mut EMPTY: String = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        let mut EMPTY: String = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         this.group = EMPTY.clone();
         this.tax = EMPTY.clone();
         this.shippingType = EMPTY.clone();
@@ -248,7 +261,7 @@ impl Item {
         jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::shipping::ShippingMethodData::ShippingMethodData_NAME.with(Clone::clone).clone()), crate::java_into_object(self.shippingType.clone()));
         jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::shipping::ShippingMethodData::ShippingMethodData_COST.with(Clone::clone).clone()), crate::java_into_object(self.shippingCost.clone()));
         jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_SHIPPEDDATE.with(Clone::clone).clone()), crate::java_into_object(self.shippedDate.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(EntryData::getInstance()).SPECIAL.clone(); java_field }.clone()), crate::java_into_object(self.special.clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(EntryData::getInstance()).SPECIAL.clone(); java_field }).clone()), crate::java_into_object(self.special.clone()));
         return hashMap.clone();
     }
 }

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.sql
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -36,6 +36,9 @@ use crate::java::io::OutputStream::OutputStream;
 use crate::org::allbinary::string::CommonSeps::CommonSeps;
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::org::allbinary::logic::string::StringUtil::StringUtil;
+use crate::org::allbinary::globals::URLGLOBALS::URLGLOBALS;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::SqlStrings::SqlStrings;
 use super::AbSqlTable::AbSqlTable;
@@ -133,7 +136,7 @@ impl AbSqlTableUtil {
         this.SECTION_LABEL = String::from(" Section: ");
         this.DASH = String::from(" - ");
         this.PORTION_RESTORED = String::from(" Portion Restored");
-        this.specialCharArray = vec!['\n', '\f', '\r'];
+        this.specialCharArray = vec!['\n', '\u{C}', '\r'];
         this.NEW_LINE = String::from("\\n");
         this.stringUtil = StringUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
@@ -156,7 +159,7 @@ impl AbSqlTableUtil {
     pub fn getOutputStream(&mut self, mut backupPath: String, mut tableName: String) -> Option<Rc<RefCell<dyn crate::java::io::OutputStream::OutputStreamDyn>>> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut fileName: String = format!("{}{}", tableName, self.EXTENSION);
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
                 jcall!(self.logUtil).putF(format!("{}{}", self.SAVING, tableName), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_GET_OUTPUT_STREAM.clone());
             }
             let mut backupFilePath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(backupPath.clone(), fileName.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
@@ -173,7 +176,7 @@ impl AbSqlTableUtil {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGINGERROR.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGINGERROR.clone(); java_field }).clone())) {
                 jcall!(self.logUtil).put(String::from("Create File"), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_GET_OUTPUT_STREAM.clone(), crate::java_into_object(e.clone()));
             }
             return None;
@@ -192,10 +195,10 @@ impl AbSqlTableUtil {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             let mut fileName: String = format!("{}{}", tableName, self.EXTENSION);
             jcall!(stringBuffer).append(backupPath.clone());
-            jcall!(stringBuffer).append({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone());
             jcall!(stringBuffer).append(time.clone());
             let mut backupAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(jcall!(stringBuffer).toString()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
                 jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
                 jcall!(stringBuffer).append(self.SAVING_BACKUP_PATH.clone());
                 jcall!(stringBuffer).append(jcall!(backupAbPath).toFileSystemString());
@@ -213,8 +216,8 @@ impl AbSqlTableUtil {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGINGERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_BACKUP_FILE.clone(), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGINGERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_BACKUP_FILE.clone(), crate::java_into_object(e.clone()));
             }
             return false;
             None
@@ -250,17 +253,17 @@ impl AbSqlTableUtil {
         let mut tableName: String = jcall!(abSqlTable).getTableName();
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut count: i32 = 0;
-            let mut sqlStatement: String = format!("{}{}", { let java_field = jcall!(self.sqlStrings).SELECT_ALL_FROM.clone(); java_field }, tableName);
-            let mut path: String = format!("{}{}", jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).URLGLOBALS.clone(); java_field }).getMainPath(), { let java_field = jcall!(PATH_GLOBALS::getInstance()).BACKUP_PATH.clone(); java_field });
+            let mut sqlStatement: String = format!("{}{}", ({ let java_field = jcall!(self.sqlStrings).SELECT_ALL_FROM.clone(); java_field }), tableName);
+            let mut path: String = format!("{}{}", URLGLOBALS::getMainPath(), ({ let java_field = jcall!(PATH_GLOBALS::getInstance()).BACKUP_PATH.clone(); java_field }));
             if !Directory::create(AbPath::new(path.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)) {
-                if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
                     jcall!(self.logUtil).putF(format!("{}{}", self.ERROR_CREATING, path), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_BACKUP_TABLE.clone());
                 }
             }
             let mut rset: Option<Rc<RefCell<ResultSet>>> = jcall!(abSqlTable).executeSQLStatement(sqlStatement.clone());
             let mut rsmd: Option<Rc<RefCell<ResultSetMetaData>>> = jcall!(rset).getMetaData();
             let mut colNum: i32 = jcall!(rsmd).getColumnCount();
-            let mut QUERY_START: String = jcall!(String::new()).append({ let java_field = jcall!(self.sqlStrings).INSERT_INTO.clone(); java_field }.clone()).append(tableName.clone()).append({ let java_field = jcall!(self.sqlStrings).VALUES.clone(); java_field }.clone()).toString();
+            let mut QUERY_START: String = { let mut java_text = String::new(); let java_builder = &mut java_text; java_builder.push_str(&format!("{}", ({ let java_field = jcall!(self.sqlStrings).INSERT_INTO.clone(); java_field }))); java_builder.push_str(&format!("{}", tableName)); java_builder.push_str(&format!("{}", ({ let java_field = jcall!(self.sqlStrings).VALUES.clone(); java_field }))); java_text };
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             let mut outputStream: Option<Rc<RefCell<dyn crate::java::io::OutputStream::OutputStreamDyn>>> = self.getOutputStream(path.clone(), tableName.clone());
             while jcall!(rset).next() {
@@ -269,15 +272,15 @@ impl AbSqlTableUtil {
                 for i in (1..colNum) {
                     let mut value: String = jcall!(rset).getString(i.clone());
                     jcall!(stringBuffer).append(self.convertNewLines(value.clone()));
-                    jcall!(stringBuffer).append({ let java_field = jcall!(self.sqlStrings).SINGLE_QUOTE_COMMA_SEP.clone(); java_field }.clone());
+                    jcall!(stringBuffer).append(({ let java_field = jcall!(self.sqlStrings).SINGLE_QUOTE_COMMA_SEP.clone(); java_field }).clone());
                 }
                 jcall!(stringBuffer).append(jcall!(rset).getString(colNum.clone()));
                 jcall!(stringBuffer).append(self.END.clone());
                 let mut sqlStatementLine: String = jcall!(stringBuffer).toString();
-                if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
                     jcall!(self.logUtil).putF(format!("{}{}", self.APPENDING, sqlStatementLine), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_BACKUP_TABLE.clone());
                 }
-                jcall!(outputStream).as_OutputStream_mut().write(sqlStatementLine.bytes().map(|value| value as i8).collect::<Vec<i8>>());
+                jcall!(outputStream).as_OutputStream_mut().write_byteArray(sqlStatementLine.bytes().map(|value| value as i8).collect::<Vec<i8>>());
             }
             jcall!(StreamUtil::getInstance()).close(outputStream.clone().map(|_java_reference| -> Rc<RefCell<dyn crate::java::io::Closeable::Closeable>> { panic!("ClassCastException: the Rust trait of OutputStream does not have Closeable as a base trait") }));
             return Some(format!("{}{}", format!("{}{}", self.TABLE_LABEL, tableName), self.BACKUP_SUCCESS));
@@ -286,7 +289,7 @@ impl AbSqlTableUtil {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGINGERROR.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGINGERROR.clone(); java_field }).clone())) {
                 jcall!(self.logUtil).put(String::from("Backup Table Failed\nSQL Statement"), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_BACKUP_TABLE.clone(), crate::java_into_object(e.clone()));
             }
             return format!("{}{}", format!("{}{}", self.TABLE_LABEL, tableName), String::from(" Backup Failed"));
@@ -300,11 +303,11 @@ impl AbSqlTableUtil {
     pub fn restoreTable(&mut self, mut abSqlTable: Option<Rc<RefCell<dyn crate::org::allbinary::logic::communication::sql::AbSqlTable::AbSqlTableDyn>>>, mut portion: Option<Rc<RefCell<Portion>>>) -> String {
         let mut tableName: String = jcall!(abSqlTable).getTableName();
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut path: String = format!("{}{}", jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).URLGLOBALS.clone(); java_field }).getMainPath(), { let java_field = jcall!(PATH_GLOBALS::getInstance()).BACKUP_PATH.clone(); java_field });
+            let mut path: String = format!("{}{}", URLGLOBALS::getMainPath(), ({ let java_field = jcall!(PATH_GLOBALS::getInstance()).BACKUP_PATH.clone(); java_field }));
             let mut current: i32 = ((jcall!(portion).getCurrent()).unwrap() as i32);
             if current == 0 {
                 if Directory::create(AbPath::new(path.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)) {
-                    if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
+                    if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
                         jcall!(self.logUtil).putF(format!("{}{}", self.ERROR_CREATING, path), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_RESTORE_TABLE.clone());
                     }
                 }
@@ -325,17 +328,18 @@ impl AbSqlTableUtil {
             jcall!(stringBuffer).append(start.clone());
             jcall!(stringBuffer).append(self.DASH.clone());
             jcall!(stringBuffer).append(end.clone());
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
                 { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_RESTORE_TABLE.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             }
             jcall!(bufferedLineReader).readUpToLines(start.clone());
-            let mut line: String = { let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-            while ((jcall!(bufferedLineReader).getCurrent()) as i64) < end && ({ line = { let java_value = (jcall!(bufferedLineReader).readLine()).clone(); java_value }; line.clone() }).is_some() {
+            let mut line: String = ({ let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+            while ((jcall!(bufferedLineReader).getCurrent()) as i64) < end && jcall!(bufferedLineReader).ready() {
+                line = { let java_value = (jcall!(bufferedLineReader).readLine()).clone(); java_value };
                 if (line.chars().count() as i32) > 1 {
                     jcall!(abSqlTable).executeSQLStatement(line.clone());
                 }
             }
-            jcall!(stringBuffer).append({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }).clone());
             jcall!(stringBuffer).append(self.TABLE_LABEL.clone());
             jcall!(stringBuffer).append(tableName.clone());
             jcall!(stringBuffer).append(self.PORTION_RESTORED.clone());
@@ -345,7 +349,7 @@ impl AbSqlTableUtil {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGINGERROR.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGINGERROR.clone(); java_field }).clone())) {
                 jcall!(self.logUtil).put(String::from("Restore Table Failed\nSQL Statement"), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD_RESTORE_TABLE.clone(), crate::java_into_object(e.clone()));
             }
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();

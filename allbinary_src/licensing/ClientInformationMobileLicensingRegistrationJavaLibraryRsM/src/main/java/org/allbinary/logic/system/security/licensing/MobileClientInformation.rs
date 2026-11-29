@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.security.licensing
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -59,7 +59,7 @@ impl MobileClientInformation {
 
     pub fn new_struct(mut name: String, mut version: String, mut specialName: String, mut shortName: String) -> Self {
         let mut this = Self {
-            base: AbeClientInformation::new_struct(name.clone(), version.clone(), jcall!(StringMaker::new()).append(specialName.clone()).append({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone()).append(jcall!(PartnerIdentifierFileUtil::PartnerIdentifierFileUtil::getInstance()).get()).toString(), shortName.clone()),
+            base: AbeClientInformation::new_struct(name.clone(), version.clone(), jcall!(StringMaker::new()).append(specialName.clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone()).append(jcall!(PartnerIdentifierFileUtil::PartnerIdentifierFileUtil::getInstance()).get()).toString(), shortName.clone()),
         };
         // super(...) is in the struct literal above
         let mut string: String = this.getSpecialName();
@@ -69,9 +69,9 @@ impl MobileClientInformation {
         }
         let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
         if this.isHardSale() {
-            jcall!(this.logUtil).putF(String::from("Use Hard Coded Selling"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+            jcall!(this.logUtil).putF(String::from("Use Hard Coded Selling"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         } else {
-            jcall!(this.logUtil).putF(String::from("Don't Use Hard Coded Selling"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+            jcall!(this.logUtil).putF(String::from("Don't Use Hard Coded Selling"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         }
         this
     }
@@ -84,7 +84,7 @@ impl MobileClientInformation {
     pub fn toHashtable(&mut self) -> Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> {
         let mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> = self.base.toHashtable();
         let mut registrationConfiguration: Option<Rc<RefCell<RegistrationConfiguration>>> = RegistrationConfiguration::getInstance();
-        jcall!(hashtable).put(crate::java_into_object({ let java_field = jcall!(registrationConfiguration).NAME.clone(); java_field }.clone()), crate::java_into_object(jcall!(registrationConfiguration).getRegistrationCode()));
+        jcall!(hashtable).put(crate::java_into_object(({ let java_field = jcall!(registrationConfiguration).NAME.clone(); java_field }).clone()), crate::java_into_object(jcall!(registrationConfiguration).getRegistrationCode()));
         return hashtable.clone();
     }
 }

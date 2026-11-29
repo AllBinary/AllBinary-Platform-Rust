@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package admin.taghelpers
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -63,17 +63,17 @@ impl InventoryItemViewParentTagHelper {
     // throws Exception
     pub fn getInventoryItemView(&mut self, mut inventoryTag: Option<Rc<RefCell<dyn crate::tags::HelperTag::HelperTagDyn>>>) -> Option<Rc<RefCell<dyn crate::views::admin::inventory::InventoryItemView::InventoryItemViewDyn>>> {
         if inventoryTag.is_some() {
-            { let java_arguments = (jcall!(inventoryTag).getHelper(),); self.checkForValidationViewHelper(java_arguments.0) };
+            { let java_arguments = (crate::java_into_object(jcall!(inventoryTag).getHelper()),); self.checkForValidationViewHelper(java_arguments.0) };
             let mut validationViewHelper: Option<Rc<RefCell<ValidationViewHelper>>> = { let java_object = (jcall!(inventoryTag).getHelper()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<ValidationViewHelper>>>>().expect("ClassCastException").clone()) };
             let mut viewObject: Option<Rc<RefCell<dyn TransformInterface>>> = jcall!(validationViewHelper).getViewObject();
             if jcall!(viewObject).getTypeId() != unsafe { crate::views::admin::inventory::InventoryItemView::InventoryItemView_TYPE_ID.clone() } {
                 let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
                 jcall!(stringBuffer).append(String::from("Must have "));
                 jcall!(stringBuffer).append(String::from("InventoryItemView and not: "));
-                jcall!(stringBuffer).append(std::any::type_name_of_val(&jcall!(inventoryTag).getHelper()).to_string());
+                jcall!(stringBuffer).append({ let java_type: &str = &std::any::type_name_of_val(&jcall!(inventoryTag).getHelper()); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } });
                 panic!("{:?}", format!("{}: {:?}", "Exception", (jcall!(stringBuffer).toString())));
             }
-            return (|| -> Option<Rc<RefCell<dyn crate::views::admin::inventory::InventoryItemView::InventoryItemViewDyn>>> { panic!("ClassCastException: a Rust dyn TransformInterface cannot be cast to InventoryItemView") })();
+            return panic!("ClassCastException: a Rust dyn TransformInterface cannot be cast to InventoryItemView");
         } else {
             panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("Must have parent tag."))));
         }
@@ -83,17 +83,17 @@ impl InventoryItemViewParentTagHelper {
     // throws Exception
     pub fn getDownloadableInventoryItemView(&mut self, mut inventoryTag: Option<Rc<RefCell<dyn crate::tags::HelperTag::HelperTagDyn>>>) -> Option<Rc<RefCell<dyn crate::views::admin::inventory::download::DownloadableInventoryItemView::DownloadableInventoryItemViewDyn>>> {
         if inventoryTag.is_some() {
-            { let java_arguments = (jcall!(inventoryTag).getHelper(),); self.checkForValidationViewHelper(java_arguments.0) };
+            { let java_arguments = (crate::java_into_object(jcall!(inventoryTag).getHelper()),); self.checkForValidationViewHelper(java_arguments.0) };
             let mut validationViewHelper: Option<Rc<RefCell<ValidationViewHelper>>> = { let java_object = (jcall!(inventoryTag).getHelper()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<ValidationViewHelper>>>>().expect("ClassCastException").clone()) };
             let mut viewObject: Option<Rc<RefCell<dyn TransformInterface>>> = jcall!(validationViewHelper).getViewObject();
             if jcall!(viewObject).getTypeId() != unsafe { crate::views::admin::inventory::download::DownloadableInventoryItemView::DownloadableInventoryItemView_TYPE_ID.clone() } {
                 let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
                 jcall!(stringBuffer).append(String::from("Must have "));
                 jcall!(stringBuffer).append(String::from("DownloadableInventoryItemView and not: "));
-                jcall!(stringBuffer).append(std::any::type_name_of_val(&jcall!(inventoryTag).getHelper()).to_string());
+                jcall!(stringBuffer).append({ let java_type: &str = &std::any::type_name_of_val(&jcall!(inventoryTag).getHelper()); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } });
                 panic!("{:?}", format!("{}: {:?}", "Exception", (jcall!(stringBuffer).toString())));
             }
-            return (|| -> Option<Rc<RefCell<dyn crate::views::admin::inventory::download::DownloadableInventoryItemView::DownloadableInventoryItemViewDyn>>> { panic!("ClassCastException: a Rust dyn TransformInterface cannot be cast to DownloadableInventoryItemView") })();
+            return panic!("ClassCastException: a Rust dyn TransformInterface cannot be cast to DownloadableInventoryItemView");
         } else {
             panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("Must have parent tag."))));
         }
@@ -103,14 +103,14 @@ impl InventoryItemViewParentTagHelper {
     // throws Exception
     pub fn getRequestMapInterface(&mut self, mut inventoryTag: Option<Rc<RefCell<dyn crate::tags::HelperTag::HelperTagDyn>>>) -> Option<Rc<RefCell<dyn RequestMapInterface>>> {
         if inventoryTag.is_some() {
-            { let java_arguments = (jcall!(inventoryTag).getHelper(),); self.checkForValidationViewHelper(java_arguments.0) };
+            { let java_arguments = (crate::java_into_object(jcall!(inventoryTag).getHelper()),); self.checkForValidationViewHelper(java_arguments.0) };
             let mut validationViewHelper: Option<Rc<RefCell<ValidationViewHelper>>> = { let java_object = (jcall!(inventoryTag).getHelper()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<ValidationViewHelper>>>>().expect("ClassCastException").clone()) };
             let mut viewObject: Option<Rc<RefCell<dyn TransformInterface>>> = jcall!(validationViewHelper).getViewObject();
             if jcall!(viewObject).getTypeId() != unsafe { crate::views::admin::inventory::InventoryItemView::InventoryItemView_TYPE_ID.clone() } && jcall!(viewObject).getTypeId() != unsafe { crate::views::admin::inventory::download::DownloadableInventoryItemView::DownloadableInventoryItemView_TYPE_ID.clone() } {
                 let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
                 jcall!(stringBuffer).append(String::from("Must have "));
                 jcall!(stringBuffer).append(String::from("specific TYPE_ID and not: "));
-                jcall!(stringBuffer).append(std::any::type_name_of_val(&jcall!(inventoryTag).getHelper()).to_string());
+                jcall!(stringBuffer).append({ let java_type: &str = &std::any::type_name_of_val(&jcall!(inventoryTag).getHelper()); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } });
                 panic!("{:?}", format!("{}: {:?}", "Exception", (jcall!(stringBuffer).toString())));
             }
             return (|| -> Option<Rc<RefCell<dyn RequestMapInterface>>> { panic!("ClassCastException: a Rust dyn TransformInterface cannot be cast to dyn RequestMapInterface") })();
@@ -127,7 +127,7 @@ impl InventoryItemViewParentTagHelper {
             jcall!(stringBuffer).append(String::from("Must have "));
             jcall!(stringBuffer).append(String::from("ValidationViewHelper"));
             jcall!(stringBuffer).append(String::from("and not: "));
-            jcall!(stringBuffer).append(std::any::type_name_of_val(&helperObject).to_string());
+            jcall!(stringBuffer).append({ let java_type: &str = &std::any::type_name_of_val(&helperObject); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } });
             panic!("{:?}", format!("{}: {:?}", "Exception", (jcall!(stringBuffer).toString())));
         }
     }

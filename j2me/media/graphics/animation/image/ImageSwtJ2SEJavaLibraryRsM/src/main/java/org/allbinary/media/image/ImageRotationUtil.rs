@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.media.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -71,25 +71,25 @@ impl ImageRotationUtil {
 
     pub fn rotateImage(&mut self, mut originalImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut totalAngle: i32) {
         let mut originalImage2: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = originalImage.clone();
-        if { let java_receiver = self.features.clone(); let java_arguments = ({ let java_field = jcall!(OpenGLFeatureFactory::getInstance()).OPENGL.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>),); let java_result = jcall!(java_receiver).isFeature(java_arguments.0); java_result } {
+        if { let java_receiver = self.features.clone(); let java_arguments = (({ let java_field = jcall!(OpenGLFeatureFactory::getInstance()).OPENGL.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>),); let java_result = jcall!(java_receiver).isFeature(java_arguments.0); java_result } {
             if jcall!(image).getType() >= crate::org::allbinary::image::opengles::OpenGLESImage::OpenGLESImage_TYPE.with(Clone::clone) {
-                let mut openGLESImage: Option<Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImage::OpenGLESImageDyn>>> = ((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImage::OpenGLESImageDyn>>> { panic!("ClassCastException: a Rust dyn Image cannot be cast to OpenGLESImage") })());
-                jcall!({ let java_field = jcall!(openGLESImage).as_OpenGLESImage_mut().openGLESImageProperties.clone(); java_field }).angle = totalAngle.clone();
+                let mut openGLESImage: Option<Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImage::OpenGLESImageDyn>>> = SwtOpenGLESImageBridge::SwtOpenGLESImageBridge::getOpenGLESImage(image.clone());
+                jcall!(({ let java_field = jcall!(openGLESImage).as_OpenGLESImage_mut().openGLESImageProperties.clone(); java_field })).angle = totalAngle.clone();
                 return;
             } else {
-                PreLogUtil::put(format!("{}{}", format!("{}{}", format!("{}{}", String::from("OpenGL but image is: "), image), String::from(" type: ")), jcall!(image).getType()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("rotateImage"));
+                PreLogUtil::put(format!("{}{}", format!("{}{}", format!("{}{}", String::from("OpenGL but image is: "), { match (image).clone() { Some(java_reference) => format!("{:p}", Rc::as_ptr(&java_reference)), None => String::from("null") } }), String::from(" type: ")), jcall!(image).getType()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("rotateImage"));
             }
         }
-        let mut originalSwtImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = ({ let java_object = (jcall!(originalImage2).getImage()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>().expect("ClassCastException").clone()) });
+        let mut originalSwtImage: Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>> = ({ let java_object = (jcall!(originalImage2).getImage()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>>().expect("ClassCastException").clone()) });
         let mut gc: Option<Rc<RefCell<GC>>> = None;
-        let mut copySwtImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = None;
+        let mut copySwtImage: Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>> = None;
         if jcall!(image).isMutable() {
             let mut swtImage: Option<Rc<RefCell<SwtMutableImage>>> = (image).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtMutableImage>() }, "ClassCastException: not a SwtMutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtMutableImage>) } });
-            copySwtImage = { let java_value = ({ let java_object = (jcall!(swtImage).getImage()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
+            copySwtImage = { let java_value = ({ let java_object = (jcall!(swtImage).getImage()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
             gc = { let java_value = (jcall!(swtImage).getGc()).clone(); java_value };
             jcall!(self.imageSwtRotationUtil).rotateImage(originalSwtImage.clone(), copySwtImage.clone(), gc.clone(), totalAngle.clone());
         } else {
-            PreLogUtil::put(format!("{}{}", String::from("No rotation for: "), jcall!(image).as_Image_mut().toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("rotateImage"));
+            PreLogUtil::put(format!("{}{}", String::from("No rotation for: "), { match (image).clone() { Some(java_reference) => format!("{:p}", Rc::as_ptr(&java_reference)), None => panic!("NullPointerException") } }), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("rotateImage"));
         }
     }
     

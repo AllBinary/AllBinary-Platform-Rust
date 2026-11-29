@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.log
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -83,7 +83,7 @@ impl FrameLog {
 
     pub fn addAction(&mut self, mut action: String) {
         jcall!(self.actionsStringBuffer).append(action.clone());
-        { let java_receiver = self.actionsStringBuffer.clone(); let java_arguments = ({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }.clone(),); jcall!(java_receiver).append(java_arguments.0); };
+        { let java_receiver = self.actionsStringBuffer.clone(); let java_arguments = (({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }).clone(),); jcall!(java_receiver).append(java_arguments.0); };
     }
     
 
@@ -96,13 +96,13 @@ impl FrameLog {
         let mut filePath: String = jcall!(filePathStringBuffer).toString();
         let mut fileOutputStream: Option<Rc<RefCell<dyn crate::java::io::FileOutputStream::FileOutputStreamDyn>>> = FileOutputStream::new1(File::new1(filePath.clone())).map(|reference| reference as Rc<RefCell<dyn crate::java::io::FileOutputStream::FileOutputStreamDyn>>);
         jcall!(fileOutputStream).as_FileOutputStream_mut().write(unsafe { FrameLog_frameBytes.clone() }.clone());
-        jcall!(fileOutputStream).as_FileOutputStream_mut().write({ let java_argument = (self.getFrame()).expect("NullPointerException").to_string().bytes().map(|value| value as i8).collect::<Vec<i8>>(); java_argument });
+        jcall!(fileOutputStream).as_FileOutputStream_mut().write_byteArray({ let java_argument = (self.getFrame()).expect("NullPointerException").to_string().bytes().map(|value| value as i8).collect::<Vec<i8>>(); java_argument });
         jcall!(fileOutputStream).as_FileOutputStream_mut().write('\n');
         jcall!(fileOutputStream).as_FileOutputStream_mut().write(unsafe { FrameLog_info.clone() }.clone());
-        jcall!(fileOutputStream).as_FileOutputStream_mut().write(jcall!(self.infoStringBuffer).toString().bytes().map(|value| value as i8).collect::<Vec<i8>>());
+        jcall!(fileOutputStream).as_FileOutputStream_mut().write_byteArray(jcall!(self.infoStringBuffer).toString().bytes().map(|value| value as i8).collect::<Vec<i8>>());
         jcall!(fileOutputStream).as_FileOutputStream_mut().write('\n');
         jcall!(fileOutputStream).as_FileOutputStream_mut().write(unsafe { FrameLog_actions.clone() }.clone());
-        jcall!(fileOutputStream).as_FileOutputStream_mut().write(jcall!(self.actionsStringBuffer).toString().bytes().map(|value| value as i8).collect::<Vec<i8>>());
+        jcall!(fileOutputStream).as_FileOutputStream_mut().write_byteArray(jcall!(self.actionsStringBuffer).toString().bytes().map(|value| value as i8).collect::<Vec<i8>>());
         jcall!(fileOutputStream).as_FileOutputStream_mut().close();
     }
     

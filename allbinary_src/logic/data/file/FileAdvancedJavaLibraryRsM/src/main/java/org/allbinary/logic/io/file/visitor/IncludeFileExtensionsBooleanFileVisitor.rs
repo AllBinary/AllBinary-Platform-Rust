@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.io.file.visitor
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -50,7 +50,7 @@ impl IncludeFileExtensionsBooleanFileVisitor {
     
 
     pub fn visit(&mut self, mut file: Option<Rc<RefCell<AbFile>>>) -> Option<bool> {
-        if { let java_value = jcall!(self.getFilterStringBasicArrayList()).size(); java_value } == 0 {
+        if ({ let java_value = jcall!(self.getFilterStringBasicArrayList()).size(); java_value }) == 0 {
             return false;
         }
         return { let java_arguments = (file.clone(),); self.base.visit_AbFile(java_arguments.0) };

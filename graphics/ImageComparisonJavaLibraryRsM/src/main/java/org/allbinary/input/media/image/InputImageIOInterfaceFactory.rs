@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.media.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -55,11 +55,11 @@ impl InputImageIOInterfaceFactory {
 
     // throws Exception
     pub fn getInstance(mut imageType: Option<Rc<RefCell<InputImageType>>>) -> Option<Rc<RefCell<dyn ImageIOInterface>>> {
-        if match (&imageType, &unsafe { InputImageType_CAPTURE.clone() }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&imageType, &unsafe { crate::org::allbinary::input::media::image::InputImageType::InputImageType_CAPTURE.clone() }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             return CapturedImageInputOutput::new().map(|reference| reference as Rc<RefCell<dyn ImageIOInterface>>).map(|reference| reference as Rc<RefCell<dyn ImageIOInterface>>);
-        } else if match (&imageType, &unsafe { InputImageType_COMPARISON.clone() }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        } else if match (&imageType, &unsafe { crate::org::allbinary::input::media::image::InputImageType::InputImageType_COMPARISON.clone() }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             return ComparisonImageInputOutput::new().map(|reference| reference as Rc<RefCell<dyn ImageIOInterface>>).map(|reference| reference as Rc<RefCell<dyn ImageIOInterface>>);
-        } else if match (&imageType, &unsafe { InputImageType_MOTION.clone() }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        } else if match (&imageType, &unsafe { crate::org::allbinary::input::media::image::InputImageType::InputImageType_MOTION.clone() }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             return MotionRectanglesImageInputOutput::new().map(|reference| reference as Rc<RefCell<dyn ImageIOInterface>>).map(|reference| reference as Rc<RefCell<dyn ImageIOInterface>>);
         } else {
             panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", String::from("No ImageIOInterface for: "), jcall!(imageType).toString()))));

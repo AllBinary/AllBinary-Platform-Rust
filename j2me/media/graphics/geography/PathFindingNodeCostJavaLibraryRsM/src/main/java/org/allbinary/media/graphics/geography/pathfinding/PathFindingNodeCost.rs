@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.graphics.geography.pathfinding
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -79,22 +79,22 @@ impl PathFindingNodeCost {
     
 
     pub fn compareTo(&mut self, mut pathFindingNodeCost: Option<Rc<RefCell<PathFindingNodeCost>>>) -> i32 {
-        return jcall!(self.pathFindingNodeCostInfoP).compareTo({ let java_field = jcall!(pathFindingNodeCost).pathFindingNodeCostInfoP.clone(); java_field }.clone());
+        return jcall!(self.pathFindingNodeCostInfoP).compareTo(({ let java_field = jcall!(pathFindingNodeCost).pathFindingNodeCostInfoP.clone(); java_field }).clone());
     }
     
 
     pub fn toString(&mut self) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        jcall!(stringBuffer).append({ let java_argument = std::any::type_name_of_val(&self).to_string(); java_argument });
-        jcall!(stringBuffer).append({ let java_field = jcall!(CommonLabels::getInstance()).COLON_SEP.clone(); java_field }.clone());
+        jcall!(stringBuffer).append({ let java_argument = { let java_type: &str = &std::any::type_name::<Self>(); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }; java_argument });
+        jcall!(stringBuffer).append(({ let java_field = jcall!(CommonLabels::getInstance()).COLON_SEP.clone(); java_field }).clone());
         jcall!(stringBuffer).append({ let java_argument = jcall!(self.getPathFindingNodeCostInfo()).toString(); java_argument });
         jcall!(stringBuffer).append(String::from(" Path: "));
         jcall!(stringBuffer).append(jcall!(self.geographicMapCellPosition).toString());
         let mut pathFindingNode: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::pathfinding::PathFindingNode::PathFindingNodeDyn>>> = { let java_object = (self.parent).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::pathfinding::PathFindingNode::PathFindingNodeDyn>>>>().expect("ClassCastException").clone()) };
         while pathFindingNode.is_some() {
-            jcall!(stringBuffer).append(jcall!({ let java_field = jcall!(pathFindingNode).as_PathFindingNode_mut().geographicMapCellPosition.clone(); java_field }).toString());
-            jcall!(stringBuffer).append({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }.clone());
-            pathFindingNode = { let java_value = ({ let java_object = ({ let java_field = jcall!(pathFindingNode).as_PathFindingNode_mut().parent.clone(); java_field }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::pathfinding::PathFindingNode::PathFindingNodeDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
+            jcall!(stringBuffer).append(jcall!(({ let java_field = jcall!(pathFindingNode).as_PathFindingNode_mut().geographicMapCellPosition.clone(); java_field })).toString());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }).clone());
+            pathFindingNode = { let java_value = ({ let java_object = (({ let java_field = jcall!(pathFindingNode).as_PathFindingNode_mut().parent.clone(); java_field })).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::pathfinding::PathFindingNode::PathFindingNodeDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
         }
         return jcall!(stringBuffer).toString();
     }

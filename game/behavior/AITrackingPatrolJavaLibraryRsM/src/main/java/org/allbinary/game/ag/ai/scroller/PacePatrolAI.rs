@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.ai.scroller
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -92,7 +92,7 @@ impl PacePatrolAI {
         self.update();
         let mut direction: Option<Rc<RefCell<Direction>>> = self.setFiringDirectionForTargetIfInRange();
         let mut directionFactory: Option<Rc<RefCell<DirectionFactory>>> = DirectionFactory::getInstance();
-        if match (&direction, &{ let java_field = jcall!(directionFactory).LEFT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&direction, &({ let java_field = jcall!(directionFactory).LEFT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             if self.lastKeyDirection != self.base.keyDirection || !self.isFollowLimitedByTerrain {
                 { let java_arguments = (crate::javax::microedition::lcdui::Canvas::Canvas_LEFT.with(Clone::clone).clone(),); self.base.processKeyAI(java_arguments.0) };
             }
@@ -100,7 +100,7 @@ impl PacePatrolAI {
             self.lastKeyDirection = self.base.keyDirection.clone();
             self.base.xTotalDistance = 0;
             { let java_arguments = (crate::javax::microedition::lcdui::Canvas::Canvas_KEY_NUM1.with(Clone::clone).clone(),); self.base.processKeyAI(java_arguments.0) };
-        } else if match (&direction, &{ let java_field = jcall!(directionFactory).RIGHT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        } else if match (&direction, &({ let java_field = jcall!(directionFactory).RIGHT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             if self.lastKeyDirection != self.base.keyDirection || !self.isFollowLimitedByTerrain {
                 { let java_arguments = (crate::javax::microedition::lcdui::Canvas::Canvas_RIGHT.with(Clone::clone).clone(),); self.base.processKeyAI(java_arguments.0) };
             }
@@ -117,7 +117,7 @@ impl PacePatrolAI {
     pub fn setFiringDirectionForTargetIfInRange(&mut self) -> Option<Rc<RefCell<Direction>>> {
         let mut directionFactory: Option<Rc<RefCell<DirectionFactory>>> = DirectionFactory::getInstance();
         let mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = self.getOwnerLayerInterface();
-        let mut direction: Option<Rc<RefCell<Direction>>> = { let java_field = jcall!(directionFactory).NOT_BORDERED_WITH.clone(); java_field }.clone();
+        let mut direction: Option<Rc<RefCell<Direction>>> = ({ let java_field = jcall!(directionFactory).NOT_BORDERED_WITH.clone(); java_field }).clone();
         let mut lastTrackingEvent: Option<Rc<RefCell<TrackingEvent>>> = None;
         let mut lastTrackingLayerInterface: Option<Rc<RefCell<dyn LayerInterface>>> = None;
         let mut directionCompositeInterface: Option<Rc<RefCell<dyn DirectionCompositeInterface>>> = None;
@@ -133,11 +133,11 @@ impl PacePatrolAI {
             let mut absYDistance: i32 = (yDistance.clone()).abs();
             if absYDistance <= 100 {
                 if absXDistance < self.getFiringDistance() / 2 {
-                    directionCompositeInterface = (|| -> Option<Rc<RefCell<dyn DirectionCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to DirectionCompositeInterface") })();
-                    if xDistance < 0 && match (&jcall!(directionCompositeInterface).getDirection(), &{ let java_field = jcall!(directionFactory).RIGHT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                        direction = { let java_value = ({ let java_field = jcall!(directionFactory).RIGHT.clone(); java_field }).clone(); java_value }.clone();
-                    } else if xDistance > 0 && match (&jcall!(directionCompositeInterface).getDirection(), &{ let java_field = jcall!(directionFactory).LEFT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                        direction = { let java_value = ({ let java_field = jcall!(directionFactory).LEFT.clone(); java_field }).clone(); java_value }.clone();
+                    directionCompositeInterface = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to DirectionCompositeInterface");
+                    if xDistance < 0 && match (&jcall!(directionCompositeInterface).getDirection(), &({ let java_field = jcall!(directionFactory).RIGHT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+                        direction = { let java_value = (({ let java_field = jcall!(directionFactory).RIGHT.clone(); java_field })).clone(); java_value }.clone();
+                    } else if xDistance > 0 && match (&jcall!(directionCompositeInterface).getDirection(), &({ let java_field = jcall!(directionFactory).LEFT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+                        direction = { let java_value = (({ let java_field = jcall!(directionFactory).LEFT.clone(); java_field })).clone(); java_value }.clone();
                     }
                 }
             }
@@ -151,7 +151,7 @@ impl PacePatrolAI {
     
 
     pub fn onEvent(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) {
-        ForcedLogUtil::log({ let java_field = jcall!(EventStrings::getInstance()).PERFORMANCE_MESSAGE.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
+        ForcedLogUtil::log(({ let java_field = jcall!(EventStrings::getInstance()).PERFORMANCE_MESSAGE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
     }
     
 

@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.logic.math.permutations
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -46,7 +46,7 @@ impl IntPermutationVisitor {
     pub fn visit(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
         { let java_receiver = self.stringBuilder.clone(); let java_arguments = (0, jcall!(self.stringBuilder).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
         { let java_arguments = (self.data.clone(), self.stringBuilder.clone(),); self.print2(java_arguments.0, java_arguments.1) };
-        return { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone();
     }
     
 
@@ -62,7 +62,7 @@ impl IntPermutationVisitor {
         let mut size: i32 = (data.len() as i32).clone();
         for i in (0..size) {
             jcall!(stringBuilder).appendint(data[(i) as usize].clone());
-            jcall!(stringBuilder).append({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }.clone());
+            jcall!(stringBuilder).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone());
         }
         println!("{}", jcall!(stringBuilder).toString());
     }

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.canvas
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -85,7 +85,7 @@ impl RunnableCanvas {
 
     pub fn new_struct(mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>, mut childNameList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut hasParam: bool) -> Self {
         let mut this = Self {
-            base: MyCanvas::new_struct({ let java_field = jcall!(CommonStrings::getInstance()).UNKNOWN.clone(); java_field }.clone(), childNameList.clone()),
+            base: MyCanvas::new_struct(({ let java_field = jcall!(CommonStrings::getInstance()).UNKNOWN.clone(); java_field }).clone(), childNameList.clone()),
             nullUtil: None,
             stdUtil: None,
             systemWrapper: None,
@@ -114,7 +114,7 @@ impl RunnableCanvas {
         this.tsUtil = TsUtil::getInstance();
         this.thread = crate::org::allbinary::thread::NullThread::NullThread_NULL_THREAD.with(Clone::clone).clone();
         this.currentThread = crate::org::allbinary::thread::NullThread::NullThread_NULL_THREAD.with(Clone::clone).clone();
-        this.loopTimeHelper = TimeDelayHelper::new({ let java_field = jcall!(NullWaitGameRunnable::getInstance()).as_GameRunnable_mut().WAIT.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>);
+        this.loopTimeHelper = TimeDelayHelper::new(({ let java_field = jcall!(NullWaitGameRunnable::getInstance()).as_GameRunnable_mut().WAIT.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>);
         this.runnableCanvasRefreshHelper = Processor::getInstance();
         this.commonLabels = CommonLabels::getInstance();
         this.threadObjectUtil = ThreadObjectUtil::getInstance();
@@ -129,7 +129,7 @@ impl RunnableCanvas {
         this.pauseWait = 0_i64;
         this.notified = false;
         // super(...) is in the struct literal above
-        { let java_receiver = this.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("RunnableCanvas delay: ")).appendint({ let java_field = jcall!(this.loopTimeHelper).as_TimeDelayHelper_mut().delay.clone(); java_field }.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = this.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("RunnableCanvas delay: ")).appendint(({ let java_field = jcall!(this.loopTimeHelper).as_TimeDelayHelper_mut().delay.clone(); java_field }).clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         this
     }
 
@@ -146,7 +146,7 @@ impl RunnableCanvas {
     
 
     pub fn initCommands(&mut self, mut cmdListener: Option<Rc<RefCell<dyn CommandListener>>>) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).NOT_IMPLEMENTED.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("initCommands"));
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).NOT_IMPLEMENTED.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("initCommands"));
     }
     
 
@@ -204,12 +204,12 @@ impl RunnableCanvas {
     pub fn setWait(&mut self, mut wait: i32) {
         jcall!(self.loopTimeHelper).as_TimeDelayHelper_mut().delay = wait.clone();
         self.pauseWait = ((wait) as i64) * 3_i64;
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("setWait - delay: ")).appendint({ let java_field = jcall!(self.loopTimeHelper).as_TimeDelayHelper_mut().delay.clone(); java_field }.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).CONSTRUCTOR.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("setWait - delay: ")).appendint(({ let java_field = jcall!(self.loopTimeHelper).as_TimeDelayHelper_mut().delay.clone(); java_field }).clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
     }
     
 
     pub fn getWait(&mut self) -> i32 {
-        return { let java_field = jcall!(self.loopTimeHelper).as_TimeDelayHelper_mut().delay.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(self.loopTimeHelper).as_TimeDelayHelper_mut().delay.clone(); java_field }).clone();
     }
     
 
@@ -231,7 +231,7 @@ impl RunnableCanvas {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("showNotify"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("showNotify"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -297,7 +297,7 @@ impl RunnableCanvas {
             }
         }
         let mut elapsedTime: i64 = jcall!(self.loopTimeHelper).getElapsedTNT();
-        let mut wait: i64 = (({ let java_field = jcall!(self.loopTimeHelper).as_TimeDelayHelper_mut().delay.clone(); java_field }) as i64);
+        let mut wait: i64 = ((({ let java_field = jcall!(self.loopTimeHelper).as_TimeDelayHelper_mut().delay.clone(); java_field })) as i64);
         if elapsedTime > wait {
             elapsedTime = wait.clone();
         } else {
@@ -347,7 +347,6 @@ pub trait RunnableCanvasDyn: crate::org::allbinary::graphics::displayable::MyCan
     fn setCurrentThread(&mut self) { RunnableCanvas::setCurrentThread(self.as_RunnableCanvas_mut()) }
     fn setCurrentThreadFake(&mut self) { RunnableCanvas::setCurrentThreadFake(self.as_RunnableCanvas_mut()) }
     fn stopWaiting(&mut self) { RunnableCanvas::stopWaiting(self.as_RunnableCanvas_mut()) }
-    fn waitOnNotify(&mut self, mut wait: i64) { RunnableCanvas::waitOnNotify(self.as_RunnableCanvas_mut(), wait) }
     fn processSleep(&mut self) { RunnableCanvas::processSleep(self.as_RunnableCanvas_mut()) }
     fn isPausable(&mut self) -> bool { RunnableCanvas::isPausable(self.as_RunnableCanvas_mut()) }
     fn processGameSleep(&mut self, mut sleep: i64) { RunnableCanvas::processGameSleep(self.as_RunnableCanvas_mut(), sleep) }
@@ -374,7 +373,6 @@ impl crate::javax::microedition::lcdui::Displayable::DisplayableDyn for Runnable
     fn getWidth(&mut self) -> i32 { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::getWidth(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self)) }
     fn getHeight(&mut self) -> i32 { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::getHeight(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self)) }
     fn setCommandListener(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::CommandListener::CommandListener>>>) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::setCommandListener(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1) }
-    fn setFullScreenMode(&mut self, p1: bool) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::setFullScreenMode(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1) }
     fn hideNotify(&mut self) { crate::javax::microedition::lcdui::Canvas::Canvas::hideNotify(crate::javax::microedition::lcdui::Canvas::CanvasDyn::as_Canvas_mut(self)) }
     fn keyPressed(&mut self, p1: i32) { crate::javax::microedition::lcdui::Canvas::Canvas::keyPressed(crate::javax::microedition::lcdui::Canvas::CanvasDyn::as_Canvas_mut(self), p1) }
     fn keyRepeated(&mut self, p1: i32) { crate::javax::microedition::lcdui::Canvas::Canvas::keyRepeated(crate::javax::microedition::lcdui::Canvas::CanvasDyn::as_Canvas_mut(self), p1) }
@@ -384,9 +382,11 @@ impl crate::javax::microedition::lcdui::Displayable::DisplayableDyn for Runnable
     fn pointerDragged(&mut self, p1: i32, p2: i32) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::pointerDragged(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1, p2) }
     fn paint(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::paint(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1) }
     fn repaint(&mut self) { crate::javax::microedition::lcdui::Canvas::Canvas::repaint(crate::javax::microedition::lcdui::Canvas::CanvasDyn::as_Canvas_mut(self)) }
-    fn repaintXYWH(&mut self, p1: i32, p2: i32, p3: i32, p4: i32) { crate::javax::microedition::lcdui::Canvas::Canvas::repaintXYWH(crate::javax::microedition::lcdui::Canvas::CanvasDyn::as_Canvas_mut(self), p1, p2, p3, p4) }
-    fn sizeChanged(&mut self, p1: i32, p2: i32) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::sizeChanged(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1, p2) }
+    fn repaint4(&mut self, p1: i32, p2: i32, p3: i32, p4: i32) { crate::javax::microedition::lcdui::Canvas::Canvas::repaint4(crate::javax::microedition::lcdui::Canvas::CanvasDyn::as_Canvas_mut(self), p1, p2, p3, p4) }
+    fn sizeChanged2(&mut self, p1: i32, p2: i32) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::sizeChanged2(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1, p2) }
     fn showNotify(&mut self) { Self::showNotify(self) }
+    fn setFullScreenMode(&mut self, p1: bool) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::setFullScreenMode(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1) }
+    fn getTypeAsInt(&mut self) -> i32 { crate::javax::microedition::lcdui::Canvas::Canvas::getTypeAsInt(crate::javax::microedition::lcdui::Canvas::CanvasDyn::as_Canvas_mut(self)) }
 }
 impl crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn for RunnableCanvas {
     fn as_MyCanvas(&self) -> &crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas { &self.base }

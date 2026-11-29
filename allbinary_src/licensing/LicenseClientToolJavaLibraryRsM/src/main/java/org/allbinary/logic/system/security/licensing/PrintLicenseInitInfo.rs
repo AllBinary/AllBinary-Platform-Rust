@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.security.licensing
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -46,7 +46,7 @@ impl PrintLicenseInitInfo {
     pub fn new_struct(mut options: Vec<String>) -> Self {
         let mut this = Self {
         };
-        jcall!(LicenseInitInfoUtil::getInstance()).setFilePath(format!("{}{}", PrintLicenseInitInfo_PATH.with(Clone::clone), { let java_field = jcall!(PATH_GLOBALS::getInstance()).INIT_PATH.clone(); java_field }));
+        jcall!(LicenseInitInfoUtil::getInstance()).setFilePath(format!("{}{}", PrintLicenseInitInfo_PATH.with(Clone::clone), ({ let java_field = jcall!(PATH_GLOBALS::getInstance()).INIT_PATH.clone(); java_field })));
         this
     }
 

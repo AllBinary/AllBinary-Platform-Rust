@@ -11,7 +11,7 @@
 // Created By: Travis Berthelot  
 // Generated Code Do Not Modify
 // package org.allbinary.game.input.form
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -81,8 +81,8 @@ impl UnitRTSFormInput {
         let this = Some(Rc::new(RefCell::new(Self::new_struct(groupInterface.clone()))));
             let mut smallIntegerSingletonFactory: Option<Rc<RefCell<SmallIntegerSingletonFactory>>> = SmallIntegerSingletonFactory::getInstance();
             let mut basicColorFactory: Option<Rc<RefCell<BasicColorFactory>>> = BasicColorFactory::getInstance();
-            jcall!(this).noMoneyGameNotificationEvent = { let java_value = (GameNotificationEvent::new((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()), { let java_field = jcall!(RTSGameStrings::getInstance()).NO_MONEY.clone(); java_field }.clone(), jcall!(smallIntegerSingletonFactory).getAt(2), { let java_field = jcall!(basicColorFactory).WHITE.clone(); java_field }.clone(), { let java_field = jcall!(BooleanFactory::getInstance()).FALSE.clone(); java_field }.clone())).clone(); java_value };
-            jcall!(this).newUnitGameNotificationEvent = { let java_value = (GameNotificationEvent::new((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()), { let java_field = jcall!(RTSGameStrings::getInstance()).NEW_UNIT.clone(); java_field }.clone(), jcall!(smallIntegerSingletonFactory).getAt(2), { let java_field = jcall!(basicColorFactory).WHITE.clone(); java_field }.clone(), { let java_field = jcall!(BooleanFactory::getInstance()).FALSE.clone(); java_field }.clone())).clone(); java_value };
+            jcall!(this).noMoneyGameNotificationEvent = { let java_value = (GameNotificationEvent::new((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()), ({ let java_field = jcall!(RTSGameStrings::getInstance()).NO_MONEY.clone(); java_field }).clone(), jcall!(smallIntegerSingletonFactory).getAt(2), ({ let java_field = jcall!(basicColorFactory).WHITE.clone(); java_field }).clone(), ({ let java_field = jcall!(BooleanFactory::getInstance()).FALSE.clone(); java_field }).clone())).clone(); java_value };
+            jcall!(this).newUnitGameNotificationEvent = { let java_value = (GameNotificationEvent::new((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()), ({ let java_field = jcall!(RTSGameStrings::getInstance()).NEW_UNIT.clone(); java_field }).clone(), jcall!(smallIntegerSingletonFactory).getAt(2), ({ let java_field = jcall!(basicColorFactory).WHITE.clone(); java_field }).clone(), ({ let java_field = jcall!(BooleanFactory::getInstance()).FALSE.clone(); java_field }).clone())).clone(); java_value };
             jcall!(jcall!(this).getHashtable()).put(crate::java_into_object(crate::org::allbinary::game::layer::waypoint::WorkWaypoint::WorkWaypoint_ID.with(Clone::clone).clone()), crate::java_into_object(jcall!(smallIntegerSingletonFactory).getAt(50)));
         this
     }
@@ -91,7 +91,7 @@ impl UnitRTSFormInput {
     // throws Exception
     pub fn setAllBinaryGameLayerManager(&mut self, mut allBinaryGameLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>>) {
         { let java_arguments = (allBinaryGameLayerManager.clone(),); self.base.setAllBinaryGameLayerManager(java_arguments.0) };
-        let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface") })();
+        let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface");
         let mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>> = jcall!(geographicMapCompositeInterface).getGeographicMapInterface()[(0) as usize].clone();
         { let java_receiver = self.noMoneyGameNotificationEvent.clone(); let java_arguments = (jcall!(geographicMapInterface).getForegroundBasicColor(),); jcall!(java_receiver).setBasicColorP(java_arguments.0); };
         { let java_receiver = self.newUnitGameNotificationEvent.clone(); let java_arguments = (jcall!(geographicMapInterface).getForegroundBasicColor(),); jcall!(java_receiver).setBasicColorP(java_arguments.0); };
@@ -101,23 +101,23 @@ impl UnitRTSFormInput {
     // throws Exception
     pub fn processGameSpecific(&mut self, mut associatedRtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>>, mut rtsPlayerLayerInterface: Option<Rc<RefCell<dyn RTSPlayerLayerInterface>>>, mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>, mut item: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>, mut itemIndex: i32) {
         { let java_arguments = (layerManager.clone(),); self.base.process(java_arguments.0) };
-        let mut associatedRtsLayer2: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> { panic!("ClassCastException: a Rust dyn CollidableDestroyableDamageableLayer cannot be cast to RTSLayer") })();
-        let mut geographicMapCellPositionArea: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GeographicMapCellPositionAreaBase::GeographicMapCellPositionAreaBaseDyn>>> = { let java_field = jcall!(associatedRtsLayer2).as_RTSLayer_mut().geographicMapCellPositionAreaBase.clone(); java_field }.clone();
+        let mut associatedRtsLayer2: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> = panic!("ClassCastException: a Rust dyn CollidableDestroyableDamageableLayer cannot be cast to RTSLayer");
+        let mut geographicMapCellPositionArea: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GeographicMapCellPositionAreaBase::GeographicMapCellPositionAreaBaseDyn>>> = ({ let java_field = jcall!(associatedRtsLayer2).as_RTSLayer_mut().geographicMapCellPositionAreaBase.clone(); java_field }).clone();
         let mut geographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = jcall!(geographicMapCellPositionArea).as_GeographicMapCellPositionAreaBase_mut().getNextSurroundingGeographicMapCellPosition();
         jcall!(self.getHashtable()).put(crate::java_into_object(crate::org::allbinary::layer::Layer::Layer_ID.with(Clone::clone).clone()), crate::java_into_object(associatedRtsLayer.clone()));
         jcall!(self.getHashtable()).put(crate::java_into_object(UnitRTSFormInput_DECAL_ID.with(Clone::clone).clone()), crate::java_into_object(jcall!(((|| -> Option<Rc<RefCell<dyn AdvancedRTSPlayerLayerInterface>>> { panic!("ClassCastException: a Rust dyn RTSPlayerLayerInterface cannot be cast to dyn AdvancedRTSPlayerLayerInterface") })())).getDecalBasicColor()));
         if match (&self.newUnconstructedRTSLayerInterfaceArray[(itemIndex) as usize], &CollidableDestroyableDamageableLayer::getNullInstance()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             { let java_index = (itemIndex) as usize; self.newUnconstructedRTSLayerInterfaceArray[java_index] = self.getInstance(layerManager.clone(), item.clone(), geographicMapCellPosition.clone()); };
         } else {
-            let mut cellPoint: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = jcall!(geographicMapCellPosition).getPoint();
-            let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> { panic!("ClassCastException: a Rust dyn CollidableDestroyableDamageableLayer cannot be cast to RTSLayer") })();
-            jcall!(rtsLayer).setPosition(jcall!(cellPoint).getX(), jcall!(cellPoint).getY(), jcall!(rtsLayer).getZP());
-            let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface") })();
+            let mut selectedCellPoint: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = jcall!(geographicMapCellPosition).getPoint();
+            let mut positionedLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> = panic!("ClassCastException: a Rust dyn CollidableDestroyableDamageableLayer cannot be cast to RTSLayer");
+            jcall!(positionedLayer).setPosition(jcall!(selectedCellPoint).getX(), jcall!(selectedCellPoint).getY(), jcall!(positionedLayer).getZP());
+            let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface");
             let mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>> = jcall!(geographicMapCompositeInterface).getGeographicMapInterface()[(0) as usize].clone();
-            jcall!({ let java_field = jcall!(rtsLayer).as_RTSLayer_mut().geographicMapCellPositionAreaBase.clone(); java_field }).as_GeographicMapCellPositionAreaBase_mut().update(geographicMapInterface.clone());
+            jcall!(({ let java_field = jcall!(positionedLayer).as_RTSLayer_mut().geographicMapCellPositionAreaBase.clone(); java_field })).as_GeographicMapCellPositionAreaBase_mut().update(geographicMapInterface.clone());
         }
         let mut cellPoint: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = jcall!(geographicMapCellPosition).getMidPoint();
-        let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> { panic!("ClassCastException: a Rust dyn CollidableDestroyableDamageableLayer cannot be cast to RTSLayer") })();
+        let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> = panic!("ClassCastException: a Rust dyn CollidableDestroyableDamageableLayer cannot be cast to RTSLayer");
         jcall!(rtsLayer).setPosition(jcall!(cellPoint).getX() - jcall!(rtsLayer).getHalfWidth(), jcall!(cellPoint).getY() - jcall!(rtsLayer).getHalfHeight(), jcall!(rtsLayer).getZP());
         self.attemptBuild(associatedRtsLayer2.clone(), rtsPlayerLayerInterface.clone(), layerManager.clone(), (rtsLayer).clone(), itemIndex.clone());
     }
@@ -140,8 +140,8 @@ impl UnitRTSFormInput {
             { let java_index = (itemIndex) as usize; self.newUnconstructedRTSLayerInterfaceArray[java_index] = CollidableDestroyableDamageableLayer::getNullInstance(); };
             jcall!(rtsPlayerLayerInterface).add(BuildingSound::getInstance());
             jcall!(capital).removeMoney(cost.clone());
-            jcall!(AssignWaypointsUtil::AssignWaypointsUtil::getInstance()).set((layerInterface).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<UnitLayer>() }, "ClassCastException: not a UnitLayer"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<UnitLayer>) } }), (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> { panic!("ClassCastException: a Rust dyn RTSLayer cannot be cast to AdvancedRTSGameLayer") })());
-            jcall!(layerManager).appendAt(layerInterface.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>), unsafe { PlayersSingletonFactory_total.clone() }.clone());
+            jcall!(AssignWaypointsUtil::AssignWaypointsUtil::getInstance()).set((layerInterface).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<UnitLayer>() }, "ClassCastException: not a UnitLayer"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<UnitLayer>) } }), (|| -> _ { panic!("ClassCastException: a Rust dyn RTSLayer cannot be cast to AdvancedRTSGameLayer") })());
+            jcall!(layerManager).appendAt(layerInterface.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>), unsafe { crate::org::allbinary::game::input::form::PlayersSingletonFactory::PlayersSingletonFactory_total.clone() }.clone());
             let mut advancedRTSPlayerLayerInterface: Option<Rc<RefCell<dyn AdvancedRTSPlayerLayerInterface>>> = (|| -> Option<Rc<RefCell<dyn AdvancedRTSPlayerLayerInterface>>> { panic!("ClassCastException: a Rust dyn RTSPlayerLayerInterface cannot be cast to dyn AdvancedRTSPlayerLayerInterface") })();
             let mut advancedPlayerOwnedRTSLayers: Option<Rc<RefCell<AdvancedPlayerOwnedRTSLayers>>> = jcall!(advancedRTSPlayerLayerInterface).getAdvancedPlayerOwnedRTSLayers();
             jcall!(advancedPlayerOwnedRTSLayers).addUnit(layerInterface.clone());

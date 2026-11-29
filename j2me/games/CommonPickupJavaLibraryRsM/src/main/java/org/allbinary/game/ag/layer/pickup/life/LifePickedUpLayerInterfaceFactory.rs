@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.layer.pickup.life
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -57,7 +57,7 @@ impl LifePickedUpLayerInterfaceFactory {
 
     pub fn new_struct() -> Self {
         let mut this = Self {
-            base: PickedUpLayerInterfaceFactory::new_struct({ let java_field = jcall!(PickedUpLayerTypeFactory::getInstance()).LIFE.clone(); java_field }.clone(), IconLayerFactory::getInstance(jcall!(jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).get({ let java_field = jcall!(LifeResources::LifeResources::getInstance()).RESOURCE.clone(); java_field }.clone())).getInstance(0), 10, 10), jcall!(jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).get({ let java_field = jcall!(LifeResources::LifeResources::getInstance()).RESOURCE.clone(); java_field }.clone())).getInstance(0)),
+            base: PickedUpLayerInterfaceFactory::new_struct(({ let java_field = jcall!(PickedUpLayerTypeFactory::getInstance()).LIFE.clone(); java_field }).clone(), IconLayerFactory::getInstance(jcall!(jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).get(({ let java_field = jcall!(LifeResources::LifeResources::getInstance()).RESOURCE.clone(); java_field }).clone())).getInstance(0), 10, 10), jcall!(jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).get(({ let java_field = jcall!(LifeResources::LifeResources::getInstance()).RESOURCE.clone(); java_field }).clone())).getInstance(0)),
             pool: None,
         };
         this.pool = LifeLayerCircularStaticPool::new(LifeLayerFactory::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerFactoryInterface::AllBinaryLayerFactoryInterface>>), 1);

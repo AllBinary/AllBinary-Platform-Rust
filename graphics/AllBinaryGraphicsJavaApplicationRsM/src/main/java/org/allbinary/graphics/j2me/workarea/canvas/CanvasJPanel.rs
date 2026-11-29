@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.j2me.workarea.canvas
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -52,7 +52,18 @@ use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::org::allbinary::util::BasicArrayList::BasicArrayList;
 use crate::org::allbinary::util::BasicArrayListD::BasicArrayListD;
 use crate::org::w3c::dom::Node::Node;
+// use crate::java::awt::GridLayout::GridLayout;
+use crate::java::awt::event::KeyEvent::KeyEvent;
+// use crate::java::awt::event::KeyListener::KeyListener;
+// use crate::java::awt::event::MouseEvent::MouseEvent;
+// use crate::java::awt::event::MouseListener::MouseListener;
+// use crate::java::awt::event::MouseMotionListener::MouseMotionListener;
+// use crate::javax::swing::JPanel::JPanel;
 use crate::java::lang::Exception::*;
+use super::IntegerDimension::IntegerDimension;
+use super::CanvasTreeLabel::CanvasTreeLabel;
+use super::Grid::Grid;
+use super::CanvasDom::CanvasDom;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -77,8 +88,8 @@ pub struct CanvasJPanel {
 }
 
 pub static mut CanvasJPanel_frame: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
-pub static CanvasJPanel_gridColor: crate::JavaStatic<Option<Rc<RefCell<Color>>>> = crate::JavaStatic::new(|| Color::new(jcall!({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).intValue()));
-pub static CanvasJPanel_backgroundColor: crate::JavaStatic<Option<Rc<RefCell<Color>>>> = crate::JavaStatic::new(|| Color::new(jcall!({ let java_field = jcall!(BasicColorFactory::getInstance()).CLEAR_COLOR.clone(); java_field }).intValue()));
+pub static CanvasJPanel_gridColor: crate::JavaStatic<Option<Rc<RefCell<Color>>>> = crate::JavaStatic::new(|| Color::new(jcall!(({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field })).intValue()));
+pub static CanvasJPanel_backgroundColor: crate::JavaStatic<Option<Rc<RefCell<Color>>>> = crate::JavaStatic::new(|| Color::new(jcall!(({ let java_field = jcall!(BasicColorFactory::getInstance()).CLEAR_COLOR.clone(); java_field })).intValue()));
 // impl MouseListener for CanvasJPanel with the methods of the trait
 // impl MouseMotionListener for CanvasJPanel with the methods of the trait
 // impl KeyListener for CanvasJPanel with the methods of the trait
@@ -227,11 +238,11 @@ impl CanvasJPanel {
         jcall!(self.grid).isGridPossible = true;
         if x <= 0 {
             jcall!(self.grid).isGridPossible = false;
-            panic!("{:?}", format!("{}: {:?}", "GraphicsException", (format!("{}{}", String::from("X Size Error: "), x), None /* Java this: a &mut self method has no Rc of itself */, String::from("setWorkAreaSize"))));
+            panic!("{:?}", { let java_exception = GraphicsException::new3_String_String_String(format!("{}{}", String::from("X Size Error: "), x), None /* Java this: a &mut self method has no Rc of itself */, String::from("setWorkAreaSize")); let java_text = format!("{}: {}", "GraphicsException", jcall!(java_exception).getMessage()); crate::java::lang::Exception::java_exception_with_object(java_text, crate::java_into_object(java_exception)) });
         }
         if y <= 0 {
             jcall!(self.grid).isGridPossible = false;
-            panic!("{:?}", format!("{}: {:?}", "GraphicsException", (format!("{}{}", String::from("Y Size Error: "), y), None /* Java this: a &mut self method has no Rc of itself */, String::from("setWorkAreaSize"))));
+            panic!("{:?}", { let java_exception = GraphicsException::new3_String_String_String(format!("{}{}", String::from("Y Size Error: "), y), None /* Java this: a &mut self method has no Rc of itself */, String::from("setWorkAreaSize")); let java_text = format!("{}: {}", "GraphicsException", jcall!(java_exception).getMessage()); crate::java::lang::Exception::java_exception_with_object(java_text, crate::java_into_object(java_exception)) });
         }
         if x > self.getWidth() {
             jcall!(self.grid).isGridPossible = false;
@@ -252,11 +263,11 @@ impl CanvasJPanel {
     // Java overloaded method: Rust needs a different name
     pub fn setGrid2(&mut self, mut xSize: i32, mut ySize: i32) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            if xSize >= { let java_value = jcall!(self.getCanvasDimension()).getWidth(); java_value } / 2 || xSize < 1 {
-                panic!("{:?}", format!("{}: {:?}", "GraphicsException", (format!("{}{}", format!("{}{}", format!("{}{}", String::from("X Size Error: "), xSize), String::from(" WorkArea X: ")), { let java_value = jcall!(self.getCanvasDimension()).getWidth(); java_value }), None /* Java this: a &mut self method has no Rc of itself */, String::from("setGrid"))));
+            if xSize >= ({ let java_value = jcall!(self.getCanvasDimension()).getWidth(); java_value }) / 2 || xSize < 1 {
+                panic!("{:?}", { let java_exception = GraphicsException::new3_String_String_String(format!("{}{}", format!("{}{}", format!("{}{}", String::from("X Size Error: "), xSize), String::from(" WorkArea X: ")), ({ let java_value = jcall!(self.getCanvasDimension()).getWidth(); java_value })), None /* Java this: a &mut self method has no Rc of itself */, String::from("setGrid")); let java_text = format!("{}: {}", "GraphicsException", jcall!(java_exception).getMessage()); crate::java::lang::Exception::java_exception_with_object(java_text, crate::java_into_object(java_exception)) });
             }
-            if ySize >= { let java_value = jcall!(self.getCanvasDimension()).getHeight(); java_value } / 2 || ySize < 1 {
-                panic!("{:?}", format!("{}: {:?}", "GraphicsException", (format!("{}{}", format!("{}{}", format!("{}{}", String::from("Y Size Error"), ySize), String::from(" WorkArea Y: ")), { let java_value = jcall!(self.getCanvasDimension()).getHeight(); java_value }), None /* Java this: a &mut self method has no Rc of itself */, String::from("setGrid"))));
+            if ySize >= ({ let java_value = jcall!(self.getCanvasDimension()).getHeight(); java_value }) / 2 || ySize < 1 {
+                panic!("{:?}", { let java_exception = GraphicsException::new3_String_String_String(format!("{}{}", format!("{}{}", format!("{}{}", String::from("Y Size Error"), ySize), String::from(" WorkArea Y: ")), ({ let java_value = jcall!(self.getCanvasDimension()).getHeight(); java_value })), None /* Java this: a &mut self method has no Rc of itself */, String::from("setGrid")); let java_text = format!("{}: {}", "GraphicsException", jcall!(java_exception).getMessage()); crate::java::lang::Exception::java_exception_with_object(java_text, crate::java_into_object(java_exception)) });
             }
             jcall!(self.grid).grid = jcall!(PointFactory::getInstance()).createXY(xSize.clone(), ySize.clone());
             jcall!(self.grid).isChanged = true;
@@ -272,8 +283,8 @@ impl CanvasJPanel {
 
     // throws Exception
     pub fn setDefaultGrid(&mut self) {
-        let mut xPixelsPerWorkAreaPixel: i32 = self.getWidth() / { let java_value = jcall!(self.getCanvasDimension()).getWidth(); java_value };
-        let mut yPixelsPerWorkAreaPixel: i32 = self.getHeight() / { let java_value = jcall!(self.getCanvasDimension()).getHeight(); java_value };
+        let mut xPixelsPerWorkAreaPixel: i32 = self.getWidth() / ({ let java_value = jcall!(self.getCanvasDimension()).getWidth(); java_value });
+        let mut yPixelsPerWorkAreaPixel: i32 = self.getHeight() / ({ let java_value = jcall!(self.getCanvasDimension()).getHeight(); java_value });
         self.setGrid2(1, 1);
         jcall!(self.grid).isChanged = true;
     }
@@ -332,12 +343,12 @@ impl CanvasJPanel {
         let mut size: i32 = (graphicItemArray.len() as i32).clone();
         for index in (0..size) {
             let mut item: Option<Rc<RefCell<dyn GraphicItemInterface>>> = { let java_object = (jcall!(self.getGraphicItemHashMap()).get(graphicItemArray[(index) as usize].clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn GraphicItemInterface>>>>().expect("ClassCastException").clone()) };
-            let mut basicArrayList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(VectorExplosionGenerator::getInstance()).createList(jcall!(jcall!(item).getPointsInterface()).getPoints(), howMuch.clone(), { let java_field = jcall!(VectorExplosionGenerator::getInstance()).RANDOM.clone(); java_field }.clone());
+            let mut basicArrayList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(VectorExplosionGenerator::getInstance()).createList(jcall!(jcall!(item).getPointsInterface()).getPoints(), howMuch.clone(), ({ let java_field = jcall!(VectorExplosionGenerator::getInstance()).RANDOM.clone(); java_field }).clone());
             let mut newPoints: Option<Rc<RefCell<Points>>> = Points::new();
             jcall!(newPoints).addPoints(basicArrayList.clone());
             jcall!(item).setPointsInterface(newPoints.clone());
             let mut angleDelta: i32 = jcall!(RandomRotationFactory::getInstance()).getNextRandomAngle(howMuch.clone());
-            jcall!(item).setAngle(angleDelta.clone());
+            jcall!(item).setAngle(((angleDelta) as f64).clone());
         }
         self.repaint();
     }
@@ -374,7 +385,7 @@ impl CanvasJPanel {
             jcall!(self.getGraphicItemHashMap()).put(crate::java_into_object(newNode.clone()), crate::java_into_object(self.selectedTool.clone()));
             jcall!(self.canvasTreeNode).add(newNode.clone());
             if self.getSelectedTool().is_none() {
-                panic!("{:?}", format!("{}: {:?}", "GraphicsException", (String::from("No Tool Selected"), None /* Java this: a &mut self method has no Rc of itself */, String::from("setSelectedTool"))));
+                panic!("{:?}", { let java_exception = GraphicsException::new3_String_String_String(String::from("No Tool Selected"), None /* Java this: a &mut self method has no Rc of itself */, String::from("setSelectedTool")); let java_text = format!("{}: {}", "GraphicsException", jcall!(java_exception).getMessage()); crate::java::lang::Exception::java_exception_with_object(java_text, crate::java_into_object(java_exception)) });
             }
         })) {
             Ok(_) => {}
@@ -412,8 +423,8 @@ impl CanvasJPanel {
     
 
     pub fn getXPixelsPerWorkAreaPixel(&mut self) -> i32 {
-        let mut x: i32 = { let java_value = jcall!({ let java_field = jcall!(self.getGrid()).grid.clone(); java_field }).getX(); java_value } * (self.getWidth() - 10) / { let java_value = jcall!(self.getCanvasDimension()).getWidth(); java_value };
-        if { let java_value = jcall!(self.getGrid()).getZoom(); java_value } == 1 {
+        let mut x: i32 = ({ let java_value = jcall!(({ let java_field = jcall!(self.getGrid()).grid.clone(); java_field })).getX(); java_value }) * (self.getWidth() - 10) / ({ let java_value = jcall!(self.getCanvasDimension()).getWidth(); java_value });
+        if ({ let java_value = jcall!(self.getGrid()).getZoom(); java_value }) == 1 {
             return 1;
         } else {
             return x.clone();
@@ -422,8 +433,8 @@ impl CanvasJPanel {
     
 
     pub fn getYPixelsPerWorkAreaPixel(&mut self) -> i32 {
-        let mut y: i32 = { let java_value = jcall!({ let java_field = jcall!(self.getGrid()).grid.clone(); java_field }).getY(); java_value } * (self.getHeight() - 10) / { let java_value = jcall!(self.getCanvasDimension()).getHeight(); java_value };
-        if { let java_value = jcall!(self.getGrid()).getZoom(); java_value } == 1 {
+        let mut y: i32 = ({ let java_value = jcall!(({ let java_field = jcall!(self.getGrid()).grid.clone(); java_field })).getY(); java_value }) * (self.getHeight() - 10) / ({ let java_value = jcall!(self.getCanvasDimension()).getHeight(); java_value });
+        if ({ let java_value = jcall!(self.getGrid()).getZoom(); java_value }) == 1 {
             return 1;
         } else {
             return y.clone();
@@ -466,10 +477,10 @@ impl CanvasJPanel {
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            if { let java_field = jcall!(self.getGrid()).isChanged.clone(); java_field } {
+            if ({ let java_field = jcall!(self.getGrid()).isChanged.clone(); java_field }) {
                 jcall!(graphics).setColor(CanvasJPanel_backgroundColor.with(Clone::clone).clone());
                 jcall!(graphics).fillRect(0, 0, self.getWidth(), self.getHeight());
-                if { let java_value = jcall!(self.getGrid()).getZoom(); java_value } > 2 && { let java_field = jcall!(self.getGrid()).isGridOn.clone(); java_field } && { let java_field = jcall!(self.getGrid()).isGridPossible.clone(); java_field } {
+                if ({ let java_value = jcall!(self.getGrid()).getZoom(); java_value }) > 2 && ({ let java_field = jcall!(self.getGrid()).isGridOn.clone(); java_field }) && ({ let java_field = jcall!(self.getGrid()).isGridPossible.clone(); java_field }) {
                     self.setDefaultGrid();
                     self.drawGrid(graphics.clone());
                 }
@@ -507,8 +518,8 @@ impl CanvasJPanel {
     
 
     pub fn mouseClicked(&mut self, mut mouseEvent: Option<Rc<RefCell<MouseEvent>>>) {
-        jcall!(StatusFactory::getInstance()).setStatusNoLog(format!("{}{}", { let java_field = jcall!(MouseStrings::getInstance()).MOUSE_CLICKED_LABEL.clone(); java_field }, self.logMouseEvent(mouseEvent.clone())));
-        if self.getSelectedTool().is_some() && { let java_value = jcall!(self.getSelectedTool()).isActive(); java_value } {
+        jcall!(StatusFactory::getInstance()).setStatusNoLog(format!("{}{}", ({ let java_field = jcall!(MouseStrings::getInstance()).MOUSE_CLICKED_LABEL.clone(); java_field }), self.logMouseEvent(mouseEvent.clone())));
+        if self.getSelectedTool().is_some() && ({ let java_value = jcall!(self.getSelectedTool()).isActive(); java_value }) {
             let mut graphicItem: Option<Rc<RefCell<dyn GraphicItemInterface>>> = self.getSelectedTool();
             jcall!(graphicItem).mouseClicked(mouseEvent.clone(), self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel());
         } else {
@@ -537,7 +548,7 @@ impl CanvasJPanel {
     
 
     pub fn mousePressed(&mut self, mut mouseEvent: Option<Rc<RefCell<MouseEvent>>>) {
-        jcall!(StatusFactory::getInstance()).setStatusNoLog(format!("{}{}", { let java_field = jcall!(MouseStrings::getInstance()).MOUSE_PRESSED_LABEL.clone(); java_field }, self.logMouseEvent(mouseEvent.clone())));
+        jcall!(StatusFactory::getInstance()).setStatusNoLog(format!("{}{}", ({ let java_field = jcall!(MouseStrings::getInstance()).MOUSE_PRESSED_LABEL.clone(); java_field }), self.logMouseEvent(mouseEvent.clone())));
         if self.getSelectedTool().is_some() {
             let mut graphicItem: Option<Rc<RefCell<dyn GraphicItemInterface>>> = self.getSelectedTool();
             jcall!(graphicItem).mousePressed(mouseEvent.clone(), self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel());
@@ -549,7 +560,7 @@ impl CanvasJPanel {
     
 
     pub fn mouseReleased(&mut self, mut mouseEvent: Option<Rc<RefCell<MouseEvent>>>) {
-        jcall!(StatusFactory::getInstance()).setStatusNoLog(format!("{}{}", { let java_field = jcall!(MouseStrings::getInstance()).MOUSE_RELEASED_LABEL.clone(); java_field }, self.logMouseEvent(mouseEvent.clone())));
+        jcall!(StatusFactory::getInstance()).setStatusNoLog(format!("{}{}", ({ let java_field = jcall!(MouseStrings::getInstance()).MOUSE_RELEASED_LABEL.clone(); java_field }), self.logMouseEvent(mouseEvent.clone())));
         let mut graphicItem: Option<Rc<RefCell<dyn GraphicItemInterface>>> = self.getSelectedTool();
         if graphicItem.is_some() {
             jcall!(graphicItem).mouseReleased(mouseEvent.clone(), self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel());
@@ -561,7 +572,7 @@ impl CanvasJPanel {
     
 
     pub fn mouseDragged(&mut self, mut mouseEvent: Option<Rc<RefCell<MouseEvent>>>) {
-        jcall!(StatusFactory::getInstance()).setStatusNoLog(format!("{}{}", { let java_field = jcall!(MouseStrings::getInstance()).MOUSE_DRAGGED_LABEL.clone(); java_field }, self.logMouseEvent(mouseEvent.clone())));
+        jcall!(StatusFactory::getInstance()).setStatusNoLog(format!("{}{}", ({ let java_field = jcall!(MouseStrings::getInstance()).MOUSE_DRAGGED_LABEL.clone(); java_field }), self.logMouseEvent(mouseEvent.clone())));
         let mut graphicItem: Option<Rc<RefCell<dyn GraphicItemInterface>>> = self.getSelectedTool();
         if graphicItem.is_some() {
             jcall!(graphicItem).mouseDragged(mouseEvent.clone(), self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel());
@@ -573,8 +584,8 @@ impl CanvasJPanel {
     
 
     pub fn mouseMoved(&mut self, mut mouseEvent: Option<Rc<RefCell<MouseEvent>>>) {
-        jcall!(StatusFactory::getInstance()).setStatusNoLog(format!("{}{}", { let java_field = jcall!(MouseStrings::getInstance()).MOUSE_MOVED_LABEL.clone(); java_field }, self.logMouseEvent(mouseEvent.clone())));
-        if self.getSelectedTool().is_some() && { let java_value = jcall!(self.getSelectedTool()).isActive(); java_value } {
+        jcall!(StatusFactory::getInstance()).setStatusNoLog(format!("{}{}", ({ let java_field = jcall!(MouseStrings::getInstance()).MOUSE_MOVED_LABEL.clone(); java_field }), self.logMouseEvent(mouseEvent.clone())));
+        if self.getSelectedTool().is_some() && ({ let java_value = jcall!(self.getSelectedTool()).isActive(); java_value }) {
             let mut graphicItem: Option<Rc<RefCell<dyn GraphicItemInterface>>> = self.getSelectedTool();
             jcall!(graphicItem).mouseMoved(mouseEvent.clone(), self.getXPixelsPerWorkAreaPixel(), self.getYPixelsPerWorkAreaPixel());
         }
@@ -586,11 +597,11 @@ impl CanvasJPanel {
 
     pub fn logMouseEvent(&mut self, mut mouseEvent: Option<Rc<RefCell<MouseEvent>>>) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        jcall!(stringBuffer).append({ let java_field = jcall!(PositionStrings::getInstance()).X_LABEL.clone(); java_field }.clone());
-        jcall!(stringBuffer).appendint((({ let java_value = jcall!(mouseEvent).getX(); java_value } / self.getXPixelsPerWorkAreaPixel()) as i32));
-        jcall!(stringBuffer).append({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(PositionStrings::getInstance()).Y_LABEL.clone(); java_field }.clone());
-        jcall!(stringBuffer).appendint((({ let java_value = jcall!(mouseEvent).getY(); java_value } / self.getYPixelsPerWorkAreaPixel()) as i32));
+        jcall!(stringBuffer).append(({ let java_field = jcall!(PositionStrings::getInstance()).X_LABEL.clone(); java_field }).clone());
+        jcall!(stringBuffer).appendint(((({ let java_value = jcall!(mouseEvent).getX(); java_value }) / self.getXPixelsPerWorkAreaPixel()) as i32));
+        jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(PositionStrings::getInstance()).Y_LABEL.clone(); java_field }).clone());
+        jcall!(stringBuffer).appendint(((({ let java_value = jcall!(mouseEvent).getY(); java_value }) / self.getYPixelsPerWorkAreaPixel()) as i32));
         return jcall!(stringBuffer).toString();
     }
     
@@ -604,13 +615,13 @@ impl CanvasJPanel {
                 let mut graphicItemInterface: Option<Rc<RefCell<dyn GraphicItemInterface>>> = { let java_object = (jcall!(self.graphicItemHashMap).get(graphicItemArray[(index) as usize].clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn GraphicItemInterface>>>>().expect("ClassCastException").clone()) };
                 let mut keyCode: i32 = jcall!(keyEvent).getKeyCode();
                 if jcall!(graphicItemInterface).isActive() {
-                    if keyCode == { let java_field = jcall!(keyEvent).VK_UP.clone(); java_field } {
+                    if keyCode == ({ let java_field = jcall!(keyEvent).VK_UP.clone(); java_field }) {
                         jcall!(graphicItemInterface).translate(0, -1);
-                    } else if keyCode == { let java_field = jcall!(keyEvent).VK_DOWN.clone(); java_field } {
+                    } else if keyCode == ({ let java_field = jcall!(keyEvent).VK_DOWN.clone(); java_field }) {
                         jcall!(graphicItemInterface).translate(0, 1);
-                    } else if keyCode == { let java_field = jcall!(keyEvent).VK_LEFT.clone(); java_field } {
+                    } else if keyCode == ({ let java_field = jcall!(keyEvent).VK_LEFT.clone(); java_field }) {
                         jcall!(graphicItemInterface).translate(-1, 0);
-                    } else if keyCode == { let java_field = jcall!(keyEvent).VK_RIGHT.clone(); java_field } {
+                    } else if keyCode == ({ let java_field = jcall!(keyEvent).VK_RIGHT.clone(); java_field }) {
                         jcall!(graphicItemInterface).translate(1, 0);
                     }
                 }
@@ -621,10 +632,10 @@ impl CanvasJPanel {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(self.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.gameInputStrings).KEY_PRESSED.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.gameInputStrings).KEY_PRESSED.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
-        if self.getSelectedTool().is_some() && { let java_value = jcall!(self.getSelectedTool()).isActive(); java_value } {
+        if self.getSelectedTool().is_some() && ({ let java_value = jcall!(self.getSelectedTool()).isActive(); java_value }) {
             jcall!(StatusFactory::getInstance()).setStatus(String::from("Key Pressed for Tool"));
             let mut graphicItem: Option<Rc<RefCell<dyn GraphicItemInterface>>> = self.getSelectedTool();
             jcall!(graphicItem).keyPressed(keyEvent.clone());

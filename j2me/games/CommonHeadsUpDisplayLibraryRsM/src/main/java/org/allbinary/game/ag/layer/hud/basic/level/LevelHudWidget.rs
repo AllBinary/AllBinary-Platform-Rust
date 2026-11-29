@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.layer.hud.basic.level
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -60,7 +60,7 @@ impl LevelHudWidget {
 
     pub fn new_struct(mut maxlevel: i32, mut location: i32, mut direction: i32) -> Self {
         let mut this = Self {
-            base: BasicHud::new_struct(location.clone(), direction.clone(), 2, { let java_field = jcall!(BasicColorFactory::getInstance()).GREY.clone(); java_field }.clone()),
+            base: BasicHud::new_struct(location.clone(), direction.clone(), 2, ({ let java_field = jcall!(BasicColorFactory::getInstance()).GREY.clone(); java_field }).clone()),
             level: 0,
             maxlevel: 0,
             levelString: Vec::new(),
@@ -69,7 +69,7 @@ impl LevelHudWidget {
             offset: 0,
             primitiveLongUtil: None,
         };
-        this.levelNumberCharArray = { let java_field = jcall!(NullUtil::getInstance()).NULL_CHAR_ARRAY.clone(); java_field }.clone();
+        this.levelNumberCharArray = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_CHAR_ARRAY.clone(); java_field }).clone();
         // super(...) is in the struct literal above
         this.primitiveLongUtil = { let java_value = (PrimitiveLongUtil::createPowerOfTen(1000)).clone(); java_value };
         let mut LEVEL: String = String::from("Lv ");

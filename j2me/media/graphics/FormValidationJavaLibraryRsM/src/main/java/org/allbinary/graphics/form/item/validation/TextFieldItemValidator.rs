@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.form.item.validation
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -65,15 +65,15 @@ impl TextFieldItemValidator {
 
     pub fn isValid(&mut self) -> Option<bool> {
         let mut booleanFactory: Option<Rc<RefCell<BooleanFactory>>> = BooleanFactory::getInstance();
-        let mut result: Option<bool> = { let java_field = jcall!(booleanFactory).TRUE.clone(); java_field }.clone();
+        let mut result: Option<bool> = ({ let java_field = jcall!(booleanFactory).TRUE.clone(); java_field }).clone();
         let mut string: String = jcall!(self.textFieldItem).getString();
         let mut textLength: i32 = (string.chars().count() as i32);
         if (textLength == 0 && self.allowOnEmpty) || textLength > self.min && textLength < self.max {
         } else {
             if textLength < self.min {
-                result = { let java_value = ({ let java_field = jcall!(booleanFactory).FALSE.clone(); java_field }).clone(); java_value }.clone();
+                result = { let java_value = (({ let java_field = jcall!(booleanFactory).FALSE.clone(); java_field })).clone(); java_value }.clone();
             } else if textLength > self.max {
-                result = { let java_value = ({ let java_field = jcall!(booleanFactory).FALSE.clone(); java_field }).clone(); java_value }.clone();
+                result = { let java_value = (({ let java_field = jcall!(booleanFactory).FALSE.clone(); java_field })).clone(); java_value }.clone();
             }
         }
         return result.clone();

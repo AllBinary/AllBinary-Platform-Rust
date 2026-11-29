@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.score
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -43,7 +43,7 @@ impl HighScoreCommandsFactory {
 
     pub fn new_struct() -> Self {
         let mut this = Self {
-            base: HighScoreCommandsBaseFactory::new_struct(vec![{ let java_field = jcall!(HighScoreCommands::HighScoreCommands::getInstance()).PERSONAL.clone(); java_field }.clone(), { let java_field = jcall!(HighScoreCommands::HighScoreCommands::getInstance()).WORLD.clone(); java_field }.clone()]),
+            base: HighScoreCommandsBaseFactory::new_struct(vec![({ let java_field = jcall!(HighScoreCommands::HighScoreCommands::getInstance()).PERSONAL.clone(); java_field }).clone(), ({ let java_field = jcall!(HighScoreCommands::HighScoreCommands::getInstance()).WORLD.clone(); java_field }).clone()]),
         };
         // super(...) is in the struct literal above
         this

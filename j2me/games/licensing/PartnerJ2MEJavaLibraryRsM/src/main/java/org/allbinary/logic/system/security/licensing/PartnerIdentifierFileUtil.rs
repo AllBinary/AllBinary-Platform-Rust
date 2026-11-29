@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.security.licensing
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -72,7 +72,7 @@ impl PartnerIdentifierFileUtil {
             let mut inputStreamReader: Option<Rc<RefCell<InputStreamReader>>> = InputStreamReader::new(inputStream.clone());
             let mut chars: Vec<char> = vec!['\0'; (30) as usize];
             let mut size: i32 = jcall!(inputStreamReader).read1(chars.clone());
-            let mut partnerString: String = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+            let mut partnerString: String = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
             if size > 0 {
                 partnerString = chars[(0) as usize..(0 + size) as usize].iter().collect::<String>();
             }
@@ -84,8 +84,8 @@ impl PartnerIdentifierFileUtil {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(self.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).GET.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
-            return { let java_field = jcall!(StringUtil::getInstance()).NULL_STRING.clone(); java_field }.clone();
+            jcall!(self.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).GET.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
+            return ({ let java_field = jcall!(StringUtil::getInstance()).NULL_STRING.clone(); java_field }).clone();
             None
             }
         };if let Some(java_return) = java_try_result { return java_return; }unreachable!("try statement")

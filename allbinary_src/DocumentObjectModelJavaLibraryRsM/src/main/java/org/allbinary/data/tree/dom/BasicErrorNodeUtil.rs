@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.data.tree.dom
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -54,8 +54,8 @@ impl BasicErrorNodeUtil {
     // throws Exception
     pub fn get(mut document: Option<Rc<RefCell<Document>>>, mut errorText: String) -> Option<Rc<RefCell<Node>>> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement({ let java_field = jcall!(ErrorData::getInstance()).NAME.clone(); java_field }.clone());
-            jcall!(node).appendChild(ModDomHelper::ModDomHelper::createNameValueNodes(document.clone(), { let java_field = jcall!(ErrorData::getInstance()).TEXT.clone(); java_field }.clone(), errorText.clone()));
+            let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(({ let java_field = jcall!(ErrorData::getInstance()).NAME.clone(); java_field }).clone());
+            jcall!(node).appendChild(ModDomHelper::ModDomHelper::createNameValueNodes(document.clone(), ({ let java_field = jcall!(ErrorData::getInstance()).TEXT.clone(); java_field }).clone(), errorText.clone()));
             return Some(node.clone());
         })) {
             Ok(java_return) => java_return,

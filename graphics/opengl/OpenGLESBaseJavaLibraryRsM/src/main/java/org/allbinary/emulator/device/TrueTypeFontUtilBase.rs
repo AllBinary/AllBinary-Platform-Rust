@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.emulator.device
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -82,7 +82,7 @@ impl TrueTypeFontUtilBase {
         this.size = (this.pattern.chars().count() as i32);
         this.lastCapIndex = this.pattern.find('Z').map(|index| index as i32).unwrap_or(-1);
         this.currentFont = Font::getDefaultFont();
-        let mut shortPattern: String = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        let mut shortPattern: String = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         if AvianUtil::isAvian() {
             let mut shortPatterAsByteArray: Vec<i8> = vec![32, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 46, 63, 33, 36, 37, 96, ((-62) as i8), ((-84) as i8), ((-62) as i8), ((-84) as i8), 34, ((-62) as i8), ((-93) as i8), ((-62) as i8), ((-93) as i8), 94, 38, 42, 40, 41, 95, 43, 45, 61, 91, 93, 123, 125, 59, 39, 35, 58, 64, 126, 44, 47, 60, 62, 92, 124, ((-62) as i8), ((-82) as i8), ((-62) as i8), ((-82) as i8), ((-62) as i8), ((-87) as i8), ((-62) as i8), ((-87) as i8)];
             shortPattern = String::from_utf8(shortPatterAsByteArray.clone().iter().map(|value| *value as u8).collect()).unwrap();

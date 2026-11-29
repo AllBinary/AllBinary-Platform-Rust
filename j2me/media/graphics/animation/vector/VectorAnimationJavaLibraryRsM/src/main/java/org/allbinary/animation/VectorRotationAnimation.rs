@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.animation
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -56,7 +56,7 @@ impl VectorRotationAnimation {
 
     pub fn new_struct(mut currentPoints: Vec<Vec<Vec<i32>>>, mut basicColor: Option<Rc<RefCell<BasicColor>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Self {
         let mut this = Self {
-            base: VectorBaseRotationAnimation::new_struct(AngleInfo::getInstance(((((({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field }) as i32) / (currentPoints.len() as i32))) as i16)), currentPoints.clone(), basicColor.clone(), animationBehavior.clone()),
+            base: VectorBaseRotationAnimation::new_struct(AngleInfo::getInstance((((((({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field })) as i32) / (currentPoints.len() as i32))) as i16)), currentPoints.clone(), basicColor.clone(), animationBehavior.clone()),
         };
         // super(...) is in the struct literal above
         { let java_receiver = this.angleInfo.clone(); let java_arguments = (this.getFrame(),); jcall!(java_receiver).adjustAngle(java_arguments.0); };

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -68,7 +68,9 @@ impl AllBinaryVisualDebugVibration {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        { let this = Some(Rc::new(RefCell::new(Self::new_struct())));
+        jcall!(this).myFontProcessor = UpdateMyFontProcessor::new(this.clone().map(|reference| reference as Rc<RefCell<dyn UpdateMyFontInterface>>)).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>);
+        this }
     }
     
 
@@ -86,7 +88,7 @@ impl AllBinaryVisualDebugVibration {
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
         if jcall!(self.timeDelayHelper).isTimeTNT() {
-            jcall!(self.timeDelayHelper).as_TimeDelayHelper_mut().delay = i32::MAX.clone();
+            jcall!(self.timeDelayHelper).as_TimeDelayHelper_mut().delay = { let java_value = (i32::MAX).clone(); java_value }.clone();
             jcall!(self.myFontProcessor).process(graphics.clone());
             jcall!(graphics).drawString(self.VIBRATING.clone(), jcall!(self.displayInfoSingleton).getLastHalfWidth() - (self.width >> 1), 0, self.anchor.clone());
         }

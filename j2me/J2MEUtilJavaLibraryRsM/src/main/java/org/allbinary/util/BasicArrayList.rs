@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.util
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -54,7 +54,7 @@ impl BasicArrayList {
     pub fn addAt(&mut self, mut index: i32, mut element: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) {
         if index > self.currentIndex || index < 0 {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-            jcall!(stringBuffer).append({ let java_field = jcall!(CommonLabels::getInstance()).INDEX_LABEL.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(CommonLabels::getInstance()).INDEX_LABEL.clone(); java_field }).clone());
             jcall!(stringBuffer).appendint(index.clone());
             jcall!(stringBuffer).append(BasicArrayList_SIZE.with(Clone::clone).clone());
             jcall!(stringBuffer).appendint(self.currentIndex.clone());
@@ -62,7 +62,7 @@ impl BasicArrayList {
         }
         { let java_arguments = (self.currentIndex + 1,); self.ensureCapacity(java_arguments.0) };
         
-                { let java_copy_source = self.objectArray[(index) as usize..(index + self.currentIndex - index) as usize].to_vec(); self.objectArray[(index + 1) as usize..(index + 1 + self.currentIndex - index) as usize].clone_from_slice(&java_copy_source); };
+                { let java_copy_source = self.objectArray[(index) as usize..(index + self.currentIndex - index) as usize].to_vec(); let java_copy_start = (index + 1) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); self.objectArray[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
         { let java_index = (index) as usize; self.objectArray[java_index] = element.clone(); };
         self.currentIndex += 1;
     }
@@ -78,7 +78,7 @@ impl BasicArrayList {
     pub fn removeAt(&mut self, mut index: i32) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
         if index >= self.currentIndex {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-            jcall!(stringBuffer).append({ let java_field = jcall!(CommonLabels::getInstance()).INDEX_LABEL.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(CommonLabels::getInstance()).INDEX_LABEL.clone(); java_field }).clone());
             jcall!(stringBuffer).appendint(index.clone());
             jcall!(stringBuffer).append(BasicArrayList_SIZE.with(Clone::clone).clone());
             jcall!(stringBuffer).appendint(self.currentIndex.clone());
@@ -88,7 +88,7 @@ impl BasicArrayList {
         let mut numMoved: i32 = self.currentIndex - index - 1;
         if numMoved > 0 {
             
-                { let java_copy_source = self.objectArray[(index + 1) as usize..(index + 1 + numMoved) as usize].to_vec(); self.objectArray[(index) as usize..(index + numMoved) as usize].clone_from_slice(&java_copy_source); };
+                { let java_copy_source = self.objectArray[(index + 1) as usize..(index + 1 + numMoved) as usize].to_vec(); let java_copy_start = (index) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); self.objectArray[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
         }
         { let java_index = ({ self.currentIndex -= 1; self.currentIndex }) as usize; self.objectArray[java_index] = None; };
         return oldValue.clone();
@@ -102,7 +102,7 @@ impl BasicArrayList {
                     let mut numMoved: i32 = self.currentIndex - index - 1;
                     if numMoved > 0 {
                         
-                { let java_copy_source = self.objectArray[(index + 1) as usize..(index + 1 + numMoved) as usize].to_vec(); self.objectArray[(index) as usize..(index + numMoved) as usize].clone_from_slice(&java_copy_source); };
+                { let java_copy_source = self.objectArray[(index + 1) as usize..(index + 1 + numMoved) as usize].to_vec(); let java_copy_start = (index) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); self.objectArray[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
                     }
                     { let java_index = ({ self.currentIndex -= 1; self.currentIndex }) as usize; self.objectArray[java_index] = None; };
                     return true;
@@ -110,11 +110,11 @@ impl BasicArrayList {
             }
         } else {
             for index in (0..self.currentIndex) {
-                if match (&anyType, &self.objectArray[(index) as usize]) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || { let java_receiver = (anyType).clone(); let java_argument = self.objectArray[(index) as usize].clone(); assert!(java_receiver.is_some(), "NullPointerException"); crate::java_object_equals(&java_receiver, &java_argument) } {
+                if match (&anyType, &self.objectArray[(index) as usize]) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || { let java_receiver = (anyType).clone(); let java_argument: crate::JavaObject = crate::java_into_object(self.objectArray[(index) as usize].clone()); assert!(java_receiver.is_some(), "NullPointerException"); crate::java_object_equals(&java_receiver, &java_argument) } {
                     let mut numMoved: i32 = self.currentIndex - index - 1;
                     if numMoved > 0 {
                         
-                { let java_copy_source = self.objectArray[(index + 1) as usize..(index + 1 + numMoved) as usize].to_vec(); self.objectArray[(index) as usize..(index + numMoved) as usize].clone_from_slice(&java_copy_source); };
+                { let java_copy_source = self.objectArray[(index + 1) as usize..(index + 1 + numMoved) as usize].to_vec(); let java_copy_start = (index) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); self.objectArray[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
                     }
                     { let java_index = ({ self.currentIndex -= 1; self.currentIndex }) as usize; self.objectArray[java_index] = None; };
                     return true;
@@ -129,7 +129,7 @@ impl BasicArrayList {
         let mut result: bool = true;
         let mut size: i32 = jcall!(list).size();
         for index in (0..size) {
-            if { let java_arguments = (jcall!(list).get(index.clone()),); self.remove(java_arguments.0) } {
+            if { let java_arguments = (crate::java_into_object(jcall!(list).get(index.clone())),); self.remove(java_arguments.0) } {
             } else {
                 result = false;
             }
@@ -139,8 +139,8 @@ impl BasicArrayList {
     
 
     pub fn addAll2(&mut self, mut list: Option<Rc<RefCell<dyn BasicArrayListDyn>>>) -> bool {
-        { let java_arguments = (self.currentIndex + { let java_field = jcall!(list).as_BasicArrayList_mut().currentIndex.clone(); java_field },); self.ensureCapacity(java_arguments.0) };
-        let mut listSize: i32 = { let java_field = jcall!(list).as_BasicArrayList_mut().currentIndex.clone(); java_field }.clone();
+        { let java_arguments = (self.currentIndex + ({ let java_field = jcall!(list).as_BasicArrayList_mut().currentIndex.clone(); java_field }),); self.ensureCapacity(java_arguments.0) };
+        let mut listSize: i32 = ({ let java_field = jcall!(list).as_BasicArrayList_mut().currentIndex.clone(); java_field }).clone();
         for index in (0..listSize) {
             { let java_index = ({ let value = self.currentIndex; self.currentIndex += 1; value }) as usize; self.objectArray[java_index] = { let java_value = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_value }.clone(); };
         }
@@ -158,7 +158,7 @@ impl BasicArrayList {
         let mut numSize: i32 = (newObjectArray.len() as i32).clone();
         { let java_arguments = (self.currentIndex + numSize,); self.ensureCapacity(java_arguments.0) };
         
-                { let java_copy_source = newObjectArray[(0) as usize..(0 + numSize) as usize].to_vec(); self.objectArray[(self.currentIndex) as usize..(self.currentIndex + numSize) as usize].clone_from_slice(&java_copy_source); };
+                { let java_copy_source = newObjectArray[(0) as usize..(0 + numSize) as usize].to_vec(); let java_copy_start = (self.currentIndex) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); self.objectArray[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
         self.currentIndex += numSize.clone();
         return numSize != 0;
     }
@@ -193,7 +193,7 @@ impl BasicArrayList {
             }
         } else {
             for i in (0..self.currentIndex) {
-                if { let java_receiver = (anyType).clone(); let java_argument = self.objectArray[(i) as usize].clone(); assert!(java_receiver.is_some(), "NullPointerException"); crate::java_object_equals(&java_receiver, &java_argument) } {
+                if { let java_receiver = (anyType).clone(); let java_argument: crate::JavaObject = crate::java_into_object(self.objectArray[(i) as usize].clone()); assert!(java_receiver.is_some(), "NullPointerException"); crate::java_object_equals(&java_receiver, &java_argument) } {
                     return i.clone();
                 }
             }
@@ -211,7 +211,7 @@ impl BasicArrayList {
             }
         } else {
             for i in (0..=self.currentIndex - 1).rev() {
-                if { let java_receiver = (anyType).clone(); let java_argument = self.objectArray[(i) as usize].clone(); assert!(java_receiver.is_some(), "NullPointerException"); crate::java_object_equals(&java_receiver, &java_argument) } {
+                if { let java_receiver = (anyType).clone(); let java_argument: crate::JavaObject = crate::java_into_object(self.objectArray[(i) as usize].clone()); assert!(java_receiver.is_some(), "NullPointerException"); crate::java_object_equals(&java_receiver, &java_argument) } {
                     return i.clone();
                 }
             }
@@ -223,7 +223,7 @@ impl BasicArrayList {
     pub fn get(&mut self, mut index: i32) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
         if index >= self.currentIndex {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-            jcall!(stringBuffer).append({ let java_field = jcall!(CommonLabels::getInstance()).INDEX_LABEL.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(CommonLabels::getInstance()).INDEX_LABEL.clone(); java_field }).clone());
             jcall!(stringBuffer).appendint(index.clone());
             jcall!(stringBuffer).append(BasicArrayList_SIZE.with(Clone::clone).clone());
             jcall!(stringBuffer).appendint(self.currentIndex.clone());
@@ -236,7 +236,7 @@ impl BasicArrayList {
     pub fn set(&mut self, mut index: i32, mut element: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
         if index >= self.currentIndex {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-            jcall!(stringBuffer).append({ let java_field = jcall!(CommonLabels::getInstance()).INDEX_LABEL.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(CommonLabels::getInstance()).INDEX_LABEL.clone(); java_field }).clone());
             jcall!(stringBuffer).appendint(index.clone());
             jcall!(stringBuffer).append(BasicArrayList_SIZE.with(Clone::clone).clone());
             jcall!(stringBuffer).appendint(self.currentIndex.clone());
@@ -267,7 +267,7 @@ impl BasicArrayList {
     
 
     pub fn contains(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> bool {
-        return self.indexOf(anyType.clone()) >= 0;
+        return self.indexOf(crate::java_into_object(anyType.clone())) >= 0;
     }
     
 
@@ -281,7 +281,7 @@ impl BasicArrayList {
             return { let java_receiver = self.arrayUtil.clone(); let java_arguments = (self.objectArray.clone(), self.currentIndex.clone(), std::any::type_name_of_val(&objectArray),); let java_result = jcall!(java_receiver).copyOfType(java_arguments.0, java_arguments.1, java_arguments.2); java_result };
         }
         
-                { let java_copy_source = self.objectArray[(0) as usize..(0 + self.currentIndex) as usize].to_vec(); objectArray[(0) as usize..(0 + self.currentIndex) as usize].clone_from_slice(&java_copy_source); };
+                { let java_copy_source = self.objectArray[(0) as usize..(0 + self.currentIndex) as usize].to_vec(); let java_copy_start = (0) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); objectArray[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
         if (objectArray.len() as i32) > self.currentIndex {
             objectArray[(self.currentIndex) as usize] = None;
         }
@@ -302,10 +302,10 @@ impl BasicArrayList {
     
 
     pub fn toString(&mut self) -> String {
-        let mut COMMA_SEP: String = { let java_field = jcall!(CommonSeps::getInstance()).COMMA_SEP.clone(); java_field }.clone();
+        let mut COMMA_SEP: String = ({ let java_field = jcall!(CommonSeps::getInstance()).COMMA_SEP.clone(); java_field }).clone();
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         for index in (0..self.currentIndex) {
-            jcall!(stringBuffer).append({ let java_object = (self.objectArray[(index) as usize]).clone(); let value = jcall!(java_object); value.as_ref().downcast_ref::<String>().cloned().unwrap_or_else(|| format!("{:?}", value.as_ref().type_id())) });
+            jcall!(stringBuffer).append({ let java_object = (self.objectArray[(index) as usize]).clone(); let value = jcall!(java_object); let value = value.as_ref(); if let Some(text) = value.downcast_ref::<String>() { text.clone() } else if let Some(number) = value.downcast_ref::<i32>() { number.to_string() } else if let Some(number) = value.downcast_ref::<i64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f32>() { number.to_string() } else { format!("{:?}", value.type_id()) } });
             jcall!(stringBuffer).append(COMMA_SEP.clone());
         }
         return jcall!(stringBuffer).toString();

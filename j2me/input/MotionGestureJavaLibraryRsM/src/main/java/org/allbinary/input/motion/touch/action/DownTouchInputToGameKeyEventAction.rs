@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.motion.touch.action
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -33,7 +33,7 @@ pub struct DownTouchInputToGameKeyEventAction {
     pub base: GameKeyCompleteMotionGestureInputEvent,
 }
 
-pub static mut DownTouchInputToGameKeyEventAction_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone());
+pub static mut DownTouchInputToGameKeyEventAction_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 impl crate::org::allbinary::game::input::CompleteMotionGestureInputInterface::CompleteMotionGestureInputInterface for DownTouchInputToGameKeyEventAction {
 }
 impl crate::org::allbinary::layer::NamedInterface::NamedInterface for DownTouchInputToGameKeyEventAction {
@@ -44,7 +44,7 @@ impl DownTouchInputToGameKeyEventAction {
     
 
     pub fn getInstance() -> Option<Rc<RefCell<dyn crate::org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEvent::GameKeyCompleteMotionGestureInputEventDyn>>> {
-        if match (&unsafe { DownTouchInputToGameKeyEventAction_instance.clone() }, &{ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&unsafe { DownTouchInputToGameKeyEventAction_instance.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             unsafe { *DownTouchInputToGameKeyEventAction_instance = crate::java_into_object(DownTouchInputToGameKeyEventAction::new()) };
         }
         return { let java_object = (unsafe { DownTouchInputToGameKeyEventAction_instance.clone() }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEvent::GameKeyCompleteMotionGestureInputEventDyn>>>>().expect("ClassCastException").clone()) };
@@ -53,7 +53,7 @@ impl DownTouchInputToGameKeyEventAction {
 
     pub fn new_struct() -> Self {
         let mut this = Self {
-            base: GameKeyCompleteMotionGestureInputEvent::new_struct(String::from("Down Action"), { let java_field = jcall!(TouchMotionGestureFactory::getInstance()).DOWN.clone(); java_field }.clone(), jcall!(jcall!(PlatformInputMappingFactory::getInstance()).getPersistentInputMappingInstance()).getInputMapping()),
+            base: GameKeyCompleteMotionGestureInputEvent::new_struct(String::from("Down Action"), ({ let java_field = jcall!(TouchMotionGestureFactory::getInstance()).DOWN.clone(); java_field }).clone(), jcall!(jcall!(PlatformInputMappingFactory::getInstance()).getPersistentInputMappingInstance()).getInputMapping()),
         };
         // super(...) is in the struct literal above
         this

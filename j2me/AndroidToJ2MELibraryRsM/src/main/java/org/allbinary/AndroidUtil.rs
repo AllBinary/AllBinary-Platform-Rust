@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -31,7 +31,7 @@ pub struct AndroidUtil {
 }
 
 pub static AndroidUtil_NULL_ACTIVITY: crate::JavaStatic<Option<Rc<RefCell<Activity>>>> = crate::JavaStatic::new(|| Activity::new());
-pub static AndroidUtil_version: crate::JavaStatic<i32> = crate::JavaStatic::new(|| { let java_field = jcall!(unsafe { crate::android::os::Build::Build_VERSION.clone() }).SDK.clone(); java_field }.clone().parse::<i32>().unwrap());
+pub static AndroidUtil_version: crate::JavaStatic<i32> = crate::JavaStatic::new(|| ({ let java_field = jcall!(unsafe { crate::android::os::Build::Build_VERSION.clone() }).SDK.clone(); java_field }).clone().parse::<i32>().unwrap());
 
 impl AndroidUtil {
 

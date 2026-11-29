@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.ftp.configuration
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -74,10 +74,10 @@ impl FtpConfiguration {
             ftpUserName: String::new(),
             ftpPassword: String::new(),
         };
-        this.ftpServer = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(FtpConfigurationData_SERVER.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.ftpPath = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(FtpConfigurationData_PATH.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.ftpUserName = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(FtpConfigurationData_USERNAME.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        this.ftpPassword = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(FtpConfigurationData_PASSWORD.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.ftpServer = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(crate::org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::FtpConfigurationData_SERVER.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.ftpPath = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(crate::org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::FtpConfigurationData_PATH.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.ftpUserName = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(crate::org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::FtpConfigurationData_USERNAME.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        this.ftpPassword = { let java_value = ({ let java_object = (jcall!(hashMap).get(crate::java_into_object(crate::org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::FtpConfigurationData_PASSWORD.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         this
     }
 

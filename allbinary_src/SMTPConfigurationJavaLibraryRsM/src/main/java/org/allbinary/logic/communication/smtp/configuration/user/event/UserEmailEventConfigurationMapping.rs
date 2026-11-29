@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.smtp.configuration.user.event
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -64,15 +64,15 @@ impl UserEmailEventConfigurationMapping {
 
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        jcall!(hashMap).put(crate::java_into_object(UserEmailEventConfigurationData_NAME.with(Clone::clone).clone()), crate::java_into_object(jcall!(self.userEmailEventConfigurationInterface).getName()));
-        jcall!(hashMap).put(crate::java_into_object(UserEmailEventConfigurationData_LISTENER_CLASSPATH.with(Clone::clone).clone()), crate::java_into_object(jcall!(self.userEmailEventConfigurationInterface).getEventListenerClassPath()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::UserEmailEventConfigurationData_NAME.with(Clone::clone).clone()), crate::java_into_object(jcall!(self.userEmailEventConfigurationInterface).getName()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::UserEmailEventConfigurationData_LISTENER_CLASSPATH.with(Clone::clone).clone()), crate::java_into_object(jcall!(self.userEmailEventConfigurationInterface).getEventListenerClassPath()));
         return hashMap.clone();
     }
     
 
     // throws Exception
     pub fn getKey(&mut self) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
-        return crate::java_into_object(UserEmailEventConfigurationData_NAME.with(Clone::clone).clone());
+        return crate::java_into_object(crate::org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::UserEmailEventConfigurationData_NAME.with(Clone::clone).clone());
     }
     
 

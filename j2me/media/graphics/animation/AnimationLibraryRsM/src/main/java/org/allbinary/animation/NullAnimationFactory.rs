@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.animation
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -60,18 +60,14 @@ impl NullAnimationFactory {
             NULL_ANIMATION: None,
             EMPTY_ARRAY: Vec::new(),
         };
-        this.NULL_ANIMATION = Animation::new() /* Java anonymous class body: implement it as a named type
-        
-
-        pub fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) {
-        }
-*/.map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
         this.EMPTY_ARRAY = vec![None; (0) as usize];
         this
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        let this = Some(Rc::new(RefCell::new(Self::new_struct())));
+        jcall!(this).NULL_ANIMATION = NullAnimationFactoryAnonymous1::new(Option::as_ref(&this).expect("outer object").as_ptr(), this.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
+        this
     }
     
 
@@ -94,4 +90,55 @@ impl NullAnimationFactory {
     pub fn setInitialScale(&mut self, mut scaleProperties: Option<Rc<RefCell<ScaleProperties>>>) {
     }
 }
+
+pub struct NullAnimationFactoryAnonymous1 {
+    pub base: Animation,
+    pub jouter: *mut NullAnimationFactory,
+    pub jouter_rc: Option<Rc<RefCell<NullAnimationFactory>>>,
+}
+
+impl crate::org::allbinary::animation::AnimationInterface::AnimationInterface for NullAnimationFactoryAnonymous1 {
+    fn nextFrame(&mut self) { crate::org::allbinary::animation::Animation::Animation::nextFrame(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self)) }
+    fn paintThreedXYZ(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, p2: i32, p3: i32, p4: i32) { crate::org::allbinary::animation::Animation::Animation::paintThreedXYZ(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self), p1, p2, p3, p4) }
+}
+impl crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface for NullAnimationFactoryAnonymous1 {
+    fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) { Self::paintXY(self, graphics, x, y) }
+}
+
+impl NullAnimationFactoryAnonymous1 {
+
+    pub fn new_struct(jouter: *mut NullAnimationFactory, jouter_rc: Option<Rc<RefCell<NullAnimationFactory>>>) -> Self {
+        let mut this = Self {
+            base: Animation::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+        };
+        this
+    }
+
+    pub fn new(jouter: *mut NullAnimationFactory, jouter_rc: Option<Rc<RefCell<NullAnimationFactory>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+    }
+        
+
+        pub fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) {
+        }
+}
+impl std::ops::Deref for NullAnimationFactoryAnonymous1 {
+    type Target = Animation;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for NullAnimationFactoryAnonymous1 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+impl crate::org::allbinary::animation::Animation::AnimationDyn for NullAnimationFactoryAnonymous1 {
+    fn as_Animation(&self) -> &crate::org::allbinary::animation::Animation::Animation { &self.base }
+    fn as_Animation_mut(&mut self) -> &mut crate::org::allbinary::animation::Animation::Animation { &mut self.base }
+    fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) { Self::paintXY(self, graphics, x, y) }
+}
+impl crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface for NullAnimationFactoryAnonymous1 {
+    fn set(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::khronos::opengles::GL::GL>>>) { crate::org::allbinary::animation::Animation::Animation::set(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self), p1) }
+}
+
 

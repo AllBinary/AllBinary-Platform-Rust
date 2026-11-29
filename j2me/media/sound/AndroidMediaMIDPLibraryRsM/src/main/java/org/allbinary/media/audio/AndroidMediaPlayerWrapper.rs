@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.audio
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -71,7 +71,7 @@ impl AndroidMediaPlayerWrapper {
 
     pub fn createPlayerWrapper() -> Option<Rc<RefCell<AndroidMediaPlayerWrapper>>> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            return Some(AndroidMediaPlayerWrapper::new({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()));
+            return Some(AndroidMediaPlayerWrapper::new(({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()));
         })) {
             Ok(java_return) => java_return,
             Err(e) => {
@@ -93,7 +93,7 @@ impl AndroidMediaPlayerWrapper {
         this.logUtil = LogUtil::getInstance();
         this.mediaPlayer = crate::org::allbinary::android::NullAndroidCanvas::NullAndroidCanvas_NULL_MEDIA_PLAYER.with(Clone::clone).clone();
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            if resource == { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field } {
+            if resource == ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }) {
             } else {
                 let mut resourceUtil: Option<Rc<RefCell<ResourceUtil>>> = ResourceUtil::getInstance();
                 let mut mediaPlayer: Option<Rc<RefCell<MediaPlayer>>> = MediaPlayer::create(jcall!(resourceUtil).getContext(), ((jcall!(resourceUtil).getResourceId(resource.clone())).unwrap() as i32));
@@ -108,7 +108,7 @@ impl AndroidMediaPlayerWrapper {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(this.logUtil).put(format!("{}{}", { let java_field = jcall!(this.commonStrings).EXCEPTION_LABEL.clone(); java_field }, resource), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(this.logUtil).put(format!("{}{}", ({ let java_field = jcall!(this.commonStrings).EXCEPTION_LABEL.clone(); java_field }), resource), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             panic!("{:?}", e);
             }
         }
@@ -160,7 +160,7 @@ impl AndroidMediaPlayerWrapper {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).CLOSE.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).CLOSE.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -181,7 +181,7 @@ impl AndroidMediaPlayerWrapper {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).START_METHOD_NAME.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).START_METHOD_NAME.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -199,18 +199,18 @@ impl AndroidMediaPlayerWrapper {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("stop"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("stop"), crate::java_into_object(e.clone()));
             }
         }
     }
     
 
     pub fn update(&mut self, mut event: String) {
-        jcall!(self.logUtil).putF(format!("{}{}", String::from("LineEvent: "), event), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }.clone());
+        jcall!(self.logUtil).putF(format!("{}{}", String::from("LineEvent: "), event), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone());
         let mut size: i32 = jcall!(self.listenersList).size();
         for index in (0..size) {
             let mut listener: Option<Rc<RefCell<dyn PlayerListener>>> = { let java_object = (jcall!(self.listenersList).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn PlayerListener>>>>().expect("ClassCastException").clone()) };
-            jcall!(listener).playerUpdate(None /* Java this: a &mut self method has no Rc of itself */, event.clone(), crate::java_into_object({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone()));
+            jcall!(listener).playerUpdate(None /* Java this: a &mut self method has no Rc of itself */, event.clone(), crate::java_into_object(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone()));
         }
     }
     

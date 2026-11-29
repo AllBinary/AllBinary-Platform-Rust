@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.sql
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -121,7 +121,7 @@ impl SqlStrings {
         this.PRIMARY_KEY = String::from("PRIMARY KEY(");
         this.END = String::from(") )");
         this.EQUAL_QUOTE = String::from(" = \"");
-        this.CLOSE_QUOTE = { let java_field = jcall!(CommonSeps::getInstance()).QUOTE.clone(); java_field }.clone();
+        this.CLOSE_QUOTE = ({ let java_field = jcall!(CommonSeps::getInstance()).QUOTE.clone(); java_field }).clone();
         this.EQUAL_QUOTE_NO_SPACE = String::from("=\"");
         this.ESCAPE = String::from("\\");
         this.DOUBLE_ESCAPE = String::from("\\\\");

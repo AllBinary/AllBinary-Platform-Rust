@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module.osgi
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -82,7 +82,7 @@ impl InputAutomationModuleBundleActivator {
 
     // throws Exception
     pub fn getInputAutomationConfigurationModuleChangeListener(&mut self, mut context: Option<Rc<RefCell<dyn BundleContext>>>) -> Option<Rc<RefCell<dyn InputAutomationConfigurationModuleChangeListener>>> {
-        let mut serviceReference: Option<Rc<RefCell<dyn ServiceReference>>> = jcall!(context).getServiceReference(jcall!(std::any::type_name::<InputAutomationConfigurationModuleChangeListener>()).getName());
+        let mut serviceReference: Option<Rc<RefCell<dyn ServiceReference>>> = jcall!(context).getServiceReference(jcall!(std::any::type_name::<dyn InputAutomationConfigurationModuleChangeListener>()).getName());
         if serviceReference.is_some() {
             let mut inputAutomationConfigurationModuleChangeListener: Option<Rc<RefCell<dyn InputAutomationConfigurationModuleChangeListener>>> = { let java_object = (jcall!(context).getService(serviceReference.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn InputAutomationConfigurationModuleChangeListener>>>>().expect("ClassCastException").clone()) };
             if inputAutomationConfigurationModuleChangeListener.is_none() {
@@ -90,7 +90,7 @@ impl InputAutomationModuleBundleActivator {
             }
             return inputAutomationConfigurationModuleChangeListener.clone();
         } else {
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("No ServiceReference: "), jcall!(std::any::type_name::<InputAutomationConfigurationModuleChangeListener>()).getName()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("addModules"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("No ServiceReference: "), jcall!(std::any::type_name::<dyn InputAutomationConfigurationModuleChangeListener>()).getName()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("addModules"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             return None;
         }
     }
@@ -98,7 +98,7 @@ impl InputAutomationModuleBundleActivator {
 
     pub fn addModules(&mut self, mut context: Option<Rc<RefCell<dyn BundleContext>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("addModules"));
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("addModules"));
             let mut inputAutomationConfigurationModuleChangeListener: Option<Rc<RefCell<dyn InputAutomationConfigurationModuleChangeListener>>> = self.getInputAutomationConfigurationModuleChangeListener(context.clone());
             if inputAutomationConfigurationModuleChangeListener.is_some() {
                 for index in (0..(self.getInputAutomationModuleInterface().len() as i32)) {
@@ -111,7 +111,7 @@ impl InputAutomationModuleBundleActivator {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("addModules"));
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("addModules"));
             }
         }
     }
@@ -119,13 +119,13 @@ impl InputAutomationModuleBundleActivator {
 
     // throws Exception
     pub fn registerAsService(&mut self, mut bundleContext: Option<Rc<RefCell<dyn BundleContext>>>) {
-        OSGIActivatorUtil::registerAsService(bundleContext.clone(), crate::java_into_object(self.getServiceFactory()), { let java_argument = jcall!(std::any::type_name::<InputAutomationModuleServiceInterface>()).getName(); java_argument });
+        OSGIActivatorUtil::registerAsService(bundleContext.clone(), crate::java_into_object(self.getServiceFactory()), { let java_argument = jcall!(std::any::type_name::<dyn InputAutomationModuleServiceInterface>()).getName(); java_argument });
     }
     
 
     pub fn removeModules(&mut self, mut context: Option<Rc<RefCell<dyn BundleContext>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("removeModules"));
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("removeModules"));
             let mut inputAutomationConfigurationModuleChangeListener: Option<Rc<RefCell<dyn InputAutomationConfigurationModuleChangeListener>>> = self.getInputAutomationConfigurationModuleChangeListener(context.clone());
             if inputAutomationConfigurationModuleChangeListener.is_some() {
                 for index in (0..(self.getInputAutomationModuleInterface().len() as i32)) {
@@ -138,7 +138,7 @@ impl InputAutomationModuleBundleActivator {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("removeModules"));
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("removeModules"));
             }
         }
     }
@@ -146,7 +146,7 @@ impl InputAutomationModuleBundleActivator {
 
     // throws Exception
     pub fn start(&mut self, mut context: Option<Rc<RefCell<dyn BundleContext>>>) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone());
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone());
         self.addModules(context.clone());
         self.registerAsService(context.clone());
     }
@@ -154,7 +154,7 @@ impl InputAutomationModuleBundleActivator {
 
     // throws Exception
     pub fn stop(&mut self, mut context: Option<Rc<RefCell<dyn BundleContext>>>) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("stop"));
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("stop"));
         self.removeModules(context.clone());
     }
     

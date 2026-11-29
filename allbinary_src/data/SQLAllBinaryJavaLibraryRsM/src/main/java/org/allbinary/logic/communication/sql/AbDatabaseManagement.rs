@@ -4,7 +4,7 @@
 // and open the template in the editor.  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.sql
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -55,7 +55,7 @@ impl AbDatabaseManagement {
 
     pub fn new_struct1(mut databaseConnectionInfoInterface: Option<Rc<RefCell<dyn DatabaseConnectionInfoInterface>>>) -> Self {
         let mut this = Self {
-            base: AbSqlBean::new_struct((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::business::init::db::DbConnectionInfo::DbConnectionInfoDyn>>> { panic!("ClassCastException: a Rust dyn DatabaseConnectionInfoInterface cannot be cast to DbConnectionInfo") })()),
+            base: AbSqlBean::new_struct((|| -> _ { panic!("ClassCastException: a Rust dyn DatabaseConnectionInfoInterface cannot be cast to DbConnectionInfo") })()),
             logUtil: None,
             commonStrings: None,
             sqlCommandLog: None,
@@ -169,7 +169,7 @@ impl AbDatabaseManagement {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             jcall!(self.logUtil).put(self.FAILED.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.GET_HOST_NAME.clone(), crate::java_into_object(e.clone()));
-            return None;
+            return String::new();
             None
             }
         };if let Some(java_return) = java_try_result { return java_return; }unreachable!("try statement")
@@ -190,7 +190,7 @@ impl AbDatabaseManagement {
         jcall!(stringBuffer).append(self.WITH_GRANT_OPTION.clone());
         let mut sqlStatement: String = jcall!(stringBuffer).toString();
         jcall!(self.sqlCommandLog).append(sqlStatement.clone());
-        jcall!(self.sqlCommandLog).append({ let java_field = jcall!(self.commonSeps).NEW_LINE.clone(); java_field }.clone());
+        jcall!(self.sqlCommandLog).append(({ let java_field = jcall!(self.commonSeps).NEW_LINE.clone(); java_field }).clone());
         { let java_arguments = (sqlStatement.clone(),); self.base.executeSQLStatement(java_arguments.0) };
         return true;
     }
@@ -220,9 +220,9 @@ impl AbDatabaseManagement {
 
     pub fn addDb(&mut self, mut db: String) -> Option<bool> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut sqlStatement: String = format!("{}{}", { let java_field = jcall!(self.sqlStrings).CREATE_DATABASE.clone(); java_field }, db);
+            let mut sqlStatement: String = format!("{}{}", ({ let java_field = jcall!(self.sqlStrings).CREATE_DATABASE.clone(); java_field }), db);
             jcall!(self.sqlCommandLog).append(sqlStatement.clone());
-            jcall!(self.sqlCommandLog).append({ let java_field = jcall!(self.commonSeps).NEW_LINE.clone(); java_field }.clone());
+            jcall!(self.sqlCommandLog).append(({ let java_field = jcall!(self.commonSeps).NEW_LINE.clone(); java_field }).clone());
             { let java_arguments = (sqlStatement.clone(),); self.base.executeSQLStatement(java_arguments.0) };
             return Some(true);
         })) {

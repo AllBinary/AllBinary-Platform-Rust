@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.device
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -124,17 +124,17 @@ impl NullGL10 {
     }
     
 
-    pub fn glColorPointer(&mut self, mut size: i32, mut r#type: i32, mut stride: i32, mut pointer: Option<Rc<RefCell<Buffer>>>) {
+    pub fn glColorPointer(&mut self, mut size: i32, mut r#type: i32, mut stride: i32, mut pointer: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>) {
         return;
     }
     
 
-    pub fn glCompressedTexImage2D(&mut self, mut target: i32, mut level: i32, mut internalformat: i32, mut width: i32, mut height: i32, mut border: i32, mut imageSize: i32, mut data: Option<Rc<RefCell<Buffer>>>) {
+    pub fn glCompressedTexImage2D(&mut self, mut target: i32, mut level: i32, mut internalformat: i32, mut width: i32, mut height: i32, mut border: i32, mut imageSize: i32, mut data: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>) {
         return;
     }
     
 
-    pub fn glCompressedTexSubImage2D(&mut self, mut target: i32, mut level: i32, mut xoffset: i32, mut yoffset: i32, mut width: i32, mut height: i32, mut format: i32, mut imageSize: i32, mut data: Option<Rc<RefCell<Buffer>>>) {
+    pub fn glCompressedTexSubImage2D(&mut self, mut target: i32, mut level: i32, mut xoffset: i32, mut yoffset: i32, mut width: i32, mut height: i32, mut format: i32, mut imageSize: i32, mut data: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>) {
         return;
     }
     
@@ -199,7 +199,7 @@ impl NullGL10 {
     }
     
 
-    pub fn glDrawElements(&mut self, mut mode: i32, mut count: i32, mut r#type: i32, mut indices: Option<Rc<RefCell<Buffer>>>) {
+    pub fn glDrawElements(&mut self, mut mode: i32, mut count: i32, mut r#type: i32, mut indices: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>) {
         return;
     }
     
@@ -295,7 +295,7 @@ impl NullGL10 {
     
 
     pub fn glGetString(&mut self, mut name: i32) -> String {
-        return { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
     }
     
 
@@ -473,7 +473,7 @@ impl NullGL10 {
     }
     
 
-    pub fn glNormalPointer(&mut self, mut r#type: i32, mut stride: i32, mut pointer: Option<Rc<RefCell<Buffer>>>) {
+    pub fn glNormalPointer(&mut self, mut r#type: i32, mut stride: i32, mut pointer: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>) {
         return;
     }
     
@@ -520,7 +520,7 @@ impl NullGL10 {
     }
     
 
-    pub fn glReadPixels(&mut self, mut x: i32, mut y: i32, mut width: i32, mut height: i32, mut format: i32, mut r#type: i32, mut pixels: Option<Rc<RefCell<Buffer>>>) {
+    pub fn glReadPixels(&mut self, mut x: i32, mut y: i32, mut width: i32, mut height: i32, mut format: i32, mut r#type: i32, mut pixels: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>) {
         return;
     }
     
@@ -579,7 +579,7 @@ impl NullGL10 {
     }
     
 
-    pub fn glTexCoordPointer(&mut self, mut size: i32, mut r#type: i32, mut stride: i32, mut pointer: Option<Rc<RefCell<Buffer>>>) {
+    pub fn glTexCoordPointer(&mut self, mut size: i32, mut r#type: i32, mut stride: i32, mut pointer: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>) {
         return;
     }
     
@@ -613,7 +613,7 @@ impl NullGL10 {
     }
     
 
-    pub fn glTexImage2D(&mut self, mut target: i32, mut level: i32, mut internalformat: i32, mut width: i32, mut height: i32, mut border: i32, mut format: i32, mut r#type: i32, mut pixels: Option<Rc<RefCell<Buffer>>>) {
+    pub fn glTexImage2D(&mut self, mut target: i32, mut level: i32, mut internalformat: i32, mut width: i32, mut height: i32, mut border: i32, mut format: i32, mut r#type: i32, mut pixels: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>) {
         return;
     }
     
@@ -627,7 +627,7 @@ impl NullGL10 {
     }
     
 
-    pub fn glTexSubImage2D(&mut self, mut target: i32, mut level: i32, mut xoffset: i32, mut yoffset: i32, mut width: i32, mut height: i32, mut format: i32, mut r#type: i32, mut pixels: Option<Rc<RefCell<Buffer>>>) {
+    pub fn glTexSubImage2D(&mut self, mut target: i32, mut level: i32, mut xoffset: i32, mut yoffset: i32, mut width: i32, mut height: i32, mut format: i32, mut r#type: i32, mut pixels: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>) {
         return;
     }
     
@@ -641,7 +641,7 @@ impl NullGL10 {
     }
     
 
-    pub fn glVertexPointer(&mut self, mut size: i32, mut r#type: i32, mut stride: i32, mut pointer: Option<Rc<RefCell<Buffer>>>) {
+    pub fn glVertexPointer(&mut self, mut size: i32, mut r#type: i32, mut stride: i32, mut pointer: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>) {
         return;
     }
     

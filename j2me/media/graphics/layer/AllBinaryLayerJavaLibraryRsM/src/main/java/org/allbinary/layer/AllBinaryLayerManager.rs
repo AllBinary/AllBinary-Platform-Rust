@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -59,8 +59,8 @@ impl AllBinaryLayerManager {
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
         let this = Some(Rc::new(RefCell::new(Self::new_struct())));
-        jcall!(this).createLayerManagerEvent = LayerManagerEvent::new(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>), { let java_field = jcall!(jcall!(this).layerManagerEventHandler).CREATE.clone(); java_field }.clone());
-        jcall!(this).deleteLayerManagerEvent = LayerManagerEvent::new(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>), { let java_field = jcall!(jcall!(this).layerManagerEventHandler).DELETE.clone(); java_field }.clone());
+        jcall!(this).createLayerManagerEvent = LayerManagerEvent::new(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>), ({ let java_field = jcall!(jcall!(this).layerManagerEventHandler).CREATE.clone(); java_field }).clone());
+        jcall!(this).deleteLayerManagerEvent = LayerManagerEvent::new(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>), ({ let java_field = jcall!(jcall!(this).layerManagerEventHandler).DELETE.clone(); java_field }).clone());
         this
     }
     

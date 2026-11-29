@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.collision
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -50,7 +50,7 @@ impl RectangleCollisionUtil {
     
 
     pub fn isCollision(mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>) -> bool {
-        if jcall!(point).getX() > ((({ let java_field = jcall!(rectangle).x.clone(); java_field }) as i32) + jcall!(rectangle).getWidth()) || jcall!(point).getY() > ((({ let java_field = jcall!(rectangle).y.clone(); java_field }) as i32) + jcall!(rectangle).getHeight()) || jcall!(point).getX() < { let java_field = jcall!(rectangle).x.clone(); java_field } || jcall!(point).getY() < { let java_field = jcall!(rectangle).y.clone(); java_field } {
+        if jcall!(point).getX() > (((({ let java_field = jcall!(rectangle).x.clone(); java_field })) as i32) + jcall!(rectangle).getWidth()) || jcall!(point).getY() > (((({ let java_field = jcall!(rectangle).y.clone(); java_field })) as i32) + jcall!(rectangle).getHeight()) || jcall!(point).getX() < ({ let java_field = jcall!(rectangle).x.clone(); java_field }) || jcall!(point).getY() < ({ let java_field = jcall!(rectangle).y.clone(); java_field }) {
             return false;
         } else {
             return true;
@@ -60,7 +60,7 @@ impl RectangleCollisionUtil {
 
     // Java overloaded method: Rust needs a different name
     pub fn isCollision_Rectangle_Rectangle(mut rectangle1: Option<Rc<RefCell<Rectangle>>>, mut rectangle2: Option<Rc<RefCell<Rectangle>>>) -> bool {
-        return RectangleCollisionUtil::isCollision8({ let java_field = jcall!(rectangle1).x.clone(); java_field }.clone(), { let java_field = jcall!(rectangle1).y.clone(); java_field }.clone(), { let java_field = jcall!(rectangle1).x.clone(); java_field } + { let java_field = jcall!(rectangle1).width.clone(); java_field }, { let java_field = jcall!(rectangle1).y.clone(); java_field } + { let java_field = jcall!(rectangle1).height.clone(); java_field }, { let java_field = jcall!(rectangle2).x.clone(); java_field }.clone(), { let java_field = jcall!(rectangle2).y.clone(); java_field }.clone(), { let java_field = jcall!(rectangle2).x.clone(); java_field } + { let java_field = jcall!(rectangle2).width.clone(); java_field }, { let java_field = jcall!(rectangle2).y.clone(); java_field } + { let java_field = jcall!(rectangle2).height.clone(); java_field });
+        return RectangleCollisionUtil::isCollision8(({ let java_field = jcall!(rectangle1).x.clone(); java_field }).clone(), ({ let java_field = jcall!(rectangle1).y.clone(); java_field }).clone(), ({ let java_field = jcall!(rectangle1).x.clone(); java_field }) + ({ let java_field = jcall!(rectangle1).width.clone(); java_field }), ({ let java_field = jcall!(rectangle1).y.clone(); java_field }) + ({ let java_field = jcall!(rectangle1).height.clone(); java_field }), ({ let java_field = jcall!(rectangle2).x.clone(); java_field }).clone(), ({ let java_field = jcall!(rectangle2).y.clone(); java_field }).clone(), ({ let java_field = jcall!(rectangle2).x.clone(); java_field }) + ({ let java_field = jcall!(rectangle2).width.clone(); java_field }), ({ let java_field = jcall!(rectangle2).y.clone(); java_field }) + ({ let java_field = jcall!(rectangle2).height.clone(); java_field }));
     }
     
 

@@ -1,14 +1,14 @@
 // Generated Code Do Not Modify
 // package javax.microedition.khronos.opengles
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
+use crate::java::nio::Buffer::Buffer;
+use crate::java::nio::FloatBuffer::FloatBuffer;
+use crate::java::nio::IntBuffer::IntBuffer;
 use super::GL::GL;
-use super::Buffer::Buffer;
-use super::IntBuffer::IntBuffer;
-use super::FloatBuffer::FloatBuffer;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -53,13 +53,13 @@ pub trait GL10: GL {
     fn glColorMask(&mut self, red: bool, green: bool, blue: bool, alpha: bool);
     
 
-    fn glColorPointer(&mut self, size: i32, r#type: i32, stride: i32, pointer: Option<Rc<RefCell<Buffer>>>);
+    fn glColorPointer(&mut self, size: i32, r#type: i32, stride: i32, pointer: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>);
     
 
-    fn glCompressedTexImage2D(&mut self, target: i32, level: i32, internalformat: i32, width: i32, height: i32, border: i32, imageSize: i32, data: Option<Rc<RefCell<Buffer>>>);
+    fn glCompressedTexImage2D(&mut self, target: i32, level: i32, internalformat: i32, width: i32, height: i32, border: i32, imageSize: i32, data: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>);
     
 
-    fn glCompressedTexSubImage2D(&mut self, target: i32, level: i32, xoffset: i32, yoffset: i32, width: i32, height: i32, format: i32, imageSize: i32, data: Option<Rc<RefCell<Buffer>>>);
+    fn glCompressedTexSubImage2D(&mut self, target: i32, level: i32, xoffset: i32, yoffset: i32, width: i32, height: i32, format: i32, imageSize: i32, data: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>);
     
 
     fn glCopyTexImage2D(&mut self, target: i32, level: i32, internalformat: i32, x: i32, y: i32, width: i32, height: i32, border: i32);
@@ -96,7 +96,7 @@ pub trait GL10: GL {
     fn glDrawArrays(&mut self, mode: i32, first: i32, count: i32);
     
 
-    fn glDrawElements(&mut self, mode: i32, count: i32, r#type: i32, indices: Option<Rc<RefCell<Buffer>>>);
+    fn glDrawElements(&mut self, mode: i32, count: i32, r#type: i32, indices: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>);
     
 
     fn glEnable(&mut self, cap: i32);
@@ -212,7 +212,7 @@ pub trait GL10: GL {
     fn glNormal3f(&mut self, nx: f32, ny: f32, nz: f32);
     
 
-    fn glNormalPointer(&mut self, r#type: i32, stride: i32, pointer: Option<Rc<RefCell<Buffer>>>);
+    fn glNormalPointer(&mut self, r#type: i32, stride: i32, pointer: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>);
     
 
     fn glOrthof(&mut self, left: f32, right: f32, bottom: f32, top: f32, zNear: f32, zFar: f32);
@@ -233,7 +233,7 @@ pub trait GL10: GL {
     fn glPushMatrix(&mut self);
     
 
-    fn glReadPixels(&mut self, x: i32, y: i32, width: i32, height: i32, format: i32, r#type: i32, pixels: Option<Rc<RefCell<Buffer>>>);
+    fn glReadPixels(&mut self, x: i32, y: i32, width: i32, height: i32, format: i32, r#type: i32, pixels: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>);
     
 
     fn glRotatef(&mut self, angle: f32, x: f32, y: f32, z: f32);
@@ -266,7 +266,7 @@ pub trait GL10: GL {
     fn glStencilOp(&mut self, fail: i32, zfail: i32, zpass: i32);
     
 
-    fn glTexCoordPointer(&mut self, size: i32, r#type: i32, stride: i32, pointer: Option<Rc<RefCell<Buffer>>>);
+    fn glTexCoordPointer(&mut self, size: i32, r#type: i32, stride: i32, pointer: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>);
     
 
     fn glTexEnvf(&mut self, target: i32, pname: i32, param: f32);
@@ -279,7 +279,7 @@ pub trait GL10: GL {
     fn glTexEnvfv(&mut self, target: i32, pname: i32, params: Option<Rc<RefCell<FloatBuffer>>>);
     
 
-    fn glTexImage2D(&mut self, target: i32, level: i32, internalformat: i32, width: i32, height: i32, border: i32, format: i32, r#type: i32, pixels: Option<Rc<RefCell<Buffer>>>);
+    fn glTexImage2D(&mut self, target: i32, level: i32, internalformat: i32, width: i32, height: i32, border: i32, format: i32, r#type: i32, pixels: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>);
     
 
     fn glTexParameterf(&mut self, target: i32, pname: i32, param: f32);
@@ -288,13 +288,13 @@ pub trait GL10: GL {
     fn glTexParameteri(&mut self, target: i32, pname: i32, param: i32);
     
 
-    fn glTexSubImage2D(&mut self, target: i32, level: i32, xoffset: i32, yoffset: i32, width: i32, height: i32, format: i32, r#type: i32, pixels: Option<Rc<RefCell<Buffer>>>);
+    fn glTexSubImage2D(&mut self, target: i32, level: i32, xoffset: i32, yoffset: i32, width: i32, height: i32, format: i32, r#type: i32, pixels: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>);
     
 
     fn glTranslatef(&mut self, x: f32, y: f32, z: f32);
     
 
-    fn glVertexPointer(&mut self, size: i32, r#type: i32, stride: i32, pointer: Option<Rc<RefCell<Buffer>>>);
+    fn glVertexPointer(&mut self, size: i32, r#type: i32, stride: i32, pointer: Option<Rc<RefCell<dyn crate::java::nio::Buffer::BufferDyn>>>);
     
 
     fn glViewport(&mut self, x: i32, y: i32, width: i32, height: i32);

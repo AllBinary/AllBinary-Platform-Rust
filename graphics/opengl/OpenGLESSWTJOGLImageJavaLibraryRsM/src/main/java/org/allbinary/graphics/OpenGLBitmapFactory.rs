@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.graphics
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -12,6 +12,7 @@ use crate::org::allbinary::image::ImageFactory::ImageFactory;
 use crate::org::allbinary::platform::graphics::PlatformBitmapBaseFactory::PlatformBitmapBaseFactory;
 use crate::org::allbinary::platform::graphics::PlatformBitmapBase::PlatformBitmapBase;
 use crate::java::lang::Exception::*;
+use super::OpenGLBitmapConfig::OpenGLBitmapConfig;
 use super::OpenGLBitmap::OpenGLBitmap;
 
 // Borrows the object of a Java reference
@@ -23,7 +24,7 @@ macro_rules! jcall {
 
 pub struct OpenGLBitmapFactory {
     pub base: PlatformBitmapBaseFactory,
-    pub ARGB_8888: Option<Rc<RefCell<Config>>>,
+    pub ARGB_8888: Option<Rc<RefCell<OpenGLBitmapConfig>>>,
 }
 
 pub static OpenGLBitmapFactory_instance: crate::JavaStatic<Option<Rc<RefCell<OpenGLBitmapFactory>>>> = crate::JavaStatic::new(|| OpenGLBitmapFactory::new());
@@ -35,7 +36,7 @@ impl OpenGLBitmapFactory {
             base: PlatformBitmapBaseFactory::new_struct(),
             ARGB_8888: None,
         };
-        this.ARGB_8888 = Config::new(None);
+        this.ARGB_8888 = OpenGLBitmapConfig::new(None);
         this
     }
 
@@ -49,7 +50,7 @@ impl OpenGLBitmapFactory {
     }
     
 
-    pub fn createBitmap3(&mut self, mut width: i32, mut height: i32, mut config: Option<Rc<RefCell<Config>>>) -> Option<Rc<RefCell<OpenGLBitmap>>> {
+    pub fn createBitmap3(&mut self, mut width: i32, mut height: i32, mut config: Option<Rc<RefCell<OpenGLBitmapConfig>>>) -> Option<Rc<RefCell<OpenGLBitmap>>> {
         return OpenGLBitmap::new(crate::java_into_object(Image::createImageWH(width.clone(), height.clone())));
     }
     
@@ -79,29 +80,4 @@ impl crate::org::allbinary::platform::graphics::PlatformBitmapBaseFactory::Platf
     fn createBitmap(&mut self, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::platform::graphics::PlatformBitmapBase::PlatformBitmapBaseDyn>>> { Self::createBitmap(self, image) }
 }
 
-
-pub struct Config {
-    pub bitmapConfig: Option<Rc<RefCell<Box<dyn std::any::Any>>>>,
-}
-
-
-impl Config {
-
-    pub fn toString(&mut self) -> String {
-        String::from(std::any::type_name::<Self>())
-    }
-        
-
-        pub fn new_struct(mut bitmapConfig: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Self {
-            let mut this = Self {
-            bitmapConfig: None,
-            };
-            this.bitmapConfig = bitmapConfig.clone();
-            this
-        }
-
-        pub fn new(mut bitmapConfig: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(bitmapConfig))))
-        }
-}
 

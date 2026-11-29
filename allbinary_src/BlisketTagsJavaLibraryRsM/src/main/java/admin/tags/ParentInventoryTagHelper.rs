@@ -12,15 +12,15 @@
 //  
 // Generated Code Do Not Modify
 // package admin.tags
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
 // use crate::javax::servlet::jsp::tagext::Tag::Tag;
 use crate::org::allbinary::logic::string::StringMaker::StringMaker;
+use crate::tags::HelperTag::HelperTag;
 use crate::java::lang::Exception::*;
-use super::HelperTag::HelperTag;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -66,7 +66,7 @@ impl ParentInventoryTagHelper {
             jcall!(stringBuffer).append(String::from("tags.HelperTag"));
             jcall!(stringBuffer).append(String::from(" as parent"));
             jcall!(stringBuffer).append(String::from("and not: "));
-            jcall!(stringBuffer).append(std::any::type_name_of_val(&parentTag).to_string());
+            jcall!(stringBuffer).append({ let java_type: &str = &std::any::type_name_of_val(&parentTag); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } });
             panic!("{:?}", format!("{}: {:?}", "Exception", (jcall!(stringBuffer).toString())));
         }
     }

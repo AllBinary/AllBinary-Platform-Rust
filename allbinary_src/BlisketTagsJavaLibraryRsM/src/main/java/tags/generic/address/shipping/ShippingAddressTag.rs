@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package tags.generic.address.shipping
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -22,6 +22,7 @@ use crate::org::allbinary::business::user::address::ShippingAddressData::Shippin
 use crate::org::allbinary::logic::communication::http::request::AbResponseHandler::AbResponseHandler;
 use crate::org::allbinary::logic::system::security::licensing::LicensingException::LicensingException;
 use crate::tags::StoreValidationTransformTag::StoreValidationTransformTag;
+use crate::org::allbinary::globals::GLOBALS2::GLOBALS2;
 use crate::java::lang::Exception::*;
 
 // Borrows the object of a Java reference
@@ -57,25 +58,25 @@ impl ShippingAddressTag {
     pub fn doStartTag(&mut self) -> i32 {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             if true {
-                if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).GLOBALS2.clone(); java_field }).VIEW.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                if ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::globals::GLOBALS2::GLOBALS2_VIEW.with(Clone::clone).clone()) as i32); java_value }) == 0 {
                     self.setName(String::from("Basic Shipping Address View"));
                     self.setObjectFile(String::from("views.generic.address.shipping.ViewShippingAddressesView"));
-                } else if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).GLOBALS2.clone(); java_field }).EDIT.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                } else if ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::globals::GLOBALS2::GLOBALS2_EDIT.with(Clone::clone).clone()) as i32); java_value }) == 0 {
                     self.setName(String::from("Basic Shipping Address View"));
                     self.setObjectFile(String::from("views.generic.address.shipping.EditShippingAddressesView"));
-                } else if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).GLOBALS2.clone(); java_field }).NEW.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                } else if ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::globals::GLOBALS2::GLOBALS2_NEW.with(Clone::clone).clone()) as i32); java_value }) == 0 {
                     self.setName(String::from("Basic Shipping Address View"));
                     self.setObjectFile(String::from("views.generic.address.shipping.NewShippingAddressesView"));
-                } else if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!(self.commonStrings).INSERT.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                } else if ({ let java_value = (self.getCommand().cmp(&({ let java_field = jcall!(self.commonStrings).INSERT.clone(); java_field }).clone()) as i32); java_value }) == 0 {
                     self.setName(String::from("Basic Shipping Address View"));
                     self.setObjectFile(String::from("views.generic.address.shipping.AddShippingAddressesView"));
-                } else if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!(self.commonStrings).DELETE.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                } else if ({ let java_value = (self.getCommand().cmp(&({ let java_field = jcall!(self.commonStrings).DELETE.clone(); java_field }).clone()) as i32); java_value }) == 0 {
                     self.setName(String::from("Basic Shipping Address View"));
                     self.setObjectFile(String::from("views.generic.address.shipping.DeleteShippingAddressesView"));
-                } else if { let java_value = (self.getCommand().cmp(&crate::org::allbinary::business::user::address::ShippingAddressData::ShippingAddressData_SELECT.with(Clone::clone).clone()) as i32); java_value } == 0 {
+                } else if ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::business::user::address::ShippingAddressData::ShippingAddressData_SELECT.with(Clone::clone).clone()) as i32); java_value }) == 0 {
                     self.setName(String::from("Basic Shipping Address View"));
                     self.setObjectFile(String::from("views.generic.address.shipping.SelectShippingAddressesView"));
-                } else if { let java_value = (self.getCommand().cmp(&crate::org::allbinary::business::user::address::ShippingAddressData::ShippingAddressData_SETTOBILLINGADDRESS.with(Clone::clone).clone()) as i32); java_value } == 0 {
+                } else if ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::business::user::address::ShippingAddressData::ShippingAddressData_SETTOBILLINGADDRESS.with(Clone::clone).clone()) as i32); java_value }) == 0 {
                     self.setName(String::from("Basic Shipping Address View"));
                     self.setObjectFile(String::from("views.generic.address.shipping.SetShippingAddressesView"));
                 } else {

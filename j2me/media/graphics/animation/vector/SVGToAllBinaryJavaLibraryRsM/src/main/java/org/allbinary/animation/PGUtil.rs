@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.animation
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -45,8 +45,8 @@ impl PGUtil {
         let mut fixedPoint: Option<Rc<RefCell<FixedPoint>>> = FixedPoint::getInstance();
         let mut steps: i32 = 10;
         for i in (1..=steps) {
-            let mut t: i32 = jcall!(fixedPoint).div(jcall!(fixedPoint).toFixed(((i) as f64)), jcall!(fixedPoint).toFixed(steps.clone()));
-            let mut mt: i32 = { let java_field = jcall!(fixedPoint).ONE.clone(); java_field } - t;
+            let mut t: i32 = jcall!(fixedPoint).div(jcall!(fixedPoint).toFixed(((i) as f64)), jcall!(fixedPoint).toFixed(((steps) as f64).clone()));
+            let mut mt: i32 = ({ let java_field = jcall!(fixedPoint).ONE.clone(); java_field }) - t;
             let mut mt3: i32 = jcall!(fixedPoint).mul(jcall!(fixedPoint).mul(mt.clone(), mt.clone()), mt.clone());
             let mut mt2t3: i32 = 3 * jcall!(fixedPoint).mul(jcall!(fixedPoint).mul(mt.clone(), mt.clone()), t.clone());
             let mut mtt23: i32 = 3 * jcall!(fixedPoint).mul(jcall!(fixedPoint).mul(mt.clone(), t.clone()), t.clone());

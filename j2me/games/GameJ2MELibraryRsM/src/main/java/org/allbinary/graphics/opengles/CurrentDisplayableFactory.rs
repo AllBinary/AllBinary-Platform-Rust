@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.opengles
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -110,8 +110,8 @@ impl CurrentDisplayableFactory {
         this.openGlReadydisplayable = NullDisplayable::getInstance().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>);
         this.runnable = NullWaitGameRunnable::getInstance();
         this.usedRunnable = NullWaitGameRunnable::getInstance();
-        jcall!(this.DEFAULT_CHILD_NAME_LIST).add(crate::java_into_object({ let java_field = jcall!(this.canvasStrings).ABOUT.clone(); java_field }.clone()));
-        jcall!(this.DEFAULT_CHILD_NAME_LIST).add(crate::java_into_object({ let java_field = jcall!(this.canvasStrings).OPTIONS.clone(); java_field }.clone()));
+        jcall!(this.DEFAULT_CHILD_NAME_LIST).add(crate::java_into_object(({ let java_field = jcall!(this.canvasStrings).ABOUT.clone(); java_field }).clone()));
+        jcall!(this.DEFAULT_CHILD_NAME_LIST).add(crate::java_into_object(({ let java_field = jcall!(this.canvasStrings).OPTIONS.clone(); java_field }).clone()));
         jcall!(this.DEFAULT_CHILD_NAME_LIST).add(crate::java_into_object(crate::org::allbinary::game::displayable::canvas::GameInputMappingCanvas::GameInputMappingCanvas_NAME.with(Clone::clone).clone()));
         jcall!(this.DEFAULT_CHILD_NAME_LIST).add(crate::java_into_object(crate::org::allbinary::game::displayable::canvas::GameInputMappingInstructionsCanvas::GameInputMappingInstructionsCanvas_NAME.with(Clone::clone).clone()));
         jcall!(this.DEFAULT_CHILD_NAME_LIST).add(crate::java_into_object(crate::org::allbinary::game::score::displayable::HighScoresCanvas::HighScoresCanvas_NAME.with(Clone::clone).clone()));
@@ -125,7 +125,7 @@ impl CurrentDisplayableFactory {
 
     pub fn setMyCanvas(&mut self, mut displayable: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>>>) {
         if (self.displayable).is_some() /* instanceof MyCanvas */ {
-            if jcall!(displayable).hasChild((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>>> { panic!("ClassCastException: a Rust dyn Displayable cannot be cast to MyCanvas") })()) {
+            if jcall!(displayable).hasChild((|| -> _ { panic!("ClassCastException: a Rust dyn Displayable cannot be cast to MyCanvas") })()) {
                 PreLogUtil::put(jcall!(StringMaker::new()).append(String::from("Child Displayable is already set for: ")).append(jcall!(self.stringUtil).toString(crate::java_into_object(displayable.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.SET_DISPLAYABLE.clone());
                 return;
             }
@@ -174,17 +174,17 @@ impl CurrentDisplayableFactory {
             let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
             let mut stringMaker: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             jcall!(stringMaker).append(jcall!(self.stringUtil).toString(crate::java_into_object(self.openGlReadydisplayable.clone())));
-            if unsafe { crate::org::allbinary::game::layer::SWTUtil::SWTUtil_isSWT.clone() } && !jcall!(features).isDefault({ let java_field = jcall!(OpenGLFeatureFactory::OpenGLFeatureFactory::getInstance()).OPENGL.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
-                PreLogUtil::put(jcall!(stringMaker).append({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }.clone()).append(unsafe { crate::org::allbinary::game::layer::SWTUtil::SWTUtil_SWT.clone() }.clone()).append({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }.clone()).append(self.RUNNABLE.clone()).append({ let java_receiver = self.stringUtil.clone(); let java_arguments = (crate::java_into_object(NullRunnable::getInstance()),); let java_result = jcall!(java_receiver).toString(java_arguments.0); java_result }).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }.clone());
+            if unsafe { crate::org::allbinary::game::layer::SWTUtil::SWTUtil_isSWT.clone() } && !jcall!(features).isDefault(({ let java_field = jcall!(OpenGLFeatureFactory::OpenGLFeatureFactory::getInstance()).OPENGL.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+                PreLogUtil::put(jcall!(stringMaker).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone()).append(unsafe { crate::org::allbinary::game::layer::SWTUtil::SWTUtil_SWT.clone() }.clone()).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone()).append(self.RUNNABLE.clone()).append({ let java_receiver = self.stringUtil.clone(); let java_arguments = (crate::java_into_object(NullRunnable::getInstance()),); let java_result = jcall!(java_receiver).toString(java_arguments.0); java_result }).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone());
                 { let java_arguments = (NullWaitGameRunnable::getInstance(),); self.setUsedRunnable(java_arguments.0) };
             } else if J2MEUtil::isHTML() {
-                PreLogUtil::put(jcall!(stringMaker).append({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }.clone()).append({ let java_field = jcall!(GraphicsStrings::getInstance()).HTML.clone(); java_field }.clone()).append({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }.clone()).append(self.RUNNABLE.clone()).append(jcall!(self.stringUtil).toString(crate::java_into_object(self.runnable.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }.clone());
+                PreLogUtil::put(jcall!(stringMaker).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone()).append(({ let java_field = jcall!(GraphicsStrings::getInstance()).HTML.clone(); java_field }).clone()).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone()).append(self.RUNNABLE.clone()).append(jcall!(self.stringUtil).toString(crate::java_into_object(self.runnable.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone());
                 { let java_arguments = (self.runnable.clone(),); self.setUsedRunnable(java_arguments.0) };
-            } else if (self.openGlReadydisplayable).is_some() /* instanceof DemoCanvas */ || (self.openGlReadydisplayable).is_some() /* instanceof AllBinaryGameCanvas */ || jcall!(features).isDefault({ let java_field = jcall!(OpenGLFeatureFactory::OpenGLFeatureFactory::getInstance()).OPENGL.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
-                PreLogUtil::put(jcall!(stringMaker).append({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }.clone()).append(jcall!({ let java_field = jcall!(OpenGLFeatureFactory::OpenGLFeatureFactory::getInstance()).OPENGL.clone(); java_field }).toString()).append({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }.clone()).append(self.RUNNABLE.clone()).append(jcall!(self.stringUtil).toString(crate::java_into_object(self.runnable.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }.clone());
+            } else if (self.openGlReadydisplayable).is_some() /* instanceof DemoCanvas */ || (self.openGlReadydisplayable).is_some() /* instanceof AllBinaryGameCanvas */ || jcall!(features).isDefault(({ let java_field = jcall!(OpenGLFeatureFactory::OpenGLFeatureFactory::getInstance()).OPENGL.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+                PreLogUtil::put(jcall!(stringMaker).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone()).append(jcall!(({ let java_field = jcall!(OpenGLFeatureFactory::OpenGLFeatureFactory::getInstance()).OPENGL.clone(); java_field })).toString()).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone()).append(self.RUNNABLE.clone()).append(jcall!(self.stringUtil).toString(crate::java_into_object(self.runnable.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone());
                 { let java_arguments = (self.runnable.clone(),); self.setUsedRunnable(java_arguments.0) };
             } else {
-                PreLogUtil::put(jcall!(stringMaker).append(self.RUNNABLE.clone()).append({ let java_receiver = self.stringUtil.clone(); let java_arguments = (crate::java_into_object(NullRunnable::getInstance()),); let java_result = jcall!(java_receiver).toString(java_arguments.0); java_result }).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }.clone());
+                PreLogUtil::put(jcall!(stringMaker).append(self.RUNNABLE.clone()).append({ let java_receiver = self.stringUtil.clone(); let java_arguments = (crate::java_into_object(NullRunnable::getInstance()),); let java_result = jcall!(java_receiver).toString(java_arguments.0); java_result }).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone());
                 { let java_arguments = (NullWaitGameRunnable::getInstance(),); self.setUsedRunnable(java_arguments.0) };
             }
         }
@@ -202,7 +202,7 @@ impl CurrentDisplayableFactory {
     
 
     pub fn setUsedRunnable(&mut self, mut usedRunnable: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::GameRunnable::GameRunnableDyn>>>) {
-        PreLogUtil::put(jcall!(StringMaker::new()).append(self.RUNNABLE.clone()).append(jcall!(self.stringUtil).toString(crate::java_into_object(self.runnable.clone()))).append({ let java_field = jcall!(CommonSeps::getInstance()).COLON_SEP.clone(); java_field }.clone()).append(jcall!(self.stringUtil).toString(crate::java_into_object(usedRunnable.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.SET_USED_RUNNABLE.clone());
+        PreLogUtil::put(jcall!(StringMaker::new()).append(self.RUNNABLE.clone()).append(jcall!(self.stringUtil).toString(crate::java_into_object(self.runnable.clone()))).append(({ let java_field = jcall!(CommonSeps::getInstance()).COLON_SEP.clone(); java_field }).clone()).append(jcall!(self.stringUtil).toString(crate::java_into_object(usedRunnable.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.SET_USED_RUNNABLE.clone());
         self.usedRunnable = usedRunnable.clone();
     }
 }

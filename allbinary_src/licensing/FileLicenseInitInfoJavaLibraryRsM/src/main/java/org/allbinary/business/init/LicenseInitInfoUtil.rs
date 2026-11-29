@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.init
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -72,7 +72,7 @@ impl LicenseInitInfoUtil {
         this.INITFILENAME = String::from("licenseinitdata.dat");
         this.ABOUT = String::from("about");
         this.PRIVACY_POLICY = String::from("privacy_policy");
-        this.filePath = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
+        this.filePath = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
         this
     }
 
@@ -95,8 +95,8 @@ impl LicenseInitInfoUtil {
     // throws Exception
     // synchronized
     pub fn write(&mut self, mut initData: Option<Rc<RefCell<LicenseInitInfo>>>) {
-        if self.filePath == { let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field } {
-            self.filePath = { let java_value = (format!("{}{}", URLGLOBALS::getMainPath(), { let java_field = jcall!(PATH_GLOBALS::getInstance()).INIT_PATH.clone(); java_field })).clone(); java_value };
+        if self.filePath == ({ let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }) {
+            self.filePath = { let java_value = (format!("{}{}", URLGLOBALS::getMainPath(), ({ let java_field = jcall!(PATH_GLOBALS::getInstance()).INIT_PATH.clone(); java_field }))).clone(); java_value };
         }
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut tsUtil: Option<Rc<RefCell<TsUtil>>> = TsUtil::getInstance();
@@ -134,8 +134,8 @@ impl LicenseInitInfoUtil {
     // synchronized
     pub fn readAgain(&mut self, mut initializeCounter: i32) -> Option<Rc<RefCell<LicenseInitInfo>>> {
         let mut METHOD_NAME: String = String::from("readAgain");
-        if self.filePath == { let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field } {
-            self.filePath = { let java_value = (format!("{}{}", URLGLOBALS::getMainPath(), { let java_field = jcall!(PATH_GLOBALS::getInstance()).INIT_PATH.clone(); java_field })).clone(); java_value };
+        if self.filePath == ({ let java_field = jcall!(self.stringUtil).EMPTY_STRING.clone(); java_field }) {
+            self.filePath = { let java_value = (format!("{}{}", URLGLOBALS::getMainPath(), ({ let java_field = jcall!(PATH_GLOBALS::getInstance()).INIT_PATH.clone(); java_field }))).clone(); java_value };
         }
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             jcall!(self.logUtil).putF(format!("{}{}", String::from("LicenseInitInfo File: "), self.INITFILENAME), crate::java_into_object(String::from(std::any::type_name::<Self>())), METHOD_NAME.clone());
@@ -148,7 +148,7 @@ impl LicenseInitInfoUtil {
                 let mut licenseIdDecoded: String = String::from_utf8(decodedByteArray.clone().iter().map(|value| *value as u8).collect()).unwrap();
                 jcall!(initInfo).setLicenseId(jcall!(WeakCrypt::new(1)).decrypt(licenseIdDecoded.clone()));
                 let mut numberOfLicenseServers: i32 = jcall!(iData).readInt();
-                let mut NEXT_FILE: String = jcall!(StringMaker::new()).append({ let java_field = jcall!(CommonLabels::getInstance()).NEXT.clone(); java_field }.clone()).append(String::from(" License Server From File: ")).toString();
+                let mut NEXT_FILE: String = jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonLabels::getInstance()).NEXT.clone(); java_field }).clone()).append(String::from(" License Server From File: ")).toString();
                 let mut licenseServerDecoded: String = String::new();
                 for index in (0..numberOfLicenseServers) {
                     decodedByteArray = { let java_value = (DatabaseEncoder::decode(jcall!(iData).readUTF())).clone(); java_value };

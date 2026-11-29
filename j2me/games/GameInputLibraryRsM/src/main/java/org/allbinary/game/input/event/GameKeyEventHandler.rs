@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.input.event
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -82,7 +82,7 @@ impl GameKeyEventHandler {
     
 
     pub fn addListenerForPlayer(&mut self, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>, mut playerInputId: i32) {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(eventListenerInterface).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).ADD_LISTENER.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(eventListenerInterface).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).ADD_LISTENER.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         jcall!(self.pressGameKeyEventHandler).addListenerSingleThreaded(eventListenerInterface.clone());
         jcall!(jcall!(self.upGameKeyEventHandler).getInstanceForPlayer(playerInputId.clone())).addListenerSingleThreaded(eventListenerInterface.clone());
         jcall!(jcall!(self.downGameKeyEventHandler).getInstanceForPlayer(playerInputId.clone())).addListenerSingleThreaded(eventListenerInterface.clone());
@@ -90,7 +90,7 @@ impl GameKeyEventHandler {
     
 
     pub fn addListener(&mut self, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(eventListenerInterface).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).ADD_LISTENER.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(eventListenerInterface).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).ADD_LISTENER.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         jcall!(self.pressGameKeyEventHandler).addListenerSingleThreaded(eventListenerInterface.clone());
         jcall!(self.upGameKeyEventHandler).addListenerSingleThreaded(eventListenerInterface.clone());
         jcall!(self.downGameKeyEventHandler).addListenerSingleThreaded(eventListenerInterface.clone());
@@ -98,7 +98,7 @@ impl GameKeyEventHandler {
     
 
     pub fn removeListener(&mut self, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(eventListenerInterface).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).REMOVE_LISTENER.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(eventListenerInterface).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).REMOVE_LISTENER.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         jcall!(self.pressGameKeyEventHandler).removeListenerSingleThreaded(eventListenerInterface.clone());
         jcall!(self.upGameKeyEventHandler).removeListenerSingleThreaded(eventListenerInterface.clone());
         jcall!(self.downGameKeyEventHandler).removeListenerSingleThreaded(eventListenerInterface.clone());

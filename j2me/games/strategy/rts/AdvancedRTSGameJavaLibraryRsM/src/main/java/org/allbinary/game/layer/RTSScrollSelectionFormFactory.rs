@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -62,10 +62,10 @@ impl RTSScrollSelectionFormFactory {
         let mut basicColorFactory: Option<Rc<RefCell<BasicColorFactory>>> = BasicColorFactory::getInstance();
         let mut touchButtonLocationHelper: Option<Rc<RefCell<TouchButtonLocationHelper>>> = TouchButtonLocationHelper::new();
         let mut displayInfo: Option<Rc<RefCell<DisplayInfoSingleton>>> = DisplayInfoSingleton::getInstance();
-        let mut menuX: i32 = { let java_field = jcall!(CommonButtons::getInstance()).STANDARD_BUTTON_SIZE.clone(); java_field } + jcall!(touchButtonLocationHelper).getColumnsRemainderHalf();
+        let mut menuX: i32 = ({ let java_field = jcall!(CommonButtons::getInstance()).STANDARD_BUTTON_SIZE.clone(); java_field }) + jcall!(touchButtonLocationHelper).getColumnsRemainderHalf();
         let mut width: i32 = jcall!(displayInfo).getLastWidth() - (menuX * 2);
-        let mut menuRectangle: Option<Rc<RefCell<Rectangle>>> = Rectangle::new(jcall!(PointFactory::getInstance()).createXY(menuX.clone(), 16), width.clone(), { let java_field = jcall!(CommonButtons::getInstance()).STANDARD_BUTTON_SIZE.clone(); java_field }.clone());
-        return MultipleScrollSelectionHorizontalForm::createForm(formLabel.clone(), items.clone(), menuRectangle.clone(), { let java_field = jcall!(FormTypeFactory::getInstance()).HORIZONTAL_FORM.clone(); java_field }.clone(), 0, { let java_field = jcall!(basicColorFactory).BLACK.clone(); java_field }.clone(), { let java_field = jcall!(basicColorFactory).WHITE.clone(); java_field }.clone());
+        let mut menuRectangle: Option<Rc<RefCell<Rectangle>>> = Rectangle::new(jcall!(PointFactory::getInstance()).createXY(menuX.clone(), 16), width.clone(), ({ let java_field = jcall!(CommonButtons::getInstance()).STANDARD_BUTTON_SIZE.clone(); java_field }).clone());
+        return MultipleScrollSelectionHorizontalForm::createForm(formLabel.clone(), items.clone(), menuRectangle.clone(), ({ let java_field = jcall!(FormTypeFactory::getInstance()).HORIZONTAL_FORM.clone(); java_field }).clone(), 0, ({ let java_field = jcall!(basicColorFactory).BLACK.clone(); java_field }).clone(), ({ let java_field = jcall!(basicColorFactory).WHITE.clone(); java_field }).clone());
     }
 }
 

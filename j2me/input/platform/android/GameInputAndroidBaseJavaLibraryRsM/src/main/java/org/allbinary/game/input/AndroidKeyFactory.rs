@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.input
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -305,18 +305,18 @@ impl AndroidKeyFactory {
         this.BACK = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_BACK.clone() }.clone(), String::from("BACK"));
         this.CALL = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_CALL.clone() }.clone(), String::from("CALL"));
         this.ENDCALL = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_ENDCALL.clone() }.clone(), String::from("ENDCALL"));
-        this.ZERO = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_0.clone() }.clone(), { let java_field = jcall!(CommonPhoneStrings::getInstance()).ZERO.clone(); java_field }.clone());
-        this.ONE = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_1.clone() }.clone(), { let java_field = jcall!(CommonPhoneStrings::getInstance()).ONE.clone(); java_field }.clone());
-        this.TWO = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_2.clone() }.clone(), { let java_field = jcall!(CommonPhoneStrings::getInstance()).TWO.clone(); java_field }.clone());
-        this.THREE = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_3.clone() }.clone(), { let java_field = jcall!(CommonPhoneStrings::getInstance()).THREE.clone(); java_field }.clone());
-        this.FOUR = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_4.clone() }.clone(), { let java_field = jcall!(CommonPhoneStrings::getInstance()).FOUR.clone(); java_field }.clone());
-        this.FIVE = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_5.clone() }.clone(), { let java_field = jcall!(CommonPhoneStrings::getInstance()).FIVE.clone(); java_field }.clone());
-        this.SIX = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_6.clone() }.clone(), { let java_field = jcall!(CommonPhoneStrings::getInstance()).SIX.clone(); java_field }.clone());
-        this.SEVEN = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_7.clone() }.clone(), { let java_field = jcall!(CommonPhoneStrings::getInstance()).SEVEN.clone(); java_field }.clone());
-        this.EIGHT = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_8.clone() }.clone(), { let java_field = jcall!(CommonPhoneStrings::getInstance()).EIGHT.clone(); java_field }.clone());
-        this.NINE = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_9.clone() }.clone(), { let java_field = jcall!(CommonPhoneStrings::getInstance()).NINE.clone(); java_field }.clone());
-        this.STAR = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_STAR.clone() }.clone(), { let java_field = jcall!(CommonPhoneStrings::getInstance()).STAR.clone(); java_field }.clone());
-        this.POUND = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_POUND.clone() }.clone(), { let java_field = jcall!(CommonPhoneStrings::getInstance()).POUND.clone(); java_field }.clone());
+        this.ZERO = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_0.clone() }.clone(), ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).ZERO.clone(); java_field }).clone());
+        this.ONE = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_1.clone() }.clone(), ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).ONE.clone(); java_field }).clone());
+        this.TWO = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_2.clone() }.clone(), ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).TWO.clone(); java_field }).clone());
+        this.THREE = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_3.clone() }.clone(), ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).THREE.clone(); java_field }).clone());
+        this.FOUR = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_4.clone() }.clone(), ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).FOUR.clone(); java_field }).clone());
+        this.FIVE = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_5.clone() }.clone(), ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).FIVE.clone(); java_field }).clone());
+        this.SIX = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_6.clone() }.clone(), ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).SIX.clone(); java_field }).clone());
+        this.SEVEN = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_7.clone() }.clone(), ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).SEVEN.clone(); java_field }).clone());
+        this.EIGHT = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_8.clone() }.clone(), ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).EIGHT.clone(); java_field }).clone());
+        this.NINE = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_9.clone() }.clone(), ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).NINE.clone(); java_field }).clone());
+        this.STAR = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_STAR.clone() }.clone(), ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).STAR.clone(); java_field }).clone());
+        this.POUND = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_POUND.clone() }.clone(), ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).POUND.clone(); java_field }).clone());
         this.DPAD_UP = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_DPAD_UP.clone() }.clone(), String::from("UP"));
         this.DPAD_DOWN = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_DPAD_DOWN.clone() }.clone(), String::from("DOWN"));
         this.DPAD_LEFT = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_DPAD_LEFT.clone() }.clone(), String::from("LEFT"));
@@ -354,7 +354,7 @@ impl AndroidKeyFactory {
         this.Y = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_Y.clone() }.clone(), String::from("Y"));
         this.Z = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_Z.clone() }.clone(), String::from("Z"));
         this.COMMA = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_COMMA.clone() }.clone(), String::from("COMMA"));
-        this.PERIOD = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_PERIOD.clone() }.clone(), { let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }.clone());
+        this.PERIOD = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_PERIOD.clone() }.clone(), ({ let java_field = jcall!(AbPathData::getInstance()).EXTENSION_SEP.clone(); java_field }).clone());
         this.ALT_LEFT = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_ALT_LEFT.clone() }.clone(), String::from("ALT_LEFT"));
         this.ALT_RIGHT = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_ALT_RIGHT.clone() }.clone(), String::from("ALT_RIGHT"));
         this.SHIFT_LEFT = AndroidGameKey::new(unsafe { crate::android::view::KeyEvent::KeyEvent_KEYCODE_SHIFT_LEFT.clone() }.clone(), String::from("SHIFT_LEFT"));
@@ -393,7 +393,7 @@ impl AndroidKeyFactory {
 
     pub fn init(&mut self) {
         let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-        jcall!(self.logUtil).putF(String::from("Start/End"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).INIT.clone(); java_field }.clone());
+        jcall!(self.logUtil).putF(String::from("Start/End"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).INIT.clone(); java_field }).clone());
     }
     
 

@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.logic.string
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -42,7 +42,7 @@ impl StringMaker {
     pub fn append(&mut self, mut string: String) -> &mut Self {
         let mut stringLength: i32 = (string.chars().count() as i32);
         { let java_arguments = (self.currentLength + stringLength,); self.ensureCapacity(java_arguments.0) };
-        { let chars: Vec<char> = string.chars().collect(); self.charArray[(self.currentLength) as usize..(self.currentLength + stringLength - 0) as usize].clone_from_slice(&chars[(0) as usize..(stringLength) as usize]); };
+        { let java_chars: Vec<char> = string.chars().collect(); let java_source_start = (0) as usize; let java_source_end = (stringLength) as usize; let java_destination_start = (self.currentLength) as usize; self.charArray[java_destination_start..java_destination_start + java_source_end - java_source_start].clone_from_slice(&java_chars[java_source_start..java_source_end]); };
         self.currentLength += stringLength.clone();
         return self;
     }
@@ -123,7 +123,7 @@ impl StringMaker {
             let mut copy: Vec<char> = vec!['\0'; (newCapacity) as usize];
             let mut min: i32 = { let java_arguments = ((self.charArray.len() as i32).clone(), newCapacity.clone(),); self.min(java_arguments.0, java_arguments.1) };
             
-                { let java_copy_source = self.charArray[(0) as usize..(0 + min) as usize].to_vec(); copy[(0) as usize..(0 + min) as usize].clone_from_slice(&java_copy_source); };
+                { let java_copy_source = self.charArray[(0) as usize..(0 + min) as usize].to_vec(); let java_copy_start = (0) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); copy[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
             self.charArray = copy.clone();
         }
     }

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.globals
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -71,36 +71,36 @@ impl FREEBLISKET_PATH_GLOBALS {
             LICENSEERRORPAGE: String::new(),
             ERRORPAGE: String::new(),
         };
-        this.TEMPLATEPATH = format!("{}{}", String::from("template"), { let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field });
-        this.STYLEPATH = format!("{}{}", format!("{}{}", this.TEMPLATEPATH, String::from("style")), { let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field });
-        this.THEMEPATH = format!("{}{}", format!("{}{}", this.STYLEPATH, String::from("theme")), { let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field });
-        this.DBINITPATH = format!("{}{}", format!("{}{}", { let java_field = jcall!(PATH_GLOBALS::PATH_GLOBALS::getInstance()).INIT_PATH.clone(); java_field }, String::from("db")), { let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field });
-        this.LINEDATAPATH = format!("{}{}", format!("{}{}", { let java_field = jcall!(PATH_GLOBALS::PATH_GLOBALS::getInstance()).INIT_PATH.clone(); java_field }, String::from("lineData")), { let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field });
+        this.TEMPLATEPATH = format!("{}{}", String::from("template"), ({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }));
+        this.STYLEPATH = format!("{}{}", format!("{}{}", this.TEMPLATEPATH, String::from("style")), ({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }));
+        this.THEMEPATH = format!("{}{}", format!("{}{}", this.STYLEPATH, String::from("theme")), ({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }));
+        this.DBINITPATH = format!("{}{}", format!("{}{}", ({ let java_field = jcall!(PATH_GLOBALS::PATH_GLOBALS::getInstance()).INIT_PATH.clone(); java_field }), String::from("db")), ({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }));
+        this.LINEDATAPATH = format!("{}{}", format!("{}{}", ({ let java_field = jcall!(PATH_GLOBALS::PATH_GLOBALS::getInstance()).INIT_PATH.clone(); java_field }), String::from("lineData")), ({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }));
         this.LICENSEERRORPAGE = String::from("LicensingError.jsp");
         this.ERRORPAGE = String::from("Error.jsp");
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(String::from("install"));
-        jcall!(stringBuffer).append({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone());
         this.INSTALLPATH = { let java_value = (jcall!(stringBuffer).toString()).clone(); java_value };
         jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
-        jcall!(stringBuffer).append({ let java_field = jcall!(PATH_GLOBALS::PATH_GLOBALS::getInstance()).INIT_PATH.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(PATH_GLOBALS::PATH_GLOBALS::getInstance()).INIT_PATH.clone(); java_field }).clone());
         jcall!(stringBuffer).append(String::from("views"));
-        jcall!(stringBuffer).append({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone());
         this.XSLPATH = { let java_value = (jcall!(stringBuffer).toString()).clone(); java_value };
         jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
         jcall!(stringBuffer).append(this.XSLPATH.clone());
         jcall!(stringBuffer).append(String::from("configuration"));
-        jcall!(stringBuffer).append({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone());
         this.CONFIGURATIONPATH = { let java_value = (jcall!(stringBuffer).toString()).clone(); java_value };
         jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
         jcall!(stringBuffer).append(this.CONFIGURATIONPATH.clone());
         jcall!(stringBuffer).append(String::from("user"));
-        jcall!(stringBuffer).append({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone());
         this.USERCONFIGURATIONPATH = { let java_value = (jcall!(stringBuffer).toString()).clone(); java_value };
         jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
         jcall!(stringBuffer).append(this.CONFIGURATIONPATH.clone());
         jcall!(stringBuffer).append(String::from("context"));
-        jcall!(stringBuffer).append({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone());
         this.CONTEXTCONFIGURATIONPATH = { let java_value = (jcall!(stringBuffer).toString()).clone(); java_value };
         jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
         this

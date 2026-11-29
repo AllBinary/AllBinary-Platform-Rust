@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.security.crypt.jcehelper
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -26,8 +26,8 @@ use crate::javax::crypto::SecretKeyFactory::SecretKeyFactory;
 use crate::org::allbinary::init::crypt::jcehelper::CryptInterface::CryptInterface;
 use crate::org::allbinary::logic::communication::log::PreLogUtil::PreLogUtil;
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
+use crate::com::sun::crypto::provider::SunJCE::SunJCE;
 use crate::java::lang::Exception::*;
-use super::SunJCE::SunJCE;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -72,7 +72,7 @@ impl AbBasicCrypt {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            PreLogUtil::putOE({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("AbCrypt(alg,key)"), crate::java_into_object(e.clone()));
+            PreLogUtil::putOE(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("AbCrypt(alg,key)"), crate::java_into_object(e.clone()));
             }
         }
         this
@@ -97,7 +97,7 @@ impl AbBasicCrypt {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            PreLogUtil::putOE(String::from("init Failed"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).INIT.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            PreLogUtil::putOE(String::from("init Failed"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).INIT.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -123,7 +123,7 @@ impl AbBasicCrypt {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             PreLogUtil::putOE(String::from("Encrypt Failed"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("encrypt"), crate::java_into_object(e.clone()));
-            return None;
+            return Vec::new();
             None
             }
         };if let Some(java_return) = java_try_result { return java_return; }unreachable!("try statement")
@@ -150,7 +150,7 @@ impl AbBasicCrypt {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             PreLogUtil::putOE(String::from("decrypt Failed"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("decrypt"), crate::java_into_object(e.clone()));
-            return None;
+            return Vec::new();
             None
             }
         };if let Some(java_return) = java_try_result { return java_return; }unreachable!("try statement")

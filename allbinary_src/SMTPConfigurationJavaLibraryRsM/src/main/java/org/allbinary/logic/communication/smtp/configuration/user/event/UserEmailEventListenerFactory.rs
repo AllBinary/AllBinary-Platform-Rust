@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.smtp.configuration.user.event
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -57,7 +57,7 @@ impl UserEmailEventListenerFactory {
     pub fn getInstance(mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut userEmailEventConfigurationInterface: Option<Rc<RefCell<dyn UserEmailEventConfigurationInterface>>>, mut userInterface: Option<Rc<RefCell<dyn UserInterface>>>) -> Option<Rc<RefCell<dyn UserEmailEventListenerInterface>>> {
         let mut params: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = vec![None; (1) as usize];
         let mut classes: Vec<&'static str> = vec![""; (1) as usize];
-        classes[(0) as usize] = std::any::type_name::<UserInterface>();
+        classes[(0) as usize] = std::any::type_name::<dyn UserInterface>();
         params[(0) as usize] = crate::java_into_object(crate::java_into_object((userInterface).clone()));
         return (jcall!(AbeFactory::getInstance()).getInstance4(abeClientInformation.clone(), jcall!(userEmailEventConfigurationInterface).getEventListenerClassPath(), classes.clone(), params.clone())).clone();
     }

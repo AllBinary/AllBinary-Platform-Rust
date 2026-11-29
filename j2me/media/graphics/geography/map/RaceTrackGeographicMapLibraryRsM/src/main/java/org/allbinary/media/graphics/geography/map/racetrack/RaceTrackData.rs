@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.graphics.geography.map.racetrack
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -71,8 +71,8 @@ impl RaceTrackData {
         this.cellHeight = 0;
         this.miniCellWidth = 0;
         this.miniCellHeight = 0;
-        this.mapArray = { let java_field = jcall!(NullUtil::getInstance()).NULL_INT_ARRAY_ARRAY.clone(); java_field }.clone();
-        this.cellTypeIdToGeographicMapCellTypeArray = { let java_field = jcall!(NullUtil::getInstance()).NULL_INT_ARRAY.clone(); java_field }.clone();
+        this.mapArray = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_INT_ARRAY_ARRAY.clone(); java_field }).clone();
+        this.cellTypeIdToGeographicMapCellTypeArray = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_INT_ARRAY.clone(); java_field }).clone();
         this.NO_OVER_PASSES_ARRAY = vec![None; (0) as usize];
         this.overPassGeographicMapCellPositionArray = this.NO_OVER_PASSES_ARRAY.clone();
         this.id = id.clone();

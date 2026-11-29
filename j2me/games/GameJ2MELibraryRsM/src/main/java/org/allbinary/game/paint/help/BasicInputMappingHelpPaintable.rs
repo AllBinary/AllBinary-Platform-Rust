@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.paint.help
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -49,11 +49,11 @@ impl BasicInputMappingHelpPaintable {
 
     pub fn new_struct(mut gameInputMappingArray: Vec<Option<Rc<RefCell<GameInputMapping>>>>, mut basicColor: Option<Rc<RefCell<BasicColor>>>) -> Self {
         let mut this = Self {
-            base: HelpPaintable::new_struct(String::from("Help Screen"), { let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }.clone(), basicColor.clone()),
+            base: HelpPaintable::new_struct(String::from("Help Screen"), ({ let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }).clone(), basicColor.clone()),
             gameInputMappingArray: Vec::new(),
             NONE: None,
         };
-        this.NONE = { let java_field = jcall!(GameKeyFactory::getInstance()).NONE.clone(); java_field }.clone();
+        this.NONE = ({ let java_field = jcall!(GameKeyFactory::getInstance()).NONE.clone(); java_field }).clone();
         // super(...) is in the struct literal above
         this.gameInputMappingArray = gameInputMappingArray.clone();
         { let java_arguments = (this.NONE.clone(), this.NONE.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>),); this.update(java_arguments.0, java_arguments.1) };
@@ -96,13 +96,13 @@ impl BasicInputMappingHelpPaintable {
             jcall!(stringBuffer).append(jcall!(key).getName());
             if index + 1 < jcall!(keyList).size() {
                 if jcall!(keyList).size() == 2 {
-                    jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }.clone()).append(AND.clone());
+                    jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone()).append(AND.clone());
                 } else {
                     if index + 2 == jcall!(keyList).size() {
-                        jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).COMMA_SEP.clone(); java_field }.clone());
+                        jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).COMMA_SEP.clone(); java_field }).clone());
                         jcall!(stringBuffer).append(AND.clone());
                     } else {
-                        jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).COMMA_SEP.clone(); java_field }.clone());
+                        jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).COMMA_SEP.clone(); java_field }).clone());
                     }
                 }
             }

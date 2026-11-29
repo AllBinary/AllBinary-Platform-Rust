@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.configuration
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -23,11 +23,11 @@ use crate::javax::microedition::lcdui::CommandListener::CommandListener;
 use crate::javax::microedition::lcdui::Item::Item;
 use crate::javax::microedition::lcdui::NullImage::NullImage;
 use crate::javax::microedition::lcdui::StringItem::StringItem;
+use crate::org::allbinary::MIDPUtil::MIDPUtil;
 use crate::org::allbinary::game::commands::GameCommandsFactory::GameCommandsFactory;
 use crate::org::allbinary::game::configuration::persistance::GamePersistanceSingleton::GamePersistanceSingleton;
 use crate::org::allbinary::graphics::color::BasicColor::BasicColor;
 use crate::org::allbinary::graphics::displayable::screen::CommandForm::CommandForm;
-use crate::org::allbinary::logic::MEUtil::MEUtil;
 use crate::org::allbinary::logic::string::StringMaker::StringMaker;
 use crate::org::allbinary::logic::string::StringUtil::StringUtil;
 use crate::org::allbinary::util::BasicArrayList::BasicArrayList;
@@ -42,7 +42,7 @@ macro_rules! jcall {
 
 pub struct LoadGameForm {
     pub base: CommandForm,
-    pub meUtil: Option<Rc<RefCell<MEUtil>>>,
+    pub meUtil: Option<Rc<RefCell<MIDPUtil>>>,
     pub areChoices: bool,
 }
 
@@ -63,9 +63,9 @@ impl LoadGameForm {
             meUtil: None,
             areChoices: false,
         };
-        this.meUtil = MEUtil::getInstance();
+        this.meUtil = MIDPUtil::getInstance();
         // super(...) is in the struct literal above
-        jcall!(this.logUtil).putF({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+        jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         this.update();
         this.initCommands(commandListener.clone());
         this
@@ -79,9 +79,9 @@ impl LoadGameForm {
     pub fn initCommands(&mut self, mut cmdListener: Option<Rc<RefCell<dyn CommandListener>>>) {
         let mut gameCommandsFactory: Option<Rc<RefCell<GameCommandsFactory>>> = GameCommandsFactory::getInstance();
         self.removeAllCommands();
-        { let java_arguments = ({ let java_field = jcall!(gameCommandsFactory).LOAD_FILE.clone(); java_field }.clone(),); self.addCommand(java_arguments.0) };
-        { let java_arguments = ({ let java_field = jcall!(gameCommandsFactory).DELETE_FILE.clone(); java_field }.clone(),); self.addCommand(java_arguments.0) };
-        { let java_arguments = ({ let java_field = jcall!(gameCommandsFactory).CLOSE_AND_SHOW_GAME_CANVAS.clone(); java_field }.clone(),); self.addCommand(java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(gameCommandsFactory).LOAD_FILE.clone(); java_field }).clone(),); self.addCommand(java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(gameCommandsFactory).DELETE_FILE.clone(); java_field }).clone(),); self.addCommand(java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(gameCommandsFactory).CLOSE_AND_SHOW_GAME_CANVAS.clone(); java_field }).clone(),); self.addCommand(java_arguments.0) };
         self.setCommandListener(cmdListener.clone());
     }
     
@@ -94,7 +94,7 @@ impl LoadGameForm {
             { let java_arguments = (list.clone(), String::from("Select A Saved Game"), crate::javax::microedition::lcdui::Choice::Choice_EXCLUSIVE.with(Clone::clone).clone(),); self.add(java_arguments.0, java_arguments.1, java_arguments.2) };
             self.areChoices = true;
         } else {
-            { let java_receiver = self.meUtil.clone(); let java_arguments = (None /* Java this: a &mut self method has no Rc of itself */, StringItem::new3(String::from("No Saved Games"), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(), crate::javax::microedition::lcdui::Item::Item_PLAIN.with(Clone::clone).clone()).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Item::ItemDyn>>),); jcall!(java_receiver).appendItem(java_arguments.0, java_arguments.1); };
+            { let java_receiver = self.meUtil.clone(); let java_arguments = (None /* Java this: a &mut self method has no Rc of itself */, StringItem::new3(String::from("No Saved Games"), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), crate::javax::microedition::lcdui::Item::Item_PLAIN.with(Clone::clone).clone()).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Item::ItemDyn>>),); jcall!(java_receiver).appendItem(java_arguments.0, java_arguments.1); };
             self.areChoices = false;
         }
         self.base.update();
@@ -117,8 +117,8 @@ impl LoadGameForm {
         let mut size: i32 = jcall!(list).size();
         for index in (0..size) {
             let mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize].clone();
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(ADDING_CHOICE.clone()).append({ let java_object = (anyType).clone(); let value = jcall!(java_object); value.as_ref().downcast_ref::<String>().cloned().unwrap_or_else(|| format!("{:?}", value.as_ref().type_id())) }).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), METHOD_NAME.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-            jcall!(choiceGroup).as_ChoiceGroup_mut().append({ let java_object = (anyType).clone(); let value = jcall!(java_object); value.as_ref().downcast_ref::<String>().cloned().unwrap_or_else(|| format!("{:?}", value.as_ref().type_id())) }, crate::javax::microedition::lcdui::NullImage::NullImage_NULL_IMAGE.with(Clone::clone).clone());
+            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(ADDING_CHOICE.clone()).append({ let java_object = (anyType).clone(); let value = jcall!(java_object); let value = value.as_ref(); if let Some(text) = value.downcast_ref::<String>() { text.clone() } else if let Some(number) = value.downcast_ref::<i32>() { number.to_string() } else if let Some(number) = value.downcast_ref::<i64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f32>() { number.to_string() } else { format!("{:?}", value.type_id()) } }).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), METHOD_NAME.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            jcall!(choiceGroup).as_ChoiceGroup_mut().append({ let java_object = (anyType).clone(); let value = jcall!(java_object); let value = value.as_ref(); if let Some(text) = value.downcast_ref::<String>() { text.clone() } else if let Some(number) = value.downcast_ref::<i32>() { number.to_string() } else if let Some(number) = value.downcast_ref::<i64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f32>() { number.to_string() } else { format!("{:?}", value.type_id()) } }, crate::javax::microedition::lcdui::NullImage::NullImage_NULL_IMAGE.with(Clone::clone).clone());
         }
         return choiceGroup.clone();
     }
@@ -126,7 +126,7 @@ impl LoadGameForm {
 
     pub fn getSelectedId(&mut self) -> i32 {
         if self.areChoices {
-            let mut choiceGroup: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::ChoiceGroup::ChoiceGroupDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::ChoiceGroup::ChoiceGroupDyn>>> { panic!("ClassCastException: a Rust dyn Item cannot be cast to ChoiceGroup") })();
+            let mut choiceGroup: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::ChoiceGroup::ChoiceGroupDyn>>> = panic!("ClassCastException: a Rust dyn Item cannot be cast to ChoiceGroup");
             return jcall!(choiceGroup).as_ChoiceGroup_mut().getSelectedIndex();
         } else {
             return -1;
@@ -136,7 +136,7 @@ impl LoadGameForm {
 
     pub fn getSelectedText(&mut self) -> i32 {
         if self.areChoices {
-            let mut choiceGroup: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::ChoiceGroup::ChoiceGroupDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::ChoiceGroup::ChoiceGroupDyn>>> { panic!("ClassCastException: a Rust dyn Item cannot be cast to ChoiceGroup") })();
+            let mut choiceGroup: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::ChoiceGroup::ChoiceGroupDyn>>> = panic!("ClassCastException: a Rust dyn Item cannot be cast to ChoiceGroup");
             let mut value: i32 = ((Some((jcall!(choiceGroup).as_ChoiceGroup_mut().getString(jcall!(choiceGroup).as_ChoiceGroup_mut().getSelectedIndex())).trim().parse::<i32>().expect("NumberFormatException"))).unwrap() as i32);
             return value.clone();
         } else {

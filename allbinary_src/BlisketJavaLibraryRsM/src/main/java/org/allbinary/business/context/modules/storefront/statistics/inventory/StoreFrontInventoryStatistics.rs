@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.context.modules.storefront.statistics.inventory
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -73,7 +73,7 @@ impl StoreFrontInventoryStatistics {
             this.totalNumberOfItems = this.totalNumberOfItems + ((numberInStock) as i64);
             let mut itemPriceMoney: Option<Rc<RefCell<Money>>> = jcall!(itemInterface).getPrice();
             jcall!(itemPriceMoney).multiply_int(numberInStock.clone());
-            { let java_receiver = this.totalInventorySaleValueMoney.clone(); let java_arguments = (jcall!(itemPriceMoney).toString(),); jcall!(java_receiver).add(java_arguments.0); };
+            { let java_receiver = this.totalInventorySaleValueMoney.clone(); let java_arguments = (jcall!(itemPriceMoney).toString(),); jcall!(java_receiver).add_String(java_arguments.0); };
         }
         this
     }
@@ -95,8 +95,8 @@ impl StoreFrontInventoryStatistics {
 
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(StoreFrontInventoryStatisticsData::StoreFrontInventoryStatisticsData::getInstance()).NUMBEROFITEMS.clone(); java_field }.clone()), { let java_argument = crate::java_into_object((self.getNumber()).expect("NullPointerException").to_string()); java_argument });
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(StoreFrontInventoryStatisticsData::StoreFrontInventoryStatisticsData::getInstance()).TOTALVALUE.clone(); java_field }.clone()), { let java_argument = crate::java_into_object(jcall!(self.getTotal()).toString()); java_argument });
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(StoreFrontInventoryStatisticsData::StoreFrontInventoryStatisticsData::getInstance()).NUMBEROFITEMS.clone(); java_field }).clone()), { let java_argument = crate::java_into_object((self.getNumber()).expect("NullPointerException").to_string()); java_argument });
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(StoreFrontInventoryStatisticsData::StoreFrontInventoryStatisticsData::getInstance()).TOTALVALUE.clone(); java_field }).clone()), { let java_argument = crate::java_into_object(jcall!(self.getTotal()).toString()); java_argument });
         return hashMap.clone();
     }
     

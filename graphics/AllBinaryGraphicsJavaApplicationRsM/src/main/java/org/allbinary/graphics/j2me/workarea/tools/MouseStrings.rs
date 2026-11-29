@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.j2me.workarea.tools
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -65,11 +65,11 @@ impl MouseStrings {
         this.MOUSE_CLICKED = String::from("mouseClicked");
         this.MOUSE_DRAGGED = String::from("mouseDragged");
         this.MOUSE_MOVED = String::from("mouseMoved");
-        this.MOUSE_PRESSED_LABEL = format!("{}{}", String::from("MousePressed"), { let java_field = jcall!(CommonSeps::getInstance()).COLON_SEP.clone(); java_field });
-        this.MOUSE_RELEASED_LABEL = format!("{}{}", String::from("MouseReleased"), { let java_field = jcall!(CommonSeps::getInstance()).COLON_SEP.clone(); java_field });
-        this.MOUSE_CLICKED_LABEL = format!("{}{}", String::from("MouseClicked"), { let java_field = jcall!(CommonSeps::getInstance()).COLON_SEP.clone(); java_field });
-        this.MOUSE_DRAGGED_LABEL = format!("{}{}", String::from("MouseDragged"), { let java_field = jcall!(CommonSeps::getInstance()).COLON_SEP.clone(); java_field });
-        this.MOUSE_MOVED_LABEL = format!("{}{}", String::from("MouseMoved"), { let java_field = jcall!(CommonSeps::getInstance()).COLON_SEP.clone(); java_field });
+        this.MOUSE_PRESSED_LABEL = format!("{}{}", String::from("MousePressed"), ({ let java_field = jcall!(CommonSeps::getInstance()).COLON_SEP.clone(); java_field }));
+        this.MOUSE_RELEASED_LABEL = format!("{}{}", String::from("MouseReleased"), ({ let java_field = jcall!(CommonSeps::getInstance()).COLON_SEP.clone(); java_field }));
+        this.MOUSE_CLICKED_LABEL = format!("{}{}", String::from("MouseClicked"), ({ let java_field = jcall!(CommonSeps::getInstance()).COLON_SEP.clone(); java_field }));
+        this.MOUSE_DRAGGED_LABEL = format!("{}{}", String::from("MouseDragged"), ({ let java_field = jcall!(CommonSeps::getInstance()).COLON_SEP.clone(); java_field }));
+        this.MOUSE_MOVED_LABEL = format!("{}{}", String::from("MouseMoved"), ({ let java_field = jcall!(CommonSeps::getInstance()).COLON_SEP.clone(); java_field }));
         this
     }
 

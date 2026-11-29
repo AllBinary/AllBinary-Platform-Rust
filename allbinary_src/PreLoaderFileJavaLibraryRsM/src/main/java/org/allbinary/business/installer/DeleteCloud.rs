@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.installer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -67,7 +67,7 @@ impl DeleteCloud {
                 let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
                 jcall!(stringBuffer).append(URLGLOBALS::getWebappPath());
                 jcall!(stringBuffer).append(prePath.clone());
-                let mut path: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(jcall!(stringBuffer).toString(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+                let mut path: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(jcall!(stringBuffer).toString(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
                 let mut file: Option<Rc<RefCell<AbFile>>> = AbFile::createAbFileFromAbPath(path.clone());
                 let mut fileBasicArrayList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(Directory::getInstance()).search2_AbFile_boolean(file.clone(), true);
                 let mut size: i32 = jcall!(fileBasicArrayList).size();
@@ -91,7 +91,7 @@ impl DeleteCloud {
                 for index in (start..end) {
                     nextFile = { let java_value = ({ let java_object = (jcall!(fileBasicArrayList).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<AbFile>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
                     match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                        if jcall!(nextFile).getPath().find(&{ let java_field = jcall!(FileUploadData::getInstance()).FILE.clone(); java_field }.clone()).map(|index| index as i32).unwrap_or(-1) < 0 {
+                        if jcall!(nextFile).getPath().find(&({ let java_field = jcall!(FileUploadData::getInstance()).FILE.clone(); java_field }).clone()).map(|index| index as i32).unwrap_or(-1) < 0 {
                             jcall!(nextFile).delete();
                         }
                     })) {

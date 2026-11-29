@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.io.file
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -56,9 +56,9 @@ impl FilePathUtil {
         let mut stringValidationUtil: Option<Rc<RefCell<StringValidationUtil>>> = StringValidationUtil::getInstance();
         let mut filePathData: Option<Rc<RefCell<FilePathData>>> = FilePathData::getInstance();
         if jcall!(stringValidationUtil).isEmpty(path.clone()) {
-            return { let java_field = jcall!(filePathData).PATH_START.clone(); java_field }.clone();
+            return ({ let java_field = jcall!(filePathData).PATH_START.clone(); java_field }).clone();
         }
-        path = { let java_value = (path.replace(&({ let java_field = jcall!(abPathData).SEPARATORCHAR.clone(); java_field }).to_string(), &({ let java_field = jcall!(filePathData).SEPARATORCHAR.clone(); java_field }).to_string())).clone(); java_value };
+        path = { let java_value = (path.replace(&(({ let java_field = jcall!(abPathData).SEPARATORCHAR.clone(); java_field })).to_string(), &(({ let java_field = jcall!(filePathData).SEPARATORCHAR.clone(); java_field })).to_string())).clone(); java_value };
         return path.clone();
     }
 }

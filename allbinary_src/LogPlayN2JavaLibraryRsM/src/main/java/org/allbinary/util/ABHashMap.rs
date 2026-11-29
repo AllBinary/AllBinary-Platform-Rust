@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.util
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -21,7 +21,7 @@ use crate::java::util::HashMap::HashMap;
 use crate::java::util::Map::Map;
 use crate::java::util::Set::Set;
 use crate::jsinterop::annotations::JsType;
-use super::Entry::Entry;
+use crate::java::util::Map::Entry;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -115,7 +115,7 @@ impl<K, V> ABHashMap<K, V> {
     
 
     pub fn clone(&mut self) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
-        return crate::java_into_object(self.base.clone());
+        return crate::java_into_object(panic!("CloneNotSupportedException: super.clone() of a subclass"));
     }
 }
 impl<K, V> std::ops::Deref for ABHashMap<K, V> {

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.graphics.geography.map
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -112,7 +112,7 @@ impl BasicGeographicMapCellPositionFactory {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonSeps: Option<Rc<RefCell<CommonSeps>>> = CommonSeps::getInstance();
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append({ let java_field = jcall!(commonSeps).BRACKET_OPEN.clone(); java_field }.clone()).appendint(rows.clone()).append({ let java_field = jcall!(commonSeps).BRACKET_CLOSE.clone(); java_field }.clone()).append({ let java_field = jcall!(commonSeps).BRACKET_OPEN.clone(); java_field }.clone()).appendint(columns.clone()).append({ let java_field = jcall!(commonSeps).BRACKET_CLOSE.clone(); java_field }.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("visit"), crate::java_into_object(e.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(({ let java_field = jcall!(commonSeps).BRACKET_OPEN.clone(); java_field }).clone()).appendint(rows.clone()).append(({ let java_field = jcall!(commonSeps).BRACKET_CLOSE.clone(); java_field }).clone()).append(({ let java_field = jcall!(commonSeps).BRACKET_OPEN.clone(); java_field }).clone()).appendint(columns.clone()).append(({ let java_field = jcall!(commonSeps).BRACKET_CLOSE.clone(); java_field }).clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("visit"), crate::java_into_object(e.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
             panic!("{:?}", e);
             }
         }
@@ -136,7 +136,7 @@ impl BasicGeographicMapCellPositionFactory {
         let mut cellPositionCanBeNull: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = crate::java_into_object(self.geographicMapCellPositionArray[(i_row) as usize][(i_column) as usize].clone());
         if cellPositionCanBeNull.is_none() {
             cellPositionCanBeNull = crate::java_into_object({ let java_value = (jcall!(self.geographicMapCellPositionFactoryInterface).getInstance(self.geographicMapInterface.clone(), i_column.clone(), i_row.clone(), self.columns.clone(), self.rows.clone(), width.clone(), height.clone())).clone(); java_value });
-            { let java_index = (i_column) as usize; self.geographicMapCellPositionArray[(i_row) as usize][java_index] = { let java_object = (cellPositionCanBeNull).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>>().expect("ClassCastException").clone()) }; };
+            { let java_index0 = (i_row) as usize; { let java_index = (i_column) as usize; self.geographicMapCellPositionArray[java_index0][java_index] = { let java_object = (cellPositionCanBeNull).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>>().expect("ClassCastException").clone()) }; } };
         }
         return { let java_object = (cellPositionCanBeNull).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>>().expect("ClassCastException").clone()) };
     }

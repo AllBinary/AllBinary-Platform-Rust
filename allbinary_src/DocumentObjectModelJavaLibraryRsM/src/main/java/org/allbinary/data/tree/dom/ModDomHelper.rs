@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.data.tree.dom
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -68,19 +68,19 @@ impl ModDomHelper {
 
     // throws Exception
     pub fn createValueNode(mut document: Option<Rc<RefCell<Document>>>, mut text: String) -> Option<Rc<RefCell<Node>>> {
-        return ModDomHelper::createTextNode(document.clone(), DomData_VALUE.with(Clone::clone).clone(), text.clone());
+        return ModDomHelper::createTextNode(document.clone(), crate::org::allbinary::data::tree::dom::DomData::DomData_VALUE.with(Clone::clone).clone(), text.clone());
     }
     
 
     // throws Exception
     pub fn createNameNode(mut document: Option<Rc<RefCell<Document>>>, mut text: String) -> Option<Rc<RefCell<Node>>> {
-        return ModDomHelper::createTextNode(document.clone(), DomData_NAME.with(Clone::clone).clone(), text.clone());
+        return ModDomHelper::createTextNode(document.clone(), crate::org::allbinary::data::tree::dom::DomData::DomData_NAME.with(Clone::clone).clone(), text.clone());
     }
     
 
     // throws Exception
     pub fn createIndexNode(mut document: Option<Rc<RefCell<Document>>>, mut index: i32) -> Option<Rc<RefCell<Node>>> {
-        return ModDomHelper::createTextNode(document.clone(), DomData_INDEX.with(Clone::clone).clone(), (Some((index.clone()) as i32)).expect("NullPointerException").to_string());
+        return ModDomHelper::createTextNode(document.clone(), crate::org::allbinary::data::tree::dom::DomData::DomData_INDEX.with(Clone::clone).clone(), (Some((index.clone()) as i32)).expect("NullPointerException").to_string());
     }
     
 
@@ -121,7 +121,7 @@ impl ModDomHelper {
     // Java overloaded method: Rust needs a different name
     pub fn createNameValueNodes_Document_Node_HashMap(mut document: Option<Rc<RefCell<Document>>>, mut node: Option<Rc<RefCell<Node>>>, mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>) -> Option<Rc<RefCell<Node>>> {
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
-        let mut keySet: Option<Rc<RefCell<dyn Set>>> = jcall!(hashMap).keySet();
+        let mut keySet: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(hashMap).keySet();
         let mut keyArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(keySet).toArray();
         let mut size: i32 = (keyArray.len() as i32).clone();
         for i in (0..size) {
@@ -129,7 +129,7 @@ impl ModDomHelper {
             let mut name: String = { let java_object = (objectKey).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
             let mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = (jcall!(hashMap).get(objectKey.clone())).clone() /* as Any */;
             if anyType.is_none() {
-                let mut value: String = { let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone();
+                let mut value: String = ({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone();
                 jcall!(node).appendChild(ModDomHelper::createNameValueNodes(document.clone(), name.clone(), value.clone()));
             } else if (anyType).is_some() /* instanceof String */ {
                 let mut value: String = jcall!(stringUtil).getNonNull({ let java_object = (anyType).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() });
@@ -137,7 +137,7 @@ impl ModDomHelper {
             } else if (anyType).is_some() /* instanceof HashMap */ {
                 jcall!(node).appendChild(ModDomHelper::createNameValueNodes_Document_String_HashMap(document.clone(), name.clone(), hashMap.clone()));
             } else {
-                panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", String::from("HashMap value is the wrong instance and is: "), ClassUtil::viewAll(anyType.clone(), { let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }.clone())))));
+                panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", String::from("HashMap value is the wrong instance and is: "), ClassUtil::viewAll(crate::java_into_object(anyType.clone()), ({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }).clone())))));
             }
         }
         return node.clone();
@@ -183,7 +183,7 @@ impl ModDomHelper {
     // Java overloaded method: Rust needs a different name
     pub fn createNodeWithValueNodes_Document_Node_HashMap(mut document: Option<Rc<RefCell<Document>>>, mut node: Option<Rc<RefCell<Node>>>, mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>) -> Option<Rc<RefCell<Node>>> {
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
-        let mut keySet: Option<Rc<RefCell<dyn Set>>> = jcall!(hashMap).keySet();
+        let mut keySet: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(hashMap).keySet();
         let mut keyArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(keySet).toArray();
         let mut size: i32 = (keyArray.len() as i32).clone();
         for i in (0..size) {

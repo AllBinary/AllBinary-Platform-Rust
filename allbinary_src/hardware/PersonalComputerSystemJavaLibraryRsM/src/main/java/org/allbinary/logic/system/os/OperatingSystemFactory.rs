@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.os
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -70,7 +70,7 @@ impl OperatingSystemFactory {
         };
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
-        this.genericOperatingSystem = NoOperatingSystem_NO_OPERATING_SYSTEM.with(Clone::clone).clone();
+        this.genericOperatingSystem = crate::org::allbinary::logic::system::os::NoOperatingSystem::NoOperatingSystem_NO_OPERATING_SYSTEM.with(Clone::clone).clone();
         this.hasDetected = false;
         this
     }
@@ -89,27 +89,27 @@ impl OperatingSystemFactory {
             let mut osArch: String = jcall!(systemProperties).getArch();
             let mut osVersion: String = jcall!(systemProperties).getVersion();
             if !self.hasDetected {
-                jcall!(self.logUtil).putF(format!("{}{}", String::from("osName: "), osName), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).GET_INSTANCE.clone(); java_field }.clone());
+                jcall!(self.logUtil).putF(format!("{}{}", String::from("osName: "), osName), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).GET_INSTANCE.clone(); java_field }).clone());
                 self.hasDetected = true;
-                if osName.find(&{ let java_field = jcall!(operatingSystems).LINUX.clone(); java_field }.clone()).map(|index| index as i32).unwrap_or(-1) >= 0 {
-                    if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).FACTORYERROR.clone(); java_field }.clone())) {
-                        jcall!(self.logUtil).putF(String::from("Found a Linux OS"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).GET_INSTANCE.clone(); java_field }.clone());
+                if osName.find(&({ let java_field = jcall!(operatingSystems).LINUX.clone(); java_field }).clone()).map(|index| index as i32).unwrap_or(-1) >= 0 {
+                    if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).FACTORYERROR.clone(); java_field }).clone())) {
+                        jcall!(self.logUtil).putF(String::from("Found a Linux OS"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).GET_INSTANCE.clone(); java_field }).clone());
                     }
                     self.genericOperatingSystem = { let java_value = (jcall!(LinuxOperatingSystemFactory::getInstance()).getOperatingSystemInstance()).clone(); java_value };
-                } else if osName.find(&{ let java_field = jcall!(operatingSystems).WINDOWS.clone(); java_field }.clone()).map(|index| index as i32).unwrap_or(-1) >= 0 {
-                    if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).FACTORYERROR.clone(); java_field }.clone())) {
-                        jcall!(self.logUtil).putF(String::from("Found a Windows OS"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).GET_INSTANCE.clone(); java_field }.clone());
+                } else if osName.find(&({ let java_field = jcall!(operatingSystems).WINDOWS.clone(); java_field }).clone()).map(|index| index as i32).unwrap_or(-1) >= 0 {
+                    if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).FACTORYERROR.clone(); java_field }).clone())) {
+                        jcall!(self.logUtil).putF(String::from("Found a Windows OS"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).GET_INSTANCE.clone(); java_field }).clone());
                     }
                     self.genericOperatingSystem = { let java_value = (jcall!(WindowsOperatingSystemFactory::getInstance()).getOperatingSystemInstance()).clone(); java_value };
-                } else if osName.find(&{ let java_field = jcall!(operatingSystems).SOLARIS.clone(); java_field }.clone()).map(|index| index as i32).unwrap_or(-1) >= 0 {
-                    if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).FACTORYERROR.clone(); java_field }.clone())) {
-                        jcall!(self.logUtil).putF(String::from("Found a Solaris OS"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).GET_INSTANCE.clone(); java_field }.clone());
+                } else if osName.find(&({ let java_field = jcall!(operatingSystems).SOLARIS.clone(); java_field }).clone()).map(|index| index as i32).unwrap_or(-1) >= 0 {
+                    if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).FACTORYERROR.clone(); java_field }).clone())) {
+                        jcall!(self.logUtil).putF(String::from("Found a Solaris OS"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).GET_INSTANCE.clone(); java_field }).clone());
                     }
                     self.genericOperatingSystem = { let java_value = (jcall!(SolarisOperatingSystemFactory::getInstance()).getOperatingSystemInstance()).clone(); java_value };
                 } else {
                     panic!("{:?}", format!("{}: {:?}", "Exception", (jcall!(StringMaker::new()).append(String::from("OS Not Supported: ")).append(osName.clone()).toString())));
                 }
-                let mut log: Option<Rc<RefCell<Log>>> = LogFactory::getInstanceF(jcall!(StringMaker::new()).append(String::from("OperatingSystem Info: ")).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(self.genericOperatingSystem.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).GET_INSTANCE.clone(); java_field }.clone());
+                let mut log: Option<Rc<RefCell<Log>>> = LogFactory::getInstanceF(jcall!(StringMaker::new()).append(String::from("OperatingSystem Info: ")).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(self.genericOperatingSystem.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).GET_INSTANCE.clone(); java_field }).clone());
                 println!("{}", jcall!(log).toString());
                 jcall!(self.logUtil).putL(log.clone());
             }
@@ -119,10 +119,10 @@ impl OperatingSystemFactory {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).FACTORYERROR.clone(); java_field }.clone())) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).GET_INSTANCE.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).FACTORYERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).GET_INSTANCE.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
-            return NoOperatingSystem_NO_OPERATING_SYSTEM.with(Clone::clone).clone();
+            return crate::org::allbinary::logic::system::os::NoOperatingSystem::NoOperatingSystem_NO_OPERATING_SYSTEM.with(Clone::clone).clone();
             None
             }
         };if let Some(java_return) = java_try_result { return java_return; }unreachable!("try statement")

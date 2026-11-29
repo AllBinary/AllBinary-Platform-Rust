@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -64,23 +64,23 @@ impl AbstractInputRobot {
     
 
     pub fn mouseMove(&mut self, mut point: Option<Rc<RefCell<Point>>>) {
-        { let java_arguments = ({ let java_field = jcall!(point).x.clone(); java_field }.clone(), { let java_field = jcall!(point).y.clone(); java_field }.clone(),); self.mouseMove2(java_arguments.0, java_arguments.1) };
-        jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", format!("{}{}", String::from("Moved Mouse To: x: "), { let java_field = jcall!(point).x.clone(); java_field }), String::from(" y: ")), { let java_field = jcall!(point).y.clone(); java_field }), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("moveMouse"));
+        { let java_arguments = (({ let java_field = jcall!(point).x.clone(); java_field }).clone(), ({ let java_field = jcall!(point).y.clone(); java_field }).clone(),); self.mouseMove2(java_arguments.0, java_arguments.1) };
+        jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", format!("{}{}", String::from("Moved Mouse To: x: "), ({ let java_field = jcall!(point).x.clone(); java_field })), String::from(" y: ")), ({ let java_field = jcall!(point).y.clone(); java_field })), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("moveMouse"));
     }
     
 
     // throws Exception
     pub fn mouseMoveToTarget3(&mut self, mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut x: Option<i32>, mut y: Option<i32>) {
         let mut point: Option<Rc<RefCell<Point>>> = PointHelper::PointHelper::getCenterPoint(rectangle.clone());
-        { let java_arguments = ({ let java_field = jcall!(point).x.clone(); java_field } + x, { let java_field = jcall!(point).y.clone(); java_field } + y,); self.mouseMove2(java_arguments.0, java_arguments.1) };
-        jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", String::from("Moved Mouse To: x: "), { let java_field = jcall!(point).x.clone(); java_field }), String::from(" y: ")), { let java_field = jcall!(point).y.clone(); java_field }), String::from(" in the middle of: ")), rectangle), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("moveMouseToTarget"));
+        { let java_arguments = (({ let java_field = jcall!(point).x.clone(); java_field }) + x, ({ let java_field = jcall!(point).y.clone(); java_field }) + y,); self.mouseMove2(java_arguments.0, java_arguments.1) };
+        jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", String::from("Moved Mouse To: x: "), ({ let java_field = jcall!(point).x.clone(); java_field })), String::from(" y: ")), ({ let java_field = jcall!(point).y.clone(); java_field })), String::from(" in the middle of: ")), rectangle), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("moveMouseToTarget"));
     }
     
 
     // throws Exception
     // Java overloaded method: Rust needs a different name
     pub fn mouseMoveToTarget(&mut self, mut rectangle: Option<Rc<RefCell<Rectangle>>>) {
-        self.mouseMoveToTarget3(rectangle.clone(), 0, 0);
+        self.mouseMoveToTarget3(rectangle.clone(), Some(0).clone(), Some(0).clone());
     }
     
 

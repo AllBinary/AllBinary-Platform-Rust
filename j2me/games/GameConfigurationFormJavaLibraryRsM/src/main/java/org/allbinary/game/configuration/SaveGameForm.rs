@@ -12,18 +12,18 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.configuration
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
 use crate::javax::microedition::lcdui::CommandListener::CommandListener;
 use crate::javax::microedition::lcdui::TextField::TextField;
+use crate::org::allbinary::MIDPUtil::MIDPUtil;
 use crate::org::allbinary::game::commands::GameCommandsFactory::GameCommandsFactory;
 use crate::org::allbinary::graphics::color::BasicColor::BasicColor;
 use crate::org::allbinary::graphics::displayable::screen::CommandForm::CommandForm;
 use crate::org::allbinary::logic::ABSystemWrapper::ABSystemWrapper;
-use crate::org::allbinary::logic::MEUtil::MEUtil;
 use crate::java::lang::Exception::*;
 
 // Borrows the object of a Java reference
@@ -35,7 +35,7 @@ macro_rules! jcall {
 
 pub struct SaveGameForm {
     pub base: CommandForm,
-    pub meUtil: Option<Rc<RefCell<MEUtil>>>,
+    pub meUtil: Option<Rc<RefCell<MIDPUtil>>>,
 }
 
 pub static mut SaveGameForm_FORM: std::cell::LazyCell<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::screen::CommandForm::CommandFormDyn>>>> = std::cell::LazyCell::new(|| CommandForm::getNullCommandForm());
@@ -67,9 +67,9 @@ impl SaveGameForm {
             base: CommandForm::new_struct(commandListener.clone(), title.clone(), backgrounBasicColor.clone(), foregroundBasicColor.clone()),
             meUtil: None,
         };
-        this.meUtil = MEUtil::getInstance();
+        this.meUtil = MIDPUtil::getInstance();
         // super(...) is in the struct literal above
-        jcall!(this.logUtil).putF({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+        jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         let mut timeString: String = (jcall!(ABSystemWrapper::getInstance()).currentTimeMillis()).to_string();
         this
     }
@@ -77,7 +77,7 @@ impl SaveGameForm {
     pub fn new(mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>, mut title: String, mut backgrounBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
         let this = Some(Rc::new(RefCell::new(Self::new_struct(commandListener.clone(), title.clone(), backgrounBasicColor.clone(), foregroundBasicColor.clone()))));
             let mut timeString: String = (jcall!(ABSystemWrapper::getInstance()).currentTimeMillis()).to_string();
-            jcall!(jcall!(this).meUtil).appendItem(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::screen::CommandForm::CommandFormDyn>>), TextField::new(String::from("Name: "), timeString.clone(), 30, crate::javax::microedition::lcdui::TextField::TextField_ANY.with(Clone::clone).clone()).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::TextField::TextFieldDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Item::ItemDyn>>));
+            jcall!(jcall!(this).meUtil).appendItem(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Form::FormDyn>>), TextField::new(String::from("Name: "), timeString.clone(), 30, crate::javax::microedition::lcdui::TextField::TextField_ANY.with(Clone::clone).clone()).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::TextField::TextFieldDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Item::ItemDyn>>));
             jcall!(this).initCommands(commandListener.clone());
         this
     }
@@ -86,8 +86,8 @@ impl SaveGameForm {
     pub fn initCommands(&mut self, mut cmdListener: Option<Rc<RefCell<dyn CommandListener>>>) {
         let mut gameCommandsFactory: Option<Rc<RefCell<GameCommandsFactory>>> = GameCommandsFactory::getInstance();
         self.removeAllCommands();
-        { let java_arguments = ({ let java_field = jcall!(gameCommandsFactory).SAVE.clone(); java_field }.clone(),); self.addCommand(java_arguments.0) };
-        { let java_arguments = ({ let java_field = jcall!(gameCommandsFactory).CLOSE_AND_SHOW_GAME_CANVAS.clone(); java_field }.clone(),); self.addCommand(java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(gameCommandsFactory).SAVE.clone(); java_field }).clone(),); self.addCommand(java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(gameCommandsFactory).CLOSE_AND_SHOW_GAME_CANVAS.clone(); java_field }).clone(),); self.addCommand(java_arguments.0) };
         self.setCommandListener(cmdListener.clone());
     }
 }

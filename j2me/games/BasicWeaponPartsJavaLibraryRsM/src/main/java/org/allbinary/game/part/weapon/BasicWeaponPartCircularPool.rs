@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.part.weapon
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -48,7 +48,7 @@ impl BasicWeaponPartCircularPool {
         let mut this = Self {
             basicWeaponPart: None,
         };
-        this.basicWeaponPart = BasicWeaponPart_NULL_BASIC_WEAPON_PART.with(Clone::clone).clone();
+        this.basicWeaponPart = crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPart_NULL_BASIC_WEAPON_PART.with(Clone::clone).clone();
         this
     }
 

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.score.displayable
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -63,28 +63,28 @@ impl HighScoreRunnable {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut isHTML: bool = J2MEUtil::isHTML();
             if !isHTML {
-                while !{ let java_field = jcall!(highScoresCanvas).hasPainted.clone(); java_field } {
+                while !({ let java_field = jcall!(highScoresCanvas).hasPainted.clone(); java_field }) {
                 }
                 jcall!(highScoresCanvas).hasPainted = false;
             }
             let mut stringMaker: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             let mut systemWrapper: Option<Rc<RefCell<ABSystemWrapper>>> = ABSystemWrapper::getInstance();
             let mut currentTimeMillis: i64 = jcall!(systemWrapper).currentTimeMillis();
-            jcall!(logUtil).putF(jcall!(stringMaker).append(String::from("HighScoresCanvas - Request repaint to be sure: ")).appendlong(currentTimeMillis.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).RUN.clone(); java_field }.clone());
-            jcall!({ let java_field = jcall!(highScoresCanvas).repaintBehavior.clone(); java_field }).onChangeRepaint(highScoresCanvas.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>));
+            jcall!(logUtil).putF(jcall!(stringMaker).append(String::from("HighScoresCanvas - Request repaint to be sure: ")).appendlong(currentTimeMillis.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).RUN.clone(); java_field }).clone());
+            jcall!(({ let java_field = jcall!(highScoresCanvas).repaintBehavior.clone(); java_field })).onChangeRepaint(highScoresCanvas.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>));
             if !isHTML {
-                while !{ let java_field = jcall!(highScoresCanvas).hasPainted.clone(); java_field } {
+                while !({ let java_field = jcall!(highScoresCanvas).hasPainted.clone(); java_field }) {
                 }
             }
             jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
-            jcall!(logUtil).putF(jcall!(stringMaker).append(String::from("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ")).appendlong(currentTimeMillis.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).RUN.clone(); java_field }.clone());
+            jcall!(logUtil).putF(jcall!(stringMaker).append(String::from("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ")).appendlong(currentTimeMillis.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).RUN.clone(); java_field }).clone());
             jcall!(highScoresCanvas).executeUpdate();
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).RUN.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }

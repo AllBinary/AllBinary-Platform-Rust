@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -88,14 +88,14 @@ impl AnimationFactoryImageScaleUtil {
     // throws Exception
     pub fn processAdjust(&mut self, mut baseImageAnimationFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::image::BaseImageAnimationFactory::BaseImageAnimationFactoryDyn>>>) {
         let mut scaleProperties: Option<Rc<RefCell<ScaleProperties>>> = jcall!(baseImageAnimationFactory).getScalePropertiesP();
-        if { let java_field = jcall!(scaleProperties).scaleWidth.clone(); java_field } != 0 && { let java_field = jcall!(scaleProperties).scaleHeight.clone(); java_field } != 0 {
+        if ({ let java_field = jcall!(scaleProperties).scaleWidth.clone(); java_field }) != 0 && ({ let java_field = jcall!(scaleProperties).scaleHeight.clone(); java_field }) != 0 {
             let mut animationFactoryInitializationVisitor: Option<Rc<RefCell<AnimationFactoryInitializationVisitor>>> = jcall!(baseImageAnimationFactory).getAnimationFactoryInitializationVisitorP();
-            let mut scaleX: f32 = ((({ let java_field = jcall!(scaleProperties).scaleWidth.clone(); java_field }) as f32)) / ((({ let java_field = jcall!(animationFactoryInitializationVisitor).width.clone(); java_field }) as f32));
-            let mut scaleY: f32 = ((({ let java_field = jcall!(scaleProperties).scaleHeight.clone(); java_field }) as f32)) / ((({ let java_field = jcall!(animationFactoryInitializationVisitor).height.clone(); java_field }) as f32));
+            let mut scaleX: f32 = (((({ let java_field = jcall!(scaleProperties).scaleWidth.clone(); java_field })) as f32)) / (((({ let java_field = jcall!(animationFactoryInitializationVisitor).width.clone(); java_field })) as f32));
+            let mut scaleY: f32 = (((({ let java_field = jcall!(scaleProperties).scaleHeight.clone(); java_field })) as f32)) / (((({ let java_field = jcall!(animationFactoryInitializationVisitor).height.clone(); java_field })) as f32));
             if (scaleX == 1.0_f32 && scaleY == 1.0_f32) || (scaleX == 0.0_f32 || scaleY == 0.0_f32) {
             } else {
-                jcall!(animationFactoryInitializationVisitor).dx = ((((({ let java_field = jcall!(animationFactoryInitializationVisitor).originalDx.clone(); java_field }) as f32) * scaleX)) as i32);
-                jcall!(animationFactoryInitializationVisitor).dy = ((((({ let java_field = jcall!(animationFactoryInitializationVisitor).originalDy.clone(); java_field }) as f32) * scaleY)) as i32);
+                jcall!(animationFactoryInitializationVisitor).dx = (((((({ let java_field = jcall!(animationFactoryInitializationVisitor).originalDx.clone(); java_field })) as f32) * scaleX)) as i32);
+                jcall!(animationFactoryInitializationVisitor).dy = (((((({ let java_field = jcall!(animationFactoryInitializationVisitor).originalDy.clone(); java_field })) as f32) * scaleY)) as i32);
             }
         } else {
         }

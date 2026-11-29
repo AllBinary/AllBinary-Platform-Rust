@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.configuration
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -22,6 +22,7 @@ use crate::javax::microedition::lcdui::Command::Command;
 use crate::javax::microedition::lcdui::CommandListener::CommandListener;
 use crate::javax::microedition::lcdui::Item::Item;
 use crate::javax::microedition::lcdui::TextField::TextField;
+use crate::org::allbinary::MIDPUtil::MIDPUtil;
 use crate::org::allbinary::game::commands::GameCommandsFactory::GameCommandsFactory;
 use crate::org::allbinary::game::configuration::feature::GameFeatureChoiceGroups::GameFeatureChoiceGroups;
 use crate::org::allbinary::game::configuration::feature::GameFeatureFormUtil::GameFeatureFormUtil;
@@ -34,7 +35,6 @@ use crate::org::allbinary::graphics::color::BasicColor::BasicColor;
 use crate::org::allbinary::graphics::displayable::command::MyCommandsFactory::MyCommandsFactory;
 use crate::org::allbinary::graphics::displayable::screen::CommandForm::CommandForm;
 use crate::org::allbinary::input::gyro::OrientationData::OrientationData;
-use crate::org::allbinary::logic::MEUtil::MEUtil;
 use crate::org::allbinary::logic::string::StringMaker::StringMaker;
 use crate::org::allbinary::logic::system::security::licensing::AbeClientInformationInterface::AbeClientInformationInterface;
 use crate::org::allbinary::util::BasicArrayList::BasicArrayList;
@@ -55,7 +55,7 @@ macro_rules! jcall {
 
 pub struct GameOptionsForm {
     pub base: CommandForm,
-    pub meUtil: Option<Rc<RefCell<MEUtil>>>,
+    pub meUtil: Option<Rc<RefCell<MIDPUtil>>>,
 }
 
 impl crate::org::allbinary::game::displayable::canvas::MenuListener::MenuListener for GameOptionsForm {
@@ -74,9 +74,9 @@ impl GameOptionsForm {
             base: CommandForm::new_struct(commandListener.clone(), title.clone(), backgrounBasicColor.clone(), foregroundBasicColor.clone()),
             meUtil: None,
         };
-        this.meUtil = MEUtil::getInstance();
+        this.meUtil = MIDPUtil::getInstance();
         // super(...) is in the struct literal above
-        jcall!(this.logUtil).putF({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+        jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         this.addConfiguration();
         let mut gameFeatureFormUtil: Option<Rc<RefCell<GameFeatureFormUtil>>> = GameFeatureFormUtil::getInstance();
         this
@@ -102,13 +102,13 @@ impl GameOptionsForm {
     
 
     pub fn addTextFieldsIfSimulated(&mut self) {
-        let mut key: String = { let java_field = jcall!(OrientationData::getInstance()).ORIENTATION_SENSOR_INPUT.clone(); java_field }.clone();
+        let mut key: String = ({ let java_field = jcall!(OrientationData::getInstance()).ORIENTATION_SENSOR_INPUT.clone(); java_field }).clone();
         let mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> = jcall!(GameFeatureChoiceGroups::getExclusiveInstance()).get();
         if hashtable.is_some() {
             let mut listCanBeNull: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(hashtable).get(crate::java_into_object(key.clone()));
             if listCanBeNull.is_some() {
                 let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_object = (listCanBeNull).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>().expect("ClassCastException").clone()) };
-                if jcall!(list).contains(crate::java_into_object({ let java_field = jcall!(SensorFeatureFactory::getInstance()).SIMULATED_ORIENTATION_SENSORS.clone(); java_field }.clone())) {
+                if jcall!(list).contains(crate::java_into_object(({ let java_field = jcall!(SensorFeatureFactory::getInstance()).SIMULATED_ORIENTATION_SENSORS.clone(); java_field }).clone())) {
                     self.addTextFields();
                 }
             }
@@ -134,7 +134,7 @@ impl GameOptionsForm {
         let mut METHOD_NAME: String = String::from("addConfiguration");
         let mut NAME: String = String::from("Name: ");
         let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(GameConfigurationSingleton::GameConfigurationSingleton::getInstance()).getOptionsBasicArrayList();
-        let mut GAUGE_CHANGE: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>> = { let java_field = jcall!(MyCommandsFactory::getInstance()).GAUGE_CHANGE.clone(); java_field }.clone();
+        let mut GAUGE_CHANGE: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>> = ({ let java_field = jcall!(MyCommandsFactory::getInstance()).GAUGE_CHANGE.clone(); java_field }).clone();
         let mut stringMaker: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         let mut size: i32 = jcall!(list).size();
         let mut gameConfiguration: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>> = None;
@@ -154,8 +154,8 @@ impl GameOptionsForm {
     pub fn initCommands(&mut self, mut cmdListener: Option<Rc<RefCell<dyn CommandListener>>>) {
         let mut gameCommandsFactory: Option<Rc<RefCell<GameCommandsFactory>>> = GameCommandsFactory::getInstance();
         self.removeAllCommands();
-        { let java_arguments = ({ let java_field = jcall!(gameCommandsFactory).CLOSE_OPTIONS.clone(); java_field }.clone(),); self.addCommand(java_arguments.0) };
-        { let java_arguments = ({ let java_field = jcall!(gameCommandsFactory).DEFAULT_OPTIONS.clone(); java_field }.clone(),); self.addCommand(java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(gameCommandsFactory).CLOSE_OPTIONS.clone(); java_field }).clone(),); self.addCommand(java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(gameCommandsFactory).DEFAULT_OPTIONS.clone(); java_field }).clone(),); self.addCommand(java_arguments.0) };
         self.setCommandListener(cmdListener.clone());
     }
     
@@ -169,12 +169,12 @@ impl GameOptionsForm {
             if (item).is_some() /* instanceof GameConfigurationGauge */ {
                 jcall!(GameConfigurationUtil::GameConfigurationUtil::getInstance()).update((item).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<GameConfigurationGauge>() }, "ClassCastException: not a GameConfigurationGauge"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<GameConfigurationGauge>) } }));
             } else if (item).is_some() /* instanceof TextField */ {
-                GameConfigurationTextInput::update((|| -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::TextField::TextFieldDyn>>> { panic!("ClassCastException: a Rust dyn Item cannot be cast to TextField") })());
+                GameConfigurationTextInput::update((|| -> _ { panic!("ClassCastException: a Rust dyn Item cannot be cast to TextField") })());
             }
         }
         jcall!(GameConfigurationUtil::GameConfigurationUtil::getInstance()).updateCompetitionValue();
         let mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashtable();
-        let mut SCALE: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>> = { let java_field = jcall!(GameConfigurationCentral::GameConfigurationCentral::getInstance()).SCALE.clone(); java_field }.clone();
+        let mut SCALE: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>> = ({ let java_field = jcall!(GameConfigurationCentral::GameConfigurationCentral::getInstance()).SCALE.clone(); java_field }).clone();
         jcall!(hashtable).put(crate::java_into_object(jcall!(SCALE).getName()), crate::java_into_object((((jcall!(SCALE).getValue()).unwrap() as i32)).to_string()));
         let mut keyValuePersistance: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::persistance::KeyValuePersistance::KeyValuePersistanceDyn>>> = GameConfigurationPersistanceSingleton::getInstance().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::persistance::KeyValuePersistance::KeyValuePersistanceDyn>>);
         jcall!(keyValuePersistance).clear();

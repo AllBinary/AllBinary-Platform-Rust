@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.loader
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -62,12 +62,12 @@ impl NativeLibraryHelperWrapper {
         params[(0) as usize] = crate::java_into_object(self.getLibraryName());
         let mut classes: Vec<&'static str> = vec![""; (1) as usize];
         classes[(0) as usize] = std::any::type_name_of_val(&self.getLibraryName());
-        self.loader = { let java_value = (NativeLibraryClassLoader::new({ let java_argument = jcall!(std::any::type_name_of_val(&self)).getClassLoader(); java_argument }).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)))).clone(); java_value };
+        self.loader = { let java_value = (NativeLibraryClassLoader::new({ let java_argument = crate::java::lang::ClassLoader::ClassLoader::getSystemClassLoader(); java_argument }).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)))).clone(); java_value };
         let mut myClass: &'static str = jcall!(self.loader).loadClass(String::from("dynamic.NativeLibraryHelper"));
         let mut constructor: Option<Rc<RefCell<Constructor>>> = jcall!(myClass).getConstructor(classes.clone());
         self.anyType = crate::java_into_object({ let java_value = (jcall!(constructor).newInstance(params.clone())).clone(); java_value });
         let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-        let mut method: Option<Rc<RefCell<Method>>> = jcall!(std::any::type_name_of_val(&self.anyType)).getMethod({ let java_field = jcall!(commonStrings).LOAD.clone(); java_field }.clone(), None);
+        let mut method: Option<Rc<RefCell<Method>>> = jcall!(std::any::type_name_of_val(&self.anyType)).getMethod(({ let java_field = jcall!(commonStrings).LOAD.clone(); java_field }).clone(), None);
         jcall!(method).invoke(self.anyType.clone(), None);
     }
     

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.image.search
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -94,9 +94,9 @@ impl ImageComparisonSearch {
         }
         if !this.isSameWidth || !this.isSameHeight {
             let mut imageUtil: Option<Rc<RefCell<ImageUtil>>> = ImageUtil::getInstance();
-            jcall!(this.logUtil).putF(String::from("Images were not the same size? Most likely a resolution change."), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
-            { let java_receiver = this.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("1: "), jcall!(imageUtil).toString(bufferedImage.clone())), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-            { let java_receiver = this.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("2: "), jcall!(imageUtil).toString(bufferedImage2.clone())), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            jcall!(this.logUtil).putF(String::from("Images were not the same size? Most likely a resolution change."), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
+            { let java_receiver = this.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("1: "), jcall!(imageUtil).toString(bufferedImage.clone())), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            { let java_receiver = this.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("2: "), jcall!(imageUtil).toString(bufferedImage2.clone())), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         }
         this
     }
@@ -125,7 +125,7 @@ impl ImageComparisonSearch {
     
 
     pub fn toString(&mut self) -> String {
-        return format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", String::from("ImageComparisonInfo: "), String::from(" Number Of Matching Pixels: ")), self.pixelsThatMatch), String::from("\nNumber Of Non-Matching Pixels: ")), { let java_value = jcall!(self.getNonMatchingPixelVector()).size(); java_value }), String::from("\nNumber Of Pixels Ignored: ")), self.pixelsIgnored), String::from("\nMatching Percentage: ")), self.getMatchingPercent());
+        return format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", String::from("ImageComparisonInfo: "), String::from(" Number Of Matching Pixels: ")), self.pixelsThatMatch), String::from("\nNumber Of Non-Matching Pixels: ")), ({ let java_value = jcall!(self.getNonMatchingPixelVector()).size(); java_value })), String::from("\nNumber Of Pixels Ignored: ")), self.pixelsIgnored), String::from("\nMatching Percentage: ")), self.getMatchingPercent());
     }
     
 

@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.animation.text
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -80,17 +80,17 @@ impl CustomTextBoxIndexedAnimationFactory {
     // throws Exception
     pub fn getInstance(&mut self, mut instanceId: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> {
         let mut abToGBUtil: Option<Rc<RefCell<ABToGBUtil>>> = ABToGBUtil::getInstance();
-        let mut abCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>> { panic!("ClassCastException: a Rust dyn Canvas cannot be cast to AllBinaryGameCanvas") })();
-        let mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = Font::getFont(crate::javax::microedition::lcdui::Font::Font_FACE_SYSTEM.with(Clone::clone).clone(), crate::javax::microedition::lcdui::Font::Font_STYLE_PLAIN.with(Clone::clone).clone(), { let java_field = jcall!(self.scaleProperties).scaleHeight.clone(); java_field }.clone());
-        let mut customTextBox: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::CustomTextBox::CustomTextBoxDyn>>> = CustomTextBox2::new(jcall!(abCanvas).getCustomCommandListener(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(), self.maxLength.clone(), crate::javax::microedition::lcdui::TextField::TextField_ANY.with(Clone::clone).clone(), font.clone(), jcall!(jcall!(abCanvas).getLayerManager()).getBackgroundBasicColor(), jcall!(jcall!(abCanvas).getLayerManager()).getForegroundBasicColor()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::CustomTextBox::CustomTextBoxDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::CustomTextBox::CustomTextBoxDyn>>);
+        let mut abCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>> = panic!("ClassCastException: a Rust dyn Canvas cannot be cast to AllBinaryGameCanvas");
+        let mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = Font::getFont(crate::javax::microedition::lcdui::Font::Font_FACE_SYSTEM.with(Clone::clone).clone(), crate::javax::microedition::lcdui::Font::Font_STYLE_PLAIN.with(Clone::clone).clone(), ({ let java_field = jcall!(self.scaleProperties).scaleHeight.clone(); java_field }).clone());
+        let mut customTextBox: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::CustomTextBox::CustomTextBoxDyn>>> = CustomTextBox2::new(jcall!(abCanvas).getCustomCommandListener(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), self.maxLength.clone(), crate::javax::microedition::lcdui::TextField::TextField_ANY.with(Clone::clone).clone(), font.clone(), jcall!(jcall!(abCanvas).getLayerManager()).getBackgroundBasicColor(), jcall!(jcall!(abCanvas).getLayerManager()).getForegroundBasicColor()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::CustomTextBox::CustomTextBoxDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::CustomTextBox::CustomTextBoxDyn>>);
         return CustomTextBoxIndexedAnimation::new(customTextBox.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
     }
     
 
     pub fn setInitialScale(&mut self, mut scaleProperties: Option<Rc<RefCell<ScaleProperties>>>) {
-        let mut fontSize: i32 = { let java_field = jcall!(self.scaleProperties).scaleHeight.clone(); java_field }.clone();
+        let mut fontSize: i32 = ({ let java_field = jcall!(self.scaleProperties).scaleHeight.clone(); java_field }).clone();
         self.scaleProperties = scaleProperties.clone();
-        if { let java_field = jcall!(self.scaleProperties).scaleHeight.clone(); java_field } < 6 {
+        if ({ let java_field = jcall!(self.scaleProperties).scaleHeight.clone(); java_field }) < 6 {
             jcall!(self.scaleProperties).scaleHeight = fontSize.clone();
         }
     }

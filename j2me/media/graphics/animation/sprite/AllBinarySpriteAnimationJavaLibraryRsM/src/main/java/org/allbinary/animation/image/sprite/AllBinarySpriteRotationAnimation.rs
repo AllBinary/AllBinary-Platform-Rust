@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.animation.image.sprite
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -56,7 +56,7 @@ impl AllBinarySpriteRotationAnimation {
 
     pub fn new_struct(mut sprite: Option<Rc<RefCell<Sprite>>>, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Self {
         let mut this = Self {
-            base: HackRotationSpriteIndexedAnimation::new_struct(sprite.clone(), image.clone(), AngleInfo::getInstance(((((({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field }) as i32) / jcall!(sprite).getRawFrameCount())) as i16)), animationBehavior.clone()),
+            base: HackRotationSpriteIndexedAnimation::new_struct(sprite.clone(), image.clone(), AngleInfo::getInstance((((((({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field })) as i32) / jcall!(sprite).getRawFrameCount())) as i16)), animationBehavior.clone()),
         };
         // super(...) is in the struct literal above
         { let java_receiver = this.angleInfo.clone(); let java_arguments = (jcall!(this.sprite).getFrame(),); jcall!(java_receiver).adjustAngle(java_arguments.0); };

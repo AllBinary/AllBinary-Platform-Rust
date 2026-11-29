@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package admin.tags
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -26,6 +26,8 @@ use crate::org::allbinary::business::context::modules::storefront::StoreFrontDat
 use crate::org::allbinary::logic::communication::http::request::AbResponseHandler::AbResponseHandler;
 use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::allbinary::logic::system::security::licensing::LicensingException::LicensingException;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::TableTag::TableTag;
 
@@ -124,16 +126,16 @@ impl StoreFrontsTag {
             if self.isEnabled() {
                 if true {
                     let mut storeFrontData: Option<Rc<RefCell<StoreFrontData>>> = StoreFrontData::getInstance();
-                    if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!(storeFrontData).SELECT.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                    if ({ let java_value = (self.getCommand().cmp(&({ let java_field = jcall!(storeFrontData).SELECT.clone(); java_field }).clone()) as i32); java_value }) == 0 {
                         jcall!(jcall!(self.pageContext).getOut()).print(self.generateSelect());
-                    } else if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!(storeFrontData).INSTALL.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                    } else if ({ let java_value = (self.getCommand().cmp(&({ let java_field = jcall!(storeFrontData).INSTALL.clone(); java_field }).clone()) as i32); java_value }) == 0 {
                         jcall!(self.getPropertiesHashMap()).put(crate::java_into_object(String::from("current")), crate::java_into_object(self.getCurrent()));
                         jcall!(self.getPropertiesHashMap()).put(crate::java_into_object(String::from("total")), crate::java_into_object(self.getTotal()));
-                        if { let java_value = ((self.getCurrent()).unwrap() as i32); java_value } == { let java_value = ((self.getTotal()).unwrap() as i32); java_value } {
+                        if ({ let java_value = ((self.getCurrent()).unwrap() as i32); java_value }) == ({ let java_value = ((self.getTotal()).unwrap() as i32); java_value }) {
                             return Some(unsafe { crate::javax::servlet::jsp::tagext::TagSupport::TagSupport_EVAL_BODY_INCLUDE.clone() }.clone());
                         }
                         self.install();
-                    } else if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!(storeFrontData).INSTALL_COMPLETE.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                    } else if ({ let java_value = (self.getCommand().cmp(&({ let java_field = jcall!(storeFrontData).INSTALL_COMPLETE.clone(); java_field }).clone()) as i32); java_value }) == 0 {
                         self.sendStoreCreatedEmails();
                     } else {
                         return Some(self.base.doStartTag());

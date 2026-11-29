@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.math
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -60,10 +60,10 @@ impl AngleIncrementInfo {
         this.angleIncrement = angleIncrement.clone();
         let mut angleFactory: Option<Rc<RefCell<AngleFactory>>> = AngleFactory::getInstance();
         let mut smallIntegerSingletonFactory: Option<Rc<RefCell<SmallIntegerSingletonFactory>>> = SmallIntegerSingletonFactory::getInstance();
-        this.DOWN_FRAME = { let java_value = (jcall!(smallIntegerSingletonFactory).getAt(((jcall!({ let java_field = jcall!(angleFactory).DOWN.clone(); java_field }).getValue()) as i32) / ((this.angleIncrement) as i32))).clone(); java_value };
-        this.UP_FRAME = { let java_value = (jcall!(smallIntegerSingletonFactory).getAt(((jcall!({ let java_field = jcall!(angleFactory).UP.clone(); java_field }).getValue()) as i32))).clone(); java_value };
-        this.LEFT_FRAME = { let java_value = (jcall!(smallIntegerSingletonFactory).getAt(((jcall!({ let java_field = jcall!(angleFactory).LEFT.clone(); java_field }).getValue()) as i32) / ((this.angleIncrement) as i32))).clone(); java_value };
-        this.RIGHT_FRAME = { let java_value = (jcall!(smallIntegerSingletonFactory).getAt(((jcall!({ let java_field = jcall!(angleFactory).RIGHT.clone(); java_field }).getValue()) as i32) / ((this.angleIncrement) as i32))).clone(); java_value };
+        this.DOWN_FRAME = { let java_value = (jcall!(smallIntegerSingletonFactory).getAt(((jcall!(({ let java_field = jcall!(angleFactory).DOWN.clone(); java_field })).getValue()) as i32) / ((this.angleIncrement) as i32))).clone(); java_value };
+        this.UP_FRAME = { let java_value = (jcall!(smallIntegerSingletonFactory).getAt(((jcall!(({ let java_field = jcall!(angleFactory).UP.clone(); java_field })).getValue()) as i32))).clone(); java_value };
+        this.LEFT_FRAME = { let java_value = (jcall!(smallIntegerSingletonFactory).getAt(((jcall!(({ let java_field = jcall!(angleFactory).LEFT.clone(); java_field })).getValue()) as i32) / ((this.angleIncrement) as i32))).clone(); java_value };
+        this.RIGHT_FRAME = { let java_value = (jcall!(smallIntegerSingletonFactory).getAt(((jcall!(({ let java_field = jcall!(angleFactory).RIGHT.clone(); java_field })).getValue()) as i32) / ((this.angleIncrement) as i32))).clone(); java_value };
         this
     }
 

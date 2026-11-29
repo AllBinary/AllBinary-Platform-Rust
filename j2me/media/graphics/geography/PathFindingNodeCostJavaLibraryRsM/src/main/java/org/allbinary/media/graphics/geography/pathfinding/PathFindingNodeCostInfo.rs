@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.graphics.geography.pathfinding
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -74,7 +74,7 @@ impl PathFindingNodeCostInfo {
     // throws Exception
     pub fn setCalculatedTotalCost(&mut self) {
         self.totalCostP = self.costFromStartP + self.costToEndP;
-        if self.totalCostP > (({ let java_field = jcall!(self.pathFindingNodeCostInfoData).MAX_NODE_COST.clone(); java_field }) as i64) {
+        if self.totalCostP > ((({ let java_field = jcall!(self.pathFindingNodeCostInfoData).MAX_NODE_COST.clone(); java_field })) as i64) {
             panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("Max Cost Exceeded"))));
         }
     }
@@ -91,14 +91,19 @@ impl PathFindingNodeCostInfo {
     
 
     pub fn compareTo(&mut self, mut pathFindingNodeCostInfo: Option<Rc<RefCell<PathFindingNodeCostInfo>>>) -> i32 {
-        return jcall!({ let java_field = jcall!(unsafe { java_lang.clone() }).Long.clone(); java_field }).compare(self.totalCostP.clone(), { let java_field = jcall!(pathFindingNodeCostInfo).totalCostP.clone(); java_field }.clone());
+        if self.totalCostP < ({ let java_field = jcall!(pathFindingNodeCostInfo).totalCostP.clone(); java_field }) {
+            return -1;
+        } else if self.totalCostP > ({ let java_field = jcall!(pathFindingNodeCostInfo).totalCostP.clone(); java_field }) {
+            return 1;
+        }
+        return 0;
     }
     
 
     pub fn toString(&mut self) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        jcall!(stringBuffer).append({ let java_argument = std::any::type_name_of_val(&self).to_string(); java_argument });
-        jcall!(stringBuffer).append({ let java_field = jcall!(CommonLabels::getInstance()).COLON_SEP.clone(); java_field }.clone());
+        jcall!(stringBuffer).append({ let java_argument = { let java_type: &str = &std::any::type_name::<Self>(); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }; java_argument });
+        jcall!(stringBuffer).append(({ let java_field = jcall!(CommonLabels::getInstance()).COLON_SEP.clone(); java_field }).clone());
         jcall!(stringBuffer).append(String::from("CostFromStart: "));
         jcall!(stringBuffer).appendlong(self.costFromStartP.clone());
         jcall!(stringBuffer).append(String::from(" CostToEnd: "));

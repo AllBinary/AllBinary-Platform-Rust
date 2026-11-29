@@ -12,7 +12,7 @@
 // 
 // Generated Code Do Not Modify
 // package org.allbinary.data.tree.dom
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -60,14 +60,14 @@ impl AbXslHelper {
 
     // throws Exception
     pub fn translate(&mut self, mut xslFile: Option<Rc<RefCell<AbFile>>>, mut xmlFile: Option<Rc<RefCell<AbFile>>>) -> String {
-        return { let java_arguments = (jcall!(xslFile).getAbsolutePath(), jcall!(xmlFile).getAbsolutePath(),); self.translate(java_arguments.0, java_arguments.1) };
+        return { let java_arguments = (jcall!(xslFile).getAbsolutePath(), jcall!(xmlFile).getAbsolutePath(),); self.translate_String_String(java_arguments.0, java_arguments.1) };
     }
     
 
     // throws Exception
     // Java overloaded method: Rust needs a different name
     pub fn translate_AbPath_AbPath(&mut self, mut xslPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>>, mut xmlPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>>) -> String {
-        return { let java_arguments = (jcall!(xslPath).getPath(), jcall!(xmlPath).getPath(),); self.translate(java_arguments.0, java_arguments.1) };
+        return { let java_arguments = (jcall!(xslPath).getPath(), jcall!(xmlPath).getPath(),); self.translate_String_String(java_arguments.0, java_arguments.1) };
     }
     
 

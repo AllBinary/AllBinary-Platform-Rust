@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.transform.info
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -100,13 +100,13 @@ impl TransformInfoDomNodeView {
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
         let mut transformInfoData: Option<Rc<RefCell<TransformInfoData>>> = TransformInfoData::getInstance();
-        let mut subViewNode: Option<Rc<RefCell<Node>>> = jcall!(document).createElement({ let java_field = jcall!(transformInfoData).NAME.clone(); java_field }.clone());
-        let mut viewNameAttr: Option<Rc<RefCell<Attr>>> = jcall!(document).createAttribute({ let java_field = jcall!(transformInfoData).NAME.clone(); java_field }.clone());
+        let mut subViewNode: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(({ let java_field = jcall!(transformInfoData).NAME.clone(); java_field }).clone());
+        let mut viewNameAttr: Option<Rc<RefCell<Attr>>> = jcall!(document).createAttribute(({ let java_field = jcall!(transformInfoData).NAME.clone(); java_field }).clone());
         jcall!(viewNameAttr).setValue({ let java_argument = jcall!(self.getTransformInfoInterface()).getName(); java_argument });
         let mut componentNodeAttributes: Option<Rc<RefCell<NamedNodeMap>>> = jcall!(subViewNode).getAttributes();
         jcall!(componentNodeAttributes).setNamedItem(viewNameAttr.clone());
         if true {
-            let mut mappedNameAttr: Option<Rc<RefCell<Attr>>> = jcall!(document).createAttribute({ let java_field = jcall!(transformInfoData).MAPPED.clone(); java_field }.clone());
+            let mut mappedNameAttr: Option<Rc<RefCell<Attr>>> = jcall!(document).createAttribute(({ let java_field = jcall!(transformInfoData).MAPPED.clone(); java_field }).clone());
             jcall!(mappedNameAttr).setValue(self.getMappedName());
             jcall!(componentNodeAttributes).setNamedItem(mappedNameAttr.clone());
         }

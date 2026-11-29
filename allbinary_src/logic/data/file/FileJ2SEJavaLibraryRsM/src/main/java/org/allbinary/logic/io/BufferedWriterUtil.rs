@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.io
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -78,7 +78,7 @@ impl BufferedWriterUtil {
     pub fn overwrite(&mut self, mut path: String, mut data: String) {
         let mut abFile: Option<Rc<RefCell<AbFile>>> = AbFile::createAbFile(path.clone());
         if jcall!(abFile).exists() {
-            jcall!(self.logUtil).putF(format!("{}{}", self.REMOVING_OLD, path), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).CREATE.clone(); java_field }.clone());
+            jcall!(self.logUtil).putF(format!("{}{}", self.REMOVING_OLD, path), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).CREATE.clone(); java_field }).clone());
             jcall!(abFile).delete();
         } else {
             let mut name: String = jcall!(AbPathData::getInstance()).removeNameFromPath(path.clone());
@@ -86,10 +86,10 @@ impl BufferedWriterUtil {
             if jcall!(abFileDirectory).exists() {
             } else {
                 let mut stringBuilder: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuilder).append({ let java_field = jcall!(self.commonStrings).CREATE.clone(); java_field }.clone()).append({ let java_field = jcall!(self.commonLabels).COLON_SEP.clone(); java_field }.clone()).append(name.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).CREATE.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuilder).append(({ let java_field = jcall!(self.commonStrings).CREATE.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.commonLabels).COLON_SEP.clone(); java_field }).clone()).append(name.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).CREATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 let mut result: bool = jcall!(abFileDirectory).mkdirs();
                 jcall!(stringBuilder).delete(0, jcall!(stringBuilder).length());
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuilder).append({ let java_field = jcall!(self.commonLabels).RESULT_.clone(); java_field }.clone()).appendboolean(result.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).CREATE.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuilder).append(({ let java_field = jcall!(self.commonLabels).RESULT_.clone(); java_field }).clone()).appendboolean(result.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).CREATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             }
         }
         self.write(abFile.clone(), data.clone());
@@ -100,7 +100,7 @@ impl BufferedWriterUtil {
     // Java overloaded method: Rust needs a different name
     pub fn overwrite_AbFile_String(&mut self, mut abFile: Option<Rc<RefCell<AbFile>>>, mut data: String) {
         if jcall!(abFile).exists() {
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", self.REMOVING_OLD, jcall!(abFile).getPath()), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).CREATE.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", self.REMOVING_OLD, jcall!(abFile).getPath()), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).CREATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             jcall!(abFile).delete();
         } else {
             let mut name: String = jcall!(AbPathData::getInstance()).removeNameFromPath(jcall!(abFile).getAbsolutePath());
@@ -108,10 +108,10 @@ impl BufferedWriterUtil {
             if jcall!(abFileDirectory).exists() {
             } else {
                 let mut stringBuilder: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuilder).append({ let java_field = jcall!(self.commonStrings).CREATE.clone(); java_field }.clone()).append({ let java_field = jcall!(self.commonLabels).COLON_SEP.clone(); java_field }.clone()).append(name.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).CREATE.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuilder).append(({ let java_field = jcall!(self.commonStrings).CREATE.clone(); java_field }).clone()).append(({ let java_field = jcall!(self.commonLabels).COLON_SEP.clone(); java_field }).clone()).append(name.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).CREATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 let mut result: bool = jcall!(abFileDirectory).mkdirs();
                 jcall!(stringBuilder).delete(0, jcall!(stringBuilder).length());
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuilder).append({ let java_field = jcall!(self.commonLabels).RESULT_.clone(); java_field }.clone()).appendboolean(result.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).CREATE.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuilder).append(({ let java_field = jcall!(self.commonLabels).RESULT_.clone(); java_field }).clone()).appendboolean(result.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).CREATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             }
         }
         self.write(abFile.clone(), data.clone());

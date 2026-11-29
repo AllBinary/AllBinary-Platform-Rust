@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.input
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -255,23 +255,23 @@ impl PCKeyFactory {
         this.u = PCGameKey::new(117, String::from("u"));
         this.v = PCGameKey::new(118, String::from("v"));
         this.w = PCGameKey::new(119, String::from("w"));
-        this.x = PCGameKey::new(120, { let java_field = jcall!(PositionStrings::getInstance()).X.clone(); java_field }.clone());
-        this.y = PCGameKey::new(121, { let java_field = jcall!(PositionStrings::getInstance()).Y.clone(); java_field }.clone());
+        this.x = PCGameKey::new(120, ({ let java_field = jcall!(PositionStrings::getInstance()).X.clone(); java_field }).clone());
+        this.y = PCGameKey::new(121, ({ let java_field = jcall!(PositionStrings::getInstance()).Y.clone(); java_field }).clone());
         this.z = PCGameKey::new(122, String::from("z"));
-        this.ZERO = PCGameKey::new(48, { let java_field = jcall!(CommonPhoneStrings::getInstance()).ZERO.clone(); java_field }.clone());
-        this.ONE = PCGameKey::new(49, { let java_field = jcall!(CommonPhoneStrings::getInstance()).ONE.clone(); java_field }.clone());
-        this.TWO = PCGameKey::new(50, { let java_field = jcall!(CommonPhoneStrings::getInstance()).TWO.clone(); java_field }.clone());
-        this.THREE = PCGameKey::new(51, { let java_field = jcall!(CommonPhoneStrings::getInstance()).THREE.clone(); java_field }.clone());
-        this.FOUR = PCGameKey::new(52, { let java_field = jcall!(CommonPhoneStrings::getInstance()).FOUR.clone(); java_field }.clone());
-        this.FIVE = PCGameKey::new(53, { let java_field = jcall!(CommonPhoneStrings::getInstance()).FIVE.clone(); java_field }.clone());
-        this.SIX = PCGameKey::new(54, { let java_field = jcall!(CommonPhoneStrings::getInstance()).SIX.clone(); java_field }.clone());
-        this.SEVEN = PCGameKey::new(55, { let java_field = jcall!(CommonPhoneStrings::getInstance()).SEVEN.clone(); java_field }.clone());
-        this.EIGHT = PCGameKey::new(56, { let java_field = jcall!(CommonPhoneStrings::getInstance()).EIGHT.clone(); java_field }.clone());
-        this.NINE = PCGameKey::new(57, { let java_field = jcall!(CommonPhoneStrings::getInstance()).NINE.clone(); java_field }.clone());
-        this.DPAD_UP = PCGameKey::new(38, { let java_field = jcall!(CommonPhoneStrings::getInstance()).UP.clone(); java_field }.clone());
-        this.DPAD_DOWN = PCGameKey::new(40, { let java_field = jcall!(CommonPhoneStrings::getInstance()).DOWN.clone(); java_field }.clone());
-        this.DPAD_LEFT = PCGameKey::new(37, { let java_field = jcall!(CommonPhoneStrings::getInstance()).LEFT.clone(); java_field }.clone());
-        this.DPAD_RIGHT = PCGameKey::new(39, { let java_field = jcall!(CommonPhoneStrings::getInstance()).RIGHT.clone(); java_field }.clone());
+        this.ZERO = PCGameKey::new(48, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).ZERO.clone(); java_field }).clone());
+        this.ONE = PCGameKey::new(49, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).ONE.clone(); java_field }).clone());
+        this.TWO = PCGameKey::new(50, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).TWO.clone(); java_field }).clone());
+        this.THREE = PCGameKey::new(51, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).THREE.clone(); java_field }).clone());
+        this.FOUR = PCGameKey::new(52, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).FOUR.clone(); java_field }).clone());
+        this.FIVE = PCGameKey::new(53, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).FIVE.clone(); java_field }).clone());
+        this.SIX = PCGameKey::new(54, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).SIX.clone(); java_field }).clone());
+        this.SEVEN = PCGameKey::new(55, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).SEVEN.clone(); java_field }).clone());
+        this.EIGHT = PCGameKey::new(56, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).EIGHT.clone(); java_field }).clone());
+        this.NINE = PCGameKey::new(57, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).NINE.clone(); java_field }).clone());
+        this.DPAD_UP = PCGameKey::new(38, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).UP.clone(); java_field }).clone());
+        this.DPAD_DOWN = PCGameKey::new(40, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).DOWN.clone(); java_field }).clone());
+        this.DPAD_LEFT = PCGameKey::new(37, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).LEFT.clone(); java_field }).clone());
+        this.DPAD_RIGHT = PCGameKey::new(39, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).RIGHT.clone(); java_field }).clone());
         this.DPAD_UP2 = this.DPAD_UP.clone();
         this.DPAD_DOWN2 = this.DPAD_DOWN.clone();
         this.DPAD_LEFT2 = this.DPAD_LEFT.clone();
@@ -279,9 +279,9 @@ impl PCKeyFactory {
         this.COMMA = PCGameKey::new(44, String::from("COMMA"));
         this.SPACE = PCGameKey::new(32, String::from("SPACE"));
         this.DEL = PCGameKey::new(46, String::from("DEL"));
-        this.STAR = PCGameKey::new(42, { let java_field = jcall!(CommonPhoneStrings::getInstance()).STAR.clone(); java_field }.clone());
+        this.STAR = PCGameKey::new(42, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).STAR.clone(); java_field }).clone());
         this.QUESTION = PCGameKey::new(47, String::from("?"));
-        this.PERIOD = PCGameKey::new(46, { let java_field = jcall!(CommonSeps::getInstance()).PERIOD.clone(); java_field }.clone());
+        this.PERIOD = PCGameKey::new(46, ({ let java_field = jcall!(CommonSeps::getInstance()).PERIOD.clone(); java_field }).clone());
         this.ESCAPE = PCGameKey::new(27, String::from("Esc"));
         this.BACK_SPACE = PCGameKey::new(8, String::from("Backspace"));
         this

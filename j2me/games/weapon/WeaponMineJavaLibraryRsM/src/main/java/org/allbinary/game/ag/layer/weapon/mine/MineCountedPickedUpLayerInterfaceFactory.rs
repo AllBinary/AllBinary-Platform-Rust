@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.layer.weapon.mine
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -64,13 +64,13 @@ impl MineCountedPickedUpLayerInterfaceFactory {
 
     pub fn new_struct() -> Self {
         let mut this = Self {
-            base: CountedPickedUpLayerInterfaceFactory::new_struct({ let java_field = jcall!(PickedUpLayerTypeFactory::getInstance()).MINE.clone(); java_field }.clone(), IconLayerFactory::getInstance(jcall!(jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).get({ let java_field = jcall!(MineWeaponResources::MineWeaponResources::getInstance()).DROP_ICON_RESOURCE.clone(); java_field }.clone())).getInstance(0), 10, 10), jcall!(jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).get({ let java_field = jcall!(MineWeaponResources::MineWeaponResources::getInstance()).DROP_RESOURCE.clone(); java_field }.clone())).getInstance(0)),
+            base: CountedPickedUpLayerInterfaceFactory::new_struct(({ let java_field = jcall!(PickedUpLayerTypeFactory::getInstance()).MINE.clone(); java_field }).clone(), IconLayerFactory::getInstance(jcall!(jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).get(({ let java_field = jcall!(MineWeaponResources::MineWeaponResources::getInstance()).DROP_ICON_RESOURCE.clone(); java_field }).clone())).getInstance(0), 10, 10), jcall!(jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).get(({ let java_field = jcall!(MineWeaponResources::MineWeaponResources::getInstance()).DROP_RESOURCE.clone(); java_field }).clone())).getInstance(0)),
             weaponLayerCircularStaticPool: None,
             weaponProperties: None,
             smallIntegerSingletonFactory: None,
         };
         this.weaponLayerCircularStaticPool = MineLayerCircularStaticPool::MineLayerCircularStaticPool::getInstance();
-        this.weaponProperties = WeaponProperties::new(-1_i64, -1_i64, 0, 8000, ((10) as i16));
+        this.weaponProperties = WeaponProperties::new(-1_i64, -1_i64, 0_i64.clone(), 8000, ((10) as i16));
         this.smallIntegerSingletonFactory = SmallIntegerSingletonFactory::getInstance();
         // super(...) is in the struct literal above
         this
@@ -95,7 +95,7 @@ impl MineCountedPickedUpLayerInterfaceFactory {
     pub fn getNextInstance(&mut self, mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>, mut x: i32, mut y: i32, mut z: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> {
         let mut sourceLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = { let java_object = (jcall!(hashtable).get(crate::java_into_object(crate::java_into_object((jcall!(self.smallIntegerSingletonFactory).getAt(0)).clone())))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>>().expect("ClassCastException").clone()) };
         let mut angle: Option<i32> = { let java_object = (jcall!(hashtable).get(crate::java_into_object(crate::java_into_object((jcall!(self.smallIntegerSingletonFactory).getAt(1)).clone())))).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<i32>().copied().or_else(|| object.downcast_ref::<Option<i32>>().copied().flatten()).expect("ClassCastException") }) };
-        let mut scoreableInterface: Option<Rc<RefCell<dyn ScoreableInterface>>> = (|| -> Option<Rc<RefCell<dyn ScoreableInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to ScoreableInterface") })();
+        let mut scoreableInterface: Option<Rc<RefCell<dyn ScoreableInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to ScoreableInterface");
         return { let java_receiver = self.weaponLayerCircularStaticPool.clone(); let java_arguments = (sourceLayerInterface.clone(), x.clone(), y.clone(), z.clone(), ((angle).unwrap() as i32), 0, self.weaponProperties.clone(), scoreableInterface.clone(),); let java_result = jcall!(java_receiver).getInstanceWeaponLayer(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5, java_arguments.6, java_arguments.7); java_result }.map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>);
     }
 }

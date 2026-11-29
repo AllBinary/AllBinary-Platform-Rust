@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.dhtml.html
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -103,7 +103,7 @@ impl HtmlForm {
 
     pub fn toString(&mut self) -> String {
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
-        let mut result: String = { let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone();
+        let mut result: String = ({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone();
         let mut inputArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(self.inputs).toArray();
         let mut inputSize: i32 = (inputArray.len() as i32).clone();
         result = self.FORMBEGIN.clone();
@@ -115,7 +115,7 @@ impl HtmlForm {
         result += &String::from("\" ");
         result += &self.END.clone();
         for i in (0..inputSize) {
-            result += &{ let java_object = (inputArray[(i) as usize]).clone(); let value = jcall!(java_object); value.as_ref().downcast_ref::<String>().cloned().unwrap_or_else(|| format!("{:?}", value.as_ref().type_id())) };
+            result += &{ let java_object = (inputArray[(i) as usize]).clone(); let value = jcall!(java_object); let value = value.as_ref(); if let Some(text) = value.downcast_ref::<String>() { text.clone() } else if let Some(number) = value.downcast_ref::<i32>() { number.to_string() } else if let Some(number) = value.downcast_ref::<i64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f32>() { number.to_string() } else { format!("{:?}", value.type_id()) } };
             result += &String::from(" ");
         }
         result += &self.FORMEND.clone();

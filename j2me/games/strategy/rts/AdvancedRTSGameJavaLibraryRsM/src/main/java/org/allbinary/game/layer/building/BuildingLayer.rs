@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.building
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -63,6 +63,7 @@ use crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelper;
 use crate::org::allbinary::util::BasicArrayListS::BasicArrayListS;
 use crate::org::allbinary::game::multiplayer::layer::RemoteInfo::RemoteInfo;
 use crate::org::allbinary::util::ABHashtable::ABHashtable;
+use crate::org::allbinary::animation::RotationAnimation::RotationAnimation;
 use crate::java::lang::Exception::*;
 use super::BuildingPropertiesFactory::BuildingPropertiesFactory;
 use super::BuildingInfoHudPaintable::BuildingInfoHudPaintable;
@@ -89,8 +90,18 @@ pub struct BuildingLayer {
     pub timeDelayHelper: Option<Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>>,
 }
 
-// impl RotationAnimationInterfaceCompositeInterface for BuildingLayer with the methods of the trait
-// impl TrackingEventListenerInterface for BuildingLayer with the methods of the trait
+impl RotationAnimationInterfaceCompositeInterface for BuildingLayer {
+    fn getRotationAnimationInterface(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn>>> { Self::getRotationAnimationInterface(self) }
+    fn setFrame(&mut self, mut index: i32) { Self::setFrame(self, index) }
+}
+impl crate::org::allbinary::animation::IndexedAnimationInterfaceCompositeInterface::IndexedAnimationInterfaceCompositeInterface for BuildingLayer {
+}
+impl TrackingEventListenerInterface for BuildingLayer {
+    fn onMovement(&mut self, mut trackingEvent: Option<Rc<RefCell<TrackingEvent>>>) { Self::onMovement(self, trackingEvent) }
+}
+impl crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface for BuildingLayer {
+    fn onEvent(&mut self, p1: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) { crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayer::onEvent(crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn::as_AllBinaryGameLayer_mut(self), p1) }
+}
 impl crate::org::allbinary::game::layer::PathFindingLayerInterface::PathFindingLayerInterface for BuildingLayer {
     fn getEndGeographicMapCellPositionList(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> { Self::getEndGeographicMapCellPositionList(self) }
     fn shouldHandleStartSameAsEnd(&mut self) -> bool { Self::shouldHandleStartSameAsEnd(self) }
@@ -183,9 +194,6 @@ impl crate::org::allbinary::game::input::GameInputInterface::GameInputInterface 
     fn processInput(&mut self, p1: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) { crate::org::allbinary::game::layer::RTSLayer::RTSLayer::processInput(crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn::as_RTSLayer_mut(self), p1) }
     fn initInputProcessors(&mut self) { crate::org::allbinary::game::layer::RTSLayer::RTSLayer::initInputProcessors(crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn::as_RTSLayer_mut(self)) }
 }
-impl crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface for BuildingLayer {
-    fn onEvent(&mut self, p1: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) { crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayer::onEvent(crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn::as_AllBinaryGameLayer_mut(self), p1) }
-}
 impl crate::org::allbinary::game::combat::destroy::DestroyableInterface::DestroyableInterface for BuildingLayer {
     fn isDestroyed(&mut self) -> bool { crate::org::allbinary::game::layer::RTSLayer::RTSLayer::isDestroyed(crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn::as_RTSLayer_mut(self)) }
 }
@@ -203,7 +211,7 @@ impl BuildingLayer {
     pub fn createSimulated() -> Option<Rc<RefCell<BuildingLayer>>> {
         let mut nullAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>> = NullAnimationFactory::getFactoryInstance().map(|reference| reference as Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>);
         let mut nullIndexedAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>> = NullIndexedAnimationFactory::getFactoryInstance().map(|reference| reference as Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>);
-        return BuildingLayer::new(crate::org::allbinary::game::multiplayer::layer::RemoteInfo::RemoteInfo_REMOTE_INFO.with(Clone::clone).clone(), SimulatedBuildingPropertiesFactory::SimulatedBuildingPropertiesFactory::getInstance().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::building::BuildingPropertiesFactory::BuildingPropertiesFactoryDyn>>), AdvancedRTSProperties::createPropertiesSimulated(), { let java_field = jcall!(GroupFactory::getInstance()).NULL_GROUP_ARRAY.clone(); java_field }.clone(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(), crate::org::allbinary::game::health::Health::Health_NULL_HEALTH.with(Clone::clone).clone(), NullRTSFormInputFactory::getInstance(), nullAnimationInterfaceFactoryInterface.clone(), nullIndexedAnimationInterfaceFactoryInterface.clone(), nullAnimationInterfaceFactoryInterface.clone(), nullAnimationInterfaceFactoryInterface.clone(), nullIndexedAnimationInterfaceFactoryInterface.clone(), NullIndexedAnimationFactory::getFactoryInstance().map(|reference| reference as Rc<RefCell<dyn ProceduralAnimationInterfaceFactoryInterface>>), crate::org::allbinary::graphics::RectangleFactory::RectangleFactory_SINGLETON.with(Clone::clone).clone(), 0, 0);
+        return BuildingLayer::new(crate::org::allbinary::game::multiplayer::layer::RemoteInfo::RemoteInfo_REMOTE_INFO.with(Clone::clone).clone(), SimulatedBuildingPropertiesFactory::SimulatedBuildingPropertiesFactory::getInstance().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::building::BuildingPropertiesFactory::BuildingPropertiesFactoryDyn>>), AdvancedRTSProperties::createPropertiesSimulated(), ({ let java_field = jcall!(GroupFactory::getInstance()).NULL_GROUP_ARRAY.clone(); java_field }).clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), crate::org::allbinary::game::health::Health::Health_NULL_HEALTH.with(Clone::clone).clone(), NullRTSFormInputFactory::getInstance(), nullAnimationInterfaceFactoryInterface.clone(), nullIndexedAnimationInterfaceFactoryInterface.clone(), nullAnimationInterfaceFactoryInterface.clone(), nullAnimationInterfaceFactoryInterface.clone(), nullIndexedAnimationInterfaceFactoryInterface.clone(), NullIndexedAnimationFactory::getFactoryInstance().map(|reference| reference as Rc<RefCell<dyn ProceduralAnimationInterfaceFactoryInterface>>), crate::org::allbinary::graphics::RectangleFactory::RectangleFactory_SINGLETON.with(Clone::clone).clone(), 0, 0);
     }
     
 
@@ -232,7 +240,7 @@ impl BuildingLayer {
         let this = Some(Rc::new(RefCell::new(Self::new_struct(remoteInfo.clone(), buildingPropertiesFactory.clone(), advancedRTSProperties.clone(), groupInterface.clone(), rootName.clone(), name.clone(), healthInterface.clone(), rtsFormInput.clone(), animationInterfaceFactoryInterface.clone(), emptyAnimationInterfaceFactoryInterface.clone(), baseAnimationInterfaceFactoryInterface.clone(), buildAnimationInterfaceFactoryInterface.clone(), verticleBuildAnimationInterfaceFactoryInterface.clone(), proceduralAnimationInterfaceFactoryInterface.clone(), rectangle.clone(), x.clone(), y.clone()))));
             jcall!(jcall!(this).getWaypointBehavior()).setWaypoint(Waypoint::new(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::PathFindingLayerInterface::PathFindingLayerInterface>>), SelectSound::getInstance()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::waypoint::Waypoint::WaypointDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::waypoint::WaypointBase::WaypointBaseDyn>>));
             jcall!(this).damageFloaters = { let java_value = (jcall!(buildingPropertiesFactory).getDamageFloaters(this.clone())).clone(); java_value };
-            jcall!(this).damageFloatersPaintableInterface = { let java_value = ({ let java_field = jcall!(buildingPropertiesFactory).as_BuildingPropertiesFactory_mut().damageFloatersPaintableInterface.clone(); java_field }).clone(); java_value }.clone();
+            jcall!(this).damageFloatersPaintableInterface = { let java_value = (({ let java_field = jcall!(buildingPropertiesFactory).as_BuildingPropertiesFactory_mut().damageFloatersPaintableInterface.clone(); java_field })).clone(); java_value }.clone();
             jcall!(this).healthBar = { let java_value = (jcall!(buildingPropertiesFactory).getHealthBar(this.clone())).clone(); java_value };
             jcall!(this).pathsHashtable = { let java_value = (jcall!(buildingPropertiesFactory).getHashtable()).clone(); java_value };
             jcall!(this).setMaxLevel(30);
@@ -267,7 +275,7 @@ impl BuildingLayer {
 
     pub fn onMovement(&mut self, mut trackingEvent: Option<Rc<RefCell<TrackingEvent>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> { panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to AdvancedRTSGameLayer") })();
+            let mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to AdvancedRTSGameLayer");
             if !match (&jcall!(layerInterface).getGroupInterface()[(0) as usize], &self.getGroupInterface()[(0) as usize]) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 jcall!(layerInterface).onMovementFound(self.trackingEvent.clone());
             }
@@ -276,7 +284,7 @@ impl BuildingLayer {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onMovement"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onMovement"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -341,7 +349,7 @@ impl BuildingLayer {
         self.base.downgrade();
         { let java_arguments = (self.getProductivity() - 1,); self.setProductivity(java_arguments.0) };
         { let java_arguments = (self.getEfficiency() - self.calculateEfficiency(),); self.setEfficiency(java_arguments.0) };
-        jcall!(self.getHealthInterface()).setMaxHealth({ let java_value = jcall!(self.getHealthInterface()).getMaxHealth(); java_value } - ((self.getLevel() + 1) * 100));
+        jcall!(self.getHealthInterface()).setMaxHealth(({ let java_value = jcall!(self.getHealthInterface()).getMaxHealth(); java_value }) - ((self.getLevel() + 1) * 100));
     }
     
 
@@ -349,7 +357,7 @@ impl BuildingLayer {
         self.base.upgrade();
         { let java_arguments = (self.getProductivity() + 1,); self.setProductivity(java_arguments.0) };
         { let java_arguments = (self.getEfficiency() + self.calculateEfficiency(),); self.setEfficiency(java_arguments.0) };
-        jcall!(self.getHealthInterface()).setMaxHealth({ let java_value = jcall!(self.getHealthInterface()).getMaxHealth(); java_value } + (self.getLevel() * 100));
+        jcall!(self.getHealthInterface()).setMaxHealth(({ let java_value = jcall!(self.getHealthInterface()).getMaxHealth(); java_value }) + (self.getLevel() * 100));
     }
     
 
@@ -387,7 +395,7 @@ impl BuildingLayer {
     pub fn generateMoveOutOfBuildAreaPaths(&mut self) {
         let mut occupyList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(self.geographicMapCellPositionAreaBase).as_GeographicMapCellPositionAreaBase_mut().getOccupyingGeographicMapCellPositionList();
         let mut surroundList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(self.geographicMapCellPositionAreaBase).as_GeographicMapCellPositionAreaBase_mut().getSurroundingGeographicMapCellPositionList();
-        let mut NO_DIRECTION: Option<Rc<RefCell<Direction>>> = { let java_field = jcall!(DirectionFactory::getInstance()).NO_DIRECTION.clone(); java_field }.clone();
+        let mut NO_DIRECTION: Option<Rc<RefCell<Direction>>> = ({ let java_field = jcall!(DirectionFactory::getInstance()).NO_DIRECTION.clone(); java_field }).clone();
         let mut geographicMapDirectionUtil: Option<Rc<RefCell<GeographicMapDirectionUtil>>> = GeographicMapDirectionUtil::getInstance();
         let mut pathsList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = None;
         let mut occupyGeographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = None;
@@ -518,6 +526,16 @@ impl BuildingLayer {
     pub fn getStaticType() -> i32 {
         return 2;
     }
+    
+
+    pub fn getRotationAnimationInterface(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn>>> {
+        return self.base.getRotationAnimationInterface();
+    }
+    
+
+    pub fn setFrame(&mut self, mut index: i32) {
+        { let java_arguments = (index.clone(),); self.base.setFrame(java_arguments.0) };
+    }
 }
 impl std::ops::Deref for BuildingLayer {
     type Target = AdvancedRTSGameLayer;
@@ -550,6 +568,8 @@ impl crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn for BuildingLayer
     fn getSurroundingGeographicMapCellPositionList(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> { crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayer::getSurroundingGeographicMapCellPositionList(crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn::as_AdvancedRTSGameLayer_mut(self)) }
     fn isWaypointListEmptyOrOnlyTargets(&mut self) -> bool { crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayer::isWaypointListEmptyOrOnlyTargets(crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn::as_AdvancedRTSGameLayer_mut(self)) }
     fn buildingChase(&mut self, p1: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, p2: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>) -> bool { crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayer::buildingChase(crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn::as_AdvancedRTSGameLayer_mut(self), p1, p2) }
+    fn getRotationAnimationInterface(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn>>> { Self::getRotationAnimationInterface(self) }
+    fn setFrame(&mut self, mut index: i32) { Self::setFrame(self, index) }
 }
 impl crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn for BuildingLayer {
     fn as_AdvancedRTSGameLayer(&self) -> &crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayer { &self.base }

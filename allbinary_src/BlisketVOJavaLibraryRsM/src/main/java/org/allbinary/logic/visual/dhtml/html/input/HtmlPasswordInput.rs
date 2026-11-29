@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.dhtml.html.input
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -36,7 +36,7 @@ impl HtmlPasswordInput {
 
     pub fn new_struct(mut before: String, mut name: String, mut value: String, mut after: String) -> Self {
         let mut this = Self {
-            base: HtmlLengthInput::new_struct(before.clone(), { let java_field = jcall!(HtmlInputData::HtmlInputData::getInstance()).PASSWORD.clone(); java_field }.clone(), name.clone(), value.clone(), after.clone()),
+            base: HtmlLengthInput::new_struct(before.clone(), ({ let java_field = jcall!(HtmlInputData::HtmlInputData::getInstance()).PASSWORD.clone(); java_field }).clone(), name.clone(), value.clone(), after.clone()),
         };
         // super(...) is in the struct literal above
         this.setSize(Some((32) as i32));

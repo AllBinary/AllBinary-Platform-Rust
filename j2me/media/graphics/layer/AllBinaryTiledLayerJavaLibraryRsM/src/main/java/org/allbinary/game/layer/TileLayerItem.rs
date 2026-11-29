@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -36,7 +36,13 @@ pub struct TileLayerItem {
     pub tiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>>,
 }
 
-// impl ABCustomItemInterface for TileLayerItem with the methods of the trait
+impl ABCustomItemInterface for TileLayerItem {
+    fn getMinimumWidth(&mut self) -> i32 { Self::getMinimumWidth(self) }
+    fn getMinimumHeight(&mut self) -> i32 { Self::getMinimumHeight(self) }
+    fn getLabel(&mut self) -> String { Self::getLabel(self) }
+    fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) { Self::paintXY(self, graphics, x, y) }
+    fn paintUnselected(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) { Self::paintUnselected(self, graphics, x, y) }
+}
 
 impl TileLayerItem {
     
@@ -98,6 +104,11 @@ impl TileLayerItem {
 
     pub fn paintUnselected(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) {
     }
+    
+
+    pub fn getLabel(&mut self) -> String {
+        return self.base.getLabel();
+    }
 }
 impl std::ops::Deref for TileLayerItem {
     type Target = ABCustomItem;
@@ -113,6 +124,7 @@ impl crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn 
     fn setOwner(&mut self, mut owner: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Screen::ScreenDyn>>>) { Self::setOwner(self, owner) }
     fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) { Self::paintXY(self, graphics, x, y) }
     fn paintUnselected(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) { Self::paintUnselected(self, graphics, x, y) }
+    fn getLabel(&mut self) -> String { Self::getLabel(self) }
     fn getMinimumWidth(&mut self) -> i32 { Self::getMinimumWidth(self) }
     fn getMinimumHeight(&mut self) -> i32 { Self::getMinimumHeight(self) }
 }

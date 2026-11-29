@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.category
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -27,6 +27,8 @@ use crate::org::allbinary::logic::java::anyType::InterfaceUtil::InterfaceUtil;
 use crate::org::allbinary::string::CommonSeps::CommonSeps;
 use crate::org::w3c::dom::Document::Document;
 use crate::org::w3c::dom::Node::Node;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::CategoryInterface::CategoryInterface;
 
@@ -75,22 +77,22 @@ impl CategoryView {
 
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
-        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement({ let java_field = jcall!(CategoryData::CategoryData::getInstance()).NAME.clone(); java_field }.clone());
+        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(({ let java_field = jcall!(CategoryData::CategoryData::getInstance()).NAME.clone(); java_field }).clone());
         let mut childCategoryVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(self.categoryInterface).getChildNodes();
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).CATEGORY.clone(); java_field }.clone()) {
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).CATEGORY.clone(); java_field }).clone())) {
             { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Number Of Children: "), jcall!(childCategoryVector).size()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("toXmlNode"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         }
         let mut size: i32 = jcall!(childCategoryVector).size();
         for i in (0..size) {
             let mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(childCategoryVector).get(i.clone());
             let mut categoryPropertiesInterface: Option<Rc<RefCell<dyn CategoryPropertiesInterface>>> = None;
-            if InterfaceUtil::isImplemented_String_Any(String::from("CategoryPropertiesInterface"), anyType.clone()) {
+            if InterfaceUtil::isImplemented_String_Any(String::from("CategoryPropertiesInterface"), crate::java_into_object(anyType.clone())) {
                 categoryPropertiesInterface = { let java_object = (anyType).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn CategoryPropertiesInterface>>>>().expect("ClassCastException").clone()) };
-            } else if InterfaceUtil::isImplemented_String_Any(String::from("CategoryInterface"), anyType.clone()) {
+            } else if InterfaceUtil::isImplemented_String_Any(String::from("CategoryInterface"), crate::java_into_object(anyType.clone())) {
                 let mut categoryInterface: Option<Rc<RefCell<dyn CategoryInterface>>> = { let java_object = (anyType).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn CategoryInterface>>>>().expect("ClassCastException").clone()) };
                 categoryPropertiesInterface = { let java_value = (jcall!(categoryInterface).getProperties()).clone(); java_value };
             } else {
-                let mut isImpl: String = InterfaceUtil::viewAll(std::any::type_name_of_val(&anyType), { let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }.clone());
+                let mut isImpl: String = InterfaceUtil::viewAll(std::any::type_name_of_val(&anyType), ({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }).clone());
                 panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", format!("{}{}", String::from("CategoryView found unknown object.\n"), String::from("Show Testing:")), isImpl))));
             }
             let mut childCategoryNode: Option<Rc<RefCell<Node>>> = jcall!(CategoryPropertiesView::new(categoryPropertiesInterface.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::business::category::properties::CategoryPropertiesView::CategoryPropertiesViewDyn>>)).toXmlNode(document.clone());

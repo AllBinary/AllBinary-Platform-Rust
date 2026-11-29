@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.displayable.canvas
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -84,14 +84,14 @@ impl ImmediateCommandFormInputProcessor {
             { let java_arguments = (gameKeyEvent.clone(),); self.base.onPressGameKeyEvent(java_arguments.0) };
             if jcall!(self.timeHelper).isTimeTNT() {
                 self.processInputList();
-                jcall!({ let java_field = jcall!(self.gameCommandCanvas).as_GameCommandCanvas_mut().repaintBehavior.clone(); java_field }).onChangeRepaint(self.getCanvas().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>));
+                jcall!(({ let java_field = jcall!(self.gameCommandCanvas).as_GameCommandCanvas_mut().repaintBehavior.clone(); java_field })).onChangeRepaint(self.getCanvas().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>));
             }
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.gameInputStrings).ON_PRESS_GAME_KEY.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.gameInputStrings).ON_PRESS_GAME_KEY.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -103,14 +103,14 @@ impl ImmediateCommandFormInputProcessor {
             { let java_arguments = (gameKeyEvent.clone(),); self.base.onDownGameKeyEvent(java_arguments.0) };
             if jcall!(self.timeHelper).isTimeTNT() {
                 self.processInputList();
-                jcall!({ let java_field = jcall!(self.gameCommandCanvas).as_GameCommandCanvas_mut().repaintBehavior.clone(); java_field }).onChangeRepaint(self.getCanvas().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>));
+                jcall!(({ let java_field = jcall!(self.gameCommandCanvas).as_GameCommandCanvas_mut().repaintBehavior.clone(); java_field })).onChangeRepaint(self.getCanvas().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>));
             }
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.gameInputStrings).ON_DOWN_GAME_KEY.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.gameInputStrings).ON_DOWN_GAME_KEY.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -122,14 +122,14 @@ impl ImmediateCommandFormInputProcessor {
             { let java_arguments = (gameKeyEvent.clone(),); self.base.onUpGameKeyEvent(java_arguments.0) };
             if jcall!(self.timeHelper).isTimeTNT() {
                 self.processInputList();
-                jcall!({ let java_field = jcall!(self.gameCommandCanvas).as_GameCommandCanvas_mut().repaintBehavior.clone(); java_field }).onChangeRepaint(self.getCanvas().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>));
+                jcall!(({ let java_field = jcall!(self.gameCommandCanvas).as_GameCommandCanvas_mut().repaintBehavior.clone(); java_field })).onChangeRepaint(self.getCanvas().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>));
             }
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.gameInputStrings).ON_UP_GAME_KEY.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.gameInputStrings).ON_UP_GAME_KEY.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -140,14 +140,14 @@ impl ImmediateCommandFormInputProcessor {
             { let java_arguments = (motionGestureEvent.clone(),); self.base.onMotionGestureEvent(java_arguments.0) };
             if jcall!(self.timeHelper).isTimeTNT() {
                 self.processInputList();
-                jcall!({ let java_field = jcall!(self.gameCommandCanvas).as_GameCommandCanvas_mut().repaintBehavior.clone(); java_field }).onChangeRepaint(self.getCanvas().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>));
+                jcall!(({ let java_field = jcall!(self.gameCommandCanvas).as_GameCommandCanvas_mut().repaintBehavior.clone(); java_field })).onChangeRepaint(self.getCanvas().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>));
             }
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onMotionGestureEvent"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onMotionGestureEvent"), crate::java_into_object(e.clone()));
             }
         }
     }

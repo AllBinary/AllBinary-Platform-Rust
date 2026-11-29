@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.system.security.licensing
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -55,7 +55,7 @@ impl SetLicenseInitInfo {
             vector: None,
         };
         this.vector = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
-        jcall!(LicenseInitInfoUtil::getInstance()).setFilePath(format!("{}{}", PrintLicenseInitInfo_PATH.with(Clone::clone), { let java_field = jcall!(PATH_GLOBALS::getInstance()).INIT_PATH.clone(); java_field }));
+        jcall!(LicenseInitInfoUtil::getInstance()).setFilePath(format!("{}{}", crate::org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PrintLicenseInitInfo_PATH.with(Clone::clone), ({ let java_field = jcall!(PATH_GLOBALS::getInstance()).INIT_PATH.clone(); java_field })));
         for index in (1..(options.len() as i32)) {
             jcall!(this.vector).add(crate::java_into_object(options[(index) as usize].clone()));
         }
@@ -70,7 +70,7 @@ impl SetLicenseInitInfo {
     // throws Exception
     pub fn getLicenseInitInfo(&mut self) -> Option<Rc<RefCell<LicenseInitInfo>>> {
         let mut licenseInitInfoUtil: Option<Rc<RefCell<LicenseInitInfoUtil>>> = LicenseInitInfoUtil::getInstance();
-        if jcall!(FileFactory::getInstance()).isFile({ let java_field = jcall!(licenseInitInfoUtil).INITFILENAME.clone(); java_field }.clone()) {
+        if jcall!(FileFactory::getInstance()).isFile(({ let java_field = jcall!(licenseInitInfoUtil).INITFILENAME.clone(); java_field }).clone()) {
             return jcall!(licenseInitInfoUtil).read();
         } else {
             return LicenseInitInfo::new();
@@ -86,16 +86,11 @@ impl SetLicenseInitInfo {
             let mut licenseInitInfo: Option<Rc<RefCell<LicenseInitInfo>>> = self.getLicenseInitInfo();
             println!("{}", String::from("License Serv Example: http://www.dartstatistics.com/LicServ/serverssl.php"));
             jcall!(licenseInitInfo).clearServers();
-            let mut file: Option<Rc<RefCell<File>>> = File::new1(format!("{}{}", PrintLicenseInitInfo_PATH.with(Clone::clone), String::from("licenseservers.txt")));
+            let mut file: Option<Rc<RefCell<File>>> = File::new1(format!("{}{}", crate::org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PrintLicenseInitInfo_PATH.with(Clone::clone), String::from("licenseservers.txt")));
             let mut reader: Option<Rc<RefCell<FileReader>>> = FileReader::new(file.clone());
             let mut lineNumberReader: Option<Rc<RefCell<LineNumberReader>>> = LineNumberReader::new(reader.clone());
-            while true {
-                let mut line: String = jcall!(lineNumberReader).readLine();
-                if true {
-                    jcall!(licenseInitInfo).addServer(line.clone());
-                } else {
-                    break;
-                }
+            while jcall!(lineNumberReader).ready() {
+                jcall!(licenseInitInfo).addServer(jcall!(lineNumberReader).readLine());
             }
             jcall!(LicenseInitInfoUtil::getInstance()).write(licenseInitInfo.clone());
             jcall!(LicenseInitInfoUtil::getInstance()).read();

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.smtp.configuration.server
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -64,16 +64,16 @@ impl EmailServerConfigurationMapping {
 
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        jcall!(hashMap).put(crate::java_into_object(EmailServerConfigurationData_SERVER.with(Clone::clone).clone()), crate::java_into_object(jcall!(self.emailServerConfigurationInterface).getSmtpServer()));
-        jcall!(hashMap).put(crate::java_into_object(EmailServerConfigurationData_ACCOUNT.with(Clone::clone).clone()), crate::java_into_object(jcall!(self.emailServerConfigurationInterface).getAccountName()));
-        jcall!(hashMap).put(crate::java_into_object(EmailServerConfigurationData_PASSWORD.with(Clone::clone).clone()), crate::java_into_object(jcall!(self.emailServerConfigurationInterface).getPassword()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::EmailServerConfigurationData_SERVER.with(Clone::clone).clone()), crate::java_into_object(jcall!(self.emailServerConfigurationInterface).getSmtpServer()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::EmailServerConfigurationData_ACCOUNT.with(Clone::clone).clone()), crate::java_into_object(jcall!(self.emailServerConfigurationInterface).getAccountName()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::EmailServerConfigurationData_PASSWORD.with(Clone::clone).clone()), crate::java_into_object(jcall!(self.emailServerConfigurationInterface).getPassword()));
         return hashMap.clone();
     }
     
 
     // throws Exception
     pub fn getKey(&mut self) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
-        return crate::java_into_object(EmailServerConfigurationData_NAME.with(Clone::clone).clone());
+        return crate::java_into_object(crate::org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::EmailServerConfigurationData_NAME.with(Clone::clone).clone());
     }
     
 

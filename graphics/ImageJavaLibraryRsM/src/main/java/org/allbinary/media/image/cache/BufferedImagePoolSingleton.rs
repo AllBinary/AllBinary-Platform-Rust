@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.image.cache
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -52,15 +52,15 @@ impl BufferedImagePoolSingleton {
         let mut STATIC_BLOCK: String = String::from("Static Block");
         let mut instance: String = String::from("BufferedImagePoolSingleton");
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(logUtil).putF({ let java_field = jcall!(commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(instance.clone()), STATIC_BLOCK.clone());
-            unsafe { *BufferedImagePoolSingleton_poolInterface = PoolInterfaceFactory::getInstance(BufferedImageCacheableFactory::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::cache::CacheableInterfaceFactoryInterface::CacheableInterfaceFactoryInterface>>), { let java_field = jcall!(PoolTypeFactory::getInstance()).VECTOR_POOL.clone(); java_field }.clone(), { let java_field = jcall!(CachePolicyFactory::getInstance()).MAX_TIME_THOUSAND_MAX.clone(); java_field }.clone()) };
-            jcall!(logUtil).putF({ let java_field = jcall!(commonStrings).END.clone(); java_field }.clone(), crate::java_into_object(instance.clone()), STATIC_BLOCK.clone());
+            jcall!(logUtil).putF(({ let java_field = jcall!(commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(instance.clone()), STATIC_BLOCK.clone());
+            unsafe { *BufferedImagePoolSingleton_poolInterface = PoolInterfaceFactory::getInstance(BufferedImageCacheableFactory::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::cache::CacheableInterfaceFactoryInterface::CacheableInterfaceFactoryInterface>>), ({ let java_field = jcall!(PoolTypeFactory::getInstance()).VECTOR_POOL.clone(); java_field }).clone(), ({ let java_field = jcall!(CachePolicyFactory::getInstance()).MAX_TIME_THOUSAND_MAX.clone(); java_field }).clone()) };
+            jcall!(logUtil).putF(({ let java_field = jcall!(commonStrings).END.clone(); java_field }).clone(), crate::java_into_object(instance.clone()), STATIC_BLOCK.clone());
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(instance.clone()), STATIC_BLOCK.clone(), crate::java_into_object(e.clone()));
+            jcall!(logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(instance.clone()), STATIC_BLOCK.clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -79,6 +79,13 @@ impl BufferedImagePoolSingleton {
 
     pub fn getInstance() -> Option<Rc<RefCell<dyn PoolInterface>>> {
         return unsafe { BufferedImagePoolSingleton_poolInterface.clone() }.clone();
+    }
+
+    // Java class initialization: the static initializers, once
+    pub fn java_class_init() {
+        thread_local! { static JAVA_CLASS_INITIALIZED: std::cell::Cell<bool> = std::cell::Cell::new(false); }
+        if JAVA_CLASS_INITIALIZED.with(|initialized| initialized.replace(true)) { return; }
+        Self::static_init();
     }
 }
 

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.commerce.shipping
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -55,7 +55,7 @@ pub struct ShippingMethodsFactory {
     pub shippingVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
 }
 
-pub static ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRING: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::new());
+pub static mut ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRING: std::cell::LazyCell<String> = std::cell::LazyCell::new(|| String::new());
 pub static ShippingMethodsFactory_SHIPPINGMETHODSFILENAME: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("shippingMethods.xml"));
 
 impl ShippingMethodsFactory {
@@ -68,13 +68,13 @@ impl ShippingMethodsFactory {
     // Java static initializer: call this once at startup
     pub fn static_init() {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        let mut sep: String = { let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone();
+        let mut sep: String = ({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone();
         jcall!(stringBuffer).append(sep.clone());
         jcall!(stringBuffer).append(String::from("generic"));
         jcall!(stringBuffer).append(sep.clone());
         jcall!(stringBuffer).append(String::from("shipping"));
         jcall!(stringBuffer).append(sep.clone());
-        ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRING.with(Clone::clone) = { let java_value = (jcall!(stringBuffer).toString()).clone(); java_value };
+        unsafe { *ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRING = { let java_value = (jcall!(stringBuffer).toString()).clone(); java_value } };
     }
     
 
@@ -85,28 +85,28 @@ impl ShippingMethodsFactory {
             shippingVector: None,
         };
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        let mut sep: String = { let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone();
+        let mut sep: String = ({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone();
         jcall!(stringBuffer).append(URLGLOBALS::getMainPath());
-        jcall!(stringBuffer).append({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).XSLPATH.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).XSLPATH.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(storeFrontInterface).getName());
         jcall!(stringBuffer).append(sep.clone());
-        jcall!(stringBuffer).append(ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRING.with(Clone::clone).clone());
-        let mut abPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = (AbPath::new(jcall!(stringBuffer).toString(), ShippingMethodsFactory_SHIPPINGMETHODSFILENAME.with(Clone::clone).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone() /* as AbPath */;
-        let mut data: String = jcall!(CryptFileReader::new({ let java_field = jcall!(TransformInfoObjectConfigData::getInstance()).UNCRYPTED_EXTENSION.clone(); java_field }.clone(), { let java_field = jcall!(TransformInfoObjectConfigData::getInstance()).ENCRYPTED_EXTENSION.clone(); java_field }.clone())).get(abPath.clone());
+        jcall!(stringBuffer).append({ ShippingMethodsFactory::java_class_init(); unsafe { ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRING.clone() } }.clone());
+        let mut abPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = (AbPath::new(jcall!(stringBuffer).toString(), ShippingMethodsFactory_SHIPPINGMETHODSFILENAME.with(Clone::clone).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone();
+        let mut data: String = jcall!(CryptFileReader::new(({ let java_field = jcall!(TransformInfoObjectConfigData::getInstance()).UNCRYPTED_EXTENSION.clone(); java_field }).clone(), ({ let java_field = jcall!(TransformInfoObjectConfigData::getInstance()).ENCRYPTED_EXTENSION.clone(); java_field }).clone())).get(abPath.clone());
         this.document = { let java_value = (DomDocumentHelper::create1_String(data.clone())).clone(); java_value };
         this.shippingVector = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
-        let mut nodeList: Option<Rc<RefCell<NodeList>>> = jcall!(this.document).getElementsByTagName(ShippingMethodsData_NAME.with(Clone::clone).clone());
+        let mut nodeList: Option<Rc<RefCell<NodeList>>> = jcall!(this.document).getElementsByTagName(crate::org::allbinary::business::user::commerce::shipping::ShippingMethodsData::ShippingMethodsData_NAME.with(Clone::clone).clone());
         for index in (0..{ let java_bound = jcall!(nodeList).getLength(); java_bound }) {
             let mut node: Option<Rc<RefCell<Node>>> = jcall!(nodeList).item(index.clone());
             let mut shippingMethodNodeChildren: Option<Rc<RefCell<NodeList>>> = jcall!(node).getChildNodes();
-            let mut shippingMethodNameNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(ShippingMethodData_NAME.with(Clone::clone).clone(), shippingMethodNodeChildren.clone());
+            let mut shippingMethodNameNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(crate::org::allbinary::business::user::commerce::shipping::ShippingMethodData::ShippingMethodData_NAME.with(Clone::clone).clone(), shippingMethodNodeChildren.clone());
             let mut classNameNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(crate::org::allbinary::business::DynamicObjectData::DynamicObjectData_NAME.with(Clone::clone).clone(), jcall!(shippingMethodNameNode).getChildNodes());
             let mut shippingMethodClassName: String = DomNodeHelper::getTextNodeValue(classNameNode.clone());
             let mut shippingMethodInterface: Option<Rc<RefCell<dyn ShippingInterface>>> = (jcall!(AbeFactory::getInstance()).getInstance2(abeClientInformation.clone(), shippingMethodClassName.clone())).clone();
             jcall!(this.shippingVector).add(crate::java_into_object(shippingMethodInterface.clone()));
-            let mut defaultShippingMethodNameNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(ShippingMethodData_DEFAULT.with(Clone::clone).clone(), jcall!(shippingMethodNameNode).getChildNodes());
+            let mut defaultShippingMethodNameNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(crate::org::allbinary::business::user::commerce::shipping::ShippingMethodData::ShippingMethodData_DEFAULT.with(Clone::clone).clone(), jcall!(shippingMethodNameNode).getChildNodes());
             let mut defaultShippingMethodNameNodeValue: String = DomNodeHelper::getTextNodeValue(defaultShippingMethodNameNode.clone());
-            if true && (defaultShippingMethodNameNodeValue.cmp(&ShippingMethodData_DEFAULT.with(Clone::clone).clone()) as i32) == 0 {
+            if true && (defaultShippingMethodNameNodeValue.cmp(&crate::org::allbinary::business::user::commerce::shipping::ShippingMethodData::ShippingMethodData_DEFAULT.with(Clone::clone).clone()) as i32) == 0 {
                 this.defaultShippingMethodInterface = shippingMethodInterface.clone();
             }
         }
@@ -131,6 +131,13 @@ impl ShippingMethodsFactory {
 
     pub fn getDefaultInstance(&mut self) -> Option<Rc<RefCell<dyn ShippingInterface>>> {
         return self.defaultShippingMethodInterface.clone();
+    }
+
+    // Java class initialization: the static initializers, once
+    pub fn java_class_init() {
+        thread_local! { static JAVA_CLASS_INITIALIZED: std::cell::Cell<bool> = std::cell::Cell::new(false); }
+        if JAVA_CLASS_INITIALIZED.with(|initialized| initialized.replace(true)) { return; }
+        Self::static_init();
     }
 }
 

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.init.db
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -36,7 +36,7 @@ impl UserDbInitInfo {
 
     pub fn new_struct() -> Self {
         let mut this = Self {
-            base: DbInitInfo::new_struct(None, false),
+            base: DbInitInfo::new_struct(String::new().clone(), false),
         };
         // super(...) is in the struct literal above
         this
@@ -49,7 +49,7 @@ impl UserDbInitInfo {
 
     pub fn new_struct1(mut read: bool) -> Self {
         let mut this = Self {
-            base: DbInitInfo::new_struct(None, false),
+            base: DbInitInfo::new_struct(String::new().clone(), false),
         };
         // super(...) is in the struct literal above
         this

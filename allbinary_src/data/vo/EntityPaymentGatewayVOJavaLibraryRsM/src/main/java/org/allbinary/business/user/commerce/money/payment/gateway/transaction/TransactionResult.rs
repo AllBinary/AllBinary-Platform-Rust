@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.commerce.money.payment.gateway.transaction
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -84,9 +84,9 @@ impl TransactionResult {
         this.commonStrings = CommonStrings::getInstance();
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             this.result = result.clone();
-            let mut tokenizer: Option<Rc<RefCell<Tokenizer>>> = Tokenizer::new({ let java_field = jcall!(CommonSeps::getInstance()).AMPERSAND.clone(); java_field }.clone());
+            let mut tokenizer: Option<Rc<RefCell<Tokenizer>>> = Tokenizer::new(({ let java_field = jcall!(CommonSeps::getInstance()).AMPERSAND.clone(); java_field }).clone());
             let mut tokens: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(tokenizer).getTokensFromString(result.clone(), BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayListD::BasicArrayListDDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>));
-            let mut tokenizer2: Option<Rc<RefCell<Tokenizer>>> = Tokenizer::new({ let java_field = jcall!(CommonSeps::getInstance()).EQUALS.clone(); java_field }.clone());
+            let mut tokenizer2: Option<Rc<RefCell<Tokenizer>>> = Tokenizer::new(({ let java_field = jcall!(CommonSeps::getInstance()).EQUALS.clone(); java_field }).clone());
             let mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> = jcall!(tokenizer2).getTokens(tokens.clone());
             jcall!(this.keyValuePairs).putAll(hashtable.clone());
         })) {
@@ -95,7 +95,7 @@ impl TransactionResult {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut exceptionMessage: String = String::from("TransactionResult Constructor Failed");
-            jcall!(this.logUtil).putF(exceptionMessage.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+            jcall!(this.logUtil).putF(exceptionMessage.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
             }
         }
         this
@@ -138,28 +138,28 @@ impl TransactionResult {
     pub fn getAllPossibleKeys(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
         let mut paymentTransactionKeysFactory: Option<Rc<RefCell<PaymentTransactionKeysFactory>>> = PaymentTransactionKeysFactory::getInstance();
         let mut verisignResponseKeys: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
-        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!({ let java_field = jcall!(paymentTransactionKeysFactory).RESULT.clone(); java_field }).toString()));
-        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!({ let java_field = jcall!(paymentTransactionKeysFactory).PNREF.clone(); java_field }).toString()));
-        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!({ let java_field = jcall!(paymentTransactionKeysFactory).RESPMSG.clone(); java_field }).toString()));
-        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!({ let java_field = jcall!(paymentTransactionKeysFactory).AUTHCODE.clone(); java_field }).toString()));
-        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!({ let java_field = jcall!(paymentTransactionKeysFactory).AVSADDR.clone(); java_field }).toString()));
-        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!({ let java_field = jcall!(paymentTransactionKeysFactory).AVSZIP.clone(); java_field }).toString()));
-        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!({ let java_field = jcall!(paymentTransactionKeysFactory).ORIGRESULT.clone(); java_field }).toString()));
-        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!({ let java_field = jcall!(paymentTransactionKeysFactory).STATUS.clone(); java_field }).toString()));
-        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!({ let java_field = jcall!(paymentTransactionKeysFactory).FRAUDCODE.clone(); java_field }).toString()));
-        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!({ let java_field = jcall!(paymentTransactionKeysFactory).FRAUDMSG.clone(); java_field }).toString()));
-        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!({ let java_field = jcall!(paymentTransactionKeysFactory).ERRCODE.clone(); java_field }).toString()));
-        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!({ let java_field = jcall!(paymentTransactionKeysFactory).SCORE.clone(); java_field }).toString()));
-        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!({ let java_field = jcall!(paymentTransactionKeysFactory).REASON1.clone(); java_field }).toString()));
-        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!({ let java_field = jcall!(paymentTransactionKeysFactory).REASON2.clone(); java_field }).toString()));
-        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!({ let java_field = jcall!(paymentTransactionKeysFactory).REASON3.clone(); java_field }).toString()));
-        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!({ let java_field = jcall!(paymentTransactionKeysFactory).EXCEPTION1.clone(); java_field }).toString()));
-        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!({ let java_field = jcall!(paymentTransactionKeysFactory).EXCEPTION2.clone(); java_field }).toString()));
-        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!({ let java_field = jcall!(paymentTransactionKeysFactory).EXCEPTION3.clone(); java_field }).toString()));
-        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!({ let java_field = jcall!(paymentTransactionKeysFactory).EXCEPTION4.clone(); java_field }).toString()));
-        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!({ let java_field = jcall!(paymentTransactionKeysFactory).EXCEPTION5.clone(); java_field }).toString()));
-        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!({ let java_field = jcall!(paymentTransactionKeysFactory).EXCEPTION6.clone(); java_field }).toString()));
-        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!({ let java_field = jcall!(paymentTransactionKeysFactory).EXCEPTION7.clone(); java_field }).toString()));
+        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!(({ let java_field = jcall!(paymentTransactionKeysFactory).RESULT.clone(); java_field })).toString()));
+        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!(({ let java_field = jcall!(paymentTransactionKeysFactory).PNREF.clone(); java_field })).toString()));
+        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!(({ let java_field = jcall!(paymentTransactionKeysFactory).RESPMSG.clone(); java_field })).toString()));
+        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!(({ let java_field = jcall!(paymentTransactionKeysFactory).AUTHCODE.clone(); java_field })).toString()));
+        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!(({ let java_field = jcall!(paymentTransactionKeysFactory).AVSADDR.clone(); java_field })).toString()));
+        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!(({ let java_field = jcall!(paymentTransactionKeysFactory).AVSZIP.clone(); java_field })).toString()));
+        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!(({ let java_field = jcall!(paymentTransactionKeysFactory).ORIGRESULT.clone(); java_field })).toString()));
+        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!(({ let java_field = jcall!(paymentTransactionKeysFactory).STATUS.clone(); java_field })).toString()));
+        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!(({ let java_field = jcall!(paymentTransactionKeysFactory).FRAUDCODE.clone(); java_field })).toString()));
+        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!(({ let java_field = jcall!(paymentTransactionKeysFactory).FRAUDMSG.clone(); java_field })).toString()));
+        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!(({ let java_field = jcall!(paymentTransactionKeysFactory).ERRCODE.clone(); java_field })).toString()));
+        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!(({ let java_field = jcall!(paymentTransactionKeysFactory).SCORE.clone(); java_field })).toString()));
+        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!(({ let java_field = jcall!(paymentTransactionKeysFactory).REASON1.clone(); java_field })).toString()));
+        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!(({ let java_field = jcall!(paymentTransactionKeysFactory).REASON2.clone(); java_field })).toString()));
+        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!(({ let java_field = jcall!(paymentTransactionKeysFactory).REASON3.clone(); java_field })).toString()));
+        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!(({ let java_field = jcall!(paymentTransactionKeysFactory).EXCEPTION1.clone(); java_field })).toString()));
+        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!(({ let java_field = jcall!(paymentTransactionKeysFactory).EXCEPTION2.clone(); java_field })).toString()));
+        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!(({ let java_field = jcall!(paymentTransactionKeysFactory).EXCEPTION3.clone(); java_field })).toString()));
+        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!(({ let java_field = jcall!(paymentTransactionKeysFactory).EXCEPTION4.clone(); java_field })).toString()));
+        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!(({ let java_field = jcall!(paymentTransactionKeysFactory).EXCEPTION5.clone(); java_field })).toString()));
+        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!(({ let java_field = jcall!(paymentTransactionKeysFactory).EXCEPTION6.clone(); java_field })).toString()));
+        jcall!(verisignResponseKeys).add(crate::java_into_object(jcall!(({ let java_field = jcall!(paymentTransactionKeysFactory).EXCEPTION7.clone(); java_field })).toString()));
         return verisignResponseKeys.clone();
     }
     
@@ -174,7 +174,7 @@ impl TransactionResult {
                 jcall!(valueVector).add(crate::java_into_object(jcall!(self.keyValuePairs).get(crate::java_into_object(key.clone()))));
             } else {
                 let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
-                jcall!(valueVector).add(crate::java_into_object({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }.clone()));
+                jcall!(valueVector).add(crate::java_into_object(({ let java_field = jcall!(stringUtil).EMPTY_STRING.clone(); java_field }).clone()));
             }
         }
         return valueVector.clone();
@@ -182,107 +182,107 @@ impl TransactionResult {
     
 
     pub fn getPnRef(&mut self) -> String {
-        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).PNREF.clone(); java_field }).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!(({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).PNREF.clone(); java_field })).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
     }
     
 
     pub fn getRespMsg(&mut self) -> String {
-        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).RESPMSG.clone(); java_field }).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!(({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).RESPMSG.clone(); java_field })).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
     }
     
 
     pub fn getResult(&mut self) -> String {
-        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).RESULT.clone(); java_field }).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!(({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).RESULT.clone(); java_field })).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
     }
     
 
     pub fn getScore(&mut self) -> String {
-        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).SCORE.clone(); java_field }).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!(({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).SCORE.clone(); java_field })).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
     }
     
 
     pub fn getStatus(&mut self) -> String {
-        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).STATUS.clone(); java_field }).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!(({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).STATUS.clone(); java_field })).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
     }
     
 
     pub fn getFraudCode(&mut self) -> String {
-        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).FRAUDCODE.clone(); java_field }).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!(({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).FRAUDCODE.clone(); java_field })).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
     }
     
 
     pub fn getFraudMsg(&mut self) -> String {
-        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).FRAUDMSG.clone(); java_field }).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!(({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).FRAUDMSG.clone(); java_field })).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
     }
     
 
     pub fn getOrigResult(&mut self) -> String {
-        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).ORIGRESULT.clone(); java_field }).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!(({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).ORIGRESULT.clone(); java_field })).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
     }
     
 
     pub fn getAvsAddr(&mut self) -> String {
-        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).AVSADDR.clone(); java_field }).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!(({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).AVSADDR.clone(); java_field })).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
     }
     
 
     pub fn getAvsZip(&mut self) -> String {
-        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).AVSZIP.clone(); java_field }).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!(({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).AVSZIP.clone(); java_field })).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
     }
     
 
     pub fn getErrCode(&mut self) -> String {
-        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).ERRCODE.clone(); java_field }).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!(({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).ERRCODE.clone(); java_field })).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
     }
     
 
     pub fn getException1(&mut self) -> String {
-        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).EXCEPTION1.clone(); java_field }).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!(({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).EXCEPTION1.clone(); java_field })).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
     }
     
 
     pub fn getException2(&mut self) -> String {
-        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).EXCEPTION2.clone(); java_field }).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!(({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).EXCEPTION2.clone(); java_field })).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
     }
     
 
     pub fn getException3(&mut self) -> String {
-        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).EXCEPTION3.clone(); java_field }).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!(({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).EXCEPTION3.clone(); java_field })).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
     }
     
 
     pub fn getException4(&mut self) -> String {
-        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).EXCEPTION4.clone(); java_field }).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!(({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).EXCEPTION4.clone(); java_field })).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
     }
     
 
     pub fn getException5(&mut self) -> String {
-        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).EXCEPTION5.clone(); java_field }).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!(({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).EXCEPTION5.clone(); java_field })).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
     }
     
 
     pub fn getException6(&mut self) -> String {
-        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).EXCEPTION6.clone(); java_field }).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!(({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).EXCEPTION6.clone(); java_field })).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
     }
     
 
     pub fn getException7(&mut self) -> String {
-        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).EXCEPTION7.clone(); java_field }).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!(({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).EXCEPTION7.clone(); java_field })).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
     }
     
 
     pub fn getReason1(&mut self) -> String {
-        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).REASON1.clone(); java_field }).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!(({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).REASON1.clone(); java_field })).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
     }
     
 
     pub fn getReason2(&mut self) -> String {
-        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).REASON2.clone(); java_field }).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!(({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).REASON2.clone(); java_field })).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
     }
     
 
     pub fn getReason3(&mut self) -> String {
-        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).REASON3.clone(); java_field }).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        return { let java_object = ({ let java_receiver = self.keyValuePairs.clone(); let java_arguments = (crate::java_into_object(jcall!(({ let java_field = jcall!(PaymentTransactionKeysFactory::getInstance()).REASON3.clone(); java_field })).toString()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
     }
 }
 

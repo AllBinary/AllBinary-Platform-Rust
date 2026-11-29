@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -98,7 +98,7 @@ impl RTSLayerUtil {
         {
             let mut index: i32 = size.clone();
             while { index -= 1; index } >= 0 {
-            partInterface = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn>>> { panic!("ClassCastException: a Rust dyn PartInterface cannot be cast to BasicWeaponPart") })();
+            partInterface = panic!("ClassCastException: a Rust dyn PartInterface cannot be cast to BasicWeaponPart");
             jcall!(partInterface).setWeaponProperties({ let java_arguments = (jcall!(partInterface).getWeaponProperties(), jcall!(rtsLayer).as_RTSLayer_mut().getLevel(), jcall!(rtsLayer).as_RTSLayer_mut().getLevel() + 1,); self.createWeaponProperties(java_arguments.0, java_arguments.1, java_arguments.2) });
             }
         }
@@ -114,7 +114,7 @@ impl RTSLayerUtil {
         {
             let mut index: i32 = size.clone();
             while { index -= 1; index } >= 0 {
-            partInterface = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn>>> { panic!("ClassCastException: a Rust dyn PartInterface cannot be cast to BasicWeaponPart") })();
+            partInterface = panic!("ClassCastException: a Rust dyn PartInterface cannot be cast to BasicWeaponPart");
             jcall!(partInterface).setWeaponProperties({ let java_arguments = (jcall!(partInterface).getWeaponProperties(), jcall!(rtsLayer).as_RTSLayer_mut().getLevel(), jcall!(rtsLayer).as_RTSLayer_mut().getLevel() - 1,); self.createWeaponProperties(java_arguments.0, java_arguments.1, java_arguments.2) });
             }
         }
@@ -141,7 +141,7 @@ impl RTSLayerUtil {
         let mut partInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn>>> = None;
         let mut weaponProperties: Option<Rc<RefCell<WeaponProperties>>> = None;
         for index in (0..=size - 1).rev() {
-            partInterface = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn>>> { panic!("ClassCastException: a Rust dyn PartInterface cannot be cast to BasicWeaponPart") })();
+            partInterface = panic!("ClassCastException: a Rust dyn PartInterface cannot be cast to BasicWeaponPart");
             weaponProperties = { let java_value = (jcall!(partInterface).getWeaponProperties()).clone(); java_value };
             total += self.getWeaponPropertiesCost(weaponProperties.clone());
         }
@@ -158,7 +158,7 @@ impl RTSLayerUtil {
         let mut downgradeWeaponCost: i32 = 0;
         let mut currentWeaponCost: i32 = 0;
         for index in (0..=size - 1).rev() {
-            partInterface = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn>>> { panic!("ClassCastException: a Rust dyn PartInterface cannot be cast to BasicWeaponPart") })();
+            partInterface = panic!("ClassCastException: a Rust dyn PartInterface cannot be cast to BasicWeaponPart");
             weaponProperties = { let java_value = (jcall!(partInterface).getWeaponProperties()).clone(); java_value };
             downgradeWeaponCost = { let java_value = ({ let java_arguments = ({ let java_arguments = (weaponProperties.clone(), jcall!(rtsLayer).as_RTSLayer_mut().getLevel() - 1, jcall!(rtsLayer).as_RTSLayer_mut().getLevel(),); self.createWeaponProperties(java_arguments.0, java_arguments.1, java_arguments.2) },); self.getWeaponPropertiesCost(java_arguments.0) }).clone(); java_value };
             currentWeaponCost = self.getWeaponPropertiesCost(weaponProperties.clone());
@@ -179,7 +179,7 @@ impl RTSLayerUtil {
         let mut upgradedWeaponCost: i32 = 0;
         let mut currentWeaponCost: i32 = 0;
         for index in (0..=size - 1).rev() {
-            partInterface = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn>>> { panic!("ClassCastException: a Rust dyn PartInterface cannot be cast to BasicWeaponPart") })();
+            partInterface = panic!("ClassCastException: a Rust dyn PartInterface cannot be cast to BasicWeaponPart");
             weaponProperties = { let java_value = (jcall!(partInterface).getWeaponProperties()).clone(); java_value };
             upgradedWeaponCost = { let java_value = ({ let java_arguments = ({ let java_arguments = (weaponProperties.clone(), jcall!(rtsLayer).as_RTSLayer_mut().getLevel() + 1, jcall!(rtsLayer).as_RTSLayer_mut().getLevel(),); self.createWeaponProperties(java_arguments.0, java_arguments.1, java_arguments.2) },); self.getWeaponPropertiesCost(java_arguments.0) }).clone(); java_value };
             currentWeaponCost = self.getWeaponPropertiesCost(weaponProperties.clone());
@@ -204,10 +204,10 @@ impl RTSLayerUtil {
     pub fn createFakeRTSLayerHashtable(&mut self, mut baseRaceTrackGeographicMap: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::BaseRaceTrackGeographicMap::BaseRaceTrackGeographicMapDyn>>>) -> Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> {
         let mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashtable();
         let mut layerManager: Option<Rc<RefCell<FakeLayerManager>>> = FakeLayerManager::new(crate::org::allbinary::game::GameInfo::GameInfo_NONE.with(Clone::clone).clone());
-        jcall!(layerManager).setGeographicMapInterface(vec![baseRaceTrackGeographicMap.clone()]);
-        jcall!(hashtable).put(crate::java_into_object(AllBinaryGameLayerManager_ID.with(Clone::clone).clone()), crate::java_into_object(layerManager.clone()));
-        jcall!(hashtable).put(crate::java_into_object({ let java_field = jcall!(DirectionFactory::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object({ let java_field = jcall!(DirectionFactory::getInstance()).LEFT.clone(); java_field }.clone()));
-        jcall!(hashtable).put(crate::java_into_object({ let java_field = jcall!(self.groupCommonFactory).ID.clone(); java_field }.clone()), crate::java_into_object({ let java_field = jcall!(BasicGroupFactory::getInstance()).NONE_ARRAY.clone(); java_field }.clone()));
+        jcall!(layerManager).setGeographicMapInterface(vec![baseRaceTrackGeographicMap.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>)]);
+        jcall!(hashtable).put(crate::java_into_object(crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManager_ID.with(Clone::clone).clone()), crate::java_into_object(layerManager.clone()));
+        jcall!(hashtable).put(crate::java_into_object(({ let java_field = jcall!(DirectionFactory::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(({ let java_field = jcall!(DirectionFactory::getInstance()).LEFT.clone(); java_field }).clone()));
+        jcall!(hashtable).put(crate::java_into_object(({ let java_field = jcall!(self.groupCommonFactory).ID.clone(); java_field }).clone()), crate::java_into_object(({ let java_field = jcall!(BasicGroupFactory::getInstance()).NONE_ARRAY.clone(); java_field }).clone()));
         return hashtable.clone();
     }
 }

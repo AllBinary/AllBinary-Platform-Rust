@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.ai.scroller
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -71,8 +71,8 @@ impl TimedFireAI {
 
     // throws Exception
     pub fn processAI(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) {
-        let mut timeFiredInterface: Option<Rc<RefCell<dyn TimeFiredInterface>>> = (|| -> Option<Rc<RefCell<dyn TimeFiredInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to TimeFiredInterface") })();
-        if { let java_receiver = self.maxFireDelayTimeHelper.clone(); let java_arguments = ({ let java_field = jcall!(GameTickTimeDelayHelperFactory::getInstance()).startTime.clone(); java_field }.clone(),); let java_result = jcall!(java_receiver).isTime(java_arguments.0); java_result } && jcall!(timeFiredInterface).getLastFireTime() + (({ let java_field = jcall!(self.maxFireDelayTimeHelper).as_TimeDelayHelper_mut().delay.clone(); java_field }) as i64) < jcall!(self.maxFireDelayTimeHelper).getStartTime() {
+        let mut timeFiredInterface: Option<Rc<RefCell<dyn TimeFiredInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to TimeFiredInterface");
+        if { let java_receiver = self.maxFireDelayTimeHelper.clone(); let java_arguments = (({ let java_field = jcall!(GameTickTimeDelayHelperFactory::getInstance()).startTime.clone(); java_field }).clone(),); let java_result = jcall!(java_receiver).isTime(java_arguments.0); java_result } && jcall!(timeFiredInterface).getLastFireTime() + ((({ let java_field = jcall!(self.maxFireDelayTimeHelper).as_TimeDelayHelper_mut().delay.clone(); java_field })) as i64) < jcall!(self.maxFireDelayTimeHelper).getStartTime() {
             { let java_arguments = (crate::javax::microedition::lcdui::Canvas::Canvas_KEY_NUM1.with(Clone::clone).clone(),); self.base.processKeyAI(java_arguments.0) };
             jcall!(self.maxFireDelayTimeHelper).as_TimeDelayHelper_mut().delay = self.delay.clone();
         }

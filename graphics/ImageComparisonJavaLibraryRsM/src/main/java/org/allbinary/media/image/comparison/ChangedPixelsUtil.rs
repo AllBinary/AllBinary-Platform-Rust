@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.image.comparison
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -68,7 +68,7 @@ impl ChangedPixelsUtil {
         let mut bufferedImageCacheables: Vec<Option<Rc<RefCell<BufferedImageCacheable>>>> = Vec::new();
         let mut originalBufferedImage: Option<Rc<RefCell<BufferedImage>>> = jcall!(imageComparisonInfo).getBufferedImages()[(0) as usize].clone();
         bufferedImageCacheables = vec![None; (2) as usize];
-        let mut bufferedImageInfo: Option<Rc<RefCell<BufferedImageInfo>>> = BufferedImageInfoFactory::getInstance({ let java_field = jcall!(imageComparisonInfo).imageWidth.clone(); java_field }.clone(), { let java_field = jcall!(imageComparisonInfo).imageHeight.clone(); java_field }.clone(), jcall!(originalBufferedImage).getType());
+        let mut bufferedImageInfo: Option<Rc<RefCell<BufferedImageInfo>>> = BufferedImageInfoFactory::getInstance(({ let java_field = jcall!(imageComparisonInfo).imageWidth.clone(); java_field }).clone(), ({ let java_field = jcall!(imageComparisonInfo).imageHeight.clone(); java_field }).clone(), jcall!(originalBufferedImage).getType());
         let mut poolInterface: Option<Rc<RefCell<dyn PoolInterface>>> = BufferedImagePoolSingleton::getInstance();
         for index in (0..(bufferedImageCacheables.len() as i32)) {
             let mut bufferedImageCacheable: Option<Rc<RefCell<BufferedImageCacheable>>> = (jcall!(poolInterface).remove(crate::java_into_object(bufferedImageInfo.clone()))).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<BufferedImageCacheable>() }, "ClassCastException: not a BufferedImageCacheable"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<BufferedImageCacheable>) } });

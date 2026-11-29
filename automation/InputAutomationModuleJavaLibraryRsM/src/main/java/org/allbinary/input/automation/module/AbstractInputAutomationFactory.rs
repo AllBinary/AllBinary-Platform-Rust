@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -21,6 +21,7 @@ use crate::java::net::URL::URL;
 // use crate::javax::help::HelpSet::HelpSet;
 // use crate::javax::swing::*;
 use crate::org::allbinary::logic::java::help::JavaHelpUtil::JavaHelpUtil;
+use super::InputAutomationModuleFactoryInterface::InputAutomationModuleFactoryInterface;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -67,7 +68,7 @@ impl AbstractInputAutomationFactory {
         };
         this.name = name.clone();
         this.jPanel = jPanel.clone();
-        let mut url: Option<Rc<RefCell<URL>>> = jcall!(std::any::type_name_of_val(&this)).getResource(String::from("/help/Help.hs"));
+        let mut url: Option<Rc<RefCell<URL>>> = jcall!(std::any::type_name::<Self>()).getResource(String::from("/help/Help.hs"));
         this.helpSet = { let java_value = (jcall!(JavaHelpUtil::getInstance()).getHelpSet_URL(url.clone())).clone(); java_value };
         this
     }

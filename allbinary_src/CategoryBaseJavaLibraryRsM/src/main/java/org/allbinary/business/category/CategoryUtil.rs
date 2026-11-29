@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.category
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -58,7 +58,7 @@ impl CategoryUtil {
 
     // synchronized
     pub fn getPathLevel(mut categoryPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>>) -> i32 {
-        let mut count: i32 = StringUtils::countMatches(jcall!(categoryPath).toString(), { let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone());
+        let mut count: i32 = StringUtils::countMatches(jcall!(categoryPath).toString(), ({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone());
         return count.clone();
     }
     
@@ -66,16 +66,16 @@ impl CategoryUtil {
     // synchronized
     pub fn getNameFromNode(mut node: Option<Rc<RefCell<Node>>>) -> String {
         let mut attributes: Option<Rc<RefCell<NamedNodeMap>>> = jcall!(node).getAttributes();
-        let mut attrNode: Option<Rc<RefCell<Attr>>> = (jcall!(attributes).getNamedItem({ let java_field = jcall!(CategoryData::CategoryData::getInstance()).LABEL.clone(); java_field }.clone())).clone() /* as Attr */;
+        let mut attrNode: Option<Rc<RefCell<Attr>>> = (jcall!(attributes).getNamedItem(({ let java_field = jcall!(CategoryData::CategoryData::getInstance()).LABEL.clone(); java_field }).clone())).clone() /* as Attr */;
         if attrNode.is_some() {
             return jcall!(attrNode).getValue();
         } else {
-            let mut labelNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNodeNoThrow({ let java_field = jcall!(CategoryData::CategoryData::getInstance()).LABEL.clone(); java_field }.clone(), jcall!(node).getChildNodes());
+            let mut labelNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNodeNoThrow(({ let java_field = jcall!(CategoryData::CategoryData::getInstance()).LABEL.clone(); java_field }).clone(), jcall!(node).getChildNodes());
             if labelNode.is_some() {
                 return DomNodeHelper::getTextNodeValue(labelNode.clone());
             }
         }
-        return { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        return ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
     }
 }
 

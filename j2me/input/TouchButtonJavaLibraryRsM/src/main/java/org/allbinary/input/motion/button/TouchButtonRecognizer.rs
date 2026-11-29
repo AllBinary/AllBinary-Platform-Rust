@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.motion.button
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -71,7 +71,7 @@ impl TouchButtonRecognizer {
         this.rectangleCollisionUtil = RectangleCollisionUtil::getInstance();
         this.upGameKeyEventHandler = UpGameKeyEventHandler::getInstance();
         this.downGameKeyEventHandler = DownGameKeyEventHandler::getInstance();
-        this.lastPressedTouchButtonInput = { let java_field = jcall!(BasicTouchInputFactory::BasicTouchInputFactory::getInstance()).NONE.clone(); java_field }.clone();
+        this.lastPressedTouchButtonInput = ({ let java_field = jcall!(BasicTouchInputFactory::BasicTouchInputFactory::getInstance()).NONE.clone(); java_field }).clone();
         this.currentlyPressedTouchButtonSingleton = CurrentlyPressedTouchButtonSingleton::getInstance();
         this
     }
@@ -102,7 +102,7 @@ impl TouchButtonRecognizer {
     pub fn releaseTouchButtonInput(&mut self, mut x: i32, mut y: i32, mut deviceId: i32) -> bool {
         let mut touchButtonInput: Option<Rc<RefCell<TouchButtonInput>>> = self.lastPressedTouchButtonInput.clone();
         if jcall!(self.currentlyPressedTouchButtonSingleton).contains(touchButtonInput.clone()) {
-            self.lastPressedTouchButtonInput = { let java_value = ({ let java_field = jcall!(BasicTouchInputFactory::BasicTouchInputFactory::getInstance()).NONE.clone(); java_field }).clone(); java_value }.clone();
+            self.lastPressedTouchButtonInput = { let java_value = (({ let java_field = jcall!(BasicTouchInputFactory::BasicTouchInputFactory::getInstance()).NONE.clone(); java_field })).clone(); java_value }.clone();
             self.processRelease(touchButtonInput.clone(), deviceId.clone());
             return true;
         } else {

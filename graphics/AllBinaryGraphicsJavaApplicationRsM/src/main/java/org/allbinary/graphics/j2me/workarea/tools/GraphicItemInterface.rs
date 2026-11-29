@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.j2me.workarea.tools
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -23,7 +23,10 @@ use crate::org::allbinary::graphics::GPoint::GPoint;
 use crate::org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::CanvasDom;
 use crate::org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension::IntegerDimension;
 use crate::org::w3c::dom::Node::Node;
+use crate::java::awt::event::KeyEvent::KeyEvent;
+// use crate::java::awt::event::MouseEvent::MouseEvent;
 use crate::java::lang::Exception::*;
+use super::Points::Points;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {

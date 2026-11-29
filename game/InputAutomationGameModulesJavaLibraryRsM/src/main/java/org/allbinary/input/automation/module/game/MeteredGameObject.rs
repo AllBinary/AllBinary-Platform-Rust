@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module.game
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -74,17 +74,17 @@ impl MeteredGameObject {
         this.setMinX(minX.clone());
         this.setMaxX(maxX.clone());
         this.setY(y.clone());
-        this.setSize(maxX - minX);
+        this.setSize((maxX).unwrap() - (minX).unwrap());
         for index in (0..(bufferedImage.len() as i32)) {
             let mut nominator: f64 = GraphicsAnalysisUtil::GraphicsAnalysisUtil::getNominator(bufferedImage[(index) as usize].clone(), this.getMinX(), this.getMaxX(), this.getY());
-            { let java_index = (index) as usize; this.getRatios()[java_index] = Some((nominator / this.getSize()) as f64); };
+            { let java_index = (index) as usize; this.getRatios()[java_index] = Some((nominator / (((this.getSize()).unwrap()) as f64)) as f64); };
         }
-        if { let java_value = ((this.getRatios()[((bufferedImage.len() as i32) - 1) as usize]).unwrap() as f64); java_value } > ((0.93_f32) as f64) {
+        if ({ let java_value = ((this.getRatios()[((bufferedImage.len() as i32) - 1) as usize]).unwrap() as f64); java_value }) > ((0.93_f32) as f64) {
             this.setGood(true);
         } else {
             this.setGood(false);
         }
-        if { let java_value = ((this.getRatios()[((bufferedImage.len() as i32) - 1) as usize]).unwrap() as f64); java_value } < { let java_value = ((this.getRatios()[(0) as usize]).unwrap() as f64); java_value } {
+        if ({ let java_value = ((this.getRatios()[((bufferedImage.len() as i32) - 1) as usize]).unwrap() as f64); java_value }) < ({ let java_value = ((this.getRatios()[(0) as usize]).unwrap() as f64); java_value }) {
             this.setDropping(true);
         } else {
             this.setDropping(false);
@@ -125,18 +125,18 @@ impl MeteredGameObject {
     pub fn toString(&mut self) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         let mut commonSeps: Option<Rc<RefCell<CommonSeps>>> = CommonSeps::getInstance();
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(self.RATIOS_LABEL.clone());
         for index in (0..(self.getRatios().len() as i32)) {
             jcall!(stringBuffer).append({ let java_argument = (self.getRatios()[(index) as usize]).expect("NullPointerException").to_string(); java_argument });
             if index < (self.getRatios().len() as i32) - 1 {
-                jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).COMMA_SEP.clone(); java_field }.clone());
+                jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).COMMA_SEP.clone(); java_field }).clone());
             }
         }
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(self.IS_GOOD_LABEL.clone());
         jcall!(stringBuffer).appendboolean(self.isGood());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(self.IS_DROPPPING_LABEL.clone());
         jcall!(stringBuffer).appendboolean(self.isDropping());
         return jcall!(stringBuffer).toString();

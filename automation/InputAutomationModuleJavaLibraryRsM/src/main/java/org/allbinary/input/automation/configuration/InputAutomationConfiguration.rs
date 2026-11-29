@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.configuration
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -100,7 +100,7 @@ impl InputAutomationConfiguration {
     pub fn save(&mut self) {
         let mut document: Option<Rc<RefCell<Document>>> = DomDocumentHelper::create();
         let mut file: Option<Rc<RefCell<File>>> = File::new1(InputAutomationConfiguration_FILENAME.with(Clone::clone).clone());
-        jcall!(FileUtil::getInstance()).copy_AbPath_AbPath(AbPath::new(jcall!(file).getAbsolutePath(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>), AbPath::new(format!("{}{}", jcall!(file).getAbsolutePath(), String::from(".bak.xml")), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>));
+        jcall!(FileUtil::getInstance()).copy_AbPath_AbPath(AbPath::new(jcall!(file).getAbsolutePath(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>), AbPath::new(format!("{}{}", jcall!(file).getAbsolutePath(), String::from(".bak.xml")), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>));
         let mut jaxbContext: Option<Rc<RefCell<JAXBContext>>> = JAXBContext::newInstance(std::any::type_name::<InputAutomationConfiguration>());
         let mut marshaller: Option<Rc<RefCell<Marshaller>>> = jcall!(jaxbContext).createMarshaller();
         jcall!(marshaller).setProperty(unsafe { crate::javax::xml::bind::Marshaller::Marshaller_JAXB_FORMATTED_OUTPUT.clone() }.clone(), true);

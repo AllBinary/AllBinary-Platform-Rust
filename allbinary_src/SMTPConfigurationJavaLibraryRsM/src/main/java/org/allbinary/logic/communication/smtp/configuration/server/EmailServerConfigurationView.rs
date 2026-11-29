@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.communication.smtp.configuration.server
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -56,10 +56,10 @@ impl EmailServerConfigurationView {
             emailServerConfigurationInterface: None,
         };
         let mut childNodeList: Option<Rc<RefCell<NodeList>>> = jcall!(node).getChildNodes();
-        let mut server: String = DomNodeHelper::getTextNodeValue2(EmailServerConfigurationData_SERVER.with(Clone::clone).clone(), childNodeList.clone());
-        let mut accountName: String = DomNodeHelper::getTextNodeValue2(EmailServerConfigurationData_ACCOUNT.with(Clone::clone).clone(), childNodeList.clone());
-        let mut password: String = DomNodeHelper::getTextNodeValue2(EmailServerConfigurationData_PASSWORD.with(Clone::clone).clone(), childNodeList.clone());
-        this.emailServerConfigurationInterface = (EmailServerConfiguration::new3(accountName.clone(), password.clone(), server.clone())).clone() /* as EmailServerConfigurationInterface */;
+        let mut server: String = DomNodeHelper::getTextNodeValue2(crate::org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::EmailServerConfigurationData_SERVER.with(Clone::clone).clone(), childNodeList.clone());
+        let mut accountName: String = DomNodeHelper::getTextNodeValue2(crate::org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::EmailServerConfigurationData_ACCOUNT.with(Clone::clone).clone(), childNodeList.clone());
+        let mut password: String = DomNodeHelper::getTextNodeValue2(crate::org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::EmailServerConfigurationData_PASSWORD.with(Clone::clone).clone(), childNodeList.clone());
+        this.emailServerConfigurationInterface = (EmailServerConfiguration::new3(accountName.clone(), password.clone(), server.clone())).clone().map(|reference| reference as Rc<RefCell<dyn EmailServerConfigurationInterface>>);
         this
     }
 
@@ -90,7 +90,7 @@ impl EmailServerConfigurationView {
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
         let mut emailConfigurationMapping: Option<Rc<RefCell<EmailServerConfigurationMapping>>> = EmailServerConfigurationMapping::new(self.emailServerConfigurationInterface.clone());
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(emailConfigurationMapping).toHashMap();
-        let mut node: Option<Rc<RefCell<Node>>> = ModDomHelper::createNodeWithValueNodes_Document_Node_HashMap(document.clone(), EmailServerConfigurationData_NAME.with(Clone::clone).clone(), hashMap.clone());
+        let mut node: Option<Rc<RefCell<Node>>> = ModDomHelper::createNodeWithValueNodes(document.clone(), crate::org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::EmailServerConfigurationData_NAME.with(Clone::clone).clone(), hashMap.clone());
         return node.clone();
     }
 }

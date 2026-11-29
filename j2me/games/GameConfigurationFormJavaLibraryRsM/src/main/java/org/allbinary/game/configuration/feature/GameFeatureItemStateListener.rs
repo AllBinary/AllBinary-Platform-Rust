@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.configuration.feature
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -66,14 +66,14 @@ impl GameFeatureItemStateListener {
         this.logUtil = LogUtil::getInstance();
         this.gameOptionsForm = gameOptionsForm.clone();
         let mut gameFeatureFactory: Option<Rc<RefCell<GameFeatureFactory>>> = GameFeatureFactory::getInstance();
-        GameFeatureItemStateListener::add({ let java_field = jcall!(gameFeatureFactory).ARTIFICIAL_INTELLEGENCE_PROCESSOR.clone(); java_field }.clone());
-        GameFeatureItemStateListener::add({ let java_field = jcall!(gameFeatureFactory).COLLIDABLE_INTERFACE_LAYER_PROCESSOR.clone(); java_field }.clone());
-        GameFeatureItemStateListener::add({ let java_field = jcall!(gameFeatureFactory).DAMAGE_FLOATERS.clone(); java_field }.clone());
-        GameFeatureItemStateListener::add({ let java_field = jcall!(gameFeatureFactory).DROPPED_ITEMS.clone(); java_field }.clone());
-        GameFeatureItemStateListener::add({ let java_field = jcall!(gameFeatureFactory).GAME_INPUT_LAYER_PROCESSOR.clone(); java_field }.clone());
-        GameFeatureItemStateListener::add({ let java_field = jcall!(gameFeatureFactory).HEALTH_BARS.clone(); java_field }.clone());
-        GameFeatureItemStateListener::add({ let java_field = jcall!(gameFeatureFactory).SOUND.clone(); java_field }.clone());
-        GameFeatureItemStateListener::add({ let java_field = jcall!(gameFeatureFactory).TICKABLE_LAYER_PROCESSOR.clone(); java_field }.clone());
+        GameFeatureItemStateListener::add(({ let java_field = jcall!(gameFeatureFactory).ARTIFICIAL_INTELLEGENCE_PROCESSOR.clone(); java_field }).clone());
+        GameFeatureItemStateListener::add(({ let java_field = jcall!(gameFeatureFactory).COLLIDABLE_INTERFACE_LAYER_PROCESSOR.clone(); java_field }).clone());
+        GameFeatureItemStateListener::add(({ let java_field = jcall!(gameFeatureFactory).DAMAGE_FLOATERS.clone(); java_field }).clone());
+        GameFeatureItemStateListener::add(({ let java_field = jcall!(gameFeatureFactory).DROPPED_ITEMS.clone(); java_field }).clone());
+        GameFeatureItemStateListener::add(({ let java_field = jcall!(gameFeatureFactory).GAME_INPUT_LAYER_PROCESSOR.clone(); java_field }).clone());
+        GameFeatureItemStateListener::add(({ let java_field = jcall!(gameFeatureFactory).HEALTH_BARS.clone(); java_field }).clone());
+        GameFeatureItemStateListener::add(({ let java_field = jcall!(gameFeatureFactory).SOUND.clone(); java_field }).clone());
+        GameFeatureItemStateListener::add(({ let java_field = jcall!(gameFeatureFactory).TICKABLE_LAYER_PROCESSOR.clone(); java_field }).clone());
         this
     }
 
@@ -92,15 +92,15 @@ impl GameFeatureItemStateListener {
     pub fn itemStateChanged(&mut self, mut item: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Item::ItemDyn>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut itemLabel: String = jcall!(item).getLabel();
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append({ let java_field = jcall!(CommonLabels::getInstance()).ITEM_LABEL.clone(); java_field }.clone()).append(itemLabel.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("itemStateChanged"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonLabels::getInstance()).ITEM_LABEL.clone(); java_field }).clone()).append(itemLabel.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("itemStateChanged"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             if (item).is_some() /* instanceof GameConfigurationGauge */ {
                 jcall!(GameConfigurationUtil::getInstance()).change(self.gameOptionsForm.clone(), (item).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<GameConfigurationGauge>() }, "ClassCastException: not a GameConfigurationGauge"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<GameConfigurationGauge>) } }));
             } else if (item).is_some() /* instanceof ChoiceGroup */ {
                 let mut gameFeatureUtil: Option<Rc<RefCell<GameFeatureUtil>>> = GameFeatureUtil::getInstance();
                 if jcall!(gameFeatureUtil).isExclusive(itemLabel.clone()) {
-                    jcall!(gameFeatureUtil).updateExclusiveForChoiceGroup((|| -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::ChoiceGroup::ChoiceGroupDyn>>> { panic!("ClassCastException: a Rust dyn Item cannot be cast to ChoiceGroup") })());
+                    jcall!(gameFeatureUtil).updateExclusiveForChoiceGroup((|| -> _ { panic!("ClassCastException: a Rust dyn Item cannot be cast to ChoiceGroup") })());
                 } else {
-                    jcall!(gameFeatureUtil).updateMultiple((|| -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::ChoiceGroup::ChoiceGroupDyn>>> { panic!("ClassCastException: a Rust dyn Item cannot be cast to ChoiceGroup") })());
+                    jcall!(gameFeatureUtil).updateMultiple((|| -> _ { panic!("ClassCastException: a Rust dyn Item cannot be cast to ChoiceGroup") })());
                 }
             }
         })) {
@@ -109,7 +109,7 @@ impl GameFeatureItemStateListener {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(self.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("itemStateChanged"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("itemStateChanged"), crate::java_into_object(e.clone()));
             }
         }
     }

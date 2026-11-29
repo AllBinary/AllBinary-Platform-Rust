@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.configuration
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -103,7 +103,7 @@ impl GameConfigurationUtil {
         jcall!(stringBuffer).appendint(((jcall!(gameConfiguration).getValue()).unwrap() as i32));
         jcall!(stringBuffer).append(self.TO.clone());
         jcall!(stringBuffer).appendint(((value).unwrap() as i32));
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         jcall!(gameConfiguration).setValue(value.clone());
     }
     
@@ -127,12 +127,12 @@ impl GameConfigurationUtil {
     pub fn updateChallange(&mut self, mut gameOptionsForm: Option<Rc<RefCell<GameOptionsForm>>>, mut gameConfiguration: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>>) {
         let mut gameConfigurationSingleton: Option<Rc<RefCell<GameConfigurationSingleton>>> = GameConfigurationSingleton::getInstance();
         let mut gameConfigurationCentral: Option<Rc<RefCell<GameConfigurationCentral>>> = GameConfigurationCentral::getInstance();
-        if match (&gameConfiguration, &{ let java_field = jcall!(gameConfigurationCentral).CHALLENGE_LEVEL.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updateChallange"));
-            jcall!({ let java_field = jcall!(gameConfigurationCentral).COLLIDE_DAMAGE.clone(); java_field }).setValue(jcall!(gameConfiguration).getValue());
-            jcall!({ let java_field = jcall!(gameConfigurationCentral).ATTACK_CHALLENGE_LEVEL.clone(); java_field }).setValue(jcall!(gameConfiguration).getValue());
-            jcall!({ let java_field = jcall!(gameConfigurationCentral).DURABILITY_CHALLENGE_LEVEL.clone(); java_field }).setValue(jcall!(gameConfiguration).getValue());
-            jcall!({ let java_field = jcall!(gameConfigurationCentral).SPEED_CHALLENGE_LEVEL.clone(); java_field }).setValue(jcall!(gameConfiguration).getValue());
+        if match (&gameConfiguration, &({ let java_field = jcall!(gameConfigurationCentral).CHALLENGE_LEVEL.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updateChallange"));
+            jcall!(({ let java_field = jcall!(gameConfigurationCentral).COLLIDE_DAMAGE.clone(); java_field })).setValue(jcall!(gameConfiguration).getValue());
+            jcall!(({ let java_field = jcall!(gameConfigurationCentral).ATTACK_CHALLENGE_LEVEL.clone(); java_field })).setValue(jcall!(gameConfiguration).getValue());
+            jcall!(({ let java_field = jcall!(gameConfigurationCentral).DURABILITY_CHALLENGE_LEVEL.clone(); java_field })).setValue(jcall!(gameConfiguration).getValue());
+            jcall!(({ let java_field = jcall!(gameConfigurationCentral).SPEED_CHALLENGE_LEVEL.clone(); java_field })).setValue(jcall!(gameConfiguration).getValue());
             let mut size: i32 = jcall!(gameOptionsForm).size();
             for index in (0..size) {
                 let mut item: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Item::ItemDyn>>> = jcall!(gameOptionsForm).get(index.clone());
@@ -140,14 +140,14 @@ impl GameConfigurationUtil {
                     let mut gauge: Option<Rc<RefCell<GameConfigurationGauge>>> = (item).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<GameConfigurationGauge>() }, "ClassCastException: not a GameConfigurationGauge"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<GameConfigurationGauge>) } });
                     let mut name: String = jcall!(item).getLabel();
                     let mut nextGameConfiguration: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>> = jcall!(gameConfigurationSingleton).getInstanceByName(name.clone());
-                    if match (&nextGameConfiguration, &{ let java_field = jcall!(gameConfigurationCentral).COLLIDE_DAMAGE.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                        jcall!(gauge).setValue(((jcall!({ let java_field = jcall!(gameConfigurationCentral).COLLIDE_DAMAGE.clone(); java_field }).getValue()).unwrap() as i32) - ((jcall!(gameConfiguration).getMinValue()).unwrap() as i32));
-                    } else if match (&nextGameConfiguration, &{ let java_field = jcall!(gameConfigurationCentral).DURABILITY_CHALLENGE_LEVEL.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                        jcall!(gauge).setValue(((jcall!({ let java_field = jcall!(gameConfigurationCentral).DURABILITY_CHALLENGE_LEVEL.clone(); java_field }).getValue()).unwrap() as i32) - ((jcall!(gameConfiguration).getMinValue()).unwrap() as i32));
-                    } else if match (&nextGameConfiguration, &{ let java_field = jcall!(gameConfigurationCentral).ATTACK_CHALLENGE_LEVEL.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                        jcall!(gauge).setValue(((jcall!({ let java_field = jcall!(gameConfigurationCentral).ATTACK_CHALLENGE_LEVEL.clone(); java_field }).getValue()).unwrap() as i32) - ((jcall!(gameConfiguration).getMinValue()).unwrap() as i32));
-                    } else if match (&nextGameConfiguration, &{ let java_field = jcall!(gameConfigurationCentral).SPEED_CHALLENGE_LEVEL.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                        jcall!(gauge).setValue(((jcall!({ let java_field = jcall!(gameConfigurationCentral).SPEED_CHALLENGE_LEVEL.clone(); java_field }).getValue()).unwrap() as i32) - ((jcall!(gameConfiguration).getMinValue()).unwrap() as i32));
+                    if match (&nextGameConfiguration, &({ let java_field = jcall!(gameConfigurationCentral).COLLIDE_DAMAGE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+                        jcall!(gauge).setValue(((jcall!(({ let java_field = jcall!(gameConfigurationCentral).COLLIDE_DAMAGE.clone(); java_field })).getValue()).unwrap() as i32) - ((jcall!(gameConfiguration).getMinValue()).unwrap() as i32));
+                    } else if match (&nextGameConfiguration, &({ let java_field = jcall!(gameConfigurationCentral).DURABILITY_CHALLENGE_LEVEL.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+                        jcall!(gauge).setValue(((jcall!(({ let java_field = jcall!(gameConfigurationCentral).DURABILITY_CHALLENGE_LEVEL.clone(); java_field })).getValue()).unwrap() as i32) - ((jcall!(gameConfiguration).getMinValue()).unwrap() as i32));
+                    } else if match (&nextGameConfiguration, &({ let java_field = jcall!(gameConfigurationCentral).ATTACK_CHALLENGE_LEVEL.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+                        jcall!(gauge).setValue(((jcall!(({ let java_field = jcall!(gameConfigurationCentral).ATTACK_CHALLENGE_LEVEL.clone(); java_field })).getValue()).unwrap() as i32) - ((jcall!(gameConfiguration).getMinValue()).unwrap() as i32));
+                    } else if match (&nextGameConfiguration, &({ let java_field = jcall!(gameConfigurationCentral).SPEED_CHALLENGE_LEVEL.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+                        jcall!(gauge).setValue(((jcall!(({ let java_field = jcall!(gameConfigurationCentral).SPEED_CHALLENGE_LEVEL.clone(); java_field })).getValue()).unwrap() as i32) - ((jcall!(gameConfiguration).getMinValue()).unwrap() as i32));
                     }
                 }
             }
@@ -156,9 +156,9 @@ impl GameConfigurationUtil {
     
 
     pub fn updateCompetitionValue(&mut self) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updateCompetitionValue"));
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updateCompetitionValue"));
         let mut gameConfigurationCentral: Option<Rc<RefCell<GameConfigurationCentral>>> = GameConfigurationCentral::getInstance();
-        self.COMPETITION_VALUE = { let java_value = (((jcall!({ let java_field = jcall!(gameConfigurationCentral).COLLIDE_DAMAGE.clone(); java_field }).getValue()).unwrap() as i32) + ((jcall!({ let java_field = jcall!(gameConfigurationCentral).ATTACK_CHALLENGE_LEVEL.clone(); java_field }).getValue()).unwrap() as i32) + ((jcall!({ let java_field = jcall!(gameConfigurationCentral).DURABILITY_CHALLENGE_LEVEL.clone(); java_field }).getValue()).unwrap() as i32) + ((jcall!({ let java_field = jcall!(gameConfigurationCentral).SPEED_CHALLENGE_LEVEL.clone(); java_field }).getValue()).unwrap() as i32)).clone(); java_value };
+        self.COMPETITION_VALUE = { let java_value = (((jcall!(({ let java_field = jcall!(gameConfigurationCentral).COLLIDE_DAMAGE.clone(); java_field })).getValue()).unwrap() as i32) + ((jcall!(({ let java_field = jcall!(gameConfigurationCentral).ATTACK_CHALLENGE_LEVEL.clone(); java_field })).getValue()).unwrap() as i32) + ((jcall!(({ let java_field = jcall!(gameConfigurationCentral).DURABILITY_CHALLENGE_LEVEL.clone(); java_field })).getValue()).unwrap() as i32) + ((jcall!(({ let java_field = jcall!(gameConfigurationCentral).SPEED_CHALLENGE_LEVEL.clone(); java_field })).getValue()).unwrap() as i32)).clone(); java_value };
         self.COMPETITION_VALUE = (self.COMPETITION_VALUE >> 2);
     }
     

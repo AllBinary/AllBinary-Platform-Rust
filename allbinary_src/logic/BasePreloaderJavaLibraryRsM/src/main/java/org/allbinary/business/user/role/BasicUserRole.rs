@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.role
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -68,7 +68,7 @@ impl BasicUserRole {
 
     pub fn new5(mut aRole: String, mut aDisplayValue: String, mut a_int_RoleId: i32, mut aSessionTimeout: i64, mut aSessionInactivityTimeout: i64) -> Option<Rc<RefCell<Self>>> {
         let this = Some(Rc::new(RefCell::new(Self::new_struct5(aRole.clone(), aDisplayValue.clone(), a_int_RoleId.clone(), aSessionTimeout.clone(), aSessionInactivityTimeout.clone()))));
-            jcall!({ let java_field = jcall!(BasicUserRoles::BasicUserRoles::getInstance()).roleVector.clone(); java_field }).add((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()));
+            jcall!(({ let java_field = jcall!(BasicUserRoles::BasicUserRoles::getInstance()).roleVector.clone(); java_field })).add((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()));
         this
     }
     
@@ -94,7 +94,7 @@ impl BasicUserRole {
     
 
     pub fn equals(&mut self, mut basicUserRole: Option<Rc<RefCell<BasicUserRole>>>) -> bool {
-        if self.getRoleId() == { let java_value = jcall!(basicUserRole).getRoleId(); java_value } {
+        if self.getRoleId() == ({ let java_value = jcall!(basicUserRole).getRoleId(); java_value }) {
             return true;
         }
         return false;

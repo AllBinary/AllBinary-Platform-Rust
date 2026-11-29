@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.animation.image.sprite
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -73,7 +73,7 @@ impl SpriteIndexedAnimation {
         this.image = image.clone();
         this.basicColorArray = basicColorArray.clone();
         if (this.basicColorArray.len() as i32) != 0 && this.getSize() != (this.basicColorArray.len() as i32) {
-            panic!("{:?}", format!("{}: {:?}", "Exception", ({ let java_argument = jcall!(StringMaker::new()).append({ let java_field = jcall!(CommonLabels::getInstance()).TOTAL_LABEL.clone(); java_field }.clone()).appendint(this.getSize()).append(String::from("!=")).appendint((this.basicColorArray.len() as i32).clone()).toString(); java_argument })));
+            panic!("{:?}", format!("{}: {:?}", "Exception", ({ let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonLabels::getInstance()).TOTAL_LABEL.clone(); java_field }).clone()).appendint(this.getSize()).append(String::from("!=")).appendint((this.basicColorArray.len() as i32).clone()).toString(); java_argument })));
         }
         this
     }
@@ -103,7 +103,7 @@ impl SpriteIndexedAnimation {
         if (self.basicColorArray.len() as i32) < self.getFrame() {
             return { let java_index = self.getFrame(); self.basicColorArray[(java_index) as usize].clone() }.clone();
         } else {
-            return { let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }.clone();
+            return ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone();
         }
     }
     
@@ -152,7 +152,7 @@ impl SpriteIndexedAnimation {
     
 
     pub fn isLastFrame(&mut self) -> bool {
-        if { let java_value = jcall!(self.sprite).getFrame(); java_value } == self.getSize() - 1 {
+        if ({ let java_value = jcall!(self.sprite).getFrame(); java_value }) == self.getSize() - 1 {
             return true;
         } else {
             return false;

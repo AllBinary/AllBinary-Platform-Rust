@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.math
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -32,7 +32,7 @@ pub struct BasicDecimal {
     pub factorValue: i32,
 }
 
-pub static BasicDecimal_ZERO_BIGDECIMAL: crate::JavaStatic<Option<Rc<RefCell<BasicDecimal>>>> = crate::JavaStatic::new(|| BasicDecimal::new(0));
+pub static BasicDecimal_ZERO_BIGDECIMAL: crate::JavaStatic<Option<Rc<RefCell<BasicDecimal>>>> = crate::JavaStatic::new(|| BasicDecimal::new(0_i64.clone()));
 
 impl BasicDecimal {
     
@@ -49,8 +49,8 @@ impl BasicDecimal {
             factor: 0,
             factorValue: 0,
         };
-        this.factor = { let java_field = jcall!(ScaleFactorFactory::ScaleFactorFactory::getInstance()).DEFAULT_SCALE_FACTOR.clone(); java_field }.clone();
-        this.factorValue = { let java_field = jcall!(ScaleFactorFactory::ScaleFactorFactory::getInstance()).DEFAULT_SCALE_VALUE.clone(); java_field }.clone();
+        this.factor = ({ let java_field = jcall!(ScaleFactorFactory::ScaleFactorFactory::getInstance()).DEFAULT_SCALE_FACTOR.clone(); java_field }).clone();
+        this.factorValue = ({ let java_field = jcall!(ScaleFactorFactory::ScaleFactorFactory::getInstance()).DEFAULT_SCALE_VALUE.clone(); java_field }).clone();
         this.units = units.clone();
         this.updateScaled();
         this

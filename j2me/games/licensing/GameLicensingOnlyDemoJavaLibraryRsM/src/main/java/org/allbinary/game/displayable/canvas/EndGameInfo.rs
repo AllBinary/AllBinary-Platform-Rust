@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.displayable.canvas
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -54,7 +54,7 @@ impl EndGameInfo {
         this.NORMAL_GAME_OVER_WIN = String::from("You Won");
         this.TEASER_DEMO_GAME_END_LAST_LEVEL = String::from("End of Demo.");
         this.TEASER_DEMO_GAME_END = String::from("Demo Game Over.");
-        this.gameOverStr = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        this.gameOverStr = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         this.winStr = this.gameOverStr.clone();
         this
     }

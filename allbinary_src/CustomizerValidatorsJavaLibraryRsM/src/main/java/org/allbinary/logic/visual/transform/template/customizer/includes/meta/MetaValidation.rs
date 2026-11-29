@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.transform.template.customizer.includes.meta
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -30,6 +30,8 @@ use crate::org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaData:
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::org::w3c::dom::Document::Document;
 use crate::org::w3c::dom::Node::Node;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 
 // Borrows the object of a Java reference
@@ -72,9 +74,9 @@ impl MetaValidation {
         };
         this.logUtil = LogUtil::getInstance();
         this.label = label.clone();
-        if jcall!(htmlMetaAttributeData).equals({ let java_field = jcall!(HtmlMetaAttributeDataFactory::getInstance()).HTTP_EQUIV.clone(); java_field }.clone()) {
+        if jcall!(htmlMetaAttributeData).equals(({ let java_field = jcall!(HtmlMetaAttributeDataFactory::getInstance()).HTTP_EQUIV.clone(); java_field }).clone()) {
             this.httpEquiv = attributeValue.clone();
-        } else if jcall!(htmlMetaAttributeData).equals({ let java_field = jcall!(HtmlMetaAttributeDataFactory::getInstance()).NAME.clone(); java_field }.clone()) {
+        } else if jcall!(htmlMetaAttributeData).equals(({ let java_field = jcall!(HtmlMetaAttributeDataFactory::getInstance()).NAME.clone(); java_field }).clone()) {
             this.name = attributeValue.clone();
         }
         this.content = contentValue.clone();
@@ -96,7 +98,7 @@ impl MetaValidation {
             content: String::new(),
         };
         this.logUtil = LogUtil::getInstance();
-        panic!("{:?}", format!("{}: {:?}", "Exception", ({ let java_field = jcall!(CommonStrings::getInstance()).NOT_IMPLEMENTED.clone(); java_field }.clone())));
+        panic!("{:?}", format!("{}: {:?}", "Exception", (({ let java_field = jcall!(CommonStrings::getInstance()).NOT_IMPLEMENTED.clone(); java_field }).clone())));
         this
     }
 
@@ -114,8 +116,8 @@ impl MetaValidation {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLTAGSERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put(String::from("Failed to validate form"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLTAGSERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(String::from("Failed to validate form"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
             return false;
             None
@@ -133,7 +135,7 @@ impl MetaValidation {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLTAGSERROR.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLTAGSERROR.clone(); java_field }).clone())) {
                 jcall!(self.logUtil).put(String::from("Failed to generate validation error info"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("validationInfo()"), crate::java_into_object(e.clone()));
             }
             return String::from("Error Validating Form");
@@ -156,17 +158,17 @@ impl MetaValidation {
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
         let mut htmlMetaAttributeDataFactory: Option<Rc<RefCell<HtmlMetaAttributeDataFactory>>> = HtmlMetaAttributeDataFactory::getInstance();
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(HtmlMetaData::getInstance()).LABEL.clone(); java_field }.clone()), crate::java_into_object(self.label.clone()));
-        jcall!(hashMap).put(crate::java_into_object(jcall!({ let java_field = jcall!(htmlMetaAttributeDataFactory).NAME.clone(); java_field }).toString()), crate::java_into_object(self.name.clone()));
-        jcall!(hashMap).put(crate::java_into_object(jcall!({ let java_field = jcall!(htmlMetaAttributeDataFactory).HTTP_EQUIV.clone(); java_field }).toString()), crate::java_into_object(self.httpEquiv.clone()));
-        jcall!(hashMap).put(crate::java_into_object(jcall!({ let java_field = jcall!(htmlMetaAttributeDataFactory).CONTENT.clone(); java_field }).toString()), crate::java_into_object(self.content.clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(HtmlMetaData::getInstance()).LABEL.clone(); java_field }).clone()), crate::java_into_object(self.label.clone()));
+        jcall!(hashMap).put(crate::java_into_object(jcall!(({ let java_field = jcall!(htmlMetaAttributeDataFactory).NAME.clone(); java_field })).toString()), crate::java_into_object(self.name.clone()));
+        jcall!(hashMap).put(crate::java_into_object(jcall!(({ let java_field = jcall!(htmlMetaAttributeDataFactory).HTTP_EQUIV.clone(); java_field })).toString()), crate::java_into_object(self.httpEquiv.clone()));
+        jcall!(hashMap).put(crate::java_into_object(jcall!(({ let java_field = jcall!(htmlMetaAttributeDataFactory).CONTENT.clone(); java_field })).toString()), crate::java_into_object(self.content.clone()));
         return hashMap.clone();
     }
     
 
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
-        let mut node: Option<Rc<RefCell<Node>>> = ModDomHelper::createNameValueNodes_Document_String_HashMap(document.clone(), { let java_argument = { let java_field = jcall!(HtmlMetaData::getInstance()).NAME.clone(); java_field }.clone(); java_argument }, self.toHashMap());
+        let mut node: Option<Rc<RefCell<Node>>> = ModDomHelper::createNameValueNodes_Document_String_HashMap(document.clone(), { let java_argument = ({ let java_field = jcall!(HtmlMetaData::getInstance()).NAME.clone(); java_field }).clone(); java_argument }, self.toHashMap());
         return node.clone();
     }
 }

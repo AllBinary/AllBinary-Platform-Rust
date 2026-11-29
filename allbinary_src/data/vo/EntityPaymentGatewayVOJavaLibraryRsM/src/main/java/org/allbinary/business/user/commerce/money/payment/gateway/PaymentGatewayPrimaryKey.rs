@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.commerce.money.payment.gateway
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -20,7 +20,7 @@ use super::*;
 use crate::org::allbinary::business::context::modules::storefront::StoreFront::StoreFront;
 use crate::org::allbinary::logic::string::StringMaker::StringMaker;
 use crate::org::allbinary::string::CommonSeps::CommonSeps;
-use super::Serializable::Serializable;
+// use crate::java::io::Serializable::Serializable;
 use super::PaymentGateway::PaymentGateway;
 
 // Borrows the object of a Java reference
@@ -81,7 +81,7 @@ impl PaymentGatewayPrimaryKey {
         jcall!(stringBuffer).append(jcall!(std::any::type_name::<StoreFront>()).getName());
         jcall!(stringBuffer).append(String::from(" ="));
         jcall!(stringBuffer).append(self.getStoreName());
-        jcall!(stringBuffer).append({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(jcall!(std::any::type_name::<PaymentGateway>()).getName());
         jcall!(stringBuffer).append(String::from("="));
         jcall!(stringBuffer).append(self.getName());

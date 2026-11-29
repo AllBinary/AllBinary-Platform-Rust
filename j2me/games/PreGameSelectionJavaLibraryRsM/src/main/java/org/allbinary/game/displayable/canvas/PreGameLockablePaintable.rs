@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.displayable.canvas
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -50,7 +50,7 @@ impl PreGameLockablePaintable {
         };
         // super(...) is in the struct literal above
         this.paintableForm = paintableForm.clone();
-        this.halfWidth = { let java_value = (jcall!(jcall!(GameFeatureImageCacheFactory::getInstance()).getWithKey(crate::java_into_object({ let java_field = jcall!(LockedResources::getInstance()).LOCKED_DEMO_GAME_FEATURE_RESOURCE.clone(); java_field }.clone()))).getWidth() / 2).clone(); java_value };
+        this.halfWidth = { let java_value = (jcall!(jcall!(GameFeatureImageCacheFactory::getInstance()).getWithKey(crate::java_into_object(({ let java_field = jcall!(LockedResources::getInstance()).LOCKED_DEMO_GAME_FEATURE_RESOURCE.clone(); java_field }).clone()))).getWidth() / 2).clone(); java_value };
         this
     }
 
@@ -60,8 +60,8 @@ impl PreGameLockablePaintable {
     
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut currentIndex: i32, mut x: i32, mut y: i32) {
-        if { let java_value = jcall!(LockedUtil::getInstance()).isLocked(); java_value } && { let java_value = jcall!(self.getPaintableForm()).getSelectedIndex(); java_value } >= self.getLockedIndex() {
-            jcall!(self.getAnimation()).paintXY(graphics.clone(), { let java_value = jcall!(self.getPaintableForm()).getDx(); java_value } - self.halfWidth, { let java_value = jcall!(self.getPaintableForm()).getDy(); java_value } + 34);
+        if ({ let java_value = jcall!(LockedUtil::getInstance()).isLocked(); java_value }) && ({ let java_value = jcall!(self.getPaintableForm()).getSelectedIndex(); java_value }) >= self.getLockedIndex() {
+            jcall!(self.getAnimation()).paintXY(graphics.clone(), ({ let java_value = jcall!(self.getPaintableForm()).getDx(); java_value }) - self.halfWidth, ({ let java_value = jcall!(self.getPaintableForm()).getDy(); java_value }) + 34);
         }
     }
     

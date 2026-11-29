@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.thread
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -76,7 +76,7 @@ impl ThreadPool {
         this.threadPoolStrings = ThreadPoolStrings::getInstance();
         this.threadObjectUtil = ThreadObjectUtil::getInstance();
         this.taskQueue = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
-        this.currentPriorityRunnable = { let java_field = jcall!(this.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field }.clone();
+        this.currentPriorityRunnable = ({ let java_field = jcall!(this.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field }).clone();
         this
     }
 
@@ -95,7 +95,7 @@ impl ThreadPool {
                 return;
             }
             self.currentPriorityRunnable = (|| -> Option<Rc<RefCell<dyn PriorityRunnable>>> { panic!("ClassCastException: a Rust dyn Runnable cannot be cast to dyn PriorityRunnable") })();
-            if !(match (&self.currentPriorityRunnable, &{ let java_field = jcall!(self.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false }) {
+            if !(match (&self.currentPriorityRunnable, &({ let java_field = jcall!(self.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false }) {
                 jcall!(self.currentPriorityRunnable).reset();
                 jcall!(self.currentPriorityRunnable).run();
             }
@@ -128,7 +128,7 @@ impl ThreadPool {
         if task.is_some() {
             let mut size: i32 = jcall!(self.taskQueue).size();
             let mut runnable: Option<Rc<RefCell<dyn PriorityRunnable>>> = None;
-            let mut lowerPriorityRunnable: Option<Rc<RefCell<dyn PriorityRunnable>>> = { let java_field = jcall!(self.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field }.clone();
+            let mut lowerPriorityRunnable: Option<Rc<RefCell<dyn PriorityRunnable>>> = ({ let java_field = jcall!(self.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field }).clone();
             for index in (0..size) {
                 runnable = { let java_value = ({ let java_object = (jcall!(self.taskQueue).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn PriorityRunnable>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
                 if jcall!(runnable).getPriority() > jcall!(task).getPriority() {
@@ -136,7 +136,7 @@ impl ThreadPool {
                     break;
                 }
             }
-            if match (&lowerPriorityRunnable, &{ let java_field = jcall!(self.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if match (&lowerPriorityRunnable, &({ let java_field = jcall!(self.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 jcall!(self.taskQueue).add(crate::java_into_object(task.clone()));
             } else {
                 let mut index: i32 = jcall!(self.taskQueue).indexOf(crate::java_into_object(lowerPriorityRunnable.clone()));
@@ -178,7 +178,7 @@ impl ThreadPool {
         if self.isAlive {
             self.isAlive = false;
             jcall!(self.taskQueue).clear();
-            self.currentPriorityRunnable = { let java_value = ({ let java_field = jcall!(self.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field }).clone(); java_value }.clone();
+            self.currentPriorityRunnable = { let java_value = (({ let java_field = jcall!(self.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field })).clone(); java_value }.clone();
         }
     }
     
@@ -186,7 +186,7 @@ impl ThreadPool {
     pub fn join(&mut self) {
         self.isAlive = false;
         jcall!(self.taskQueue).clear();
-        self.currentPriorityRunnable = { let java_value = ({ let java_field = jcall!(self.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field }).clone(); java_value }.clone();
+        self.currentPriorityRunnable = { let java_value = (({ let java_field = jcall!(self.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field })).clone(); java_value }.clone();
     }
     
 
@@ -212,7 +212,7 @@ impl ThreadPool {
         if self.numThreads == 1 {
             self.isAlive = false;
             jcall!(self.taskQueue).clear();
-            self.currentPriorityRunnable = { let java_value = ({ let java_field = jcall!(self.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field }).clone(); java_value }.clone();
+            self.currentPriorityRunnable = { let java_value = (({ let java_field = jcall!(self.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field })).clone(); java_value }.clone();
         }
     }
     

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.commerce.inventory.order
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -98,8 +98,8 @@ impl Order {
             storeCancelComment: String::new(),
         };
         this.basket = basket.clone();
-        this.id = None;
-        this.shippingType = { let java_value = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_value }.clone();
+        this.id = String::new();
+        this.shippingType = { let java_value = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field })).clone(); java_value }.clone();
         this
     }
 
@@ -136,7 +136,7 @@ impl Order {
     
 
     pub fn isIdValid(&mut self) -> Option<bool> {
-        if false || { let java_value = (self.getId().cmp(&{ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()) as i32); java_value } == 0 || { let java_value = (self.getId().chars().count() as i32); java_value } > unsafe { OrderHistoryData_MAXIDLEN.clone() } || !jcall!(StringValidationUtil::getInstance()).isNumber(self.getId()) {
+        if false || ({ let java_value = (self.getId().cmp(&({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()) as i32); java_value }) == 0 || ({ let java_value = (self.getId().chars().count() as i32); java_value }) > unsafe { crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_MAXIDLEN.clone() } || !jcall!(StringValidationUtil::getInstance()).isNumber(self.getId()) {
             return false;
         }
         return true;
@@ -149,9 +149,9 @@ impl Order {
     
 
     pub fn getIdValidationInfo(&mut self) -> String {
-        let mut EMPTY_STRING: String = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
-        if false || { let java_value = (self.getId().cmp(&EMPTY_STRING.clone()) as i32); java_value } == 0 || { let java_value = (self.getId().chars().count() as i32); java_value } > unsafe { OrderHistoryData_MAXIDLEN.clone() } || !jcall!(StringValidationUtil::getInstance()).isNumber(self.getId()) {
-            return format!("{}{}", format!("{}{}", String::from("Please enter a valid order Id < "), unsafe { OrderHistoryData_MAXIDLEN.clone() }), String::from(" digits in length.<br>"));
+        let mut EMPTY_STRING: String = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
+        if false || ({ let java_value = (self.getId().cmp(&EMPTY_STRING.clone()) as i32); java_value }) == 0 || ({ let java_value = (self.getId().chars().count() as i32); java_value }) > unsafe { crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_MAXIDLEN.clone() } || !jcall!(StringValidationUtil::getInstance()).isNumber(self.getId()) {
+            return format!("{}{}", format!("{}{}", String::from("Please enter a valid order Id < "), unsafe { crate::org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::OrderHistoryData_MAXIDLEN.clone() }), String::from(" digits in length.<br>"));
         }
         return EMPTY_STRING.clone();
     }
@@ -271,13 +271,13 @@ impl Order {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
         jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::money::payment::PaymentData::PaymentData_METHOD.with(Clone::clone).clone()), crate::java_into_object(self.paymentMethod.clone()));
         jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::shipping::ShippingMethodData::ShippingMethodData_NAME.with(Clone::clone).clone()), crate::java_into_object(self.shippingType.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object(self.storeName.clone()));
-        jcall!(hashMap).put(crate::java_into_object({ let java_field = jcall!(EntryData::getInstance()).SPECIAL.clone(); java_field }.clone()), crate::java_into_object(self.special.clone()));
-        jcall!(hashMap).put(crate::java_into_object(OrderData_ID.with(Clone::clone).clone()), crate::java_into_object(self.id.clone()));
-        jcall!(hashMap).put(crate::java_into_object(OrderData_CUSTOMERCOMMENT.with(Clone::clone).clone()), crate::java_into_object(self.userComment.clone()));
-        jcall!(hashMap).put(crate::java_into_object(OrderData_CUSTOMERCANCELCOMMENT.with(Clone::clone).clone()), crate::java_into_object(self.userCancelComment.clone()));
-        jcall!(hashMap).put(crate::java_into_object(OrderData_STORECOMMENT.with(Clone::clone).clone()), crate::java_into_object(self.storeComment.clone()));
-        jcall!(hashMap).put(crate::java_into_object(OrderData_STORECANCELCOMMENT.with(Clone::clone).clone()), crate::java_into_object(self.storeCancelComment.clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(self.storeName.clone()));
+        jcall!(hashMap).put(crate::java_into_object(({ let java_field = jcall!(EntryData::getInstance()).SPECIAL.clone(); java_field }).clone()), crate::java_into_object(self.special.clone()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderData::OrderData_ID.with(Clone::clone).clone()), crate::java_into_object(self.id.clone()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderData::OrderData_CUSTOMERCOMMENT.with(Clone::clone).clone()), crate::java_into_object(self.userComment.clone()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderData::OrderData_CUSTOMERCANCELCOMMENT.with(Clone::clone).clone()), crate::java_into_object(self.userCancelComment.clone()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderData::OrderData_STORECOMMENT.with(Clone::clone).clone()), crate::java_into_object(self.storeComment.clone()));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::order::OrderData::OrderData_STORECANCELCOMMENT.with(Clone::clone).clone()), crate::java_into_object(self.storeCancelComment.clone()));
         return hashMap.clone();
     }
     
@@ -285,10 +285,10 @@ impl Order {
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = self.toHashMapOrder();
-        let mut keySet: Option<Rc<RefCell<dyn Set>>> = jcall!(hashMap).keySet();
+        let mut keySet: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(hashMap).keySet();
         let mut keyArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(keySet).toArray();
         let mut size: i32 = (keyArray.len() as i32).clone();
-        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(OrderData_ORDER.with(Clone::clone).clone());
+        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(crate::org::allbinary::business::user::commerce::inventory::order::OrderData::OrderData_ORDER.with(Clone::clone).clone());
         for i in (0..size) {
             let mut name: String = { let java_object = (keyArray[(i) as usize]).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
             let mut value: String = { let java_object = (jcall!(hashMap).get(crate::java_into_object(name.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };

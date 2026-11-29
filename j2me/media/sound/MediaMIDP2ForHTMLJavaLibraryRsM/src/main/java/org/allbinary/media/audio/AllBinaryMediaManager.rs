@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.audio
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -79,7 +79,7 @@ impl AllBinaryMediaManager {
     pub fn init(mut soundsFactoryInterface: Option<Rc<RefCell<dyn SoundsFactoryInterface>>>) {
         let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
         let mut commonString: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-        jcall!(logUtil).putF({ let java_field = jcall!(commonString).START.clone(); java_field }.clone(), crate::java_into_object(AllBinaryMediaManager_THIS.with(Clone::clone).clone()), { let java_field = jcall!(commonString).INIT.clone(); java_field }.clone());
+        jcall!(logUtil).putF(({ let java_field = jcall!(commonString).START.clone(); java_field }).clone(), crate::java_into_object(AllBinaryMediaManager_THIS.with(Clone::clone).clone()), ({ let java_field = jcall!(commonString).INIT.clone(); java_field }).clone());
         jcall!(ProgressCanvasFactory::getInstance()).addNormalPortion(50, String::from("Media Manager"));
         jcall!(Sounds::new(soundsFactoryInterface.clone())).init();
     }
@@ -95,14 +95,14 @@ impl AllBinaryMediaManager {
 
     // throws Exception
     pub fn createPlayer(mut resource: String) -> Option<Rc<RefCell<dyn Player>>> {
-        if jcall!(Features::getInstance()).isFeature({ let java_field = jcall!(GameFeatureFactory::getInstance()).SOUND.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+        if jcall!(Features::getInstance()).isFeature(({ let java_field = jcall!(GameFeatureFactory::getInstance()).SOUND.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
             if { let left = (resource).clone(); let right = (crate::javax::microedition::media::Manager::Manager_TONE_DEVICE_LOCATOR.with(Clone::clone)).clone(); let mut left_units = left.encode_utf16(); let mut right_units = right.encode_utf16(); loop { match (left_units.next(), right_units.next()) { (Some(a), Some(b)) if a != b => break a as i32 - b as i32, (Some(_), Some(_)) => {}, (None, None) => break 0, _ => break left.encode_utf16().count() as i32 - right.encode_utf16().count() as i32 } } } == 0 {
                 return Manager::createPlayer(resource.clone());
             } else {
                 return Manager::createPlayer(resource[(0) as usize..((resource.chars().count() as i32) - 4) as usize].to_string());
             }
         } else {
-            return NoPlayer_NO_PLAYER.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn Player>>);
+            return crate::org::allbinary::media::audio::NoPlayer::NoPlayer_NO_PLAYER.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn Player>>);
         }
     }
     
@@ -110,7 +110,7 @@ impl AllBinaryMediaManager {
     // throws MediaException
     // synchronized
     pub fn playTone(mut frequency: i32, mut time: i32, mut volume: i32) {
-        if jcall!(Features::getInstance()).isFeature({ let java_field = jcall!(GameFeatureFactory::getInstance()).SOUND.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+        if jcall!(Features::getInstance()).isFeature(({ let java_field = jcall!(GameFeatureFactory::getInstance()).SOUND.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
             Manager::playTone(frequency.clone(), time.clone(), volume.clone());
         }
     }

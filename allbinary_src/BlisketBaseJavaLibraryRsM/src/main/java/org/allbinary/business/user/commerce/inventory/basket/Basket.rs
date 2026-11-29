@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.commerce.inventory.basket
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -45,7 +45,7 @@ impl BasketInterface for Basket {
     fn adjustItem(&mut self, mut id: String, mut num: String) { Self::adjustItem(self, id, num) }
     fn getTotalWeight(&mut self) -> String { Self::getTotalWeight(self) }
     fn getNumberOfItems(&mut self) -> Option<i32> { Self::getNumberOfItems(self) }
-    fn getIds(&mut self) -> Option<Rc<RefCell<dyn Set>>> { Self::getIds(self) }
+    fn getIds(&mut self) -> Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> { Self::getIds(self) }
     fn getItems(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> { Self::getItems(self) }
     fn getNumberOf(&mut self, mut product: String) -> Option<i32> { Self::getNumberOf(self, product) }
     fn getSubTotal(&mut self) -> Option<Rc<RefCell<Money>>> { Self::getSubTotal(self) }
@@ -103,7 +103,7 @@ impl Basket {
         let mut itemsAndNumberInBasket: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = self.getItems();
         let mut totalWeight: Option<Rc<RefCell<Money>>> = Money::new();
         if jcall!(itemsAndNumberInBasket).size() > 0 {
-            let mut items: Option<Rc<RefCell<dyn Set>>> = jcall!(itemsAndNumberInBasket).keySet();
+            let mut items: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(itemsAndNumberInBasket).keySet();
             let mut product: String = String::new();
             let mut weightFloat: Option<f32> = None;
             let mut itemArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(items).toArray();
@@ -111,8 +111,8 @@ impl Basket {
             for index in (0..size) {
                 product = { let java_object = (itemArray[(index) as usize]).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }.clone();
                 weightFloat = { let java_value = (Some((jcall!(InventoryEntity::new()).getWeight(product.clone())) as f32)).clone(); java_value };
-                weightFloat = { let java_value = (Some(({ let java_value = ((self.getNumberOf(product.clone())).unwrap() as f32); java_value } * { let java_value = ((weightFloat).unwrap() as f32); java_value }) as f32)).clone(); java_value };
-                jcall!(totalWeight).add((weightFloat).expect("NullPointerException").to_string());
+                weightFloat = { let java_value = (Some((({ let java_value = ((self.getNumberOf(product.clone())).unwrap() as f32); java_value }) * ({ let java_value = ((weightFloat).unwrap() as f32); java_value })) as f32)).clone(); java_value };
+                jcall!(totalWeight).add_String((weightFloat).expect("NullPointerException").to_string());
             }
         }
         return jcall!(totalWeight).toString();
@@ -124,8 +124,8 @@ impl Basket {
     }
     
 
-    pub fn getIds(&mut self) -> Option<Rc<RefCell<dyn Set>>> {
-        let mut set: Option<Rc<RefCell<dyn Set>>> = jcall!(self.items).keySet();
+    pub fn getIds(&mut self) -> Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> {
+        let mut set: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(self.items).keySet();
         return set.clone();
     }
     
@@ -146,7 +146,7 @@ impl Basket {
         let mut itemsAndNumberInBasket: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = self.getItems();
         let mut subTotal: Option<Rc<RefCell<Money>>> = Money::new();
         if jcall!(itemsAndNumberInBasket).size() > 0 {
-            let mut items: Option<Rc<RefCell<dyn Set>>> = jcall!(itemsAndNumberInBasket).keySet();
+            let mut items: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(itemsAndNumberInBasket).keySet();
             let mut inventoryEntityFactory: Option<Rc<RefCell<InventoryEntityFactory>>> = InventoryEntityFactory::getInstance();
             let mut inventoryEntity: Option<Rc<RefCell<InventoryEntity>>> = (jcall!(inventoryEntityFactory).getInventoryEntityInstance()).clone();
             let mut itemArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(items).toArray();
@@ -156,7 +156,7 @@ impl Basket {
                 let mut itemInterface: Option<Rc<RefCell<dyn ItemInterface>>> = jcall!(inventoryEntity).getItem(product.clone());
                 let mut productTotal: Option<Rc<RefCell<Money>>> = jcall!(itemInterface).getPrice();
                 jcall!(productTotal).multiply_int({ let java_argument = ((self.getNumberOf(product.clone())).unwrap() as i32); java_argument });
-                jcall!(subTotal).add(jcall!(productTotal).toString());
+                jcall!(subTotal).add_String(jcall!(productTotal).toString());
             }
         }
         return subTotal.clone();

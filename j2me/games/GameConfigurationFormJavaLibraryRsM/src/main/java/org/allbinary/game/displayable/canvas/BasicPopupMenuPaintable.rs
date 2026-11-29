@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.displayable.canvas
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -92,7 +92,7 @@ impl BasicPopupMenuPaintable {
         if J2MEUtil::isJ2ME() || J2MEUtil::isHTML() {
             this.animationInterface = { let java_value = (jcall!(NullAnimationFactory::getFactoryInstance()).getInstance(0)).clone(); java_value };
         } else {
-            this.animationInterface = { let java_value = (RectangleFilledAnimation::new(jcall!(this.rectangle).getWidth(), jcall!(this.rectangle).getHeight(), { let java_field = jcall!(BasicColorFactory::getInstance()).TRANSPARENT_GREY.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>)).clone(); java_value };
+            this.animationInterface = { let java_value = (RectangleFilledAnimation::new(jcall!(this.rectangle).getWidth(), jcall!(this.rectangle).getHeight(), ({ let java_field = jcall!(BasicColorFactory::getInstance()).TRANSPARENT_GREY.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>)).clone(); java_value };
         }
         this.init(rectangle.clone());
         this
@@ -108,7 +108,7 @@ impl BasicPopupMenuPaintable {
     pub fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
         let mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = jcall!(graphics).getFont();
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
-        let mut isOpenGL: bool = jcall!(features).isDefault({ let java_field = jcall!(OpenGLFeatureFactory::getInstance()).OPENGL.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>));
+        let mut isOpenGL: bool = jcall!(features).isDefault(({ let java_field = jcall!(OpenGLFeatureFactory::getInstance()).OPENGL.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>));
         jcall!(self.drawStringUtil).updateMeasurement(graphics.clone(), self.label.clone());
         let mut BORDER: i32 = 0;
         if J2MEUtil::isHTML() || isOpenGL {
@@ -140,7 +140,7 @@ impl BasicPopupMenuPaintable {
         let mut height: i32 = jcall!(self.rectangle).getHeight();
         if J2MEUtil::isJ2ME() || J2MEUtil::isHTML() {
         } else {
-            let mut rectangleFilledAnimation: Option<Rc<RefCell<dyn crate::org::allbinary::animation::vector::RectangleFilledAnimation::RectangleFilledAnimationDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::vector::RectangleFilledAnimation::RectangleFilledAnimationDyn>>> { panic!("ClassCastException: a Rust dyn Animation cannot be cast to RectangleFilledAnimation") })();
+            let mut rectangleFilledAnimation: Option<Rc<RefCell<dyn crate::org::allbinary::animation::vector::RectangleFilledAnimation::RectangleFilledAnimationDyn>>> = panic!("ClassCastException: a Rust dyn Animation cannot be cast to RectangleFilledAnimation");
             jcall!(rectangleFilledAnimation).setWidth(width.clone());
             jcall!(rectangleFilledAnimation).setHeight(height.clone());
         }

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.animation.special
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -65,7 +65,7 @@ impl TitleAnimation {
     
 
     pub fn createAnimation(mut animationInterfaceArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>>>, mut basicColorArray: Vec<Option<Rc<RefCell<BasicColor>>>>, mut dxArray: Vec<i32>, mut dyArray: Vec<i32>, mut y: i32, mut width: i32) -> Option<Rc<RefCell<TitleAnimation>>> {
-        return TitleAnimation::new(animationInterfaceArray.clone(), basicColorArray.clone(), dxArray.clone(), dyArray.clone(), y.clone(), width.clone(), IndexedAnimationBehavior::new(1, 250).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>));
+        return TitleAnimation::new(animationInterfaceArray.clone(), basicColorArray.clone(), dxArray.clone(), dyArray.clone(), y.clone(), width.clone(), IndexedAnimationBehavior::new(1, 250_i64.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>));
     }
     
 
@@ -89,7 +89,7 @@ impl TitleAnimation {
         };
         this.systemWrapper = ABSystemWrapper::getInstance();
         this.displayInfoSingleton = DisplayInfoSingleton::getInstance();
-        this.CLEAR_COLOR = { let java_field = jcall!(BasicColorFactory::getInstance()).CLEAR_COLOR.clone(); java_field }.clone();
+        this.CLEAR_COLOR = ({ let java_field = jcall!(BasicColorFactory::getInstance()).CLEAR_COLOR.clone(); java_field }).clone();
         // super(...) is in the struct literal above
         this.lastFrameStartTime = { let java_value = (jcall!(this.systemWrapper).currentTimeMillis()).clone(); java_value };
         this.animationInterfaceArray = animationInterfaceArray.clone();
@@ -112,7 +112,7 @@ impl TitleAnimation {
         let mut currentTime: i64 = jcall!(self.systemWrapper).currentTimeMillis();
         let mut totalTimeElapsed: i64 = currentTime - self.lastFrameStartTime;
         let mut indexedAnimationBehavior: Option<Rc<RefCell<IndexedAnimationBehavior>>> = (self.getAnimationBehavior()).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<IndexedAnimationBehavior>() }, "ClassCastException: not a IndexedAnimationBehavior"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<IndexedAnimationBehavior>) } });
-        if totalTimeElapsed > { let java_field = jcall!(indexedAnimationBehavior).frameDelayTime.clone(); java_field } {
+        if totalTimeElapsed > ({ let java_field = jcall!(indexedAnimationBehavior).frameDelayTime.clone(); java_field }) {
             self.previousFrame();
             self.lastFrameStartTime = currentTime.clone();
         }
@@ -124,7 +124,7 @@ impl TitleAnimation {
 
     pub fn isComplete(&mut self) -> bool {
         let mut indexedAnimationBehavior: Option<Rc<RefCell<IndexedAnimationBehavior>>> = (self.getAnimationBehavior()).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<IndexedAnimationBehavior>() }, "ClassCastException: not a IndexedAnimationBehavior"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<IndexedAnimationBehavior>) } });
-        if { let java_field = jcall!(indexedAnimationBehavior).loopTotal.clone(); java_field } == -1 || { let java_field = jcall!(indexedAnimationBehavior).loopIndex.clone(); java_field } < { let java_field = jcall!(indexedAnimationBehavior).loopTotal.clone(); java_field } || self.getFrame() != 0 {
+        if ({ let java_field = jcall!(indexedAnimationBehavior).loopTotal.clone(); java_field }) == -1 || ({ let java_field = jcall!(indexedAnimationBehavior).loopIndex.clone(); java_field }) < ({ let java_field = jcall!(indexedAnimationBehavior).loopTotal.clone(); java_field }) || self.getFrame() != 0 {
             return false;
         } else {
             return true;

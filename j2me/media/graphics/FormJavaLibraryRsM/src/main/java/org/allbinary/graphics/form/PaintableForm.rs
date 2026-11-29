@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.form
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -34,14 +34,14 @@ pub struct PaintableForm {
     pub formType: Option<Rc<RefCell<FormType>>>,
 }
 
-pub static mut PaintableForm_NULL_PAINTABLE_FORM: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone());
+pub static mut PaintableForm_NULL_PAINTABLE_FORM: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
 impl PaintableForm {
     
 
     pub fn getNullPaintableForm() -> Option<Rc<RefCell<dyn PaintableFormDyn>>> {
-        if match (&unsafe { PaintableForm_NULL_PAINTABLE_FORM.clone() }, &{ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            unsafe { *PaintableForm_NULL_PAINTABLE_FORM = crate::java_into_object(PaintableForm::new({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(), vec![None; (0) as usize], { let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }.clone(), { let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }.clone())) };
+        if match (&unsafe { PaintableForm_NULL_PAINTABLE_FORM.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            unsafe { *PaintableForm_NULL_PAINTABLE_FORM = crate::java_into_object(PaintableForm::new(({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), vec![None; (0) as usize], ({ let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }).clone(), ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone())) };
         }
         return { let java_object = (unsafe { PaintableForm_NULL_PAINTABLE_FORM.clone() }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn PaintableFormDyn>>>>().expect("ClassCastException").clone()) };
     }
@@ -58,7 +58,7 @@ impl PaintableForm {
         };
         this.canvasStrings = CanvasStrings::getInstance();
         this.rectangle = crate::org::allbinary::graphics::RectangleFactory::RectangleFactory_SINGLETON.with(Clone::clone).clone();
-        this.formType = { let java_field = jcall!(FormTypeFactory::FormTypeFactory::getInstance()).NULL_FORM_TYPE.clone(); java_field }.clone();
+        this.formType = ({ let java_field = jcall!(FormTypeFactory::FormTypeFactory::getInstance()).NULL_FORM_TYPE.clone(); java_field }).clone();
         // super(...) is in the struct literal above
         this.setSelectedIndex(0);
         this

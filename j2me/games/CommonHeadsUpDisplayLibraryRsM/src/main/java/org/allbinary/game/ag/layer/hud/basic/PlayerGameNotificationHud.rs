@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.layer.hud.basic
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -39,6 +39,8 @@ use crate::org::allbinary::time::GameTickTimeDelayHelperFactory::GameTickTimeDel
 use crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelper;
 use crate::org::allbinary::util::CircularIndexUtil::CircularIndexUtil;
 use crate::java::lang::Exception::*;
+use super::SetAndRemoveProcessor::SetAndRemoveProcessor;
+use super::NextUnremoveableProcessor::NextUnremoveableProcessor;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -99,14 +101,14 @@ impl PlayerGameNotificationHud {
             width: 0,
         };
         this.gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory::getInstance();
-        this.EMPTY_STRING = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        this.EMPTY_STRING = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         this.displayInfo = DisplayInfoSingleton::getInstance();
         this.timeDelayHelper = TimeDelayHelper::new(0).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>);
         this.gameNotification = GameNotification::new();
         this.permanentGameNotification = GameNotification::new();
         this.processor = Processor::getInstance();
         this.PERMANENT_GAME_NOTIFICATION = String::from("Permanent Game Notification: ");
-        this.lastString = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        this.lastString = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         this.string = this.EMPTY_STRING.clone();
         this.point = crate::org::allbinary::graphics::CustomGPoint::CustomGPoint_NULL_CUSTOM_POINT.with(Clone::clone).clone();
         // super(...) is in the struct literal above
@@ -140,7 +142,7 @@ impl PlayerGameNotificationHud {
 
             let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            jcall!(logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).UPDATE.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).UPDATE.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -158,7 +160,7 @@ impl PlayerGameNotificationHud {
         if permanent.unwrap() {
             if self.lastString != string {
                 self.lastString = string.clone();
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(self.PERMANENT_GAME_NOTIFICATION.clone()).append(string.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(self.PERMANENT_GAME_NOTIFICATION.clone()).append(string.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             }
             jcall!(self.permanentGameNotification).add(string.clone(), seconds.clone(), basicColor.clone());
             { let java_receiver = self.circularIndexUtil.clone(); let java_arguments = (jcall!(self.permanentGameNotification).getSize(),); jcall!(java_receiver).setSize(java_arguments.0); };
@@ -170,7 +172,7 @@ impl PlayerGameNotificationHud {
 
     // throws Exception
     pub fn processTick(&mut self) {
-        if jcall!(self.timeDelayHelper).isTime({ let java_field = jcall!(self.gameTickTimeDelayHelper).startTime.clone(); java_field }.clone()) {
+        if jcall!(self.timeDelayHelper).isTime(({ let java_field = jcall!(self.gameTickTimeDelayHelper).startTime.clone(); java_field }).clone()) {
             let mut gameAdState: Option<Rc<RefCell<GameAdState>>> = jcall!(GameAdStateFactory::getInstance()).getCurrentInstance();
             if jcall!(gameAdState).isShowingAtLocation(self.getLocation()) {
                 self.offsetY = -54;
@@ -190,7 +192,7 @@ impl PlayerGameNotificationHud {
 
     // throws Exception
     pub fn setAndRemove(&mut self) {
-        self.string = { let java_value = ({ let java_object = (jcall!({ let java_field = jcall!(self.gameNotification).stringList.clone(); java_field }).removeAt(0)).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.string = { let java_value = ({ let java_object = (jcall!(({ let java_field = jcall!(self.gameNotification).stringList.clone(); java_field })).removeAt(0)).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         self.processor = self.setAndRemoveProcessor.clone();
     }
     
@@ -200,20 +202,20 @@ impl PlayerGameNotificationHud {
         { let java_arguments = ((jcall!(self.displayInfo).getLastWidth() - self.width) >> 1,); self.setX(java_arguments.0) };
         { let java_receiver = self.point.clone(); let java_arguments = (self.getX(),); jcall!(java_receiver).setX(java_arguments.0); };
         { let java_receiver = self.point.clone(); let java_arguments = (self.getY(),); jcall!(java_receiver).setY(java_arguments.0); };
-        let mut time: Option<i32> = { let java_object = (jcall!({ let java_field = jcall!(self.gameNotification).timeList.clone(); java_field }).removeAt(0)).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<i32>().copied().or_else(|| object.downcast_ref::<Option<i32>>().copied().flatten()).expect("ClassCastException") }) };
+        let mut time: Option<i32> = { let java_object = (jcall!(({ let java_field = jcall!(self.gameNotification).timeList.clone(); java_field })).removeAt(0)).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<i32>().copied().or_else(|| object.downcast_ref::<Option<i32>>().copied().flatten()).expect("ClassCastException") }) };
         let mut iTime: i32 = ((time).unwrap() as i32) * 1000;
         if iTime == 0 {
             iTime = 500;
         }
         jcall!(self.timeDelayHelper).as_TimeDelayHelper_mut().delay = iTime.clone();
-        { let java_arguments = ({ let java_object = (jcall!({ let java_field = jcall!(self.gameNotification).colorList.clone(); java_field }).removeAt(0)).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<BasicColor>>>>().expect("ClassCastException").clone()) },); self.setBasicColorP(java_arguments.0) };
+        { let java_arguments = ({ let java_object = (jcall!(({ let java_field = jcall!(self.gameNotification).colorList.clone(); java_field })).removeAt(0)).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<BasicColor>>>>().expect("ClassCastException").clone()) },); self.setBasicColorP(java_arguments.0) };
     }
     
 
     // throws Exception
     pub fn setNextUnremoveable(&mut self) {
         let mut index: i32 = jcall!(self.circularIndexUtil).getIndex();
-        self.string = { let java_value = ({ let java_object = (jcall!({ let java_field = jcall!(self.permanentGameNotification).stringList.clone(); java_field }).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.string = { let java_value = ({ let java_object = (jcall!(({ let java_field = jcall!(self.permanentGameNotification).stringList.clone(); java_field })).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
         self.processor = self.nextUnremoveableProcessor.clone();
     }
     
@@ -224,9 +226,9 @@ impl PlayerGameNotificationHud {
         { let java_arguments = ((jcall!(self.displayInfo).getLastWidth() - self.width) >> 1,); self.setX(java_arguments.0) };
         { let java_receiver = self.point.clone(); let java_arguments = (self.getX(),); jcall!(java_receiver).setX(java_arguments.0); };
         { let java_receiver = self.point.clone(); let java_arguments = (self.getY(),); jcall!(java_receiver).setY(java_arguments.0); };
-        let mut time: Option<i32> = { let java_object = (jcall!({ let java_field = jcall!(self.permanentGameNotification).timeList.clone(); java_field }).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<i32>().copied().or_else(|| object.downcast_ref::<Option<i32>>().copied().flatten()).expect("ClassCastException") }) };
+        let mut time: Option<i32> = { let java_object = (jcall!(({ let java_field = jcall!(self.permanentGameNotification).timeList.clone(); java_field })).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<i32>().copied().or_else(|| object.downcast_ref::<Option<i32>>().copied().flatten()).expect("ClassCastException") }) };
         jcall!(self.timeDelayHelper).as_TimeDelayHelper_mut().delay = ((time).unwrap() as i32) * 1000;
-        { let java_arguments = ({ let java_object = (jcall!({ let java_field = jcall!(self.permanentGameNotification).colorList.clone(); java_field }).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<BasicColor>>>>().expect("ClassCastException").clone()) },); self.setBasicColorP(java_arguments.0) };
+        { let java_arguments = ({ let java_object = (jcall!(({ let java_field = jcall!(self.permanentGameNotification).colorList.clone(); java_field })).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<BasicColor>>>>().expect("ClassCastException").clone()) },); self.setBasicColorP(java_arguments.0) };
         jcall!(self.circularIndexUtil).next();
     }
     
@@ -276,92 +278,6 @@ impl crate::org::allbinary::game::ag::layer::hud::basic::notification::GameNotif
     fn processTick(&mut self) { Self::processTick(self) }
     fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::paint(self, graphics) }
     fn clear(&mut self) { Self::clear(self) }
-}
-
-
-pub struct SetAndRemoveProcessor {
-    pub base: Processor,
-    pub updateMeasurementProcessor: Option<Rc<RefCell<dyn PlayerGameNotificationHudDyn>>>,
-}
-
-
-impl SetAndRemoveProcessor {
-        
-
-        pub fn new_struct(mut updateMeasurementProcessor: Option<Rc<RefCell<dyn PlayerGameNotificationHudDyn>>>) -> Self {
-            let mut this = Self {
-            base: Processor::new_struct(),
-            updateMeasurementProcessor: None,
-            };
-            this.updateMeasurementProcessor = updateMeasurementProcessor.clone();
-            this
-        }
-
-        pub fn new(mut updateMeasurementProcessor: Option<Rc<RefCell<dyn PlayerGameNotificationHudDyn>>>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(updateMeasurementProcessor))))
-        }
-        
-
-        // throws Exception
-        pub fn process(&mut self) {
-            jcall!(self.updateMeasurementProcessor).setAndRemoveProcess();
-        }
-}
-impl std::ops::Deref for SetAndRemoveProcessor {
-    type Target = Processor;
-    fn deref(&self) -> &Self::Target { &self.base }
-}
-impl std::ops::DerefMut for SetAndRemoveProcessor {
-    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
-}
-
-impl crate::org::allbinary::canvas::Processor::ProcessorDyn for SetAndRemoveProcessor {
-    fn as_Processor(&self) -> &crate::org::allbinary::canvas::Processor::Processor { &self.base }
-    fn as_Processor_mut(&mut self) -> &mut crate::org::allbinary::canvas::Processor::Processor { &mut self.base }
-    fn process(&mut self) { Self::process(self) }
-}
-
-
-pub struct NextUnremoveableProcessor {
-    pub base: Processor,
-    pub updateMeasurementProcessor: Option<Rc<RefCell<dyn PlayerGameNotificationHudDyn>>>,
-}
-
-
-impl NextUnremoveableProcessor {
-        
-
-        pub fn new_struct(mut updateMeasurementProcessor: Option<Rc<RefCell<dyn PlayerGameNotificationHudDyn>>>) -> Self {
-            let mut this = Self {
-            base: Processor::new_struct(),
-            updateMeasurementProcessor: None,
-            };
-            this.updateMeasurementProcessor = updateMeasurementProcessor.clone();
-            this
-        }
-
-        pub fn new(mut updateMeasurementProcessor: Option<Rc<RefCell<dyn PlayerGameNotificationHudDyn>>>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(updateMeasurementProcessor))))
-        }
-        
-
-        // throws Exception
-        pub fn process(&mut self) {
-            jcall!(self.updateMeasurementProcessor).setNextUnremoveableProcess();
-        }
-}
-impl std::ops::Deref for NextUnremoveableProcessor {
-    type Target = Processor;
-    fn deref(&self) -> &Self::Target { &self.base }
-}
-impl std::ops::DerefMut for NextUnremoveableProcessor {
-    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
-}
-
-impl crate::org::allbinary::canvas::Processor::ProcessorDyn for NextUnremoveableProcessor {
-    fn as_Processor(&self) -> &crate::org::allbinary::canvas::Processor::Processor { &self.base }
-    fn as_Processor_mut(&mut self) -> &mut crate::org::allbinary::canvas::Processor::Processor { &mut self.base }
-    fn process(&mut self) { Self::process(self) }
 }
 
 

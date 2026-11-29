@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.commerce.inventory.item.download
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -27,6 +27,8 @@ use crate::org::allbinary::logic::string::StringUtil::StringUtil;
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::org::w3c::dom::Document::Document;
 use crate::org::w3c::dom::Node::Node;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::DownloadableItem::DownloadableItem;
 
@@ -73,8 +75,8 @@ impl DownloadableItemView {
 
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).PRODUCTSEARCHLOGGING.clone(); java_field }.clone()) {
-            jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("toXmlNode"));
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).PRODUCTSEARCHLOGGING.clone(); java_field }).clone())) {
+            jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("toXmlNode"));
         }
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(self.downloadableItem).toHashMap();
         let mut totalTime: i64 = ((jcall!(self.downloadableItem).getValidTime()).unwrap() as i64);
@@ -92,14 +94,14 @@ impl DownloadableItemView {
         let mut hourDelta: i32 = jcall!(calendar).get(unsafe { crate::java::util::Calendar::Calendar_HOUR.clone() }.clone());
         let mut minuteDelta: i32 = jcall!(calendar).get(unsafe { crate::java::util::Calendar::Calendar_MINUTE.clone() }.clone());
         let mut secondDelta: i32 = jcall!(calendar).get(unsafe { crate::java::util::Calendar::Calendar_SECOND.clone() }.clone());
-        jcall!(hashMap).put(crate::java_into_object(DownloadItemData_VALID_TIME_YEARS.with(Clone::clone).clone()), crate::java_into_object(Some((yearDelta - year) as i32)));
-        jcall!(hashMap).put(crate::java_into_object(DownloadItemData_VALID_TIME_MONTHS.with(Clone::clone).clone()), crate::java_into_object(Some((monthDelta - month) as i32)));
-        jcall!(hashMap).put(crate::java_into_object(DownloadItemData_VALID_TIME_DAYS.with(Clone::clone).clone()), crate::java_into_object(Some((dayDelta - day) as i32)));
-        jcall!(hashMap).put(crate::java_into_object(DownloadItemData_VALID_TIME_HOURS.with(Clone::clone).clone()), crate::java_into_object(Some((hourDelta - hour) as i32)));
-        jcall!(hashMap).put(crate::java_into_object(DownloadItemData_VALID_TIME_MINUTES.with(Clone::clone).clone()), crate::java_into_object(Some((minuteDelta - minute) as i32)));
-        jcall!(hashMap).put(crate::java_into_object(DownloadItemData_VALID_TIME_SECONDS.with(Clone::clone).clone()), crate::java_into_object(Some((secondDelta - second) as i32)));
-        let mut keySet: Option<Rc<RefCell<dyn Set>>> = jcall!(hashMap).keySet();
-        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(DownloadItemData_NAME.with(Clone::clone).clone());
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::DownloadItemData_VALID_TIME_YEARS.with(Clone::clone).clone()), crate::java_into_object(Some((yearDelta - year) as i32)));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::DownloadItemData_VALID_TIME_MONTHS.with(Clone::clone).clone()), crate::java_into_object(Some((monthDelta - month) as i32)));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::DownloadItemData_VALID_TIME_DAYS.with(Clone::clone).clone()), crate::java_into_object(Some((dayDelta - day) as i32)));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::DownloadItemData_VALID_TIME_HOURS.with(Clone::clone).clone()), crate::java_into_object(Some((hourDelta - hour) as i32)));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::DownloadItemData_VALID_TIME_MINUTES.with(Clone::clone).clone()), crate::java_into_object(Some((minuteDelta - minute) as i32)));
+        jcall!(hashMap).put(crate::java_into_object(crate::org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::DownloadItemData_VALID_TIME_SECONDS.with(Clone::clone).clone()), crate::java_into_object(Some((secondDelta - second) as i32)));
+        let mut keySet: Option<Rc<RefCell<dyn Set<crate::JavaObject>>>> = jcall!(hashMap).keySet();
+        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(crate::org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::DownloadItemData_NAME.with(Clone::clone).clone());
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
         let mut nameArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(keySet).toArray();
         let mut size: i32 = (nameArray.len() as i32).clone();
@@ -119,7 +121,7 @@ impl DownloadableItemView {
     
 
     pub fn view(&mut self) -> String {
-        return None;
+        return String::new();
     }
 }
 

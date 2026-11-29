@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.media.audio.music
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -97,7 +97,7 @@ impl MusicManager {
         this.nextSongSound = NoSound::getInstance().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>);
         this.leftVolume = 100;
         this.rightVolume = 100;
-        PreLogUtil::put(format!("{}{}", { let java_field = jcall!(this.commonStateStrings).CONTEXT.clone(); java_field }, jcall!(this.resourceUtil).getContext()), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+        PreLogUtil::put(format!("{}{}", ({ let java_field = jcall!(this.commonStateStrings).CONTEXT.clone(); java_field }), jcall!(this.resourceUtil).getContext()), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         this.musicServiceClass = musicServiceClass.clone();
         this.currentIntent = { let java_value = (Intent::new(jcall!(this.resourceUtil).getContext(), musicServiceClass.clone())).clone(); java_value };
         this.songList = songList.clone();
@@ -129,12 +129,12 @@ impl MusicManager {
         if jcall!(self.songList).size() == 0 {
             return;
         }
-        if jcall!(self.timeDelayHelper).isTime({ let java_field = jcall!(self.gameTickTimeDelayHelper).startTime.clone(); java_field }.clone()) {
+        if jcall!(self.timeDelayHelper).isTime(({ let java_field = jcall!(self.gameTickTimeDelayHelper).startTime.clone(); java_field }).clone()) {
             self.startNewSong();
             return;
         }
-        if jcall!(self.timeDelayHelper2).isTime({ let java_field = jcall!(self.gameTickTimeDelayHelper).startTime.clone(); java_field }.clone()) {
-            if { let java_receiver = self.androidServicesUtil.clone(); let java_arguments = (self.musicServiceClass.to_string(),); let java_result = jcall!(java_receiver).isServiceRunning(java_arguments.0); java_result } {
+        if jcall!(self.timeDelayHelper2).isTime(({ let java_field = jcall!(self.gameTickTimeDelayHelper).startTime.clone(); java_field }).clone()) {
+            if { let java_receiver = self.androidServicesUtil.clone(); let java_arguments = ({ let java_type: &str = &self.musicServiceClass; let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } },); let java_result = jcall!(java_receiver).isServiceRunning(java_arguments.0); java_result } {
             } else {
                 self.startNewSong();
             }
@@ -148,7 +148,7 @@ impl MusicManager {
             while { index -= 1; index } >= 0 {
             let mut sound: Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>> = { let java_object = (jcall!(self.songList).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>>>().expect("ClassCastException").clone()) };
             let mut duration: i64 = ((jcall!(sound).getDuration()) as i64);
-            PreLogUtil::put(jcall!(StringMaker::new()).append(self.PLAY.clone()).append(jcall!(sound).as_Sound_mut().getResource()).append(self.FOR.clone()).appendlong(duration.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }.clone());
+            PreLogUtil::put(jcall!(StringMaker::new()).append(self.PLAY.clone()).append(jcall!(sound).as_Sound_mut().getResource()).append(self.FOR.clone()).appendlong(duration.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
             }
         }
     }
@@ -164,22 +164,22 @@ impl MusicManager {
                 self.nextSongSound = { let java_value = (NoSound::getInstance()).clone(); java_value }.map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>);
             }
             let mut duration: i64 = ((jcall!(self.currentSongSound).getDuration()) as i64);
-            PreLogUtil::put(jcall!(StringMaker::new()).append(self.PLAY.clone()).append(jcall!(self.currentSongSound).as_Sound_mut().getResource()).append(self.FOR.clone()).appendlong(duration.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }.clone());
+            PreLogUtil::put(jcall!(StringMaker::new()).append(self.PLAY.clone()).append(jcall!(self.currentSongSound).as_Sound_mut().getResource()).append(self.FOR.clone()).appendlong(duration.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
             jcall!(self.timeDelayHelper).as_TimeDelayHelper_mut().delay = ((duration) as i32);
-            { let java_receiver = self.currentIntent.clone(); let java_arguments = ({ let java_field = jcall!(self.musicStrings).SONG_EXTRA.clone(); java_field }.clone(), (({ let java_receiver = self.resourceUtil.clone(); let java_arguments = (jcall!(self.currentSongSound).as_Sound_mut().getResource(),); let java_result = jcall!(java_receiver).getResourceId(java_arguments.0); java_result }).unwrap() as i32),); jcall!(java_receiver).putExtra(java_arguments.0, java_arguments.1); };
-            jcall!(self.currentIntent).putExtra({ let java_field = jcall!(self.musicStrings).LEFT_VOLUME.clone(); java_field }.clone(), self.leftVolume.clone());
-            jcall!(self.currentIntent).putExtra({ let java_field = jcall!(self.musicStrings).RIGHT_VOLUME.clone(); java_field }.clone(), self.rightVolume.clone());
+            { let java_receiver = self.currentIntent.clone(); let java_arguments = (({ let java_field = jcall!(self.musicStrings).SONG_EXTRA.clone(); java_field }).clone(), (({ let java_receiver = self.resourceUtil.clone(); let java_arguments = (jcall!(self.currentSongSound).as_Sound_mut().getResource(),); let java_result = jcall!(java_receiver).getResourceId(java_arguments.0); java_result }).unwrap() as i32),); jcall!(java_receiver).putExtra(java_arguments.0, java_arguments.1); };
+            jcall!(self.currentIntent).putExtra(({ let java_field = jcall!(self.musicStrings).LEFT_VOLUME.clone(); java_field }).clone(), self.leftVolume.clone());
+            jcall!(self.currentIntent).putExtra(({ let java_field = jcall!(self.musicStrings).RIGHT_VOLUME.clone(); java_field }).clone(), self.rightVolume.clone());
             jcall!(jcall!(self.resourceUtil).getContext()).startService(self.currentIntent.clone());
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            let mut resource: String = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+            let mut resource: String = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
             if self.currentSongSound.is_some() {
                 resource = { let java_value = (jcall!(self.currentSongSound).as_Sound_mut().getResource()).clone(); java_value };
             }
-            PreLogUtil::putOE(format!("{}{}", { let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }, resource), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            PreLogUtil::putOE(format!("{}{}", ({ let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }), resource), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -194,16 +194,16 @@ impl MusicManager {
     pub fn pause(mut activity: Option<Rc<RefCell<Activity>>>, mut musicServiceClass: &'static str) {
         let mut commonStateStrings: Option<Rc<RefCell<CommonStateStrings>>> = CommonStateStrings::getInstance();
         let mut musicPauseIntent: Option<Rc<RefCell<Intent>>> = Intent::new((activity).clone() /* as Context */, musicServiceClass.clone());
-        jcall!(musicPauseIntent).putExtra({ let java_field = jcall!(commonStateStrings).ON_START_COMMAND.clone(); java_field }.clone(), 1);
+        jcall!(musicPauseIntent).putExtra(({ let java_field = jcall!(commonStateStrings).ON_START_COMMAND.clone(); java_field }).clone(), 1);
         jcall!(activity).startService(musicPauseIntent.clone());
     }
     
 
     pub fn resume(mut activity: Option<Rc<RefCell<Activity>>>, mut musicServiceClass: &'static str) {
-        if jcall!(AndroidServicesUtil::getInstance()).isServiceRunning(musicServiceClass.to_string()) {
+        if jcall!(AndroidServicesUtil::getInstance()).isServiceRunning({ let java_type: &str = &musicServiceClass; let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }) {
             let mut commonStateStrings: Option<Rc<RefCell<CommonStateStrings>>> = CommonStateStrings::getInstance();
             let mut musicResumeIntent: Option<Rc<RefCell<Intent>>> = Intent::new(activity.clone(), musicServiceClass.clone());
-            jcall!(musicResumeIntent).putExtra({ let java_field = jcall!(commonStateStrings).ON_START_COMMAND.clone(); java_field }.clone(), 2);
+            jcall!(musicResumeIntent).putExtra(({ let java_field = jcall!(commonStateStrings).ON_START_COMMAND.clone(); java_field }).clone(), 2);
             jcall!(activity).startService(musicResumeIntent.clone());
         }
     }

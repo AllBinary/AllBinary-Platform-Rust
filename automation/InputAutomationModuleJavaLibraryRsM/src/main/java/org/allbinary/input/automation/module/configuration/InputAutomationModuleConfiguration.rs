@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module.configuration
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -131,7 +131,7 @@ impl InputAutomationModuleConfiguration {
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
         this.setInputAutomationModuleInterface(inputAutomationModuleInterface.clone());
-        { let java_arguments = (std::any::type_name_of_val(&this.inputAutomationModuleInterface).to_string(),); this.setClassName(java_arguments.0) };
+        { let java_arguments = ({ let java_type: &str = &std::any::type_name_of_val(&this.inputAutomationModuleInterface); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } },); this.setClassName(java_arguments.0) };
         this
     }
 
@@ -149,7 +149,7 @@ impl InputAutomationModuleConfiguration {
                 { let java_arguments = (DomNodeHelper::getTextNodeValue(classNameNode.clone()),); self.setClassName(java_arguments.0) };
                 self.init(abeClientInformation.clone());
             } else {
-                jcall!(self.logUtil).putF(String::from("Class Node Null"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }.clone());
+                jcall!(self.logUtil).putF(String::from("Class Node Null"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }).clone());
             }
         } else {
             jcall!(self.logUtil).putF(format!("{}{}", unsafe { crate::org::allbinary::input::automation::InputAutomationData::InputAutomationData_NAME.clone() }, String::from(" Node Has No Children")), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("Contructor"));
@@ -160,15 +160,15 @@ impl InputAutomationModuleConfiguration {
     // Java overloaded method: Rust needs a different name
     pub fn init(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Name: "), self.getName()), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-            jcall!(self.logUtil).putF(format!("{}{}", String::from("ClassName: "), self.className), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }.clone());
+            { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Name: "), self.getName()), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            jcall!(self.logUtil).putF(format!("{}{}", String::from("ClassName: "), self.className), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }).clone());
             { let java_arguments = ((jcall!(jcall!(AbeFactory::getInstance()).getInstance()).getInstance2(abeClientInformation.clone(), self.getClassName())).clone(),); self.setInputAutomationModuleInterface(java_arguments.0) };
         })) {
             Ok(_) => {}
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             panic!("{:?}", format!("{}: {:?}", "RuntimeException", ()));
             }
         }
@@ -212,7 +212,7 @@ impl InputAutomationModuleConfiguration {
     
 
     pub fn setInputAutomationModuleInterface(&mut self, mut inputAutomationModuleInterface: Option<Rc<RefCell<dyn crate::org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface::InputAutomationModuleFactoryInterfaceDyn>>>) {
-        jcall!(self.logUtil).putF(format!("{}{}", String::from("InputAutomationModuleFactoryInterface : "), inputAutomationModuleInterface), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setInputAutomationModuleInterface"));
+        jcall!(self.logUtil).putF(format!("{}{}", String::from("InputAutomationModuleFactoryInterface : "), { match (inputAutomationModuleInterface).clone() { Some(java_reference) => format!("{:p}", Rc::as_ptr(&java_reference)), None => String::from("null") } }), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setInputAutomationModuleInterface"));
         self.inputAutomationModuleInterface = inputAutomationModuleInterface.clone();
         { let java_arguments = (jcall!(self.inputAutomationModuleInterface).getName(),); self.setName(java_arguments.0) };
     }

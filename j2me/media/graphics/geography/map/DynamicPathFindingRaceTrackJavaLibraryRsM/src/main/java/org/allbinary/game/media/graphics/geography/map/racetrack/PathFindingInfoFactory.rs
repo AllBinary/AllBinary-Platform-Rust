@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.media.graphics.geography.map.racetrack
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -81,7 +81,7 @@ impl PathFindingInfoFactory {
         };
         this.MAX_DIRECTIONS = 4;
         let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-        PreLogUtil::put(String::from("Using Dynamic Path Finding"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).GET_INSTANCE.clone(); java_field }.clone());
+        PreLogUtil::put(String::from("Using Dynamic Path Finding"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).GET_INSTANCE.clone(); java_field }).clone());
         this.basicGeographicMapPathFinder = BasicGeographicMapPathFinder::new(max.clone());
         this.pathFindingInfo = PathFindingInfo::new(PathFindingNodeCostInfoFactory::new(max.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase::PathFindingNodeCostInfoFactoryBaseDyn>>), BasicArrayListS::new(1).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayListS::BasicArrayListSDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>), BasicArrayListS::new(1).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayListS::BasicArrayListSDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>));
         this.basicGeographicMapGraph = { let java_value = (BasicGeographicMapGraph::new((jcall!(this.pathFindingInfo).getPathFindingNodeCostInfoFactoryInterface()).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<PathFindingNodeCostInfoFactory>() }, "ClassCastException: not a PathFindingNodeCostInfoFactory"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<PathFindingNodeCostInfoFactory>) } }))).clone(); java_value };
@@ -133,7 +133,7 @@ impl PathFindingInfoFactory {
                 goingToGeographicMapCellPosition = { let java_value = (jcall!(geographicMapCellPositionFactory).getAt(column.clone(), row.clone())).clone(); java_value };
                 costFromStart = { let java_value = (jcall!(raceTrackGeographicMapCellType).getTravelCost()).clone(); java_value };
                 costToEnd = costFromStart.clone();
-                jcall!(pathFindingNodeCostInfoFactoryInterface).as_PathFindingNodeCostInfoFactoryBase_mut().create(geographicMapInterface.clone(), goingToGeographicMapCellPosition.clone(), cellPosition.clone(), costFromStart.clone(), costToEnd.clone());
+                jcall!(pathFindingNodeCostInfoFactoryInterface).as_PathFindingNodeCostInfoFactoryBase_mut().create(geographicMapInterface.clone(), goingToGeographicMapCellPosition.clone(), cellPosition.clone(), ((costFromStart) as i64).clone(), ((costToEnd) as i64).clone());
             }
         }
     }

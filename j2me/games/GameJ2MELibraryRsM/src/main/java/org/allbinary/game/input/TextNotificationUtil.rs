@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.input
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -55,7 +55,7 @@ impl TextNotificationUtil {
             gameNotificationEventHandler: None,
         };
         this.TWO = jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(2);
-        this.FALSE = { let java_field = jcall!(BooleanFactory::getInstance()).FALSE.clone(); java_field }.clone();
+        this.FALSE = ({ let java_field = jcall!(BooleanFactory::getInstance()).FALSE.clone(); java_field }).clone();
         this.gameNotificationEventHandler = GameNotificationEventHandler::getInstance();
         this
     }
@@ -93,7 +93,7 @@ impl TextNotificationUtil {
 
     // throws Exception
     pub fn fire(&mut self, mut message: String) {
-        let mut gameNotificationEvent: Option<Rc<RefCell<GameNotificationEvent>>> = GameNotificationEvent::new(None /* Java this: a &mut self method has no Rc of itself */, message.clone(), self.TWO.clone(), { let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field }.clone(), self.FALSE.clone());
+        let mut gameNotificationEvent: Option<Rc<RefCell<GameNotificationEvent>>> = GameNotificationEvent::new(None /* Java this: a &mut self method has no Rc of itself */, message.clone(), self.TWO.clone(), ({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field }).clone(), self.FALSE.clone());
         jcall!(self.gameNotificationEventHandler).fireEvent(gameNotificationEvent.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
     }
 }

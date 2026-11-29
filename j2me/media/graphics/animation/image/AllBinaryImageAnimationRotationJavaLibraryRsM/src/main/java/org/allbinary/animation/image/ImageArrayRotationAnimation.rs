@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.animation.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -66,7 +66,7 @@ impl ImageArrayRotationAnimation {
             expectedTotalFrames: 0,
         };
         // super(...) is in the struct literal above
-        this.init(imageArray.clone(), angleInfo.clone(), totalAngle.clone());
+        this.initImageArray(imageArray.clone(), angleInfo.clone(), totalAngle.clone());
         this
     }
 
@@ -76,7 +76,7 @@ impl ImageArrayRotationAnimation {
     
 
     // throws Exception
-    pub fn init(&mut self, mut imageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>, mut angleInfo: Option<Rc<RefCell<AngleInfo>>>, mut totalAngle: i32) {
+    pub fn initImageArray(&mut self, mut imageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>, mut angleInfo: Option<Rc<RefCell<AngleInfo>>>, mut totalAngle: i32) {
         self.expectedTotalFrames = { let java_value = (totalAngle / ((jcall!(jcall!(self.angleInfo).getAngleIncrementInfo()).getAngleIncrement()) as i32)).clone(); java_value };
         jcall!(self.angleInfo).adjustAngle(0);
         if self.expectedTotalFrames != self.getSize() {
@@ -101,7 +101,7 @@ impl std::ops::DerefMut for ImageArrayRotationAnimation {
 pub trait ImageArrayRotationAnimationDyn: crate::org::allbinary::animation::image::ImageArrayBaseRotationAnimation::ImageArrayBaseRotationAnimationDyn {
     fn as_ImageArrayRotationAnimation(&self) -> &ImageArrayRotationAnimation;
     fn as_ImageArrayRotationAnimation_mut(&mut self) -> &mut ImageArrayRotationAnimation;
-    fn init(&mut self, mut imageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>, mut angleInfo: Option<Rc<RefCell<AngleInfo>>>, mut totalAngle: i32) { ImageArrayRotationAnimation::init(self.as_ImageArrayRotationAnimation_mut(), imageArray, angleInfo, totalAngle) }
+    fn initImageArray(&mut self, mut imageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>, mut angleInfo: Option<Rc<RefCell<AngleInfo>>>, mut totalAngle: i32) { ImageArrayRotationAnimation::initImageArray(self.as_ImageArrayRotationAnimation_mut(), imageArray, angleInfo, totalAngle) }
 }
 impl ImageArrayRotationAnimationDyn for ImageArrayRotationAnimation {
     fn as_ImageArrayRotationAnimation(&self) -> &ImageArrayRotationAnimation { self }

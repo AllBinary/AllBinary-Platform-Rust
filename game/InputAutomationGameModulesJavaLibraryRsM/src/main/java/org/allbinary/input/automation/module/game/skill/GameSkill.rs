@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module.game.skill
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -70,7 +70,7 @@ impl GameSkill {
 
     pub fn new(mut gameSkillType: Option<Rc<RefCell<GameSkillType>>>, mut extra: String, mut time: i32) -> Option<Rc<RefCell<Self>>> {
         let this = Some(Rc::new(RefCell::new(Self::new_struct(gameSkillType.clone(), extra.clone(), time.clone()))));
-            jcall!(unsafe { GameSkill_hashMap.clone() }).put({ let java_argument = crate::java_into_object(jcall!(StringMaker::new()).append({ let java_argument = jcall!(jcall!(this).getGameSkillType()).getName(); java_argument }).append({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone()).append(extra.clone()).toString()); java_argument }, (|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()));
+            jcall!(unsafe { GameSkill_hashMap.clone() }).put({ let java_argument = crate::java_into_object(jcall!(StringMaker::new()).append({ let java_argument = jcall!(jcall!(this).getGameSkillType()).getName(); java_argument }).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone()).append(extra.clone()).toString()); java_argument }, (|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()));
         this
     }
     
@@ -116,7 +116,7 @@ impl GameSkill {
     
 
     pub fn getInstance(mut gameSkillType: Option<Rc<RefCell<GameSkillType>>>, mut extra: String) -> Option<Rc<RefCell<dyn GameSkillDyn>>> {
-        return { let java_object = (jcall!(unsafe { GameSkill_hashMap.clone() }).get(crate::java_into_object(jcall!(StringMaker::new()).append(jcall!(gameSkillType).getName()).append({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone()).append(extra.clone()).toString()))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn GameSkillDyn>>>>().expect("ClassCastException").clone()) };
+        return { let java_object = (jcall!(unsafe { GameSkill_hashMap.clone() }).get(crate::java_into_object(jcall!(StringMaker::new()).append(jcall!(gameSkillType).getName()).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone()).append(extra.clone()).toString()))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn GameSkillDyn>>>>().expect("ClassCastException").clone()) };
     }
     
 
@@ -125,10 +125,10 @@ impl GameSkill {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(self.GAME_SKILL_LABEL.clone());
         jcall!(stringBuffer).append({ let java_argument = jcall!(self.getGameSkillType()).toString(); java_argument });
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(self.EXTRA_LABEL.clone());
         jcall!(stringBuffer).append(self.getExtra());
-        jcall!(stringBuffer).append({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(self.TIME_LABEL.clone());
         jcall!(stringBuffer).appendlong(((self.getTime()) as i64));
         return jcall!(stringBuffer).toString();

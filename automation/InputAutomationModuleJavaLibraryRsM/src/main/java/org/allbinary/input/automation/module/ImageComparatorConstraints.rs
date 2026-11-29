@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -43,7 +43,14 @@ pub struct ImageComparatorConstraints {
     pub doImageComparisonEveryNthFrame: i32,
 }
 
-// impl ImageComparatorConstraintsInterface for ImageComparatorConstraints with the methods of the trait
+impl ImageComparatorConstraintsInterface for ImageComparatorConstraints {
+    fn getMaxNonMatchingPixelDeltas(&mut self) -> i32 { Self::getMaxNonMatchingPixelDeltas(self) }
+    fn isCollisionWithAvoidRectangles(&mut self, mut rectangle: Option<Rc<RefCell<Rectangle>>>) -> bool { Self::isCollisionWithAvoidRectangles(self, rectangle) }
+    fn isCollisionWithAvoidRectangles_GPoint(&mut self, mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>) -> bool { Self::isCollisionWithAvoidRectangles_GPoint(self, point) }
+    fn isColorAllowed(&mut self, mut frame: i32, mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>, mut color: Option<Rc<RefCell<Color>>>) -> bool { Self::isColorAllowed(self, frame, point, color) }
+    fn isImageValid(&mut self, mut bufferedImage: Option<Rc<RefCell<BufferedImage>>>) -> bool { Self::isImageValid(self, bufferedImage) }
+    fn isFrameAllowed(&mut self, mut frame: i32) -> bool { Self::isFrameAllowed(self, frame) }
+}
 
 impl ImageComparatorConstraints {
 
@@ -147,7 +154,7 @@ impl ImageComparatorConstraints {
         let mut size: i32 = jcall!(avoidVector).size();
         for index in (0..size) {
             let mut avoidRectangle: Option<Rc<RefCell<Rectangle>>> = { let java_object = (jcall!(avoidVector).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<Rectangle>>>>().expect("ClassCastException").clone()) };
-            jcall!(self.logUtil).putF(format!("{}{}", String::from("Avoid Rectangle: "), avoidRectangle), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("log"));
+            jcall!(self.logUtil).putF(format!("{}{}", String::from("Avoid Rectangle: "), { match (avoidRectangle).clone() { Some(java_reference) => java_reference.borrow_mut().toString(), None => String::from("null") } }), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("log"));
         }
     }
 }

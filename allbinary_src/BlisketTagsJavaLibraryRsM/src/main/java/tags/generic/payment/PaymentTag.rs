@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package tags.generic.payment
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -57,11 +57,11 @@ impl PaymentTag {
             self.setName(String::from("Basic Payment View"));
             self.setObjectFile(String::from("views.generic.payment.ValidationView"));
             if true {
-                if { let java_value = (self.getCommand().cmp(&crate::org::allbinary::business::user::commerce::money::payment::PaymentData::PaymentData_VIEW.with(Clone::clone).clone()) as i32); java_value } == 0 || { let java_value = (self.getCommand().cmp(&crate::org::allbinary::business::user::commerce::money::payment::PaymentData::PaymentData_CHANGE.with(Clone::clone).clone()) as i32); java_value } == 0 || { let java_value = (self.getCommand().cmp(&crate::org::allbinary::business::user::commerce::money::payment::PaymentData::PaymentData_ADDNEW.with(Clone::clone).clone()) as i32); java_value } == 0 {
-                } else if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!(self.commonStrings).INSERT.clone(); java_field }.clone()) as i32); java_value } == 0 {
-                } else if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!(self.commonStrings).DELETE.clone(); java_field }.clone()) as i32); java_value } == 0 {
+                if ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::business::user::commerce::money::payment::PaymentData::PaymentData_VIEW.with(Clone::clone).clone()) as i32); java_value }) == 0 || ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::business::user::commerce::money::payment::PaymentData::PaymentData_CHANGE.with(Clone::clone).clone()) as i32); java_value }) == 0 || ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::business::user::commerce::money::payment::PaymentData::PaymentData_ADDNEW.with(Clone::clone).clone()) as i32); java_value }) == 0 {
+                } else if ({ let java_value = (self.getCommand().cmp(&({ let java_field = jcall!(self.commonStrings).INSERT.clone(); java_field }).clone()) as i32); java_value }) == 0 {
+                } else if ({ let java_value = (self.getCommand().cmp(&({ let java_field = jcall!(self.commonStrings).DELETE.clone(); java_field }).clone()) as i32); java_value }) == 0 {
                     return Some(self.EVAL_BODY_INCLUDE.clone());
-                } else if { let java_value = (self.getCommand().cmp(&crate::org::allbinary::business::user::commerce::money::payment::PaymentData::PaymentData_SELECT.with(Clone::clone).clone()) as i32); java_value } == 0 {
+                } else if ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::business::user::commerce::money::payment::PaymentData::PaymentData_SELECT.with(Clone::clone).clone()) as i32); java_value }) == 0 {
                     return Some(self.EVAL_BODY_INCLUDE.clone());
                 } else {
                     panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", String::from("No Such View Command: "), self.getCommand()))));

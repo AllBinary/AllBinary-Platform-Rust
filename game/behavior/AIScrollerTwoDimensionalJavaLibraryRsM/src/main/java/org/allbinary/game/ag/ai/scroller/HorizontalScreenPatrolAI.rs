@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.ai.scroller
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -110,7 +110,7 @@ impl HorizontalScreenPatrolAI {
             }
             if currentOwnerLayerX < self.firingX && currentOwnerLayerX > -jcall!(layerInterface).getWidth() {
                 { let java_arguments = (crate::javax::microedition::lcdui::Canvas::Canvas_KEY_NUM1.with(Clone::clone).clone(),); self.base.processKeyAI(java_arguments.0) };
-                let mut gameLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>> { panic!("ClassCastException: a Rust dyn AllBinaryLayerManager cannot be cast to AllBinaryGameLayerManager") })();
+                let mut gameLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayerManager cannot be cast to AllBinaryGameLayerManager");
                 let mut FIRE: i32 = (jcall!(jcall!(gameLayerManager).getGameInfo()).getCurrentLevel() + 12) >> 2;
                 if FIRE > self.MAX_FIRE {
                     FIRE = self.MAX_FIRE.clone();

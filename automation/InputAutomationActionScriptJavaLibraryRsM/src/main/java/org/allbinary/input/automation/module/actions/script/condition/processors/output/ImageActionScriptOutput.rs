@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.input.automation.module.actions.script.condition.processors.output
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -74,19 +74,19 @@ impl ImageActionScriptOutput {
         this.saved = false;
         this.display = false;
         // super(...) is in the struct literal above
-        jcall!(this.logUtil).putF({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
-        let mut actionNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(unsafe { ImageActionScriptOutputData_NAME.clone() }.clone(), jcall!(node).getChildNodes());
+        jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
+        let mut actionNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(unsafe { crate::org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::ImageActionScriptOutputData_NAME.clone() }.clone(), jcall!(node).getChildNodes());
         if actionNode.is_some() {
             let mut nodeList: Option<Rc<RefCell<NodeList>>> = jcall!(actionNode).getChildNodes();
             for index in (0..{ let java_bound = jcall!(nodeList).getLength(); java_bound }) {
                 let mut childNode: Option<Rc<RefCell<Node>>> = jcall!(nodeList).item(index.clone());
-                if jcall!(jcall!(childNode).getNodeName()).compareTo(unsafe { ImageActionScriptOutputData_SAVE.clone() }.clone()) == 0 {
+                if jcall!(jcall!(childNode).getNodeName()).compareTo(unsafe { crate::org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::ImageActionScriptOutputData_SAVE.clone() }.clone()) == 0 {
                     let mut booleanString: String = DomNodeHelper::getTextNodeValue(childNode.clone());
                     { let java_arguments = (Some(booleanString.clone()).unwrap(),); this.setSaved(java_arguments.0) };
-                } else if jcall!(jcall!(childNode).getNodeName()).compareTo(unsafe { ImageActionScriptOutputData_DISPLAY.clone() }.clone()) == 0 {
+                } else if jcall!(jcall!(childNode).getNodeName()).compareTo(unsafe { crate::org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::ImageActionScriptOutputData_DISPLAY.clone() }.clone()) == 0 {
                     let mut booleanString: String = DomNodeHelper::getTextNodeValue(childNode.clone());
                     { let java_arguments = (Some(booleanString.clone()).unwrap(),); this.setSaved(java_arguments.0) };
-                } else if jcall!(jcall!(childNode).getNodeName()).compareTo(unsafe { ImageActionScriptOutputData_TYPES.clone() }.clone()) == 0 {
+                } else if jcall!(jcall!(childNode).getNodeName()).compareTo(unsafe { crate::org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::ImageActionScriptOutputData_TYPES.clone() }.clone()) == 0 {
                     this.setImageTypes(ImageTypes::new1(childNode.clone()));
                 } else {
                     panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("Action Script Output Unknown Node"))));
@@ -101,7 +101,7 @@ impl ImageActionScriptOutput {
 
     pub fn new1(mut node: Option<Rc<RefCell<Node>>>) -> Option<Rc<RefCell<Self>>> {
         let this = Some(Rc::new(RefCell::new(Self::new_struct1(node.clone()))));
-            let mut actionNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(unsafe { ImageActionScriptOutputData_NAME.clone() }.clone(), jcall!(node).getChildNodes());
+            let mut actionNode: Option<Rc<RefCell<Node>>> = DomSearchHelper::getNode(unsafe { crate::org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::ImageActionScriptOutputData_NAME.clone() }.clone(), jcall!(node).getChildNodes());
             jcall!(this).actionScriptOutputJPanel = ImageActionScriptOutputJPanel::new(this.clone().map(|reference| reference as Rc<RefCell<dyn ImageActionScriptOutputInterface>>));
         this
     }
@@ -139,8 +139,8 @@ impl ImageActionScriptOutput {
 
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        jcall!(hashMap).put(crate::java_into_object(unsafe { ImageActionScriptOutputData_DISPLAY.clone() }.clone()), { let java_argument = crate::java_into_object((self.isDisplay()).to_string()); java_argument });
-        jcall!(hashMap).put(crate::java_into_object(unsafe { ImageActionScriptOutputData_SAVE.clone() }.clone()), { let java_argument = crate::java_into_object((self.isSaved()).to_string()); java_argument });
+        jcall!(hashMap).put(crate::java_into_object(unsafe { crate::org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::ImageActionScriptOutputData_DISPLAY.clone() }.clone()), { let java_argument = crate::java_into_object((self.isDisplay()).to_string()); java_argument });
+        jcall!(hashMap).put(crate::java_into_object(unsafe { crate::org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::ImageActionScriptOutputData_SAVE.clone() }.clone()), { let java_argument = crate::java_into_object((self.isSaved()).to_string()); java_argument });
         { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("HashMap: "), jcall!(hashMap).toString()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("toHashMap()"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         return hashMap.clone();
     }
@@ -149,7 +149,7 @@ impl ImageActionScriptOutput {
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
         let mut node: Option<Rc<RefCell<Node>>> = { let java_arguments = (document.clone(),); self.base.toXmlNode(java_arguments.0) };
-        let mut newNode: Option<Rc<RefCell<Node>>> = ModDomHelper::createNodeWithValueNodes_Document_Node_HashMap(document.clone(), unsafe { ImageActionScriptOutputData_NAME.clone() }.clone(), self.toHashMap());
+        let mut newNode: Option<Rc<RefCell<Node>>> = ModDomHelper::createNodeWithValueNodes(document.clone(), unsafe { crate::org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::ImageActionScriptOutputData_NAME.clone() }.clone(), self.toHashMap());
         jcall!(newNode).appendChild({ let java_argument = jcall!(self.getImageTypes()).toXmlNode(document.clone()); java_argument });
         jcall!(node).appendChild(newNode.clone());
         return node.clone();

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.context.modules.storefront
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -52,6 +52,8 @@ use crate::org::allbinary::util::BasicArrayList::BasicArrayList;
 use crate::org::allbinary::util::BasicArrayListD::BasicArrayListD;
 use crate::org::apache::commons::lang3::StringEscapeUtils::StringEscapeUtils;
 use crate::org::w3c::dom::Document::Document;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::StoreFrontInterface::StoreFrontInterface;
 use super::StoreFrontData::StoreFrontData;
@@ -104,7 +106,7 @@ pub struct StoreFront {
     pub ONE_EMPTY_STRING_ARRAY: Vec<String>,
 }
 
-pub static StoreFront_RESOURCES: crate::JavaStatic<String> = crate::JavaStatic::new(|| format!("{}{}", String::from(" Resources"), { let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }));
+pub static StoreFront_RESOURCES: crate::JavaStatic<String> = crate::JavaStatic::new(|| format!("{}{}", String::from(" Resources"), ({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field })));
 impl StoreFrontInterface for StoreFront {
     fn isNameValid(&mut self) -> Option<bool> { Self::isNameValid(self) }
     fn isValid(&mut self) -> Option<bool> { Self::isValid(self) }
@@ -229,38 +231,38 @@ impl StoreFront {
         this.directory = Directory::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.abPathUtil = AbPathUtil::getInstance();
-        this.name = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.basketName = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.homeHostName = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.homeHostNamePath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.hostName = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.hostNamePath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.testHomeHostName = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.testHomeHostNamePath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.testHostName = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.testHostNamePath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.imagePath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.staticPath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.categoryPath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.inventoryControl = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.subStores = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.tagLocation = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.packageLocation = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.ftp = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.ftpPath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.ftpUserName = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.ftpPassword = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.testFtp = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.testFtpPath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.testFtpUserName = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.testFtpPassword = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.timeCreated = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.lastModified = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
+        this.name = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.basketName = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.homeHostName = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.homeHostNamePath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.hostName = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.hostNamePath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.testHomeHostName = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.testHomeHostNamePath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.testHostName = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.testHostNamePath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.imagePath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.staticPath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.categoryPath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.inventoryControl = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.subStores = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.tagLocation = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.packageLocation = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.ftp = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.ftpPath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.ftpUserName = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.ftpPassword = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.testFtp = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.testFtpPath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.testFtpUserName = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.testFtpPassword = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.timeCreated = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.lastModified = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
         this.MINCHAR = 0;
         this.MINSTORENAMELENGTH = 1;
         this.MAXCHAR = 255;
-        this.EMPTY_STRING = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
-        this.ONE_EMPTY_STRING_ARRAY = { let java_field = jcall!(StringUtil::getInstance()).ONE_EMPTY_STRING_ARRAY.clone(); java_field }.clone();
+        this.EMPTY_STRING = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
+        this.ONE_EMPTY_STRING_ARRAY = ({ let java_field = jcall!(StringUtil::getInstance()).ONE_EMPTY_STRING_ARRAY.clone(); java_field }).clone();
         this.contextConfigurationInterface = ContextConfiguration::new().map(|reference| reference as Rc<RefCell<dyn ContextConfigurationInterface>>);
         this
     }
@@ -316,40 +318,40 @@ impl StoreFront {
         this.directory = Directory::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.abPathUtil = AbPathUtil::getInstance();
-        this.name = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.basketName = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.homeHostName = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.homeHostNamePath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.hostName = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.hostNamePath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.testHomeHostName = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.testHomeHostNamePath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.testHostName = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.testHostNamePath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.imagePath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.staticPath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.categoryPath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.inventoryControl = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.subStores = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.tagLocation = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.packageLocation = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.ftp = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.ftpPath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.ftpUserName = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.ftpPassword = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.testFtp = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.testFtpPath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.testFtpUserName = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.testFtpPassword = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.timeCreated = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.lastModified = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
+        this.name = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.basketName = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.homeHostName = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.homeHostNamePath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.hostName = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.hostNamePath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.testHomeHostName = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.testHomeHostNamePath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.testHostName = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.testHostNamePath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.imagePath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.staticPath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.categoryPath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.inventoryControl = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.subStores = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.tagLocation = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.packageLocation = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.ftp = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.ftpPath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.ftpUserName = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.ftpPassword = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.testFtp = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.testFtpPath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.testFtpUserName = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.testFtpPassword = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.timeCreated = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.lastModified = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
         this.MINCHAR = 0;
         this.MINSTORENAMELENGTH = 1;
         this.MAXCHAR = 255;
-        this.EMPTY_STRING = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
-        this.ONE_EMPTY_STRING_ARRAY = { let java_field = jcall!(StringUtil::getInstance()).ONE_EMPTY_STRING_ARRAY.clone(); java_field }.clone();
+        this.EMPTY_STRING = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
+        this.ONE_EMPTY_STRING_ARRAY = ({ let java_field = jcall!(StringUtil::getInstance()).ONE_EMPTY_STRING_ARRAY.clone(); java_field }).clone();
         { let java_arguments = (jcall!(RequestParams::new1(request.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::communication::http::request::RequestParams::RequestParamsDyn>>)).toHashMap(),); this.getFormData(java_arguments.0) };
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).EMAILLOGGING.clone(); java_field }.clone()) {
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).EMAILLOGGING.clone(); java_field }).clone())) {
             jcall!(this.logUtil).putF(String::from("TWB- needs update for adding and updating context configuration - currently defaults to admin context config"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("StoreFront"));
         }
         { let java_arguments = (jcall!(ContextConfigurationInterfaceFactory::getInstance()).getInstance1_String(String::from("Admin")),); this.setContextConfigurationInterface(java_arguments.0) };
@@ -407,40 +409,40 @@ impl StoreFront {
         this.directory = Directory::getInstance();
         this.stringUtil = StringUtil::getInstance();
         this.abPathUtil = AbPathUtil::getInstance();
-        this.name = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.basketName = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.homeHostName = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.homeHostNamePath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.hostName = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.hostNamePath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.testHomeHostName = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.testHomeHostNamePath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.testHostName = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.testHostNamePath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.imagePath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.staticPath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.categoryPath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.inventoryControl = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.subStores = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.tagLocation = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.packageLocation = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.ftp = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.ftpPath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.ftpUserName = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.ftpPassword = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.testFtp = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.testFtpPath = { let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }.clone();
-        this.testFtpUserName = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.testFtpPassword = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.timeCreated = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
-        this.lastModified = { let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }.clone();
+        this.name = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.basketName = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.homeHostName = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.homeHostNamePath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.hostName = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.hostNamePath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.testHomeHostName = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.testHomeHostNamePath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.testHostName = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.testHostNamePath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.imagePath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.staticPath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.categoryPath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.inventoryControl = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.subStores = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.tagLocation = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.packageLocation = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.ftp = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.ftpPath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.ftpUserName = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.ftpPassword = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.testFtp = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.testFtpPath = ({ let java_field = jcall!(this.abPathUtil).NO_ABPATH.clone(); java_field }).clone();
+        this.testFtpUserName = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.testFtpPassword = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.timeCreated = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
+        this.lastModified = ({ let java_field = jcall!(this.stringUtil).EMPTY_STRING.clone(); java_field }).clone();
         this.MINCHAR = 0;
         this.MINSTORENAMELENGTH = 1;
         this.MAXCHAR = 255;
-        this.EMPTY_STRING = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
-        this.ONE_EMPTY_STRING_ARRAY = { let java_field = jcall!(StringUtil::getInstance()).ONE_EMPTY_STRING_ARRAY.clone(); java_field }.clone();
+        this.EMPTY_STRING = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
+        this.ONE_EMPTY_STRING_ARRAY = ({ let java_field = jcall!(StringUtil::getInstance()).ONE_EMPTY_STRING_ARRAY.clone(); java_field }).clone();
         this.getFormData(hashMap.clone());
-        let mut domDocumentString: String = { let java_object = (jcall!(hashMap).get(crate::java_into_object({ let java_field = jcall!(StoreFrontData::getInstance()).CONFIGURATION.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        let mut domDocumentString: String = { let java_object = (jcall!(hashMap).get(crate::java_into_object(({ let java_field = jcall!(StoreFrontData::getInstance()).CONFIGURATION.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
         if false {
             let mut document: Option<Rc<RefCell<Document>>> = DomDocumentHelper::create1_String(domDocumentString.clone());
             { let java_arguments = (jcall!(ContextConfigurationInterfaceFactory::getInstance()).getInstance1(document.clone()),); this.setContextConfigurationInterface(java_arguments.0) };
@@ -454,7 +456,7 @@ impl StoreFront {
     
 
     pub fn isColumn(&mut self, mut columnName: String) -> bool {
-        if (columnName.cmp(&{ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }.clone()) as i32) == 0 || (columnName.cmp(&crate::org::allbinary::business::user::UserData::UserData_MAINEMAIL.with(Clone::clone).clone()) as i32) == 0 {
+        if (columnName.cmp(&({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }).clone()) as i32) == 0 || (columnName.cmp(&crate::org::allbinary::business::user::UserData::UserData_MAINEMAIL.with(Clone::clone).clone()) as i32) == 0 {
             return true;
         } else {
             return false;
@@ -464,14 +466,14 @@ impl StoreFront {
 
     // throws Exception
     pub fn createPath(&mut self, mut key: String, mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> {
-        return AbPath::new({ let java_arguments = (self.EMPTY_STRING.clone(), key.clone(), hashMap.clone(),); self.create(java_arguments.0, java_arguments.1, java_arguments.2) }, { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+        return AbPath::new({ let java_arguments = (self.EMPTY_STRING.clone(), key.clone(), hashMap.clone(),); self.create(java_arguments.0, java_arguments.1, java_arguments.2) }, ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
     }
     
 
     // throws Exception
     // Java overloaded method: Rust needs a different name
     pub fn createPath3(&mut self, mut append: String, mut key: String, mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> {
-        return AbPath::new(self.create(append.clone(), key.clone(), hashMap.clone()), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+        return AbPath::new(self.create(append.clone(), key.clone(), hashMap.clone()), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
     }
     
 
@@ -497,33 +499,33 @@ impl StoreFront {
     // throws Exception
     pub fn getFormData(&mut self, mut storeHashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>) {
         let mut storeFrontData: Option<Rc<RefCell<StoreFrontData>>> = StoreFrontData::getInstance();
-        self.name = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).NAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        self.basketName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).NAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        self.homeHostName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).HOMEHOSTNAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        self.homeHostNamePath = { let java_value = ({ let java_arguments = ({ let java_field = jcall!(storeFrontData).HOMEHOSTNAMEPATH.clone(); java_field }.clone(), storeHashMap.clone(),); self.createPath(java_arguments.0, java_arguments.1) }).clone(); java_value };
-        self.hostName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).HOSTNAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        self.hostNamePath = { let java_value = ({ let java_arguments = ({ let java_field = jcall!(storeFrontData).HOSTNAMEPATH.clone(); java_field }.clone(), storeHashMap.clone(),); self.createPath(java_arguments.0, java_arguments.1) }).clone(); java_value };
-        self.testHomeHostName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).TESTHOMEHOSTNAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        self.testHomeHostNamePath = { let java_value = ({ let java_arguments = ({ let java_field = jcall!(storeFrontData).TESTHOMEHOSTNAMEPATH.clone(); java_field }.clone(), storeHashMap.clone(),); self.createPath(java_arguments.0, java_arguments.1) }).clone(); java_value };
-        self.testHostName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).TESTHOSTNAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        self.testHostNamePath = { let java_value = ({ let java_arguments = ({ let java_field = jcall!(storeFrontData).TESTHOSTNAMEPATH.clone(); java_field }.clone(), storeHashMap.clone(),); self.createPath(java_arguments.0, java_arguments.1) }).clone(); java_value };
-        self.imagePath = { let java_value = ({ let java_arguments = (StoreFront_RESOURCES.with(Clone::clone).clone(), { let java_field = jcall!(storeFrontData).IMAGEPATH.clone(); java_field }.clone(), storeHashMap.clone(),); self.createPath3(java_arguments.0, java_arguments.1, java_arguments.2) }).clone(); java_value };
-        self.staticPath = { let java_value = ({ let java_arguments = (format!("{}{}", String::from(" Products"), { let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }), { let java_field = jcall!(storeFrontData).STATICPATH.clone(); java_field }.clone(), storeHashMap.clone(),); self.createPath3(java_arguments.0, java_arguments.1, java_arguments.2) }).clone(); java_value };
-        self.categoryPath = { let java_value = ({ let java_arguments = (StoreFront_RESOURCES.with(Clone::clone).clone(), { let java_field = jcall!(storeFrontData).CATEGORYPATH.clone(); java_field }.clone(), storeHashMap.clone(),); self.createPath3(java_arguments.0, java_arguments.1, java_arguments.2) }).clone(); java_value };
-        self.inventoryControl = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).INVENTORYCONTROL.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        self.subStores = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).SUBSTORES.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        self.tagLocation = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).TAGLOCATION.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        self.packageLocation = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).PACKAGELOCATION.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        self.ftp = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).FTP.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        self.ftpPath = { let java_value = ({ let java_arguments = ({ let java_field = jcall!(storeFrontData).FTPPATH.clone(); java_field }.clone(), storeHashMap.clone(),); self.createPath(java_arguments.0, java_arguments.1) }).clone(); java_value };
-        self.ftpUserName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).FTPUSERNAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        self.ftpPassword = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).FTPPASSWORD.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        self.testFtp = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).TESTFTP.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        self.testFtpPath = { let java_value = ({ let java_arguments = ({ let java_field = jcall!(storeFrontData).TESTFTPPATH.clone(); java_field }.clone(), storeHashMap.clone(),); self.createPath(java_arguments.0, java_arguments.1) }).clone(); java_value };
-        self.testFtpUserName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).TESTFTPUSERNAME.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        self.testFtpPassword = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(storeFrontData).TESTFTPPASSWORD.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        self.timeCreated = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(EntryData::getInstance()).TIMECREATED.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
-        self.lastModified = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object({ let java_field = jcall!(EntryData::getInstance()).LASTMODIFIED.clone(); java_field }.clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.name = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).NAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.basketName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).NAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.homeHostName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).HOMEHOSTNAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.homeHostNamePath = { let java_value = ({ let java_arguments = (({ let java_field = jcall!(storeFrontData).HOMEHOSTNAMEPATH.clone(); java_field }).clone(), storeHashMap.clone(),); self.createPath(java_arguments.0, java_arguments.1) }).clone(); java_value };
+        self.hostName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).HOSTNAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.hostNamePath = { let java_value = ({ let java_arguments = (({ let java_field = jcall!(storeFrontData).HOSTNAMEPATH.clone(); java_field }).clone(), storeHashMap.clone(),); self.createPath(java_arguments.0, java_arguments.1) }).clone(); java_value };
+        self.testHomeHostName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TESTHOMEHOSTNAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.testHomeHostNamePath = { let java_value = ({ let java_arguments = (({ let java_field = jcall!(storeFrontData).TESTHOMEHOSTNAMEPATH.clone(); java_field }).clone(), storeHashMap.clone(),); self.createPath(java_arguments.0, java_arguments.1) }).clone(); java_value };
+        self.testHostName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TESTHOSTNAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.testHostNamePath = { let java_value = ({ let java_arguments = (({ let java_field = jcall!(storeFrontData).TESTHOSTNAMEPATH.clone(); java_field }).clone(), storeHashMap.clone(),); self.createPath(java_arguments.0, java_arguments.1) }).clone(); java_value };
+        self.imagePath = { let java_value = ({ let java_arguments = (StoreFront_RESOURCES.with(Clone::clone).clone(), ({ let java_field = jcall!(storeFrontData).IMAGEPATH.clone(); java_field }).clone(), storeHashMap.clone(),); self.createPath3(java_arguments.0, java_arguments.1, java_arguments.2) }).clone(); java_value };
+        self.staticPath = { let java_value = ({ let java_arguments = (format!("{}{}", String::from(" Products"), ({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field })), ({ let java_field = jcall!(storeFrontData).STATICPATH.clone(); java_field }).clone(), storeHashMap.clone(),); self.createPath3(java_arguments.0, java_arguments.1, java_arguments.2) }).clone(); java_value };
+        self.categoryPath = { let java_value = ({ let java_arguments = (StoreFront_RESOURCES.with(Clone::clone).clone(), ({ let java_field = jcall!(storeFrontData).CATEGORYPATH.clone(); java_field }).clone(), storeHashMap.clone(),); self.createPath3(java_arguments.0, java_arguments.1, java_arguments.2) }).clone(); java_value };
+        self.inventoryControl = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).INVENTORYCONTROL.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.subStores = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).SUBSTORES.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.tagLocation = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TAGLOCATION.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.packageLocation = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).PACKAGELOCATION.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.ftp = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).FTP.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.ftpPath = { let java_value = ({ let java_arguments = (({ let java_field = jcall!(storeFrontData).FTPPATH.clone(); java_field }).clone(), storeHashMap.clone(),); self.createPath(java_arguments.0, java_arguments.1) }).clone(); java_value };
+        self.ftpUserName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).FTPUSERNAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.ftpPassword = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).FTPPASSWORD.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.testFtp = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TESTFTP.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.testFtpPath = { let java_value = ({ let java_arguments = (({ let java_field = jcall!(storeFrontData).TESTFTPPATH.clone(); java_field }).clone(), storeHashMap.clone(),); self.createPath(java_arguments.0, java_arguments.1) }).clone(); java_value };
+        self.testFtpUserName = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TESTFTPUSERNAME.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.testFtpPassword = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TESTFTPPASSWORD.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.timeCreated = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(EntryData::getInstance()).TIMECREATED.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
+        self.lastModified = { let java_value = ({ let java_object = (jcall!(storeHashMap).get(crate::java_into_object(({ let java_field = jcall!(EntryData::getInstance()).LASTMODIFIED.clone(); java_field }).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
     }
     
 
@@ -543,7 +545,7 @@ impl StoreFront {
             }
             if isSpacesContained || isEscapedCharactersContained {
                 let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = SpecialCharacterUtil::getHashMap();
-                jcall!(hashMap).put(crate::java_into_object(vec![{ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone()]), crate::java_into_object(self.ONE_EMPTY_STRING_ARRAY.clone()));
+                jcall!(hashMap).put(crate::java_into_object(vec![({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone()]), crate::java_into_object(self.ONE_EMPTY_STRING_ARRAY.clone()));
                 self.name = { let java_value = (jcall!(Replace::new1(hashMap.clone())).all(self.name.clone())).clone(); java_value };
             }
         }
@@ -741,7 +743,7 @@ impl StoreFront {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLTAGSERROR.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLTAGSERROR.clone(); java_field }).clone())) {
                 jcall!(self.logUtil).put(String::from("Failed to generate validation error info"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("validationInfo()"), crate::java_into_object(e.clone()));
             }
             return String::from("Error Validating Form");
@@ -752,13 +754,13 @@ impl StoreFront {
     
 
     pub fn getTestHtmlPath(&mut self) -> String {
-        return format!("{}{}", { let java_value = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).URLGLOBALS.clone(); java_field }).getTestHtmlPath(); java_value }, self.getCurrentHostNamePath());
+        return format!("{}{}", ({ let java_value = URLGLOBALS::getTestHtmlPath(); java_value }), self.getCurrentHostNamePath());
     }
     
 
     pub fn getCurrentHostName(&mut self) -> String {
         let mut location: String = self.EMPTY_STRING.clone();
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).URLGLOBALS.clone(); java_field }).isTestingMode() {
+        if URLGLOBALS::isTestingMode() {
             location = self.getTestHostName();
         } else {
             location = self.getHostName();
@@ -769,7 +771,7 @@ impl StoreFront {
 
     pub fn getCurrentHostNamePath(&mut self) -> String {
         let mut location: String = self.EMPTY_STRING.clone();
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).URLGLOBALS.clone(); java_field }).isTestingMode() {
+        if URLGLOBALS::isTestingMode() {
             location = self.getTestHostNamePath();
         } else {
             location = self.getHostNamePath();
@@ -780,7 +782,7 @@ impl StoreFront {
 
     pub fn getCurrentHomeHostName(&mut self) -> String {
         let mut location: String = self.EMPTY_STRING.clone();
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).URLGLOBALS.clone(); java_field }).isTestingMode() {
+        if URLGLOBALS::isTestingMode() {
             location = self.getTestHomeHostName();
         } else {
             location = self.getHomeHostName();
@@ -791,7 +793,7 @@ impl StoreFront {
 
     pub fn getCurrentHomeHostNamePath(&mut self) -> String {
         let mut location: String = self.EMPTY_STRING.clone();
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).URLGLOBALS.clone(); java_field }).isTestingMode() {
+        if URLGLOBALS::isTestingMode() {
             location = self.getTestHomeHostNamePath();
         } else {
             location = self.getHomeHostNamePath();
@@ -868,7 +870,7 @@ impl StoreFront {
     // throws Exception
     pub fn getSubStores(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut tokenizer: Option<Rc<RefCell<Tokenizer>>> = Tokenizer::new({ let java_field = jcall!(CommonSeps::getInstance()).SEMICOLON.clone(); java_field }.clone());
+            let mut tokenizer: Option<Rc<RefCell<Tokenizer>>> = Tokenizer::new(({ let java_field = jcall!(CommonSeps::getInstance()).SEMICOLON.clone(); java_field }).clone());
             let mut subStoreVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(tokenizer).getTokensFromString(self.subStores.clone(), BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayListD::BasicArrayListDDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>));
             return Some(subStoreVector.clone());
         })) {
@@ -960,7 +962,7 @@ impl StoreFront {
 
     // throws Exception
     pub fn setHomeHostNamePath(&mut self, mut value: String) {
-        self.homeHostNamePath = { let java_value = (AbPath::new(value.clone(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
+        self.homeHostNamePath = { let java_value = (AbPath::new(value.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
     }
     
 
@@ -971,7 +973,7 @@ impl StoreFront {
 
     // throws Exception
     pub fn setHostNamePath(&mut self, mut value: String) {
-        self.hostNamePath = { let java_value = (AbPath::new(value.clone(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
+        self.hostNamePath = { let java_value = (AbPath::new(value.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
     }
     
 
@@ -982,7 +984,7 @@ impl StoreFront {
 
     // throws Exception
     pub fn setTestHomeHostNamePath(&mut self, mut value: String) {
-        self.testHomeHostNamePath = { let java_value = (AbPath::new(value.clone(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
+        self.testHomeHostNamePath = { let java_value = (AbPath::new(value.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
     }
     
 
@@ -993,25 +995,25 @@ impl StoreFront {
 
     // throws Exception
     pub fn setTestHostNamePath(&mut self, mut value: String) {
-        self.testHostNamePath = { let java_value = (AbPath::new(value.clone(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
+        self.testHostNamePath = { let java_value = (AbPath::new(value.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
     }
     
 
     // throws Exception
     pub fn setImagePath(&mut self, mut value: String) {
-        self.imagePath = { let java_value = (AbPath::new(value.clone(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
+        self.imagePath = { let java_value = (AbPath::new(value.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
     }
     
 
     // throws Exception
     pub fn setStaticPath(&mut self, mut value: String) {
-        self.staticPath = { let java_value = (AbPath::new(value.clone(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
+        self.staticPath = { let java_value = (AbPath::new(value.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
     }
     
 
     // throws Exception
     pub fn setCategoryPath(&mut self, mut value: String) {
-        self.categoryPath = { let java_value = (AbPath::new(value.clone(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
+        self.categoryPath = { let java_value = (AbPath::new(value.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
     }
     
 
@@ -1083,26 +1085,26 @@ impl StoreFront {
 
     // throws Exception
     pub fn setFtpPath(&mut self, mut value: String) {
-        self.ftpPath = { let java_value = (AbPath::new(value.clone(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
+        self.ftpPath = { let java_value = (AbPath::new(value.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
     }
     
 
     // throws Exception
     pub fn setTestFtpPath(&mut self, mut value: String) {
-        self.testFtpPath = { let java_value = (AbPath::new(value.clone(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
+        self.testFtpPath = { let java_value = (AbPath::new(value.clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>)).clone(); java_value };
     }
     
 
     // throws Exception
     pub fn createDirectories(&mut self) -> bool {
-        let mut storeAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(format!("{}{}", { let java_value = URLGLOBALS::getWebappPath(); java_value }, self.getCurrentHomeHostNamePath()), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+        let mut storeAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(format!("{}{}", ({ let java_value = URLGLOBALS::getWebappPath(); java_value }), self.getCurrentHomeHostNamePath()), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
         if !jcall!(self.directory).create(storeAbPath.clone()) {
             return false;
         }
-        if !{ let java_receiver = self.directory.clone(); let java_arguments = (AbPath::new(format!("{}{}", storeAbPath, self.getCategoryPath()), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>),); let java_result = jcall!(java_receiver).create(java_arguments.0); java_result } {
+        if !{ let java_receiver = self.directory.clone(); let java_arguments = (AbPath::new(format!("{}{}", { match (storeAbPath).clone() { Some(java_reference) => format!("{:p}", Rc::as_ptr(&java_reference)), None => String::from("null") } }, self.getCategoryPath()), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>),); let java_result = jcall!(java_receiver).create(java_arguments.0); java_result } {
             return false;
         }
-        if !{ let java_receiver = self.directory.clone(); let java_arguments = (AbPath::new(format!("{}{}", storeAbPath, self.getStaticPath()), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>),); let java_result = jcall!(java_receiver).create(java_arguments.0); java_result } {
+        if !{ let java_receiver = self.directory.clone(); let java_arguments = (AbPath::new(format!("{}{}", { match (storeAbPath).clone() { Some(java_reference) => format!("{:p}", Rc::as_ptr(&java_reference)), None => String::from("null") } }, self.getStaticPath()), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>),); let java_result = jcall!(java_receiver).create(java_arguments.0); java_result } {
             return false;
         }
         return true;
@@ -1118,22 +1120,22 @@ impl StoreFront {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
             jcall!(stringBuffer).append(URLGLOBALS::getMainPath());
-            jcall!(stringBuffer).append({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).XSLPATH.clone(); java_field }.clone());
+            jcall!(stringBuffer).append(({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).XSLPATH.clone(); java_field }).clone());
             let mut viewPath: String = jcall!(stringBuffer).toString();
             jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
             jcall!(stringBuffer).append(viewPath.clone());
-            jcall!(stringBuffer).append({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).INSTALLPATH.clone(); java_field }.clone());
-            let mut fromDirectoryAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(jcall!(stringBuffer).toString(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+            jcall!(stringBuffer).append(({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).INSTALLPATH.clone(); java_field }).clone());
+            let mut fromDirectoryAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(jcall!(stringBuffer).toString(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
             jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
             jcall!(stringBuffer).append(viewPath.clone());
             jcall!(stringBuffer).append(String::from("special"));
-            jcall!(stringBuffer).append({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone());
-            let mut fromSpecialDirectoryAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(jcall!(stringBuffer).toString(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+            jcall!(stringBuffer).append(({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone());
+            let mut fromSpecialDirectoryAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(jcall!(stringBuffer).toString(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
             jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
             jcall!(stringBuffer).append(viewPath.clone());
             jcall!(stringBuffer).append(self.getName());
-            jcall!(stringBuffer).append({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone());
-            let mut toDirectoryAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(jcall!(stringBuffer).toString(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+            jcall!(stringBuffer).append(({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone());
+            let mut toDirectoryAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(jcall!(stringBuffer).toString(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
             if current == 0 {
                 if !jcall!(self.directory).create(toDirectoryAbPath.clone()) {
                     panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", String::from("Unable to create store view directory: "), jcall!(toDirectoryAbPath).toString()))));
@@ -1163,8 +1165,8 @@ impl StoreFront {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLTAGSERROR.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("install()"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLTAGSERROR.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("install()"), crate::java_into_object(e.clone()));
             }
             panic!("{:?}", e);
             }
@@ -1182,16 +1184,16 @@ impl StoreFront {
     pub fn installResources(&mut self, mut fromDirectoryAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>>, mut current: i32, mut total: i32) {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(jcall!(fromDirectoryAbPath).toString());
-        jcall!(stringBuffer).append({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone());
         jcall!(stringBuffer).append(String::from("Resources"));
-        jcall!(stringBuffer).append({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone());
-        let mut installCategoryAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(jcall!(stringBuffer).toString(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+        jcall!(stringBuffer).append(({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone());
+        let mut installCategoryAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(jcall!(stringBuffer).toString(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
         jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
         jcall!(stringBuffer).append(URLGLOBALS::getMainPath());
         jcall!(stringBuffer).append(self.getCurrentHomeHostNamePath());
-        jcall!(stringBuffer).append({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone());
         jcall!(stringBuffer).append(self.getCategoryPath());
-        let mut categoryAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(jcall!(stringBuffer).toString(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+        let mut categoryAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(jcall!(stringBuffer).toString(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
         jcall!(FileUtil::getInstance()).copyDirectoryPortion(installCategoryAbPath.clone(), categoryAbPath.clone(), true, false, current.clone(), total.clone());
     }
     
@@ -1200,12 +1202,12 @@ impl StoreFront {
     pub fn installMedia(&mut self, mut fromDirectoryAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>>, mut current: i32, mut total: i32) {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(jcall!(fromDirectoryAbPath).toString());
-        jcall!(stringBuffer).append({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone());
-        jcall!(stringBuffer).append({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).TEMPLATEPATH.clone(); java_field }.clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone());
+        jcall!(stringBuffer).append(({ let java_field = jcall!(FREEBLISKET_PATH_GLOBALS::getInstance()).TEMPLATEPATH.clone(); java_field }).clone());
         jcall!(stringBuffer).append(String::from("images"));
-        jcall!(stringBuffer).append({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }.clone());
-        let mut viewStoreImagesDirectoryAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(jcall!(stringBuffer).toString(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
-        let mut storeAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(format!("{}{}", { let java_value = URLGLOBALS::getWebappPath(); java_value }, self.getCurrentHomeHostNamePath()), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+        jcall!(stringBuffer).append(({ let java_field = jcall!(AbPathData::getInstance()).SEPARATOR.clone(); java_field }).clone());
+        let mut viewStoreImagesDirectoryAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(jcall!(stringBuffer).toString(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
+        let mut storeAbPath: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>> = AbPath::new(format!("{}{}", ({ let java_value = URLGLOBALS::getWebappPath(); java_value }), self.getCurrentHomeHostNamePath()), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>);
         jcall!(FileUtil::getInstance()).copyDirectoryPortion(viewStoreImagesDirectoryAbPath.clone(), storeAbPath.clone(), true, false, current.clone(), total.clone());
     }
     
@@ -1251,35 +1253,35 @@ impl StoreFront {
     pub fn toHashMap(&mut self) -> Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> {
         let mut storeFrontData: Option<Rc<RefCell<StoreFrontData>>> = StoreFrontData::getInstance();
         let mut dataHashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashMap();
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).NAME.clone(); java_field }.clone()), crate::java_into_object(self.name.clone()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).HOMEHOSTNAME.clone(); java_field }.clone()), crate::java_into_object(self.homeHostName.clone()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).HOMEHOSTNAMEPATH.clone(); java_field }.clone()), crate::java_into_object(jcall!(self.homeHostNamePath).toString()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).HOSTNAME.clone(); java_field }.clone()), crate::java_into_object(self.hostName.clone()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).HOSTNAMEPATH.clone(); java_field }.clone()), crate::java_into_object(jcall!(self.hostNamePath).toString()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).TESTHOMEHOSTNAME.clone(); java_field }.clone()), crate::java_into_object(self.testHomeHostName.clone()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).TESTHOMEHOSTNAMEPATH.clone(); java_field }.clone()), crate::java_into_object(jcall!(self.testHomeHostNamePath).toString()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).TESTHOSTNAME.clone(); java_field }.clone()), crate::java_into_object(self.testHostName.clone()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).TESTHOSTNAMEPATH.clone(); java_field }.clone()), crate::java_into_object(jcall!(self.testHostNamePath).toString()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).IMAGEPATH.clone(); java_field }.clone()), crate::java_into_object(jcall!(self.imagePath).toString()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).STATICPATH.clone(); java_field }.clone()), crate::java_into_object(jcall!(self.staticPath).toString()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).CATEGORYPATH.clone(); java_field }.clone()), crate::java_into_object(jcall!(self.categoryPath).toString()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).INVENTORYCONTROL.clone(); java_field }.clone()), crate::java_into_object(self.inventoryControl.clone()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).NAME.clone(); java_field }).clone()), crate::java_into_object(self.name.clone()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).HOMEHOSTNAME.clone(); java_field }).clone()), crate::java_into_object(self.homeHostName.clone()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).HOMEHOSTNAMEPATH.clone(); java_field }).clone()), crate::java_into_object(jcall!(self.homeHostNamePath).toString()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).HOSTNAME.clone(); java_field }).clone()), crate::java_into_object(self.hostName.clone()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).HOSTNAMEPATH.clone(); java_field }).clone()), crate::java_into_object(jcall!(self.hostNamePath).toString()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TESTHOMEHOSTNAME.clone(); java_field }).clone()), crate::java_into_object(self.testHomeHostName.clone()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TESTHOMEHOSTNAMEPATH.clone(); java_field }).clone()), crate::java_into_object(jcall!(self.testHomeHostNamePath).toString()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TESTHOSTNAME.clone(); java_field }).clone()), crate::java_into_object(self.testHostName.clone()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TESTHOSTNAMEPATH.clone(); java_field }).clone()), crate::java_into_object(jcall!(self.testHostNamePath).toString()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).IMAGEPATH.clone(); java_field }).clone()), crate::java_into_object(jcall!(self.imagePath).toString()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).STATICPATH.clone(); java_field }).clone()), crate::java_into_object(jcall!(self.staticPath).toString()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).CATEGORYPATH.clone(); java_field }).clone()), crate::java_into_object(jcall!(self.categoryPath).toString()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).INVENTORYCONTROL.clone(); java_field }).clone()), crate::java_into_object(self.inventoryControl.clone()));
         let mut contextConfigurationDomDocumentMapping: Option<Rc<RefCell<ContextConfigurationDomDocumentMapping>>> = ContextConfigurationDomDocumentMapping::new(self.getContextConfigurationInterface());
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).CONFIGURATION.clone(); java_field }.clone()), crate::java_into_object(jcall!(contextConfigurationDomDocumentMapping).toDomDocumentString()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).SUBSTORES.clone(); java_field }.clone()), crate::java_into_object(self.subStores.clone()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).TAGLOCATION.clone(); java_field }.clone()), crate::java_into_object(self.tagLocation.clone()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).PACKAGELOCATION.clone(); java_field }.clone()), crate::java_into_object(self.packageLocation.clone()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).FTP.clone(); java_field }.clone()), crate::java_into_object(self.ftp.clone()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).FTPPATH.clone(); java_field }.clone()), crate::java_into_object(jcall!(self.ftpPath).toString()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).FTPUSERNAME.clone(); java_field }.clone()), crate::java_into_object(self.ftpUserName.clone()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).FTPPASSWORD.clone(); java_field }.clone()), crate::java_into_object(self.ftpPassword.clone()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).TESTFTP.clone(); java_field }.clone()), crate::java_into_object(self.testFtp.clone()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).TESTFTPPATH.clone(); java_field }.clone()), crate::java_into_object(jcall!(self.testFtpPath).toString()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).TESTFTPUSERNAME.clone(); java_field }.clone()), crate::java_into_object(self.testFtpUserName.clone()));
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(storeFrontData).TESTFTPPASSWORD.clone(); java_field }.clone()), crate::java_into_object(self.testFtpPassword.clone()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).CONFIGURATION.clone(); java_field }).clone()), crate::java_into_object(jcall!(contextConfigurationDomDocumentMapping).toDomDocumentString()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).SUBSTORES.clone(); java_field }).clone()), crate::java_into_object(self.subStores.clone()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TAGLOCATION.clone(); java_field }).clone()), crate::java_into_object(self.tagLocation.clone()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).PACKAGELOCATION.clone(); java_field }).clone()), crate::java_into_object(self.packageLocation.clone()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).FTP.clone(); java_field }).clone()), crate::java_into_object(self.ftp.clone()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).FTPPATH.clone(); java_field }).clone()), crate::java_into_object(jcall!(self.ftpPath).toString()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).FTPUSERNAME.clone(); java_field }).clone()), crate::java_into_object(self.ftpUserName.clone()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).FTPPASSWORD.clone(); java_field }).clone()), crate::java_into_object(self.ftpPassword.clone()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TESTFTP.clone(); java_field }).clone()), crate::java_into_object(self.testFtp.clone()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TESTFTPPATH.clone(); java_field }).clone()), crate::java_into_object(jcall!(self.testFtpPath).toString()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TESTFTPUSERNAME.clone(); java_field }).clone()), crate::java_into_object(self.testFtpUserName.clone()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(storeFrontData).TESTFTPPASSWORD.clone(); java_field }).clone()), crate::java_into_object(self.testFtpPassword.clone()));
         let mut calendar: Option<Rc<RefCell<Calendar>>> = Calendar::getInstance();
         let mut time: String = (Some((jcall!(calendar).getTimeInMillis()) as i64)).expect("NullPointerException").to_string().clone();
-        jcall!(dataHashMap).put(crate::java_into_object({ let java_field = jcall!(EntryData::getInstance()).LASTMODIFIED.clone(); java_field }.clone()), crate::java_into_object(time.clone()));
+        jcall!(dataHashMap).put(crate::java_into_object(({ let java_field = jcall!(EntryData::getInstance()).LASTMODIFIED.clone(); java_field }).clone()), crate::java_into_object(time.clone()));
         return dataHashMap.clone();
     }
     

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.input
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -99,29 +99,7 @@ impl PreGameSelectionGameInputProcessor {
 
     pub fn new(mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>, mut preGameSelectorPaintable: Option<Rc<RefCell<PreGameSelectorPaintable>>>, mut nextGameState: Option<Rc<RefCell<GameState>>>, mut lockedIndex: i32) -> Option<Rc<RefCell<Self>>> {
         let this = Some(Rc::new(RefCell::new(Self::new_struct(gameCanvas.clone(), preGameSelectorPaintable.clone(), nextGameState.clone(), lockedIndex.clone()))));
-        jcall!(this).abRunnable = ABRunnable::new() /* Java anonymous class body: implement it as a named type
-        
-
-        pub fn run(&mut self) {
-            match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                jcall!(this).setRunning(true);
-                jcall!(SecondaryPlayerQueueFactory::getInstance()).add(SelectSound::getInstance());
-                jcall!(jcall!(this).gameCanvas).setGameState(jcall!(this).nextGameState.clone());
-                jcall!(GameKeyEventHandler::getInstance()).removeListener(jcall!(this).getPlayerGameInput().map(|_java_reference| -> Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>> { panic!("ClassCastException: the Rust trait of PlayerGameInput does not have EventListenerInterface as a base trait") }));
-                jcall!(this).setRunning(false);
-            })) {
-                Ok(_) => {}
-                Err(e) => {
-            let e: String = crate::java::lang::Exception::java_panic_message(&e);
-
-                jcall!(this).setRunning(false);
-                let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
-                let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-                jcall!(logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).RUN.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
-                }
-            }
-        }
-*/.map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::thread::ABRunnable::ABRunnableDyn>>);
+        jcall!(this).abRunnable = PreGameSelectionRunnable::new(Option::as_ref(&this).expect("outer object").as_ptr(), this.clone(), this.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::thread::ABRunnable::ABRunnableDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::thread::ABRunnable::ABRunnableDyn>>);
             jcall!(this).playerGameInput = GameInputProcessorComposite::new(String::from("Pre Game Selection"), this.clone().map(|reference| reference as Rc<RefCell<dyn GameInputProcessorInterface>>)).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>>);
             jcall!(this).lockedIndex = lockedIndex.clone();
         this
@@ -198,6 +176,76 @@ impl crate::org::allbinary::canvas::Processor::ProcessorDyn for PreGameSelection
     fn as_Processor(&self) -> &crate::org::allbinary::canvas::Processor::Processor { &self.base }
     fn as_Processor_mut(&mut self) -> &mut crate::org::allbinary::canvas::Processor::Processor { &mut self.base }
     fn process(&mut self) { Self::process(self) }
+}
+
+
+pub struct PreGameSelectionRunnable {
+    pub base: ABRunnable,
+    pub inputProcessor: Option<Rc<RefCell<PreGameSelectionGameInputProcessor>>>,
+    pub jouter: *mut PreGameSelectionGameInputProcessor,
+    pub jouter_rc: Option<Rc<RefCell<PreGameSelectionGameInputProcessor>>>,
+}
+
+impl crate::org::allbinary::thread::RunnableInterface::RunnableInterface for PreGameSelectionRunnable {
+    fn isRunning(&mut self) -> bool { crate::org::allbinary::thread::ABRunnable::ABRunnable::isRunning(crate::org::allbinary::thread::ABRunnable::ABRunnableDyn::as_ABRunnable_mut(self)) }
+    fn setRunning(&mut self, p1: bool) { crate::org::allbinary::thread::ABRunnable::ABRunnable::setRunning(crate::org::allbinary::thread::ABRunnable::ABRunnableDyn::as_ABRunnable_mut(self), p1) }
+    fn setThread(&mut self, p1: Option<Rc<RefCell<crate::java::lang::Thread::Thread>>>) { crate::org::allbinary::thread::ABRunnable::ABRunnable::setThread(crate::org::allbinary::thread::ABRunnable::ABRunnableDyn::as_ABRunnable_mut(self), p1) }
+}
+impl crate::Runnable for PreGameSelectionRunnable {
+    fn run(&mut self) { Self::run(self) }
+}
+
+impl PreGameSelectionRunnable {
+        
+
+        pub fn new_struct(jouter: *mut PreGameSelectionGameInputProcessor, jouter_rc: Option<Rc<RefCell<PreGameSelectionGameInputProcessor>>>, mut inputProcessor: Option<Rc<RefCell<PreGameSelectionGameInputProcessor>>>) -> Self {
+            let mut this = Self {
+            base: ABRunnable::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
+            inputProcessor: None,
+            };
+            this.inputProcessor = inputProcessor.clone();
+            this
+        }
+
+        pub fn new(jouter: *mut PreGameSelectionGameInputProcessor, jouter_rc: Option<Rc<RefCell<PreGameSelectionGameInputProcessor>>>, mut inputProcessor: Option<Rc<RefCell<PreGameSelectionGameInputProcessor>>>) -> Option<Rc<RefCell<Self>>> {
+            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), inputProcessor))))
+        }
+        
+
+        pub fn run(&mut self) {
+            match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                self.setRunning(true);
+                jcall!(SecondaryPlayerQueueFactory::getInstance()).add(SelectSound::getInstance());
+                jcall!(({ let java_field = jcall!(self.inputProcessor).gameCanvas.clone(); java_field })).setGameState(({ let java_field = jcall!(self.inputProcessor).nextGameState.clone(); java_field }).clone());
+                jcall!(GameKeyEventHandler::getInstance()).removeListener(jcall!(self.inputProcessor).getPlayerGameInput().map(|_java_reference| -> Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>> { panic!("ClassCastException: the Rust trait of PlayerGameInput does not have EventListenerInterface as a base trait") }));
+                self.setRunning(false);
+            })) {
+                Ok(_) => {}
+                Err(e) => {
+            let e: String = crate::java::lang::Exception::java_panic_message(&e);
+
+                self.setRunning(false);
+                let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
+                let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
+                jcall!(logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
+                }
+            }
+        }
+}
+impl std::ops::Deref for PreGameSelectionRunnable {
+    type Target = ABRunnable;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for PreGameSelectionRunnable {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+impl crate::org::allbinary::thread::ABRunnable::ABRunnableDyn for PreGameSelectionRunnable {
+    fn as_ABRunnable(&self) -> &crate::org::allbinary::thread::ABRunnable::ABRunnable { &self.base }
+    fn as_ABRunnable_mut(&mut self) -> &mut crate::org::allbinary::thread::ABRunnable::ABRunnable { &mut self.base }
+    fn run(&mut self) { Self::run(self) }
 }
 
 

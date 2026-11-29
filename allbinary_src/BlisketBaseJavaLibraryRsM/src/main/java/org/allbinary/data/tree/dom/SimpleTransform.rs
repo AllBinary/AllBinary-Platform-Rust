@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.data.tree.dom
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -65,7 +65,7 @@ impl SimpleTransform {
     // throws Exception
     pub fn transform(&mut self) -> String {
         let mut inputStream: Option<Rc<RefCell<AbFileLocalInputStream>>> = AbFileLocalInputStream::new(AbFile::createAbFileFromAbPath(self.xsltFilePath.clone()));
-        let mut document: Option<Rc<RefCell<Document>>> = DomDocumentHelper::create1(AbFileLocalInputStream::new(AbFile::createAbFileFromAbPath(self.dataFilePath.clone())));
+        let mut document: Option<Rc<RefCell<Document>>> = DomDocumentHelper::create1(AbFileLocalInputStream::new(AbFile::createAbFileFromAbPath(self.dataFilePath.clone())).map(|reference| reference as Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>));
         let mut result: String = jcall!(XslHelper::XslHelper::getInstance()).translate_StreamSource_StreamSource(StreamSource::new(inputStream.clone()), StreamSource::new(StringBufferInputStream::new(XmlDocumentHelper::toString(document.clone()))));
         return result.clone();
     }

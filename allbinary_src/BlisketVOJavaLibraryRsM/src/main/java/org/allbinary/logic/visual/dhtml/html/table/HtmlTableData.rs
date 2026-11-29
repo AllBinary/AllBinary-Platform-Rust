@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.dhtml.html.table
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -64,8 +64,8 @@ impl HtmlTableData {
             ROWS: String::new(),
             FRAMES: Vec::new(),
         };
-        this.LEFT = { let java_field = jcall!(CommonStrings::getInstance()).LEFT.clone(); java_field }.clone();
-        this.RIGHT = { let java_field = jcall!(CommonStrings::getInstance()).RIGHT.clone(); java_field }.clone();
+        this.LEFT = ({ let java_field = jcall!(CommonStrings::getInstance()).LEFT.clone(); java_field }).clone();
+        this.RIGHT = ({ let java_field = jcall!(CommonStrings::getInstance()).RIGHT.clone(); java_field }).clone();
         this.NONE = String::from("none");
         this.TOP = String::from("top");
         this.BOTTOM = String::from("bottom");

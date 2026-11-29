@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.opengles.shader
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -38,12 +38,7 @@ pub struct NullShaderComposite {
     pub base: ShaderComposite,
 }
 
-pub static NullShaderComposite_instance: crate::JavaStatic<Option<Rc<RefCell<NullShaderComposite>>>> = crate::JavaStatic::new(|| NullShaderComposite::new({ let java_field = jcall!(OpenGLCapabilities::getInstance()).VERSION_2_0.clone(); java_field }.clone(), vec![Shader::new(), Shader::new()], CompositeShaderUpdater::getInstance(), ShaderInitializer::getInstance(), ModelViewProjection::getInstance(), NullOpenGLProcessorFactory::getInstance(), NullOpenGLProcessorFactory::getInstance(), NullOpenGLProcessorFactory::getInstance()) /* Java anonymous class body: implement it as a named type
-        
-
-        pub fn init(&mut self, mut gl: Option<Rc<RefCell<dyn GL10>>>) {
-        }
-*/);
+pub static NullShaderComposite_instance: crate::JavaStatic<Option<Rc<RefCell<NullShaderComposite>>>> = crate::JavaStatic::new(|| NullShaderCompositeAnonymous1::new().map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base))));
 
 impl NullShaderComposite {
     
@@ -77,6 +72,45 @@ impl std::ops::DerefMut for NullShaderComposite {
 impl crate::org::allbinary::graphics::opengles::shader::ShaderComposite::ShaderCompositeDyn for NullShaderComposite {
     fn as_ShaderComposite(&self) -> &crate::org::allbinary::graphics::opengles::shader::ShaderComposite::ShaderComposite { &self.base }
     fn as_ShaderComposite_mut(&mut self) -> &mut crate::org::allbinary::graphics::opengles::shader::ShaderComposite::ShaderComposite { &mut self.base }
+}
+
+
+pub struct NullShaderCompositeAnonymous1 {
+    pub base: NullShaderComposite,
+}
+
+
+impl NullShaderCompositeAnonymous1 {
+        
+
+        pub fn new_struct() -> Self {
+            let mut this = Self {
+            base: NullShaderComposite::new_struct(({ let java_field = jcall!(OpenGLCapabilities::getInstance()).VERSION_2_0.clone(); java_field }).clone(), vec![Shader::new(), Shader::new()], CompositeShaderUpdater::getInstance(), ShaderInitializer::getInstance(), ModelViewProjection::getInstance(), NullOpenGLProcessorFactory::getInstance(), NullOpenGLProcessorFactory::getInstance(), NullOpenGLProcessorFactory::getInstance()),
+            };
+            // super(...) is in the struct literal above
+            this
+        }
+
+        pub fn new() -> Option<Rc<RefCell<Self>>> {
+            Some(Rc::new(RefCell::new(Self::new_struct())))
+        }
+        
+
+        pub fn init(&mut self, mut gl: Option<Rc<RefCell<dyn GL10>>>) {
+        }
+}
+impl std::ops::Deref for NullShaderCompositeAnonymous1 {
+    type Target = NullShaderComposite;
+    fn deref(&self) -> &Self::Target { &self.base }
+}
+impl std::ops::DerefMut for NullShaderCompositeAnonymous1 {
+    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+impl crate::org::allbinary::graphics::opengles::shader::ShaderComposite::ShaderCompositeDyn for NullShaderCompositeAnonymous1 {
+    fn as_ShaderComposite(&self) -> &crate::org::allbinary::graphics::opengles::shader::ShaderComposite::ShaderComposite { &self.base.base }
+    fn as_ShaderComposite_mut(&mut self) -> &mut crate::org::allbinary::graphics::opengles::shader::ShaderComposite::ShaderComposite { &mut self.base.base }
+    fn init(&mut self, mut gl: Option<Rc<RefCell<dyn GL10>>>) { Self::init(self, gl) }
 }
 
 

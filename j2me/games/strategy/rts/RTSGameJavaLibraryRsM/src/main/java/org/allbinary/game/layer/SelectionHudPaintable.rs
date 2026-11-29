@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -91,12 +91,12 @@ impl SelectionHudPaintable {
             animationInterface: None,
             backgroundColor: 0,
         };
-        this.y = { let java_field = jcall!(CommonButtons::getInstance()).STANDARD_BUTTON_SIZE.clone(); java_field } + 17;
+        this.y = ({ let java_field = jcall!(CommonButtons::getInstance()).STANDARD_BUTTON_SIZE.clone(); java_field }) + 17;
         this.myFontProcessor = this.updateMyFontProcessor.clone();
-        this.basicColor = { let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }.clone();
-        this.name = { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone();
+        this.basicColor = ({ let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }).clone();
+        this.name = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         this.animationInterface = jcall!(NullAnimationFactory::getFactoryInstance()).getInstance(0);
-        this.backgroundColor = jcall!({ let java_field = jcall!(BasicColorFactory::getInstance()).GREY.clone(); java_field }).intValue();
+        this.backgroundColor = jcall!(({ let java_field = jcall!(BasicColorFactory::getInstance()).GREY.clone(); java_field })).intValue();
         this.update();
         this.primitiveLongUtil = { let java_value = (PrimitiveLongUtil::createPowerOfTen(10000)).clone(); java_value };
         this
@@ -112,7 +112,7 @@ impl SelectionHudPaintable {
     pub fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
         let mut commonButtons: Option<Rc<RefCell<CommonButtons>>> = CommonButtons::getInstance();
         let mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = jcall!(graphics).getFont();
-        { let java_arguments = ({ let java_field = jcall!(commonButtons).STANDARD_BUTTON_SIZE.clone(); java_field } + jcall!(font).getHeight(),); self.setHeight(java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(commonButtons).STANDARD_BUTTON_SIZE.clone(); java_field }) + jcall!(font).getHeight(),); self.setHeight(java_arguments.0) };
         self.myFontProcessor = { let java_value = (MyFontProcessor::getInstance()).clone(); java_value };
     }
     
@@ -121,10 +121,10 @@ impl SelectionHudPaintable {
         let mut commonButtons: Option<Rc<RefCell<CommonButtons>>> = CommonButtons::getInstance();
         let mut touchButtonLocationHelper: Option<Rc<RefCell<TouchButtonLocationHelper>>> = TouchButtonLocationHelper::new();
         let mut displayInfoSingleton: Option<Rc<RefCell<DisplayInfoSingleton>>> = DisplayInfoSingleton::getInstance();
-        self.x = { let java_value = ({ let java_field = jcall!(commonButtons).STANDARD_BUTTON_SIZE.clone(); java_field } + jcall!(touchButtonLocationHelper).getColumnsRemainderHalf()).clone(); java_value };
+        self.x = { let java_value = (({ let java_field = jcall!(commonButtons).STANDARD_BUTTON_SIZE.clone(); java_field }) + jcall!(touchButtonLocationHelper).getColumnsRemainderHalf()).clone(); java_value };
         self.textX = self.getX() + 4;
-        self.width = { let java_value = ({ let java_value = jcall!(displayInfoSingleton).getLastWidth(); java_value } - self.getX() * 2).clone(); java_value };
-        self.imageX = { let java_value = (self.getWidth() + { let java_value = jcall!(touchButtonLocationHelper).getColumnsRemainderHalf(); java_value } - 10).clone(); java_value };
+        self.width = { let java_value = (({ let java_value = jcall!(displayInfoSingleton).getLastWidth(); java_value }) - self.getX() * 2).clone(); java_value };
+        self.imageX = { let java_value = (self.getWidth() + ({ let java_value = jcall!(touchButtonLocationHelper).getColumnsRemainderHalf(); java_value }) - 10).clone(); java_value };
         self.myFontProcessor = self.updateMyFontProcessor.clone();
     }
     

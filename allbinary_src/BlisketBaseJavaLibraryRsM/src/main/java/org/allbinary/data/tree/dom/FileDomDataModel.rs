@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.data.tree.dom
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -63,7 +63,7 @@ impl FileDomDataModel {
 
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
-        let mut tableMappingInterface: Option<Rc<RefCell<dyn TableMappingInterface>>> = (FileTableMapping::new(self.file.clone())).clone() /* as TableMappingInterface */;
+        let mut tableMappingInterface: Option<Rc<RefCell<dyn TableMappingInterface>>> = (FileTableMapping::new(self.file.clone())).clone().map(|reference| reference as Rc<RefCell<dyn TableMappingInterface>>);
         let mut hashMap: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>> = jcall!(tableMappingInterface).toHashMap();
         return ModDomHelper::ModDomHelper::createNodeWithValueNodes(document.clone(), String::from("file"), hashMap.clone());
     }

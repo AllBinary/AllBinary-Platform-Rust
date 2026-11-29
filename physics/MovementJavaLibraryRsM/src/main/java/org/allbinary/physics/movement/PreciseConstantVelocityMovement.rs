@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.physics.movement
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -40,7 +40,7 @@ impl PreciseConstantVelocityMovement {
             accumulatedZ: 0,
             factorValue: 0,
         };
-        this.factorValue = { let java_field = jcall!(ScaleFactorFactory::getInstance()).DEFAULT_SCALE_VALUE.clone(); java_field }.clone();
+        this.factorValue = ({ let java_field = jcall!(ScaleFactorFactory::getInstance()).DEFAULT_SCALE_VALUE.clone(); java_field }).clone();
         // super(...) is in the struct literal above
         this
     }

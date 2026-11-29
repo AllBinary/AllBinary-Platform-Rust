@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.color
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -64,8 +64,8 @@ impl BasicColor {
         this.name = name.clone();
         let mut tempValue: i32 = 0;
         let mut basicColorUtil: Option<Rc<RefCell<BasicColorUtil>>> = BasicColorUtil::getInstance();
-        if { let java_field = jcall!(basicColorUtil).isAlpha.clone(); java_field } {
-            if { let java_field = jcall!(basicColorUtil).ffOpaque.clone(); java_field } {
+        if ({ let java_field = jcall!(basicColorUtil).isAlpha.clone(); java_field }) {
+            if ({ let java_field = jcall!(basicColorUtil).ffOpaque.clone(); java_field }) {
                 tempValue = alphaValue | value;
             } else {
                 tempValue = 0x00000000 | value;

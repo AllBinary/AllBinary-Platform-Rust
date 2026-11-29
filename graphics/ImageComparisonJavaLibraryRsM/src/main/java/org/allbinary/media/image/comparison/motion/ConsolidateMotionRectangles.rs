@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.image.comparison.motion
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -23,6 +23,8 @@ use crate::org::allbinary::util::BasicArrayListD::BasicArrayListD;
 use crate::org::allbinary::logic::StdUtil::StdUtil;
 use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::java::lang::Exception::*;
+use super::MotionRectangles::MotionRectangles;
+use super::MotionRectangle::MotionRectangle;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -74,11 +76,11 @@ impl ConsolidateMotionRectangles {
                 let mut motionRectangle2: Option<Rc<RefCell<MotionRectangle>>> = { let java_object = (jcall!(vector).get(i.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<MotionRectangle>>>>().expect("ClassCastException").clone()) };
                 let mut rectangle: Option<Rc<RefCell<Rectangle>>> = jcall!(motionRectangle).getRectangle();
                 let mut rectangle2: Option<Rc<RefCell<Rectangle>>> = jcall!(motionRectangle2).getRectangle();
-                let mut x2: i32 = { let java_field = jcall!(rectangle).x.clone(); java_field } + { let java_field = jcall!(rectangle).width.clone(); java_field };
-                let mut y2: i32 = { let java_field = jcall!(rectangle).y.clone(); java_field } + { let java_field = jcall!(rectangle).height.clone(); java_field };
-                let mut rightX: i32 = { let java_field = jcall!(rectangle2).x.clone(); java_field } + { let java_field = jcall!(rectangle2).width.clone(); java_field };
-                let mut bottomY: i32 = { let java_field = jcall!(rectangle2).y.clone(); java_field } + { let java_field = jcall!(rectangle2).height.clone(); java_field };
-                if { let java_field = jcall!(rectangle).x.clone(); java_field } <= { let java_field = jcall!(rectangle2).x.clone(); java_field } && { let java_field = jcall!(rectangle).y.clone(); java_field } <= { let java_field = jcall!(rectangle2).y.clone(); java_field } && x2 >= rightX && y2 >= bottomY {
+                let mut x2: i32 = ({ let java_field = jcall!(rectangle).x.clone(); java_field }) + ({ let java_field = jcall!(rectangle).width.clone(); java_field });
+                let mut y2: i32 = ({ let java_field = jcall!(rectangle).y.clone(); java_field }) + ({ let java_field = jcall!(rectangle).height.clone(); java_field });
+                let mut rightX: i32 = ({ let java_field = jcall!(rectangle2).x.clone(); java_field }) + ({ let java_field = jcall!(rectangle2).width.clone(); java_field });
+                let mut bottomY: i32 = ({ let java_field = jcall!(rectangle2).y.clone(); java_field }) + ({ let java_field = jcall!(rectangle2).height.clone(); java_field });
+                if ({ let java_field = jcall!(rectangle).x.clone(); java_field }) <= ({ let java_field = jcall!(rectangle2).x.clone(); java_field }) && ({ let java_field = jcall!(rectangle).y.clone(); java_field }) <= ({ let java_field = jcall!(rectangle2).y.clone(); java_field }) && x2 >= rightX && y2 >= bottomY {
                     jcall!(removeVector).add(crate::java_into_object(motionRectangle2.clone()));
                 }
             }

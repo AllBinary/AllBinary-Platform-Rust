@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.audio
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -86,12 +86,12 @@ impl AllBinaryMediaManager {
     pub fn init(mut soundsFactoryInterface: Option<Rc<RefCell<dyn SoundsFactoryInterface>>>) {
         let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
         let mut commonString: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-        jcall!(logUtil).putF({ let java_field = jcall!(commonString).START.clone(); java_field }.clone(), crate::java_into_object(AllBinaryMediaManager_THIS.with(Clone::clone).clone()), { let java_field = jcall!(commonString).INIT.clone(); java_field }.clone());
+        jcall!(logUtil).putF(({ let java_field = jcall!(commonString).START.clone(); java_field }).clone(), crate::java_into_object(AllBinaryMediaManager_THIS.with(Clone::clone).clone()), ({ let java_field = jcall!(commonString).INIT.clone(); java_field }).clone());
         AllBinaryMediaManager::shutdown(soundsFactoryInterface.clone());
         jcall!(ProgressCanvasFactory::getInstance()).addNormalPortion(50, String::from("Media Manager"));
         jcall!(TsUtil::getInstance()).gc();
         jcall!(Sounds::new(soundsFactoryInterface.clone())).init();
-        jcall!(logUtil).putF({ let java_field = jcall!(commonString).END.clone(); java_field }.clone(), crate::java_into_object(AllBinaryMediaManager_THIS.with(Clone::clone).clone()), { let java_field = jcall!(commonString).INIT.clone(); java_field }.clone());
+        jcall!(logUtil).putF(({ let java_field = jcall!(commonString).END.clone(); java_field }).clone(), crate::java_into_object(AllBinaryMediaManager_THIS.with(Clone::clone).clone()), ({ let java_field = jcall!(commonString).INIT.clone(); java_field }).clone());
     }
     
 
@@ -99,7 +99,7 @@ impl AllBinaryMediaManager {
     pub fn shutdown(mut soundsFactoryInterface: Option<Rc<RefCell<dyn SoundsFactoryInterface>>>) {
         let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
         let mut commonString: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-        jcall!(logUtil).putF({ let java_field = jcall!(commonString).START.clone(); java_field }.clone(), crate::java_into_object(AllBinaryMediaManager_THIS.with(Clone::clone).clone()), String::from("shutdown"));
+        jcall!(logUtil).putF(({ let java_field = jcall!(commonString).START.clone(); java_field }).clone(), crate::java_into_object(AllBinaryMediaManager_THIS.with(Clone::clone).clone()), String::from("shutdown"));
         if jcall!(soundsFactoryInterface).isInitialized() {
             jcall!(Sounds::new(soundsFactoryInterface.clone())).stopAll();
             let mut soundInterfaceArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>>> = jcall!(soundsFactoryInterface).getSoundInterfaceArray();
@@ -115,7 +115,7 @@ impl AllBinaryMediaManager {
                             androidMediaPlayerWrapper = (player2).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<AndroidMediaPlayerWrapper>() }, "ClassCastException: not a AndroidMediaPlayerWrapper"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<AndroidMediaPlayerWrapper>) } });
                             jcall!(MediaPlayerUtil::MediaPlayerUtil::getInstance()).waitForMediaPlayer(jcall!(androidMediaPlayerWrapper).getMediaPlayer());
                         } else {
-                            panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", String::from("Unknown Property Player: "), std::any::type_name_of_val(&player).to_string()))));
+                            panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", String::from("Unknown Property Player: "), { let java_type: &str = &std::any::type_name_of_val(&player); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }))));
                         }
                     }
                 }
@@ -125,7 +125,7 @@ impl AllBinaryMediaManager {
             jcall!(soundsFactoryInterface).setInitialized(false);
             unsafe { *AllBinaryMediaManager_mostUsedTotal = 0 };
         }
-        jcall!(logUtil).putF({ let java_field = jcall!(commonString).START.clone(); java_field }.clone(), crate::java_into_object(AllBinaryMediaManager_THIS.with(Clone::clone).clone()), String::from("shutdown"));
+        jcall!(logUtil).putF(({ let java_field = jcall!(commonString).START.clone(); java_field }).clone(), crate::java_into_object(AllBinaryMediaManager_THIS.with(Clone::clone).clone()), String::from("shutdown"));
     }
     
 
@@ -133,7 +133,7 @@ impl AllBinaryMediaManager {
     pub fn createPlayer(mut resource: String) -> Option<Rc<RefCell<dyn Player>>> {
         unsafe { *AllBinaryMediaManager_mostUsedTotal += 1 };
         let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
-        if jcall!(Features::getInstance()).isFeature({ let java_field = jcall!(GameFeatureFactory::getInstance()).SOUND.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+        if jcall!(Features::getInstance()).isFeature(({ let java_field = jcall!(GameFeatureFactory::getInstance()).SOUND.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
             let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 return Some(AndroidMediaPlayerWrapper::new(resource.clone()).map(|reference| reference as Rc<RefCell<dyn Player>>).map(|reference| reference as Rc<RefCell<dyn Player>>));
             })) {
@@ -141,14 +141,15 @@ impl AllBinaryMediaManager {
                 Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-                jcall!(logUtil).put(format!("{}{}", format!("{}{}", String::from("Could not create AndroidMediaPlayerWrapper using NoPlayer at "), { let java_field = jcall!(CommonLabels::getInstance()).TOTAL_LABEL.clone(); java_field }), unsafe { AllBinaryMediaManager_mostUsedTotal.clone() }), crate::java_into_object(AllBinaryMediaManager_THIS.with(Clone::clone).clone()), String::from("createPlayer"), crate::java_into_object(e.clone()));
-                return NoPlayer_NO_PLAYER.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn Player>>);
+                jcall!(logUtil).put(format!("{}{}", format!("{}{}", String::from("Could not create AndroidMediaPlayerWrapper using NoPlayer at "), ({ let java_field = jcall!(CommonLabels::getInstance()).TOTAL_LABEL.clone(); java_field })), unsafe { AllBinaryMediaManager_mostUsedTotal.clone() }), crate::java_into_object(AllBinaryMediaManager_THIS.with(Clone::clone).clone()), String::from("createPlayer"), crate::java_into_object(e.clone()));
+                return crate::org::allbinary::media::audio::NoPlayer::NoPlayer_NO_PLAYER.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn Player>>);
                 None
                 }
             };
         if let Some(java_return) = java_try_result { return java_return; }
+        unreachable!("try statement")
         } else {
-            return NoPlayer_NO_PLAYER.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn Player>>);
+            return crate::org::allbinary::media::audio::NoPlayer::NoPlayer_NO_PLAYER.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn Player>>);
         }
     }
     

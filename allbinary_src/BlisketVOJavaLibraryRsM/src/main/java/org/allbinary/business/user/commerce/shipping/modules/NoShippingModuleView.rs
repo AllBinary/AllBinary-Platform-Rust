@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.user.commerce.shipping.modules
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -22,9 +22,11 @@ use crate::org::allbinary::data::tree::dom::DomNodeInterface::DomNodeInterface;
 use crate::org::allbinary::data::tree::dom::ModDomHelper::ModDomHelper;
 use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::w3c::dom::Node::Node;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
+use crate::org::w3c::dom::Document::Document;
 use crate::java::lang::Exception::*;
 use super::NoShippingModule::NoShippingModule;
-use super::Document::Document;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -82,16 +84,16 @@ impl NoShippingModuleView {
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut shippingMethodNode: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(crate::org::allbinary::business::user::commerce::shipping::ShippingMethodData::ShippingMethodData_NAME.with(Clone::clone).clone());
-            jcall!(shippingMethodNode).appendChild({ let java_argument = ModDomHelper::createNameValueNodes_Document_String_HashMap(document.clone(), crate::org::allbinary::business::user::commerce::shipping::ShippingMethodData::ShippingMethodData_NAME.with(Clone::clone).clone(), self.getName()); java_argument });
-            jcall!(shippingMethodNode).appendChild({ let java_argument = ModDomHelper::createNameValueNodes_Document_String_HashMap(document.clone(), crate::org::allbinary::business::user::commerce::shipping::ShippingMethodData::ShippingMethodData_DESCRIPTION.with(Clone::clone).clone(), self.getDescription()); java_argument });
+            jcall!(shippingMethodNode).appendChild({ let java_argument = ModDomHelper::createNameValueNodes(document.clone(), crate::org::allbinary::business::user::commerce::shipping::ShippingMethodData::ShippingMethodData_NAME.with(Clone::clone).clone(), self.getName()); java_argument });
+            jcall!(shippingMethodNode).appendChild({ let java_argument = ModDomHelper::createNameValueNodes(document.clone(), crate::org::allbinary::business::user::commerce::shipping::ShippingMethodData::ShippingMethodData_DESCRIPTION.with(Clone::clone).clone(), self.getDescription()); java_argument });
             return Some(shippingMethodNode.clone());
         })) {
             Ok(java_return) => java_return,
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLLOGGING.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("toXmlNode"), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLLOGGING.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("toXmlNode"), crate::java_into_object(e.clone()));
             }
             return None;
             None
@@ -101,12 +103,12 @@ impl NoShippingModuleView {
     
 
     pub fn validationInfo(&mut self) -> String {
-        return None;
+        return String::new();
     }
     
 
     pub fn view(&mut self) -> String {
-        return None;
+        return String::new();
     }
 }
 impl std::ops::Deref for NoShippingModuleView {
@@ -117,5 +119,14 @@ impl std::ops::DerefMut for NoShippingModuleView {
     fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
 }
 
+impl crate::org::allbinary::business::user::commerce::shipping::modules::NoShippingModule::NoShippingModuleDyn for NoShippingModuleView {
+    fn as_NoShippingModule(&self) -> &crate::org::allbinary::business::user::commerce::shipping::modules::NoShippingModule::NoShippingModule { &self.base }
+    fn as_NoShippingModule_mut(&mut self) -> &mut crate::org::allbinary::business::user::commerce::shipping::modules::NoShippingModule::NoShippingModule { &mut self.base }
+}
+impl crate::org::allbinary::business::user::commerce::shipping::modules::ShippingInterface::ShippingInterface for NoShippingModuleView {
+    fn getCost(&mut self, p1: Option<Rc<RefCell<dyn crate::org::allbinary::business::user::commerce::inventory::order::OrderInterface::OrderInterface>>>) -> Option<Rc<RefCell<crate::org::allbinary::business::user::commerce::money::Money::Money>>> { crate::org::allbinary::business::user::commerce::shipping::modules::NoShippingModule::NoShippingModule::getCost(crate::org::allbinary::business::user::commerce::shipping::modules::NoShippingModule::NoShippingModuleDyn::as_NoShippingModule_mut(self), p1) }
+    fn getName(&mut self) -> String { crate::org::allbinary::business::user::commerce::shipping::modules::NoShippingModule::NoShippingModule::getName(crate::org::allbinary::business::user::commerce::shipping::modules::NoShippingModule::NoShippingModuleDyn::as_NoShippingModule_mut(self)) }
+    fn getDescription(&mut self) -> String { crate::org::allbinary::business::user::commerce::shipping::modules::NoShippingModule::NoShippingModule::getDescription(crate::org::allbinary::business::user::commerce::shipping::modules::NoShippingModule::NoShippingModuleDyn::as_NoShippingModule_mut(self)) }
+}
 
 

@@ -1,16 +1,16 @@
 // Generated Code Do Not Modify
 // package org.allbinary
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
 use crate::org::allbinary::game::testgamedemo::R::R;
-use super::drawable::drawable;
-use super::id::id;
-use super::layout::layout;
-use super::raw::raw;
-use super::string::string;
+use crate::org::allbinary::game::testgamedemo::R::drawable;
+use crate::org::allbinary::game::testgamedemo::R::id;
+use crate::org::allbinary::game::testgamedemo::R::layout;
+use crate::org::allbinary::game::testgamedemo::R::raw;
+use crate::org::allbinary::game::testgamedemo::R::string;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {

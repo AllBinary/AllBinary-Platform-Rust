@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.context.modules.storefront.statistics
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -73,7 +73,7 @@ impl RealTimeStoreFrontStatisticsView {
 
     // throws Exception
     pub fn toXmlNode(&mut self, mut document: Option<Rc<RefCell<Document>>>) -> Option<Rc<RefCell<Node>>> {
-        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement({ let java_field = jcall!(StoreFrontStatisticsData::StoreFrontStatisticsData::getInstance()).NAME.clone(); java_field }.clone());
+        let mut node: Option<Rc<RefCell<Node>>> = jcall!(document).createElement(({ let java_field = jcall!(StoreFrontStatisticsData::StoreFrontStatisticsData::getInstance()).NAME.clone(); java_field }).clone());
         let mut storeFrontAdvertisementsStatisticsInterface: Option<Rc<RefCell<dyn StoreFrontAdvertisementsStatisticsInterface>>> = jcall!(self.storeFrontStatisticsInterface).getAdvertisements();
         let mut storeFrontAdvertisementsStatisticsDomNodeInterface: Option<Rc<RefCell<dyn DomNodeInterface>>> = StoreFrontAdvertisementsStatisticsView::new(storeFrontAdvertisementsStatisticsInterface.clone()).map(|reference| reference as Rc<RefCell<dyn DomNodeInterface>>).map(|reference| reference as Rc<RefCell<dyn DomNodeInterface>>);
         jcall!(node).appendChild(jcall!(storeFrontAdvertisementsStatisticsDomNodeInterface).toXmlNode(document.clone()));
@@ -83,7 +83,7 @@ impl RealTimeStoreFrontStatisticsView {
         let mut storeFrontOrdersHistoryStatisticsInterface: Option<Rc<RefCell<dyn StoreFrontOrdersHistoryStatisticsInterface>>> = jcall!(self.storeFrontStatisticsInterface).getOrders();
         let mut storeFrontOrdersHistoryStatisticsDomNodeInterface: Option<Rc<RefCell<dyn DomNodeInterface>>> = StoreFrontOrdersHistoryStatisticsView::new(storeFrontOrdersHistoryStatisticsInterface.clone()).map(|reference| reference as Rc<RefCell<dyn DomNodeInterface>>).map(|reference| reference as Rc<RefCell<dyn DomNodeInterface>>);
         jcall!(node).appendChild(jcall!(storeFrontOrdersHistoryStatisticsDomNodeInterface).toXmlNode(document.clone()));
-        if match (&self.userRole, &{ let java_field = jcall!(UserRoleFactory::getInstance()).ADMINISTRATOR.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&self.userRole, &({ let java_field = jcall!(UserRoleFactory::getInstance()).ADMINISTRATOR.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             let mut storeFrontUsersStatisticsInterface: Option<Rc<RefCell<dyn StoreFrontUsersStatisticsInterface>>> = jcall!(self.storeFrontStatisticsInterface).getUsers();
             let mut storeFrontUsersStatisticsDomNodeInterface: Option<Rc<RefCell<dyn DomNodeInterface>>> = StoreFrontUsersStatisticsView::new(storeFrontUsersStatisticsInterface.clone()).map(|reference| reference as Rc<RefCell<dyn DomNodeInterface>>).map(|reference| reference as Rc<RefCell<dyn DomNodeInterface>>);
             jcall!(node).appendChild(jcall!(storeFrontUsersStatisticsDomNodeInterface).toXmlNode(document.clone()));

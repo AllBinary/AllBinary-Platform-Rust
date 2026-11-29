@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.logic.visual.transform.generator
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -26,6 +26,8 @@ use crate::org::allbinary::logic::visual::transform::info::TransformInfoDomNode:
 use crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface::TransformInfoHttpInterface;
 use crate::org::allbinary::logic::visual::transform::info::TransformInfoInterface::TransformInfoInterface;
 use crate::org::allbinary::logic::visual::transform::info::objectConfig::generator::StoreFileGenerator::StoreFileGenerator;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 
 // Borrows the object of a Java reference
@@ -69,17 +71,17 @@ impl TransformGeneratorUtil {
     // throws Exception
     pub fn generate(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut transformInfoInterface: Option<Rc<RefCell<dyn TransformInfoInterface>>>, mut ownerTransformInfoInterface: Option<Rc<RefCell<dyn TransformInfoInterface>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
                 { let java_receiver = self.logUtil.clone(); let java_arguments = (format!("{}{}", String::from("Generating View: "), jcall!(transformInfoInterface).getName()), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("generate()"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             }
             let mut componentInterface: Option<Rc<RefCell<dyn TransformInterface>>> = jcall!(TransformFactory::getInstance()).getInstance3(abeClientInformation.clone(), jcall!(transformInfoInterface).getName(), ownerTransformInfoInterface.clone());
             let mut result: String = jcall!(componentInterface).view();
-            let mut httpTransformInfoInterface: Option<Rc<RefCell<dyn TransformInfoHttpInterface>>> = (jcall!(componentInterface).getTransformInfoInterface()).clone();
+            let mut httpTransformInfoInterface: Option<Rc<RefCell<dyn TransformInfoHttpInterface>>> = (|| -> Option<Rc<RefCell<dyn TransformInfoHttpInterface>>> { panic!("ClassCastException: a Rust dyn TransformInfoInterface cannot be cast to dyn TransformInfoHttpInterface") })();
             let mut inputOutputTypeData: Option<Rc<RefCell<InputOutputTypeData>>> = InputOutputTypeData::getInstance();
             if result.find(&String::from("<HTML>")).map(|index| index as i32).unwrap_or(-1) >= 0 {
-                jcall!(jcall!(httpTransformInfoInterface).getPropertiesHashMap()).put(crate::java_into_object({ let java_field = jcall!(inputOutputTypeData).NAME.clone(); java_field }.clone()), crate::java_into_object({ let java_field = jcall!(inputOutputTypeData).DEFAULT.clone(); java_field }.clone()));
+                jcall!(jcall!(httpTransformInfoInterface).getPropertiesHashMap()).put(crate::java_into_object(({ let java_field = jcall!(inputOutputTypeData).NAME.clone(); java_field }).clone()), crate::java_into_object(({ let java_field = jcall!(inputOutputTypeData).DEFAULT.clone(); java_field }).clone()));
             } else {
-                jcall!(jcall!(httpTransformInfoInterface).getPropertiesHashMap()).put(crate::java_into_object({ let java_field = jcall!(inputOutputTypeData).NAME.clone(); java_field }.clone()), crate::java_into_object({ let java_field = jcall!(inputOutputTypeData).DEFAULT_FRAGMENT.clone(); java_field }.clone()));
+                jcall!(jcall!(httpTransformInfoInterface).getPropertiesHashMap()).put(crate::java_into_object(({ let java_field = jcall!(inputOutputTypeData).NAME.clone(); java_field }).clone()), crate::java_into_object(({ let java_field = jcall!(inputOutputTypeData).DEFAULT_FRAGMENT.clone(); java_field }).clone()));
             }
             jcall!(StoreFileGenerator::new(jcall!(componentInterface).getTransformInfoInterface())).process(result.clone());
         })) {
@@ -87,7 +89,7 @@ impl TransformGeneratorUtil {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).SQLTAGSERROR.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).SQLTAGSERROR.clone(); java_field }).clone())) {
                 jcall!(self.logUtil).put(String::from("Failed to generate a view"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("generate()"), crate::java_into_object(e.clone()));
             }
             panic!("{:?}", e);
@@ -99,7 +101,7 @@ impl TransformGeneratorUtil {
     // throws Exception
     // Java overloaded method: Rust needs a different name
     pub fn generate_AbeClientInformationInterface_TransformInfoDomNode_TransformInfoInterface(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut transformInfoDomNode: Option<Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::info::TransformInfoDomNode::TransformInfoDomNodeDyn>>>, mut ownerTransformInfoInterface: Option<Rc<RefCell<dyn TransformInfoInterface>>>) {
-        { let java_arguments = (abeClientInformation.clone(), jcall!(transformInfoDomNode).getTransformInfoInterface(), ownerTransformInfoInterface.clone(),); self.generate_AbeClientInformationInterface_TransformInfoDomNode_TransformInfoInterface(java_arguments.0, java_arguments.1, java_arguments.2) };
+        { let java_arguments = (abeClientInformation.clone(), jcall!(transformInfoDomNode).getTransformInfoInterface(), ownerTransformInfoInterface.clone(),); self.generate(java_arguments.0, java_arguments.1, java_arguments.2) };
     }
 }
 

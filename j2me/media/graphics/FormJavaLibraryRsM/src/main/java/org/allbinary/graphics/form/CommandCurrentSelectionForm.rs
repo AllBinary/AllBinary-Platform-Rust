@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.form
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -106,8 +106,8 @@ impl CommandCurrentSelectionForm {
 
     pub fn addAt(&mut self, mut index: i32, mut item: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>) {
         let mut basicColorFactory: Option<Rc<RefCell<BasicColorFactory>>> = BasicColorFactory::getInstance();
-        let mut buttonColor: Option<Rc<RefCell<BasicColor>>> = { let java_field = jcall!(basicColorFactory).TRANSPARENT_GREY.clone(); java_field }.clone();
-        let mut selectedButtonColor: Option<Rc<RefCell<BasicColor>>> = { let java_field = jcall!(basicColorFactory).TRANSPARENT_RED.clone(); java_field }.clone();
+        let mut buttonColor: Option<Rc<RefCell<BasicColor>>> = ({ let java_field = jcall!(basicColorFactory).TRANSPARENT_GREY.clone(); java_field }).clone();
+        let mut selectedButtonColor: Option<Rc<RefCell<BasicColor>>> = ({ let java_field = jcall!(basicColorFactory).TRANSPARENT_RED.clone(); java_field }).clone();
         let mut width: i32 = jcall!(item).getMinimumWidth();
         let mut height: i32 = jcall!(item).getMinimumHeight();
         let mut adjustedBorder: i32 = 3;
@@ -141,8 +141,8 @@ impl CommandCurrentSelectionForm {
 
     pub fn updateAt(&mut self, mut index: i32, mut item: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>) {
         let mut basicColorFactory: Option<Rc<RefCell<BasicColorFactory>>> = BasicColorFactory::getInstance();
-        let mut buttonColor: Option<Rc<RefCell<BasicColor>>> = { let java_field = jcall!(basicColorFactory).TRANSPARENT_GREY.clone(); java_field }.clone();
-        let mut selectedButtonColor: Option<Rc<RefCell<BasicColor>>> = { let java_field = jcall!(basicColorFactory).TRANSPARENT_RED.clone(); java_field }.clone();
+        let mut buttonColor: Option<Rc<RefCell<BasicColor>>> = ({ let java_field = jcall!(basicColorFactory).TRANSPARENT_GREY.clone(); java_field }).clone();
+        let mut selectedButtonColor: Option<Rc<RefCell<BasicColor>>> = ({ let java_field = jcall!(basicColorFactory).TRANSPARENT_RED.clone(); java_field }).clone();
         let mut width: i32 = jcall!(item).getMinimumWidth();
         let mut height: i32 = jcall!(item).getMinimumHeight();
         let mut adjustedBorder: i32 = 3;

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.layer.hud.basic.time
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -62,7 +62,7 @@ impl HudTimer {
             gameTickTimeDelayHelper: None,
         };
         this.startTime = ((-1) as i64);
-        this.hundrethsString = { let java_field = jcall!(PrimitiveLongSingleton::getInstance()).ZERO.clone(); java_field }.clone();
+        this.hundrethsString = ({ let java_field = jcall!(PrimitiveLongSingleton::getInstance()).ZERO.clone(); java_field }).clone();
         this.totalDigits = 1;
         this.MAX = vec!['L', 'O', 'L'];
         this.gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory::getInstance();
@@ -78,7 +78,7 @@ impl HudTimer {
 
     pub fn start(&mut self) {
         self.hundredthTime = 0_i64;
-        self.startTime = { let java_value = ({ let java_field = jcall!(self.gameTickTimeDelayHelper).startTime.clone(); java_field }).clone(); java_value }.clone();
+        self.startTime = { let java_value = (({ let java_field = jcall!(self.gameTickTimeDelayHelper).startTime.clone(); java_field })).clone(); java_value }.clone();
     }
     
 
@@ -89,7 +89,7 @@ impl HudTimer {
 
     pub fn update(&mut self) {
         let mut lastLowerTime: i64 = self.hundredthTime.clone();
-        let mut currentTime: i64 = ((self.modifier + { let java_field = jcall!(self.gameTickTimeDelayHelper).startTime.clone(); java_field }) - self.startTime);
+        let mut currentTime: i64 = ((self.modifier + ({ let java_field = jcall!(self.gameTickTimeDelayHelper).startTime.clone(); java_field })) - self.startTime);
         if currentTime < 0_i64 {
             currentTime = 0_i64;
         }

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package admin.tags
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -23,6 +23,7 @@ use crate::admin::taghelpers::InventoryHelperFactory::InventoryHelperFactory;
 use crate::admin::taghelpers::InventoryRequestHelperFactory::InventoryRequestHelperFactory;
 use crate::org::allbinary::business::context::modules::storefront::StoreFrontData::StoreFrontData;
 use crate::org::allbinary::logic::communication::http::request::AbResponseHandler::AbResponseHandler;
+use crate::org::allbinary::globals::GLOBALS2::GLOBALS2;
 use crate::java::lang::Exception::*;
 use super::TableTag::TableTag;
 
@@ -68,11 +69,11 @@ impl InventoryTag {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             if self.isEnabled() {
                 if true {
-                    if { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).GLOBALS2.clone(); java_field }).BACKUP.clone(); java_field }.clone()) as i32); java_value } != 0 && { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).globals.clone(); java_field }).GLOBALS2.clone(); java_field }).RESTORE.clone(); java_field }.clone()) as i32); java_value } != 0 && { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!(self.commonStrings).CREATE.clone(); java_field }.clone()) as i32); java_value } != 0 && { let java_value = (self.getCommand().cmp(&{ let java_field = jcall!(self.commonStrings).DROP.clone(); java_field }.clone()) as i32); java_value } != 0 {
+                    if ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::globals::GLOBALS2::GLOBALS2_BACKUP.with(Clone::clone).clone()) as i32); java_value }) != 0 && ({ let java_value = (self.getCommand().cmp(&crate::org::allbinary::globals::GLOBALS2::GLOBALS2_RESTORE.with(Clone::clone).clone()) as i32); java_value }) != 0 && ({ let java_value = (self.getCommand().cmp(&({ let java_field = jcall!(self.commonStrings).CREATE.clone(); java_field }).clone()) as i32); java_value }) != 0 && ({ let java_value = (self.getCommand().cmp(&({ let java_field = jcall!(self.commonStrings).DROP.clone(); java_field }).clone()) as i32); java_value }) != 0 {
                         let mut parentTag: Option<Rc<RefCell<Tag>>> = self.getParent();
                         jcall!(ParentInventoryTagHelper::ParentInventoryTagHelper::getInstance()).isValid(None /* Java this: a &mut self method has no Rc of itself */, parentTag.clone());
-                        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object(AbTagData_PARENT.with(Clone::clone).clone()), crate::java_into_object(parentTag.clone()));
-                        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object(self.storeName.clone()));
+                        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object(crate::admin::tags::AbTagData::AbTagData_PARENT.with(Clone::clone).clone()), crate::java_into_object(parentTag.clone()));
+                        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object(({ let java_field = jcall!(StoreFrontData::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(self.storeName.clone()));
                     }
                     return Some(self.base.doStartTag());
                 }

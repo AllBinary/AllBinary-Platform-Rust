@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 // package org.allbinary.time
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -66,9 +66,9 @@ impl TimeTypeTest {
 
     pub fn getNightOrDay_returns_expected_label(&mut self) {
         let mut nightUtil: Option<Rc<RefCell<TimeTypeUtil>>> = TestableTimeTypeUtil::new(0).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
-        Assertions::assertEquals({ let java_field = jcall!(nightUtil).NIGHT.clone(); java_field }.clone(), jcall!(nightUtil).getNightOrDay());
+        Assertions::assertEquals(({ let java_field = jcall!(nightUtil).NIGHT.clone(); java_field }).clone(), jcall!(nightUtil).getNightOrDay());
         let mut dayUtil: Option<Rc<RefCell<TimeTypeUtil>>> = TestableTimeTypeUtil::new(12).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
-        Assertions::assertEquals({ let java_field = jcall!(dayUtil).DAY.clone(); java_field }.clone(), jcall!(dayUtil).getNightOrDay());
+        Assertions::assertEquals(({ let java_field = jcall!(dayUtil).DAY.clone(); java_field }).clone(), jcall!(dayUtil).getNightOrDay());
     }
     
 
@@ -89,8 +89,8 @@ impl TimeTypeTest {
         let mut util: Option<Rc<RefCell<TimeTypeUtil>>> = TimeTypeUtil::new();
         let mut nightMillis: i64 = TimeTypeTest::millisForHourLocal(0);
         let mut dayMillis: i64 = TimeTypeTest::millisForHourLocal(12);
-        Assertions::assertEquals({ let java_field = jcall!(util).NIGHT.clone(); java_field }.clone(), jcall!(util).getNightOrDay(nightMillis.clone()));
-        Assertions::assertEquals({ let java_field = jcall!(util).DAY.clone(); java_field }.clone(), jcall!(util).getNightOrDay(dayMillis.clone()));
+        Assertions::assertEquals(({ let java_field = jcall!(util).NIGHT.clone(); java_field }).clone(), jcall!(util).getNightOrDay(nightMillis.clone()));
+        Assertions::assertEquals(({ let java_field = jcall!(util).DAY.clone(); java_field }).clone(), jcall!(util).getNightOrDay(dayMillis.clone()));
     }
     
 
@@ -102,8 +102,8 @@ impl TimeTypeTest {
 
     pub fn constants_accessible_and_stable(&mut self) {
         let mut util: Option<Rc<RefCell<TimeTypeUtil>>> = TimeTypeUtil::new();
-        Assertions::assertEquals(String::from("Night"), { let java_field = jcall!(util).NIGHT.clone(); java_field }.clone());
-        Assertions::assertEquals(String::from("Day"), { let java_field = jcall!(util).DAY.clone(); java_field }.clone());
+        Assertions::assertEquals(String::from("Night"), ({ let java_field = jcall!(util).NIGHT.clone(); java_field }).clone());
+        Assertions::assertEquals(String::from("Day"), ({ let java_field = jcall!(util).DAY.clone(); java_field }).clone());
     }
     
 

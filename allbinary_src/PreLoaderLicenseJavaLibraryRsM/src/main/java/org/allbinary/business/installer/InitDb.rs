@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.installer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -117,7 +117,7 @@ impl InitDb {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            return None;
+            return String::new();
             None
             }
         };if let Some(java_return) = java_try_result { return java_return; }unreachable!("try statement")

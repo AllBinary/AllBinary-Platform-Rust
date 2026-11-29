@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.media.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -94,7 +94,7 @@ impl ImageJ2MEScaleUtil {
         let mut htmlImage: Option<Rc<RefCell<PlaynMutableImage>>> = (scaledImage).clone() /* as PlaynMutableImage */;
         let mut scaledPlayNImage: Option<Rc<RefCell<ImageImpl>>> = (jcall!(htmlImage).getImage()).clone() /* as ImageImpl */;
         let mut canvas: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>> = jcall!(((jcall!(PlayN::getInstance()).graphics()).clone() /* as HtmlGraphics */)).get((scaledPlayNImage).clone() /* as HtmlImage */);
-        jcall!(((originalPlayNImage).clone() /* as ImageImpl */)).draw(jcall!(canvas).as_Canvas_mut().gc(), 0, 0, jcall!(scaledImage).getWidth(), jcall!(scaledImage).getHeight(), 0, 0, jcall!(image).getWidth(), jcall!(image).getHeight());
+        jcall!(canvas).as_Canvas_mut().drawScale(originalPlayNImage.clone(), 0, 0, jcall!(scaledImage).getWidth(), jcall!(scaledImage).getHeight(), 0, 0, jcall!(image).getWidth(), jcall!(image).getHeight());
         return scaledImage.clone();
     }
 }

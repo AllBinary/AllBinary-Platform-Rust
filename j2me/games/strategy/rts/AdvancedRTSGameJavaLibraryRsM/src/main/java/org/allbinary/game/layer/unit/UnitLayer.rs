@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.unit
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -53,7 +53,7 @@ use crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLay
 use crate::org::allbinary::game::layer::AdvancedRTSProperties::AdvancedRTSProperties;
 use crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManager;
 use crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayer;
-use crate::org::allbinary::game::layer::CaptionResources::CaptionResources;
+use crate::org::allbinary::game::layer::LayerCaptionResources::LayerCaptionResources;
 use crate::org::allbinary::game::layer::LinePathRelativeAnimation::LinePathRelativeAnimation;
 use crate::org::allbinary::game::layer::PathAnimation::PathAnimation;
 use crate::org::allbinary::game::layer::PathFindingLayerInterface::PathFindingLayerInterface;
@@ -177,7 +177,12 @@ pub struct UnitLayer {
 pub static UnitLayer_partialPositionList: crate::JavaStatic<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>> = crate::JavaStatic::new(|| BasicArrayListS::new(4).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>));
 pub static UnitLayer_SENSOR_RANGE_MULTIPLIER: crate::JavaStatic<i32> = crate::JavaStatic::new(|| 6);
 pub static UnitLayer_MOVE: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("Moving"));
-// impl BuildingEventListenerInterface for UnitLayer with the methods of the trait
+impl BuildingEventListenerInterface for UnitLayer {
+    fn onBuildingEvent(&mut self, mut event: Option<Rc<RefCell<RTSLayerEvent>>>) { Self::onBuildingEvent(self, event) }
+}
+impl crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface for UnitLayer {
+    fn onEvent(&mut self, p1: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) { crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayer::onEvent(crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn::as_AllBinaryGameLayer_mut(self), p1) }
+}
 impl TrackingEventListenerInterface for UnitLayer {
     fn onMovement(&mut self, mut trackingEvent: Option<Rc<RefCell<TrackingEvent>>>) { Self::onMovement(self, trackingEvent) }
 }
@@ -270,9 +275,6 @@ impl crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterf
     fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::paint(self, graphics) }
     fn paintThreed(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::paintThreed(crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::as_AllBinaryLayer_mut(self), p1) }
 }
-impl crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface for UnitLayer {
-    fn onEvent(&mut self, p1: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) { crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayer::onEvent(crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn::as_AllBinaryGameLayer_mut(self), p1) }
-}
 impl crate::org::allbinary::game::combat::destroy::event::DestroyedEventListenerInterface::DestroyedEventListenerInterface for UnitLayer {
     fn onDestroyed(&mut self, p1: Option<Rc<RefCell<crate::org::allbinary::game::combat::destroy::event::DestroyedEvent::DestroyedEvent>>>) { crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayer::onDestroyed(crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn::as_AdvancedRTSGameLayer_mut(self), p1) }
 }
@@ -329,20 +331,20 @@ impl UnitLayer {
         this.layerDistanceUtil = LayerDistanceUtil::getInstance();
         this.angleFactory = AngleFactory::getInstance();
         this.cellPositionFactory = CellPositionFactory::getInstance();
-        this.accelerationBasicDecimal = BasicDecimal::new(1600);
-        this.decelerationBasicDecimal = BasicDecimal::new(-1000);
-        this.resourceAnimation = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>> { panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation") })();
+        this.accelerationBasicDecimal = BasicDecimal::new(1600_i64.clone());
+        this.decelerationBasicDecimal = BasicDecimal::new(((-1000) as i64));
+        this.resourceAnimation = panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation");
         this.pathAnimation = jcall!(NullAnimationFactory::getFactoryInstance()).getInstance(0);
-        this.captionAnimationHelper = CaptionAnimationHelper::new(jcall!(jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).get({ let java_field = jcall!(CaptionResources::getInstance()).RESOURCE.clone(); java_field }.clone())).getInstance(0), -23, -25, 6, 0).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::caption::CaptionAnimationHelperBase::CaptionAnimationHelperBaseDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::caption::CaptionAnimationHelperBase::CaptionAnimationHelperBaseDyn>>);
+        this.captionAnimationHelper = CaptionAnimationHelper::new(jcall!(jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).get(({ let java_field = jcall!(LayerCaptionResources::getInstance()).RESOURCE.clone(); java_field }).clone())).getInstance(0), -23, -25, 6, 0).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::caption::CaptionAnimationHelperBase::CaptionAnimationHelperBaseDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::caption::CaptionAnimationHelperBase::CaptionAnimationHelperBaseDyn>>);
         this.resourceLoad = 0;
         this.rtsLogHelper = RTSLayerLogHelper::getInstance();
-        this.movementAngle = { let java_field = jcall!(this.angleFactory).NOT_ANGLE.clone(); java_field }.clone();
+        this.movementAngle = ({ let java_field = jcall!(this.angleFactory).NOT_ANGLE.clone(); java_field }).clone();
         this.steeringInsideGeographicMapCellPosition = crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
         this.sensorGeographicMapCellPositionList = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         // super(...) is in the struct literal above
         this.setCollidableInferface(CollidableUnitBehavior::new(true).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn>>));
         this.waypointLayerInterfaceFactoryInterface = waypointLayerInterfaceFactoryInterface.clone();
-        this.maxResourceLoad = { let java_value = (jcall!(maxResourceLoad).shortValue()).clone(); java_value };
+        this.maxResourceLoad = { let java_value = (((maxResourceLoad).unwrap() as i16)).clone(); java_value };
         this.moveSoundInterface = moveSoundInterface.clone();
         this
     }
@@ -350,23 +352,23 @@ impl UnitLayer {
     pub fn new(mut remoteInfo: Option<Rc<RefCell<RemoteInfo>>>, mut parentLayer: Option<Rc<RefCell<dyn PathFindingLayerInterface>>>, mut advancedRTSProperties: Option<Rc<RefCell<AdvancedRTSProperties>>>, mut groupInterface: Vec<Option<Rc<RefCell<Group>>>>, mut rootName: String, mut name: String, mut vehicleProperties: Option<Rc<RefCell<VehicleProperties>>>, mut healthInterface: Option<Rc<RefCell<Health>>>, mut maxResourceLoad: Option<i32>, mut moveSoundInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>>, mut waypointLayerInterfaceFactoryInterface: Option<Rc<RefCell<dyn LayerInterfaceFactoryInterface>>>, mut animationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>, mut emptyAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>, mut baseAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>, mut buildAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>, mut verticleBuildAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>, mut decalAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>, mut resourceAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>, mut proceduralAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn ProceduralAnimationInterfaceFactoryInterface>>>, mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut direction: Option<Rc<RefCell<Direction>>>, mut x: i32, mut y: i32, mut z: i32, mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>>) -> Option<Rc<RefCell<Self>>> {
         let this = Some(Rc::new(RefCell::new(Self::new_struct(remoteInfo.clone(), parentLayer.clone(), advancedRTSProperties.clone(), groupInterface.clone(), rootName.clone(), name.clone(), vehicleProperties.clone(), healthInterface.clone(), maxResourceLoad.clone(), moveSoundInterface.clone(), waypointLayerInterfaceFactoryInterface.clone(), animationInterfaceFactoryInterface.clone(), emptyAnimationInterfaceFactoryInterface.clone(), baseAnimationInterfaceFactoryInterface.clone(), buildAnimationInterfaceFactoryInterface.clone(), verticleBuildAnimationInterfaceFactoryInterface.clone(), decalAnimationInterfaceFactoryInterface.clone(), resourceAnimationInterfaceFactoryInterface.clone(), proceduralAnimationInterfaceFactoryInterface.clone(), rectangle.clone(), direction.clone(), x.clone(), y.clone(), z.clone(), viewPosition.clone()))));
         jcall!(this).CAPITAL_EVENT = CapitalEvent::new((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()));
-            if jcall!(Features::getInstance()).isFeature({ let java_field = jcall!(GameFeatureFactory::getInstance()).DAMAGE_FLOATERS.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+            if jcall!(Features::getInstance()).isFeature(({ let java_field = jcall!(GameFeatureFactory::getInstance()).DAMAGE_FLOATERS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
             jcall!(this).damageFloaters = PtsDamageFloaters::new(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>)).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::combat::damage::DamageFloaters::DamageFloatersDyn>>);
             jcall!(this).damageFloatersPaintableInterface = jcall!(this).damageFloaters.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>);
         } else {
             jcall!(this).damageFloatersPaintableInterface = { let java_value = (NullPaintable::getInstance()).clone(); java_value };
             jcall!(this).damageFloaters = DamageFloaters::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::combat::damage::DamageFloaters::DamageFloatersDyn>>);
         }
-            if jcall!(Features::getInstance()).isFeature({ let java_field = jcall!(GameFeatureFactory::getInstance()).HEALTH_BARS.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
-            jcall!(this).healthBar = { let java_value = (HealthBar::new(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>), jcall!(this).getHealthInterface(), HealthBarTwodAnimation::new(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>), { let java_field = jcall!(BasicHudFactory::getInstance()).BOTTOMLEFT.clone(); java_field }.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::health::HealthBarAnimation::HealthBarAnimationDyn>>), -1).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>)).clone(); java_value };
+            if jcall!(Features::getInstance()).isFeature(({ let java_field = jcall!(GameFeatureFactory::getInstance()).HEALTH_BARS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+            jcall!(this).healthBar = { let java_value = (HealthBar::new(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>), jcall!(this).getHealthInterface(), HealthBarTwodAnimation::new(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>), ({ let java_field = jcall!(BasicHudFactory::getInstance()).BOTTOMLEFT.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::health::HealthBarAnimation::HealthBarAnimationDyn>>), -1).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>)).clone(); java_value };
         } else {
             jcall!(this).healthBar = { let java_value = (NullPaintable::getInstance()).clone(); java_value };
         }
-            jcall!(this).decalAnimation = { let java_value = ((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn>>> { panic!("ClassCastException: a Rust dyn Animation cannot be cast to RotationAnimation") })()).clone(); java_value };
-            jcall!(this).initResourceAnimation = { let java_value = ((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn>>> { panic!("ClassCastException: a Rust dyn Animation cannot be cast to RotationAnimation") })()).clone(); java_value };
+            jcall!(this).decalAnimation = { let java_value = (panic!("ClassCastException: a Rust dyn Animation cannot be cast to RotationAnimation")).clone(); java_value };
+            jcall!(this).initResourceAnimation = { let java_value = (panic!("ClassCastException: a Rust dyn Animation cannot be cast to RotationAnimation")).clone(); java_value };
             jcall!(jcall!(this).initResourceAnimation).setFrameByDirection(direction.clone());
             jcall!(jcall!(this).decalAnimation).setFrameByDirection(direction.clone());
-            jcall!(this).rotationAnimationInterfaceP = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn>>> { panic!("ClassCastException: a Rust dyn IndexedAnimation cannot be cast to RotationAnimation") })();
+            jcall!(this).rotationAnimationInterfaceP = panic!("ClassCastException: a Rust dyn IndexedAnimation cannot be cast to RotationAnimation");
             jcall!(jcall!(this).rotationAnimationInterfaceP).setFrameByDirection(direction.clone());
             jcall!(this).setMaxLevel(12);
             jcall!(this).vehicleProperties = vehicleProperties.clone();
@@ -386,12 +388,12 @@ impl UnitLayer {
     // throws Exception
     pub fn updateWaypointBehavior(&mut self, mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>>) {
         let mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashtable();
-        jcall!(hashtable).put(crate::java_into_object({ let java_field = jcall!(self.groupCommonFactory).ID.clone(); java_field }.clone()), crate::java_into_object(self.getGroupInterface()));
+        jcall!(hashtable).put(crate::java_into_object(({ let java_field = jcall!(self.groupCommonFactory).ID.clone(); java_field }).clone()), crate::java_into_object(self.getGroupInterface()));
         jcall!(hashtable).put(crate::java_into_object(crate::org::allbinary::layer::Layer::Layer_ID.with(Clone::clone).clone()), None /* Java this: a &mut self method has no Rc of itself */);
         jcall!(hashtable).put(crate::java_into_object(crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManager_ID.with(Clone::clone).clone()), crate::java_into_object(self.allBinaryGameLayerManagerP.clone()));
-        { let java_arguments = (UnitWaypointBehavior2::new(None /* Java this: a &mut self method has no Rc of itself */, (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> { panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to AdvancedRTSGameLayer") })()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::WaypointBehaviorBase::WaypointBehaviorBaseDyn>>),); self.setWaypointBehavior(java_arguments.0) };
+        { let java_arguments = (UnitWaypointBehavior2::new(None /* Java this: a &mut self method has no Rc of itself */, (|| -> _ { panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to AdvancedRTSGameLayer") })()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::WaypointBehaviorBase::WaypointBehaviorBaseDyn>>),); self.setWaypointBehavior(java_arguments.0) };
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
-        let mut waypoint: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::waypoint::WaypointBase::WaypointBaseDyn>>> = (if J2MEUtil::isHTML() { MultipassNoCacheWaypoint::new(None /* Java this: a &mut self method has no Rc of itself */, AttackSound::getInstance()) } else { NoCacheWaypoint::new(None /* Java this: a &mut self method has no Rc of itself */, AttackSound::getInstance()) });
+        let mut waypoint: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::waypoint::WaypointBase::WaypointBaseDyn>>> = (if J2MEUtil::isHTML() { MultipassNoCacheWaypoint::new(None /* Java this: a &mut self method has no Rc of itself */, AttackSound::getInstance()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::waypoint::WaypointBase::WaypointBaseDyn>>) } else { (NoCacheWaypoint::new(None /* Java this: a &mut self method has no Rc of itself */, AttackSound::getInstance())).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::waypoint::WaypointBase::WaypointBaseDyn>>) });
         jcall!(self.getWaypointBehavior()).setWaypoint(waypoint.clone());
         { let java_arguments = (geographicMapInterface.clone(),); self.base.updateWaypointBehavior(java_arguments.0) };
         self.initRangeHack();
@@ -417,7 +419,7 @@ impl UnitLayer {
             jcall!(self.sensorGeographicMapCellPositionList).clear();
             jcall!(self.sensorGeographicMapCellPositionList).add(crate::java_into_object(currentGeographicMapCellPosition.clone()));
             let mut sensorRange: i32 = self.weaponRange * UnitLayer_SENSOR_RANGE_MULTIPLIER.with(Clone::clone);
-            let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface") })();
+            let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface");
             let mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>> = jcall!(geographicMapCompositeInterface).getGeographicMapInterface()[(0) as usize].clone();
             let mut tiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = jcall!(geographicMapInterface).getAllBinaryTiledLayer();
             let mut totalCells: i32 = (sensorRange / jcall!(tiledLayer).getCellHeight()) / 2;
@@ -516,7 +518,7 @@ impl UnitLayer {
 
     pub fn onMovement(&mut self, mut trackingEvent: Option<Rc<RefCell<TrackingEvent>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> { panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to AdvancedRTSGameLayer") })();
+            let mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to AdvancedRTSGameLayer");
             if !match (&jcall!(layerInterface).getGroupInterface()[(0) as usize], &self.getGroupInterface()[(0) as usize]) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 jcall!(jcall!(self.getUnitWaypointBehavior()).getPossibleTargetList()).add(crate::java_into_object(layerInterface.clone()));
                 jcall!(layerInterface).onMovementFound(self.getTrackingEvent());
@@ -526,7 +528,7 @@ impl UnitLayer {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onMovement"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onMovement"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -534,7 +536,7 @@ impl UnitLayer {
 
     // throws Exception
     pub fn onMovementFound(&mut self, mut trackingEvent: Option<Rc<RefCell<TrackingEvent>>>) {
-        let mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> { panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to AdvancedRTSGameLayer") })();
+        let mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to AdvancedRTSGameLayer");
         if !match (&jcall!(layerInterface).getGroupInterface()[(0) as usize], &self.getGroupInterface()[(0) as usize]) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             jcall!(jcall!(self.getUnitWaypointBehavior()).getPossibleTargetList()).add(crate::java_into_object(layerInterface.clone()));
         }
@@ -542,12 +544,12 @@ impl UnitLayer {
     
 
     pub fn initRangeHack(&mut self) {
-        let mut basicWeaponPart: Option<Rc<RefCell<dyn crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn>>> { panic!("ClassCastException: a Rust dyn PartInterface cannot be cast to BasicWeaponPart") })();
+        let mut basicWeaponPart: Option<Rc<RefCell<dyn crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn>>> = panic!("ClassCastException: a Rust dyn PartInterface cannot be cast to BasicWeaponPart");
         let mut weaponProperties: Option<Rc<RefCell<WeaponProperties>>> = jcall!(basicWeaponPart).getWeaponProperties();
         self.weaponRange = { let java_value = (jcall!(weaponProperties).getRange()).clone(); java_value };
-        self.initRangeAnimation = { let java_value = (AdjustedCircleAnimation::createW(self.weaponRange.clone(), self.weaponRange.clone(), self.getWidth(), { let java_field = jcall!(self.basicColorFactory).GREEN.clone(); java_field }.clone())).clone(); java_value }.map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
+        self.initRangeAnimation = { let java_value = (AdjustedCircleAnimation::createW(self.weaponRange.clone(), self.weaponRange.clone(), self.getWidth(), ({ let java_field = jcall!(self.basicColorFactory).GREEN.clone(); java_field }).clone())).clone(); java_value }.map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
         let mut sensorRange: i32 = self.weaponRange * UnitLayer_SENSOR_RANGE_MULTIPLIER.with(Clone::clone);
-        self.initSensorRangeAnimation = { let java_value = (AdjustedCircleAnimation::createW(sensorRange.clone(), sensorRange.clone(), self.getWidth(), { let java_field = jcall!(self.basicColorFactory).RED.clone(); java_field }.clone())).clone(); java_value }.map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
+        self.initSensorRangeAnimation = { let java_value = (AdjustedCircleAnimation::createW(sensorRange.clone(), sensorRange.clone(), self.getWidth(), ({ let java_field = jcall!(self.basicColorFactory).RED.clone(); java_field }).clone())).clone(); java_value }.map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
         jcall!(self.getUnitWaypointBehavior()).initRange(self.weaponRange.clone());
         jcall!(self.fireTimeHelper).as_TimeDelayHelper_mut().delay = (((jcall!(weaponProperties).getReloadTime()) as i32));
     }
@@ -583,18 +585,18 @@ impl UnitLayer {
 
     pub fn teleportTo(&mut self, mut geographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>) {
         let mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = jcall!(geographicMapCellPosition).getMidPoint();
-        { let java_arguments = ({ let java_value = jcall!(point).getX(); java_value } - self.getHalfWidth(), { let java_value = jcall!(point).getY(); java_value } - self.getHalfHeight(), self.z.clone(),); self.setPosition(java_arguments.0, java_arguments.1, java_arguments.2) };
+        { let java_arguments = (({ let java_value = jcall!(point).getX(); java_value }) - self.getHalfWidth(), ({ let java_value = jcall!(point).getY(); java_value }) - self.getHalfHeight(), self.z.clone(),); self.setPosition(java_arguments.0, java_arguments.1, java_arguments.2) };
     }
     
 
     // throws Exception
     pub fn getCurrentGeographicMapCellPosition(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> {
-        let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface") })();
+        let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface");
         let mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>> = jcall!(geographicMapCompositeInterface).getGeographicMapInterface()[(0) as usize].clone();
         let mut geographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = jcall!(geographicMapInterface).getCellPositionAtXY(self.x + self.getHalfWidth(), self.y + self.getHalfHeight());
         let mut raceTrackGeographicMap: Option<Rc<RefCell<RaceTrackGeographicMap>>> = (geographicMapInterface).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<RaceTrackGeographicMap>() }, "ClassCastException: not a RaceTrackGeographicMap"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<RaceTrackGeographicMap>) } });
         if !jcall!(raceTrackGeographicMap).isValid(geographicMapCellPosition.clone()) {
-            panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", String::from("Position is not really on the map: "), geographicMapCellPosition))));
+            panic!("{:?}", format!("{}: {:?}", "Exception", (format!("{}{}", String::from("Position is not really on the map: "), { match (geographicMapCellPosition).clone() { Some(java_reference) => format!("{:p}", Rc::as_ptr(&java_reference)), None => String::from("null") } }))));
         }
         return geographicMapCellPosition.clone();
     }
@@ -678,7 +680,7 @@ impl UnitLayer {
         let mut angleInfo: Option<Rc<RefCell<AngleInfo>>> = jcall!(self.rotationAnimationInterfaceP).getAngleInfoP();
         let mut angle: i32 = (((jcall!(angleInfo).getAngle()) as i32) + self.slightAngle);
         { let java_receiver = self.hashtable.clone(); let java_arguments = (crate::java_into_object(jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(1)), crate::java_into_object(jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(((jcall!(jcall!(AngleFactory::getInstance()).getAt(angle.clone())).getValue()) as i32))),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
-        let mut salvoInterface: Option<Rc<RefCell<dyn SalvoInterface>>> = (|| -> Option<Rc<RefCell<dyn SalvoInterface>>> { panic!("ClassCastException: a Rust dyn PartInterface cannot be cast to SalvoInterface") })();
+        let mut salvoInterface: Option<Rc<RefCell<dyn SalvoInterface>>> = panic!("ClassCastException: a Rust dyn PartInterface cannot be cast to SalvoInterface");
         jcall!(salvoInterface).process(layerManager.clone(), ((angle) as i16), ((90) as i16));
     }
     
@@ -704,11 +706,11 @@ impl UnitLayer {
 
     // throws Exception
     pub fn trackTo(&mut self, mut reason: String) {
-        let mut waypointBehaviorBase: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::WaypointBehaviorBase::WaypointBehaviorBaseDyn>>> = (self.waypointBehaviorBase).clone();
+        let mut waypointBehaviorBase: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::WaypointBehaviorBase::WaypointBehaviorBaseDyn>>> = panic!("ClassCastException: a Rust dyn TickableInterface cannot be cast to WaypointBehaviorBase");
         let mut nextUnvisitedPathGeographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = jcall!(waypointBehaviorBase).getNextUnvisitedPathGeographicMapCellPosition();
         let mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = jcall!(nextUnvisitedPathGeographicMapCellPosition).getMidPoint();
-        let mut dx: i32 = (self.getXP() + self.getHalfWidth()) - { let java_value = jcall!(point).getX(); java_value };
-        let mut dy: i32 = (self.getYP() + self.getHalfHeight()) - { let java_value = jcall!(point).getY(); java_value };
+        let mut dx: i32 = (self.getXP() + self.getHalfWidth()) - ({ let java_value = jcall!(point).getX(); java_value });
+        let mut dy: i32 = (self.getYP() + self.getHalfHeight()) - ({ let java_value = jcall!(point).getY(); java_value });
         jcall!(self.rtsLogHelper).trackTo(None /* Java this: a &mut self method has no Rc of itself */, nextUnvisitedPathGeographicMapCellPosition.clone(), dx.clone(), dy.clone(), reason.clone());
         self.trackToDXY(dx.clone(), dy.clone());
     }
@@ -723,10 +725,10 @@ impl UnitLayer {
 
     // throws Exception
     pub fn turnTo(&mut self, mut dx: i32, mut dy: i32, mut targetAngle: i32) -> bool {
-        let mut waypointBehaviorBase: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::WaypointBehaviorBase::WaypointBehaviorBaseDyn>>> = (self.waypointBehaviorBase).clone();
+        let mut waypointBehaviorBase: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::WaypointBehaviorBase::WaypointBehaviorBaseDyn>>> = panic!("ClassCastException: a Rust dyn TickableInterface cannot be cast to WaypointBehaviorBase");
         let mut nextUnvisitedPathGeographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = jcall!(waypointBehaviorBase).getNextUnvisitedPathGeographicMapCellPosition();
         let mut evading: bool = false;
-        if match (&{ let java_value = jcall!(self.getUnitWaypointBehavior()).getSensorAction(); java_value }, &{ let java_field = jcall!(SensorActionFactory::getInstance()).EVADE.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if match (&({ let java_value = jcall!(self.getUnitWaypointBehavior()).getSensorAction(); java_value }), &({ let java_field = jcall!(SensorActionFactory::getInstance()).EVADE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             jcall!(self.rtsLogHelper).evade(None /* Java this: a &mut self method has no Rc of itself */);
             evading = true;
             targetAngle += 180;
@@ -739,26 +741,26 @@ impl UnitLayer {
             jcall!(self.rtsLogHelper).doneMoving(None /* Java this: a &mut self method has no Rc of itself */);
             return true;
         } else if (((jcall!(self.movementAngle).getValue()) as i32)) == angle {
-            if dx > 0 && match (&self.movementAngle, &{ let java_field = jcall!(self.angleFactory).LEFT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if dx > 0 && match (&self.movementAngle, &({ let java_field = jcall!(self.angleFactory).LEFT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 jcall!(self.rtsLogHelper).movingLeft(None /* Java this: a &mut self method has no Rc of itself */);
                 return false;
             }
-            if dx < 0 && match (&self.movementAngle, &{ let java_field = jcall!(self.angleFactory).RIGHT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if dx < 0 && match (&self.movementAngle, &({ let java_field = jcall!(self.angleFactory).RIGHT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 jcall!(self.rtsLogHelper).movingRight(None /* Java this: a &mut self method has no Rc of itself */);
                 return false;
             }
-            if dy > 0 && match (&self.movementAngle, &{ let java_field = jcall!(self.angleFactory).UP.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if dy > 0 && match (&self.movementAngle, &({ let java_field = jcall!(self.angleFactory).UP.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 jcall!(self.rtsLogHelper).movingUp(None /* Java this: a &mut self method has no Rc of itself */);
                 return false;
             }
-            if dy < 0 && match (&self.movementAngle, &{ let java_field = jcall!(self.angleFactory).DOWN.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if dy < 0 && match (&self.movementAngle, &({ let java_field = jcall!(self.angleFactory).DOWN.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 jcall!(self.rtsLogHelper).movingDown(None /* Java this: a &mut self method has no Rc of itself */);
                 return false;
             }
             jcall!(self.rtsLogHelper).currentMoveEnded(None /* Java this: a &mut self method has no Rc of itself */);
-            if match (&self.movementAngle, &{ let java_field = jcall!(self.angleFactory).LEFT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || match (&self.movementAngle, &{ let java_field = jcall!(self.angleFactory).RIGHT.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if match (&self.movementAngle, &({ let java_field = jcall!(self.angleFactory).LEFT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || match (&self.movementAngle, &({ let java_field = jcall!(self.angleFactory).RIGHT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 self.handleDeltalY(dx.clone(), dy.clone());
-            } else if match (&self.movementAngle, &{ let java_field = jcall!(self.angleFactory).UP.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || match (&self.movementAngle, &{ let java_field = jcall!(self.angleFactory).DOWN.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            } else if match (&self.movementAngle, &({ let java_field = jcall!(self.angleFactory).UP.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || match (&self.movementAngle, &({ let java_field = jcall!(self.angleFactory).DOWN.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 self.handleDeltalX(dx.clone(), dy.clone());
             }
             return true;
@@ -791,13 +793,13 @@ impl UnitLayer {
     
 
     pub fn handleDeltalX(&mut self, mut dx: i32, mut dy: i32) {
-        let mut waypointBehaviorBase: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::WaypointBehaviorBase::WaypointBehaviorBaseDyn>>> = (self.waypointBehaviorBase).clone();
+        let mut waypointBehaviorBase: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::WaypointBehaviorBase::WaypointBehaviorBaseDyn>>> = panic!("ClassCastException: a Rust dyn TickableInterface cannot be cast to WaypointBehaviorBase");
         let mut nextUnvisitedPathGeographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = jcall!(waypointBehaviorBase).getNextUnvisitedPathGeographicMapCellPosition();
         if dx > 0 {
-            self.movementAngle = { let java_value = ({ let java_field = jcall!(self.angleFactory).LEFT.clone(); java_field }).clone(); java_value }.clone();
+            self.movementAngle = { let java_value = (({ let java_field = jcall!(self.angleFactory).LEFT.clone(); java_field })).clone(); java_value }.clone();
             self.steeringInsideGeographicMapCellPosition = nextUnvisitedPathGeographicMapCellPosition.clone();
         } else {
-            self.movementAngle = { let java_value = ({ let java_field = jcall!(self.angleFactory).RIGHT.clone(); java_field }).clone(); java_value }.clone();
+            self.movementAngle = { let java_value = (({ let java_field = jcall!(self.angleFactory).RIGHT.clone(); java_field })).clone(); java_value }.clone();
             self.steeringInsideGeographicMapCellPosition = nextUnvisitedPathGeographicMapCellPosition.clone();
         }
         jcall!(self.rtsLogHelper).handle(None /* Java this: a &mut self method has no Rc of itself */, self.movementAngle.clone());
@@ -805,13 +807,13 @@ impl UnitLayer {
     
 
     pub fn handleDeltalY(&mut self, mut dx: i32, mut dy: i32) {
-        let mut waypointBehaviorBase: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::WaypointBehaviorBase::WaypointBehaviorBaseDyn>>> = (self.waypointBehaviorBase).clone();
+        let mut waypointBehaviorBase: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::WaypointBehaviorBase::WaypointBehaviorBaseDyn>>> = panic!("ClassCastException: a Rust dyn TickableInterface cannot be cast to WaypointBehaviorBase");
         let mut nextUnvisitedPathGeographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = jcall!(waypointBehaviorBase).getNextUnvisitedPathGeographicMapCellPosition();
         if dy > 0 {
-            self.movementAngle = { let java_value = ({ let java_field = jcall!(self.angleFactory).UP.clone(); java_field }).clone(); java_value }.clone();
+            self.movementAngle = { let java_value = (({ let java_field = jcall!(self.angleFactory).UP.clone(); java_field })).clone(); java_value }.clone();
             self.steeringInsideGeographicMapCellPosition = nextUnvisitedPathGeographicMapCellPosition.clone();
         } else {
-            self.movementAngle = { let java_value = ({ let java_field = jcall!(self.angleFactory).DOWN.clone(); java_field }).clone(); java_value }.clone();
+            self.movementAngle = { let java_value = (({ let java_field = jcall!(self.angleFactory).DOWN.clone(); java_field })).clone(); java_value }.clone();
             self.steeringInsideGeographicMapCellPosition = nextUnvisitedPathGeographicMapCellPosition.clone();
         }
         jcall!(self.rtsLogHelper).handle(None /* Java this: a &mut self method has no Rc of itself */, self.movementAngle.clone());
@@ -842,11 +844,11 @@ impl UnitLayer {
         if jcall!(self.getUnitWaypointBehavior()).needToMove() {
             jcall!(self.rtsLayer2LogHelper).steeringUp(None /* Java this: a &mut self method has no Rc of itself */);
             if self.showMoreCaptionStates && !jcall!(self.captionAnimationHelper).isShowing() {
-                jcall!(self.captionAnimationHelper).update(UnitLayer_MOVE.with(Clone::clone).clone(), { let java_field = jcall!(self.basicColorFactory).GREEN.clone(); java_field }.clone());
+                jcall!(self.captionAnimationHelper).update(UnitLayer_MOVE.with(Clone::clone).clone(), ({ let java_field = jcall!(self.basicColorFactory).GREEN.clone(); java_field }).clone());
             }
             jcall!(self.getGameKeyEventList()).add(crate::java_into_object(jcall!(gameKeyEventFactory).getInstanceForKey(None /* Java this: a &mut self method has no Rc of itself */, crate::javax::microedition::lcdui::Canvas::Canvas_UP.with(Clone::clone).clone())));
         } else {
-            { let java_receiver = self.captionAnimationHelper.clone(); let java_arguments = ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).FIRE.clone(); java_field }.clone(), { let java_field = jcall!(self.basicColorFactory).RED.clone(); java_field }.clone(),); jcall!(java_receiver).update(java_arguments.0, java_arguments.1); };
+            { let java_receiver = self.captionAnimationHelper.clone(); let java_arguments = (({ let java_field = jcall!(CommonPhoneStrings::getInstance()).FIRE.clone(); java_field }).clone(), ({ let java_field = jcall!(self.basicColorFactory).RED.clone(); java_field }).clone(),); jcall!(java_receiver).update(java_arguments.0, java_arguments.1); };
             jcall!(self.rtsLayer2LogHelper).steeringFireOrStop(None /* Java this: a &mut self method has no Rc of itself */);
             self.allStop();
             jcall!(self.getGameKeyEventList()).add(crate::java_into_object(jcall!(gameKeyEventFactory).getInstanceForKey(None /* Java this: a &mut self method has no Rc of itself */, crate::javax::microedition::lcdui::Canvas::Canvas_KEY_NUM0.with(Clone::clone).clone())));
@@ -863,11 +865,11 @@ impl UnitLayer {
             jcall!(self.getUnitWaypointBehavior()).r#move();
             if velocityXScaled != 0_i64 || velocityYScaled != 0_i64 {
                 jcall!(self.getUnitWaypointBehavior()).setMoving(true);
-                let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface") })();
+                let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface");
                 let mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>> = jcall!(geographicMapCompositeInterface).getGeographicMapInterface()[(0) as usize].clone();
                 { let java_receiver = self.layerPartialCellPositionsUtil.clone(); let java_arguments = (geographicMapInterface.clone(), None /* Java this: a &mut self method has no Rc of itself */, ((velocityXScaled) as i32), ((velocityYScaled) as i32), UnitLayer::getPartialpositionlist(),); jcall!(java_receiver).getAllDXY(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4); };
-                let mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> { panic!("ClassCastException: a Rust dyn CellPosition cannot be cast to GeographicMapCellPosition") })();
-                if match (&cellPosition, &{ let java_field = jcall!(self.cellPositionFactory).NONE.clone(); java_field }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+                let mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = panic!("ClassCastException: a Rust dyn CellPosition cannot be cast to GeographicMapCellPosition");
+                if match (&cellPosition, &({ let java_field = jcall!(self.cellPositionFactory).NONE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                     let mut tiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = jcall!(geographicMapInterface).getAllBinaryTiledLayer();
                     let mut tiledLayerUtil: Option<Rc<RefCell<TiledLayerUtil>>> = TiledLayerUtil::getInstance();
                     let mut x: i32 = self.x + ((velocityXScaled) as i32);
@@ -886,7 +888,7 @@ impl UnitLayer {
             } else {
                 jcall!(self.getUnitWaypointBehavior()).setMovingFromStopped(false);
             }
-            if { let java_value = jcall!(self.getUnitWaypointBehavior()).isMovingFromStopped(); java_value } && self.isVisible() {
+            if ({ let java_value = jcall!(self.getUnitWaypointBehavior()).isMovingFromStopped(); java_value }) && self.isVisible() {
                 jcall!(SecondaryPlayerQueueFactory::getInstance()).add(self.moveSoundInterface.clone());
             }
         })) {
@@ -894,7 +896,7 @@ impl UnitLayer {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("move"), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("move"), crate::java_into_object(e.clone()));
             }
         }
     }
@@ -955,7 +957,7 @@ impl UnitLayer {
 
     // throws Exception
     pub fn setDestroyed(&mut self, mut destroyed: bool) {
-        jcall!(self.logUtil).putF({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setDestroyed"));
+        jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setDestroyed"));
         { let java_arguments = (destroyed.clone(),); self.base.setDestroyed(java_arguments.0) };
         if self.isDestroyed() {
             jcall!(WaypointEventHandlerFactory::getInstance(self.getGroupInterface()[(0) as usize].clone())).removeListener(self.getUnitWaypointBehavior().map(|_java_reference| -> Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>> { panic!("ClassCastException: the Rust trait of UnitWaypointBehavior does not have EventListenerInterface as a base trait") }));
@@ -988,7 +990,7 @@ impl UnitLayer {
 
     // throws Exception
     pub fn clearResourceAnimation(&mut self) {
-        self.resourceAnimation = { let java_value = ((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>> { panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation") })()).clone(); java_value };
+        self.resourceAnimation = { let java_value = (panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation")).clone(); java_value };
     }
     
 
@@ -1033,7 +1035,7 @@ impl UnitLayer {
     
 
     pub fn getType(&mut self) -> i32 {
-        return UnitLayer::getStaticType();
+        return 1;
     }
     
 
@@ -1043,7 +1045,7 @@ impl UnitLayer {
     
 
     pub fn getUnitWaypointBehavior(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::unit::UnitWaypointBehavior::UnitWaypointBehaviorDyn>>> {
-        return (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::unit::UnitWaypointBehavior::UnitWaypointBehaviorDyn>>> { panic!("ClassCastException: a Rust dyn WaypointBehaviorBase cannot be cast to UnitWaypointBehavior") })();
+        return panic!("ClassCastException: a Rust dyn WaypointBehaviorBase cannot be cast to UnitWaypointBehavior");
     }
     
 

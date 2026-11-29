@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.displayable.canvas
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -78,7 +78,7 @@ impl BufferedGameCanvasPaintHelper {
 
     pub fn process(&mut self) {
         let mut myCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>>> = ((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>>> { panic!("ClassCastException: a Rust dyn Canvas cannot be cast to MyCanvas") })());
-        jcall!(myCanvas).draw(jcall!(self.offScreenImage[(jcall!(self.circularIndexUtil).getIndex()) as usize]).getGraphics());
+        jcall!(myCanvas).as_MyCanvas_mut().draw(jcall!(self.offScreenImage[(jcall!(self.circularIndexUtil).getIndex()) as usize]).getGraphics());
         jcall!(self.circularIndexUtil).next();
         jcall!(self.drawCircularIndexUtil).next();
     }

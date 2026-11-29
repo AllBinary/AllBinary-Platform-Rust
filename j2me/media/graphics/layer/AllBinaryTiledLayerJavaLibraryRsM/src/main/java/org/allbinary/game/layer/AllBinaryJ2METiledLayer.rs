@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -101,7 +101,7 @@ impl AllBinaryJ2METiledLayer {
                 }
                 tile -= 1;
                 jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
-                jcall!(graphics).drawString(jcall!(stringMaker).appendint(columnIndex.clone()).append({ let java_field = jcall!(commonSeps).COMMA.clone(); java_field }.clone()).appendint(rowIndex.clone()).append({ let java_field = jcall!(commonSeps).COLON.clone(); java_field }.clone()).appendint(tile.clone()).toString(), x + 5, y + 10, 0);
+                jcall!(graphics).drawString(jcall!(stringMaker).appendint(columnIndex.clone()).append(({ let java_field = jcall!(commonSeps).COMMA.clone(); java_field }).clone()).appendint(rowIndex.clone()).append(({ let java_field = jcall!(commonSeps).COLON.clone(); java_field }).clone()).appendint(tile.clone()).toString(), x + 5, y + 10, 0);
                 columnIndex += 1;
                 x += tileWidth.clone();
                 }
@@ -184,12 +184,12 @@ impl crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLaye
     fn setCell(&mut self, mut col: i32, mut row: i32, mut index: i32) { Self::setCell(self, col, row, index) }
     fn getAnimatedTile(&mut self, mut animationTileIndex: i32) -> i32 { Self::getAnimatedTile(self, animationTileIndex) }
 }
-impl crate::javax::microedition::lcdui::game::Layer::LayerDyn for AllBinaryJ2METiledLayer {
-    fn as_Layer(&self) -> &crate::javax::microedition::lcdui::game::Layer::Layer { &self.base.base }
-    fn as_Layer_mut(&mut self) -> &mut crate::javax::microedition::lcdui::game::Layer::Layer { &mut self.base.base }
-    fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::paint(self, graphics) }
+impl crate::org::allbinary::layer::Layer::LayerDyn for AllBinaryJ2METiledLayer {
+    fn as_Layer(&self) -> &crate::org::allbinary::layer::Layer::Layer { &self.base.base }
+    fn as_Layer_mut(&mut self) -> &mut crate::org::allbinary::layer::Layer::Layer { &mut self.base.base }
     fn setPosition(&mut self, mut x: i32, mut y: i32, mut z: i32) { Self::setPosition(self, x, y, z) }
     fn moveDXY(&mut self, mut dx: i32, mut dy: i32) { Self::moveDXY(self, dx, dy) }
+    fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::paint(self, graphics) }
 }
 impl crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface for AllBinaryJ2METiledLayer {
     fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::paint(self, graphics) }

@@ -12,14 +12,14 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.logic.java.proxy
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
 // use crate::java::lang::reflect::Method::Method;
 // use crate::java::lang::reflect::Proxy::Proxy;
-use super::InvocationHandler::InvocationHandler;
+// use crate::java::lang::reflect::InvocationHandler::InvocationHandler;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -55,7 +55,7 @@ impl InterfaceCastProxy {
     
 
     pub fn newInstance(mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
-        return crate::java_into_object(Proxy::newProxyInstance(jcall!(std::any::type_name_of_val(&anyType)).getClassLoader(), jcall!(std::any::type_name_of_val(&anyType)).getInterfaces(), InterfaceCastProxy::new(crate::java_into_object(anyType.clone()))));
+        return crate::java_into_object(Proxy::newProxyInstance(crate::java::lang::ClassLoader::ClassLoader::getSystemClassLoader(), jcall!(std::any::type_name_of_val(&anyType)).getInterfaces(), InterfaceCastProxy::new(crate::java_into_object(anyType.clone()))));
     }
     
 

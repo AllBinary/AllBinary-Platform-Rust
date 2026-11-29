@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.displayable.canvas
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -65,7 +65,7 @@ impl StartIntermissionProcessor {
     // throws Exception
     pub fn process(&mut self) {
         if jcall!(jcall!(jcall!(self.gameCanvas).as_AllBinaryGameCanvas_mut().getStartIntermissionInterface()).getTimeDelayHelper()).isElapsedTNT(self.WAIT.clone()) {
-            jcall!(self.logUtil).putF(String::from("Intermission End"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }.clone());
+            jcall!(self.logUtil).putF(String::from("Intermission End"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
             jcall!(jcall!(self.gameCanvas).as_AllBinaryGameCanvas_mut().getStartIntermissionInterface()).setEnabled(false);
         }
     }

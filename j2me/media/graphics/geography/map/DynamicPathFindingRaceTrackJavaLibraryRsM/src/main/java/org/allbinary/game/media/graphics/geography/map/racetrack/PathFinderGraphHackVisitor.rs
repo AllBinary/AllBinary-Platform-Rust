@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.media.graphics.geography.map.racetrack
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -78,7 +78,7 @@ impl<V, E> PathFinderGraphHackVisitor<V, E> {
         let mut tiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = jcall!(self.geographicMapInterface).getAllBinaryTiledLayer();
         for index in (0..={ let java_bound = jcall!(startPathFindingNodeList).size() - 1; java_bound }).rev() {
             let mut startPathFindingNode: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::pathfinding::PathFindingNode::PathFindingNodeDyn>>> = { let java_object = (jcall!(startPathFindingNodeList).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::pathfinding::PathFindingNode::PathFindingNodeDyn>>>>().expect("ClassCastException").clone()) };
-            let mut geographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = { let java_field = jcall!(startPathFindingNode).as_PathFindingNode_mut().geographicMapCellPosition.clone(); java_field }.clone();
+            let mut geographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = ({ let java_field = jcall!(startPathFindingNode).as_PathFindingNode_mut().geographicMapCellPosition.clone(); java_field }).clone();
             let mut column: i32 = jcall!(geographicMapCellPosition).getColumn();
             let mut row: i32 = jcall!(geographicMapCellPosition).getRow();
             let mut nextRow: i32 = row + 1;
@@ -96,7 +96,7 @@ impl<V, E> PathFinderGraphHackVisitor<V, E> {
         let mut tiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = jcall!(self.geographicMapInterface).getAllBinaryTiledLayer();
         for index in (0..={ let java_bound = jcall!(endPathFindingNodeList).size() - 1; java_bound }).rev() {
             let mut endPathFindingNode: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::pathfinding::PathFindingNode::PathFindingNodeDyn>>> = { let java_object = (jcall!(endPathFindingNodeList).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::pathfinding::PathFindingNode::PathFindingNodeDyn>>>>().expect("ClassCastException").clone()) };
-            let mut geographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = { let java_field = jcall!(endPathFindingNode).as_PathFindingNode_mut().geographicMapCellPosition.clone(); java_field }.clone();
+            let mut geographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = ({ let java_field = jcall!(endPathFindingNode).as_PathFindingNode_mut().geographicMapCellPosition.clone(); java_field }).clone();
             jcall!(graph).addVertex(geographicMapCellPosition.clone());
             let mut column: i32 = jcall!(geographicMapCellPosition).getColumn();
             let mut row: i32 = jcall!(geographicMapCellPosition).getRow();
@@ -134,10 +134,10 @@ impl<V, E> PathFinderGraphHackVisitor<V, E> {
         for index in (0..={ let java_bound = jcall!(startPathFindingNodeList).size() - 1; java_bound }).rev() {
             let mut endPathFindingNode: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::pathfinding::PathFindingNode::PathFindingNodeDyn>>> = { let java_object = (jcall!(endPathFindingNodeList).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::pathfinding::PathFindingNode::PathFindingNodeDyn>>>>().expect("ClassCastException").clone()) };
             let mut startPathFindingNode: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::pathfinding::PathFindingNode::PathFindingNodeDyn>>> = { let java_object = (jcall!(startPathFindingNodeList).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::pathfinding::PathFindingNode::PathFindingNodeDyn>>>>().expect("ClassCastException").clone()) };
-            if jcall!(BasicGeographicMapUtil::getInstance()).isSameCellPosition({ let java_field = jcall!(startPathFindingNode).as_PathFindingNode_mut().geographicMapCellPosition.clone(); java_field }.clone(), { let java_field = jcall!(endPathFindingNode).as_PathFindingNode_mut().geographicMapCellPosition.clone(); java_field }.clone()) {
-                if jcall!(pathList).remove(crate::java_into_object({ let java_field = jcall!(endPathFindingNode).as_PathFindingNode_mut().geographicMapCellPosition.clone(); java_field }.clone())) {
-                    jcall!(pathList).remove(crate::java_into_object({ let java_field = jcall!(startPathFindingNode).as_PathFindingNode_mut().geographicMapCellPosition.clone(); java_field }.clone()));
-                    jcall!(pathList).addAt(0, crate::java_into_object({ let java_field = jcall!(startPathFindingNode).as_PathFindingNode_mut().geographicMapCellPosition.clone(); java_field }.clone()));
+            if jcall!(BasicGeographicMapUtil::getInstance()).isSameCellPosition(({ let java_field = jcall!(startPathFindingNode).as_PathFindingNode_mut().geographicMapCellPosition.clone(); java_field }).clone(), ({ let java_field = jcall!(endPathFindingNode).as_PathFindingNode_mut().geographicMapCellPosition.clone(); java_field }).clone()) {
+                if jcall!(pathList).remove(crate::java_into_object(({ let java_field = jcall!(endPathFindingNode).as_PathFindingNode_mut().geographicMapCellPosition.clone(); java_field }).clone())) {
+                    jcall!(pathList).remove(crate::java_into_object(({ let java_field = jcall!(startPathFindingNode).as_PathFindingNode_mut().geographicMapCellPosition.clone(); java_field }).clone()));
+                    jcall!(pathList).addAt(0, crate::java_into_object(({ let java_field = jcall!(startPathFindingNode).as_PathFindingNode_mut().geographicMapCellPosition.clone(); java_field }).clone()));
                 }
             }
         }

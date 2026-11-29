@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.form.item
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -72,7 +72,7 @@ impl CommandTextItemArrayFactory {
         let mut textItem: Option<Rc<RefCell<CommandTextItem>>> = None;
         let mut priorityLimit: i32 = 7;
         let mut displayInfo: Option<Rc<RefCell<DisplayInfoSingleton>>> = DisplayInfoSingleton::getInstance();
-        let mut isLargeEnoughDisplayForBigMenu: bool = (jcall!(displayInfo).isPortrait() && jcall!(displayInfo).getLastHeight() >= { let java_field = jcall!(ScreenInfo::getInstance()).MEDIUM_WIDTH.clone(); java_field }) || (!jcall!(displayInfo).isPortrait() && jcall!(displayInfo).getLastWidth() >= { let java_field = jcall!(ScreenInfo::getInstance()).MEDIUM_WIDTH.clone(); java_field });
+        let mut isLargeEnoughDisplayForBigMenu: bool = (jcall!(displayInfo).isPortrait() && jcall!(displayInfo).getLastHeight() >= ({ let java_field = jcall!(ScreenInfo::getInstance()).MEDIUM_WIDTH.clone(); java_field })) || (!jcall!(displayInfo).isPortrait() && jcall!(displayInfo).getLastWidth() >= ({ let java_field = jcall!(ScreenInfo::getInstance()).MEDIUM_WIDTH.clone(); java_field }));
         if !isLargeEnoughDisplayForBigMenu && size > 3 {
             priorityLimit = 3;
         }
@@ -82,7 +82,7 @@ impl CommandTextItemArrayFactory {
             if jcall!(command).getPriority() < priorityLimit {
                 let mut aBoolean: Option<bool> = { let java_object = (jcall!(self.visitorInterface).as_Visitor_mut().visit(crate::java_into_object(command.clone()))).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<bool>().copied().or_else(|| object.downcast_ref::<Option<bool>>().copied().flatten()).expect("ClassCastException") }) };
                 if aBoolean.unwrap() {
-                    textItem = { let java_value = (CommandTextItem::new(command.clone(), crate::javax::microedition::lcdui::ImageItem::ImageItem_LAYOUT_DEFAULT.with(Clone::clone).clone(), { let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }.clone(), backgroundBasicColor.clone(), foregroundBasicColor.clone())).clone(); java_value };
+                    textItem = { let java_value = (CommandTextItem::new(command.clone(), crate::javax::microedition::lcdui::ImageItem::ImageItem_LAYOUT_DEFAULT.with(Clone::clone).clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), backgroundBasicColor.clone(), foregroundBasicColor.clone())).clone(); java_value };
                     jcall!(self.list).add(crate::java_into_object(textItem.clone()));
                 }
             }

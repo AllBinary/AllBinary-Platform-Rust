@@ -12,12 +12,12 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.media.audio
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
-// use crate::javax::sound::sampled::AudioFormat::AudioFormat;
+use crate::javax::sound::sampled::AudioFormat::AudioFormat;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -29,7 +29,7 @@ macro_rules! jcall {
 pub struct NullAudioFormat {
 }
 
-pub static NullAudioFormat_NULL_AUDIO_FORMAT: crate::JavaStatic<Option<Rc<RefCell<AudioFormat>>>> = crate::JavaStatic::new(|| AudioFormat::new({ let java_field = jcall!(unsafe { crate::javax::sound::sampled::AudioFormat::AudioFormat_Encoding.clone() }).PCM_UNSIGNED.clone(); java_field }.clone(), 0.0_f32, 0, 0, 0, 0.0_f32, false));
+pub static NullAudioFormat_NULL_AUDIO_FORMAT: crate::JavaStatic<Option<Rc<RefCell<AudioFormat>>>> = crate::JavaStatic::new(|| AudioFormat::new(({ let java_field = jcall!(unsafe { crate::javax::sound::sampled::AudioFormat::AudioFormat_Encoding.clone() }).PCM_UNSIGNED.clone(); java_field }).clone(), 0.0_f32, 0, 0, 0, 0.0_f32, false));
 
 impl NullAudioFormat {
 

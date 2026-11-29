@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.android.input.api3
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -77,7 +77,7 @@ impl HideVirtualKeyboardRunnable {
             }
             let mut view: Option<Rc<RefCell<View>>> = jcall!(viewCompositeInterface).getView();
             if jcall!(view).getWindowToken().is_none() {
-                jcall!(self.logUtil).putF(String::from("Unable to hide virtual keyboard as window token is null - This usually happens during loading when the view is not attached to a window"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).RUN.clone(); java_field }.clone());
+                jcall!(self.logUtil).putF(String::from("Unable to hide virtual keyboard as window token is null - This usually happens during loading when the view is not attached to a window"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).RUN.clone(); java_field }).clone());
                 return;
             }
             let mut token: Option<Rc<RefCell<IBinder>>> = jcall!(view).getWindowToken();
@@ -87,7 +87,7 @@ impl HideVirtualKeyboardRunnable {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            jcall!(self.logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(commonStrings).RUN.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            jcall!(self.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
     }

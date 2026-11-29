@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.media.image.comparison.pixel
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -72,7 +72,7 @@ impl PixelDelta {
 
     // Java overloaded method: Rust needs a different name
     pub fn getKey2(mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>, mut colorDelta: Option<Rc<RefCell<ColorDelta>>>) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
-        return crate::java_into_object(jcall!(StringMaker::new()).appendint(jcall!(TsUtil::getInstance()).hashCode(crate::java_into_object(point.clone()))).append({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }.clone()).append({ let java_object = (jcall!(colorDelta).getKey()).clone(); let value = jcall!(java_object); value.as_ref().downcast_ref::<String>().cloned().unwrap_or_else(|| format!("{:?}", value.as_ref().type_id())) }).toString());
+        return crate::java_into_object(jcall!(StringMaker::new()).appendint(jcall!(TsUtil::getInstance()).hashCode(crate::java_into_object(point.clone()))).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).append({ let java_object = (jcall!(colorDelta).getKey()).clone(); let value = jcall!(java_object); let value = value.as_ref(); if let Some(text) = value.downcast_ref::<String>() { text.clone() } else if let Some(number) = value.downcast_ref::<i32>() { number.to_string() } else if let Some(number) = value.downcast_ref::<i64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f32>() { number.to_string() } else { format!("{:?}", value.type_id()) } }).toString());
     }
     
 
@@ -97,7 +97,7 @@ impl PixelDelta {
     
 
     pub fn toString(&mut self) -> String {
-        return jcall!(StringMaker::new()).append(String::from("PixelDelta: Point: ")).append(jcall!(self.point).toString()).append({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone()).append(jcall!(self.colorDelta).toString()).toString();
+        return jcall!(StringMaker::new()).append(String::from("PixelDelta: Point: ")).append(jcall!(self.point).toString()).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone()).append(jcall!(self.colorDelta).toString()).toString();
     }
 }
 

@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -120,7 +120,7 @@ impl AllBinaryTiledLayer {
     
 
     pub fn getName(&mut self) -> String {
-        return std::any::type_name_of_val(&self).to_string();
+        return { let java_type: &str = &std::any::type_name::<Self>(); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } };
     }
     
 
@@ -222,7 +222,7 @@ impl std::ops::DerefMut for AllBinaryTiledLayer {
     fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
 }
 
-pub trait AllBinaryTiledLayerDyn: crate::javax::microedition::lcdui::game::Layer::LayerDyn + crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface + crate::org::allbinary::layer::NamedInterface::NamedInterface {
+pub trait AllBinaryTiledLayerDyn: crate::org::allbinary::layer::Layer::LayerDyn + crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface + crate::org::allbinary::layer::NamedInterface::NamedInterface {
     fn as_AllBinaryTiledLayer(&self) -> &AllBinaryTiledLayer;
     fn as_AllBinaryTiledLayer_mut(&mut self) -> &mut AllBinaryTiledLayer;
     fn setCells(&mut self, mut mapTwoDArray: Vec<Vec<i32>>) { AllBinaryTiledLayer::setCells(self.as_AllBinaryTiledLayer_mut(), mapTwoDArray) }
@@ -249,9 +249,9 @@ impl AllBinaryTiledLayerDyn for AllBinaryTiledLayer {
     fn as_AllBinaryTiledLayer_mut(&mut self) -> &mut AllBinaryTiledLayer { self }
 }
 
-impl crate::javax::microedition::lcdui::game::Layer::LayerDyn for AllBinaryTiledLayer {
-    fn as_Layer(&self) -> &crate::javax::microedition::lcdui::game::Layer::Layer { &self.base }
-    fn as_Layer_mut(&mut self) -> &mut crate::javax::microedition::lcdui::game::Layer::Layer { &mut self.base }
+impl crate::org::allbinary::layer::Layer::LayerDyn for AllBinaryTiledLayer {
+    fn as_Layer(&self) -> &crate::org::allbinary::layer::Layer::Layer { &self.base }
+    fn as_Layer_mut(&mut self) -> &mut crate::org::allbinary::layer::Layer::Layer { &mut self.base }
     fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::paint(self, graphics) }
 }
 

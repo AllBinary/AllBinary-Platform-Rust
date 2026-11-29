@@ -12,7 +12,7 @@
 //   
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer.unit
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -71,20 +71,21 @@ impl CollidableUnitBehavior {
             simpleSteeringVisitor: None,
         };
         this.layerPartialCellPositionsUtil = LayerPartialCellPositionsUtil::getInstance();
-        this.simpleSteeringVisitor = SimpleSteeringVisitor::new();
         // super(...) is in the struct literal above
         this
     }
 
     pub fn new(mut collidable: bool) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(collidable))))
+        let this = Some(Rc::new(RefCell::new(Self::new_struct(collidable.clone()))));
+        jcall!(this).simpleSteeringVisitor = SimpleSteeringVisitor::new(Option::as_ref(&this).expect("outer object").as_ptr(), this.clone());
+        this
     }
     
 
     // throws Exception
     pub fn collideNone(&mut self, mut ownerLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>, mut collidableInterfaceCompositeInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>) {
         self.chase(ownerLayer.clone(), collidableInterfaceCompositeInterface.clone());
-        let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> { panic!("ClassCastException: a Rust dyn CollidableCompositeLayer cannot be cast to AdvancedRTSGameLayer") })();
+        let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> = panic!("ClassCastException: a Rust dyn CollidableCompositeLayer cannot be cast to AdvancedRTSGameLayer");
         if jcall!(rtsLayer).getType() == UnitLayer::getStaticType() {
             self.collideUnit(ownerLayer.clone(), (rtsLayer).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<UnitLayer>() }, "ClassCastException: not a UnitLayer"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<UnitLayer>) } }));
         }
@@ -110,7 +111,7 @@ impl CollidableUnitBehavior {
 
     // throws Exception
     pub fn chase(&mut self, mut ownerLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>, mut collidableInterfaceCompositeInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>) {
-        let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> = (|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> { panic!("ClassCastException: a Rust dyn CollidableCompositeLayer cannot be cast to AdvancedRTSGameLayer") })();
+        let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AdvancedRTSGameLayer::AdvancedRTSGameLayerDyn>>> = panic!("ClassCastException: a Rust dyn CollidableCompositeLayer cannot be cast to AdvancedRTSGameLayer");
         if jcall!(rtsLayer).getType() == UnitLayer::getStaticType() {
             if !jcall!(jcall!(self.simpleSteeringVisitor).getList()).contains(crate::java_into_object(collidableInterfaceCompositeInterface.clone())) {
                 jcall!(jcall!(self.simpleSteeringVisitor).getList()).add(crate::java_into_object(collidableInterfaceCompositeInterface.clone()));
@@ -128,7 +129,7 @@ impl CollidableUnitBehavior {
     pub fn collideUnit(&mut self, mut ownerLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>, mut unitLayer: Option<Rc<RefCell<UnitLayer>>>) {
         let mut ownerUnitLayer: Option<Rc<RefCell<UnitLayer>>> = (ownerLayer).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<UnitLayer>() }, "ClassCastException: not a UnitLayer"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<UnitLayer>) } });
         let mut partialPositionList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = UnitLayer::getPartialpositionlist();
-        let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> { panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface") })();
+        let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface");
         let mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>> = jcall!(geographicMapCompositeInterface).getGeographicMapInterface()[(0) as usize].clone();
         let mut basicGeographicMap: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>> = geographicMapInterface.clone();
         let mut dropCellPositionHistory: Option<Rc<RefCell<DropCellPositionHistory>>> = DropCellPositionHistory::getInstance();
@@ -203,20 +204,24 @@ impl crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableB
 
 pub struct SimpleSteeringVisitor {
     pub base: SteeringVisitor,
+    pub jouter: *mut CollidableUnitBehavior,
+    pub jouter_rc: Option<Rc<RefCell<CollidableUnitBehavior>>>,
 }
 
 
 impl SimpleSteeringVisitor {
 
-    pub fn new_struct() -> Self {
+    pub fn new_struct(jouter: *mut CollidableUnitBehavior, jouter_rc: Option<Rc<RefCell<CollidableUnitBehavior>>>) -> Self {
         let mut this = Self {
             base: SteeringVisitor::new_struct(),
+            jouter: jouter,
+            jouter_rc: jouter_rc.clone(),
         };
         this
     }
 
-    pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+    pub fn new(jouter: *mut CollidableUnitBehavior, jouter_rc: Option<Rc<RefCell<CollidableUnitBehavior>>>) -> Option<Rc<RefCell<Self>>> {
+        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
     }
         
 
@@ -224,24 +229,24 @@ impl SimpleSteeringVisitor {
             let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
             let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 let mut ownerLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>> = { let java_object = (anyType).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>>().expect("ClassCastException").clone()) };
-                if { let java_value = jcall!(self.getList()).size(); java_value } > 0 {
-                    let mut allbinaryLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>> = (jcall!(self.getList()).get(0)).clone();
-                    let mut clear: bool = self.steer(ownerLayer.clone(), allbinaryLayer.clone());
+                if ({ let java_value = jcall!(self.getList()).size(); java_value }) > 0 {
+                    let mut allbinaryLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>> = { let java_object = (jcall!(self.getList()).get(0)).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>>().expect("ClassCastException").clone()) };
+                    let mut clear: bool = (unsafe { &mut *self.jouter }).steer(ownerLayer.clone(), allbinaryLayer.clone());
                     if clear {
                         jcall!(self.getList()).clear();
-                        return Some({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone());
+                        return Some(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
                     }
-                    return Some(crate::java_into_object({ let java_field = jcall!(BooleanFactory::getInstance()).TRUE.clone(); java_field }.clone()));
+                    return Some(crate::java_into_object(({ let java_field = jcall!(BooleanFactory::getInstance()).TRUE.clone(); java_field }).clone()));
                 }
-                return Some({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone());
+                return Some(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
             })) {
                 Ok(java_return) => java_return,
                 Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
                 let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-                jcall!(logUtil).put({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("visit"), crate::java_into_object(e.clone()));
-                return { let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }.clone();
+                jcall!(logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("visit"), crate::java_into_object(e.clone()));
+                return ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone();
                 None
                 }
             };if let Some(java_return) = java_try_result { return java_return; }unreachable!("try statement")

@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package tags.generic
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -20,6 +20,8 @@ use super::*;
 use crate::org::allbinary::logic::communication::log::LogUtil::LogUtil;
 use crate::org::allbinary::logic::io::InputOutputTypeData::InputOutputTypeData;
 use crate::tags::TransformTag::TransformTag;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -47,8 +49,8 @@ impl GenericViewTag {
             file: String::new(),
         };
         this.logUtil = LogUtil::getInstance();
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).JSPTAG.clone(); java_field }.clone()) {
-            jcall!(this.logUtil).putF({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }.clone());
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).JSPTAG.clone(); java_field }).clone())) {
+            jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         }
         this
     }
@@ -60,13 +62,13 @@ impl GenericViewTag {
 
     pub fn setOutput(&mut self, mut value: String) {
         self.output = value.clone();
-        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object({ let java_field = jcall!(InputOutputTypeData::getInstance()).NAME.clone(); java_field }.clone()), crate::java_into_object(self.output.clone()));
+        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object(({ let java_field = jcall!(InputOutputTypeData::getInstance()).NAME.clone(); java_field }).clone()), crate::java_into_object(self.output.clone()));
     }
     
 
     pub fn setFile(&mut self, mut value: String) {
         self.file = value.clone();
-        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object({ let java_field = jcall!(InputOutputTypeData::getInstance()).FILE.clone(); java_field }.clone()), crate::java_into_object(self.file.clone()));
+        jcall!(self.getPropertiesHashMap()).put(crate::java_into_object(({ let java_field = jcall!(InputOutputTypeData::getInstance()).FILE.clone(); java_field }).clone()), crate::java_into_object(self.file.clone()));
     }
 }
 impl std::ops::Deref for GenericViewTag {

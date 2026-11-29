@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package views.admin.inventory
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -39,6 +39,8 @@ use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::org::apache::commons::fileupload::FileItem::FileItem;
 use crate::org::w3c::dom::Document::Document;
 use crate::org::w3c::dom::Node::Node;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypeFactory::LogConfigTypeFactory;
+use crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes;
 use crate::java::lang::Exception::*;
 use super::InventoryItemView::InventoryItemView;
 
@@ -54,10 +56,10 @@ pub struct UpdateFileValidationView {
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
 }
 
-pub static UpdateFileValidationView_UPDATEPRODUCT: crate::JavaStatic<String> = crate::JavaStatic::new(|| { let java_field = jcall!(CommonStrings::getInstance()).UPDATE.clone(); java_field }.clone());
+pub static UpdateFileValidationView_UPDATEPRODUCT: crate::JavaStatic<String> = crate::JavaStatic::new(|| ({ let java_field = jcall!(CommonStrings::getInstance()).UPDATE.clone(); java_field }).clone());
 // impl ValidationComponentInterface for UpdateFileValidationView with the methods of the trait
 impl crate::org::allbinary::logic::visual::transform::info::CompositeTransformInfoInterface::CompositeTransformInfoInterface for UpdateFileValidationView {
-    fn getTransformInfoInterface(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::logic::visual::transform::info::TransformInfoInterface::TransformInfoInterface>>> { crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite::TransformInfoHttpComposite::getTransformInfoInterface(crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite::TransformInfoHttpCompositeDyn::as_TransformInfoHttpComposite_mut(self)) }
+    fn getTransformInfoInterface(&mut self) -> Option<Rc<RefCell<dyn TransformInfoInterface>>> { Self::getTransformInfoInterface(self) }
 }
 
 impl UpdateFileValidationView {
@@ -82,14 +84,14 @@ impl UpdateFileValidationView {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut command: String = { let java_object = (jcall!(self.getRequestHashMap()).get(crate::java_into_object(crate::org::allbinary::globals::GLOBALS2::GLOBALS2_ADMINCOMMAND.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
             if false || (command.cmp(&UpdateFileValidationView_UPDATEPRODUCT.with(Clone::clone).clone()) as i32) != 0 {
-                if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
-                    jcall!(self.logUtil).putF(format!("{}{}", String::from("Invalid AdminCommand="), command), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }.clone());
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
+                    jcall!(self.logUtil).putF(format!("{}{}", String::from("Invalid AdminCommand="), command), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }).clone());
                 }
                 return Some(false);
             }
             if jcall!(BasicItemValidation::new(self.itemInterface.clone())).isValid() == false {
-                if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
-                    jcall!(self.logUtil).putF(String::from("BasicItem is not valid"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }.clone());
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
+                    jcall!(self.logUtil).putF(String::from("BasicItem is not valid"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }).clone());
                 }
                 return Some(false);
             }
@@ -101,8 +103,8 @@ impl UpdateFileValidationView {
             let mut fullCategory: String = jcall!(stringBuffer).toString();
             let mut categoryFile: Option<Rc<RefCell<AbFile>>> = AbFile::createAbFile(fullCategory.clone());
             if !jcall!(categoryFile).isDirectory() {
-                if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
-                    jcall!(self.logUtil).putF(format!("{}{}", String::from("Category Does Not Exist: "), fullCategory), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }.clone());
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
+                    jcall!(self.logUtil).putF(format!("{}{}", String::from("Category Does Not Exist: "), fullCategory), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }).clone());
                 }
                 return Some(false);
             }
@@ -110,7 +112,7 @@ impl UpdateFileValidationView {
             if jcall!(inventoryEntity).getItem(jcall!(self.itemInterface).getId()).is_none() {
                 return Some(false);
             }
-            let mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(self.getRequestHashMap()).get(crate::java_into_object({ let java_field = jcall!(self.base.basicItemData).IMAGE.clone(); java_field }.clone()));
+            let mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(self.getRequestHashMap()).get(crate::java_into_object(({ let java_field = jcall!(self.base.basicItemData).IMAGE.clone(); java_field }).clone()));
             if jcall!(HttpFileUploadUtil::getInstance()).isValid(crate::java_into_object(anyType.clone())) {
                 let mut fileItem: Option<Rc<RefCell<FileItem>>> = (anyType).clone() /* as FileItem */;
                 let mut size: i64 = jcall!(fileItem).getSize();
@@ -126,8 +128,8 @@ impl UpdateFileValidationView {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
-                jcall!(self.logUtil).put(String::from("Exception in validation"), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }.clone(), crate::java_into_object(e.clone()));
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
+                jcall!(self.logUtil).put(String::from("Exception in validation"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
             return false;
             None
@@ -151,12 +153,12 @@ impl UpdateFileValidationView {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         let mut command: String = { let java_object = (jcall!(self.getRequestHashMap()).get(crate::java_into_object(crate::org::allbinary::globals::GLOBALS2::GLOBALS2_ADMINCOMMAND.with(Clone::clone).clone()))).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
         if false || (command.cmp(&UpdateFileValidationView_UPDATEPRODUCT.with(Clone::clone).clone()) as i32) != 0 {
-            return { let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }.clone();
+            return ({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone();
         }
         jcall!(stringBuffer).append(jcall!(BasicItemValidation::new(self.itemInterface.clone())).validationInfo());
         let mut storeFrontInterface: Option<Rc<RefCell<dyn StoreFrontInterface>>> = StoreFrontFactory::getInstance({ let java_argument = jcall!(self.getWeblisketSession()).getStoreName(); java_argument }).map(|reference| reference as Rc<RefCell<dyn StoreFrontInterface>>);
         let mut fullCategory: String = format!("{}{}", format!("{}{}", (URLGLOBALS::getWebappPath()).clone() /* as String */, jcall!(storeFrontInterface).getCurrentHostNamePath()), jcall!(self.itemInterface).getCategory());
-        if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
+        if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
             jcall!(self.logUtil).putF(format!("{}{}", String::from("Category: "), fullCategory), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("validationInfo()"));
         }
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
@@ -168,12 +170,12 @@ impl UpdateFileValidationView {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
+            if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
                 jcall!(self.logUtil).putF(String::from("Existing Item With MoneyException"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("validationInfo()"));
             }
             }
         }
-        let mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(self.getRequestHashMap()).get(crate::java_into_object({ let java_field = jcall!(self.base.basicItemData).IMAGE.clone(); java_field }.clone()));
+        let mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(self.getRequestHashMap()).get(crate::java_into_object(({ let java_field = jcall!(self.base.basicItemData).IMAGE.clone(); java_field }).clone()));
         if jcall!(HttpFileUploadUtil::getInstance()).isValid(crate::java_into_object(anyType.clone())) {
             let mut fileItem: Option<Rc<RefCell<FileItem>>> = (anyType).clone() /* as FileItem */;
             let mut size: i64 = jcall!(fileItem).getSize();
@@ -189,19 +191,19 @@ impl UpdateFileValidationView {
     // Java overloaded method: Rust needs a different name
     pub fn isValid2(&mut self, mut fileName: String, mut size: i64) -> Option<bool> {
         let mut fileData: Option<Rc<RefCell<FileData>>> = FileData::getInstance();
-        if size > (({ let java_field = jcall!(fileData).MINIMAGEFILESIZE.clone(); java_field }) as i64) {
-            if size < (({ let java_field = jcall!(fileData).MAXIMAGEFILESIZE.clone(); java_field }) as i64) {
-                if !jcall!(StringValidationUtil::getInstance()).isValidRequired(fileName.clone(), { let java_field = jcall!(fileData).MINLEN.clone(); java_field }.clone(), { let java_field = jcall!(fileData).MAXLEN.clone(); java_field }.clone()) {
+        if size > ((({ let java_field = jcall!(fileData).MINIMAGEFILESIZE.clone(); java_field })) as i64) {
+            if size < ((({ let java_field = jcall!(fileData).MAXIMAGEFILESIZE.clone(); java_field })) as i64) {
+                if !jcall!(StringValidationUtil::getInstance()).isValidRequired(fileName.clone(), ({ let java_field = jcall!(fileData).MINLEN.clone(); java_field }).clone(), ({ let java_field = jcall!(fileData).MAXLEN.clone(); java_field }).clone()) {
                     return false;
                 }
             } else {
-                if jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypes.clone(); java_field }).LOGGING.clone(); java_field }).contains({ let java_field = jcall!(jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!({ let java_field = jcall!(unsafe { org_allbinary.clone() }).logic.clone(); java_field }).communication.clone(); java_field }).log.clone(); java_field }).config.clone(); java_field }).r#type.clone(); java_field }).LogConfigTypeFactory.clone(); java_field }).getInstance()).VIEW.clone(); java_field }.clone()) {
+                if jcall!(unsafe { crate::org::allbinary::logic::communication::log::config::r#type::LogConfigTypes::LogConfigTypes_LOGGING.clone() }).contains(crate::java_into_object(({ let java_field = jcall!(LogConfigTypeFactory::getInstance()).VIEW.clone(); java_field }).clone())) {
                     let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
                     jcall!(stringBuffer).append(String::from("File Size To Large: "));
                     jcall!(stringBuffer).appendlong(size.clone());
                     jcall!(stringBuffer).append(String::from(">"));
-                    jcall!(stringBuffer).appendint({ let java_field = jcall!(fileData).MAXIMAGEFILESIZE.clone(); java_field }.clone());
-                    { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), { let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                    jcall!(stringBuffer).appendint(({ let java_field = jcall!(fileData).MAXIMAGEFILESIZE.clone(); java_field }).clone());
+                    { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).IS_VALID.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 }
                 return false;
             }
@@ -214,25 +216,31 @@ impl UpdateFileValidationView {
     // Java overloaded method: Rust needs a different name
     pub fn validationInfo4(&mut self, mut stringBuffer: Option<Rc<RefCell<StringMaker>>>, mut fileName: String, mut fileItemFieldName: String, mut size: i64) {
         let mut fileData: Option<Rc<RefCell<FileData>>> = FileData::getInstance();
-        if size > (({ let java_field = jcall!(fileData).MINIMAGEFILESIZE.clone(); java_field }) as i64) {
-            if (fileItemFieldName.cmp(&{ let java_field = jcall!(self.base.basicItemData).IMAGE.clone(); java_field }.clone()) as i32) == 0 {
-                if size < (({ let java_field = jcall!(fileData).MAXIMAGEFILESIZE.clone(); java_field }) as i64) {
-                    if !jcall!(StringValidationUtil::getInstance()).isValidRequired(fileName.clone(), { let java_field = jcall!(fileData).MINLEN.clone(); java_field }.clone(), { let java_field = jcall!(fileData).MAXLEN.clone(); java_field }.clone()) {
+        if size > ((({ let java_field = jcall!(fileData).MINIMAGEFILESIZE.clone(); java_field })) as i64) {
+            if (fileItemFieldName.cmp(&({ let java_field = jcall!(self.base.basicItemData).IMAGE.clone(); java_field }).clone()) as i32) == 0 {
+                if size < ((({ let java_field = jcall!(fileData).MAXIMAGEFILESIZE.clone(); java_field })) as i64) {
+                    if !jcall!(StringValidationUtil::getInstance()).isValidRequired(fileName.clone(), ({ let java_field = jcall!(fileData).MINLEN.clone(); java_field }).clone(), ({ let java_field = jcall!(fileData).MAXLEN.clone(); java_field }).clone()) {
                         jcall!(stringBuffer).append(String::from("FileName must be >"));
-                        jcall!(stringBuffer).appendint({ let java_field = jcall!(fileData).MINLEN.clone(); java_field }.clone());
+                        jcall!(stringBuffer).appendint(({ let java_field = jcall!(fileData).MINLEN.clone(); java_field }).clone());
                         jcall!(stringBuffer).append(String::from("and <"));
-                        jcall!(stringBuffer).appendint({ let java_field = jcall!(fileData).MAXLEN.clone(); java_field }.clone());
+                        jcall!(stringBuffer).appendint(({ let java_field = jcall!(fileData).MAXLEN.clone(); java_field }).clone());
                         jcall!(stringBuffer).append(String::from("<br />"));
                     }
                 } else {
                     jcall!(stringBuffer).append(String::from("Image File Is Not The Right Size. "));
-                    jcall!(stringBuffer).appendint({ let java_field = jcall!(fileData).MINIMAGEFILESIZE.clone(); java_field }.clone());
+                    jcall!(stringBuffer).appendint(({ let java_field = jcall!(fileData).MINIMAGEFILESIZE.clone(); java_field }).clone());
                     jcall!(stringBuffer).append(String::from("< > "));
-                    jcall!(stringBuffer).appendint({ let java_field = jcall!(fileData).MAXIMAGEFILESIZE.clone(); java_field }.clone());
+                    jcall!(stringBuffer).appendint(({ let java_field = jcall!(fileData).MAXIMAGEFILESIZE.clone(); java_field }).clone());
                     jcall!(stringBuffer).append(String::from("<br />"));
                 }
             }
         }
+    }
+    
+
+    // throws Exception
+    pub fn getTransformInfoInterface(&mut self) -> Option<Rc<RefCell<dyn TransformInfoInterface>>> {
+        return self.base.getTransformInfoInterface();
     }
 }
 impl std::ops::Deref for UpdateFileValidationView {
@@ -250,6 +258,7 @@ impl crate::views::admin::inventory::InventoryItemView::InventoryItemViewDyn for
 impl crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite::TransformInfoHttpCompositeDyn for UpdateFileValidationView {
     fn as_TransformInfoHttpComposite(&self) -> &crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite::TransformInfoHttpComposite { &self.base.base.base.base }
     fn as_TransformInfoHttpComposite_mut(&mut self) -> &mut crate::org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite::TransformInfoHttpComposite { &mut self.base.base.base.base }
+    fn getTransformInfoInterface(&mut self) -> Option<Rc<RefCell<dyn TransformInfoInterface>>> { Self::getTransformInfoInterface(self) }
 }
 impl crate::views::business::context::modules::storefront::HttpStoreComponentView::HttpStoreComponentViewDyn for UpdateFileValidationView {
     fn as_HttpStoreComponentView(&self) -> &crate::views::business::context::modules::storefront::HttpStoreComponentView::HttpStoreComponentView { &self.base.base }

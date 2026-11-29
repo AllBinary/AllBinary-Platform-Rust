@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.ag.ai.scroller
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -58,7 +58,7 @@ impl FlockingAI {
             allowedDistance: 0,
         };
         // super(...) is in the struct literal above
-        let mut allowedDistance: Option<i32> = { let java_object = (jcall!(hashtable).get(crate::java_into_object(BasePatrolAI_MAX_DISTANCE.with(Clone::clone).clone()))).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<i32>().copied().or_else(|| object.downcast_ref::<Option<i32>>().copied().flatten()).expect("ClassCastException") }) };
+        let mut allowedDistance: Option<i32> = { let java_object = (jcall!(hashtable).get(crate::java_into_object(crate::org::allbinary::game::ag::ai::scroller::BasePatrolAI::BasePatrolAI_MAX_DISTANCE.with(Clone::clone).clone()))).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<i32>().copied().or_else(|| object.downcast_ref::<Option<i32>>().copied().flatten()).expect("ClassCastException") }) };
         this.allowedDistance = { let java_value = (((allowedDistance).unwrap() as i32)).clone(); java_value };
         this
     }
@@ -73,7 +73,7 @@ impl FlockingAI {
         let mut maxDistance: i32 = 0;
         let mut farAllbinaryLayer: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer_NULL_ALLBINARY_LAYER.with(Clone::clone).clone();
         let mut groupLayerManagerListener: Option<Rc<RefCell<GroupLayerManagerListener>>> = GroupLayerManagerListener::getInstance();
-        let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(groupLayerManagerListener).getList({ let java_field = jcall!(BasicGroupFactory::getInstance()).ENEMY.clone(); java_field }.clone());
+        let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(groupLayerManagerListener).getList(({ let java_field = jcall!(BasicGroupFactory::getInstance()).ENEMY.clone(); java_field }).clone());
         let mut size: i32 = jcall!(list).size();
         let mut allBinaryLayer: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = None;
         let mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = None;

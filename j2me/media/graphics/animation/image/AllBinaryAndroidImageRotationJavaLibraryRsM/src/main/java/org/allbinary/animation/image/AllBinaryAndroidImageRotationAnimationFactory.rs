@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.animation.image
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -57,7 +57,7 @@ impl AllBinaryAndroidImageRotationAnimationFactory {
 
     // throws Exception
     pub fn createFactory(mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut width: i32, mut height: i32, mut animationBehaviorFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehaviorFactory::AnimationBehaviorFactoryDyn>>>) -> Option<Rc<RefCell<dyn AllBinaryAndroidImageRotationAnimationFactoryDyn>>> {
-        return AllBinaryAndroidImageRotationAnimationFactory::new(image.clone(), width.clone(), height.clone(), ((((({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field }) as i32) / jcall!(GameConfigurationCentral::getInstance()).getGameControlFidelity())) as i16), animationBehaviorFactory.clone(), false).map(|reference| reference as Rc<RefCell<dyn AllBinaryAndroidImageRotationAnimationFactoryDyn>>);
+        return AllBinaryAndroidImageRotationAnimationFactory::new(image.clone(), width.clone(), height.clone(), (((((({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field })) as i32) / jcall!(GameConfigurationCentral::getInstance()).getGameControlFidelity())) as i16), animationBehaviorFactory.clone(), false).map(|reference| reference as Rc<RefCell<dyn AllBinaryAndroidImageRotationAnimationFactoryDyn>>);
     }
     
 
@@ -69,7 +69,7 @@ impl AllBinaryAndroidImageRotationAnimationFactory {
 
     // throws Exception
     pub fn createFactoryU(mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut animationBehaviorFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehaviorFactory::AnimationBehaviorFactoryDyn>>>) -> Option<Rc<RefCell<dyn AllBinaryAndroidImageRotationAnimationFactoryDyn>>> {
-        let mut androidImageRotationAnimationFactory: Option<Rc<RefCell<dyn AllBinaryAndroidImageRotationAnimationFactoryDyn>>> = AllBinaryAndroidImageRotationAnimationFactory::new(image.clone(), jcall!(image).getWidth(), jcall!(image).getHeight(), ((((({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field }) as i32) / jcall!(GameConfigurationCentral::getInstance()).getGameControlFidelity())) as i16), animationBehaviorFactory.clone(), false).map(|reference| reference as Rc<RefCell<dyn AllBinaryAndroidImageRotationAnimationFactoryDyn>>);
+        let mut androidImageRotationAnimationFactory: Option<Rc<RefCell<dyn AllBinaryAndroidImageRotationAnimationFactoryDyn>>> = AllBinaryAndroidImageRotationAnimationFactory::new(image.clone(), jcall!(image).getWidth(), jcall!(image).getHeight(), (((((({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field })) as i32) / jcall!(GameConfigurationCentral::getInstance()).getGameControlFidelity())) as i16), animationBehaviorFactory.clone(), false).map(|reference| reference as Rc<RefCell<dyn AllBinaryAndroidImageRotationAnimationFactoryDyn>>);
         jcall!(androidImageRotationAnimationFactory).init(-(jcall!(image).getWidth() >> 2), -(jcall!(image).getHeight() >> 2));
         return androidImageRotationAnimationFactory.clone();
     }
@@ -77,7 +77,7 @@ impl AllBinaryAndroidImageRotationAnimationFactory {
 
     // throws Exception
     pub fn createFactoryDXYU(mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut dx: i32, mut dy: i32, mut animationBehaviorFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehaviorFactory::AnimationBehaviorFactoryDyn>>>) -> Option<Rc<RefCell<dyn AllBinaryAndroidImageRotationAnimationFactoryDyn>>> {
-        let mut androidImageRotationAnimationFactory: Option<Rc<RefCell<dyn AllBinaryAndroidImageRotationAnimationFactoryDyn>>> = AllBinaryAndroidImageRotationAnimationFactory::new(image.clone(), jcall!(image).getWidth(), jcall!(image).getHeight(), ((((({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field }) as i32) / jcall!(GameConfigurationCentral::getInstance()).getGameControlFidelity())) as i16), animationBehaviorFactory.clone(), false).map(|reference| reference as Rc<RefCell<dyn AllBinaryAndroidImageRotationAnimationFactoryDyn>>);
+        let mut androidImageRotationAnimationFactory: Option<Rc<RefCell<dyn AllBinaryAndroidImageRotationAnimationFactoryDyn>>> = AllBinaryAndroidImageRotationAnimationFactory::new(image.clone(), jcall!(image).getWidth(), jcall!(image).getHeight(), (((((({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field })) as i32) / jcall!(GameConfigurationCentral::getInstance()).getGameControlFidelity())) as i16), animationBehaviorFactory.clone(), false).map(|reference| reference as Rc<RefCell<dyn AllBinaryAndroidImageRotationAnimationFactoryDyn>>);
         jcall!(androidImageRotationAnimationFactory).init(dx.clone(), dy.clone());
         return androidImageRotationAnimationFactory.clone();
     }
@@ -119,7 +119,7 @@ impl AllBinaryAndroidImageRotationAnimationFactory {
     // throws Exception
     pub fn getCanvasImage(&mut self) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> {
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
-        if self.resizeCanvasForRotation && !jcall!(features).isDefault({ let java_field = jcall!(OpenGLFeatureFactory::getInstance()).OPENGL.clone(); java_field }.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+        if self.resizeCanvasForRotation && !jcall!(features).isDefault(({ let java_field = jcall!(OpenGLFeatureFactory::getInstance()).OPENGL.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
             return jcall!(ImageCopyUtil::getInstance()).createImageScale(self.getImage(), 1.44_f32, false);
         } else {
             return self.getImage();
@@ -130,13 +130,13 @@ impl AllBinaryAndroidImageRotationAnimationFactory {
     // throws Exception
     pub fn getInstance(&mut self, mut instanceId: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> {
         let mut canvasImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = self.getCanvasImage();
-        let mut scaledImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = jcall!(self.animationFactoryImageScaleUtil).createImage(canvasImage.clone(), { let java_field = jcall!(self.animationFactoryInitializationVisitor).width.clone(); java_field }.clone(), { let java_field = jcall!(self.animationFactoryInitializationVisitor).height.clone(); java_field }.clone(), { let java_field = jcall!(self.scaleProperties).scaleWidth.clone(); java_field }.clone(), { let java_field = jcall!(self.scaleProperties).scaleHeight.clone(); java_field }.clone());
+        let mut scaledImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = jcall!(self.animationFactoryImageScaleUtil).createImage(canvasImage.clone(), ({ let java_field = jcall!(self.animationFactoryInitializationVisitor).width.clone(); java_field }).clone(), ({ let java_field = jcall!(self.animationFactoryInitializationVisitor).height.clone(); java_field }).clone(), ({ let java_field = jcall!(self.scaleProperties).scaleWidth.clone(); java_field }).clone(), ({ let java_field = jcall!(self.scaleProperties).scaleHeight.clone(); java_field }).clone());
         let mut copyOfScaledImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = jcall!(ImageCopyUtil::getInstance()).createImage(scaledImage.clone());
-        if { let java_field = jcall!(self.animationFactoryInitializationVisitor).dx.clone(); java_field } != 0 || { let java_field = jcall!(self.animationFactoryInitializationVisitor).dy.clone(); java_field } != 0 {
+        if ({ let java_field = jcall!(self.animationFactoryInitializationVisitor).dx.clone(); java_field }) != 0 || ({ let java_field = jcall!(self.animationFactoryInitializationVisitor).dy.clone(); java_field }) != 0 {
             jcall!(self.animationFactoryImageScaleUtil).processAdjust(None /* Java this: a &mut self method has no Rc of itself */);
-            return AllBinaryAdjustedAndroidImageRotationAnimation::new(scaledImage.clone(), copyOfScaledImage.clone(), AngleInfo::getInstance(self.angleIncrement.clone()), { let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field }.clone(), { let java_field = jcall!(self.animationFactoryInitializationVisitor).dx.clone(); java_field }.clone(), { let java_field = jcall!(self.animationFactoryInitializationVisitor).dy.clone(); java_field }.clone(), jcall!(self.base.animationBehaviorFactory).getOrCreateInstance()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
+            return AllBinaryAdjustedAndroidImageRotationAnimation::new(scaledImage.clone(), copyOfScaledImage.clone(), AngleInfo::getInstance(self.angleIncrement.clone()), ({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field }).clone(), ({ let java_field = jcall!(self.animationFactoryInitializationVisitor).dx.clone(); java_field }).clone(), ({ let java_field = jcall!(self.animationFactoryInitializationVisitor).dy.clone(); java_field }).clone(), jcall!(self.base.animationBehaviorFactory).getOrCreateInstance()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
         } else {
-            return AllBinaryFlickerAndroidImageRotationAnimation::new(scaledImage.clone(), copyOfScaledImage.clone(), AngleInfo::getInstance(self.angleIncrement.clone()), { let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field }.clone(), jcall!(self.animationBehaviorFactory).getOrCreateInstance()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
+            return AllBinaryFlickerAndroidImageRotationAnimation::new(scaledImage.clone(), copyOfScaledImage.clone(), AngleInfo::getInstance(self.angleIncrement.clone()), ({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field }).clone(), jcall!(self.animationBehaviorFactory).getOrCreateInstance()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
         }
     }
 }

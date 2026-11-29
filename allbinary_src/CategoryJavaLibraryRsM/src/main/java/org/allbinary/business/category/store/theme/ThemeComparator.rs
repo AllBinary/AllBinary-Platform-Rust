@@ -12,12 +12,12 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.business.category.store.theme
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
-// use crate::java::util::Comparator::Comparator;
+use crate::java::util::Comparator::Comparator;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -29,7 +29,9 @@ macro_rules! jcall {
 pub struct ThemeComparator {
 }
 
-// impl Comparator for ThemeComparator with the methods of the trait
+impl Comparator for ThemeComparator {
+    fn compare(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut object2: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> i32 { Self::compare(self, anyType, object2) }
+}
 
 impl ThemeComparator {
 

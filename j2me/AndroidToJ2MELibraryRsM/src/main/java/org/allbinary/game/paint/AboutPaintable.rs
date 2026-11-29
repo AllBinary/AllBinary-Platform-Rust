@@ -12,7 +12,7 @@
 //  
 // Generated Code Do Not Modify
 // package org.allbinary.game.paint
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -78,7 +78,7 @@ impl AboutPaintable {
             anchor: 0,
         };
         this.displayInfoSingleton = DisplayInfoSingleton::getInstance();
-        this.ABOUT = { let java_field = jcall!(CanvasStrings::getInstance()).ABOUT.clone(); java_field }.clone();
+        this.ABOUT = ({ let java_field = jcall!(CanvasStrings::getInstance()).ABOUT.clone(); java_field }).clone();
         this.anchor = unsafe { crate::org::allbinary::graphics::Anchor::Anchor_TOP_LEFT.clone() }.clone();
         this.info = info.clone();
         this.infoBeginWidth = { let java_value = (vec![0; ((this.info.len() as i32)) as usize]).clone(); java_value };
