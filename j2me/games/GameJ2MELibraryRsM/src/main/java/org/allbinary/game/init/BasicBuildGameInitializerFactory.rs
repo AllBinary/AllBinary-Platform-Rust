@@ -30,7 +30,7 @@ macro_rules! jcall {
 pub struct BasicBuildGameInitializerFactory {
 }
 
-pub static mut BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY: std::cell::LazyCell<Option<Rc<RefCell<BasicBuildGameInitializerFactory>>>> = std::cell::LazyCell::new(|| BasicBuildGameInitializerFactory::new());
+pub static mut BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY: std::cell::LazyCell<Option<Rc<RefCell<dyn BasicBuildGameInitializerFactoryDyn>>>> = std::cell::LazyCell::new(|| BasicBuildGameInitializerFactory::new().map(|reference| reference as Rc<RefCell<dyn BasicBuildGameInitializerFactoryDyn>>));
 impl GameInitializationInterfaceFactoryInterface for BasicBuildGameInitializerFactory {
     fn getInstance(&mut self) -> Option<Rc<RefCell<dyn GameInitializationInterface>>> { Self::getInstance(self) }
 }
@@ -53,7 +53,16 @@ impl BasicBuildGameInitializerFactory {
     
 
     pub fn getInstance(&mut self) -> Option<Rc<RefCell<dyn GameInitializationInterface>>> {
-        return crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitialization_NULL_BASE_GAME_INITIALIZATION.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn GameInitializationInterface>>);
+        return crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitialization_NULL_BASE_GAME_INITIALIZATION.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::init::GameInitializationInterface::GameInitializationInterface>>);
     }
 }
+pub trait BasicBuildGameInitializerFactoryDyn: std::any::Any + crate::org::allbinary::game::init::GameInitializationInterfaceFactoryInterface::GameInitializationInterfaceFactoryInterface {
+    fn as_BasicBuildGameInitializerFactory(&self) -> &BasicBuildGameInitializerFactory;
+    fn as_BasicBuildGameInitializerFactory_mut(&mut self) -> &mut BasicBuildGameInitializerFactory;
+}
+impl BasicBuildGameInitializerFactoryDyn for BasicBuildGameInitializerFactory {
+    fn as_BasicBuildGameInitializerFactory(&self) -> &BasicBuildGameInitializerFactory { self }
+    fn as_BasicBuildGameInitializerFactory_mut(&mut self) -> &mut BasicBuildGameInitializerFactory { self }
+}
+
 

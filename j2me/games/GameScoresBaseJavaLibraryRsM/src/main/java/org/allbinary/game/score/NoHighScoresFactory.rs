@@ -60,7 +60,7 @@ impl NoHighScoresFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -71,7 +71,26 @@ impl NoHighScoresFactory {
     
 
     pub fn createHighScoresHelper(&mut self) -> Option<Rc<RefCell<dyn HighScoresHelperBaseInterface>>> {
-        return HighScoresHelperBase::new().map(|reference| reference as Rc<RefCell<dyn HighScoresHelperBaseInterface>>).map(|_java_reference| -> Rc<RefCell<dyn HighScoresHelperBaseInterface>> { panic!("ClassCastException: the Rust trait of HighScoresHelperBase does not have HighScoresHelperBaseInterface as a base trait") });
+        return HighScoresHelperBase::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::score::HighScoresHelperBaseInterface::HighScoresHelperBaseInterface>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::score::HighScoresHelperBaseInterface::HighScoresHelperBaseInterface>>);
+    }
+    
+
+    pub fn createHighScoresHelperOnReference(mut sharedReceiver: Option<Rc<RefCell<NoHighScoresFactory>>>) -> Option<Rc<RefCell<dyn HighScoresHelperBaseInterface>>> {
+        return HighScoresHelperBase::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::score::HighScoresHelperBaseInterface::HighScoresHelperBaseInterface>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::score::HighScoresHelperBaseInterface::HighScoresHelperBaseInterface>>);
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::score::HighScoresFactoryInterface::HighScoresFactoryInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::score::HighScoresFactoryInterface::HighScoresFactoryInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " NoHighScoresFactory HighScoresBase ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::score::HighScoresBase::HighScoresBaseDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::score::HighScoresBase::HighScoresBaseDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " NoHighScoresFactory HighScoresBase ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::score::HighScoresBase::HighScoresBaseDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::score::HighScoresBase::HighScoresBaseDyn>>));
+        }
+        this
     }
 }
 impl std::ops::Deref for NoHighScoresFactory {

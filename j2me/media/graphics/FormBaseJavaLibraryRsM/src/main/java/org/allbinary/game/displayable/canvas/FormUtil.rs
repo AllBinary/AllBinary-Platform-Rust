@@ -59,8 +59,14 @@ impl FormUtil {
     pub fn createFormRectangle(&mut self) -> Option<Rc<RefCell<Rectangle>>> {
         let mut displayInfo: Option<Rc<RefCell<DisplayInfoSingleton>>> = DisplayInfoSingleton::getInstance();
         let mut pointFactory: Option<Rc<RefCell<PointFactory>>> = PointFactory::getInstance();
-        let mut rectangle: Option<Rc<RefCell<Rectangle>>> = Rectangle::new(jcall!(pointFactory).createXY(30, 10), jcall!(displayInfo).getLastWidth() - 30, jcall!(displayInfo).getLastHeight() - 35);
+        let mut rectangle: Option<Rc<RefCell<Rectangle>>> = Rectangle::new({ let java_argument = jcall!(pointFactory).createXY(30, 10); java_argument }, { let java_argument = jcall!(displayInfo).getLastWidth() - 30; java_argument }, { let java_argument = jcall!(displayInfo).getLastHeight() - 35; java_argument });
         return rectangle.clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 

@@ -57,8 +57,8 @@ impl crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterf
 impl StraightMultiProjectileWeaponPart {
     
 
-    pub fn createStraightMultiProjectileWeaponPart(mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut weaponLayerCircularStaticPool: Option<Rc<RefCell<WeaponLayerCircularPool>>>) -> Option<Rc<RefCell<StraightMultiProjectileWeaponPart>>> {
-        return StraightMultiProjectileWeaponPart::new(animationInterface.clone(), crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer_NULL_ALLBINARY_LAYER.with(Clone::clone).clone(), weaponLayerCircularStaticPool.clone(), 2, crate::org::allbinary::game::combat::weapon::WeaponProperties::WeaponProperties_NULL_WEAPON_PROPERTIES.with(Clone::clone).clone(), NoScoreable::getInstance().map(|reference| reference as Rc<RefCell<dyn ScoreableInterface>>), crate::org::allbinary::graphics::RelativeRelationship::RelativeRelationship_NULL_RELATIVE_RELATIONSHIP.with(Clone::clone).clone());
+    pub fn createStraightMultiProjectileWeaponPart(mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut weaponLayerCircularStaticPool: Option<Rc<RefCell<WeaponLayerCircularPool>>>) -> Option<Rc<RefCell<dyn StraightMultiProjectileWeaponPartDyn>>> {
+        return StraightMultiProjectileWeaponPart::new(animationInterface.clone(), crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer_NULL_ALLBINARY_LAYER.with(Clone::clone).clone(), weaponLayerCircularStaticPool.clone(), 2, crate::org::allbinary::game::combat::weapon::WeaponProperties::WeaponProperties_NULL_WEAPON_PROPERTIES.with(Clone::clone).clone(), NoScoreable::getInstance().map(|reference| reference as Rc<RefCell<dyn ScoreableInterface>>), crate::org::allbinary::graphics::RelativeRelationship::RelativeRelationship_NULL_RELATIVE_RELATIONSHIP.with(Clone::clone).clone()).map(|reference| reference as Rc<RefCell<dyn StraightMultiProjectileWeaponPartDyn>>);
     }
     
 
@@ -112,6 +112,15 @@ impl std::ops::Deref for StraightMultiProjectileWeaponPart {
 }
 impl std::ops::DerefMut for StraightMultiProjectileWeaponPart {
     fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+pub trait StraightMultiProjectileWeaponPartDyn: crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn {
+    fn as_StraightMultiProjectileWeaponPart(&self) -> &StraightMultiProjectileWeaponPart;
+    fn as_StraightMultiProjectileWeaponPart_mut(&mut self) -> &mut StraightMultiProjectileWeaponPart;
+}
+impl StraightMultiProjectileWeaponPartDyn for StraightMultiProjectileWeaponPart {
+    fn as_StraightMultiProjectileWeaponPart(&self) -> &StraightMultiProjectileWeaponPart { self }
+    fn as_StraightMultiProjectileWeaponPart_mut(&mut self) -> &mut StraightMultiProjectileWeaponPart { self }
 }
 
 impl crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn for StraightMultiProjectileWeaponPart {

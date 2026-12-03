@@ -34,7 +34,7 @@ pub struct AllBinaryEventObject {
     pub source: Option<Rc<RefCell<Box<dyn std::any::Any>>>>,
 }
 
-pub static AllBinaryEventObject_NULL_EVENT: crate::JavaStatic<Option<Rc<RefCell<dyn AllBinaryEventObjectDyn>>>> = crate::JavaStatic::new(|| AllBinaryEventObject::new(crate::java_into_object(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone())).map(|reference| reference as Rc<RefCell<dyn AllBinaryEventObjectDyn>>));
+pub static AllBinaryEventObject_NULL_EVENT: crate::JavaStatic<Option<Rc<RefCell<dyn AllBinaryEventObjectDyn>>>> = crate::JavaStatic::new(|| AllBinaryEventObject::new({ let java_argument = crate::java_into_object(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone()); java_argument }).map(|reference| reference as Rc<RefCell<dyn AllBinaryEventObjectDyn>>));
 
 impl AllBinaryEventObject {
 
@@ -63,6 +63,13 @@ impl AllBinaryEventObject {
 
     pub fn setSource(&mut self, mut source: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) {
         self.source = source.clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            source: None,
+        }
     }
 }
 pub trait AllBinaryEventObjectDyn: std::any::Any {

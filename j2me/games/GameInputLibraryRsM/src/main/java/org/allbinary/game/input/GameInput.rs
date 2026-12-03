@@ -64,7 +64,7 @@ impl GameInput {
     }
 
     pub fn new(mut gameKeyEventList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut removalGameKeyEventList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(gameKeyEventList, removalGameKeyEventList))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(gameKeyEventList, removalGameKeyEventList)))))
     }
     
 
@@ -73,7 +73,7 @@ impl GameInput {
         if self.isRemoveDuplicateKeyPresses && jcall!(self.gameKeyEventList).contains(crate::java_into_object(gameKeyEvent.clone())) {
             return;
         }
-        if gameKeyEvent.is_some() {
+        if !crate::java::lang::JavaSelf::java_is_null(&(gameKeyEvent)) {
             jcall!(self.gameKeyEventList).add(crate::java_into_object(gameKeyEvent.clone()));
         } else {
             jcall!(self.logUtil).putF(String::from("Danger Passed Null GameKeyEvent"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }).clone());
@@ -142,6 +142,28 @@ impl GameInput {
 
     pub fn getGameKeyEventList(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
         return self.gameKeyEventList.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GameInput ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            gameKeyEventList: None,
+            removalGameKeyEventList: None,
+            isRemoveDuplicateKeyPresses: false,
+        }
     }
 }
 pub trait GameInputDyn: std::any::Any {

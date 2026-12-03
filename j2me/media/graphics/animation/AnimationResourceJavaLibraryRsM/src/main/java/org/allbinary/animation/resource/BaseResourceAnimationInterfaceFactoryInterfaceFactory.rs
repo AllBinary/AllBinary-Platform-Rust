@@ -87,7 +87,7 @@ impl BaseResourceAnimationInterfaceFactoryInterfaceFactory {
     }
 
     pub fn new(mut name: String, mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>, mut rectangleHashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>, mut rectangleArrayHashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(name, hashtable, rectangleHashtable, rectangleArrayHashtable))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(name, hashtable, rectangleHashtable, rectangleArrayHashtable)))))
     }
     
 
@@ -99,7 +99,7 @@ impl BaseResourceAnimationInterfaceFactoryInterfaceFactory {
     // throws Exception
     pub fn init(&mut self, mut level: i32) {
         let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("Available List of Animations: ")).append(jcall!(self.hashtable).toString()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).INIT.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(String::from("Available List of Animations: ")).append({ let java_argument = jcall!(self.hashtable).toString(); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).INIT.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         self.setInitialized(true);
     }
     
@@ -112,16 +112,16 @@ impl BaseResourceAnimationInterfaceFactoryInterfaceFactory {
     // throws Exception
     pub fn add(&mut self, mut resource: String, mut animationInterfaceFactoryInterface: Option<Rc<RefCell<dyn BasicAnimationInterfaceFactoryInterface>>>) {
         if jcall!(self.hashtable).containsKey(crate::java_into_object(crate::java_into_object((resource).clone()))) {
-            panic!("{:?}", format!("{}: {:?}", "Exception", (jcall!(StringMaker::new()).append(String::from("Resource Already Created: ")).append(resource.clone()).toString())));
+            panic!("{:?}", format!("{}: {:?}", "Exception", ({ let java_argument = jcall!(StringMaker::new()).append(String::from("Resource Already Created: ")).append(resource.clone()).toString(); java_argument })));
         }
-        jcall!(self.hashtable).put(crate::java_into_object(resource.clone()), crate::java_into_object(animationInterfaceFactoryInterface.clone()));
+        jcall!(self.hashtable).put(crate::java_into_object(resource.clone()), crate::java::lang::JavaSelf::java_box_reference(animationInterfaceFactoryInterface.clone()));
     }
     
 
     // throws Exception
     pub fn getBasicAnimationInterfaceFactoryInstance(&mut self, mut resource: String) -> Option<Rc<RefCell<dyn BasicAnimationInterfaceFactoryInterface>>> {
         let mut basicAnimationInterfaceFactoryInterfaceCanBeNull: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(self.hashtable).get(crate::java_into_object(resource.clone()));
-        if basicAnimationInterfaceFactoryInterfaceCanBeNull.is_none() {
+        if crate::java::lang::JavaSelf::java_is_null(&(basicAnimationInterfaceFactoryInterfaceCanBeNull)) {
             return unsafe { crate::org::allbinary::animation::NullAnimationFactory::NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORY.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn BasicAnimationInterfaceFactoryInterface>>);
         }
         return { let java_object = (basicAnimationInterfaceFactoryInterfaceCanBeNull).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn BasicAnimationInterfaceFactoryInterface>>>>().expect("ClassCastException").clone()) };
@@ -131,23 +131,23 @@ impl BaseResourceAnimationInterfaceFactoryInterfaceFactory {
     // throws Exception
     pub fn getRectangle(&mut self, mut resource: String) -> Option<Rc<RefCell<Rectangle>>> {
         let mut rectangleCanBeNull: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(self.rectangleHashtable).get(crate::java_into_object(resource.clone()));
-        if rectangleCanBeNull.is_none() {
+        if crate::java::lang::JavaSelf::java_is_null(&(rectangleCanBeNull)) {
             return crate::org::allbinary::graphics::RectangleFactory::RectangleFactory_SINGLETON.with(Clone::clone).clone();
         }
-        return { let java_object = (rectangleCanBeNull).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<Rectangle>>>>().expect("ClassCastException").clone()) };
+        return { let java_object = (rectangleCanBeNull).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::<Option<Rc<RefCell<Rectangle>>>>().expect("ClassCastException").clone() }) };
     }
     
 
     // throws Exception
     pub fn addRectangle(&mut self, mut resource: String, mut rectangle: Option<Rc<RefCell<Rectangle>>>) {
-        jcall!(self.rectangleHashtable).put(crate::java_into_object(resource.clone()), crate::java_into_object(rectangle.clone()));
+        jcall!(self.rectangleHashtable).put(crate::java_into_object(resource.clone()), crate::java::lang::JavaSelf::java_box_reference(rectangle.clone()));
     }
     
 
     // throws Exception
     pub fn getRectangleArrayOfArrays(&mut self, mut resource: String) -> Vec<Vec<Option<Rc<RefCell<Rectangle>>>>> {
         let mut valueCanBeNull: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(self.rectangleArrayOfArraysHashtable).get(crate::java_into_object(resource.clone()));
-        if valueCanBeNull.is_some() {
+        if !crate::java::lang::JavaSelf::java_is_null(&(valueCanBeNull)) {
             let mut rectangleArrayOfArrays: Vec<Vec<Option<Rc<RefCell<Rectangle>>>>> = { let java_object = (valueCanBeNull).clone(); java_object.map(|object| object.borrow().downcast_ref::<Vec<Vec<Option<Rc<RefCell<Rectangle>>>>>>().cloned().expect("ClassCastException")).unwrap_or_default() };
             return rectangleArrayOfArrays.clone();
         } else {
@@ -204,6 +204,35 @@ impl BaseResourceAnimationInterfaceFactoryInterfaceFactory {
 
     pub fn isInitialized(&mut self) -> bool {
         return self.initialized.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn FeatureResourceAnimationInterfaceFactoryInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn FeatureResourceAnimationInterfaceFactoryInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::resource::ResourceAnimationInterfaceFactoryInterface::ResourceAnimationInterfaceFactoryInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::resource::ResourceAnimationInterfaceFactoryInterface::ResourceAnimationInterfaceFactoryInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::resource::RectangleResourceFactoryInterface::RectangleResourceFactoryInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::resource::RectangleResourceFactoryInterface::RectangleResourceFactoryInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::configuration::feature::GameFeatureControlledInterface::GameFeatureControlledInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::GameFeatureControlledInterface::GameFeatureControlledInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::resource::FeatureResourceAnimationInterfaceFactoryInterface::FeatureResourceAnimationInterfaceFactoryInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " BaseResourceAnimationInterfaceFactoryInterfaceFactory ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::resource::BaseResourceAnimationInterfaceFactoryInterfaceFactory::BaseResourceAnimationInterfaceFactoryInterfaceFactoryDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::resource::BaseResourceAnimationInterfaceFactoryInterfaceFactory::BaseResourceAnimationInterfaceFactoryInterfaceFactoryDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            hashtable: None,
+            rectangleHashtable: None,
+            rectangleArrayOfArraysHashtable: None,
+            name: String::new(),
+            initialized: false,
+        }
     }
 }
 pub trait BaseResourceAnimationInterfaceFactoryInterfaceFactoryDyn: std::any::Any {

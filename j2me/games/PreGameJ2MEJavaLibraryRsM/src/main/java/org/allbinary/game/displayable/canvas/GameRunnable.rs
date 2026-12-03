@@ -70,7 +70,16 @@ impl GameRunnable {
 
     // throws Exception
     pub fn processLoopSleep(&mut self) {
-        std::thread::sleep(std::time::Duration::from_millis((self.waitInMillis.clone()) as u64));
+        crate::java::lang::Thread::Thread::sleep((self.waitInMillis.clone()) as i64);
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            WAIT: 0,
+            FAST: 0,
+            waitInMillis: 0_i64,
+        }
     }
 }
 pub trait GameRunnableDyn: std::any::Any + crate::Runnable {

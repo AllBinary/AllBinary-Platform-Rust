@@ -52,9 +52,9 @@ impl AllBinaryGameLayerManager {
 
     pub fn getNullInstance() -> Option<Rc<RefCell<dyn AllBinaryGameLayerManagerDyn>>> {
         if match (&unsafe { AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGER.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            unsafe { *AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGER = crate::java_into_object(AllBinaryGameLayerManager::new(({ let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }).clone(), ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone(), crate::org::allbinary::game::GameInfo::GameInfo_NONE.with(Clone::clone).clone())) };
+            unsafe { *AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGER = crate::java_into_object(AllBinaryGameLayerManager::new({ let java_argument = ({ let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }).clone(); java_argument }, ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone(), crate::org::allbinary::game::GameInfo::GameInfo_NONE.with(Clone::clone).clone())) };
         }
-        return { let java_object = (unsafe { AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGER.clone() }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn AllBinaryGameLayerManagerDyn>>>>().expect("ClassCastException").clone()) };
+        return { let erased = (unsafe { AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGER.clone() }).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn AllBinaryGameLayerManagerDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManager>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn AllBinaryGameLayerManagerDyn>>) }) };
     }
     
 
@@ -77,7 +77,7 @@ impl AllBinaryGameLayerManager {
     }
 
     pub fn new(mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut gameInfo: Option<Rc<RefCell<GameInfo>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(backgroundBasicColor, foregroundBasicColor, gameInfo))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(backgroundBasicColor, foregroundBasicColor, gameInfo)))))
     }
     
 
@@ -126,7 +126,7 @@ impl AllBinaryGameLayerManager {
         let mut layerProcessorInterfaceArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::layer::LayerProcessor::LayerProcessorDyn>>>> = vec![None; (jcall!(list).size()) as usize];
         let mut size: i32 = (layerProcessorInterfaceArray.len() as i32).clone();
         for index in (0..size) {
-            layerProcessorInterfaceArray[(index) as usize] = { let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::layer::LayerProcessor::LayerProcessorDyn>>>>().expect("ClassCastException").clone()) };
+            layerProcessorInterfaceArray[(index) as usize] = { let erased = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::layer::LayerProcessor::LayerProcessorDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::layer::LayerProcessor::LayerProcessor>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::LayerProcessor::LayerProcessorDyn>>) }) };
         }
         self.setLayerProcessorArray(layerProcessorInterfaceArray.clone());
     }
@@ -139,6 +139,24 @@ impl AllBinaryGameLayerManager {
 
     pub fn getPlayerGameInputCompositeInterface(&mut self) -> Option<Rc<RefCell<dyn PlayerGameInputCompositeInterface>>> {
         return self.playerGameInputCompositeInterface.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " AllBinaryGameLayerManager AllBinaryLayerManager LayerManager ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " AllBinaryGameLayerManager AllBinaryLayerManager LayerManager ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " AllBinaryGameLayerManager AllBinaryLayerManager LayerManager ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>));
+        }
+        this
     }
 }
 impl std::ops::Deref for AllBinaryGameLayerManager {

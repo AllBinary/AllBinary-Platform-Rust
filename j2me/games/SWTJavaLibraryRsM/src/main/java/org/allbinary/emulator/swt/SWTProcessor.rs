@@ -50,7 +50,7 @@ impl SWTProcessor {
         let mut this = Self {
             runnable: None,
         };
-        this.runnable = NullRunnable::getInstance().map(|reference| reference as Rc<RefCell<dyn Runnable>>);
+        this.runnable = NullRunnable::getInstance().map(|reference| reference as Rc<RefCell<dyn crate::Runnable>>);
         this
     }
 
@@ -60,7 +60,17 @@ impl SWTProcessor {
     
 
     pub fn process(&mut self, mut display: Option<Rc<RefCell<Display>>>) {
-        jcall!(display).sleep();
+        { let display = (display).clone();
+                    let pending = { let mut device = display.as_ref().expect("null display").borrow_mut(); device.checkDevice(); let pending = device.runMessages && device.getMessageCount() != 0; if !pending { device.sendSleepEvent(); } pending };
+                    if !pending {
+                        #[cfg(windows)] {
+                            #[link(name = "user32")]
+                            extern "system" { fn MsgWaitForMultipleObjectsEx(count: u32, handles: *const usize, timeout: u32, mask: u32, flags: u32) -> u32; }
+                            crate::java::lang::JavaLock::unlocked(|| unsafe { MsgWaitForMultipleObjectsEx(0, std::ptr::null(), u32::MAX, 0x04ff, 4) });
+                        }
+                        #[cfg(not(windows))] crate::java::lang::JavaLock::sleep(10);
+                        jcall!(display).sendWakeupEvent();
+                    } true };
     }
 }
 pub trait SWTProcessorDyn: std::any::Any {

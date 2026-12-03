@@ -39,16 +39,23 @@ pub struct SpecialDemoGameMidlet {
 impl SpecialDemoGameMidlet {
     
 
-    pub fn new_struct(mut clientInformationFactory: Option<Rc<RefCell<ClientInformationFactory>>>, mut licenseLoadingType: Option<Rc<RefCell<LicenseLoadingType>>>, mut demoSetupFactory: Option<Rc<RefCell<LicensedDemoSetupFactory>>>, mut licenseCheckRunnableFactory: Option<Rc<RefCell<LicenseCheckRunnableFactory>>>) -> Self {
-        let mut this = Self {
-            base: DemoGameMidlet::new_struct(clientInformationFactory.clone()),
-        };
-        // super(...) is in the struct literal above
-        this
+    pub fn new_struct(mut clientInformationFactory: Option<Rc<RefCell<dyn crate::org::allbinary::logic::system::security::licensing::ClientInformationFactory::ClientInformationFactoryDyn>>>, mut licenseLoadingType: Option<Rc<RefCell<LicenseLoadingType>>>, mut demoSetupFactory: Option<Rc<RefCell<LicensedDemoSetupFactory>>>, mut licenseCheckRunnableFactory: Option<Rc<RefCell<LicenseCheckRunnableFactory>>>) -> Self {
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(clientInformationFactory, licenseLoadingType, demoSetupFactory, licenseCheckRunnableFactory);
+        java_value
     }
 
-    pub fn new(mut clientInformationFactory: Option<Rc<RefCell<ClientInformationFactory>>>, mut licenseLoadingType: Option<Rc<RefCell<LicenseLoadingType>>>, mut demoSetupFactory: Option<Rc<RefCell<LicensedDemoSetupFactory>>>, mut licenseCheckRunnableFactory: Option<Rc<RefCell<LicenseCheckRunnableFactory>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(clientInformationFactory, licenseLoadingType, demoSetupFactory, licenseCheckRunnableFactory))))
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut clientInformationFactory: Option<Rc<RefCell<dyn crate::org::allbinary::logic::system::security::licensing::ClientInformationFactory::ClientInformationFactoryDyn>>>, mut licenseLoadingType: Option<Rc<RefCell<LicenseLoadingType>>>, mut demoSetupFactory: Option<Rc<RefCell<LicensedDemoSetupFactory>>>, mut licenseCheckRunnableFactory: Option<Rc<RefCell<LicenseCheckRunnableFactory>>>) {
+        let this: &mut Self = self;
+    this.base.init_struct(clientInformationFactory.clone());
+        // super(...) is in the struct literal above
+    }
+
+    pub fn new(mut clientInformationFactory: Option<Rc<RefCell<dyn crate::org::allbinary::logic::system::security::licensing::ClientInformationFactory::ClientInformationFactoryDyn>>>, mut licenseLoadingType: Option<Rc<RefCell<LicenseLoadingType>>>, mut demoSetupFactory: Option<Rc<RefCell<LicensedDemoSetupFactory>>>, mut licenseCheckRunnableFactory: Option<Rc<RefCell<LicenseCheckRunnableFactory>>>) -> Option<Rc<RefCell<Self>>> {
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(clientInformationFactory, licenseLoadingType, demoSetupFactory, licenseCheckRunnableFactory);
+        this
     }
     
 
@@ -58,6 +65,50 @@ impl SpecialDemoGameMidlet {
 
     pub fn preInit(&mut self) {
         jcall!(LicenseServerInitFileUtil::new()).init();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::CommandListener::CommandListener>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::CommandListener::CommandListener>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " SpecialDemoGameMidlet DemoGameMidlet GameMidlet ProgressMidlet AllBinaryMidlet MIDlet ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::midlet::SpecialDemoGameMidlet::SpecialDemoGameMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::midlet::SpecialDemoGameMidlet::SpecialDemoGameMidletDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::midlet::DemoGameMidlet::DemoGameMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::midlet::DemoGameMidlet::DemoGameMidletDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::midlet::GameMidlet::GameMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::midlet::GameMidlet::GameMidletDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::midlet::ProgressMidlet::ProgressMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::midlet::ProgressMidlet::ProgressMidletDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " SpecialDemoGameMidlet DemoGameMidlet GameMidlet ProgressMidlet AllBinaryMidlet MIDlet ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::midlet::DemoGameMidlet::DemoGameMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::midlet::DemoGameMidlet::DemoGameMidletDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::midlet::GameMidlet::GameMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::midlet::GameMidlet::GameMidletDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::midlet::ProgressMidlet::ProgressMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::midlet::ProgressMidlet::ProgressMidletDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " SpecialDemoGameMidlet DemoGameMidlet GameMidlet ProgressMidlet AllBinaryMidlet MIDlet ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::midlet::GameMidlet::GameMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::midlet::GameMidlet::GameMidletDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::midlet::ProgressMidlet::ProgressMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::midlet::ProgressMidlet::ProgressMidletDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " SpecialDemoGameMidlet DemoGameMidlet GameMidlet ProgressMidlet AllBinaryMidlet MIDlet ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::midlet::ProgressMidlet::ProgressMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::midlet::ProgressMidlet::ProgressMidletDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " SpecialDemoGameMidlet DemoGameMidlet GameMidlet ProgressMidlet AllBinaryMidlet MIDlet ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " SpecialDemoGameMidlet DemoGameMidlet GameMidlet ProgressMidlet AllBinaryMidlet MIDlet ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: DemoGameMidlet::default_struct(),
+        }
     }
 }
 impl std::ops::Deref for SpecialDemoGameMidlet {
@@ -101,6 +152,7 @@ impl crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn for Spec
     fn as_AllBinaryMidlet(&self) -> &crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidlet { &self.base.base.base.base }
     fn as_AllBinaryMidlet_mut(&mut self) -> &mut crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidlet { &mut self.base.base.base.base }
     fn destroyAppInRunnable(&mut self, p1: bool, p2: bool) { crate::org::allbinary::game::midlet::GameMidlet::GameMidlet::destroyAppInRunnable(crate::org::allbinary::game::midlet::GameMidlet::GameMidletDyn::as_GameMidlet_mut(self), p1, p2) }
+    fn getCurrentStateHashtable(&mut self) -> Option<Rc<RefCell<crate::org::allbinary::util::ABHashtable::ABHashtable<crate::JavaObject, crate::JavaObject>>>> { crate::org::allbinary::game::midlet::GameMidlet::GameMidlet::getCurrentStateHashtable(crate::org::allbinary::game::midlet::GameMidlet::GameMidletDyn::as_GameMidlet_mut(self)) }
 }
 impl crate::org::allbinary::midlet::ProgressMidlet::ProgressMidletDyn for SpecialDemoGameMidlet {
     fn as_ProgressMidlet(&self) -> &crate::org::allbinary::midlet::ProgressMidlet::ProgressMidlet { &self.base.base.base }

@@ -56,7 +56,7 @@ impl MotionEventCircularPool {
             eventPool: None,
         };
         this.MIN = jcall!(({ let java_field = jcall!(TouchMotionGestureFactory::getInstance()).LAST_MOTION.clone(); java_field })).getId();
-        this.eventPool = AllBinaryEventCircularPool::new((({ let java_field = jcall!(InputFactory::getInstance()).MAX.clone(); java_field }) - 1) - this.MIN);
+        this.eventPool = AllBinaryEventCircularPool::new({ let java_argument = (({ let java_field = jcall!(InputFactory::getInstance()).MAX.clone(); java_field }) - 1) - this.MIN; java_argument });
         jcall!(this.eventPool).initAllBinaryEventCircularPool(MotionEventFactory::new(crate::java_into_object(this.eventPool.clone()), id.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObjectFactoryInterface::AllBinaryEventObjectFactoryInterface>>));
         this
     }
@@ -69,7 +69,15 @@ impl MotionEventCircularPool {
     // throws Exception
     // synchronized
     pub fn getInstance(&mut self, mut motionGestureInput: Option<Rc<RefCell<MotionGestureInput>>>) -> Option<Rc<RefCell<MotionGestureEvent>>> {
-        return { let java_object = ({ let java_receiver = self.eventPool.clone(); let java_arguments = (jcall!(motionGestureInput).getId() - self.MIN,); let java_result = jcall!(java_receiver).getInstance(java_arguments.0); java_result }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<MotionGestureEvent>>>>().expect("ClassCastException").clone()) };
+        return { let java_object = ({ let java_receiver = self.eventPool.clone(); let java_arguments = (jcall!(motionGestureInput).getId() - self.MIN,); let java_result = jcall!(java_receiver).getInstance(java_arguments.0); java_result }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(parent) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>>() { return parent.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<MotionGestureEvent, _>(parent).expect("ClassCastException: incompatible Java class")); } boxed.downcast_ref::<Option<Rc<RefCell<MotionGestureEvent>>>>().expect("ClassCastException").clone() }) };
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            MIN: 0,
+            eventPool: None,
+        }
     }
 }
 

@@ -65,5 +65,11 @@ impl CommandCurrentSelectionFormFactory {
             return ScrollSelectionFormNoneFactory::ScrollSelectionFormNoneFactory::getInstance();
         }
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 

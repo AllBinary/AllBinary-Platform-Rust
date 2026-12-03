@@ -55,7 +55,13 @@ impl CustomGameMenuUtil {
         if AppletUtil::isAppletLoader(crate::java_into_object(canvas.clone())) {
         } else if J2MEUtil::isHTML() {
         } else {
-            jcall!(canvas).as_MyCanvas_mut().addCommand(({ let java_field = jcall!(gameCommandsFactory).EXIT_COMMAND.clone(); java_field }).clone());
+            crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::addCommandOnReference((canvas).clone(), ({ let java_field = jcall!(gameCommandsFactory).EXIT_COMMAND.clone(); java_field }).clone());
+        }
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
         }
     }
 }

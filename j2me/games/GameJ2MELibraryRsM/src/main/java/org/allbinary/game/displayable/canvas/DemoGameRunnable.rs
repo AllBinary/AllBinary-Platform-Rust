@@ -35,7 +35,7 @@ macro_rules! jcall {
 pub struct DemoGameRunnable {
     pub base: GameRunnable,
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
-    pub demoCanvas: Option<Rc<RefCell<DemoCanvas>>>,
+    pub demoCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::DemoCanvas::DemoCanvasDyn>>>,
     pub gameTickTimeDelayHelper: Option<Rc<RefCell<GameTickTimeDelayHelper>>>,
 }
 
@@ -43,7 +43,7 @@ pub struct DemoGameRunnable {
 impl DemoGameRunnable {
     
 
-    pub fn new_struct(mut demoCanvas: Option<Rc<RefCell<DemoCanvas>>>) -> Self {
+    pub fn new_struct(mut demoCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::DemoCanvas::DemoCanvasDyn>>>) -> Self {
         let mut this = Self {
             base: GameRunnable::new_struct(),
             logUtil: None,
@@ -56,8 +56,8 @@ impl DemoGameRunnable {
         this
     }
 
-    pub fn new(mut demoCanvas: Option<Rc<RefCell<DemoCanvas>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(demoCanvas))))
+    pub fn new(mut demoCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::DemoCanvas::DemoCanvasDyn>>>) -> Option<Rc<RefCell<Self>>> {
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(demoCanvas)))))
     }
     
 
@@ -80,6 +80,30 @@ impl DemoGameRunnable {
     // throws Exception
     pub fn processLoopSleep(&mut self) {
         jcall!(self.demoCanvas).processLoopSleep();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::Runnable>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::Runnable>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " DemoGameRunnable GameRunnable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::displayable::canvas::GameRunnable::GameRunnableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::GameRunnable::GameRunnableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " DemoGameRunnable GameRunnable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::displayable::canvas::GameRunnable::GameRunnableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::GameRunnable::GameRunnableDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: GameRunnable::default_struct(),
+            logUtil: None,
+            demoCanvas: None,
+            gameTickTimeDelayHelper: None,
+        }
     }
 }
 impl std::ops::Deref for DemoGameRunnable {

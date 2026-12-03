@@ -63,6 +63,12 @@ impl Paintable {
 
     pub fn paintThreed(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 pub trait PaintableDyn: std::any::Any + crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface {
     fn as_Paintable(&self) -> &Paintable;

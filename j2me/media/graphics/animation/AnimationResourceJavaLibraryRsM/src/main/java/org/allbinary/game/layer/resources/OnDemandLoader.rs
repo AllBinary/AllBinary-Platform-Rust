@@ -39,7 +39,7 @@ macro_rules! jcall {
 }
 
 pub struct OnDemandLoader {
-    pub onDemandResourcesFactory: Option<Rc<RefCell<OnDemandResourcesFactory>>>,
+    pub onDemandResourcesFactory: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::resources::OnDemandResourcesFactory::OnDemandResourcesFactoryDyn>>>,
     pub gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory: Option<Rc<RefCell<dyn GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory>>>,
     pub resourceAnimationInterfaceFactoryInterfaceFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::resource::BaseResourceAnimationInterfaceFactoryInterfaceFactory::BaseResourceAnimationInterfaceFactoryInterfaceFactoryDyn>>>,
 }
@@ -52,7 +52,7 @@ impl OnDemandLoader {
     }
     
 
-    pub fn new_struct(mut onDemandResourcesFactory: Option<Rc<RefCell<OnDemandResourcesFactory>>>, mut gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory: Option<Rc<RefCell<dyn GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory>>>, mut resourceAnimationInterfaceFactoryInterfaceFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::resource::BaseResourceAnimationInterfaceFactoryInterfaceFactory::BaseResourceAnimationInterfaceFactoryInterfaceFactoryDyn>>>) -> Self {
+    pub fn new_struct(mut onDemandResourcesFactory: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::resources::OnDemandResourcesFactory::OnDemandResourcesFactoryDyn>>>, mut gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory: Option<Rc<RefCell<dyn GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory>>>, mut resourceAnimationInterfaceFactoryInterfaceFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::resource::BaseResourceAnimationInterfaceFactoryInterfaceFactory::BaseResourceAnimationInterfaceFactoryInterfaceFactoryDyn>>>) -> Self {
         let mut this = Self {
             onDemandResourcesFactory: None,
             gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory: None,
@@ -64,7 +64,7 @@ impl OnDemandLoader {
         this
     }
 
-    pub fn new(mut onDemandResourcesFactory: Option<Rc<RefCell<OnDemandResourcesFactory>>>, mut gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory: Option<Rc<RefCell<dyn GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory>>>, mut resourceAnimationInterfaceFactoryInterfaceFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::resource::BaseResourceAnimationInterfaceFactoryInterfaceFactory::BaseResourceAnimationInterfaceFactoryInterfaceFactoryDyn>>>) -> Option<Rc<RefCell<Self>>> {
+    pub fn new(mut onDemandResourcesFactory: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::resources::OnDemandResourcesFactory::OnDemandResourcesFactoryDyn>>>, mut gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory: Option<Rc<RefCell<dyn GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory>>>, mut resourceAnimationInterfaceFactoryInterfaceFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::resource::BaseResourceAnimationInterfaceFactoryInterfaceFactory::BaseResourceAnimationInterfaceFactoryInterfaceFactoryDyn>>>) -> Option<Rc<RefCell<Self>>> {
         Some(Rc::new(RefCell::new(Self::new_struct(onDemandResourcesFactory, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, resourceAnimationInterfaceFactoryInterfaceFactory))))
     }
     
@@ -88,7 +88,7 @@ impl OnDemandLoader {
     pub fn initAll(&mut self, mut imageCache: Option<Rc<RefCell<dyn crate::org::allbinary::image::ImageCache::ImageCacheDyn>>>, mut loadingString: String) {
         let mut index: i32 = 0;
         let mut portion: i32 = 120;
-        let mut onDemandResources: Option<Rc<RefCell<OnDemandResources>>> = None;
+        let mut onDemandResources: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::resources::OnDemandResources::OnDemandResourcesDyn>>> = None;
         {
             let mut onDemandIndex: i32 = jcall!(self.onDemandResourcesFactory).size();
             while { onDemandIndex -= 1; onDemandIndex } >= 0 {
@@ -108,7 +108,7 @@ impl OnDemandLoader {
         let mut index: i32 = 0;
         let mut onDemandArray: Vec<i32> = jcall!(layerPlacementInterfaceBasicArrayListFactoryInterface).getOnDemandResources();
         PreLogUtil::put(jcall!(StringMaker::new()).append(({ let java_field = jcall!(commonStrings).START.clone(); java_field }).clone()).appendint((onDemandArray.len() as i32).clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("initLevel"));
-        let mut onDemandResources: Option<Rc<RefCell<OnDemandResources>>> = None;
+        let mut onDemandResources: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::resources::OnDemandResources::OnDemandResourcesDyn>>> = None;
         {
             let mut onDemandIndex: i32 = (onDemandArray.len() as i32).clone();
             while { onDemandIndex -= 1; onDemandIndex } >= 0 {

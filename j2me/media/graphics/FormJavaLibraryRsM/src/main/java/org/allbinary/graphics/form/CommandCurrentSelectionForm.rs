@@ -266,21 +266,43 @@ impl crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelection
 impl crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn for CommandCurrentSelectionForm {
     fn as_ABCustomForm(&self) -> &crate::org::allbinary::graphics::form::ABCustomForm::ABCustomForm { &self.base.base.base.base }
     fn as_ABCustomForm_mut(&mut self) -> &mut crate::org::allbinary::graphics::form::ABCustomForm::ABCustomForm { &mut self.base.base.base.base }
-    fn deleteAll(&mut self) { Self::deleteAll(self) }
-    fn delete(&mut self, mut itemNum: i32) { Self::delete(self, itemNum) }
+}
+impl crate::org::allbinary::graphics::paint::Paintable::PaintableDyn for CommandCurrentSelectionForm {
+    fn as_Paintable(&self) -> &crate::org::allbinary::graphics::paint::Paintable::Paintable { &self.base.base.base.base.base.base.base.base }
+    fn as_Paintable_mut(&mut self) -> &mut crate::org::allbinary::graphics::paint::Paintable::Paintable { &mut self.base.base.base.base.base.base.base.base }
+}
+impl crate::org::microemu::graphics::form::CustomDisplayable::CustomDisplayableDyn for CommandCurrentSelectionForm {
+    fn as_CustomDisplayable(&self) -> &crate::org::microemu::graphics::form::CustomDisplayable::CustomDisplayable { &self.base.base.base.base.base.base.base }
+    fn as_CustomDisplayable_mut(&mut self) -> &mut crate::org::microemu::graphics::form::CustomDisplayable::CustomDisplayable { &mut self.base.base.base.base.base.base.base }
+    fn getWidth(&mut self) -> i32 { crate::org::allbinary::graphics::form::PaintableForm::PaintableForm::getWidth(crate::org::allbinary::graphics::form::PaintableForm::PaintableFormDyn::as_PaintableForm_mut(self)) }
+    fn getTitle(&mut self) -> String { crate::org::allbinary::graphics::form::ABCustomForm::ABCustomForm::getTitle(crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn::as_ABCustomForm_mut(self)) }
+    fn hideNotify(&mut self) { crate::org::microemu::graphics::form::CustomForm::CustomForm::hideNotify(crate::org::microemu::graphics::form::CustomForm::CustomFormDyn::as_CustomForm_mut(self)) }
+    fn keyPressed(&mut self, p1: i32) { crate::org::microemu::graphics::form::CustomForm::CustomForm::keyPressed(crate::org::microemu::graphics::form::CustomForm::CustomFormDyn::as_CustomForm_mut(self), p1) }
+    fn keyRepeated(&mut self, p1: i32) { crate::org::microemu::graphics::form::CustomScreen::CustomScreen::keyRepeated(crate::org::microemu::graphics::form::CustomScreen::CustomScreenDyn::as_CustomScreen_mut(self), p1) }
+}
+impl crate::org::microemu::graphics::form::CustomForm::CustomFormDyn for CommandCurrentSelectionForm {
+    fn as_CustomForm(&self) -> &crate::org::microemu::graphics::form::CustomForm::CustomForm { &self.base.base.base.base.base }
+    fn as_CustomForm_mut(&mut self) -> &mut crate::org::microemu::graphics::form::CustomForm::CustomForm { &mut self.base.base.base.base.base }
+    fn getAllitems(&mut self) -> Vec<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>> { crate::org::allbinary::graphics::form::ABCustomForm::ABCustomForm::getAllitems(crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn::as_ABCustomForm_mut(self)) }
     fn append(&mut self, mut item: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>) -> i32 { Self::append(self, item) }
+    fn delete(&mut self, mut itemNum: i32) { Self::delete(self, itemNum) }
+    fn deleteAll(&mut self) { Self::deleteAll(self) }
+    fn get(&mut self, p1: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>> { crate::org::allbinary::graphics::form::ABCustomForm::ABCustomForm::get(crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn::as_ABCustomForm_mut(self), p1) }
     fn insert(&mut self, mut itemNum: i32, mut item: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>) { Self::insert(self, itemNum, item) }
     fn set(&mut self, mut itemNum: i32, mut item: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>) { Self::set(self, itemNum, item) }
-    fn getWidth(&mut self) -> i32 { crate::org::allbinary::graphics::form::PaintableForm::PaintableForm::getWidth(crate::org::allbinary::graphics::form::PaintableForm::PaintableFormDyn::as_PaintableForm_mut(self)) }
+    fn size(&mut self) -> i32 { crate::org::allbinary::graphics::form::ABCustomForm::ABCustomForm::size(crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn::as_ABCustomForm_mut(self)) }
+    fn setSelectedIndex(&mut self, p1: i32) { crate::org::allbinary::graphics::form::ABCustomForm::ABCustomForm::setSelectedIndex(crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn::as_ABCustomForm_mut(self), p1) }
+    fn getSelectedIndex(&mut self) -> i32 { crate::org::allbinary::graphics::form::ABCustomForm::ABCustomForm::getSelectedIndex(crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn::as_ABCustomForm_mut(self)) }
+}
+impl crate::org::microemu::graphics::form::CustomScreen::CustomScreenDyn for CommandCurrentSelectionForm {
+    fn as_CustomScreen(&self) -> &crate::org::microemu::graphics::form::CustomScreen::CustomScreen { &self.base.base.base.base.base.base }
+    fn as_CustomScreen_mut(&mut self) -> &mut crate::org::microemu::graphics::form::CustomScreen::CustomScreen { &mut self.base.base.base.base.base.base }
+    fn traverse(&mut self, p1: i32, p2: i32, p3: i32) -> i32 { crate::org::microemu::graphics::form::CustomForm::CustomForm::traverse(crate::org::microemu::graphics::form::CustomForm::CustomFormDyn::as_CustomForm_mut(self), p1, p2, p3) }
+    fn paintContent(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) -> i32 { crate::org::microemu::graphics::form::CustomForm::CustomForm::paintContent(crate::org::microemu::graphics::form::CustomForm::CustomFormDyn::as_CustomForm_mut(self), p1) }
+}
+impl crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface for CommandCurrentSelectionForm {
     fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::paint(self, graphics) }
-}
-impl crate::org::allbinary::graphics::form::CustomDisplayable::CustomDisplayableDyn for CommandCurrentSelectionForm {
-    fn as_CustomDisplayable(&self) -> &crate::org::allbinary::graphics::form::CustomDisplayable::CustomDisplayable { &self.base.base.base.base.base.base }
-    fn as_CustomDisplayable_mut(&mut self) -> &mut crate::org::allbinary::graphics::form::CustomDisplayable::CustomDisplayable { &mut self.base.base.base.base.base.base }
-}
-impl crate::org::allbinary::graphics::form::CustomScreen::CustomScreenDyn for CommandCurrentSelectionForm {
-    fn as_CustomScreen(&self) -> &crate::org::allbinary::graphics::form::CustomScreen::CustomScreen { &self.base.base.base.base.base }
-    fn as_CustomScreen_mut(&mut self) -> &mut crate::org::allbinary::graphics::form::CustomScreen::CustomScreen { &mut self.base.base.base.base.base }
+    fn paintThreed(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { crate::org::allbinary::graphics::paint::Paintable::Paintable::paintThreed(crate::org::allbinary::graphics::paint::Paintable::PaintableDyn::as_Paintable_mut(self), p1) }
 }
 
 

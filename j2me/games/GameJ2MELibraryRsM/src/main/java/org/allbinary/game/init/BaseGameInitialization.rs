@@ -46,7 +46,7 @@ macro_rules! jcall {
 }
 
 pub struct BaseGameInitialization {
-    pub resourceInitializationArray: Vec<Option<Rc<RefCell<ResourceInitialization>>>>,
+    pub resourceInitializationArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::resource::ResourceInitialization::ResourceInitializationDyn>>>>,
     pub portion: i32,
     pub initialized: bool,
     pub EARLY_RESOURCES: i32,
@@ -69,7 +69,7 @@ impl BaseGameInitialization {
     }
     
 
-    pub fn new_struct(mut resourceInitializationArray: Vec<Option<Rc<RefCell<ResourceInitialization>>>>, mut portion: i32) -> Self {
+    pub fn new_struct(mut resourceInitializationArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::resource::ResourceInitialization::ResourceInitializationDyn>>>>, mut portion: i32) -> Self {
         let mut this = Self {
             resourceInitializationArray: Vec::new(),
             portion: 0,
@@ -90,7 +90,7 @@ impl BaseGameInitialization {
         this
     }
 
-    pub fn new(mut resourceInitializationArray: Vec<Option<Rc<RefCell<ResourceInitialization>>>>, mut portion: i32) -> Option<Rc<RefCell<Self>>> {
+    pub fn new(mut resourceInitializationArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::resource::ResourceInitialization::ResourceInitializationDyn>>>>, mut portion: i32) -> Option<Rc<RefCell<Self>>> {
         Some(Rc::new(RefCell::new(Self::new_struct(resourceInitializationArray, portion))))
     }
     
@@ -131,7 +131,7 @@ impl BaseGameInitialization {
             jcall!(progressCanvas).addNormalPortion(localPortion.clone(), String::from("Motion Input"));
             GameFeatureImageCacheFactory::init();
             jcall!(progressCanvas).addNormalPortion(localPortion.clone(), String::from("Image Cache"));
-            jcall!(self.resourceInitializationArray[(self.EARLY_RESOURCES) as usize]).init();
+            jcall!(self.resourceInitializationArray[(self.EARLY_RESOURCES) as usize]).as_ResourceInitialization_mut().init();
         }
     }
     
@@ -141,16 +141,16 @@ impl BaseGameInitialization {
         let mut resourceLoadingLevelFactory: Option<Rc<RefCell<ResourceLoadingLevelFactory>>> = ResourceLoadingLevelFactory::getInstance();
         if self.resourceAnimationChange() && level == jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_EARLY.clone(); java_field })).getLevel() {
             self.clearResources();
-            jcall!(self.resourceInitializationArray[(self.EARLY_CHANGABLE_RESOURCES) as usize]).init();
+            jcall!(self.resourceInitializationArray[(self.EARLY_CHANGABLE_RESOURCES) as usize]).as_ResourceInitialization_mut().init();
         }
         if self.resourceAnimationChange() && level == jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_ALL.clone(); java_field })).getLevel() {
             if self.allLoaded {
                 self.clearResources();
             }
             if jcall!(jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).getList()).size() == 0 {
-                jcall!(self.resourceInitializationArray[(self.EARLY_CHANGABLE_RESOURCES) as usize]).init();
+                jcall!(self.resourceInitializationArray[(self.EARLY_CHANGABLE_RESOURCES) as usize]).as_ResourceInitialization_mut().init();
             }
-            jcall!(self.resourceInitializationArray[(self.GAME_CHANGABLE_RESOURCES) as usize]).init();
+            jcall!(self.resourceInitializationArray[(self.GAME_CHANGABLE_RESOURCES) as usize]).as_ResourceInitialization_mut().init();
             self.allLoaded = true;
         }
     }

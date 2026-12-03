@@ -76,4 +76,17 @@ impl BasicLayerPlacement {
         self.layerType = layerType.clone();
     }
 }
+pub trait BasicLayerPlacementDyn: std::any::Any {
+    fn as_BasicLayerPlacement(&self) -> &BasicLayerPlacement;
+    fn as_BasicLayerPlacement_mut(&mut self) -> &mut BasicLayerPlacement;
+    fn getWidth(&mut self) -> i32 { BasicLayerPlacement::getWidth(self.as_BasicLayerPlacement_mut()) }
+    fn getHeight(&mut self) -> i32 { BasicLayerPlacement::getHeight(self.as_BasicLayerPlacement_mut()) }
+    fn getLayerType(&mut self) -> Option<Rc<RefCell<LayerPlacementType>>> { BasicLayerPlacement::getLayerType(self.as_BasicLayerPlacement_mut()) }
+    fn setLayerType(&mut self, mut layerType: Option<Rc<RefCell<LayerPlacementType>>>) { BasicLayerPlacement::setLayerType(self.as_BasicLayerPlacement_mut(), layerType) }
+}
+impl BasicLayerPlacementDyn for BasicLayerPlacement {
+    fn as_BasicLayerPlacement(&self) -> &BasicLayerPlacement { self }
+    fn as_BasicLayerPlacement_mut(&mut self) -> &mut BasicLayerPlacement { self }
+}
+
 

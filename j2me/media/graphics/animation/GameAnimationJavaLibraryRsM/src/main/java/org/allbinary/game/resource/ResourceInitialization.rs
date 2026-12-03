@@ -52,6 +52,15 @@ impl std::ops::DerefMut for ResourceInitialization {
     fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
 }
 
+pub trait ResourceInitializationDyn: crate::org::allbinary::init::Init::InitDyn {
+    fn as_ResourceInitialization(&self) -> &ResourceInitialization;
+    fn as_ResourceInitialization_mut(&mut self) -> &mut ResourceInitialization;
+}
+impl ResourceInitializationDyn for ResourceInitialization {
+    fn as_ResourceInitialization(&self) -> &ResourceInitialization { self }
+    fn as_ResourceInitialization_mut(&mut self) -> &mut ResourceInitialization { self }
+}
+
 impl crate::org::allbinary::init::Init::InitDyn for ResourceInitialization {
     fn as_Init(&self) -> &crate::org::allbinary::init::Init::Init { &self.base }
     fn as_Init_mut(&mut self) -> &mut crate::org::allbinary::init::Init::Init { &mut self.base }

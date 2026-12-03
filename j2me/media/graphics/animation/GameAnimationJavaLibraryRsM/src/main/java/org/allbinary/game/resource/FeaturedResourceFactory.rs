@@ -91,7 +91,7 @@ impl FeaturedResourceFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -102,7 +102,7 @@ impl FeaturedResourceFactory {
             let mut featureInterface: Option<Rc<RefCell<dyn GameFeatureControlledInterface>>> = { let java_object = (jcall!(self.list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn GameFeatureControlledInterface>>>>().expect("ClassCastException").clone()) };
             let mut isLoadingLevel: bool = jcall!(featureInterface).isLoadingLevel(level.clone());
             let mut isFeature: bool = jcall!(featureInterface).isFeature();
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(self.GAME_FEATURE_CONTROLLED.clone()).append(jcall!(featureInterface).toString()).append(self.IS_LOADING_LEVEL_LABEL.clone()).append(jcall!(ResourceLoadingLevelFactory::ResourceLoadingLevelFactory::getInstance()).getLevelString(level.clone())).append(({ let java_field = jcall!(CommonSeps::getInstance()).COLON_SEP.clone(); java_field }).clone()).appendboolean(isLoadingLevel.clone()).append(self.IS_FEATURE.clone()).appendboolean(isFeature.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(self.GAME_FEATURE_CONTROLLED.clone()).append({ let java_argument = jcall!(featureInterface).toString(); java_argument }).append(self.IS_LOADING_LEVEL_LABEL.clone()).append({ let java_argument = jcall!(ResourceLoadingLevelFactory::ResourceLoadingLevelFactory::getInstance()).getLevelString(level.clone()); java_argument }).append(({ let java_field = jcall!(CommonSeps::getInstance()).COLON_SEP.clone(); java_field }).clone()).appendboolean(isLoadingLevel.clone()).append(self.IS_FEATURE.clone()).appendboolean(isFeature.clone()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             if isLoadingLevel && isFeature {
                 jcall!(featureInterface).init(level.clone());
             }
@@ -116,7 +116,7 @@ impl FeaturedResourceFactory {
         jcall!(stringBuffer).appendboolean(jcall!(features).isFeature(({ let java_field = jcall!(graphicsFeatureFactory).IMAGE_GRAPHICS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)));
         { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         if jcall!(features).isFeature(({ let java_field = jcall!(graphicsFeatureFactory).IMAGE_GRAPHICS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
-            jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
+            { let java_receiver = stringBuffer.clone(); let java_arguments = (0, jcall!(stringBuffer).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
             jcall!(stringBuffer).append(self.IMAGE_GRAPHICS_ARRAY.clone());
             jcall!(stringBuffer).appendboolean(jcall!(features).isFeature(({ let java_field = jcall!(graphicsFeatureFactory).IMAGE_TO_ARRAY_GRAPHICS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)));
             jcall!(stringBuffer).append(self.IMAGE_GRAPHICS_ROTATION.clone());
@@ -136,13 +136,42 @@ impl FeaturedResourceFactory {
     
 
     pub fn add(&mut self, mut featureInterface: Option<Rc<RefCell<dyn GameFeatureControlledInterface>>>) {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }).clone()).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(featureInterface.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }).clone()).append({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java_into_object(featureInterface.clone())); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         jcall!(self.list).add(crate::java_into_object(featureInterface.clone()));
     }
     
 
     pub fn getList(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
         return self.list.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " FeaturedResourceFactory ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::resource::FeaturedResourceFactory::FeaturedResourceFactoryDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::resource::FeaturedResourceFactory::FeaturedResourceFactoryDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            list: None,
+            commonStrings: None,
+            ANIMATION_FEATURES: String::new(),
+            IMAGE_LABEL: String::new(),
+            IMAGE_GRAPHICS_ARRAY: String::new(),
+            IMAGE_GRAPHICS_ROTATION: String::new(),
+            SPRITE_QUARTER: String::new(),
+            SPRITE_FULL: String::new(),
+            IS_LOADING_LEVEL_LABEL: String::new(),
+            IS_FEATURE: String::new(),
+            GAME_FEATURE_CONTROLLED: String::new(),
+        }
     }
 }
 pub trait FeaturedResourceFactoryDyn: std::any::Any {

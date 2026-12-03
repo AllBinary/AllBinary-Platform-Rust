@@ -49,30 +49,35 @@ impl GameInitializationUtil {
     }
 
     pub fn new_struct() -> Self {
-        let mut this = Self {
-            EVENT: None,
-        };
-        this
+        let mut java_value = Self::default_struct();
+        java_value.init_struct();
+        java_value
+    }
+
+    // The Java default constructor on the object (base default constructor and field initializers)
+    pub fn init_struct(&mut self) {
+        let this: &mut Self = self;
+        this.EVENT = GameInitializedEvent::new(crate::java_into_object(crate::java::lang::JavaSelf::java_self::<crate::org::allbinary::game::init::GameInitializationUtil::GameInitializationUtil>(crate::java::lang::JavaSelf::java_self_address(&*this))));
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        { let this = Some(Rc::new(RefCell::new(Self::new_struct())));
-        jcall!(this).EVENT = GameInitializedEvent::new((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()));
-        this }
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
+        this
     }
     
 
     // throws Exception
-    pub fn initDemo(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut canvas: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>>>, mut gameInitializationInterfaceFactoryInterface: Option<Rc<RefCell<BasicBuildGameInitializerFactory>>>) {
+    pub fn initDemo(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut canvas: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>>>, mut gameInitializationInterfaceFactoryInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::init::BasicBuildGameInitializerFactory::BasicBuildGameInitializerFactoryDyn>>>) {
         let mut mainFeatureFactory: Option<Rc<RefCell<MainFeatureFactory>>> = MainFeatureFactory::getInstance();
         if jcall!(ChangedGameFeatureListener::getInstance()).isChangedFeature(({ let java_field = jcall!(mainFeatureFactory).STATIC.clone(); java_field }).clone()) {
-            let mut gameInitializationInterface: Option<Rc<RefCell<dyn GameInitializationInterface>>> = jcall!(gameInitializationInterfaceFactoryInterface).getInstance();
+            let mut gameInitializationInterface: Option<Rc<RefCell<dyn GameInitializationInterface>>> = crate::org::allbinary::game::init::GameInitializationInterfaceFactoryInterface::GameInitializationInterfaceFactoryInterface::getInstance(&mut *jcall!(gameInitializationInterfaceFactoryInterface));
             let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
             if jcall!(features).isFeature(({ let java_field = jcall!(mainFeatureFactory).LOAD_ALL.clone(); java_field }).clone()) {
                 self.initGame(abeClientInformation.clone(), canvas.clone(), gameInitializationInterfaceFactoryInterface.clone());
             } else if jcall!(features).isFeature(({ let java_field = jcall!(mainFeatureFactory).LOAD_ONDEMAND.clone(); java_field }).clone()) {
                 let mut resourceLoadingLevelFactory: Option<Rc<RefCell<ResourceLoadingLevelFactory>>> = ResourceLoadingLevelFactory::getInstance();
-                jcall!(gameInitializationInterface).init(abeClientInformation.clone(), jcall!(canvas).getCustomCommandListener(), jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_EARLY.clone(); java_field })).getLevel());
+                jcall!(gameInitializationInterface).init(abeClientInformation.clone(), { let java_argument = jcall!(canvas).getCustomCommandListener(); java_argument }, jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_EARLY.clone(); java_field })).getLevel());
                 jcall!(self.EVENT).setResourceLoadingLevel(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_EARLY.clone(); java_field }).clone());
             } else {
                 panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("No Loading Feature Available"))));
@@ -83,11 +88,11 @@ impl GameInitializationUtil {
     
 
     // throws Exception
-    pub fn initGame(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut canvas: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>>>, mut gameInitializationInterfaceFactoryInterface: Option<Rc<RefCell<BasicBuildGameInitializerFactory>>>) {
+    pub fn initGame(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut canvas: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>>>, mut gameInitializationInterfaceFactoryInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::init::BasicBuildGameInitializerFactory::BasicBuildGameInitializerFactoryDyn>>>) {
         if jcall!(ChangedGameFeatureListener::getInstance()).isChangedFeature(({ let java_field = jcall!(MainFeatureFactory::getInstance()).STATIC.clone(); java_field }).clone()) {
-            let mut gameInitializationInterface: Option<Rc<RefCell<dyn GameInitializationInterface>>> = jcall!(gameInitializationInterfaceFactoryInterface).getInstance();
+            let mut gameInitializationInterface: Option<Rc<RefCell<dyn GameInitializationInterface>>> = crate::org::allbinary::game::init::GameInitializationInterfaceFactoryInterface::GameInitializationInterfaceFactoryInterface::getInstance(&mut *jcall!(gameInitializationInterfaceFactoryInterface));
             let mut resourceLoadingLevelFactory: Option<Rc<RefCell<ResourceLoadingLevelFactory>>> = ResourceLoadingLevelFactory::getInstance();
-            jcall!(gameInitializationInterface).init(abeClientInformation.clone(), jcall!(canvas).getCustomCommandListener(), jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_ALL.clone(); java_field })).getLevel());
+            jcall!(gameInitializationInterface).init(abeClientInformation.clone(), { let java_argument = jcall!(canvas).getCustomCommandListener(); java_argument }, jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_ALL.clone(); java_field })).getLevel());
             jcall!(self.EVENT).setResourceLoadingLevel(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_ALL.clone(); java_field }).clone());
             jcall!(GameInitializedEventHandler::getInstance()).fireEvent(self.EVENT.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
             jcall!(ChangedGameFeatureListener::getInstance()).remove(({ let java_field = jcall!(MainFeatureFactory::getInstance()).STATIC.clone(); java_field }).clone());
@@ -97,6 +102,23 @@ impl GameInitializationUtil {
 
     pub fn getInstance() -> Option<Rc<RefCell<GameInitializationUtil>>> {
         return GameInitializationUtil_instance.with(Clone::clone).clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GameInitializationUtil ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            EVENT: None,
+        }
     }
 }
 

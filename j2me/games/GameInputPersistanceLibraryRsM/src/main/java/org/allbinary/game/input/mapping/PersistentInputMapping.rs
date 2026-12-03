@@ -68,7 +68,7 @@ impl PersistentInputMapping {
         if match (&unsafe { PersistentInputMapping_instance.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             unsafe { *PersistentInputMapping_instance = crate::java_into_object(PersistentInputMapping::new(({ let java_field = jcall!(GamePersistanceStrings::getInstance()).SAVED_INPUT_CONFIGURATION_RECORD_ID.clone(); java_field }).clone())) };
         }
-        return { let java_object = (unsafe { PersistentInputMapping_instance.clone() }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn PersistentInputMappingDyn>>>>().expect("ClassCastException").clone()) };
+        return { let erased = (unsafe { PersistentInputMapping_instance.clone() }).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn PersistentInputMappingDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMapping>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn PersistentInputMappingDyn>>) }) };
     }
     
 
@@ -132,7 +132,7 @@ impl PersistentInputMapping {
     pub fn save(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>) {
         { let java_receiver = self.inputPersistance.clone(); let java_arguments = (abeClientInformation.clone(), { let java_argument = jcall!(self.getInputMapping()).getHashtable(); java_argument },); jcall!(java_receiver).save(java_arguments.0, java_arguments.1); };
         { let java_receiver = self.inputMappingEvent.clone(); let java_arguments = (self.getInputMapping(),); jcall!(java_receiver).setInputToGameKeyMapping(java_arguments.0); };
-        if self.getInputMappingEventListenerInterface().is_some() {
+        if !crate::java::lang::JavaSelf::java_is_null(&(self.getInputMappingEventListenerInterface())) {
             jcall!(self.getInputMappingEventListenerInterface()).onInputMappingEvent(self.inputMappingEvent.clone());
         }
     }
@@ -165,8 +165,8 @@ impl PersistentInputMapping {
             hashtable = { let java_value = ({ let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
             enumeration = { let java_value = (jcall!(hashtable).keys()).clone(); java_value };
             while jcall!(self.enumerationUtil).hasMoreElements(enumeration.clone()) {
-                mappedToInput = { let java_value = ({ let java_object = (jcall!(self.enumerationUtil).nextElement(enumeration.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
-                gameActionInput = { let java_value = ({ let java_object = (jcall!(hashtable).get(crate::java_into_object(mappedToInput.clone()))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
+                mappedToInput = { let java_value = ({ let erased = (jcall!(self.enumerationUtil).nextElement(enumeration.clone())).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::input::Input::Input>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>) }) }).clone(); java_value };
+                gameActionInput = { let java_value = ({ let erased = (jcall!(hashtable).get(crate::java_into_object(mappedToInput.clone()))).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::input::Input::Input>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>) }) }).clone(); java_value };
                 totalMappedTo += 1;
                 jcall!(self.getInputMapping()).add(gameActionInput.clone(), mappedToInput.clone());
             }

@@ -46,23 +46,37 @@ impl LimitCommandsVisitor {
             isNotSmallDisplay: false,
         };
         let mut displayInfo: Option<Rc<RefCell<DisplayInfoSingleton>>> = DisplayInfoSingleton::getInstance();
-        this.isNotSmallDisplay = { let java_value = ((jcall!(displayInfo).isPortrait() && jcall!(displayInfo).getLastHeight() > ({ let java_field = jcall!(ScreenInfo::getInstance()).SMALL_WIDTH.clone(); java_field })) || (!jcall!(displayInfo).isPortrait() && jcall!(displayInfo).getLastHeight() > ({ let java_field = jcall!(ScreenInfo::getInstance()).SMALL_HEIGHT.clone(); java_field }))).clone(); java_value };
+        this.isNotSmallDisplay = { let java_value = (({ let java_value = (({ let java_value = jcall!(displayInfo).isPortrait(); java_value }) && ({ let java_value = jcall!(displayInfo).getLastHeight(); java_value }) > ({ let java_field = jcall!(ScreenInfo::getInstance()).SMALL_WIDTH.clone(); java_field })); java_value }) || (({ let java_value = !jcall!(displayInfo).isPortrait(); java_value }) && ({ let java_value = jcall!(displayInfo).getLastHeight(); java_value }) > ({ let java_field = jcall!(ScreenInfo::getInstance()).SMALL_HEIGHT.clone(); java_field }))).clone(); java_value };
         this
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
     pub fn visit(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
-        let mut command: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>> = { let java_object = (anyType).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>>().expect("ClassCastException").clone()) };
+        let mut command: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>> = { let erased = (anyType).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::javax::microedition::lcdui::Command::Command>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>) }) };
         let mut booleanFactory: Option<Rc<RefCell<BooleanFactory>>> = BooleanFactory::getInstance();
-        if self.isNotSmallDisplay || jcall!(command).getPriority() == 1 || match (&command, &({ let java_field = jcall!(GameCommandsFactory::getInstance()).EXIT_COMMAND.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || match (&command, &({ let java_field = jcall!(GameCommandsFactory::getInstance()).EXIT_WITHOUT_PROGRESS_COMMAND.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if ({ let java_value = ({ let java_value = self.isNotSmallDisplay || jcall!(command).getPriority() == 1; java_value }) || match (&command, &({ let java_field = jcall!(GameCommandsFactory::getInstance()).EXIT_COMMAND.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false }; java_value }) || match (&command, &({ let java_field = jcall!(GameCommandsFactory::getInstance()).EXIT_WITHOUT_PROGRESS_COMMAND.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             return crate::java_into_object(({ let java_field = jcall!(booleanFactory).TRUE.clone(); java_field }).clone());
         } else {
             return crate::java_into_object(({ let java_field = jcall!(booleanFactory).FALSE.clone(); java_field }).clone());
         }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::visitor::VisitorInterface::VisitorInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::VisitorInterface::VisitorInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " LimitCommandsVisitor Visitor ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " LimitCommandsVisitor Visitor ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>>));
+        }
+        this
     }
 }
 impl std::ops::Deref for LimitCommandsVisitor {

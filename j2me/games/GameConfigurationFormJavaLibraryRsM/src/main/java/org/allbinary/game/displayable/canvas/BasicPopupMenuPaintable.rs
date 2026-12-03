@@ -71,36 +71,32 @@ impl BasicPopupMenuPaintable {
     
 
     pub fn new_struct(mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Self {
-        let mut this = Self {
-            base: Paintable::new_struct(),
-            basicSetColorUtil: None,
-            drawStringUtil: None,
-            label: String::new(),
-            foregroundBasicColor: None,
-            myFontProcessor: None,
-            rectangle: None,
-            BORDER: 0,
-            heightOffset: 0,
-            offset: 0,
-            animationInterface: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(rectangle, backgroundBasicColor, foregroundBasicColor);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) {
+        let this: &mut Self = self;
+    this.base = Paintable::new_struct();
         this.basicSetColorUtil = BasicColorSetUtil::getInstance();
         this.drawStringUtil = DrawVerticalStringUtil::getInstance();
+        this.myFontProcessor = UpdateMyFontProcessor::new(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*this)))).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>);
         this.foregroundBasicColor = foregroundBasicColor.clone();
         this.label = { let java_value = (BasicPopupMenuPaintable_NAME.with(Clone::clone)).clone(); java_value }.clone();
         this.rectangle = rectangle.clone();
-        if J2MEUtil::isJ2ME() || J2MEUtil::isHTML() {
+        if ({ let java_value = J2MEUtil::isJ2ME(); java_value }) || J2MEUtil::isHTML() {
             this.animationInterface = { let java_value = (jcall!(NullAnimationFactory::getFactoryInstance()).getInstance(0)).clone(); java_value };
         } else {
-            this.animationInterface = { let java_value = (RectangleFilledAnimation::new(jcall!(this.rectangle).getWidth(), jcall!(this.rectangle).getHeight(), ({ let java_field = jcall!(BasicColorFactory::getInstance()).TRANSPARENT_GREY.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>)).clone(); java_value };
+            this.animationInterface = { let java_value = (RectangleFilledAnimation::new({ let java_argument = jcall!(this.rectangle).getWidth(); java_argument }, { let java_argument = jcall!(this.rectangle).getHeight(); java_argument }, { let java_argument = ({ let java_field = jcall!(BasicColorFactory::getInstance()).TRANSPARENT_GREY.clone(); java_field }).clone(); java_argument }).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>)).clone(); java_value };
         }
-        this.init(rectangle.clone());
-        this
+        { let java_arguments = (rectangle.clone(),); this.init(java_arguments.0) };
     }
 
     pub fn new(mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(rectangle.clone(), backgroundBasicColor.clone(), foregroundBasicColor.clone()))));
-        jcall!(this).myFontProcessor = UpdateMyFontProcessor::new(this.clone().map(|reference| reference as Rc<RefCell<dyn UpdateMyFontInterface>>)).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>);
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(rectangle, backgroundBasicColor, foregroundBasicColor);
         this
     }
     
@@ -113,19 +109,19 @@ impl BasicPopupMenuPaintable {
         let mut BORDER: i32 = 0;
         if J2MEUtil::isHTML() || isOpenGL {
             BORDER = { let java_value = (MyFontProcessor::defaultCharWidth(font.clone()) / 2).clone(); java_value };
-        } else if AndroidUtil::isAndroid() || J2MEUtil::isJ2SE() || unsafe { crate::org::allbinary::game::layer::SWTUtil::SWTUtil_isSWT.clone() } {
+        } else if ({ let java_value = AndroidUtil::isAndroid(); java_value }) || J2MEUtil::isJ2SE() || unsafe { crate::org::allbinary::game::layer::SWTUtil::SWTUtil_isSWT.clone() } {
             BORDER = { let java_value = (MyFontProcessor::defaultCharWidth(font.clone())).clone(); java_value };
         } else {
             BORDER = { let java_value = (MyFontProcessor::defaultCharWidth(font.clone()) * 2).clone(); java_value };
         }
         self.BORDER = BORDER.clone();
-        self.heightOffset = { let java_value = (jcall!(self.rectangle).getHeight() - (jcall!(font).getHeight() * (BasicPopupMenuPaintable_NAME.with(Clone::clone).chars().count() as i32))).clone(); java_value };
+        self.heightOffset = { let java_value = (({ let java_value = jcall!(self.rectangle).getHeight(); java_value }) - (({ let java_value = crate::javax::microedition::lcdui::Font::Font::getHeightOnReference((font).clone()); java_value }) * (BasicPopupMenuPaintable_NAME.with(Clone::clone).chars().count() as i32))).clone(); java_value };
         if jcall!(OpenGLFeatureUtil::getInstance()).isAnyThreed() {
-            self.heightOffset -= jcall!(font).getHeight() + 2;
+            self.heightOffset -= crate::javax::microedition::lcdui::Font::Font::getHeightOnReference((font).clone()) + 2;
             if AndroidUtil::isAndroid() {
-                self.heightOffset = { let java_value = (jcall!(font).getHeight()).clone(); java_value };
+                self.heightOffset = { let java_value = (crate::javax::microedition::lcdui::Font::Font::getHeightOnReference((font).clone())).clone(); java_value };
             } else {
-                self.heightOffset -= jcall!(font).getHeight() + 2;
+                self.heightOffset -= crate::javax::microedition::lcdui::Font::Font::getHeightOnReference((font).clone()) + 2;
             }
         }
         self.offset = { let java_value = ((self.heightOffset >> 1) + ((if jcall!(SWTJOGLProcessor::getInstance()).isJOGL() { 4 } else { 0 }))).clone(); java_value };
@@ -138,9 +134,9 @@ impl BasicPopupMenuPaintable {
         self.rectangle = rectangle.clone();
         let mut width: i32 = jcall!(self.rectangle).getWidth();
         let mut height: i32 = jcall!(self.rectangle).getHeight();
-        if J2MEUtil::isJ2ME() || J2MEUtil::isHTML() {
+        if ({ let java_value = J2MEUtil::isJ2ME(); java_value }) || J2MEUtil::isHTML() {
         } else {
-            let mut rectangleFilledAnimation: Option<Rc<RefCell<dyn crate::org::allbinary::animation::vector::RectangleFilledAnimation::RectangleFilledAnimationDyn>>> = panic!("ClassCastException: a Rust dyn Animation cannot be cast to RectangleFilledAnimation");
+            let mut rectangleFilledAnimation: Option<Rc<RefCell<dyn crate::org::allbinary::animation::vector::RectangleFilledAnimation::RectangleFilledAnimationDyn>>> = (self.animationInterface).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::animation::vector::RectangleFilledAnimation::RectangleFilledAnimationDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"));
             jcall!(rectangleFilledAnimation).setWidth(width.clone());
             jcall!(rectangleFilledAnimation).setHeight(height.clone());
         }
@@ -158,6 +154,38 @@ impl BasicPopupMenuPaintable {
         jcall!(self.basicSetColorUtil).setBasicColorP(graphics.clone(), self.foregroundBasicColor.clone());
         jcall!(self.drawStringUtil).paintVerticle(graphics.clone(), self.label.clone(), x + self.BORDER, y + self.offset, 0);
         jcall!(graphics).drawRect(x.clone(), y.clone(), width.clone(), height.clone());
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn UpdateMyFontInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " BasicPopupMenuPaintable Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " BasicPopupMenuPaintable Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: Paintable::default_struct(),
+            basicSetColorUtil: None,
+            drawStringUtil: None,
+            label: String::new(),
+            foregroundBasicColor: None,
+            myFontProcessor: None,
+            rectangle: None,
+            BORDER: 0,
+            heightOffset: 0,
+            offset: 0,
+            animationInterface: None,
+        }
     }
 }
 impl std::ops::Deref for BasicPopupMenuPaintable {

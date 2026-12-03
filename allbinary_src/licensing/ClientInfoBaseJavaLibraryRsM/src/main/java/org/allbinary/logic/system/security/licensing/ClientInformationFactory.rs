@@ -58,4 +58,14 @@ impl ClientInformationFactory {
         return ClientInformation::new(({ let java_field = jcall!(stringUtil).NULL_STRING.clone(); java_field }).clone(), ({ let java_field = jcall!(stringUtil).NULL_STRING.clone(); java_field }).clone(), ({ let java_field = jcall!(stringUtil).NULL_STRING.clone(); java_field }).clone(), ({ let java_field = jcall!(stringUtil).NULL_STRING.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn>>);
     }
 }
+pub trait ClientInformationFactoryDyn: std::any::Any {
+    fn as_ClientInformationFactory(&self) -> &ClientInformationFactory;
+    fn as_ClientInformationFactory_mut(&mut self) -> &mut ClientInformationFactory;
+    fn getInstance(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn>>> { ClientInformationFactory::getInstance(self.as_ClientInformationFactory_mut()) }
+}
+impl ClientInformationFactoryDyn for ClientInformationFactory {
+    fn as_ClientInformationFactory(&self) -> &ClientInformationFactory { self }
+    fn as_ClientInformationFactory_mut(&mut self) -> &mut ClientInformationFactory { self }
+}
+
 

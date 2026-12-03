@@ -57,7 +57,7 @@ impl FeaturedAnimationInterfaceFactoryInterfaceFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -83,23 +83,23 @@ impl FeaturedAnimationInterfaceFactoryInterfaceFactory {
             if jcall!(featureInterface).isFeature() {
                 let mut rectangle: Option<Rc<RefCell<Rectangle>>> = jcall!(featureInterface).getRectangle(resource.clone());
                 if !match (&rectangle, &crate::org::allbinary::graphics::RectangleFactory::RectangleFactory_SINGLETON.with(Clone::clone)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                    return Rectangle::new(jcall!(pointFactory).createXY(x.clone(), y.clone()), ((jcall!(rectangle).getWidth() * scale) >> 1).clone(), ((jcall!(rectangle).getHeight() * scale) >> 1).clone());
+                    return Rectangle::new({ let java_argument = jcall!(pointFactory).createXY(x.clone(), y.clone()); java_argument }, { let java_argument = ((jcall!(rectangle).getWidth() * scale) >> 1).clone(); java_argument }, { let java_argument = ((jcall!(rectangle).getHeight() * scale) >> 1).clone(); java_argument });
                 }
             }
         }
-        panic!("{:?}", format!("{}: {:?}", "Exception", (jcall!(StringMaker::new()).append(String::from("No rectangle available for current feature selection or Resource: ")).append(resource.clone()).toString())));
+        panic!("{:?}", format!("{}: {:?}", "Exception", ({ let java_argument = jcall!(StringMaker::new()).append(String::from("No rectangle available for current feature selection or Resource: ")).append(resource.clone()).toString(); java_argument })));
     }
     
 
     // throws Exception
     pub fn getProcedural(&mut self, mut resource: String) -> Option<Rc<RefCell<dyn ProceduralAnimationInterfaceFactoryInterface>>> {
-        return (|| -> Option<Rc<RefCell<dyn ProceduralAnimationInterfaceFactoryInterface>>> { panic!("ClassCastException: a Rust dyn BasicAnimationInterfaceFactoryInterface cannot be cast to dyn ProceduralAnimationInterfaceFactoryInterface") })();
+        return { let source = (self.getBasicAnimationInterfaceFactoryInstance(resource.clone())).clone(); source.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn ProceduralAnimationInterfaceFactoryInterface, _>(&source).expect("ClassCastException: incompatible Java interface")) };
     }
     
 
     // throws Exception
     pub fn get(&mut self, mut resource: String) -> Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>> {
-        return (|| -> Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>> { panic!("ClassCastException: a Rust dyn BasicAnimationInterfaceFactoryInterface cannot be cast to dyn AnimationInterfaceFactoryInterface") })();
+        return { let source = (self.getBasicAnimationInterfaceFactoryInstance(resource.clone())).clone(); source.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn AnimationInterfaceFactoryInterface, _>(&source).expect("ClassCastException: incompatible Java interface")) };
     }
     
 
@@ -134,7 +134,7 @@ impl FeaturedAnimationInterfaceFactoryInterfaceFactory {
             jcall!(stringBuffer).append(FOR_FACTORIES.clone());
             let mut size2: i32 = jcall!(resourceTypeAvailableList).size();
             for index in (0..size2) {
-                jcall!(stringBuffer).append({ let java_object = (jcall!(resourceTypeAvailableList).get(index.clone())).clone(); let value = jcall!(java_object); let value = value.as_ref(); if let Some(text) = value.downcast_ref::<String>() { text.clone() } else if let Some(number) = value.downcast_ref::<i32>() { number.to_string() } else if let Some(number) = value.downcast_ref::<i64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f32>() { number.to_string() } else { format!("{:?}", value.type_id()) } });
+                jcall!(stringBuffer).append({ let java_argument = { let java_object = (jcall!(resourceTypeAvailableList).get(index.clone())).clone(); let value = jcall!(java_object); let value = value.as_ref(); if let Some(text) = value.downcast_ref::<String>() { text.clone() } else if let Some(number) = value.downcast_ref::<i32>() { number.to_string() } else if let Some(number) = value.downcast_ref::<i64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f32>() { number.to_string() } else { format!("{:?}", value.type_id()) } }; java_argument });
                 jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).COMMA_SEP.clone(); java_field }).clone());
             }
             jcall!(stringBuffer).append(FOR_RESOURCE.clone());
@@ -143,24 +143,37 @@ impl FeaturedAnimationInterfaceFactoryInterfaceFactory {
                 jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }).clone());
                 featureInterface = { let java_value = ({ let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn FeatureResourceAnimationInterfaceFactoryInterface>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
                 if jcall!(featureInterface).isFeature() {
-                    jcall!(stringBuffer).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(featureInterface.clone())));
+                    jcall!(stringBuffer).append({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java_into_object(featureInterface.clone())); java_argument });
                     jcall!(stringBuffer).append(HAS_KEY.clone());
-                    jcall!(stringBuffer).appendint(jcall!(jcall!(featureInterface).getHashtable()).size());
+                    jcall!(stringBuffer).appendint({ let java_argument = jcall!(jcall!(featureInterface).getHashtable()).size(); java_argument });
                     jcall!(stringBuffer).append(RESOURCES_LABEL.clone());
                 }
             }
-            panic!("{:?}", format!("{}: {:?}", "Exception", (jcall!(stringBuffer).toString())));
+            panic!("{:?}", format!("{}: {:?}", "Exception", ({ let java_argument = jcall!(stringBuffer).toString(); java_argument })));
         } else {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             for index in (0..size) {
                 featureInterface = { let java_value = ({ let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn FeatureResourceAnimationInterfaceFactoryInterface>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
-                jcall!(stringBuffer).append(jcall!(featureInterface).toString());
+                jcall!(stringBuffer).append({ let java_argument = jcall!(featureInterface).toString(); java_argument });
                 jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone());
             }
             let mut result: String = jcall!(stringBuffer).toString();
-            jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
-            panic!("{:?}", format!("{}: {:?}", "Exception", (jcall!(stringBuffer).append(String::from("No feature resource type available for Resource: ")).append(resource.clone()).append(String::from(" Resource Factories Available: ")).append(result.clone()).toString())));
+            { let java_receiver = stringBuffer.clone(); let java_arguments = (0, jcall!(stringBuffer).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
+            panic!("{:?}", format!("{}: {:?}", "Exception", ({ let java_argument = jcall!(stringBuffer).append(String::from("No feature resource type available for Resource: ")).append(resource.clone()).append(String::from(" Resource Factories Available: ")).append(result.clone()).toString(); java_argument })));
         }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " FeaturedAnimationInterfaceFactoryInterfaceFactory FeaturedResourceFactory ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::resource::FeaturedResourceFactory::FeaturedResourceFactoryDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::resource::FeaturedResourceFactory::FeaturedResourceFactoryDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " FeaturedAnimationInterfaceFactoryInterfaceFactory FeaturedResourceFactory ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::resource::FeaturedResourceFactory::FeaturedResourceFactoryDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::resource::FeaturedResourceFactory::FeaturedResourceFactoryDyn>>));
+        }
+        this
     }
 }
 impl std::ops::Deref for FeaturedAnimationInterfaceFactoryInterfaceFactory {

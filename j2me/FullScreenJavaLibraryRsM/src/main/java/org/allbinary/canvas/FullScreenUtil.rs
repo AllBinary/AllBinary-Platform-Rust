@@ -60,8 +60,8 @@ impl FullScreenUtil {
 
     // throws Exception
     pub fn initOnRun(&mut self, mut fullScreenInterface: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>>, mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>) {
-        jcall!(((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn>>> { panic!("ClassCastException: a Rust dyn Canvas cannot be cast to RunnableCanvas") })())).as_RunnableCanvas_mut().waitOnNotify(0_i64.clone());
-        if commandListener.is_some() {
+        jcall!(((fullScreenInterface).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class")))).as_RunnableCanvas_mut().waitOnNotify(0_i64.clone());
+        if !crate::java::lang::JavaSelf::java_is_null(&(commandListener)) {
             self.init(fullScreenInterface.clone());
         }
     }
@@ -90,6 +90,12 @@ impl FullScreenUtil {
 
     pub fn isScreenChangeCanvas(&mut self, mut fullScreenInterface: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>>) -> bool {
         return { let java_arguments = (jcall!(fullScreenInterface).isFullScreenMode(),); self.isScreenChange(java_arguments.0) };
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 

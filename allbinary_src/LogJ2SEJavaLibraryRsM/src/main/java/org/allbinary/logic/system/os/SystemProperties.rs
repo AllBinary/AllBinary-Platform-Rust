@@ -67,22 +67,22 @@ impl SystemProperties {
     
 
     pub fn getName(&mut self) -> String {
-        return match self.OS_NAME.clone().as_str() { "os.name" => std::env::consts::OS.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), java_other => crate::java::lang::SystemProperties::java_system_get_property(java_other).unwrap_or_default() };
+        return match self.OS_NAME.clone().as_str() { "os.name" => match std::env::consts::OS { "windows" => "Windows", "linux" => "Linux", "macos" => "Mac OS X", other => other }.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), java_other => crate::java::lang::SystemProperties::java_system_get_property(java_other).unwrap_or_default() };
     }
     
 
     pub fn getArch(&mut self) -> String {
-        return match self.OS_ARCH.clone().as_str() { "os.name" => std::env::consts::OS.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), java_other => crate::java::lang::SystemProperties::java_system_get_property(java_other).unwrap_or_default() };
+        return match self.OS_ARCH.clone().as_str() { "os.name" => match std::env::consts::OS { "windows" => "Windows", "linux" => "Linux", "macos" => "Mac OS X", other => other }.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), java_other => crate::java::lang::SystemProperties::java_system_get_property(java_other).unwrap_or_default() };
     }
     
 
     pub fn getVersion(&mut self) -> String {
-        return match self.OS_VERSION.clone().as_str() { "os.name" => std::env::consts::OS.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), java_other => crate::java::lang::SystemProperties::java_system_get_property(java_other).unwrap_or_default() };
+        return match self.OS_VERSION.clone().as_str() { "os.name" => match std::env::consts::OS { "windows" => "Windows", "linux" => "Linux", "macos" => "Mac OS X", other => other }.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), java_other => crate::java::lang::SystemProperties::java_system_get_property(java_other).unwrap_or_default() };
     }
     
 
     pub fn getUserHomePath(&mut self) -> String {
-        return match self.USER_HOME.clone().as_str() { "os.name" => std::env::consts::OS.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), java_other => crate::java::lang::SystemProperties::java_system_get_property(java_other).unwrap_or_default() };
+        return match self.USER_HOME.clone().as_str() { "os.name" => match std::env::consts::OS { "windows" => "Windows", "linux" => "Linux", "macos" => "Mac OS X", other => other }.to_string(), "os.arch" => std::env::consts::ARCH.to_string(), "user.home" => std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_default(), java_other => crate::java::lang::SystemProperties::java_system_get_property(java_other).unwrap_or_default() };
     }
 }
 

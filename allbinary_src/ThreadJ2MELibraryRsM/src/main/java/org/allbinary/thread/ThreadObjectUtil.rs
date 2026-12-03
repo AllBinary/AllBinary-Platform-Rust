@@ -35,7 +35,7 @@ impl ThreadObjectUtil {
         let mut this = Self {
             NULL_PRIORITY_RUNNABLE: None,
         };
-        this.NULL_PRIORITY_RUNNABLE = NullPriorityRunnable::new().map(|reference| reference as Rc<RefCell<dyn PriorityRunnable>>).map(|reference| reference as Rc<RefCell<dyn PriorityRunnable>>);
+        this.NULL_PRIORITY_RUNNABLE = NullPriorityRunnable::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::thread::PriorityRunnable::PriorityRunnable>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::thread::PriorityRunnable::PriorityRunnable>>);
         this
     }
 
@@ -69,6 +69,13 @@ impl ThreadObjectUtil {
     pub fn processThread(&mut self, mut runnable: Option<Rc<RefCell<dyn Runnable>>>) {
         let mut thread: Option<Rc<RefCell<Thread>>> = Thread::new1(runnable.clone());
         jcall!(thread).start();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            NULL_PRIORITY_RUNNABLE: None,
+        }
     }
 }
 

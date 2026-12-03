@@ -69,22 +69,20 @@ impl AllBinaryMidlet {
         if match (&unsafe { AllBinaryMidlet_NULL_ALLBINARY_MIDLET.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             unsafe { *AllBinaryMidlet_NULL_ALLBINARY_MIDLET = crate::java_into_object(AllBinaryMidlet::new()) };
         }
-        return { let java_object = (unsafe { AllBinaryMidlet_NULL_ALLBINARY_MIDLET.clone() }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn AllBinaryMidletDyn>>>>().expect("ClassCastException").clone()) };
+        return { let erased = (unsafe { AllBinaryMidlet_NULL_ALLBINARY_MIDLET.clone() }).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn AllBinaryMidletDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidlet>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn AllBinaryMidletDyn>>) }) };
     }
     
 
     pub fn new_struct() -> Self {
-        let mut this = Self {
-            base: MIDlet::new_struct(),
-            logUtil: None,
-            commonStrings: None,
-            SET_DISPLAY: String::new(),
-            SETTING_: String::new(),
-            _DISPLAY_: String::new(),
-            SETTING_NO_TITLE: String::new(),
-            hashtable: None,
-            midletDestroyed: false,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct();
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self) {
+        let this: &mut Self = self;
+    this.base.init_struct();
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
         this.SET_DISPLAY = String::from("setDisplay");
@@ -93,11 +91,12 @@ impl AllBinaryMidlet {
         this.SETTING_NO_TITLE = String::from("Setting: No Title, Display: ");
         this.hashtable = jcall!(StdUtil::getInstance()).createHashtable();
         jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("AllBinaryMidlet::AllBinaryMidlet"));
-        this
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
+        this
     }
     
 
@@ -105,20 +104,20 @@ impl AllBinaryMidlet {
         let mut title: String = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         if !match (&newDisplay, &crate::javax::microedition::lcdui::NullCanvas::NullCanvas_NULL_CANVAS.with(Clone::clone)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             title = { let java_value = (jcall!(newDisplay).getTitle()).clone(); java_value };
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(self.SETTING_.clone()).append(title.clone()).append(self._DISPLAY_.clone()).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(newDisplay.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.SET_DISPLAY.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(self.SETTING_.clone()).append(title.clone()).append(self._DISPLAY_.clone()).append({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java_into_object(newDisplay.clone())); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), self.SET_DISPLAY.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         }
-        let mut display: Option<Rc<RefCell<Display>>> = self.getDisplay();
-        jcall!(display).setCurrent(newDisplay.clone());
+        let mut display: Option<Rc<RefCell<Display>>> = { let java_arguments = (); crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn::getDisplay(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
+        crate::javax::microedition::lcdui::Display::Display::setCurrentOnReference((display).clone(), newDisplay.clone());
     }
     
 
     pub fn getDisplay(&mut self) -> Option<Rc<RefCell<Display>>> {
-        return Display::getDisplay(None /* Java this: a &mut self method has no Rc of itself */);
+        return Display::getDisplay(crate::java::lang::JavaSelf::java_self::<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)));
     }
     
 
     pub fn getCurrentDisplayable(&mut self) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>> {
-        return jcall!(Display::getDisplay(None /* Java this: a &mut self method has no Rc of itself */)).getCurrent();
+        return jcall!(Display::getDisplay(crate::java::lang::JavaSelf::java_self::<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)))).getCurrent();
     }
     
 
@@ -152,7 +151,7 @@ impl AllBinaryMidlet {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), METHOD_NAME.clone());
             PreLogUtil::put(Memory::getInfo(), crate::java_into_object(String::from(std::any::type_name::<Self>())), METHOD_NAME.clone());
-            self.setDestroyed(true);
+            { let java_arguments = (true,); crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn::setDestroyed(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         })) {
             Ok(_) => {}
             Err(e) => {
@@ -166,14 +165,14 @@ impl AllBinaryMidlet {
 
     // throws Exception
     pub fn setStartStateHashtable(&mut self, mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>) {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }).clone()).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(hashtable.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setStartStateHashtable"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }).clone()).append({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java_into_object(hashtable.clone())); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setStartStateHashtable"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         self.hashtable = hashtable.clone();
     }
     
 
     // throws Exception
     pub fn getStartStateHashtable(&mut self) -> Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }).clone()).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(self.hashtable.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getStartStateHashtable"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }).clone()).append({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java_into_object(self.hashtable.clone())); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("getStartStateHashtable"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         return self.hashtable.clone();
     }
     
@@ -186,6 +185,36 @@ impl AllBinaryMidlet {
     
 
     pub fn commandAction(&mut self, mut command: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>, mut displayable: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>>) {
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn CommandListener>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn CommandListener>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " AllBinaryMidlet MIDlet ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " AllBinaryMidlet MIDlet ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: MIDlet::default_struct(),
+            logUtil: None,
+            commonStrings: None,
+            SET_DISPLAY: String::new(),
+            SETTING_: String::new(),
+            _DISPLAY_: String::new(),
+            SETTING_NO_TITLE: String::new(),
+            hashtable: None,
+            midletDestroyed: false,
+        }
     }
 }
 impl std::ops::Deref for AllBinaryMidlet {

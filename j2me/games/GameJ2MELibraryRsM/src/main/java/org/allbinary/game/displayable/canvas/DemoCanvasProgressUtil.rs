@@ -51,19 +51,25 @@ impl DemoCanvasProgressUtil {
     }
     
 
-    pub fn showProgress(mut demoCanvas: Option<Rc<RefCell<DemoCanvas>>>) {
+    pub fn showProgress(mut demoCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::DemoCanvas::DemoCanvasDyn>>>) {
         DemoCanvasProgressUtil::showProgressOptionallyInTheBackground(demoCanvas.clone(), false);
     }
     
 
-    pub fn showProgressOptionallyInTheBackground(mut demoCanvas: Option<Rc<RefCell<DemoCanvas>>>, mut background: bool) {
+    pub fn showProgressOptionallyInTheBackground(mut demoCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::DemoCanvas::DemoCanvasDyn>>>, mut background: bool) {
         let mut progressCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>>> = ProgressCanvasFactory::getInstance();
         jcall!(progressCanvas).startBackground(background.clone());
         let mut paintableArray: Vec<Option<Rc<RefCell<dyn PaintableInterface>>>> = vec![None; (2) as usize];
         paintableArray[(0) as usize] = progressCanvas.clone().map(|reference| reference as Rc<RefCell<dyn PaintableInterface>>);
         paintableArray[(1) as usize] = jcall!(demoCanvas).getDefaultPaintableInterface().map(|reference| reference as Rc<RefCell<dyn PaintableInterface>>);
         jcall!(demoCanvas).setDefaultPaintableInterface(PaintableComposite::new(paintableArray.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
-        jcall!(demoCanvas).setPaintableInterface(jcall!(demoCanvas).getDefaultPaintableInterface().map(|reference| reference as Rc<RefCell<dyn PaintableInterface>>));
+        { let java_receiver = demoCanvas.clone(); let java_arguments = (jcall!(demoCanvas).getDefaultPaintableInterface().map(|reference| reference as Rc<RefCell<dyn PaintableInterface>>),); jcall!(java_receiver).setPaintableInterface(java_arguments.0); };
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 

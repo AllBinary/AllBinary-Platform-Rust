@@ -226,27 +226,13 @@ impl ClientInformation {
         return self.shortName.clone();
     }
 }
-pub trait ClientInformationDyn: std::any::Any {
+pub trait ClientInformationDyn: std::any::Any + crate::org::allbinary::logic::system::security::licensing::AbeClientInformationInterface::AbeClientInformationInterface {
     fn as_ClientInformation(&self) -> &ClientInformation;
     fn as_ClientInformation_mut(&mut self) -> &mut ClientInformation;
-    fn init(&mut self) { ClientInformation::init(self.as_ClientInformation_mut()) }
-    fn getOperatingSystemInterface(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::logic::system::os::GenericOperatingSystem::GenericOperatingSystemDyn>>> { ClientInformation::getOperatingSystemInterface(self.as_ClientInformation_mut()) }
-    fn getName(&mut self) -> String { ClientInformation::getName(self.as_ClientInformation_mut()) }
-    fn getSpecialName(&mut self) -> String { ClientInformation::getSpecialName(self.as_ClientInformation_mut()) }
-    fn getVersion(&mut self) -> String { ClientInformation::getVersion(self.as_ClientInformation_mut()) }
-    fn getLicenseId(&mut self) -> String { ClientInformation::getLicenseId(self.as_ClientInformation_mut()) }
-    fn getLicenseServers(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> { ClientInformation::getLicenseServers(self.as_ClientInformation_mut()) }
-    fn getLicenseServer(&mut self, mut index: i32) -> String { ClientInformation::getLicenseServer(self.as_ClientInformation_mut(), index) }
-    fn getNumberOfLicenseServers(&mut self) -> i32 { ClientInformation::getNumberOfLicenseServers(self.as_ClientInformation_mut()) }
-    fn toHashtable(&mut self) -> Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> { ClientInformation::toHashtable(self.as_ClientInformation_mut()) }
-    fn isSameId(&mut self, mut alicenseId: String) -> bool { ClientInformation::isSameId(self.as_ClientInformation_mut(), alicenseId) }
-    fn isLargerOrDifferentServerList(&mut self, mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) -> bool { ClientInformation::isLargerOrDifferentServerList(self.as_ClientInformation_mut(), list) }
     fn setHardSale(&mut self, mut hardSale: bool) { ClientInformation::setHardSale(self.as_ClientInformation_mut(), hardSale) }
-    fn isHardSale(&mut self) -> bool { ClientInformation::isHardSale(self.as_ClientInformation_mut()) }
     fn setOperatingSystemInterface(&mut self, mut operatingSystemInterface: Option<Rc<RefCell<dyn crate::org::allbinary::logic::system::os::GenericOperatingSystem::GenericOperatingSystemDyn>>>) { ClientInformation::setOperatingSystemInterface(self.as_ClientInformation_mut(), operatingSystemInterface) }
     fn setLicenseId(&mut self, mut licenseId: String) { ClientInformation::setLicenseId(self.as_ClientInformation_mut(), licenseId) }
     fn setLicenseServers(&mut self, mut licenseServers: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) { ClientInformation::setLicenseServers(self.as_ClientInformation_mut(), licenseServers) }
-    fn toShortString(&mut self) -> String { ClientInformation::toShortString(self.as_ClientInformation_mut()) }
 }
 impl ClientInformationDyn for ClientInformation {
     fn as_ClientInformation(&self) -> &ClientInformation { self }

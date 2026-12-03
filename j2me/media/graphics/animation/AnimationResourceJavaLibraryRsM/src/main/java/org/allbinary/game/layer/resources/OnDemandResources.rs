@@ -33,7 +33,7 @@ pub struct OnDemandResources {
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
 }
 
-pub static OnDemandResources_NULL_ON_DEMAND_RESOURCES: crate::JavaStatic<Option<Rc<RefCell<OnDemandResources>>>> = crate::JavaStatic::new(|| OnDemandResources::new());
+pub static OnDemandResources_NULL_ON_DEMAND_RESOURCES: crate::JavaStatic<Option<Rc<RefCell<dyn OnDemandResourcesDyn>>>> = crate::JavaStatic::new(|| OnDemandResources::new().map(|reference| reference as Rc<RefCell<dyn OnDemandResourcesDyn>>));
 
 impl OnDemandResources {
 
@@ -70,4 +70,16 @@ impl OnDemandResources {
         return 0;
     }
 }
+pub trait OnDemandResourcesDyn: std::any::Any {
+    fn as_OnDemandResources(&self) -> &OnDemandResources;
+    fn as_OnDemandResources_mut(&mut self) -> &mut OnDemandResources;
+    fn waitFor(&mut self) { OnDemandResources::waitFor(self.as_OnDemandResources_mut()) }
+    fn init(&mut self) { OnDemandResources::init(self.as_OnDemandResources_mut()) }
+    fn initAt(&mut self, mut imageCache: Option<Rc<RefCell<dyn crate::org::allbinary::image::ImageCache::ImageCacheDyn>>>, mut resourceAnimationInterfaceFactoryInterfaceFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::resource::BaseResourceAnimationInterfaceFactoryInterfaceFactory::BaseResourceAnimationInterfaceFactoryInterfaceFactoryDyn>>>, mut portion: i32, mut loadingString: String, mut index: i32) -> i32 { OnDemandResources::initAt(self.as_OnDemandResources_mut(), imageCache, resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index) }
+}
+impl OnDemandResourcesDyn for OnDemandResources {
+    fn as_OnDemandResources(&self) -> &OnDemandResources { self }
+    fn as_OnDemandResources_mut(&mut self) -> &mut OnDemandResources { self }
+}
+
 

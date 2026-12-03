@@ -144,7 +144,8 @@ fn main() {
             panic!("The extern crate rlib {} does not exist (the dependency jar META-INF/rust is unpacked by maven-dependency-plugin)", rlib.display());
         }
         println!("cargo:rerun-if-changed={}", rlib.display());
-        println!("cargo:rustc-link-search=crate={}", rlib_dir.display());
+        // all= (not crate=): crates that link this library find the extern crate as a transitive dependency only through dependency/all paths
+        println!("cargo:rustc-link-search=all={}", rlib_dir.display());
         let extern_paths = paths_of(EXTERN_SOURCE_PATHS);
         for (index, path) in extern_paths.iter().enumerate() {
             let dir = PathBuf::from(path);

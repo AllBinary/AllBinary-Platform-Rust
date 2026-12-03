@@ -73,7 +73,7 @@ impl BaseChangedGameFeatureListener {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -83,19 +83,19 @@ impl BaseChangedGameFeatureListener {
     
 
     pub fn onGameFeatureChange(&mut self, mut gameFeatureEvent: Option<Rc<RefCell<GameFeatureEvent>>>) {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.gameFeatureUtil).GAME_FEATURE_CHANGED.clone(); java_field }).clone()).append(jcall!(gameFeatureEvent).getWhatChanged()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.gameFeatureUtil).ON_GAME_FEATURE_CHANGE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.gameFeatureUtil).GAME_FEATURE_CHANGED.clone(); java_field }).clone()).append({ let java_argument = jcall!(gameFeatureEvent).getWhatChanged(); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.gameFeatureUtil).ON_GAME_FEATURE_CHANGE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         { let java_receiver = self.list.clone(); let java_arguments = (crate::java_into_object(jcall!(gameFeatureEvent).getGameOption()),); jcall!(java_receiver).add(java_arguments.0); };
         self.setChanged(true);
     }
     
 
     pub fn add(&mut self, mut gameFeature: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>>) {
-        jcall!(self.list).add(crate::java_into_object(gameFeature.clone()));
+        jcall!(self.list).add(crate::java::lang::JavaSelf::java_box_reference(gameFeature.clone()));
     }
     
 
     pub fn remove(&mut self, mut gameFeature: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>>) {
-        jcall!(self.list).remove(crate::java_into_object(gameFeature.clone()));
+        jcall!(self.list).remove(crate::java::lang::JavaSelf::java_box_reference(gameFeature.clone()));
     }
     
 
@@ -108,12 +108,12 @@ impl BaseChangedGameFeatureListener {
     
 
     pub fn isChangedFeature(&mut self, mut gameFeature: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>>) -> bool {
-        let mut isChanged: bool = jcall!(self.list).contains(crate::java_into_object(gameFeature.clone()));
+        let mut isChanged: bool = jcall!(self.list).contains(crate::java::lang::JavaSelf::java_box_reference(gameFeature.clone()));
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(String::from("GameFeature: "));
-        jcall!(stringBuffer).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(gameFeature.clone())));
+        jcall!(stringBuffer).append({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java_into_object(gameFeature.clone())); java_argument });
         jcall!(stringBuffer).append(String::from(" isFeature: "));
-        jcall!(stringBuffer).appendboolean(jcall!(Features::getInstance()).isFeature(gameFeature.clone()));
+        jcall!(stringBuffer).appendboolean({ let java_argument = jcall!(Features::getInstance()).isFeature(gameFeature.clone()); java_argument });
         jcall!(stringBuffer).append(String::from(" isChanged: "));
         jcall!(stringBuffer).appendboolean(isChanged.clone());
         { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("isChanged"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
@@ -123,6 +123,30 @@ impl BaseChangedGameFeatureListener {
 
     pub fn isChanged(&mut self) -> bool {
         return self.changed.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn GameFeatureListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn GameFeatureListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::configuration::event::GameFeatureListenerInterface::GameFeatureListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " BaseChangedGameFeatureListener ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::configuration::event::BaseChangedGameFeatureListener::BaseChangedGameFeatureListenerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::configuration::event::BaseChangedGameFeatureListener::BaseChangedGameFeatureListenerDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            gameFeatureUtil: None,
+            list: None,
+            changed: false,
+        }
     }
 }
 pub trait BaseChangedGameFeatureListenerDyn: std::any::Any {

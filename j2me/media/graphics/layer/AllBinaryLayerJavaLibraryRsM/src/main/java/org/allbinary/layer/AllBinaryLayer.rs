@@ -56,7 +56,7 @@ pub struct AllBinaryLayer {
     pub viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>>,
 }
 
-pub static AllBinaryLayer_NULL_ALLBINARY_LAYER: crate::JavaStatic<Option<Rc<RefCell<dyn AllBinaryLayerDyn>>>> = crate::JavaStatic::new(|| AllBinaryLayer::new(({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), crate::org::allbinary::graphics::RectangleFactory::RectangleFactory_SINGLETON.with(Clone::clone).clone(), crate::org::allbinary::view::ViewPositionBase::ViewPositionBase_NULL_VIEW_POSITION.with(Clone::clone).clone()).map(|reference| reference as Rc<RefCell<dyn AllBinaryLayerDyn>>));
+pub static AllBinaryLayer_NULL_ALLBINARY_LAYER: crate::JavaStatic<Option<Rc<RefCell<dyn AllBinaryLayerDyn>>>> = crate::JavaStatic::new(|| AllBinaryLayer::new({ let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument }, crate::org::allbinary::graphics::RectangleFactory::RectangleFactory_SINGLETON.with(Clone::clone).clone(), crate::org::allbinary::view::ViewPositionBase::ViewPositionBase_NULL_VIEW_POSITION.with(Clone::clone).clone()).map(|reference| reference as Rc<RefCell<dyn AllBinaryLayerDyn>>));
 pub static AllBinaryLayer_TYPE: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("Type: "));
 impl LayerInterface for AllBinaryLayer {
     fn getHeight(&mut self) -> i32 { Self::getHeight(self) }
@@ -96,33 +96,32 @@ impl AllBinaryLayer {
     
 
     pub fn new_struct(mut name: String, mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>>) -> Self {
-        let mut this = Self {
-            base: Layer::new_struct(jcall!(rectangle).getWidth(), jcall!(rectangle).getHeight()),
-            viewPositionEvent: None,
-            halfWidth: 0,
-            halfHeight: 0,
-            name: String::new(),
-            viewPosition: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(name, rectangle, viewPosition);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut name: String, mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>>) {
+        let this: &mut Self = self;
+    this.base = Layer::new_struct({ let java_argument = jcall!(rectangle).getWidth(); java_argument }, { let java_argument = jcall!(rectangle).getHeight(); java_argument });
+        this.viewPositionEvent = ViewPositionEvent::new(crate::java_into_object(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this))));
         this.viewPosition = crate::org::allbinary::view::ViewPositionBase::ViewPositionBase_NULL_VIEW_POSITION.with(Clone::clone).clone();
         // super(...) is in the struct literal above
         let mut localName: String = String::new();
-        localName = { let java_value = (jcall!(StringMaker::new()).append(name.clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).COLON.clone(); java_field }).clone()).append(format!("{:x}", (jcall!(TsUtil::getInstance()).hashCode(crate::java_into_object(String::from(std::any::type_name::<Self>())))) as i32)).toString()).clone(); java_value };
+        localName = { let java_value = (jcall!(StringMaker::new()).append(name.clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).COLON.clone(); java_field }).clone()).append({ let java_argument = format!("{:x}", ({ let java_argument = jcall!(TsUtil::getInstance()).hashCode(crate::java_into_object(String::from(std::any::type_name::<Self>()))); java_argument }) as i32); java_argument }).toString()).clone(); java_value };
         this.name = localName.clone();
         let mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = jcall!(rectangle).getPoint();
-        { let java_arguments = (jcall!(point).getX(), jcall!(point).getY(), jcall!(point).getZ(),); this.setPosition(java_arguments.0, java_arguments.1, java_arguments.2) };
-        { let java_arguments = ((this.getWidth() >> 1).clone(),); this.setHalfWidth(java_arguments.0) };
-        { let java_arguments = ((this.getHeight() >> 1).clone(),); this.setHalfHeight(java_arguments.0) };
+        { let java_arguments = ({ let java_argument = jcall!(point).getX(); java_argument }, { let java_argument = jcall!(point).getY(); java_argument }, jcall!(point).getZ(),); crate::org::allbinary::layer::Layer::LayerDyn::setPosition(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0, java_arguments.1, java_arguments.2) };
+        { let java_arguments = (({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getWidth(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this)) } >> 1).clone(),); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::setHalfWidth(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
+        { let java_arguments = (({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getHeight(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this)) } >> 1).clone(),); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::setHalfHeight(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
         this.viewPosition = viewPosition.clone();
-        this
+        jcall!(this.viewPosition).setAllbinaryLayer(crate::java_into_object(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this))));
     }
 
     pub fn new(mut name: String, mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(name.clone(), rectangle.clone(), viewPosition.clone()))));
-        jcall!(this).viewPositionEvent = ViewPositionEvent::new((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()));
-            let mut localName: String = String::new();
-            let mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = jcall!(rectangle).getPoint();
-            jcall!(jcall!(this).viewPosition).setAllbinaryLayer((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()));
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(name, rectangle, viewPosition);
         this
     }
     
@@ -187,17 +186,17 @@ impl AllBinaryLayer {
     
 
     pub fn getX2(&mut self) -> i32 {
-        return self.getXP() + self.getWidth();
+        return ({ let java_value = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_value }) + { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getWidth(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
     }
     
 
     pub fn getY2(&mut self) -> i32 {
-        return self.getYP() + self.getHeight();
+        return ({ let java_value = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_value }) + { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getHeight(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
     }
     
 
     pub fn getZ2(&mut self) -> i32 {
-        return (((((self.getZP()) as i64) + self.getDepth())) as i32);
+        return (((({ let java_value = (({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getZP(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }) as i64); java_value }) + { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getDepth(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) })) as i32);
     }
     
 
@@ -227,7 +226,7 @@ impl AllBinaryLayer {
     
 
     pub fn getHalfDepth(&mut self) -> i32 {
-        return ((self.getDepth()) as i32) / 2;
+        return (({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getDepth(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }) as i32) / 2;
     }
     
 
@@ -285,32 +284,64 @@ impl AllBinaryLayer {
         let mut commonSeps: Option<Rc<RefCell<CommonSeps>>> = CommonSeps::getInstance();
         let mut positionStrings: Option<Rc<RefCell<PositionStrings>>> = PositionStrings::getInstance();
         let mut commonLabels: Option<Rc<RefCell<CommonLabels>>> = CommonLabels::getInstance();
-        jcall!(stringBuffer).append(self.getName());
+        jcall!(stringBuffer).append({ let java_argument = { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getName(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument });
         jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).COLON.clone(); java_field }).clone());
         jcall!(stringBuffer).append(AllBinaryLayer_TYPE.with(Clone::clone).clone());
-        jcall!(stringBuffer).appendint(self.getType());
+        jcall!(stringBuffer).appendint({ let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getType(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) });
         jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(({ let java_field = jcall!(positionStrings).X_LABEL.clone(); java_field }).clone());
-        jcall!(stringBuffer).appendint(self.getXP());
+        jcall!(stringBuffer).appendint({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) });
         jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(({ let java_field = jcall!(positionStrings).Y_LABEL.clone(); java_field }).clone());
-        jcall!(stringBuffer).appendint(self.getYP());
+        jcall!(stringBuffer).appendint({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) });
         jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(({ let java_field = jcall!(positionStrings).Z_LABEL.clone(); java_field }).clone());
-        jcall!(stringBuffer).appendint(self.getZP());
+        jcall!(stringBuffer).appendint({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getZP(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) });
         jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(({ let java_field = jcall!(commonLabels).WIDTH_LABEL.clone(); java_field }).clone());
-        jcall!(stringBuffer).appendint(self.getWidth());
+        jcall!(stringBuffer).appendint({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getWidth(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) });
         jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(({ let java_field = jcall!(commonLabels).HEIGHT_LABEL.clone(); java_field }).clone());
-        jcall!(stringBuffer).appendint(self.getHeight());
+        jcall!(stringBuffer).appendint({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getHeight(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) });
     }
     
 
     pub fn toString(&mut self) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        self.toStringAppend(stringBuffer.clone());
+        { let java_arguments = (stringBuffer.clone(),); crate::org::allbinary::layer::Layer::LayerDyn::toStringAppend(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         return jcall!(stringBuffer).toString();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn LayerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn LayerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::NamedInterface::NamedInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::NamedInterface::NamedInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::PositionInterface::PositionInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::PositionInterface::PositionInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::identification::GroupInterfaceCompositeInterface::GroupInterfaceCompositeInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::identification::GroupInterfaceCompositeInterface::GroupInterfaceCompositeInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::LayerInterface::LayerInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " AllBinaryLayer Layer ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::Layer::LayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " AllBinaryLayer Layer ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::Layer::LayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: Layer::default_struct(),
+            viewPositionEvent: None,
+            halfWidth: 0,
+            halfHeight: 0,
+            name: String::new(),
+            viewPosition: None,
+        }
     }
 }
 impl std::ops::Deref for AllBinaryLayer {

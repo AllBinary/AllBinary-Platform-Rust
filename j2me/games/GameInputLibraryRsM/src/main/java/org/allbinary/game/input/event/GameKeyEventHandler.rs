@@ -64,7 +64,7 @@ impl GameKeyEventHandler {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -102,6 +102,27 @@ impl GameKeyEventHandler {
         jcall!(self.pressGameKeyEventHandler).removeListenerSingleThreaded(eventListenerInterface.clone());
         jcall!(self.upGameKeyEventHandler).removeListenerSingleThreaded(eventListenerInterface.clone());
         jcall!(self.downGameKeyEventHandler).removeListenerSingleThreaded(eventListenerInterface.clone());
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GameKeyEventHandler ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            pressGameKeyEventHandler: None,
+            upGameKeyEventHandler: None,
+            downGameKeyEventHandler: None,
+        }
     }
 }
 

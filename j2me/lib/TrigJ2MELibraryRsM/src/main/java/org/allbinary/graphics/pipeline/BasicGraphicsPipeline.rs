@@ -76,9 +76,9 @@ impl BasicGraphicsPipeline {
         let mut pointFactory: Option<Rc<RefCell<PointFactory>>> = PointFactory::getInstance();
         let mut secondPoint: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = None;
         for index in (0..size) {
-            secondPoint = { let java_value = ({ let java_object = (jcall!(self.pointBasicArrayList).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
+            secondPoint = { let java_value = ({ let erased = (jcall!(self.pointBasicArrayList).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::graphics::GPoint::GPoint>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>) }) }).clone(); java_value };
             if jcall!(secondPoint).getX() != 1000 {
-                jcall!(newBasicArrayList).add(crate::java_into_object(jcall!(pointFactory).createXY(jcall!(secondPoint).getX() + x, jcall!(secondPoint).getY() + y)));
+                jcall!(newBasicArrayList).add(crate::java_into_object(jcall!(pointFactory).createXY({ let java_argument = jcall!(secondPoint).getX() + x; java_argument }, jcall!(secondPoint).getY() + y)));
             } else {
                 jcall!(newBasicArrayList).add(crate::java_into_object(secondPoint.clone()));
             }
@@ -106,13 +106,13 @@ impl BasicGraphicsPipeline {
         let mut sin: i64 = 0_i64;
         let mut cos: i64 = 0_i64;
         for index in (0..size) {
-            secondPoint = { let java_value = ({ let java_object = (jcall!(self.pointBasicArrayList).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
+            secondPoint = { let java_value = ({ let erased = (jcall!(self.pointBasicArrayList).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::graphics::GPoint::GPoint>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>) }) }).clone(); java_value };
             if jcall!(secondPoint).getX() != 1000 {
                 sin = { let java_value = (jcall!(self.noDecimalTrigTable).sin(angle.clone())).clone(); java_value };
                 cos = { let java_value = (jcall!(self.noDecimalTrigTable).cos(angle.clone())).clone(); java_value };
                 y = { let java_value = (((jcall!(secondPoint).getY()) as i64) * sin).clone(); java_value };
                 secondX = { let java_value = ((((jcall!(secondPoint).getX()) as i64) * cos) - y).clone(); java_value };
-                secondY = { let java_value = ((((jcall!(secondPoint).getX()) as i64) * sin) + (((jcall!(secondPoint).getY()) as i64) * cos)).clone(); java_value };
+                secondY = { let java_value = (({ let java_value = (((jcall!(secondPoint).getX()) as i64) * sin); java_value }) + (((jcall!(secondPoint).getY()) as i64) * cos)).clone(); java_value };
                 point = { let java_value = (jcall!(pointFactory).createXY(((secondX) as i32) / 10000, ((secondY) as i32) / 10000)).clone(); java_value };
                 jcall!(newBasicArrayList).add(crate::java_into_object(point.clone()));
             } else {
@@ -133,7 +133,7 @@ impl BasicGraphicsPipeline {
         let mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = None;
         let mut size: i32 = jcall!(self.pointBasicArrayList).size();
         for index in (0..size) {
-            secondPoint = { let java_value = ({ let java_object = (jcall!(self.pointBasicArrayList).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
+            secondPoint = { let java_value = ({ let erased = (jcall!(self.pointBasicArrayList).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::graphics::GPoint::GPoint>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>) }) }).clone(); java_value };
             if jcall!(secondPoint).getX() != 1000 {
                 newX = 0;
                 if jcall!(secondPoint).getX() > halfWidth {
@@ -153,6 +153,14 @@ impl BasicGraphicsPipeline {
 
     pub fn getMatrix(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
         return self.pointBasicArrayList.clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            pointBasicArrayList: None,
+            noDecimalTrigTable: None,
+        }
     }
 }
 pub trait BasicGraphicsPipelineDyn: std::any::Any {

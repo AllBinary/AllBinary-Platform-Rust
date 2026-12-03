@@ -44,18 +44,24 @@ pub struct ProgressMidlet {
 impl ProgressMidlet {
     
 
-    pub fn new_struct(mut clientInformationFactory: Option<Rc<RefCell<ClientInformationFactory>>>) -> Self {
-        let mut this = Self {
-            base: AllBinaryMidlet::new_struct(),
-            abeClientInformation: None,
-        };
-        this.preInit();
-        this.abeClientInformation = { let java_value = (jcall!(clientInformationFactory).getInstance()).clone(); java_value }.map(|_java_reference| -> Rc<RefCell<dyn AbeClientInformationInterface>> { panic!("ClassCastException: the Rust trait of ClientInformation does not have AbeClientInformationInterface as a base trait") });
-        this
+    pub fn new_struct(mut clientInformationFactory: Option<Rc<RefCell<dyn crate::org::allbinary::logic::system::security::licensing::ClientInformationFactory::ClientInformationFactoryDyn>>>) -> Self {
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(clientInformationFactory);
+        java_value
     }
 
-    pub fn new(mut clientInformationFactory: Option<Rc<RefCell<ClientInformationFactory>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(clientInformationFactory))))
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut clientInformationFactory: Option<Rc<RefCell<dyn crate::org::allbinary::logic::system::security::licensing::ClientInformationFactory::ClientInformationFactoryDyn>>>) {
+        let this: &mut Self = self;
+    this.base.init_struct();
+        { let java_arguments = (); crate::org::allbinary::midlet::ProgressMidlet::ProgressMidletDyn::preInit(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::midlet::ProgressMidlet::ProgressMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this)) };
+        this.abeClientInformation = { let java_value = (jcall!(clientInformationFactory).getInstance()).clone(); java_value }.map(|reference| reference as Rc<RefCell<dyn AbeClientInformationInterface>>);
+    }
+
+    pub fn new(mut clientInformationFactory: Option<Rc<RefCell<dyn crate::org::allbinary::logic::system::security::licensing::ClientInformationFactory::ClientInformationFactoryDyn>>>) -> Option<Rc<RefCell<Self>>> {
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(clientInformationFactory);
+        this
     }
     
 
@@ -64,11 +70,11 @@ impl ProgressMidlet {
     
 
     pub fn exitProgress(&mut self, mut isProgress: bool) {
-        let mut processor: Option<Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>> = jcall!(MidletExitProcessorFactory::MidletExitProcessorFactory::getInstance()).getExitInstance(None /* Java this: a &mut self method has no Rc of itself */);
+        let mut processor: Option<Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>> = jcall!(MidletExitProcessorFactory::MidletExitProcessorFactory::getInstance()).getExitInstance(crate::java::lang::JavaSelf::java_self::<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)));
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut primaryThreadPool: Option<Rc<RefCell<dyn crate::org::allbinary::thread::ThreadPool::ThreadPoolDyn>>> = PrimaryThreadPool::getInstance();
-            let mut runnable: Option<Rc<RefCell<dyn Runnable>>> = ExitRunnable::new(None /* Java this: a &mut self method has no Rc of itself */, processor.clone(), isProgress.clone()).map(|reference| reference as Rc<RefCell<dyn Runnable>>).map(|reference| reference as Rc<RefCell<dyn Runnable>>);
-            jcall!(primaryThreadPool).runTask(runnable.clone());
+            let mut runnable: Option<Rc<RefCell<dyn Runnable>>> = ExitRunnable::new(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)), processor.clone(), isProgress.clone()).map(|reference| reference as Rc<RefCell<dyn crate::Runnable>>).map(|reference| reference as Rc<RefCell<dyn crate::Runnable>>);
+            { let pool = (primaryThreadPool).clone(); let task = runnable.clone(); let standard = { let value = pool.as_ref().expect("null thread pool").borrow(); (&*value as &dyn std::any::Any).is::<crate::org::allbinary::thread::ThreadPool::ThreadPool>() }; if standard { crate::org::allbinary::thread::ThreadPool::ThreadPool::runTaskOnReference(pool.clone(), task) } else { let result = jcall!(pool).runTask(task); result } };
         })) {
             Ok(_) => {}
             Err(e) => {
@@ -86,6 +92,33 @@ impl ProgressMidlet {
                 }
             }
             }
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::CommandListener::CommandListener>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::CommandListener::CommandListener>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " ProgressMidlet AllBinaryMidlet MIDlet ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::midlet::ProgressMidlet::ProgressMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::midlet::ProgressMidlet::ProgressMidletDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " ProgressMidlet AllBinaryMidlet MIDlet ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " ProgressMidlet AllBinaryMidlet MIDlet ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::midlet::MIDlet::MIDletDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: AllBinaryMidlet::default_struct(),
+            abeClientInformation: None,
         }
     }
 }

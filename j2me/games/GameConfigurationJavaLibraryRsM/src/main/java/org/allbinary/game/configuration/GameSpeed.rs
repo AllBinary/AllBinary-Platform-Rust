@@ -50,18 +50,24 @@ impl GameSpeed {
 
     pub fn getSpeed(&mut self) -> i32 {
         let mut speedGameConfiguration: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>> = ({ let java_field = jcall!(GameConfigurationCentral::GameConfigurationCentral::getInstance()).SPEED.clone(); java_field }).clone();
-        return (((jcall!(speedGameConfiguration).getMaxValue()).unwrap() as i32) - ((jcall!(speedGameConfiguration).getValue()).unwrap() as i32) + 1);
+        return (({ let java_value = ((jcall!(speedGameConfiguration).getMaxValue()).unwrap() as i32); java_value }) - ((jcall!(speedGameConfiguration).getValue()).unwrap() as i32) + 1);
     }
     
 
     pub fn getDelay(&mut self) -> i32 {
         let mut speedGameConfiguration: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>> = ({ let java_field = jcall!(GameConfigurationCentral::GameConfigurationCentral::getInstance()).SPEED.clone(); java_field }).clone();
-        return 19 * (((jcall!(speedGameConfiguration).getMaxValue()).unwrap() as i32) - ((jcall!(speedGameConfiguration).getValue()).unwrap() as i32));
+        return 19 * (({ let java_value = ((jcall!(speedGameConfiguration).getMaxValue()).unwrap() as i32); java_value }) - ((jcall!(speedGameConfiguration).getValue()).unwrap() as i32));
     }
     
 
     pub fn getInstance() -> Option<Rc<RefCell<GameSpeed>>> {
         return GameSpeed_instance.with(Clone::clone).clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 

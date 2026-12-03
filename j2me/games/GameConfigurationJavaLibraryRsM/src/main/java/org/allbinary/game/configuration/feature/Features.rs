@@ -63,7 +63,7 @@ impl Features {
         if match (&unsafe { Features_SINGLETON.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             unsafe { *Features_SINGLETON = crate::java_into_object(Features::new()) };
         }
-        return { let java_object = (unsafe { Features_SINGLETON.clone() }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<Features>>>>().expect("ClassCastException").clone()) };
+        return { let java_object = (unsafe { Features_SINGLETON.clone() }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::<Option<Rc<RefCell<Features>>>>().expect("ClassCastException").clone() }) };
     }
     
 
@@ -83,43 +83,43 @@ impl Features {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
     // throws Exception
     pub fn addDefault(&mut self, mut gameFeature: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>>) {
         self.add(gameFeature.clone());
-        if !jcall!(self.defaultList).contains(crate::java_into_object(gameFeature.clone())) {
-            jcall!(self.defaultList).add(crate::java_into_object(gameFeature.clone()));
+        if !jcall!(self.defaultList).contains(crate::java::lang::JavaSelf::java_box_reference(gameFeature.clone())) {
+            jcall!(self.defaultList).add(crate::java::lang::JavaSelf::java_box_reference(gameFeature.clone()));
         }
     }
     
 
     // throws Exception
     pub fn add(&mut self, mut gameFeature: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>>) {
-        if !jcall!(self.list).contains(crate::java_into_object(gameFeature.clone())) {
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }).clone()).append(jcall!(gameFeature).toString()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-            jcall!(self.list).add(crate::java_into_object(gameFeature.clone()));
-            jcall!(GameFeatureEventHandler::getInstance()).fireEvent(GameFeatureEvent::new(crate::java_into_object(gameFeature.clone()), jcall!(gameFeature).toString()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+        if !jcall!(self.list).contains(crate::java::lang::JavaSelf::java_box_reference(gameFeature.clone())) {
+            { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }).clone()).append({ let java_argument = jcall!(gameFeature).toString(); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            jcall!(self.list).add(crate::java::lang::JavaSelf::java_box_reference(gameFeature.clone()));
+            jcall!(GameFeatureEventHandler::getInstance()).fireEvent(GameFeatureEvent::new(crate::java_into_object(gameFeature.clone()), { let java_argument = jcall!(gameFeature).toString(); java_argument }).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
         }
     }
     
 
     // throws Exception
     pub fn removeDefault(&mut self, mut gameFeature: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>>) {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }).clone()).append(jcall!(gameFeature).toString()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("removeDefault"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }).clone()).append({ let java_argument = jcall!(gameFeature).toString(); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("removeDefault"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         self.remove(gameFeature.clone());
-        jcall!(self.defaultList).remove(crate::java_into_object(gameFeature.clone()));
+        jcall!(self.defaultList).remove(crate::java::lang::JavaSelf::java_box_reference(gameFeature.clone()));
     }
     
 
     // throws Exception
     pub fn remove(&mut self, mut gameFeature: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>>) {
-        if jcall!(self.list).contains(crate::java_into_object(gameFeature.clone())) {
+        if jcall!(self.list).contains(crate::java::lang::JavaSelf::java_box_reference(gameFeature.clone())) {
             jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).REMOVE.clone(); java_field }).clone());
-            jcall!(self.list).remove(crate::java_into_object(gameFeature.clone()));
-            jcall!(GameFeatureEventHandler::getInstance()).fireEvent(GameFeatureEvent::new(crate::java_into_object(gameFeature.clone()), jcall!(gameFeature).toString()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+            jcall!(self.list).remove(crate::java::lang::JavaSelf::java_box_reference(gameFeature.clone()));
+            jcall!(GameFeatureEventHandler::getInstance()).fireEvent(GameFeatureEvent::new(crate::java_into_object(gameFeature.clone()), { let java_argument = jcall!(gameFeature).toString(); java_argument }).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
         }
     }
     
@@ -161,12 +161,12 @@ impl Features {
     
 
     pub fn isDefault(&mut self, mut gameFeature: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>>) -> bool {
-        return jcall!(self.defaultList).contains(crate::java_into_object(gameFeature.clone()));
+        return jcall!(self.defaultList).contains(crate::java::lang::JavaSelf::java_box_reference(gameFeature.clone()));
     }
     
 
     pub fn isFeature(&mut self, mut gameFeature: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>>) -> bool {
-        return jcall!(self.list).contains(crate::java_into_object(gameFeature.clone()));
+        return jcall!(self.list).contains(crate::java::lang::JavaSelf::java_box_reference(gameFeature.clone()));
     }
     
 
@@ -176,6 +176,26 @@ impl Features {
             self.remove(gameFeature.clone());
         } else {
             self.add(gameFeature.clone());
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Features ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            list: None,
+            defaultList: None,
         }
     }
 }

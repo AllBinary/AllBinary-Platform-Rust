@@ -55,7 +55,7 @@ impl MotionGestureEvent {
 
     pub fn new_struct(mut source: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut id: i32, mut motionGesture: Option<Rc<RefCell<MotionGestureInput>>>) -> Self {
         let mut this = Self {
-            base: AllBinaryEventObject::new_struct(crate::java_into_object(source.clone())),
+            base: AllBinaryEventObject::new_struct(source.clone()),
             motionGesture: None,
             id: 0,
             previousPoint: None,
@@ -68,12 +68,12 @@ impl MotionGestureEvent {
         this.commonLabels = CommonLabels::getInstance();
         // super(...) is in the struct literal above
         this.id = id.clone();
-        this.setMotionGesture(motionGesture.clone());
+        { let java_arguments = (motionGesture.clone(),); this.setMotionGesture(java_arguments.0) };
         this
     }
 
     pub fn new(mut source: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut id: i32, mut motionGesture: Option<Rc<RefCell<MotionGestureInput>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(source, id, motionGesture))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(source, id, motionGesture)))))
     }
     
 
@@ -110,19 +110,44 @@ impl MotionGestureEvent {
     pub fn toString(&mut self) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
-        jcall!(stringBuffer).append(jcall!(stringUtil).toString(crate::java_into_object(self.motionGesture.clone())));
+        jcall!(stringBuffer).append({ let java_argument = jcall!(stringUtil).toString(crate::java_into_object(self.motionGesture.clone())); java_argument });
         jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonLabels).CURRENT.clone(); java_field }).clone());
-        jcall!(stringBuffer).append(jcall!(stringUtil).toString(crate::java_into_object(self.currentPoint.clone())));
+        jcall!(stringBuffer).append({ let java_argument = jcall!(stringUtil).toString(crate::java_into_object(self.currentPoint.clone())); java_argument });
         jcall!(stringBuffer).append(MotionGestureEvent_PREVIOUS.with(Clone::clone).clone());
-        jcall!(stringBuffer).append(jcall!(stringUtil).toString(crate::java_into_object(self.previousPoint.clone())));
+        jcall!(stringBuffer).append({ let java_argument = jcall!(stringUtil).toString(crate::java_into_object(self.previousPoint.clone())); java_argument });
         jcall!(stringBuffer).append(MotionGestureEvent_HASHCODE.with(Clone::clone).clone());
-        jcall!(stringBuffer).appendint(jcall!(TsUtil::getInstance()).hashCode(None /* Java this: a &mut self method has no Rc of itself */));
+        jcall!(stringBuffer).appendint({ let java_argument = jcall!(TsUtil::getInstance()).hashCode(crate::java_into_object(crate::java::lang::JavaSelf::java_self::<crate::org::allbinary::input::motion::gesture::observer::MotionGestureEvent::MotionGestureEvent>(crate::java::lang::JavaSelf::java_self_address(&*self)))); java_argument });
         return jcall!(stringBuffer).toString();
     }
     
 
     pub fn getId(&mut self) -> i32 {
         return self.id.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " MotionGestureEvent AllBinaryEventObject ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " MotionGestureEvent AllBinaryEventObject ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: AllBinaryEventObject::default_struct(),
+            motionGesture: None,
+            id: 0,
+            previousPoint: None,
+            currentPoint: None,
+            commonLabels: None,
+        }
     }
 }
 impl std::ops::Deref for MotionGestureEvent {

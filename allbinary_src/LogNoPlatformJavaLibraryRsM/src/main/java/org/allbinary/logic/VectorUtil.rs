@@ -55,14 +55,30 @@ impl VectorUtil {
     
 
     pub fn getSize(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> i32 {
-        let mut vector: Option<Rc<RefCell<Vector<crate::JavaObject>>>> = None /* erased Java Vector cast */;
+        if let Some(object) = &anyType {
+            let stack = object.borrow().downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::util::ABStack::ABStack<crate::JavaObject>>>>>().cloned().flatten();
+            if let Some(stack) = stack { return stack.borrow_mut().size(); }
+        }
+
+        let mut vector: Option<Rc<RefCell<Vector<crate::JavaObject>>>> = { let object = (anyType).clone(); object.as_ref().and_then(|o| o.borrow().downcast_ref::<Option<Rc<RefCell<crate::Vector<crate::JavaObject>>>>>().expect("ClassCastException: expected Vector").clone()) };
         return jcall!(vector).size();
     }
     
 
     pub fn elementAt(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut index: i32) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
-        let mut vector: Option<Rc<RefCell<Vector<crate::JavaObject>>>> = None /* erased Java Vector cast */;
+        if let Some(object) = &anyType {
+            let stack = object.borrow().downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::util::ABStack::ABStack<crate::JavaObject>>>>>().cloned().flatten();
+            if let Some(stack) = stack { return stack.borrow_mut().elementAt(index); }
+        }
+
+        let mut vector: Option<Rc<RefCell<Vector<crate::JavaObject>>>> = { let object = (anyType).clone(); object.as_ref().and_then(|o| o.borrow().downcast_ref::<Option<Rc<RefCell<crate::Vector<crate::JavaObject>>>>>().expect("ClassCastException: expected Vector").clone()) };
         return jcall!(vector).elementAt(index.clone());
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 

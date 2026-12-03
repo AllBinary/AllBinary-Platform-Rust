@@ -33,7 +33,7 @@ macro_rules! jcall {
 pub struct DemoGameStartupRunnable {
     pub base: ABRunnable,
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
-    pub demoCanvas: Option<Rc<RefCell<DemoCanvas>>>,
+    pub demoCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::DemoCanvas::DemoCanvasDyn>>>,
 }
 
 pub static DemoGameStartupRunnable_TYPE: crate::JavaStatic<i32> = crate::JavaStatic::new(|| 4);
@@ -49,7 +49,7 @@ impl crate::Runnable for DemoGameStartupRunnable {
 impl DemoGameStartupRunnable {
     
 
-    pub fn new_struct(mut demoCanvas: Option<Rc<RefCell<DemoCanvas>>>) -> Self {
+    pub fn new_struct(mut demoCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::DemoCanvas::DemoCanvasDyn>>>) -> Self {
         let mut this = Self {
             base: ABRunnable::new_struct(),
             logUtil: None,
@@ -60,17 +60,17 @@ impl DemoGameStartupRunnable {
         this
     }
 
-    pub fn new(mut demoCanvas: Option<Rc<RefCell<DemoCanvas>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(demoCanvas))))
+    pub fn new(mut demoCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::DemoCanvas::DemoCanvasDyn>>>) -> Option<Rc<RefCell<Self>>> {
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(demoCanvas)))))
     }
     
 
     pub fn run(&mut self) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             self.setRunning(true);
-            jcall!(self.demoCanvas).stopGameDemo();
-            jcall!(self.demoCanvas).create();
-            jcall!(self.demoCanvas).start();
+            crate::org::allbinary::game::displayable::canvas::DemoCanvas::DemoCanvas::stopGameDemoOnReference((self.demoCanvas).clone());
+            crate::org::allbinary::game::displayable::canvas::DemoCanvas::DemoCanvas::createOnReference((self.demoCanvas).clone());
+            crate::org::allbinary::game::displayable::canvas::DemoCanvas::DemoCanvas::startOnReference((self.demoCanvas).clone());
             self.setRunning(false);
         })) {
             Ok(_) => {}
@@ -87,6 +87,30 @@ impl DemoGameStartupRunnable {
 
     pub fn getType(&mut self) -> i32 {
         return DemoGameStartupRunnable_TYPE.with(Clone::clone).clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::thread::RunnableInterface::RunnableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::thread::RunnableInterface::RunnableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::Runnable>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::Runnable>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " DemoGameStartupRunnable ABRunnable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::thread::ABRunnable::ABRunnableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::thread::ABRunnable::ABRunnableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " DemoGameStartupRunnable ABRunnable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::thread::ABRunnable::ABRunnableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::thread::ABRunnable::ABRunnableDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: ABRunnable::default_struct(),
+            logUtil: None,
+            demoCanvas: None,
+        }
     }
 }
 impl std::ops::Deref for DemoGameStartupRunnable {

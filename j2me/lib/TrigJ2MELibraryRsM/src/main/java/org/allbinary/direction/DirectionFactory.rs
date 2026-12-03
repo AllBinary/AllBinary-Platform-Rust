@@ -78,10 +78,10 @@ impl DirectionFactory {
             ALL_DIRECTION: None,
         };
         this.NAME = String::from("DIRECTION");
-        this.LEFT = Direction::new(({ let java_field = jcall!(CommonPhoneStrings::getInstance()).LEFT.clone(); java_field }).clone(), String::from("WEST"), 0, 1);
-        this.RIGHT = Direction::new(({ let java_field = jcall!(CommonPhoneStrings::getInstance()).RIGHT.clone(); java_field }).clone(), String::from("EAST"), 1, 0);
-        this.DOWN = Direction::new(({ let java_field = jcall!(CommonPhoneStrings::getInstance()).DOWN.clone(); java_field }).clone(), String::from("SOUTH"), 2, 0);
-        this.UP = Direction::new(({ let java_field = jcall!(CommonPhoneStrings::getInstance()).UP.clone(); java_field }).clone(), String::from("NORTH"), 3, 0);
+        this.LEFT = Direction::new({ let java_argument = ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).LEFT.clone(); java_field }).clone(); java_argument }, String::from("WEST"), 0, 1);
+        this.RIGHT = Direction::new({ let java_argument = ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).RIGHT.clone(); java_field }).clone(); java_argument }, String::from("EAST"), 1, 0);
+        this.DOWN = Direction::new({ let java_argument = ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).DOWN.clone(); java_field }).clone(); java_argument }, String::from("SOUTH"), 2, 0);
+        this.UP = Direction::new({ let java_argument = ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).UP.clone(); java_field }).clone(); java_argument }, String::from("NORTH"), 3, 0);
         this.NOT_BORDERED_WITH = Direction::new(String::from("NOT_BORDERED_WITH"), String::from("NOT_BORDERED_WITH"), 8, 0);
         this.NO_DIRECTION = Direction::new(String::from("NO_DIRECTION"), String::from("NO_DIRECTION"), 9, 0);
         this.TOP = Direction::new(String::from("TOP"), String::from("TOP"), 10, 0);
@@ -89,18 +89,38 @@ impl DirectionFactory {
         this.ALL_DIRECTION = Direction::new(String::from("ALL_DIRECTION"), String::from("ALL_DIRECTION"), 12, 0);
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         let mut commonSeps: Option<Rc<RefCell<CommonSeps>>> = CommonSeps::getInstance();
-        this.UP_LEFT = { let java_value = (Direction::new(String::from("UP LEFT"), jcall!(stringBuffer).append(jcall!(this.UP).getOtherName()).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone()).append(jcall!(this.LEFT).getOtherName()).toString(), 4, 0)).clone(); java_value };
-        jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
-        this.UP_RIGHT = { let java_value = (Direction::new(String::from("UP RIGHT"), jcall!(stringBuffer).append(jcall!(this.UP).getOtherName()).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone()).append(jcall!(this.RIGHT).getOtherName()).toString(), 5, 0)).clone(); java_value };
-        jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
-        this.DOWN_LEFT = { let java_value = (Direction::new(String::from("DOWN LEFT"), jcall!(stringBuffer).append(jcall!(this.DOWN).getOtherName()).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone()).append(jcall!(this.LEFT).getOtherName()).toString(), 6, 0)).clone(); java_value };
-        jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
-        this.DOWN_RIGHT = { let java_value = (Direction::new(String::from("DOWN RIGHT"), jcall!(stringBuffer).append(jcall!(this.DOWN).getOtherName()).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone()).append(jcall!(this.RIGHT).getOtherName()).toString(), 7, 0)).clone(); java_value };
+        this.UP_LEFT = { let java_value = (Direction::new(String::from("UP LEFT"), { let java_argument = jcall!(stringBuffer).append({ let java_argument = jcall!(this.UP).getOtherName(); java_argument }).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone()).append({ let java_argument = jcall!(this.LEFT).getOtherName(); java_argument }).toString(); java_argument }, 4, 0)).clone(); java_value };
+        { let java_receiver = stringBuffer.clone(); let java_arguments = (0, jcall!(stringBuffer).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
+        this.UP_RIGHT = { let java_value = (Direction::new(String::from("UP RIGHT"), { let java_argument = jcall!(stringBuffer).append({ let java_argument = jcall!(this.UP).getOtherName(); java_argument }).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone()).append({ let java_argument = jcall!(this.RIGHT).getOtherName(); java_argument }).toString(); java_argument }, 5, 0)).clone(); java_value };
+        { let java_receiver = stringBuffer.clone(); let java_arguments = (0, jcall!(stringBuffer).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
+        this.DOWN_LEFT = { let java_value = (Direction::new(String::from("DOWN LEFT"), { let java_argument = jcall!(stringBuffer).append({ let java_argument = jcall!(this.DOWN).getOtherName(); java_argument }).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone()).append({ let java_argument = jcall!(this.LEFT).getOtherName(); java_argument }).toString(); java_argument }, 6, 0)).clone(); java_value };
+        { let java_receiver = stringBuffer.clone(); let java_arguments = (0, jcall!(stringBuffer).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
+        this.DOWN_RIGHT = { let java_value = (Direction::new(String::from("DOWN RIGHT"), { let java_argument = jcall!(stringBuffer).append({ let java_argument = jcall!(this.DOWN).getOtherName(); java_argument }).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone()).append({ let java_argument = jcall!(this.RIGHT).getOtherName(); java_argument }).toString(); java_argument }, 7, 0)).clone(); java_value };
         this
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
         Some(Rc::new(RefCell::new(Self::new_struct())))
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            NAME: String::new(),
+            LEFT: None,
+            RIGHT: None,
+            DOWN: None,
+            UP: None,
+            UP_LEFT: None,
+            UP_RIGHT: None,
+            DOWN_LEFT: None,
+            DOWN_RIGHT: None,
+            NOT_BORDERED_WITH: None,
+            NO_DIRECTION: None,
+            TOP: None,
+            BOTTOM: None,
+            ALL_DIRECTION: None,
+        }
     }
 }
 

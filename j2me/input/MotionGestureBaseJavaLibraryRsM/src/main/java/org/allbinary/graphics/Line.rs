@@ -50,8 +50,8 @@ impl Line {
         };
         this.p1 = { let java_value = (({ let java_field = jcall!(PointFactory::PointFactory::getInstance()).ZERO_ZERO.clone(); java_field })).clone(); java_value }.clone();
         this.p2 = this.p1.clone();
-        this.setP1(p1.clone());
-        this.setP2(p2.clone());
+        { let java_arguments = (p1.clone(),); this.setP1(java_arguments.0) };
+        { let java_arguments = (p2.clone(),); this.setP2(java_arguments.0) };
         this
     }
 
@@ -61,13 +61,13 @@ impl Line {
     
 
     pub fn getGradient(&mut self) -> f64 {
-        return self.getDeltaY() / self.getDeltaX();
+        return ({ let java_value = self.getDeltaY(); java_value }) / self.getDeltaX();
     }
     
 
     pub fn update(&mut self) {
-        self.deltaX = { let java_value = (((jcall!(self.getP1()).getX()) as f64) - ({ let java_value = ((jcall!(self.getP2()).getX()) as f64); java_value })).clone(); java_value };
-        self.deltaY = { let java_value = (((jcall!(self.getP1()).getY()) as f64) - ({ let java_value = ((jcall!(self.getP2()).getY()) as f64); java_value })).clone(); java_value };
+        self.deltaX = { let java_value = (({ let java_value = ((jcall!(self.getP1()).getX()) as f64); java_value }) - ({ let java_value = ((jcall!(self.getP2()).getX()) as f64); java_value })).clone(); java_value };
+        self.deltaY = { let java_value = (({ let java_value = ((jcall!(self.getP1()).getY()) as f64); java_value }) - ({ let java_value = ((jcall!(self.getP2()).getY()) as f64); java_value })).clone(); java_value };
     }
     
 

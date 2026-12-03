@@ -75,20 +75,15 @@ impl MyCanvas {
     
 
     pub fn new_struct(mut name: String, mut childNameList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) -> Self {
-        let mut this = Self {
-            base: Canvas::new_struct(),
-            logUtil: None,
-            commonStrings: None,
-            canvasStrings: None,
-            stringUtil: None,
-            displayInfo: None,
-            name: String::new(),
-            childNameList: None,
-            commandStack: None,
-            commandListener: None,
-            paused: false,
-            touchME: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(name, childNameList);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut name: String, mut childNameList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) {
+        let this: &mut Self = self;
+    this.base.init_struct();
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
         this.canvasStrings = CanvasStrings::getInstance();
@@ -97,15 +92,15 @@ impl MyCanvas {
         this.commandListener = crate::javax::microedition::lcdui::NullCommandListener::NullCommandListener_NULL_COMMAND_LISTENER.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn CommandListener>>);
         this.touchME = TouchJ2ME::new();
         jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
-        this
+        { let width = this.getWidth(); let height = this.getHeight(); jcall!(this.displayInfo).updateWithDimensions(crate::java::lang::JavaSelf::java_self::<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&*this)), ({ let java_field = jcall!(this.canvasStrings).CONSTRUCTOR.clone(); java_field }).clone(), width, height); };
+        this.name = name.clone();
+        this.childNameList = childNameList.clone();
+        this.commandStack = { let java_value = (jcall!(StdUtil::getInstance()).createStack()).clone(); java_value };
     }
 
     pub fn new(mut name: String, mut childNameList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(name.clone(), childNameList.clone()))));
-            jcall!(jcall!(this).displayInfo).update(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>), ({ let java_field = jcall!(jcall!(this).canvasStrings).CONSTRUCTOR.clone(); java_field }).clone());
-            jcall!(this).name = name.clone();
-            jcall!(this).childNameList = childNameList.clone();
-            jcall!(this).commandStack = { let java_value = (jcall!(StdUtil::getInstance()).createStack()).clone(); java_value };
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(name, childNameList);
         this
     }
     
@@ -122,12 +117,12 @@ impl MyCanvas {
 
     pub fn setFullScreenMode(&mut self, mut mode: bool) {
         { let java_arguments = (mode.clone(),); self.base.setFullScreenMode(java_arguments.0) };
-        jcall!(self.displayInfo).update(None /* Java this: a &mut self method has no Rc of itself */, ({ let java_field = jcall!(self.canvasStrings).SET_FULL_SCREEN_MODE.clone(); java_field }).clone());
+        { let width = self.getWidth(); let height = self.getHeight(); jcall!(self.displayInfo).updateWithDimensions(crate::java::lang::JavaSelf::java_self::<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)), ({ let java_field = jcall!(self.canvasStrings).SET_FULL_SCREEN_MODE.clone(); java_field }).clone(), width, height); };
     }
     
 
     pub fn sizeChanged2(&mut self, mut w: i32, mut h: i32) {
-        jcall!(self.displayInfo).update(None /* Java this: a &mut self method has no Rc of itself */, ({ let java_field = jcall!(self.canvasStrings).SIZE_CHANGED.clone(); java_field }).clone());
+        { let width = self.getWidth(); let height = self.getHeight(); jcall!(self.displayInfo).updateWithDimensions(crate::java::lang::JavaSelf::java_self::<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)), ({ let java_field = jcall!(self.canvasStrings).SIZE_CHANGED.clone(); java_field }).clone(), width, height); };
     }
     
 
@@ -162,7 +157,7 @@ impl MyCanvas {
     pub fn removeAllCommands(&mut self) {
         let mut size: i32 = jcall!(self.commandStack).size();
         for index in (0..size) {
-            { let java_arguments = ({ let java_object = (jcall!(self.commandStack).pop()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>>().expect("ClassCastException").clone()) },); self.base.removeCommand(java_arguments.0) };
+            { let java_arguments = ({ let erased = (jcall!(self.commandStack).pop()).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::javax::microedition::lcdui::Command::Command>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>) }) },); self.base.removeCommand(java_arguments.0) };
         }
     }
     
@@ -185,25 +180,25 @@ impl MyCanvas {
     
 
     pub fn removePauseCommand(&mut self) {
-        { let java_arguments = (({ let java_field = jcall!(MyCommandsFactory::getInstance()).PAUSE_COMMAND.clone(); java_field }).clone(),); self.removeCommand(java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(MyCommandsFactory::getInstance()).PAUSE_COMMAND.clone(); java_field }).clone(),); crate::javax::microedition::lcdui::Displayable::DisplayableDyn::removeCommand(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
 
     // synchronized
     pub fn pause(&mut self) {
         jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.canvasStrings).PAUSE.clone(); java_field }).clone());
-        self.removePauseCommand();
-        { let java_arguments = (({ let java_field = jcall!(MyCommandsFactory::getInstance()).RESUME_COMMAND.clone(); java_field }).clone(),); self.addCommand(java_arguments.0) };
-        self.setPaused(true);
+        { let java_arguments = (); crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::removePauseCommand(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
+        { let java_arguments = (({ let java_field = jcall!(MyCommandsFactory::getInstance()).RESUME_COMMAND.clone(); java_field }).clone(),); crate::javax::microedition::lcdui::Displayable::DisplayableDyn::addCommand(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+        { let java_arguments = (true,); crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::setPaused(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
 
     // synchronized
     pub fn unPause(&mut self) {
         jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.canvasStrings).UN_PAUSE.clone(); java_field }).clone());
-        { let java_arguments = (({ let java_field = jcall!(MyCommandsFactory::getInstance()).RESUME_COMMAND.clone(); java_field }).clone(),); self.removeCommand(java_arguments.0) };
-        { let java_arguments = (({ let java_field = jcall!(MyCommandsFactory::getInstance()).PAUSE_COMMAND.clone(); java_field }).clone(),); self.addCommand(java_arguments.0) };
-        self.setPaused(false);
+        { let java_arguments = (({ let java_field = jcall!(MyCommandsFactory::getInstance()).RESUME_COMMAND.clone(); java_field }).clone(),); crate::javax::microedition::lcdui::Displayable::DisplayableDyn::removeCommand(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(MyCommandsFactory::getInstance()).PAUSE_COMMAND.clone(); java_field }).clone(),); crate::javax::microedition::lcdui::Displayable::DisplayableDyn::addCommand(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+        { let java_arguments = (false,); crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::setPaused(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
 
@@ -265,6 +260,53 @@ impl MyCanvas {
 
     pub fn nextSong(&mut self, mut nextSongSound: Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>>, mut leftVolume: i32, mut rightVolume: i32) {
     }
+    
+
+    // synchronized
+    pub fn addCommandOnReference(mut sharedReceiver: Option<Rc<RefCell<dyn MyCanvasDyn>>>, mut command: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>) {
+        if !jcall!(({ let java_field = jcall!(sharedReceiver).as_MyCanvas_mut().commandStack.clone(); java_field })).contains(crate::java_into_object(command.clone())) {
+            jcall!(({ let java_field = jcall!(sharedReceiver).as_MyCanvas_mut().commandStack.clone(); java_field })).push(crate::java_into_object(command.clone()));
+            crate::javax::microedition::lcdui::Displayable::Displayable::addCommandOnReference(sharedReceiver.clone().map(|r| r as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>), command.clone());
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn DisplayableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn DisplayableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn MyCommandInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn MyCommandInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " MyCanvas Canvas Displayable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " MyCanvas Canvas Displayable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " MyCanvas Canvas Displayable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: Canvas::default_struct(),
+            logUtil: None,
+            commonStrings: None,
+            canvasStrings: None,
+            stringUtil: None,
+            displayInfo: None,
+            name: String::new(),
+            childNameList: None,
+            commandStack: None,
+            commandListener: None,
+            paused: false,
+            touchME: None,
+        }
+    }
 }
 impl std::ops::Deref for MyCanvas {
     type Target = Canvas;
@@ -285,6 +327,7 @@ pub trait MyCanvasDyn: crate::javax::microedition::lcdui::Canvas::CanvasDyn + cr
     fn pause(&mut self) { MyCanvas::pause(self.as_MyCanvas_mut()) }
     fn unPause(&mut self) { MyCanvas::unPause(self.as_MyCanvas_mut()) }
     fn process(&mut self) { MyCanvas::process(self.as_MyCanvas_mut()) }
+    fn draw(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { MyCanvas::draw(self.as_MyCanvas_mut(), graphics) }
     fn hasChild(&mut self, mut displayable: Option<Rc<RefCell<dyn MyCanvasDyn>>>) -> bool { MyCanvas::hasChild(self.as_MyCanvas_mut(), displayable) }
     fn destroy(&mut self) { MyCanvas::destroy(self.as_MyCanvas_mut()) }
     fn setPaused(&mut self, mut isPaused: bool) { MyCanvas::setPaused(self.as_MyCanvas_mut(), isPaused) }

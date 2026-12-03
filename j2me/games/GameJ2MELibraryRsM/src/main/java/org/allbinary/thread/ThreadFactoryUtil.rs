@@ -61,7 +61,7 @@ impl ThreadFactoryUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -71,12 +71,12 @@ impl ThreadFactoryUtil {
     
 
     pub fn getInstanceGameCanvasRunnable(&mut self, mut runnable: Option<Rc<RefCell<dyn GameCanvasRunnableInterface>>>) -> Option<Rc<RefCell<Thread>>> {
-        return { let java_arguments = (runnable.clone().map(|reference| reference as Rc<RefCell<dyn Runnable>>), jcall!(runnable).getType(),); self.getInstanceType(java_arguments.0, java_arguments.1) };
+        return { let java_arguments = (runnable.clone().map(|reference| reference as Rc<RefCell<dyn crate::Runnable>>), jcall!(runnable).getType(),); self.getInstanceType(java_arguments.0, java_arguments.1) };
     }
     
 
     pub fn getInstanceForRunnable(&mut self, mut runnable: Option<Rc<RefCell<dyn crate::org::allbinary::thread::ABRunnable::ABRunnableDyn>>>) -> Option<Rc<RefCell<Thread>>> {
-        return { let java_arguments = (runnable.clone().map(|_java_reference| -> Rc<RefCell<dyn Runnable>> { panic!("ClassCastException: the Rust trait of ABRunnable does not have Runnable as a base trait") }), jcall!(runnable).getType(),); self.getInstanceType(java_arguments.0, java_arguments.1) };
+        return { let java_arguments = (runnable.clone().map(|_java_reference| -> Rc<RefCell<dyn Runnable>> { let source = Some(_java_reference); crate::java::lang::JavaSelf::java_interface_register(&source); crate::java::lang::JavaSelf::java_interface_cast(&source).expect("ClassCastException: incompatible Java interface") }), jcall!(runnable).getType(),); self.getInstanceType(java_arguments.0, java_arguments.1) };
     }
     
 
@@ -84,17 +84,17 @@ impl ThreadFactoryUtil {
         let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
         if J2MEUtil::isHTML() {
             if r#type == crate::org::allbinary::game::displayable::canvas::DemoCanvas::DemoCanvas_TYPE.with(Clone::clone) || r#type == crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas_TYPE.with(Clone::clone) {
-                let mut demoGameSingleThreadStartRunnable: Option<Rc<RefCell<RunnableCanvasSingleThreadStartRunnable>>> = RunnableCanvasSingleThreadStartRunnable::new((|| -> _ { panic!("ClassCastException: a Rust dyn Runnable cannot be cast to RunnableCanvas") })());
-                PreLogUtil::put(jcall!(StringMaker::new()).append(String::from("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ")).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(runnable.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
+                let mut demoGameSingleThreadStartRunnable: Option<Rc<RefCell<RunnableCanvasSingleThreadStartRunnable>>> = RunnableCanvasSingleThreadStartRunnable::new((runnable).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class")));
+                PreLogUtil::put({ let java_argument = jcall!(StringMaker::new()).append(String::from("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ")).append({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java_into_object(runnable.clone())); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
                 let mut primaryThreadPool: Option<Rc<RefCell<dyn crate::org::allbinary::thread::ThreadPool::ThreadPoolDyn>>> = PrimaryThreadPool::PrimaryThreadPool::getInstance();
-                jcall!(primaryThreadPool).runTask(demoGameSingleThreadStartRunnable.clone().map(|reference| reference as Rc<RefCell<dyn Runnable>>));
+                { let pool = (primaryThreadPool).clone(); let task = demoGameSingleThreadStartRunnable.clone().map(|reference| reference as Rc<RefCell<dyn crate::Runnable>>); let standard = { let value = pool.as_ref().expect("null thread pool").borrow(); (&*value as &dyn std::any::Any).is::<crate::org::allbinary::thread::ThreadPool::ThreadPool>() }; if standard { crate::org::allbinary::thread::ThreadPool::ThreadPool::runTaskOnReference(pool.clone(), task) } else { let result = jcall!(pool).runTask(task); result } };
             } else {
-                PreLogUtil::put(jcall!(StringMaker::new()).append(String::from("Using Pseudo Thread for Runnable under PlayN/HTML5: ")).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(runnable.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
+                PreLogUtil::put({ let java_argument = jcall!(StringMaker::new()).append(String::from("Using Pseudo Thread for Runnable under PlayN/HTML5: ")).append({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java_into_object(runnable.clone())); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
                 let mut primaryThreadPool: Option<Rc<RefCell<dyn crate::org::allbinary::thread::ThreadPool::ThreadPoolDyn>>> = PrimaryThreadPool::PrimaryThreadPool::getInstance();
-                jcall!(primaryThreadPool).runTask(runnable.clone());
+                { let pool = (primaryThreadPool).clone(); let task = runnable.clone(); let standard = { let value = pool.as_ref().expect("null thread pool").borrow(); (&*value as &dyn std::any::Any).is::<crate::org::allbinary::thread::ThreadPool::ThreadPool>() }; if standard { crate::org::allbinary::thread::ThreadPool::ThreadPool::runTaskOnReference(pool.clone(), task) } else { let result = jcall!(pool).runTask(task); result } };
             }
         }
-        let mut thread: Option<Rc<RefCell<Thread>>> = Thread::new2(runnable.clone(), String::from("Runnable"));
+        let mut thread: Option<Rc<RefCell<Thread>>> = Thread::new2(crate::org::allbinary::game::displayable::canvas::DemoCanvas::DemoCanvas::thread_target(runnable.clone()), { let java_argument = String::from("Runnable"); java_argument });
         { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(thread).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         return thread.clone();
     }
@@ -102,6 +102,23 @@ impl ThreadFactoryUtil {
 
     pub fn start(&mut self, mut thread: Option<Rc<RefCell<Thread>>>) {
         jcall!(thread).start();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " ThreadFactoryUtil ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+        }
     }
 }
 

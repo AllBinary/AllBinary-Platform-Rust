@@ -46,7 +46,7 @@ pub struct CommonGameInitialization {
 impl CommonGameInitialization {
     
 
-    pub fn new_struct(mut resourceInitializationArray: Vec<Option<Rc<RefCell<ResourceInitialization>>>>, mut portion: i32) -> Self {
+    pub fn new_struct(mut resourceInitializationArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::resource::ResourceInitialization::ResourceInitializationDyn>>>>, mut portion: i32) -> Self {
         let mut this = Self {
             base: BaseGameInitialization::new_struct(resourceInitializationArray.clone(), portion.clone()),
             commonStrings: None,
@@ -56,7 +56,7 @@ impl CommonGameInitialization {
         this
     }
 
-    pub fn new(mut resourceInitializationArray: Vec<Option<Rc<RefCell<ResourceInitialization>>>>, mut portion: i32) -> Option<Rc<RefCell<Self>>> {
+    pub fn new(mut resourceInitializationArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::resource::ResourceInitialization::ResourceInitializationDyn>>>>, mut portion: i32) -> Option<Rc<RefCell<Self>>> {
         Some(Rc::new(RefCell::new(Self::new_struct(resourceInitializationArray, portion))))
     }
     
@@ -75,7 +75,7 @@ impl CommonGameInitialization {
             AngleFactory::getInstance();
             jcall!(progressCanvas).addNormalPortion(50, String::from("Angles"));
             self.initGame();
-            jcall!(self.resourceInitializationArray[(self.GAME_RESOURCES) as usize]).init();
+            jcall!(self.resourceInitializationArray[(self.GAME_RESOURCES) as usize]).as_ResourceInitialization_mut().init();
         }
         { let java_arguments = (level.clone(),); self.base.resourceInitialization(java_arguments.0) };
     }
@@ -92,6 +92,16 @@ impl std::ops::Deref for CommonGameInitialization {
 }
 impl std::ops::DerefMut for CommonGameInitialization {
     fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+pub trait CommonGameInitializationDyn: crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn {
+    fn as_CommonGameInitialization(&self) -> &CommonGameInitialization;
+    fn as_CommonGameInitialization_mut(&mut self) -> &mut CommonGameInitialization;
+    fn initGame(&mut self) { CommonGameInitialization::initGame(self.as_CommonGameInitialization_mut()) }
+}
+impl CommonGameInitializationDyn for CommonGameInitialization {
+    fn as_CommonGameInitialization(&self) -> &CommonGameInitialization { self }
+    fn as_CommonGameInitialization_mut(&mut self) -> &mut CommonGameInitialization { self }
 }
 
 impl crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn for CommonGameInitialization {

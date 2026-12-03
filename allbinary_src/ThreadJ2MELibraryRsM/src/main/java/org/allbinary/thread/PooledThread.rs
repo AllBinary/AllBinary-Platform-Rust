@@ -51,14 +51,15 @@ impl PooledThread {
     
 
     pub fn new_struct(mut threadPool: Option<Rc<RefCell<dyn crate::org::allbinary::thread::ThreadPool::ThreadPoolDyn>>>) -> Self {
-        let mut this = Self {
-            base: Thread::new_struct1(jcall!(threadPool).createName()),
-            logUtil: None,
-            commonStrings: None,
-            threadObjectUtil: None,
-            threadPool: None,
-            INTERRUPT_EXCEPTION: String::new(),
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(threadPool);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut threadPool: Option<Rc<RefCell<dyn crate::org::allbinary::thread::ThreadPool::ThreadPoolDyn>>>) {
+        let this: &mut Self = self;
+    this.base = Thread::new_struct1({ let java_argument = jcall!(threadPool).createName(); java_argument });
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
         this.threadObjectUtil = ThreadObjectUtil::getInstance();
@@ -66,20 +67,21 @@ impl PooledThread {
         // super(...) is in the struct literal above
         jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         this.threadPool = threadPool.clone();
-        this
     }
 
     pub fn new(mut threadPool: Option<Rc<RefCell<dyn crate::org::allbinary::thread::ThreadPool::ThreadPoolDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        crate::java::lang::Thread::Thread::subclass({ Some(Rc::new(RefCell::new(Self::new_struct(threadPool)))) })
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(threadPool);
+        crate::java::lang::Thread::Thread::subclass(this)
     }
     
 
     pub fn run(&mut self) {
         jcall!(self.threadPool).threadStarted();
         loop {
-            let mut task2: Option<Rc<RefCell<dyn Runnable>>> = ({ let java_field = jcall!(self.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn Runnable>>);
+            let mut task2: Option<Rc<RefCell<dyn Runnable>>> = ({ let java_field = jcall!(self.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::Runnable>>);
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                task2 = { let java_value = (jcall!(self.threadPool).getTask()).clone(); java_value };
+                task2 = { let java_value = ({ let pool = (self.threadPool).clone(); let standard = { let value = pool.as_ref().expect("null thread pool").borrow(); (&*value as &dyn std::any::Any).is::<crate::org::allbinary::thread::ThreadPool::ThreadPool>() }; if standard { crate::org::allbinary::thread::ThreadPool::ThreadPool::getTaskOnReference(pool.clone()) } else { let result = jcall!(pool).getTask(); result } }).clone(); java_value };
                 jcall!(self.threadPool).as_ThreadPool_mut().runningTask = true;
                 jcall!(self.threadPool).startTask(task2.clone());
             })) {
@@ -105,11 +107,34 @@ impl PooledThread {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
                 let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
-                jcall!(logUtil).put(jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }).clone()).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(task2.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
+                jcall!(logUtil).put({ let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }).clone()).append({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java_into_object(task2.clone())); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
                 }
             }
         }
         jcall!(self.threadPool).threadStopped();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " PooledThread Thread ");
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " PooledThread Thread ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: Thread::new_struct(),
+            logUtil: None,
+            commonStrings: None,
+            threadObjectUtil: None,
+            threadPool: None,
+            INTERRUPT_EXCEPTION: String::new(),
+        }
     }
 }
 impl std::ops::Deref for PooledThread {

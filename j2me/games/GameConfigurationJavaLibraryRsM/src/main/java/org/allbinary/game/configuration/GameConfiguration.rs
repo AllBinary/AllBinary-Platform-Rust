@@ -47,31 +47,31 @@ impl GameConfiguration {
     
 
     pub fn new_struct(mut name: String, mut defaultValue: Option<i32>, mut minValue: Option<i32>, mut maxValue: Option<i32>) -> Self {
-        let mut this = Self {
-            name: String::new(),
-            defaultValue: None,
-            value: None,
-            minValue: None,
-            maxValue: None,
-            modifiable: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(name, defaultValue, minValue, maxValue);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut name: String, mut defaultValue: Option<i32>, mut minValue: Option<i32>, mut maxValue: Option<i32>) {
+        let this: &mut Self = self;
         this.name = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         this.defaultValue = jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(0);
         this.value = GameConfiguration_MIN_VALUE.with(Clone::clone).clone();
         this.minValue = this.defaultValue.clone();
         this.maxValue = this.defaultValue.clone();
         this.modifiable = ({ let java_field = jcall!(BooleanFactory::getInstance()).TRUE.clone(); java_field }).clone();
-        this.setName(name.clone());
-        this.setDefaultValue(defaultValue.clone());
-        this.value = this.getDefaultValue();
-        this.setMinValue(minValue.clone());
-        this.setMaxValue(maxValue.clone());
-        this
+        { let java_arguments = (name.clone(),); crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn::setName(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
+        { let java_arguments = (defaultValue.clone(),); crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn::setDefaultValue(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
+        this.value = { let java_arguments = (); crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn::getDefaultValue(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this)) };
+        { let java_arguments = (minValue.clone(),); crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn::setMinValue(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
+        { let java_arguments = (maxValue.clone(),); crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn::setMaxValue(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
+        jcall!(jcall!(GameConfigurationSingleton::GameConfigurationSingleton::getInstance()).getHashtable()).put(crate::java_into_object({ let java_arguments = (); crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn::getName(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this)) }), crate::java_into_object(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>(crate::java::lang::JavaSelf::java_self_address(&*this))));
     }
 
     pub fn new(mut name: String, mut defaultValue: Option<i32>, mut minValue: Option<i32>, mut maxValue: Option<i32>) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(name.clone(), defaultValue.clone(), minValue.clone(), maxValue.clone()))));
-            jcall!(jcall!(GameConfigurationSingleton::GameConfigurationSingleton::getInstance()).getHashtable()).put(crate::java_into_object(jcall!(this).getName()), (|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()));
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(name, defaultValue, minValue, maxValue);
         this
     }
     
@@ -81,7 +81,7 @@ impl GameConfiguration {
         if self.value != value {
             let mut oldValue: Option<i32> = self.value.clone();
             self.value = value.clone();
-            jcall!(GameFeatureEventHandler::getInstance()).fireEvent(GameFeatureEvent::new(None /* Java this: a &mut self method has no Rc of itself */, jcall!(StringMaker::new()).append(self.name.clone()).append(String::from(" value: from: ")).appendint(((oldValue).unwrap() as i32)).append(String::from(" to ")).appendint(((self.value).unwrap() as i32)).toString()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+            jcall!(GameFeatureEventHandler::getInstance()).fireEvent(GameFeatureEvent::new(crate::java_into_object(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self))), { let java_argument = jcall!(StringMaker::new()).append(self.name.clone()).append(String::from(" value: from: ")).appendint(((oldValue).unwrap() as i32)).append(String::from(" to ")).appendint(((self.value).unwrap() as i32)).toString(); java_argument }).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
         }
     }
     
@@ -133,7 +133,7 @@ impl GameConfiguration {
 
     // throws Exception
     pub fn setDefault(&mut self) {
-        { let java_arguments = (self.getDefaultValue(),); self.setValue(java_arguments.0) };
+        { let java_arguments = ({ let java_arguments = (); crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn::getDefaultValue(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) },); crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn::setValue(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
 
@@ -142,15 +142,15 @@ impl GameConfiguration {
         jcall!(stringBuffer).append(String::from("Name: "));
         jcall!(stringBuffer).append(self.name.clone());
         jcall!(stringBuffer).append(String::from(" Min: "));
-        jcall!(stringBuffer).appendint({ let java_argument = ((self.getMinValue()).unwrap() as i32); java_argument });
+        jcall!(stringBuffer).appendint({ let java_argument = (({ let java_arguments = (); crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn::getMinValue(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).unwrap() as i32); java_argument });
         jcall!(stringBuffer).append(String::from(" Max: "));
-        jcall!(stringBuffer).appendint({ let java_argument = ((self.getMaxValue()).unwrap() as i32); java_argument });
+        jcall!(stringBuffer).appendint({ let java_argument = (({ let java_arguments = (); crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn::getMaxValue(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).unwrap() as i32); java_argument });
         jcall!(stringBuffer).append(String::from(" Value: "));
-        jcall!(stringBuffer).appendint({ let java_argument = ((self.getValue()).unwrap() as i32); java_argument });
+        jcall!(stringBuffer).appendint({ let java_argument = (({ let java_arguments = (); crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn::getValue(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).unwrap() as i32); java_argument });
         jcall!(stringBuffer).append(String::from(" Default: "));
-        jcall!(stringBuffer).appendint({ let java_argument = ((self.getDefaultValue()).unwrap() as i32); java_argument });
+        jcall!(stringBuffer).appendint({ let java_argument = (({ let java_arguments = (); crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn::getDefaultValue(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).unwrap() as i32); java_argument });
         jcall!(stringBuffer).append(String::from(" Modifiable: "));
-        jcall!(stringBuffer).appendboolean({ let java_argument = self.isModifiable().unwrap(); java_argument });
+        jcall!(stringBuffer).appendboolean({ let java_argument = { let java_arguments = (); crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn::isModifiable(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }.unwrap(); java_argument });
         return jcall!(stringBuffer).toString();
     }
     
@@ -162,6 +162,29 @@ impl GameConfiguration {
 
     pub fn isModifiable(&mut self) -> Option<bool> {
         return self.modifiable.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GameConfiguration ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            name: String::new(),
+            defaultValue: None,
+            value: None,
+            minValue: None,
+            maxValue: None,
+            modifiable: None,
+        }
     }
 }
 pub trait GameConfigurationDyn: std::any::Any {

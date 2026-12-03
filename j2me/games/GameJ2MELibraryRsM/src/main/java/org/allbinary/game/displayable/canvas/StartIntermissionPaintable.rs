@@ -176,6 +176,16 @@ impl std::ops::DerefMut for StartIntermissionPaintable {
     fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
 }
 
+pub trait StartIntermissionPaintableDyn: crate::org::allbinary::graphics::paint::InitUpdatePaintable::InitUpdatePaintableDyn + crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface {
+    fn as_StartIntermissionPaintable(&self) -> &StartIntermissionPaintable;
+    fn as_StartIntermissionPaintable_mut(&mut self) -> &mut StartIntermissionPaintable;
+    fn getBasicColorP(&mut self) -> Option<Rc<RefCell<BasicColor>>> { StartIntermissionPaintable::getBasicColorP(self.as_StartIntermissionPaintable_mut()) }
+}
+impl StartIntermissionPaintableDyn for StartIntermissionPaintable {
+    fn as_StartIntermissionPaintable(&self) -> &StartIntermissionPaintable { self }
+    fn as_StartIntermissionPaintable_mut(&mut self) -> &mut StartIntermissionPaintable { self }
+}
+
 impl crate::org::allbinary::graphics::paint::InitUpdatePaintable::InitUpdatePaintableDyn for StartIntermissionPaintable {
     fn as_InitUpdatePaintable(&self) -> &crate::org::allbinary::graphics::paint::InitUpdatePaintable::InitUpdatePaintable { &self.base }
     fn as_InitUpdatePaintable_mut(&mut self) -> &mut crate::org::allbinary::graphics::paint::InitUpdatePaintable::InitUpdatePaintable { &mut self.base }

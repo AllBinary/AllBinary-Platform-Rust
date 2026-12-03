@@ -67,22 +67,22 @@ impl CommandTextItemArrayFactory {
 
     pub fn getInstance(&mut self, mut vector: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Vec<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>> {
         let mut vectorUtil: Option<Rc<RefCell<VectorUtil>>> = VectorUtil::getInstance();
-        let mut size: i32 = jcall!(vectorUtil).getSize(crate::java_into_object(vector.clone()));
+        let mut size: i32 = jcall!(vectorUtil).getSize(vector.clone());
         jcall!(self.list).clear();
         let mut textItem: Option<Rc<RefCell<CommandTextItem>>> = None;
         let mut priorityLimit: i32 = 7;
         let mut displayInfo: Option<Rc<RefCell<DisplayInfoSingleton>>> = DisplayInfoSingleton::getInstance();
-        let mut isLargeEnoughDisplayForBigMenu: bool = (jcall!(displayInfo).isPortrait() && jcall!(displayInfo).getLastHeight() >= ({ let java_field = jcall!(ScreenInfo::getInstance()).MEDIUM_WIDTH.clone(); java_field })) || (!jcall!(displayInfo).isPortrait() && jcall!(displayInfo).getLastWidth() >= ({ let java_field = jcall!(ScreenInfo::getInstance()).MEDIUM_WIDTH.clone(); java_field }));
+        let mut isLargeEnoughDisplayForBigMenu: bool = ({ let java_value = (({ let java_value = jcall!(displayInfo).isPortrait(); java_value }) && ({ let java_value = jcall!(displayInfo).getLastHeight(); java_value }) >= ({ let java_field = jcall!(ScreenInfo::getInstance()).MEDIUM_WIDTH.clone(); java_field })); java_value }) || (({ let java_value = !jcall!(displayInfo).isPortrait(); java_value }) && ({ let java_value = jcall!(displayInfo).getLastWidth(); java_value }) >= ({ let java_field = jcall!(ScreenInfo::getInstance()).MEDIUM_WIDTH.clone(); java_field }));
         if !isLargeEnoughDisplayForBigMenu && size > 3 {
             priorityLimit = 3;
         }
         let mut command: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>> = None;
         for index in (0..size) {
-            command = { let java_value = ({ let java_object = (jcall!(vectorUtil).elementAt(crate::java_into_object(vector.clone()), index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
+            command = { let java_value = ({ let erased = (jcall!(vectorUtil).elementAt(vector.clone(), index.clone())).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::javax::microedition::lcdui::Command::Command>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>) }) }).clone(); java_value };
             if jcall!(command).getPriority() < priorityLimit {
-                let mut aBoolean: Option<bool> = { let java_object = (jcall!(self.visitorInterface).as_Visitor_mut().visit(crate::java_into_object(command.clone()))).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<bool>().copied().or_else(|| object.downcast_ref::<Option<bool>>().copied().flatten()).expect("ClassCastException") }) };
+                let mut aBoolean: Option<bool> = { let java_object = (crate::org::allbinary::logic::util::visitor::VisitorInterface::VisitorInterface::visit(&mut *jcall!(self.visitorInterface), crate::java_into_object(command.clone()))).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<bool>().copied().or_else(|| object.downcast_ref::<Option<bool>>().copied().flatten()).expect("ClassCastException") }) };
                 if aBoolean.unwrap() {
-                    textItem = { let java_value = (CommandTextItem::new(command.clone(), crate::javax::microedition::lcdui::ImageItem::ImageItem_LAYOUT_DEFAULT.with(Clone::clone).clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), backgroundBasicColor.clone(), foregroundBasicColor.clone())).clone(); java_value };
+                    textItem = { let java_value = (CommandTextItem::new(command.clone(), crate::javax::microedition::lcdui::ImageItem::ImageItem_LAYOUT_DEFAULT.with(Clone::clone).clone(), { let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument }, backgroundBasicColor.clone(), foregroundBasicColor.clone())).clone(); java_value };
                     jcall!(self.list).add(crate::java_into_object(textItem.clone()));
                 }
             }
@@ -90,9 +90,17 @@ impl CommandTextItemArrayFactory {
         let mut textItemArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>> = vec![None; (jcall!(self.list).size()) as usize];
         let mut size2: i32 = (textItemArray.len() as i32).clone();
         for index in (0..size2) {
-            textItemArray[(index) as usize] = { let java_object = (jcall!(self.list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>>().expect("ClassCastException").clone()) };
+            textItemArray[(index) as usize] = { let erased = (jcall!(self.list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>>() { return view.clone(); } if let Some(value) = boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::graphics::form::item::CommandTextItem::CommandTextItem>>>>() { return value.clone().map(|r| r as Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItem>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>) }) };
         }
         return textItemArray.clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            list: None,
+            visitorInterface: None,
+        }
     }
 }
 

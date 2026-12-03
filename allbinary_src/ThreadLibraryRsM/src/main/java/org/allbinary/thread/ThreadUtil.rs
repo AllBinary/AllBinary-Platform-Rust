@@ -52,7 +52,7 @@ impl ThreadUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -62,7 +62,7 @@ impl ThreadUtil {
     
 
     pub fn isRunning(&mut self, mut thread: Option<Rc<RefCell<Thread>>>) -> bool {
-        if thread.is_some() && jcall!(thread).isAlive() {
+        if !crate::java::lang::JavaSelf::java_is_null(&(thread)) && jcall!(thread).isAlive() {
             return true;
         } else {
             return false;
@@ -72,10 +72,20 @@ impl ThreadUtil {
 
     // throws Exception
     pub fn join(&mut self, mut thread: Option<Rc<RefCell<Thread>>>) {
-        if jcall!(ThreadUtil::getInstance()).isRunning(thread.clone()) {
+        if { let singleton = (ThreadUtil::getInstance()).clone(); let argument = thread.clone(); if singleton.as_ref().is_some_and(|v| std::ptr::eq(v.as_ref().as_ptr() as *const Self, self as *const Self)) { self.isRunning(argument) } else { let result = jcall!(singleton).isRunning(argument); result } } {
             jcall!(self.logUtil).putF(String::from("Waiting for Thread To Join/End"), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.JOIN.clone());
             jcall!(thread).join();
         }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " ThreadUtil ");
+        }
+        this
     }
 }
 

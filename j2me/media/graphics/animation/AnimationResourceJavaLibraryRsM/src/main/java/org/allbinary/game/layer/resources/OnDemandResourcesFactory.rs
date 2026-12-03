@@ -52,8 +52,19 @@ impl OnDemandResourcesFactory {
     }
     
 
-    pub fn remove(&mut self, mut layerId: i32) -> Option<Rc<RefCell<OnDemandResources>>> {
+    pub fn remove(&mut self, mut layerId: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::resources::OnDemandResources::OnDemandResourcesDyn>>> {
         return crate::org::allbinary::game::layer::resources::OnDemandResources::OnDemandResources_NULL_ON_DEMAND_RESOURCES.with(Clone::clone).clone();
     }
 }
+pub trait OnDemandResourcesFactoryDyn: std::any::Any {
+    fn as_OnDemandResourcesFactory(&self) -> &OnDemandResourcesFactory;
+    fn as_OnDemandResourcesFactory_mut(&mut self) -> &mut OnDemandResourcesFactory;
+    fn size(&mut self) -> i32 { OnDemandResourcesFactory::size(self.as_OnDemandResourcesFactory_mut()) }
+    fn remove(&mut self, mut layerId: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::resources::OnDemandResources::OnDemandResourcesDyn>>> { OnDemandResourcesFactory::remove(self.as_OnDemandResourcesFactory_mut(), layerId) }
+}
+impl OnDemandResourcesFactoryDyn for OnDemandResourcesFactory {
+    fn as_OnDemandResourcesFactory(&self) -> &OnDemandResourcesFactory { self }
+    fn as_OnDemandResourcesFactory_mut(&mut self) -> &mut OnDemandResourcesFactory { self }
+}
+
 
