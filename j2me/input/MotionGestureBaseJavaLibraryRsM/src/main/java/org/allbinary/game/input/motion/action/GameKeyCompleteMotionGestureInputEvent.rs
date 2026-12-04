@@ -56,27 +56,28 @@ impl GameKeyCompleteMotionGestureInputEvent {
     
 
     pub fn new_struct(mut name: String, mut motionGestureInput: Option<Rc<RefCell<MotionGestureInput>>>, mut inputToGameKeyMapping: Option<Rc<RefCell<InputToGameKeyMapping>>>) -> Self {
-        let mut this = Self {
-            base: CompleteMotionGestureInputEvent::new_struct(name.clone(), motionGestureInput.clone()),
-            gameKeyEventFactory: None,
-            SOURCE_ID: 0,
-            gameKey: None,
-            gameKeyEvent: None,
-            inputToGameKeyMapping: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(name, motionGestureInput, inputToGameKeyMapping);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut name: String, mut motionGestureInput: Option<Rc<RefCell<MotionGestureInput>>>, mut inputToGameKeyMapping: Option<Rc<RefCell<InputToGameKeyMapping>>>) {
+        let this: &mut Self = self;
+    this.base.init_struct(name.clone(), motionGestureInput.clone());
         this.gameKeyEventFactory = GameKeyEventFactory::getInstance();
         this.SOURCE_ID = ({ let java_field = jcall!(this.gameKeyEventFactory).MOTION_GESTURE_SOURCE_ID.clone(); java_field }).clone();
         this.gameKey = crate::org::allbinary::game::input::GameKey::GameKey_NULL_GAME_KEY.with(Clone::clone).clone();
         this.gameKeyEvent = crate::org::allbinary::game::input::event::GameKeyEvent::GameKeyEvent_NONE.with(Clone::clone).clone();
         // super(...) is in the struct literal above
         this.inputToGameKeyMapping = inputToGameKeyMapping.clone();
-        this
+        jcall!(GameKeyCompleteMotionGestureInputEventFactory::GameKeyCompleteMotionGestureInputEventFactory::getInstance()).add(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEvent::GameKeyCompleteMotionGestureInputEventDyn>(crate::java::lang::JavaSelf::java_self_address(&*this)));
+        { let java_arguments = (); crate::org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEvent::GameKeyCompleteMotionGestureInputEventDyn::update(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEvent::GameKeyCompleteMotionGestureInputEventDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this)) };
     }
 
     pub fn new(mut name: String, mut motionGestureInput: Option<Rc<RefCell<MotionGestureInput>>>, mut inputToGameKeyMapping: Option<Rc<RefCell<InputToGameKeyMapping>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(name.clone(), motionGestureInput.clone(), inputToGameKeyMapping.clone()))));
-            jcall!(GameKeyCompleteMotionGestureInputEventFactory::GameKeyCompleteMotionGestureInputEventFactory::getInstance()).add(this.clone().map(|reference| reference as Rc<RefCell<dyn GameKeyCompleteMotionGestureInputEventDyn>>));
-            jcall!(this).update();
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(name, motionGestureInput, inputToGameKeyMapping);
         this
     }
     
@@ -88,8 +89,8 @@ impl GameKeyCompleteMotionGestureInputEvent {
 
     pub fn update(&mut self) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            { let java_arguments = ({ let java_argument = { let java_receiver = self.inputToGameKeyMapping.clone(); let java_arguments = ({ let java_argument = jcall!(self.getMotionGestureInput()).getId(); java_argument },); let java_result = jcall!(java_receiver).getInstance(java_arguments.0); java_result }; java_argument },); self.setGameKey(java_arguments.0) };
-            { let java_arguments = ({ let java_argument = { let java_receiver = self.gameKeyEventFactory.clone(); let java_arguments = (None /* Java this: a &mut self method has no Rc of itself */, self.getGameKey().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>),); let java_result = jcall!(java_receiver).getInstanceForInput(java_arguments.0, java_arguments.1); java_result }; java_argument },); self.setGameKeyEvent(java_arguments.0) };
+            { let java_arguments = ({ let java_argument = { let java_receiver = self.inputToGameKeyMapping.clone(); let java_arguments = ({ let java_argument = jcall!({ let java_arguments = (); crate::org::allbinary::game::input::CompleteMotionGestureInputEvent::CompleteMotionGestureInputEventDyn::getMotionGestureInput(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEvent::GameKeyCompleteMotionGestureInputEventDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).getId(); java_argument },); let java_result = jcall!(java_receiver).getInstance(java_arguments.0); java_result }; java_argument },); crate::org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEvent::GameKeyCompleteMotionGestureInputEventDyn::setGameKey(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEvent::GameKeyCompleteMotionGestureInputEventDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+            { let java_arguments = ({ let java_argument = { let java_receiver = self.gameKeyEventFactory.clone(); let java_arguments = (crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self))), { let java_argument = { let java_arguments = (); crate::org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEvent::GameKeyCompleteMotionGestureInputEventDyn::getGameKey(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEvent::GameKeyCompleteMotionGestureInputEventDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }.map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>); java_argument },); let java_result = jcall!(java_receiver).getInstanceForInput(java_arguments.0, java_arguments.1); java_result }; java_argument },); crate::org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEvent::GameKeyCompleteMotionGestureInputEventDyn::setGameKeyEvent(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEvent::GameKeyCompleteMotionGestureInputEventDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         })) {
             Ok(_) => {}
             Err(e) => {
@@ -119,6 +120,39 @@ impl GameKeyCompleteMotionGestureInputEvent {
 
     pub fn getGameKey(&mut self) -> Option<Rc<RefCell<GameKey>>> {
         return self.gameKey.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn GameKeyEventSourceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn GameKeyEventSourceInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::CompleteMotionGestureInputInterface::CompleteMotionGestureInputInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::CompleteMotionGestureInputInterface::CompleteMotionGestureInputInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::NamedInterface::NamedInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::NamedInterface::NamedInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GameKeyCompleteMotionGestureInputEvent CompleteMotionGestureInputEvent AllBinaryEventObject ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEvent::GameKeyCompleteMotionGestureInputEventDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::motion::action::GameKeyCompleteMotionGestureInputEvent::GameKeyCompleteMotionGestureInputEventDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::CompleteMotionGestureInputEvent::CompleteMotionGestureInputEventDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::CompleteMotionGestureInputEvent::CompleteMotionGestureInputEventDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GameKeyCompleteMotionGestureInputEvent CompleteMotionGestureInputEvent AllBinaryEventObject ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::CompleteMotionGestureInputEvent::CompleteMotionGestureInputEventDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::CompleteMotionGestureInputEvent::CompleteMotionGestureInputEventDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " GameKeyCompleteMotionGestureInputEvent CompleteMotionGestureInputEvent AllBinaryEventObject ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: CompleteMotionGestureInputEvent::default_struct(),
+            gameKeyEventFactory: None,
+            SOURCE_ID: 0,
+            gameKey: None,
+            gameKeyEvent: None,
+            inputToGameKeyMapping: None,
+        }
     }
 }
 impl std::ops::Deref for GameKeyCompleteMotionGestureInputEvent {

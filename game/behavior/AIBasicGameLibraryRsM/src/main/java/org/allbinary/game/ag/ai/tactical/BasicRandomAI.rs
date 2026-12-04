@@ -73,36 +73,68 @@ impl BasicRandomAI {
     }
 
     pub fn new(mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>, mut inputProbability: Option<Rc<RefCell<InputProbability>>>, mut visitor: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(ownerLayerInterface, gameInput, inputProbability, visitor))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(ownerLayerInterface, gameInput, inputProbability, visitor)))))
     }
     
 
     // throws Exception
     pub fn processAI(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) {
-        if jcall!(jcall!(self.inputProbability).getTimeDelayHelper()).isTime(({ let java_field = jcall!(GameTickTimeDelayHelperFactory::getInstance()).startTime.clone(); java_field }).clone()) {
-            self.i_random = { let java_value = ({ let java_receiver = self.myRandomFactory.clone(); let java_arguments = (jcall!(self.inputProbability).getMax(),); let java_result = jcall!(java_receiver).getAbsoluteNextInt(java_arguments.0); java_result }).clone(); java_value };
+        if jcall!({ let receiver = jcall!(self.inputProbability).getTimeDelayHelper(); receiver }).isTime(({ let java_field = jcall!(GameTickTimeDelayHelperFactory::getInstance()).startTime.clone(); java_field }).clone()) {
+            self.i_random = { let java_value = ({ let java_receiver = self.myRandomFactory.clone(); let java_arguments = ({ let java_argument = jcall!(self.inputProbability).getMax(); java_argument },); let java_result = jcall!(java_receiver).getAbsoluteNextInt(java_arguments.0); java_result }).clone(); java_value };
             let mut repeat: bool = false;
             let mut repeatLikelyhoodIntegerArray: Vec<Option<i32>> = jcall!(self.inputProbability).getRepeatLikelyhoodIntegerArray();
-            if self.getLastKey() != -1 && ({ let java_value = (({ let java_index = self.getLastKey(); repeatLikelyhoodIntegerArray[(java_index) as usize].clone() }).unwrap() as i32); java_value }) >= self.i_random {
+            if ({ let java_value = self.getLastKey() != -1; java_value }) && ({ let java_value = (({ let java_index = self.getLastKey(); repeatLikelyhoodIntegerArray[(java_index) as usize].clone() }).unwrap() as i32); java_value }) >= self.i_random {
                 repeat = true;
             }
             if !repeat {
                 let mut likelyhoodIntegerArray: Vec<Vec<Option<i32>>> = jcall!(self.inputProbability).getLikelyhoodIntegerArray();
-                self.i_random = { let java_value = ({ let java_receiver = self.myRandomFactory.clone(); let java_arguments = (jcall!(self.inputProbability).getMax(),); let java_result = jcall!(java_receiver).getAbsoluteNextInt(java_arguments.0); java_result }).clone(); java_value };
+                self.i_random = { let java_value = ({ let java_receiver = self.myRandomFactory.clone(); let java_arguments = ({ let java_argument = jcall!(self.inputProbability).getMax(); java_argument },); let java_result = jcall!(java_receiver).getAbsoluteNextInt(java_arguments.0); java_result }).clone(); java_value };
                 let mut size: i32 = (self.keyArray.len() as i32).clone();
                 let mut likelyhoodIntegerKeyArray: Vec<Option<i32>> = Vec::new();
                 for index in (0..size) {
                     let mut key: i32 = self.keyArray[(index) as usize].clone();
                     likelyhoodIntegerKeyArray = { let java_value = (likelyhoodIntegerArray[(key) as usize]).clone(); java_value }.clone();
-                    if (likelyhoodIntegerArray.len() as i32) >= key && likelyhoodIntegerKeyArray[(0) as usize].is_some() {
-                        if self.i_random >= ((likelyhoodIntegerKeyArray[(0) as usize]).unwrap() as i32) && self.i_random < ((likelyhoodIntegerKeyArray[(1) as usize]).unwrap() as i32) {
+                    if (likelyhoodIntegerArray.len() as i32) >= key && !crate::java::lang::JavaSelf::java_is_null(&(likelyhoodIntegerKeyArray[(0) as usize])) {
+                        if ({ let java_value = self.i_random >= ((likelyhoodIntegerKeyArray[(0) as usize]).unwrap() as i32); java_value }) && self.i_random < ((likelyhoodIntegerKeyArray[(1) as usize]).unwrap() as i32) {
                             self.setLastKey(key.clone());
                             break;
                         }
                     }
                 }
             }
-            jcall!(self.visitor).as_Visitor_mut().visit(None /* Java this: a &mut self method has no Rc of itself */);
+            { use crate::org::allbinary::game::ag::ai::{ThrustAIVisitor::ThrustAIVisitor, LastKeyAIVisitor::LastKeyAIVisitor}; let visitor = (self.visitor).clone(); let kind = std::any::Any::type_id(&*jcall!(visitor)); if kind == std::any::TypeId::of::<ThrustAIVisitor>() { ThrustAIVisitor::visit_current_ai(self); } else if kind == std::any::TypeId::of::<LastKeyAIVisitor>() { LastKeyAIVisitor::visit_current_ai(self); } else { crate::org::allbinary::logic::util::visitor::VisitorInterface::VisitorInterface::visit(&mut *jcall!(visitor), crate::java::lang::JavaSelf::java_box_reference(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self))))); } };
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligenceInterface::ArtificialIntelligenceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligenceInterface::ArtificialIntelligenceInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::IdentifierInterface::IdentifierInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::IdentifierInterface::IdentifierInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " BasicRandomAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " BasicRandomAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " BasicRandomAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: BasicAI::default_struct(),
+            i_random: 0,
+            inputProbability: None,
+            visitor: None,
+            keyArray: Vec::new(),
+            myRandomFactory: None,
         }
     }
 }

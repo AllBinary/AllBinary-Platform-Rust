@@ -40,18 +40,39 @@ impl BasicArrayListS {
 
     pub fn new_struct(mut size: i32) -> Self {
         let mut this = Self {
-            base: BasicArrayList::new_struct(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT_ARRAY.clone(); java_field }).clone()),
+            base: BasicArrayList::new_struct({ let java_argument = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT_ARRAY.clone(); java_field }).clone(); java_argument }),
         };
         // super(...) is in the struct literal above
         if size < 0 {
-            panic!("{:?}", format!("{}: {:?}", "IllegalArgumentException", (jcall!(StringMaker::new()).append(String::from("Init Size Exception: ")).appendint(size.clone()).toString())));
+            panic!("{:?}", format!("{}: {:?}", "IllegalArgumentException", ({ let java_argument = jcall!(StringMaker::new()).append(String::from("Init Size Exception: ")).appendint(size.clone()).toString(); java_argument })));
         }
         this.objectArray = vec![None; (size) as usize];
         this
     }
 
     pub fn new(mut size: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(size))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(size)))))
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " BasicArrayListS BasicArrayList ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::util::BasicArrayListS::BasicArrayListSDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayListS::BasicArrayListSDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " BasicArrayListS BasicArrayList ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: BasicArrayList::default_struct(),
+        }
     }
 }
 impl std::ops::Deref for BasicArrayListS {

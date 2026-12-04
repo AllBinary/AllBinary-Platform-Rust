@@ -51,5 +51,11 @@ impl ThrustAIVisitorFactory {
     pub fn getInstance() -> Option<Rc<RefCell<ThrustAIVisitor>>> {
         return ThrustAIVisitorFactory_instance.with(Clone::clone).clone();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 

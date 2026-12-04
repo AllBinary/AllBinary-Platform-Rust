@@ -61,21 +61,21 @@ impl SequenceAI {
     }
 
     pub fn new(mut artificialIntelligenceInterfaceArray: Vec<Option<Rc<RefCell<dyn ArtificialIntelligenceInterface>>>>, mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput)))))
     }
     
 
     // throws Exception
     pub fn processAI(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) {
-        jcall!(self.getArtificialIntelligenceInterface()[(self.index) as usize]).processAI(allBinaryLayerManager.clone());
+        jcall!({ let java_arguments = (); crate::org::allbinary::game::ag::ai::ArrayAI::ArrayAIDyn::getArtificialIntelligenceInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::ag::ai::sequence::SequenceAI::SequenceAIDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }[(self.index) as usize]).processAI(allBinaryLayerManager.clone());
     }
     
 
     pub fn next(&mut self) {
         self.index += 1;
-        let mut artificialIntelligenceInterface: Option<Rc<RefCell<dyn ArtificialIntelligenceInterface>>> = self.getSelectedArtificialIntelligenceInterface();
+        let mut artificialIntelligenceInterface: Option<Rc<RefCell<dyn ArtificialIntelligenceInterface>>> = { let java_arguments = (); crate::org::allbinary::game::ag::ai::sequence::SequenceAI::SequenceAIDyn::getSelectedArtificialIntelligenceInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::ag::ai::sequence::SequenceAI::SequenceAIDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
         if jcall!(artificialIntelligenceInterface).getId() == crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligence_AI_ID.with(Clone::clone) {
-            let mut artificialIntelligenceTransitionInterface: Option<Rc<RefCell<dyn ArtificialIntelligenceTransitionInterface>>> = (|| -> Option<Rc<RefCell<dyn ArtificialIntelligenceTransitionInterface>>> { panic!("ClassCastException: a Rust dyn ArtificialIntelligenceInterface cannot be cast to dyn ArtificialIntelligenceTransitionInterface") })();
+            let mut artificialIntelligenceTransitionInterface: Option<Rc<RefCell<dyn ArtificialIntelligenceTransitionInterface>>> = { let source = (artificialIntelligenceInterface).clone(); source.as_ref().map(|reference| crate::java::lang::JavaSelf::java_interface_cast::<dyn ArtificialIntelligenceTransitionInterface, _>(&source).expect("ClassCastException: incompatible Java interface")) };
             jcall!(artificialIntelligenceTransitionInterface).transition();
         }
     }
@@ -92,7 +92,7 @@ impl SequenceAI {
     
 
     pub fn getSelectedArtificialIntelligenceInterface(&mut self) -> Option<Rc<RefCell<dyn ArtificialIntelligenceInterface>>> {
-        return self.getArtificialIntelligenceInterface()[(self.index) as usize].clone();
+        return { let java_arguments = (); crate::org::allbinary::game::ag::ai::ArrayAI::ArrayAIDyn::getArtificialIntelligenceInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::ag::ai::sequence::SequenceAI::SequenceAIDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }[(self.index) as usize].clone();
     }
     
 
@@ -103,10 +103,44 @@ impl SequenceAI {
 
     pub fn toString(&mut self) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        jcall!(stringBuffer).append(self.base.toString());
+        jcall!(stringBuffer).append({ let java_argument = self.base.toString(); java_argument });
         jcall!(stringBuffer).append(String::from(" Selected AI: "));
-        jcall!(stringBuffer).append({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java_into_object(self.getSelectedArtificialIntelligenceInterface())); java_argument });
+        jcall!(stringBuffer).append({ let java_argument = jcall!(StringUtil::getInstance()).toString({ let java_argument = crate::java::lang::JavaSelf::java_box_reference({ let java_arguments = (); crate::org::allbinary::game::ag::ai::sequence::SequenceAI::SequenceAIDyn::getSelectedArtificialIntelligenceInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::ag::ai::sequence::SequenceAI::SequenceAIDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }); java_argument }); java_argument });
         return jcall!(stringBuffer).toString();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn ArtificialIntelligenceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn ArtificialIntelligenceInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::IdentifierInterface::IdentifierInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::IdentifierInterface::IdentifierInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " SequenceAI ArrayAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ag::ai::sequence::SequenceAI::SequenceAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ag::ai::sequence::SequenceAI::SequenceAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ag::ai::ArrayAI::ArrayAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ag::ai::ArrayAI::ArrayAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " SequenceAI ArrayAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ag::ai::ArrayAI::ArrayAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ag::ai::ArrayAI::ArrayAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " SequenceAI ArrayAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " SequenceAI ArrayAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: ArrayAI::default_struct(),
+            index: 0,
+        }
     }
 }
 impl std::ops::Deref for SequenceAI {

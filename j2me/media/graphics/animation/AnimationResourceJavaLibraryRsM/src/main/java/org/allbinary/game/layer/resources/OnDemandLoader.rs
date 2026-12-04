@@ -65,7 +65,7 @@ impl OnDemandLoader {
     }
 
     pub fn new(mut onDemandResourcesFactory: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::resources::OnDemandResourcesFactory::OnDemandResourcesFactoryDyn>>>, mut gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory: Option<Rc<RefCell<dyn GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory>>>, mut resourceAnimationInterfaceFactoryInterfaceFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::resource::BaseResourceAnimationInterfaceFactoryInterfaceFactory::BaseResourceAnimationInterfaceFactoryInterfaceFactoryDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(onDemandResourcesFactory, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, resourceAnimationInterfaceFactoryInterfaceFactory))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(onDemandResourcesFactory, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, resourceAnimationInterfaceFactoryInterfaceFactory)))))
     }
     
 
@@ -107,7 +107,7 @@ impl OnDemandLoader {
         let mut portion: i32 = 120;
         let mut index: i32 = 0;
         let mut onDemandArray: Vec<i32> = jcall!(layerPlacementInterfaceBasicArrayListFactoryInterface).getOnDemandResources();
-        PreLogUtil::put(jcall!(StringMaker::new()).append(({ let java_field = jcall!(commonStrings).START.clone(); java_field }).clone()).appendint((onDemandArray.len() as i32).clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("initLevel"));
+        PreLogUtil::put({ let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(commonStrings).START.clone(); java_field }).clone()).appendint((onDemandArray.len() as i32).clone()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("initLevel"));
         let mut onDemandResources: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::resources::OnDemandResources::OnDemandResourcesDyn>>> = None;
         {
             let mut onDemandIndex: i32 = (onDemandArray.len() as i32).clone();
@@ -117,6 +117,25 @@ impl OnDemandLoader {
                 index = { let java_value = (jcall!(onDemandResources).initAt(imageCache.clone(), self.resourceAnimationInterfaceFactoryInterfaceFactory.clone(), portion.clone(), loadingString.clone(), index.clone())).clone(); java_value };
             }
             }
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " OnDemandLoader ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            onDemandResourcesFactory: None,
+            gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory: None,
+            resourceAnimationInterfaceFactoryInterfaceFactory: None,
         }
     }
 }

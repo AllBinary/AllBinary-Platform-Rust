@@ -41,9 +41,15 @@ impl MotionLaptopDefaultGameInputMapping {
     
 
     pub fn new_struct() -> Self {
-        let mut this = Self {
-            base: PersistentInputMapping::new_struct(({ let java_field = jcall!(GamePersistanceStrings::getInstance()).DEFAULT_INPUT_MAPPING_RECORD_ID.clone(); java_field }).clone()),
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct();
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self) {
+        let this: &mut Self = self;
+    this.base.init_struct({ let java_argument = ({ let java_field = jcall!(GamePersistanceStrings::getInstance()).DEFAULT_INPUT_MAPPING_RECORD_ID.clone(); java_field }).clone(); java_argument });
         // super(...) is in the struct literal above
         let mut pcKeyFactory: Option<Rc<RefCell<PCKeyFactory>>> = PCKeyFactory::getInstance();
         let mut inputToGameKeyMapping: Option<Rc<RefCell<InputToGameKeyMapping>>> = this.getInputMapping();
@@ -110,11 +116,32 @@ impl MotionLaptopDefaultGameInputMapping {
         jcall!(inputToGameKeyMapping).add(({ let java_field = jcall!(gameKeyFactory).KEY_STAR.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>), ({ let java_field = jcall!(pcKeyFactory).STAR.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>));
         jcall!(inputToGameKeyMapping).add(({ let java_field = jcall!(gameKeyFactory).LEVEL_DOWN.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>), ({ let java_field = jcall!(pcKeyFactory).COMMA.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>));
         jcall!(inputToGameKeyMapping).add(({ let java_field = jcall!(gameKeyFactory).LEVEL_UP.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>), ({ let java_field = jcall!(pcKeyFactory).PERIOD.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>));
-        this
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
+        this
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " MotionLaptopDefaultGameInputMapping PersistentInputMapping ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " MotionLaptopDefaultGameInputMapping PersistentInputMapping ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: PersistentInputMapping::default_struct(),
+        }
     }
 }
 impl std::ops::Deref for MotionLaptopDefaultGameInputMapping {

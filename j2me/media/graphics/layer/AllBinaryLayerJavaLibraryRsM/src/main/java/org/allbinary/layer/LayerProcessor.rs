@@ -63,7 +63,7 @@ impl LayerProcessor {
     }
 
     pub fn new(mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(layerManager))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(layerManager)))))
     }
     
 
@@ -86,10 +86,48 @@ impl LayerProcessor {
 
     // throws Exception
     pub fn process(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) {
-        let mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>> = self.getLayerManager();
+        let mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>> = { let java_arguments = (); crate::org::allbinary::layer::LayerProcessor::LayerProcessorDyn::getLayerManager(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::LayerProcessor::LayerProcessorDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
         let mut size: i32 = jcall!(layerManager).getSize();
         for index in (0..size) {
-            { let java_arguments = (allBinaryLayerManager.clone(), (|| -> _ { panic!("ClassCastException: a Rust dyn Layer cannot be cast to AllBinaryLayer") })(), index.clone(),); self.processAt(java_arguments.0, java_arguments.1, java_arguments.2) };
+            { let java_arguments = (allBinaryLayerManager.clone(), (jcall!(layerManager).getLayerAt(index.clone())).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class")), index.clone(),); crate::org::allbinary::layer::LayerProcessor::LayerProcessorDyn::processAt(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::LayerProcessor::LayerProcessorDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1, java_arguments.2) };
+        }
+    }
+    
+
+    // throws Exception
+    pub fn processAtOnReference(mut sharedReceiver: Option<Rc<RefCell<dyn LayerProcessorDyn>>>, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut index: i32) {
+        panic!("{:?}", format!("{}: {:?}", "Exception", (({ let java_field = jcall!(({ let java_field = jcall!(sharedReceiver).as_LayerProcessor_mut().commonStrings.clone(); java_field })).NOT_IMPLEMENTED.clone(); java_field }).clone())));
+    }
+    
+
+    // throws Exception
+    pub fn processOnReference(mut sharedReceiver: Option<Rc<RefCell<dyn LayerProcessorDyn>>>, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) {
+        let mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>> = jcall!(sharedReceiver).getLayerManager();
+        let mut size: i32 = jcall!(layerManager).getSize();
+        for index in (0..size) {
+            { use crate::org::allbinary::game::input::OptimizedGameInputLayerProcessorForCollidableLayer::OptimizedGameInputLayerProcessorForCollidableLayer as InputProcessor; if let Some(input) = crate::java::lang::JavaSelf::java_interface_cast::<InputProcessor,_>(&sharedReceiver) { InputProcessor::processAtOnReference(Some(input), allBinaryLayerManager.clone(), (jcall!(layerManager).getLayerAt(index.clone())).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class")), index.clone()); } else { jcall!(sharedReceiver).processAt(allBinaryLayerManager.clone(), (jcall!(layerManager).getLayerAt(index.clone())).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class")), index.clone()); } };
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn LayerProcessorInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn LayerProcessorInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::BasicLayerProcessorInterface::BasicLayerProcessorInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::BasicLayerProcessorInterface::BasicLayerProcessorInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::LayerProcessorInterface::LayerProcessorInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " LayerProcessor ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::LayerProcessor::LayerProcessorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::LayerProcessor::LayerProcessorDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            commonStrings: None,
+            layerManager: None,
         }
     }
 }

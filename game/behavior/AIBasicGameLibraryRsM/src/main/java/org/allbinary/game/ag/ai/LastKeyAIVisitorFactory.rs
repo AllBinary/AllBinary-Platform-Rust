@@ -51,5 +51,11 @@ impl LastKeyAIVisitorFactory {
     pub fn getInstance() -> Option<Rc<RefCell<LastKeyAIVisitor>>> {
         return LastKeyAIVisitorFactory_instance.with(Clone::clone).clone();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 

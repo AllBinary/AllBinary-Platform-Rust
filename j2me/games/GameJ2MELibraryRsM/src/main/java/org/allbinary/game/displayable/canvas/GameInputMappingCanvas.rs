@@ -51,7 +51,7 @@ macro_rules! jcall {
 pub struct GameInputMappingCanvas {
     pub base: GameCommandCanvas,
     pub paintable: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::paint::ProcessPaintable::ProcessPaintableDyn>>>,
-    pub helpPaintable: Option<Rc<RefCell<InputMappingHelpPaintable>>>,
+    pub helpPaintable: Option<Rc<RefCell<dyn crate::org::allbinary::game::paint::help::InputMappingHelpPaintable::InputMappingHelpPaintableDyn>>>,
     pub colorFillPaintable: Option<Rc<RefCell<dyn crate::org::allbinary::game::paint::ColorFillBasePaintable::ColorFillBasePaintableDyn>>>,
     pub inputMapping: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>>>,
     pub NONE: Option<Rc<RefCell<GameKey>>>,
@@ -62,8 +62,8 @@ pub struct GameInputMappingCanvas {
 }
 
 pub static GameInputMappingCanvas_NAME: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("GameInputMappingCanvas"));
-pub static GameInputMappingCanvas_DISPLAY: crate::JavaStatic<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>> = crate::JavaStatic::new(|| Command::new4(String::from("Controls"), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), crate::javax::microedition::lcdui::Command::Command_SCREEN.with(Clone::clone).clone(), 2).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>));
-pub static GameInputMappingCanvas_DEFAULT: crate::JavaStatic<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>> = crate::JavaStatic::new(|| Command::new4(String::from("Default"), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), crate::javax::microedition::lcdui::Command::Command_SCREEN.with(Clone::clone).clone(), 2).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>));
+pub static GameInputMappingCanvas_DISPLAY: crate::JavaStatic<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>> = crate::JavaStatic::new(|| Command::new4(String::from("Controls"), { let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument }, crate::javax::microedition::lcdui::Command::Command_SCREEN.with(Clone::clone).clone(), 2).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>));
+pub static GameInputMappingCanvas_DEFAULT: crate::JavaStatic<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>> = crate::JavaStatic::new(|| Command::new4(String::from("Default"), { let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument }, crate::javax::microedition::lcdui::Command::Command_SCREEN.with(Clone::clone).clone(), 2).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>));
 impl InputMappingInterface for GameInputMappingCanvas {
     fn processInputMapping(&mut self, mut gameKey: Option<Rc<RefCell<GameKey>>>, mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) { Self::processInputMapping(self, gameKey, input) }
 }
@@ -85,37 +85,35 @@ impl GameInputMappingCanvas {
     
 
     pub fn new_struct(mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>, mut allBinaryGameLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>>, mut helpPaintable: Option<Rc<RefCell<dyn crate::org::allbinary::game::paint::help::HelpPaintable::HelpPaintableDyn>>>) -> Self {
-        let mut this = Self {
-            base: GameCommandCanvas::new_struct(commandListener.clone(), GameInputMappingCanvas_NAME.with(Clone::clone).clone(), jcall!(allBinaryGameLayerManager).getBackgroundBasicColor(), jcall!(allBinaryGameLayerManager).getForegroundBasicColor()),
-            paintable: None,
-            helpPaintable: None,
-            colorFillPaintable: None,
-            inputMapping: None,
-            NONE: None,
-            abeClientInformation: None,
-            selectedGameKey: None,
-            selectedInput: None,
-            inputFactory: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(abeClientInformation, commandListener, allBinaryGameLayerManager, helpPaintable);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>, mut allBinaryGameLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>>, mut helpPaintable: Option<Rc<RefCell<dyn crate::org::allbinary::game::paint::help::HelpPaintable::HelpPaintableDyn>>>) {
+        let this: &mut Self = self;
+    this.base.init_struct(commandListener.clone(), GameInputMappingCanvas_NAME.with(Clone::clone).clone(), { let java_argument = jcall!(allBinaryGameLayerManager).getBackgroundBasicColor(); java_argument }, { let java_argument = jcall!(allBinaryGameLayerManager).getForegroundBasicColor(); java_argument });
         this.NONE = ({ let java_field = jcall!(GameKeyFactory::getInstance()).NONE.clone(); java_field }).clone();
         this.selectedGameKey = this.NONE.clone();
         this.selectedInput = this.NONE.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>);
         this.inputFactory = InputFactory::getInstance();
         // super(...) is in the struct literal above
         jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
-        if helpPaintable.is_none() {
+        if crate::java::lang::JavaSelf::java_is_null(&(helpPaintable)) {
             panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("Help Paintable Exception"))));
         }
         this.abeClientInformation = abeClientInformation.clone();
-        this.helpPaintable = (helpPaintable).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<InputMappingHelpPaintable>() }, "ClassCastException: not a InputMappingHelpPaintable"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<InputMappingHelpPaintable>) } });
+        this.helpPaintable = (helpPaintable).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::paint::help::InputMappingHelpPaintable::InputMappingHelpPaintableDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"));
         this.inputMapping = { let java_value = (jcall!(PlatformInputMappingFactory::getInstance()).getPersistentInputMappingInstance()).clone(); java_value };
         this.paintable = ProcessPaintable::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::ProcessPaintable::ProcessPaintableDyn>>);
-        this.colorFillPaintable = { let java_value = (jcall!(ColorFillPaintableFactory::getInstance()).getInstance2(jcall!(allBinaryGameLayerManager).getBackgroundBasicColor(), false)).clone(); java_value };
-        this
+        this.colorFillPaintable = { let java_value = (jcall!(ColorFillPaintableFactory::getInstance()).getInstance2({ let java_argument = jcall!(allBinaryGameLayerManager).getBackgroundBasicColor(); java_argument }, false)).clone(); java_value };
     }
 
     pub fn new(mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>, mut allBinaryGameLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>>, mut helpPaintable: Option<Rc<RefCell<dyn crate::org::allbinary::game::paint::help::HelpPaintable::HelpPaintableDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(abeClientInformation, commandListener, allBinaryGameLayerManager, helpPaintable))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(abeClientInformation, commandListener, allBinaryGameLayerManager, helpPaintable);
+        this
     }
     
 
@@ -161,8 +159,8 @@ impl GameInputMappingCanvas {
 
     pub fn addGameKey(&mut self, mut keyCode: i32, mut repeated: bool) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("Raw Device Key Code: ")).append(format!("{:x}", (keyCode.clone()) as i32)).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.gameInputStrings).ADD_KEY_EVENT.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-            let mut gameKey: Option<Rc<RefCell<GameKey>>> = jcall!(self.inputToGameKeyMapping).getInstanceForCanvas(None /* Java this: a &mut self method has no Rc of itself */, keyCode.clone());
+            { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(String::from("Raw Device Key Code: ")).append({ let java_argument = format!("{:x}", (keyCode.clone()) as i32); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.gameInputStrings).ADD_KEY_EVENT.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            let mut gameKey: Option<Rc<RefCell<GameKey>>> = jcall!(self.inputToGameKeyMapping).getInstanceForCanvas(crate::java::lang::JavaSelf::java_self::<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)), keyCode.clone());
             let mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>> = jcall!(self.inputFactory).getInstanceById(keyCode.clone());
             self.processInputMapping(gameKey.clone(), input.clone());
         })) {
@@ -180,9 +178,9 @@ impl GameInputMappingCanvas {
     pub fn processInputMapping(&mut self, mut gameKey: Option<Rc<RefCell<GameKey>>>, mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(String::from("Start Passed GameKey: "));
-        jcall!(stringBuffer).append(jcall!(self.stringUtil).toString(crate::java_into_object(gameKey.clone())));
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(self.stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(gameKey.clone())); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
         jcall!(stringBuffer).append(String::from(" Input: "));
-        jcall!(stringBuffer).append(jcall!(self.stringUtil).toString(crate::java_into_object(input.clone())));
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(self.stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(input.clone())); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
         { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         if !match (&self.selectedGameKey, &self.NONE) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             self.gameActionCrud(gameKey.clone(), input.clone());
@@ -193,11 +191,11 @@ impl GameInputMappingCanvas {
     
 
     pub fn setSelectedAction(&mut self, mut gameKey: Option<Rc<RefCell<GameKey>>>) {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("Selected GameKey: ")).append(jcall!(self.stringUtil).toString(crate::java_into_object(gameKey.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setSelectedAction"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(String::from("Selected GameKey: ")).append({ let java_argument = jcall!(self.stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(gameKey.clone())); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setSelectedAction"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         self.selectedGameKey = gameKey.clone();
         self.selectedInput = self.NONE.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>);
         jcall!(self.helpPaintable).update(self.selectedGameKey.clone(), self.selectedInput.clone());
-        jcall!(self.repaintBehavior).onChangeRepaint(None /* Java this: a &mut self method has no Rc of itself */);
+        jcall!(self.repaintBehavior).onChangeRepaint(crate::java::lang::JavaSelf::java_self::<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)));
     }
     
 
@@ -205,18 +203,18 @@ impl GameInputMappingCanvas {
     pub fn gameActionCrud(&mut self, mut gameKey: Option<Rc<RefCell<GameKey>>>, mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(String::from("Start GameKey: "));
-        jcall!(stringBuffer).append(jcall!(self.stringUtil).toString(crate::java_into_object(self.selectedGameKey.clone())));
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(self.stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(self.selectedGameKey.clone())); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
         jcall!(stringBuffer).append(String::from(" Input: "));
-        jcall!(stringBuffer).append(jcall!(self.stringUtil).toString(crate::java_into_object(self.selectedInput.clone())));
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(self.stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(self.selectedInput.clone())); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
         { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("gameActionCrud"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         if match (&self.selectedInput, &self.NONE) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(jcall!(self.inputMapping).getInputMapping()).getMappedInput(self.selectedGameKey.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>));
-            let mut isInputAlreadyMappedToSelectedAction: bool = jcall!(list).contains(crate::java_into_object(input.clone()));
+            let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!({ let receiver = jcall!(self.inputMapping).getInputMapping(); receiver }).getMappedInput(self.selectedGameKey.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>));
+            let mut isInputAlreadyMappedToSelectedAction: bool = jcall!(list).contains(crate::java::lang::JavaSelf::java_box_reference(input.clone()));
             if isInputAlreadyMappedToSelectedAction {
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("Already Mapped Input: ")).append(jcall!(self.stringUtil).toString(crate::java_into_object(input.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("gameActionCrud"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(String::from("Already Mapped Input: ")).append({ let java_argument = jcall!(self.stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(input.clone())); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("gameActionCrud"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 self.selectedInput = input.clone();
                 jcall!(self.helpPaintable).update(self.selectedGameKey.clone(), self.selectedInput.clone());
-                jcall!(self.repaintBehavior).onChangeRepaint(None /* Java this: a &mut self method has no Rc of itself */);
+                jcall!(self.repaintBehavior).onChangeRepaint(crate::java::lang::JavaSelf::java_self::<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)));
             } else {
                 self.addNewMapping(gameKey.clone(), input.clone());
             }
@@ -232,15 +230,15 @@ impl GameInputMappingCanvas {
     pub fn addNewMapping(&mut self, mut gameKey: Option<Rc<RefCell<GameKey>>>, mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) {
         let mut METHOD_NAME: String = String::from("addNewMapping");
         jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), METHOD_NAME.clone());
-        let mut isInputAlreadyMapped: bool = jcall!(jcall!(self.inputMapping).getInputMapping()).isMapped(input.clone());
+        let mut isInputAlreadyMapped: bool = jcall!({ let receiver = jcall!(self.inputMapping).getInputMapping(); receiver }).isMapped(input.clone());
         if !isInputAlreadyMapped && !jcall!(self.inputMapping).isSystemInput(input.clone()) {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             jcall!(stringBuffer).append(String::from("Add Key Mapping : GameKey: "));
-            jcall!(stringBuffer).append(jcall!(self.stringUtil).toString(crate::java_into_object(self.selectedGameKey.clone())));
+            { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(self.stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(self.selectedGameKey.clone())); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
             jcall!(stringBuffer).append(String::from(" Input: "));
-            jcall!(stringBuffer).append(jcall!(self.stringUtil).toString(crate::java_into_object(self.selectedInput.clone())));
+            { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(self.stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(self.selectedInput.clone())); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
             { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), METHOD_NAME.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-            jcall!(jcall!(self.inputMapping).getInputMapping()).add(self.selectedGameKey.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>), input.clone());
+            jcall!({ let receiver = jcall!(self.inputMapping).getInputMapping(); receiver }).add(self.selectedGameKey.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>), input.clone());
             self.selectedInput = input.clone();
             self.update();
         } else {
@@ -253,16 +251,16 @@ impl GameInputMappingCanvas {
     // throws Exception
     pub fn deleteCurrentMapping(&mut self) {
         let mut METHOD_NAME: String = String::from("deleteCurrentMapping");
-        let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(jcall!(self.inputMapping).getInputMapping()).getMappedInput(self.selectedGameKey.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>));
+        let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!({ let receiver = jcall!(self.inputMapping).getInputMapping(); receiver }).getMappedInput(self.selectedGameKey.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>));
         if jcall!(list).size() > 1 {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             jcall!(stringBuffer).append(String::from("Start GameKey: "));
             jcall!(stringBuffer).append(String::from("Remove Key Mapping: GameKey: "));
-            jcall!(stringBuffer).append(jcall!(self.stringUtil).toString(crate::java_into_object(self.selectedGameKey.clone())));
+            { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(self.stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(self.selectedGameKey.clone())); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
             jcall!(stringBuffer).append(String::from(" Input: "));
-            jcall!(stringBuffer).append(jcall!(self.stringUtil).toString(crate::java_into_object(self.selectedInput.clone())));
+            { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(self.stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(self.selectedInput.clone())); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
             { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), METHOD_NAME.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-            jcall!(jcall!(self.inputMapping).getInputMapping()).remove(self.selectedGameKey.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>), self.selectedInput.clone());
+            jcall!({ let receiver = jcall!(self.inputMapping).getInputMapping(); receiver }).remove(self.selectedGameKey.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>), self.selectedInput.clone());
             self.selectedInput = self.NONE.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>);
             self.update();
         } else {
@@ -275,7 +273,7 @@ impl GameInputMappingCanvas {
     pub fn setDefault(&mut self) {
         jcall!(self.inputMapping).setDefault(self.abeClientInformation.clone());
         jcall!(self.helpPaintable).update(self.NONE.clone(), self.NONE.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>));
-        jcall!(self.repaintBehavior).onChangeRepaint(None /* Java this: a &mut self method has no Rc of itself */);
+        jcall!(self.repaintBehavior).onChangeRepaint(crate::java::lang::JavaSelf::java_self::<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)));
     }
     
 
@@ -283,15 +281,67 @@ impl GameInputMappingCanvas {
     pub fn update(&mut self) {
         jcall!(self.inputMapping).update(self.abeClientInformation.clone());
         jcall!(self.helpPaintable).update(self.selectedGameKey.clone(), self.selectedInput.clone());
-        jcall!(self.repaintBehavior).onChangeRepaint(None /* Java this: a &mut self method has no Rc of itself */);
+        jcall!(self.repaintBehavior).onChangeRepaint(crate::java::lang::JavaSelf::java_self::<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)));
     }
     
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        jcall!(self.colorFillPaintable).as_ColorFillBasePaintable_mut().paint(graphics.clone());
-        jcall!(self.helpPaintable).paint(graphics.clone());
-        jcall!(self.paintable).as_ProcessPaintable_mut().paint(graphics.clone());
+        crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface::paint(&mut *jcall!(self.colorFillPaintable), graphics.clone());
+        crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface::paint(&mut *jcall!(self.helpPaintable), graphics.clone());
+        crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface::paint(&mut *jcall!(self.paintable), graphics.clone());
         { let java_arguments = (graphics.clone(),); self.base.paint(java_arguments.0) };
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn InputMappingInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn InputMappingInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::displayable::canvas::MenuListener::MenuListener>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::MenuListener::MenuListener>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::displayable::event::DisplayChangeEventListener::DisplayChangeEventListener>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::event::DisplayChangeEventListener::DisplayChangeEventListener>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::displayable::DisplayableInterface::DisplayableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::DisplayableInterface::DisplayableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::displayable::command::MyCommandInterface::MyCommandInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::command::MyCommandInterface::MyCommandInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GameInputMappingCanvas GameCommandCanvas MyCanvas Canvas Displayable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::displayable::canvas::GameCommandCanvas::GameCommandCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::GameCommandCanvas::GameCommandCanvasDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GameInputMappingCanvas GameCommandCanvas MyCanvas Canvas Displayable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::displayable::canvas::GameCommandCanvas::GameCommandCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::GameCommandCanvas::GameCommandCanvasDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " GameInputMappingCanvas GameCommandCanvas MyCanvas Canvas Displayable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " GameInputMappingCanvas GameCommandCanvas MyCanvas Canvas Displayable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " GameInputMappingCanvas GameCommandCanvas MyCanvas Canvas Displayable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: GameCommandCanvas::default_struct(),
+            paintable: None,
+            helpPaintable: None,
+            colorFillPaintable: None,
+            inputMapping: None,
+            NONE: None,
+            abeClientInformation: None,
+            selectedGameKey: None,
+            selectedInput: None,
+            inputFactory: None,
+        }
     }
 }
 impl std::ops::Deref for GameInputMappingCanvas {

@@ -57,13 +57,13 @@ impl UpGameKeyEventHandlerBase {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
     pub fn addListener(&mut self, mut playerGameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>>>) {
-        if !jcall!(self.list).contains(crate::java_into_object(playerGameInput.clone())) {
-            jcall!(self.list).add(crate::java_into_object(playerGameInput.clone()));
+        if !jcall!(self.list).contains(crate::java::lang::JavaSelf::java_box_reference(playerGameInput.clone())) {
+            jcall!(self.list).add(crate::java::lang::JavaSelf::java_box_reference(playerGameInput.clone()));
         }
     }
     
@@ -75,14 +75,14 @@ impl UpGameKeyEventHandlerBase {
     
 
     pub fn removeListenerSingleThreaded(&mut self, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
-        jcall!(self.list).remove(crate::java_into_object(eventListenerInterface.clone()));
+        jcall!(self.list).remove(crate::java::lang::JavaSelf::java_box_reference(eventListenerInterface.clone()));
         { let java_arguments = (eventListenerInterface.clone(),); self.base.removeListenerSingleThreaded(java_arguments.0) };
     }
     
 
     // synchronized
     pub fn removeListener(&mut self, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
-        jcall!(self.list).remove(crate::java_into_object(eventListenerInterface.clone()));
+        jcall!(self.list).remove(crate::java::lang::JavaSelf::java_box_reference(eventListenerInterface.clone()));
         { let java_arguments = (eventListenerInterface.clone(),); self.base.removeListener(java_arguments.0) };
     }
     
@@ -93,7 +93,7 @@ impl UpGameKeyEventHandlerBase {
             let mut index: i32 = jcall!(self.list).size();
             while { index -= 1; index } >= 0 {
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                let mut playerGameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>>> = { let java_object = (jcall!(self.list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>>>>().expect("ClassCastException").clone()) };
+                let mut playerGameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>>> = { let erased = (jcall!(self.list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInput>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>>) }) };
                 jcall!(playerGameInput).onUpGameKeyEvent((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<GameKeyEvent>() }, "ClassCastException: not a GameKeyEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<GameKeyEvent>) } }));
             })) {
                 Ok(_) => {}
@@ -111,7 +111,7 @@ impl UpGameKeyEventHandlerBase {
 
     // throws Exception
     pub fn process(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
-        let mut upGameKeyEventListenerInterface: Option<Rc<RefCell<dyn UpGameKeyEventListenerInterface>>> = (|| -> Option<Rc<RefCell<dyn UpGameKeyEventListenerInterface>>> { panic!("ClassCastException: a Rust dyn EventListenerInterface cannot be cast to dyn UpGameKeyEventListenerInterface") })();
+        let mut upGameKeyEventListenerInterface: Option<Rc<RefCell<dyn UpGameKeyEventListenerInterface>>> = { let source = (eventListenerInterface).clone(); source.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn UpGameKeyEventListenerInterface, _>(&source).expect("ClassCastException: incompatible Java interface")) };
         jcall!(upGameKeyEventListenerInterface).onUpGameKeyEvent((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<GameKeyEvent>() }, "ClassCastException: not a GameKeyEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<GameKeyEvent>) } }));
     }
     
@@ -119,14 +119,14 @@ impl UpGameKeyEventHandlerBase {
     pub fn toString(&mut self) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         let mut size: i32 = jcall!(self.list).size();
-        jcall!(stringBuffer).append(self.base.toString());
+        jcall!(stringBuffer).append({ let java_argument = self.base.toString(); java_argument });
         jcall!(stringBuffer).append(UpGameKeyEventHandlerBase_TOTAL_LISTENERS.with(Clone::clone).clone());
         jcall!(stringBuffer).appendint(size.clone());
         for index in (0..size) {
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                let mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>> = { let java_object = (jcall!(self.list).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn EventListenerInterface>>>>().expect("ClassCastException").clone()) };
+                let mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>> = { let java_object = (jcall!(self.list).get(index.clone())).clone(); java_object.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } object.borrow().downcast_ref::<Option<Rc<RefCell<dyn EventListenerInterface>>>>().expect("ClassCastException").clone() }) };
                 jcall!(stringBuffer).append(UpGameKeyEventHandlerBase_LISTENER_LABEL.with(Clone::clone).clone());
-                jcall!(stringBuffer).append(jcall!(eventListenerInterface).toString());
+                jcall!(stringBuffer).append({ let java_argument = jcall!(eventListenerInterface).toString(); java_argument });
             })) {
                 Ok(_) => {}
                 Err(e) => {
@@ -137,6 +137,21 @@ impl UpGameKeyEventHandlerBase {
             }
         }
         return jcall!(stringBuffer).toString();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandlerInterface::BasicEventHandlerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandlerInterface::BasicEventHandlerInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " UpGameKeyEventHandlerBase BasicEventHandler ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::event::UpGameKeyEventHandlerBase::UpGameKeyEventHandlerBaseDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::event::UpGameKeyEventHandlerBase::UpGameKeyEventHandlerBaseDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " UpGameKeyEventHandlerBase BasicEventHandler ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>>));
+        }
+        this
     }
 }
 impl std::ops::Deref for UpGameKeyEventHandlerBase {

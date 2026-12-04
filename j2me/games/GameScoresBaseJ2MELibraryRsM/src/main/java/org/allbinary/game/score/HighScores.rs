@@ -93,7 +93,7 @@ impl HighScores {
     
 
     pub fn addHighScore(&mut self, mut newHighScore: Option<Rc<RefCell<HighScore>>>) {
-        jcall!(self.orderedHighScoresList).add(crate::java_into_object(newHighScore.clone()));
+        jcall!(self.orderedHighScoresList).add(crate::java::lang::JavaSelf::java_box_reference(newHighScore.clone()));
     }
     
 
@@ -126,6 +126,17 @@ impl HighScores {
         jcall!(stringBuffer).append(({ let java_field = jcall!(CommonLabels::getInstance()).TOTAL_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(jcall!(self.orderedHighScoresList).size());
         return jcall!(stringBuffer).toString();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            orderedHighScoresList: None,
+            name: String::new(),
+            heading: String::new(),
+            columnOneHeading: String::new(),
+            columnTwoHeading: String::new(),
+        }
     }
 }
 pub trait HighScoresDyn: std::any::Any + crate::org::allbinary::game::score::HighScoresInterface::HighScoresInterface {

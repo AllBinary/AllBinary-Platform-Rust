@@ -46,31 +46,42 @@ impl VelocityInterfaceCompositeInterface for BasicConstantVelocityMovement {
 }
 
 impl BasicConstantVelocityMovement {
+    pub fn advance_layer(&mut self, layer: &mut dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn) {
+        let delta1 = jcall!({ let receiver = jcall!(self.velocityProperties).as_BasicVelocityProperties_mut().getVelocityXBasicDecimalP(); receiver }).getScaled();
+        let delta2 = jcall!({ let receiver = jcall!(self.velocityProperties).as_BasicVelocityProperties_mut().getVelocityYBasicDecimalP(); receiver }).getScaled();
+        let delta3 = jcall!({ let receiver = jcall!(self.velocityProperties).getVelocityZBasicDecimalP(); receiver }).getScaled();
+        layer.moveDXYZ(delta1, delta2, delta3);
+    }
+
     
 
     pub fn new_struct(mut basicDecimal: Option<Rc<RefCell<BasicDecimal>>>, mut velocityProperties: Option<Rc<RefCell<dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>>>) -> Self {
-        let mut this = Self {
-            base: Movement::new_struct(),
-            velocityProperties: None,
-            speedBasicDecimal: None,
-            axisMathVectorUtil: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(basicDecimal, velocityProperties);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut basicDecimal: Option<Rc<RefCell<BasicDecimal>>>, mut velocityProperties: Option<Rc<RefCell<dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>>>) {
+        let this: &mut Self = self;
+    this.base = Movement::new_struct();
         this.speedBasicDecimal = crate::org::allbinary::logic::math::BasicDecimal::BasicDecimal_ZERO_BIGDECIMAL.with(Clone::clone).clone();
         this.axisMathVectorUtil = AxisMathVectorUtil::getInstance();
-        this.setSpeedBasicDecimal(basicDecimal.clone());
+        { let java_arguments = (basicDecimal.clone(),); crate::org::allbinary::physics::movement::BasicConstantVelocityMovement::BasicConstantVelocityMovementDyn::setSpeedBasicDecimal(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::physics::movement::BasicConstantVelocityMovement::BasicConstantVelocityMovementDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
         this.velocityProperties = velocityProperties.clone();
-        this
     }
 
     pub fn new(mut basicDecimal: Option<Rc<RefCell<BasicDecimal>>>, mut velocityProperties: Option<Rc<RefCell<dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(basicDecimal, velocityProperties))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(basicDecimal, velocityProperties);
+        this
     }
     
 
     pub fn init(&mut self, mut speedBasicDecimal: Option<Rc<RefCell<BasicDecimal>>>, mut angle: i32, mut otherAngle: i32) {
         self.speedBasicDecimal = speedBasicDecimal.clone();
         let mut angleFactory: Option<Rc<RefCell<AngleFactory>>> = AngleFactory::getInstance();
-        { let java_receiver = self.velocityProperties.clone(); let java_arguments = (speedBasicDecimal.clone(), jcall!(angleFactory).getAt(angle.clone()), jcall!(angleFactory).getAt(otherAngle.clone()),); jcall!(java_receiver).as_BasicVelocityProperties_mut().setVelocityWithBigDecimal(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.velocityProperties.clone(); let java_arguments = (speedBasicDecimal.clone(), { let java_argument = crate::org::allbinary::math::AngleFactory::AngleFactory::getAtOnReference((angleFactory).clone(), angle.clone()); java_argument }, { let java_argument = crate::org::allbinary::math::AngleFactory::AngleFactory::getAtOnReference((angleFactory).clone(), otherAngle.clone()); java_argument },); jcall!(java_receiver).as_BasicVelocityProperties_mut().setVelocityWithBigDecimal(java_arguments.0, java_arguments.1, java_arguments.2); };
     }
     
 
@@ -85,7 +96,7 @@ impl BasicConstantVelocityMovement {
 
     // throws Exception
     pub fn process(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>>>) {
-        jcall!(layer).moveDXYZ(jcall!(jcall!(self.velocityProperties).as_BasicVelocityProperties_mut().getVelocityXBasicDecimalP()).getScaled(), jcall!(jcall!(self.velocityProperties).as_BasicVelocityProperties_mut().getVelocityYBasicDecimalP()).getScaled(), jcall!(jcall!(self.velocityProperties).getVelocityZBasicDecimalP()).getScaled());
+        { let java_receiver = layer.clone(); let java_arguments = ({ let java_argument = jcall!({ let receiver = jcall!(self.velocityProperties).as_BasicVelocityProperties_mut().getVelocityXBasicDecimalP(); receiver }).getScaled(); java_argument }, { let java_argument = jcall!({ let receiver = jcall!(self.velocityProperties).as_BasicVelocityProperties_mut().getVelocityYBasicDecimalP(); receiver }).getScaled(); java_argument }, { let java_argument = jcall!({ let receiver = jcall!(self.velocityProperties).getVelocityZBasicDecimalP(); receiver }).getScaled(); java_argument },); jcall!(java_receiver).moveDXYZ(java_arguments.0, java_arguments.1, java_arguments.2); };
     }
     
 
@@ -116,6 +127,32 @@ impl BasicConstantVelocityMovement {
 
     pub fn getSpeedBasicDecimal(&mut self) -> Option<Rc<RefCell<BasicDecimal>>> {
         return self.speedBasicDecimal.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn VelocityInterfaceCompositeInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn VelocityInterfaceCompositeInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::physics::movement::MovementInterface::MovementInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::physics::movement::MovementInterface::MovementInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " BasicConstantVelocityMovement Movement ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::physics::movement::BasicConstantVelocityMovement::BasicConstantVelocityMovementDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::physics::movement::BasicConstantVelocityMovement::BasicConstantVelocityMovementDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::physics::movement::Movement::MovementDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::physics::movement::Movement::MovementDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " BasicConstantVelocityMovement Movement ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::physics::movement::Movement::MovementDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::physics::movement::Movement::MovementDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: Movement::default_struct(),
+            velocityProperties: None,
+            speedBasicDecimal: None,
+            axisMathVectorUtil: None,
+        }
     }
 }
 impl std::ops::Deref for BasicConstantVelocityMovement {

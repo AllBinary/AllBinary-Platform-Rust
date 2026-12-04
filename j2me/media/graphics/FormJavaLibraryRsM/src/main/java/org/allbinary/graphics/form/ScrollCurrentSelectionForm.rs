@@ -65,29 +65,27 @@ impl ScrollCurrentSelectionForm {
     
 
     pub fn new_struct(mut title: String, mut items: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>>, mut formPaintableFactory: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::ItemPaintableFactory::ItemPaintableFactoryDyn>>>, mut border: i32, mut adjustedExtraBorder: i32, mut moveForSmallScreen: bool, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Self {
-        let mut this = Self {
-            base: ScrollSelectionForm::new_struct(title.clone(), items.clone(), formPaintableFactory.clone(), border.clone(), adjustedExtraBorder.clone(), backgroundBasicColor.clone(), foregroundBasicColor.clone()),
-            moveForSmallScreen: false,
-            updateMyFontProcessor: None,
-            myFontProcessor: None,
-            processor: None,
-            preItemIndexDx: None,
-            dx: 0,
-            dy: 0,
-            maxWidth: 0,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(title, items, formPaintableFactory, border, adjustedExtraBorder, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut title: String, mut items: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>>, mut formPaintableFactory: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::ItemPaintableFactory::ItemPaintableFactoryDyn>>>, mut border: i32, mut adjustedExtraBorder: i32, mut moveForSmallScreen: bool, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) {
+        let this: &mut Self = self;
+    this.base.init_struct(title.clone(), items.clone(), formPaintableFactory.clone(), border.clone(), adjustedExtraBorder.clone(), backgroundBasicColor.clone(), foregroundBasicColor.clone());
+        this.updateMyFontProcessor = UpdateMyFontProcessor::new(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*this)))).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>);
         this.myFontProcessor = this.updateMyFontProcessor.clone();
         this.processor = Processor::getInstance();
         this.preItemIndexDx = ItemIndexDx::getInstance();
         this.maxWidth = 0;
         // super(...) is in the struct literal above
         this.moveForSmallScreen = moveForSmallScreen.clone();
-        this
     }
 
     pub fn new(mut title: String, mut items: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>>, mut formPaintableFactory: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::ItemPaintableFactory::ItemPaintableFactoryDyn>>>, mut border: i32, mut adjustedExtraBorder: i32, mut moveForSmallScreen: bool, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(title.clone(), items.clone(), formPaintableFactory.clone(), border.clone(), adjustedExtraBorder.clone(), moveForSmallScreen.clone(), backgroundBasicColor.clone(), foregroundBasicColor.clone()))));
-        jcall!(this).updateMyFontProcessor = UpdateMyFontProcessor::new(this.clone().map(|reference| reference as Rc<RefCell<dyn UpdateMyFontInterface>>)).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>);
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(title, items, formPaintableFactory, border, adjustedExtraBorder, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor);
         this
     }
     
@@ -97,14 +95,14 @@ impl ScrollCurrentSelectionForm {
         { let java_arguments = (rectangle.clone(), formType.clone(),); self.base.init(java_arguments.0, java_arguments.1) };
         let mut formTypeFactory: Option<Rc<RefCell<FormTypeFactory>>> = FormTypeFactory::getInstance();
         if match (&formType, &({ let java_field = jcall!(formTypeFactory).TEMP_HORIZONTAL_FORM.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            self.processor = TempHorizontalFormProcessor::new(None /* Java this: a &mut self method has no Rc of itself */).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>);
-            self.preItemIndexDx = TempHorizontalItemIndexDx::new(None /* Java this: a &mut self method has no Rc of itself */).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::form::ItemIndexDx::ItemIndexDxDyn>>);
+            self.processor = TempHorizontalFormProcessor::new(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self))).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>);
+            self.preItemIndexDx = TempHorizontalItemIndexDx::new(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self))).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::form::ItemIndexDx::ItemIndexDxDyn>>);
         } else if match (&formType, &({ let java_field = jcall!(formTypeFactory).HORIZONTAL_FORM.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            self.processor = HorizontalFormProcessor::new(None /* Java this: a &mut self method has no Rc of itself */).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>);
-            self.preItemIndexDx = HorizontalItemIndexDx::new(None /* Java this: a &mut self method has no Rc of itself */).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::form::ItemIndexDx::ItemIndexDxDyn>>);
+            self.processor = HorizontalFormProcessor::new(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self))).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>);
+            self.preItemIndexDx = HorizontalItemIndexDx::new(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self))).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::form::ItemIndexDx::ItemIndexDxDyn>>);
         } else if match (&formType, &({ let java_field = jcall!(formTypeFactory).VERTICAL_CENTER_FORM.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            self.processor = VerticalFormProcessor::new(None /* Java this: a &mut self method has no Rc of itself */).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>);
-            self.preItemIndexDx = VerticalItemIndexDx::new(None /* Java this: a &mut self method has no Rc of itself */).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::form::ItemIndexDx::ItemIndexDxDyn>>);
+            self.processor = VerticalFormProcessor::new(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self))).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>);
+            self.preItemIndexDx = VerticalItemIndexDx::new(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self))).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::form::ItemIndexDx::ItemIndexDxDyn>>);
         } else if match (&formType, &({ let java_field = jcall!(formTypeFactory).NULL_FORM_TYPE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
         } else {
             jcall!(self.logUtil).putF(({ let java_field = jcall!(formTypeFactory).UNK.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }).clone());
@@ -125,11 +123,11 @@ impl ScrollCurrentSelectionForm {
     
 
     pub fn processHorizontalForm(&mut self) {
-        let mut size: i32 = self.size();
+        let mut size: i32 = { let java_arguments = (); crate::org::microemu::graphics::form::CustomForm::CustomFormDyn::size(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
         let mut totalWidth: i32 = 0;
         let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>> = None;
         for index in (0..size) {
-            item = self.get(index.clone());
+            item = { let java_arguments = (index.clone(),); crate::org::microemu::graphics::form::CustomForm::CustomFormDyn::get(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
             totalWidth += jcall!(item).getMinimumWidth() + self.border;
         }
         self.dx = { let java_value = (self.x + (jcall!(self.rectangle).getWidth() >> 1) - (totalWidth >> 1)).clone(); java_value };
@@ -145,17 +143,17 @@ impl ScrollCurrentSelectionForm {
 
     pub fn processVerticalForm(&mut self) {
         let mut totalHeight: i32 = 0;
-        let mut size: i32 = self.size();
+        let mut size: i32 = { let java_arguments = (); crate::org::microemu::graphics::form::CustomForm::CustomFormDyn::size(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
         let mut item2: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>> = None;
         for index in (0..size) {
-            item2 = self.get(index.clone());
+            item2 = { let java_arguments = (index.clone(),); crate::org::microemu::graphics::form::CustomForm::CustomFormDyn::get(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
             if self.maxWidth < jcall!(item2).getMinimumWidth() {
                 self.maxWidth = { let java_value = (jcall!(item2).getMinimumWidth()).clone(); java_value };
             }
             totalHeight += jcall!(item2).getMinimumHeight() + self.border;
         }
         self.dx = { let java_value = (((jcall!(self.rectangle).getWidth() - self.maxWidth) / 2)).clone(); java_value };
-        if self.size() > 0 {
+        if { let java_arguments = (); crate::org::microemu::graphics::form::CustomForm::CustomFormDyn::size(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } > 0 {
             self.dy = { let java_value = (self.y + ((jcall!(self.rectangle).getHeight() - totalHeight) / 2)).clone(); java_value };
             if self.moveForSmallScreen {
                 let mut maxTitleHeight: i32 = 175;
@@ -170,7 +168,7 @@ impl ScrollCurrentSelectionForm {
     
 
     pub fn getXTempHorizontalForm(&mut self, mut index: i32, mut item: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>, mut dx: i32, mut dy: i32) -> i32 {
-        return self.getDiffX(item.clone());
+        return { let java_arguments = (item.clone(),); crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn::getDiffX(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
 
@@ -180,7 +178,7 @@ impl ScrollCurrentSelectionForm {
     
 
     pub fn getXVerticalForm(&mut self, mut index: i32, mut item: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>, mut dx: i32, mut dy: i32) -> i32 {
-        return self.getDiffX(item.clone()) + self.halfBorder;
+        return { let java_arguments = (item.clone(),); crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn::getDiffX(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) } + self.halfBorder;
     }
     
 
@@ -201,21 +199,33 @@ impl ScrollCurrentSelectionForm {
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(self.processor).process();
+            
+{ let processor = self.processor.clone(); let kind = std::any::Any::type_id(&*jcall!(processor));
+  if kind == std::any::TypeId::of::<HorizontalFormProcessor>() { self.processHorizontalForm(); self.processor = Processor::getInstance(); }
+  else if kind == std::any::TypeId::of::<TempHorizontalFormProcessor>() { self.processTempHorizontalForm(); self.processor = Processor::getInstance(); }
+  else if kind == std::any::TypeId::of::<VerticalFormProcessor>() { self.processVerticalForm(); self.processor = Processor::getInstance(); }
+  else { jcall!(processor).process(); } }
+;
             let mut delta: i32 = 0;
-            let mut deltaX: i32 = self.getDx();
-            let mut deltaY: i32 = self.getDy();
-            let mut size: i32 = self.size();
+            let mut deltaX: i32 = { let java_arguments = (); crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn::getDx(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
+            let mut deltaY: i32 = { let java_arguments = (); crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn::getDy(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
+            let mut size: i32 = { let java_arguments = (); crate::org::microemu::graphics::form::CustomForm::CustomFormDyn::size(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
             let mut formTypeFactory: Option<Rc<RefCell<FormTypeFactory>>> = FormTypeFactory::getInstance();
             let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>> = None;
             for index in (0..size) {
-                item = self.get(index.clone());
-                let mut diffX: i32 = jcall!(self.preItemIndexDx).getDx(index.clone(), item.clone(), self.dx.clone(), self.dy.clone());
-                if index == self.getSelectedIndex() {
-                    delta = self.paintItem(graphics.clone(), index.clone(), item.clone(), deltaX + diffX, deltaY.clone());
+                item = { let java_arguments = (index.clone(),); crate::org::microemu::graphics::form::CustomForm::CustomFormDyn::get(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+                let mut diffX: i32 = 
+{ let processor = self.preItemIndexDx.clone(); let kind = std::any::Any::type_id(&*jcall!(processor));
+  if kind == std::any::TypeId::of::<HorizontalItemIndexDx>() { self.getXHorizontalForm(index.clone(), item.clone(), self.dx.clone(), self.dy.clone()) }
+  else if kind == std::any::TypeId::of::<TempHorizontalItemIndexDx>() { self.getXTempHorizontalForm(index.clone(), item.clone(), self.dx.clone(), self.dy.clone()) }
+  else if kind == std::any::TypeId::of::<VerticalItemIndexDx>() { self.getXVerticalForm(index.clone(), item.clone(), self.dx.clone(), self.dy.clone()) }
+  else { jcall!(processor).getDx(index.clone(), item.clone(), self.dx.clone(), self.dy.clone()) } }
+;
+                if index == { let java_arguments = (); crate::org::microemu::graphics::form::CustomForm::CustomFormDyn::getSelectedIndex(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } {
+                    delta = { let java_arguments = (graphics.clone(), index.clone(), item.clone(), deltaX + diffX, deltaY.clone(),); crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn::paintItem(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4) };
                     jcall!(self.paintable).paint(graphics.clone(), index.clone(), deltaX + diffX, deltaY.clone());
                 } else {
-                    delta = self.paintUnselectedItem(graphics.clone(), index.clone(), item.clone(), deltaX + diffX, deltaY.clone());
+                    delta = { let java_arguments = (graphics.clone(), index.clone(), item.clone(), deltaX + diffX, deltaY.clone(),); crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn::paintUnselectedItem(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4) };
                     jcall!(self.paintable).paint(graphics.clone(), index.clone(), deltaX + diffX, deltaY.clone());
                 }
                 if match (&self.formType, &({ let java_field = jcall!(formTypeFactory).TEMP_HORIZONTAL_FORM.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
@@ -234,6 +244,76 @@ impl ScrollCurrentSelectionForm {
 
             jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.canvasStrings).PAINT.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn UpdateMyFontInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " ScrollCurrentSelectionForm ScrollSelectionForm PaintableForm ABCustomForm CustomForm CustomScreen CustomDisplayable Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::PaintableForm::PaintableFormDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::PaintableForm::PaintableFormDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::CustomForm::CustomFormDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::CustomForm::CustomFormDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::CustomScreen::CustomScreenDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::CustomScreen::CustomScreenDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::CustomDisplayable::CustomDisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::CustomDisplayable::CustomDisplayableDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " ScrollCurrentSelectionForm ScrollSelectionForm PaintableForm ABCustomForm CustomForm CustomScreen CustomDisplayable Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::PaintableForm::PaintableFormDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::PaintableForm::PaintableFormDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::CustomForm::CustomFormDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::CustomForm::CustomFormDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::CustomScreen::CustomScreenDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::CustomScreen::CustomScreenDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::CustomDisplayable::CustomDisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::CustomDisplayable::CustomDisplayableDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " ScrollCurrentSelectionForm ScrollSelectionForm PaintableForm ABCustomForm CustomForm CustomScreen CustomDisplayable Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::PaintableForm::PaintableFormDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::PaintableForm::PaintableFormDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::CustomForm::CustomFormDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::CustomForm::CustomFormDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::CustomScreen::CustomScreenDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::CustomScreen::CustomScreenDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::CustomDisplayable::CustomDisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::CustomDisplayable::CustomDisplayableDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " ScrollCurrentSelectionForm ScrollSelectionForm PaintableForm ABCustomForm CustomForm CustomScreen CustomDisplayable Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::CustomForm::CustomFormDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::CustomForm::CustomFormDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::CustomScreen::CustomScreenDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::CustomScreen::CustomScreenDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::CustomDisplayable::CustomDisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::CustomDisplayable::CustomDisplayableDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " ScrollCurrentSelectionForm ScrollSelectionForm PaintableForm ABCustomForm CustomForm CustomScreen CustomDisplayable Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::CustomForm::CustomFormDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::CustomForm::CustomFormDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::CustomScreen::CustomScreenDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::CustomScreen::CustomScreenDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::CustomDisplayable::CustomDisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::CustomDisplayable::CustomDisplayableDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " ScrollCurrentSelectionForm ScrollSelectionForm PaintableForm ABCustomForm CustomForm CustomScreen CustomDisplayable Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::CustomScreen::CustomScreenDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::CustomScreen::CustomScreenDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::CustomDisplayable::CustomDisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::CustomDisplayable::CustomDisplayableDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " ScrollCurrentSelectionForm ScrollSelectionForm PaintableForm ABCustomForm CustomForm CustomScreen CustomDisplayable Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::CustomDisplayable::CustomDisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::CustomDisplayable::CustomDisplayableDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " ScrollCurrentSelectionForm ScrollSelectionForm PaintableForm ABCustomForm CustomForm CustomScreen CustomDisplayable Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: ScrollSelectionForm::default_struct(),
+            moveForSmallScreen: false,
+            updateMyFontProcessor: None,
+            myFontProcessor: None,
+            processor: None,
+            preItemIndexDx: None,
+            dx: 0,
+            dy: 0,
+            maxWidth: 0,
         }
     }
 }
@@ -284,7 +364,6 @@ impl crate::org::microemu::graphics::form::CustomDisplayable::CustomDisplayableD
     fn as_CustomDisplayable(&self) -> &crate::org::microemu::graphics::form::CustomDisplayable::CustomDisplayable { &self.base.base.base.base.base.base }
     fn as_CustomDisplayable_mut(&mut self) -> &mut crate::org::microemu::graphics::form::CustomDisplayable::CustomDisplayable { &mut self.base.base.base.base.base.base }
     fn getWidth(&mut self) -> i32 { crate::org::allbinary::graphics::form::PaintableForm::PaintableForm::getWidth(crate::org::allbinary::graphics::form::PaintableForm::PaintableFormDyn::as_PaintableForm_mut(self)) }
-    fn getTitle(&mut self) -> String { crate::org::allbinary::graphics::form::ABCustomForm::ABCustomForm::getTitle(crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn::as_ABCustomForm_mut(self)) }
     fn hideNotify(&mut self) { crate::org::microemu::graphics::form::CustomForm::CustomForm::hideNotify(crate::org::microemu::graphics::form::CustomForm::CustomFormDyn::as_CustomForm_mut(self)) }
     fn keyPressed(&mut self, p1: i32) { crate::org::microemu::graphics::form::CustomForm::CustomForm::keyPressed(crate::org::microemu::graphics::form::CustomForm::CustomFormDyn::as_CustomForm_mut(self), p1) }
     fn keyRepeated(&mut self, p1: i32) { crate::org::microemu::graphics::form::CustomScreen::CustomScreen::keyRepeated(crate::org::microemu::graphics::form::CustomScreen::CustomScreenDyn::as_CustomScreen_mut(self), p1) }
@@ -292,16 +371,7 @@ impl crate::org::microemu::graphics::form::CustomDisplayable::CustomDisplayableD
 impl crate::org::microemu::graphics::form::CustomForm::CustomFormDyn for ScrollCurrentSelectionForm {
     fn as_CustomForm(&self) -> &crate::org::microemu::graphics::form::CustomForm::CustomForm { &self.base.base.base.base }
     fn as_CustomForm_mut(&mut self) -> &mut crate::org::microemu::graphics::form::CustomForm::CustomForm { &mut self.base.base.base.base }
-    fn getAllitems(&mut self) -> Vec<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>> { crate::org::allbinary::graphics::form::ABCustomForm::ABCustomForm::getAllitems(crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn::as_ABCustomForm_mut(self)) }
     fn append(&mut self, p1: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>) -> i32 { crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionForm::append(crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn::as_ScrollSelectionForm_mut(self), p1) }
-    fn delete(&mut self, p1: i32) { crate::org::allbinary::graphics::form::ABCustomForm::ABCustomForm::delete(crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn::as_ABCustomForm_mut(self), p1) }
-    fn deleteAll(&mut self) { crate::org::allbinary::graphics::form::ABCustomForm::ABCustomForm::deleteAll(crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn::as_ABCustomForm_mut(self)) }
-    fn get(&mut self, p1: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>> { crate::org::allbinary::graphics::form::ABCustomForm::ABCustomForm::get(crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn::as_ABCustomForm_mut(self), p1) }
-    fn insert(&mut self, p1: i32, p2: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>) { crate::org::allbinary::graphics::form::ABCustomForm::ABCustomForm::insert(crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn::as_ABCustomForm_mut(self), p1, p2) }
-    fn set(&mut self, p1: i32, p2: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>) { crate::org::allbinary::graphics::form::ABCustomForm::ABCustomForm::set(crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn::as_ABCustomForm_mut(self), p1, p2) }
-    fn size(&mut self) -> i32 { crate::org::allbinary::graphics::form::ABCustomForm::ABCustomForm::size(crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn::as_ABCustomForm_mut(self)) }
-    fn setSelectedIndex(&mut self, p1: i32) { crate::org::allbinary::graphics::form::ABCustomForm::ABCustomForm::setSelectedIndex(crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn::as_ABCustomForm_mut(self), p1) }
-    fn getSelectedIndex(&mut self) -> i32 { crate::org::allbinary::graphics::form::ABCustomForm::ABCustomForm::getSelectedIndex(crate::org::allbinary::graphics::form::ABCustomForm::ABCustomFormDyn::as_ABCustomForm_mut(self)) }
 }
 impl crate::org::microemu::graphics::form::CustomScreen::CustomScreenDyn for ScrollCurrentSelectionForm {
     fn as_CustomScreen(&self) -> &crate::org::microemu::graphics::form::CustomScreen::CustomScreen { &self.base.base.base.base.base }

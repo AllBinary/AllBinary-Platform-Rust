@@ -187,7 +187,7 @@ impl ProgressCanvas {
     
 
     pub fn endActual(&mut self) {
-        { let java_receiver = self.allbinaryMidlet.clone(); let java_arguments = (({ let java_field = jcall!(GameCommandsFactory::getInstance()).SHOW_GAME_CANVAS.clone(); java_field }).clone(), crate::javax::microedition::lcdui::NullCanvas::NullCanvas_NULL_CANVAS.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>),); jcall!(java_receiver).as_AllBinaryMidlet_mut().commandAction(java_arguments.0, java_arguments.1); };
+        { let listener = (self.allbinaryMidlet).clone(); let args = (({ let java_field = jcall!(GameCommandsFactory::getInstance()).SHOW_GAME_CANVAS.clone(); java_field }).clone(), crate::javax::microedition::lcdui::NullCanvas::NullCanvas_NULL_CANVAS.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>)); crate::javax::microedition::lcdui::CommandListener::CommandListener::commandAction(&mut *jcall!(listener), args.0, args.1); };
         self.inProgress = false;
         { let java_arguments = (); crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn::inGame(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
     }
@@ -201,7 +201,7 @@ impl ProgressCanvas {
 
     pub fn end(&mut self) {
         jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).END_METHOD_NAME.clone(); java_field }).clone());
-        { let java_receiver = self.gauge.clone(); let java_arguments = ({ let java_arguments = (); crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn::getMaxValue(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) },); jcall!(java_receiver).setValue(java_arguments.0); };
+        { let java_receiver = self.gauge.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn::getMaxValue(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument },); jcall!(java_receiver).setValue(java_arguments.0); };
         { let java_arguments = (); crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn::endActual(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
         self.paintable = { let java_value = (NullPaintable::getInstance()).clone(); java_value }.map(|reference| reference as Rc<RefCell<dyn PaintableInterface>>);
     }
@@ -209,7 +209,7 @@ impl ProgressCanvas {
 
     pub fn endFromInitialLazyLoadingComplete(&mut self) {
         jcall!(self.progressEndListener).onEndEvent();
-        { let java_receiver = self.gauge.clone(); let java_arguments = ({ let java_arguments = (); crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn::getMaxValue(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) },); jcall!(java_receiver).setValue(java_arguments.0); };
+        { let java_receiver = self.gauge.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn::getMaxValue(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument },); jcall!(java_receiver).setValue(java_arguments.0); };
         self.inGameProcessor = self.IN_GAME_PROCESSOR.clone();
     }
     
@@ -227,13 +227,13 @@ impl ProgressCanvas {
     
 
     pub fn addEarlyPortion(&mut self, mut value: i32, mut text: String, mut index: i32) {
-        { let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(text.clone()).append({ let java_argument = (jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(index.clone())).expect("NullPointerException").to_string(); java_argument }).toString(); java_argument },); crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn::setText(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+        { let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(text.clone()).append({ let java_argument = ({ let receiver = jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(index.clone()); receiver }).expect("NullPointerException").to_string(); java_argument }).toString(); java_argument },); crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn::setText(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         { let java_receiver = self.gauge.clone(); let java_arguments = (({ let java_value = jcall!(self.gauge).getValue(); java_value }) + { let java_arguments = (); crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn::getMaxValue(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } / ((value) as f32),); jcall!(java_receiver).setValue(java_arguments.0); };
     }
     
 
     pub fn addPortion(&mut self, mut value: i32, mut text: String, mut index: i32) {
-        { let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(text.clone()).append({ let java_argument = (jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(index.clone())).expect("NullPointerException").to_string(); java_argument }).toString(); java_argument },); crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn::setText(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+        { let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(text.clone()).append({ let java_argument = ({ let receiver = jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(index.clone()); receiver }).expect("NullPointerException").to_string(); java_argument }).toString(); java_argument },); crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn::setText(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         PreLogUtil::put(self.text.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.ADD_PORTION.clone());
         { let java_receiver = self.gauge.clone(); let java_arguments = (({ let java_value = jcall!(self.gauge).getValue(); java_value }) + { let java_arguments = (); crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn::getMaxValue(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } / ((value) as f32),); jcall!(java_receiver).setValue(java_arguments.0); };
     }
@@ -261,8 +261,8 @@ impl ProgressCanvas {
 
     pub fn paint2(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
         { if matches!((&self.myFontProcessor,&self.updateMyFontProcessor),(Some(current),Some(update)) if std::ptr::addr_eq(Rc::as_ptr(current),Rc::as_ptr(update))) { self.updateMeasurement(graphics.clone()); } else { jcall!(self.myFontProcessor).process(graphics.clone()); } };
-        jcall!(graphics).setColor(jcall!(self.backgroundBasicColor).intValue());
-        jcall!(graphics).fillRect(0, 0, { let java_argument = jcall!(self.displayInfo).getLastWidth(); java_argument }, jcall!(self.displayInfo).getLastHeight());
+        { let java_receiver = graphics.clone(); let java_arguments = (jcall!(self.backgroundBasicColor).intValue(),); jcall!(java_receiver).setColor(java_arguments.0); };
+        { let java_receiver = graphics.clone(); let java_arguments = (0, 0, { let java_argument = jcall!(self.displayInfo).getLastWidth(); java_argument }, { let java_argument = jcall!(self.displayInfo).getLastHeight(); java_argument },); jcall!(java_receiver).fillRect(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
         jcall!(self.gauge).paintXY(graphics.clone(), 0, 0);
         self.hasPainted = true;
     }
@@ -295,6 +295,32 @@ impl ProgressCanvas {
     pub fn isBackground(&mut self) -> bool {
         return self.background.clone();
     }
+    
+
+    pub fn endActualOnReference(mut sharedReceiver: Option<Rc<RefCell<dyn ProgressCanvasDyn>>>) {
+        { let listener = (({ let java_field = jcall!(sharedReceiver).as_ProgressCanvas_mut().allbinaryMidlet.clone(); java_field })).clone(); let args = (({ let java_field = jcall!(GameCommandsFactory::getInstance()).SHOW_GAME_CANVAS.clone(); java_field }).clone(), crate::javax::microedition::lcdui::NullCanvas::NullCanvas_NULL_CANVAS.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>)); crate::javax::microedition::lcdui::CommandListener::CommandListener::commandAction(&mut *jcall!(listener), args.0, args.1); };
+        jcall!(sharedReceiver).as_ProgressCanvas_mut().inProgress = false;
+        jcall!(sharedReceiver).inGame();
+    }
+    
+
+    pub fn endOnReference(mut sharedReceiver: Option<Rc<RefCell<dyn ProgressCanvasDyn>>>) {
+        jcall!(({ let java_field = jcall!(sharedReceiver).as_ProgressCanvas_mut().logUtil.clone(); java_field })).putF(({ let java_field = jcall!(({ let java_field = jcall!(sharedReceiver).as_ProgressCanvas_mut().commonStrings.clone(); java_field })).START.clone(); java_field }).clone(), crate::java::lang::JavaSelf::java_box_reference(sharedReceiver.clone()), ({ let java_field = jcall!(({ let java_field = jcall!(sharedReceiver).as_ProgressCanvas_mut().commonStrings.clone(); java_field })).END_METHOD_NAME.clone(); java_field }).clone());
+        { let java_receiver = ({ let java_field = jcall!(sharedReceiver).as_ProgressCanvas_mut().gauge.clone(); java_field }).clone(); let java_arguments = ({ let java_argument = jcall!(sharedReceiver).getMaxValue(); java_argument },); jcall!(java_receiver).setValue(java_arguments.0); };
+        crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvas::endActualOnReference((sharedReceiver).clone());
+        jcall!(sharedReceiver).as_ProgressCanvas_mut().paintable = NullPaintable::getInstance().map(|reference| reference as Rc<RefCell<dyn PaintableInterface>>);
+    }
+    
+
+    pub fn endFromInitialLazyLoadingCompleteOnReference(mut sharedReceiver: Option<Rc<RefCell<dyn ProgressCanvasDyn>>>) {
+        jcall!(({ let java_field = jcall!(sharedReceiver).as_ProgressCanvas_mut().progressEndListener.clone(); java_field })).onEndEvent();
+        { let java_receiver = ({ let java_field = jcall!(sharedReceiver).as_ProgressCanvas_mut().gauge.clone(); java_field }).clone(); let java_arguments = ({ let java_argument = jcall!(sharedReceiver).getMaxValue(); java_argument },); jcall!(java_receiver).setValue(java_arguments.0); };
+        jcall!(sharedReceiver).as_ProgressCanvas_mut().inGameProcessor = { let assigned = { let java_value = (({ let java_field = jcall!(sharedReceiver).as_ProgressCanvas_mut().IN_GAME_PROCESSOR.clone(); java_field })).clone(); java_value }.clone(); assigned };
+    }
+    
+
+    pub fn endIfPaintedSinceStartOnReference(mut sharedReceiver: Option<Rc<RefCell<dyn ProgressCanvasDyn>>>) {
+    }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)
     pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
@@ -304,6 +330,7 @@ impl ProgressCanvas {
             crate::java::lang::JavaSelf::java_self_register::<dyn PaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn PaintableInterface>>));
             crate::java::lang::JavaSelf::java_self_register::<dyn UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn UpdateMyFontInterface>>));
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::thread::RunnableInterface::RunnableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::thread::RunnableInterface::RunnableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::Runnable>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::Runnable>>));
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::displayable::DisplayableInterface::DisplayableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::DisplayableInterface::DisplayableInterface>>));
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::displayable::command::MyCommandInterface::MyCommandInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::command::MyCommandInterface::MyCommandInterface>>));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " ProgressCanvas RunnableCanvas MyCanvas Canvas Displayable ");

@@ -81,56 +81,43 @@ impl BasicHud {
     
 
     pub fn new_struct(mut location: i32, mut direction: i32, mut bufferZone: i32, mut basicColor: Option<Rc<RefCell<BasicColor>>>) -> Self {
-        let mut this = Self {
-            logUtil: None,
-            commonStrings: None,
-            canvasStrings: None,
-            basicSetColorUtil: None,
-            displayInfo: None,
-            updateMyFontProcessor: None,
-            myFontProcessor: None,
-            location: 0,
-            direction: 0,
-            bufferZone: 0,
-            bufferZoneY: 0,
-            hudGraphicsPosition: None,
-            x: 0,
-            y: 0,
-            basicColor: None,
-            color: 0,
-            updateMaxWidth: 0,
-            updateMaxHeight: 0,
-            offsetY: 0,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(location, direction, bufferZone, basicColor);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut location: i32, mut direction: i32, mut bufferZone: i32, mut basicColor: Option<Rc<RefCell<BasicColor>>>) {
+        let this: &mut Self = self;
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
         this.canvasStrings = CanvasStrings::getInstance();
         this.basicSetColorUtil = BasicColorSetUtil::getInstance();
         this.displayInfo = DisplayInfoSingleton::getInstance();
+        this.updateMyFontProcessor = UpdateMyFontProcessor::new(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*this)))).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>);
         this.myFontProcessor = this.updateMyFontProcessor.clone();
         this.hudGraphicsPosition = crate::org::allbinary::game::graphics::hud::HudGraphicsPosition::HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITION.with(Clone::clone).clone();
         this.basicColor = ({ let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }).clone();
-        this.setLocation(location.clone());
-        this.setDirection(direction.clone());
-        this.setBufferZone(bufferZone.clone());
-        { let java_arguments = (({ let java_field = jcall!(DisplayInfoSingleton::getInstance()).displayChangeEvent.clone(); java_field }).clone(),); this.onDisplayChangeEvent(java_arguments.0) };
-        this.setBasicColorP(basicColor.clone());
+        { let java_arguments = (location.clone(),); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::setLocation(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
+        { let java_arguments = (direction.clone(),); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::setDirection(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
+        { let java_arguments = (bufferZone.clone(),); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::setBufferZone(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
+        { let java_arguments = (({ let java_field = jcall!(DisplayInfoSingleton::getInstance()).displayChangeEvent.clone(); java_field }).clone(),); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::onDisplayChangeEvent(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
+        { let java_arguments = (basicColor.clone(),); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::setBasicColorP(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
         this.color = { let java_value = (jcall!(basicColor).intValue()).clone(); java_value };
-        this
     }
 
     pub fn new(mut location: i32, mut direction: i32, mut bufferZone: i32, mut basicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(location.clone(), direction.clone(), bufferZone.clone(), basicColor.clone()))));
-        jcall!(this).updateMyFontProcessor = UpdateMyFontProcessor::new(this.clone().map(|reference| reference as Rc<RefCell<dyn UpdateMyFontInterface>>)).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>);
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(location, direction, bufferZone, basicColor);
         this
     }
     
 
     pub fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            self.hudGraphicsPosition = { let java_value = ({ let java_arguments = (jcall!(self.displayInfo).getLastWidth(), jcall!(self.displayInfo).getLastHeight(), self.updateMaxWidth.clone(), self.updateMaxHeight.clone(),); self.getHudGraphicsPositionWH(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3) }).clone(); java_value };
-            self.x = { let java_value = (jcall!(jcall!(self.hudGraphicsPosition).getPoint()).getX()).clone(); java_value };
-            { let java_arguments = (jcall!(jcall!(self.hudGraphicsPosition).getPoint()).getY(),); self.setY(java_arguments.0) };
+            self.hudGraphicsPosition = { let java_value = ({ let java_arguments = ({ let java_argument = jcall!(self.displayInfo).getLastWidth(); java_argument }, { let java_argument = jcall!(self.displayInfo).getLastHeight(); java_argument }, self.updateMaxWidth.clone(), self.updateMaxHeight.clone(),); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getHudGraphicsPositionWH(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3) }).clone(); java_value };
+            self.x = { let java_value = (jcall!({ let receiver = jcall!(self.hudGraphicsPosition).getPoint(); receiver }).getX()).clone(); java_value };
+            { let java_arguments = ({ let java_argument = jcall!({ let receiver = jcall!(self.hudGraphicsPosition).getPoint(); receiver }).getY(); java_argument },); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::setY(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         })) {
             Ok(_) => {}
             Err(e) => {
@@ -160,36 +147,36 @@ impl BasicHud {
         let mut y: i32 = 0;
         let mut anchor: i32 = 0;
         let mut basicHudFactory: Option<Rc<RefCell<BasicHudFactory>>> = BasicHudFactory::getInstance();
-        if ({ let java_field = jcall!(basicHudFactory).BOTTOMLEFT.clone(); java_field }) == self.getLocation() {
+        if ({ let java_field = jcall!(basicHudFactory).BOTTOMLEFT.clone(); java_field }) == { let java_arguments = (); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getLocation(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } {
             x = self.bufferZone + 2;
             y = height - maxHeight - self.bufferZone;
             anchor = { let java_value = (crate::javax::microedition::lcdui::Graphics::Graphics_BOTTOM.with(Clone::clone) & crate::javax::microedition::lcdui::Graphics::Graphics_LEFT.with(Clone::clone)).clone(); java_value };
-        } else if ({ let java_field = jcall!(basicHudFactory).BOTTOMRIGHT.clone(); java_field }) == self.getLocation() {
+        } else if ({ let java_field = jcall!(basicHudFactory).BOTTOMRIGHT.clone(); java_field }) == { let java_arguments = (); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getLocation(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } {
             x = width - maxWidth;
             y = height - maxHeight - self.bufferZone;
             anchor = { let java_value = (crate::javax::microedition::lcdui::Graphics::Graphics_BOTTOM.with(Clone::clone) & crate::javax::microedition::lcdui::Graphics::Graphics_RIGHT.with(Clone::clone)).clone(); java_value };
-        } else if ({ let java_field = jcall!(basicHudFactory).TOPLEFT.clone(); java_field }) == self.getLocation() {
+        } else if ({ let java_field = jcall!(basicHudFactory).TOPLEFT.clone(); java_field }) == { let java_arguments = (); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getLocation(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } {
             x = self.bufferZone + 2;
             y = self.bufferZoneY.clone();
             anchor = { let java_value = (unsafe { crate::org::allbinary::graphics::Anchor::Anchor_TOP_LEFT.clone() }).clone(); java_value }.clone();
-        } else if ({ let java_field = jcall!(basicHudFactory).TOPRIGHT.clone(); java_field }) == self.getLocation() {
+        } else if ({ let java_field = jcall!(basicHudFactory).TOPRIGHT.clone(); java_field }) == { let java_arguments = (); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getLocation(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } {
             x = width - maxWidth;
             y = self.bufferZoneY.clone();
             anchor = { let java_value = (crate::javax::microedition::lcdui::Graphics::Graphics_TOP.with(Clone::clone) & crate::javax::microedition::lcdui::Graphics::Graphics_RIGHT.with(Clone::clone)).clone(); java_value };
-        } else if ({ let java_field = jcall!(basicHudFactory).TOPCENTER.clone(); java_field }) == self.getLocation() {
+        } else if ({ let java_field = jcall!(basicHudFactory).TOPCENTER.clone(); java_field }) == { let java_arguments = (); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getLocation(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } {
             x = ((width - maxWidth) / 2);
             y = self.bufferZoneY.clone();
             anchor = { let java_value = (crate::javax::microedition::lcdui::Graphics::Graphics_TOP.with(Clone::clone) & crate::javax::microedition::lcdui::Graphics::Graphics_HCENTER.with(Clone::clone)).clone(); java_value };
-        } else if ({ let java_field = jcall!(basicHudFactory).BOTTOMCENTER.clone(); java_field }) == self.getLocation() {
+        } else if ({ let java_field = jcall!(basicHudFactory).BOTTOMCENTER.clone(); java_field }) == { let java_arguments = (); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getLocation(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } {
             x = ((width - maxWidth) / 2);
             y = height - maxHeight - self.bufferZone;
             anchor = { let java_value = (crate::javax::microedition::lcdui::Graphics::Graphics_BOTTOM.with(Clone::clone) & crate::javax::microedition::lcdui::Graphics::Graphics_HCENTER.with(Clone::clone)).clone(); java_value };
-        } else if ({ let java_field = jcall!(basicHudFactory).ABSOLUTE.clone(); java_field }) == self.getLocation() {
+        } else if ({ let java_field = jcall!(basicHudFactory).ABSOLUTE.clone(); java_field }) == { let java_arguments = (); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getLocation(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } {
             x = maxHeight.clone();
             y = maxWidth.clone();
             anchor = 0;
         }
-        return HudGraphicsPosition::new(self.getPoint(x.clone(), y.clone()), anchor.clone());
+        return HudGraphicsPosition::new({ let java_argument = { let java_arguments = (x.clone(), y.clone(),); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getPoint(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1) }; java_argument }, anchor.clone());
     }
     
 
@@ -274,52 +261,89 @@ impl BasicHud {
     
 
     pub fn paintSSO(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut string: String, mut string2: String, mut offset: i32) {
-        jcall!(self.myFontProcessor).process(graphics.clone());
-        { let java_receiver = self.basicSetColorUtil.clone(); let java_arguments = (graphics.clone(), self.getBasicColorP(),); jcall!(java_receiver).setBasicColorP(java_arguments.0, java_arguments.1); };
-        jcall!(graphics).drawString(string.clone(), self.x.clone(), self.getY(), { let java_argument = jcall!(self.hudGraphicsPosition).getAnchor(); java_argument });
-        jcall!(graphics).drawString(string2.clone(), self.x + offset, self.getY(), { let java_argument = jcall!(self.hudGraphicsPosition).getAnchor(); java_argument });
+        { if matches!((&self.myFontProcessor,&self.updateMyFontProcessor),(Some(current),Some(update)) if std::ptr::addr_eq(Rc::as_ptr(current),Rc::as_ptr(update))) { crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface::updateMeasurement(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self)), self), graphics.clone()); } else { jcall!(self.myFontProcessor).process(graphics.clone()); } };
+        { let java_receiver = self.basicSetColorUtil.clone(); let java_arguments = (graphics.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getBasicColorP(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument },); jcall!(java_receiver).setBasicColorP(java_arguments.0, java_arguments.1); };
+        { let java_receiver = graphics.clone(); let java_arguments = (string.clone(), self.x.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getY(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument }, { let java_argument = jcall!(self.hudGraphicsPosition).getAnchor(); java_argument },); jcall!(java_receiver).drawString(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+        { let java_receiver = graphics.clone(); let java_arguments = (string2.clone(), self.x + offset, { let java_argument = { let java_arguments = (); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getY(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument }, { let java_argument = jcall!(self.hudGraphicsPosition).getAnchor(); java_argument },); jcall!(java_receiver).drawString(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
     }
     
 
     pub fn paintSSOO(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut string: String, mut string2: String, mut offset: i32, mut offset2: i32) {
-        jcall!(self.myFontProcessor).process(graphics.clone());
-        jcall!(graphics).setColor(self.getColor());
-        jcall!(graphics).drawString(string.clone(), self.x + offset, self.getY(), { let java_argument = jcall!(self.hudGraphicsPosition).getAnchor(); java_argument });
-        jcall!(graphics).drawString(string2.clone(), self.x + offset2, self.getY(), { let java_argument = jcall!(self.hudGraphicsPosition).getAnchor(); java_argument });
+        { if matches!((&self.myFontProcessor,&self.updateMyFontProcessor),(Some(current),Some(update)) if std::ptr::addr_eq(Rc::as_ptr(current),Rc::as_ptr(update))) { crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface::updateMeasurement(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self)), self), graphics.clone()); } else { jcall!(self.myFontProcessor).process(graphics.clone()); } };
+        { let java_receiver = graphics.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getColor(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument },); jcall!(java_receiver).setColor(java_arguments.0); };
+        { let java_receiver = graphics.clone(); let java_arguments = (string.clone(), self.x + offset, { let java_argument = { let java_arguments = (); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getY(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument }, { let java_argument = jcall!(self.hudGraphicsPosition).getAnchor(); java_argument },); jcall!(java_receiver).drawString(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+        { let java_receiver = graphics.clone(); let java_arguments = (string2.clone(), self.x + offset2, { let java_argument = { let java_arguments = (); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getY(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument }, { let java_argument = jcall!(self.hudGraphicsPosition).getAnchor(); java_argument },); jcall!(java_receiver).drawString(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
     }
     
 
     pub fn paintDXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut charArray: Vec<char>, mut offset: i32, mut len: i32, mut charArray2: Vec<char>, mut offset2: i32, mut len2: i32, mut xOffset: i32, mut xOffset2: i32) {
-        jcall!(self.myFontProcessor).process(graphics.clone());
-        { let java_receiver = self.basicSetColorUtil.clone(); let java_arguments = (graphics.clone(), self.getBasicColorP(),); jcall!(java_receiver).setBasicColorP(java_arguments.0, java_arguments.1); };
-        let mut y: i32 = self.getY();
-        jcall!(graphics).drawChars(charArray.clone(), offset.clone(), len.clone(), self.x + xOffset, y.clone(), jcall!(self.hudGraphicsPosition).getAnchor());
-        jcall!(graphics).drawChars(charArray2.clone(), offset2.clone(), len2.clone(), self.x + xOffset2, y.clone(), jcall!(self.hudGraphicsPosition).getAnchor());
+        { if matches!((&self.myFontProcessor,&self.updateMyFontProcessor),(Some(current),Some(update)) if std::ptr::addr_eq(Rc::as_ptr(current),Rc::as_ptr(update))) { crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface::updateMeasurement(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self)), self), graphics.clone()); } else { jcall!(self.myFontProcessor).process(graphics.clone()); } };
+        { let java_receiver = self.basicSetColorUtil.clone(); let java_arguments = (graphics.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getBasicColorP(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument },); jcall!(java_receiver).setBasicColorP(java_arguments.0, java_arguments.1); };
+        let mut y: i32 = { let java_arguments = (); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getY(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
+        { let java_receiver = graphics.clone(); let java_arguments = (charArray.clone(), offset.clone(), len.clone(), self.x + xOffset, y.clone(), { let java_argument = jcall!(self.hudGraphicsPosition).getAnchor(); java_argument },); jcall!(java_receiver).drawChars(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); };
+        { let java_receiver = graphics.clone(); let java_arguments = (charArray2.clone(), offset2.clone(), len2.clone(), self.x + xOffset2, y.clone(), { let java_argument = jcall!(self.hudGraphicsPosition).getAnchor(); java_argument },); jcall!(java_receiver).drawChars(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); };
     }
     
 
     pub fn paintDX(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut charArray: Vec<char>, mut offset: i32, mut len: i32, mut charArray2: Vec<char>, mut offset2: i32, mut len2: i32, mut xOffset: i32) {
-        jcall!(self.myFontProcessor).process(graphics.clone());
-        { let java_receiver = self.basicSetColorUtil.clone(); let java_arguments = (graphics.clone(), self.getBasicColorP(),); jcall!(java_receiver).setBasicColorP(java_arguments.0, java_arguments.1); };
-        let mut y: i32 = self.getY();
-        jcall!(graphics).drawChars(charArray.clone(), offset.clone(), len.clone(), self.x.clone(), y.clone(), jcall!(self.hudGraphicsPosition).getAnchor());
-        jcall!(graphics).drawChars(charArray2.clone(), offset2.clone(), len2.clone(), self.x + xOffset, y.clone(), jcall!(self.hudGraphicsPosition).getAnchor());
+        { if matches!((&self.myFontProcessor,&self.updateMyFontProcessor),(Some(current),Some(update)) if std::ptr::addr_eq(Rc::as_ptr(current),Rc::as_ptr(update))) { crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface::updateMeasurement(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self)), self), graphics.clone()); } else { jcall!(self.myFontProcessor).process(graphics.clone()); } };
+        { let java_receiver = self.basicSetColorUtil.clone(); let java_arguments = (graphics.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getBasicColorP(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument },); jcall!(java_receiver).setBasicColorP(java_arguments.0, java_arguments.1); };
+        let mut y: i32 = { let java_arguments = (); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getY(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
+        { let java_receiver = graphics.clone(); let java_arguments = (charArray.clone(), offset.clone(), len.clone(), self.x.clone(), y.clone(), { let java_argument = jcall!(self.hudGraphicsPosition).getAnchor(); java_argument },); jcall!(java_receiver).drawChars(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); };
+        { let java_receiver = graphics.clone(); let java_arguments = (charArray2.clone(), offset2.clone(), len2.clone(), self.x + xOffset, y.clone(), { let java_argument = jcall!(self.hudGraphicsPosition).getAnchor(); java_argument },); jcall!(java_receiver).drawChars(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); };
     }
     
 
     pub fn paintOffsetAndLength(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut charArray: Vec<char>, mut offset: i32, mut len: i32) {
-        jcall!(self.myFontProcessor).process(graphics.clone());
-        { let java_receiver = self.basicSetColorUtil.clone(); let java_arguments = (graphics.clone(), self.getBasicColorP(),); jcall!(java_receiver).setBasicColorP(java_arguments.0, java_arguments.1); };
-        let mut y: i32 = self.getY();
-        jcall!(graphics).drawChars(charArray.clone(), offset.clone(), len.clone(), self.x.clone(), y.clone(), jcall!(self.hudGraphicsPosition).getAnchor());
+        { if matches!((&self.myFontProcessor,&self.updateMyFontProcessor),(Some(current),Some(update)) if std::ptr::addr_eq(Rc::as_ptr(current),Rc::as_ptr(update))) { crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface::updateMeasurement(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self)), self), graphics.clone()); } else { jcall!(self.myFontProcessor).process(graphics.clone()); } };
+        { let java_receiver = self.basicSetColorUtil.clone(); let java_arguments = (graphics.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getBasicColorP(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument },); jcall!(java_receiver).setBasicColorP(java_arguments.0, java_arguments.1); };
+        let mut y: i32 = { let java_arguments = (); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getY(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
+        { let java_receiver = graphics.clone(); let java_arguments = (charArray.clone(), offset.clone(), len.clone(), self.x.clone(), y.clone(), { let java_argument = jcall!(self.hudGraphicsPosition).getAnchor(); java_argument },); jcall!(java_receiver).drawChars(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); };
     }
     
 
     pub fn paintString(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut string: String) {
-        jcall!(self.myFontProcessor).process(graphics.clone());
-        { let java_receiver = self.basicSetColorUtil.clone(); let java_arguments = (graphics.clone(), self.getBasicColorP(),); jcall!(java_receiver).setBasicColorP(java_arguments.0, java_arguments.1); };
-        let mut y: i32 = self.getY() + self.offsetY;
-        jcall!(graphics).drawString(string.clone(), self.x.clone(), y.clone(), jcall!(self.hudGraphicsPosition).getAnchor());
+        { if matches!((&self.myFontProcessor,&self.updateMyFontProcessor),(Some(current),Some(update)) if std::ptr::addr_eq(Rc::as_ptr(current),Rc::as_ptr(update))) { crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface::updateMeasurement(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self)), self), graphics.clone()); } else { jcall!(self.myFontProcessor).process(graphics.clone()); } };
+        { let java_receiver = self.basicSetColorUtil.clone(); let java_arguments = (graphics.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getBasicColorP(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument },); jcall!(java_receiver).setBasicColorP(java_arguments.0, java_arguments.1); };
+        let mut y: i32 = { let java_arguments = (); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getY(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } + self.offsetY;
+        { let java_receiver = graphics.clone(); let java_arguments = (string.clone(), self.x.clone(), y.clone(), { let java_argument = jcall!(self.hudGraphicsPosition).getAnchor(); java_argument },); jcall!(java_receiver).drawString(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn UpdateMyFontInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " BasicHud ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            canvasStrings: None,
+            basicSetColorUtil: None,
+            displayInfo: None,
+            updateMyFontProcessor: None,
+            myFontProcessor: None,
+            location: 0,
+            direction: 0,
+            bufferZone: 0,
+            bufferZoneY: 0,
+            hudGraphicsPosition: None,
+            x: 0,
+            y: 0,
+            basicColor: None,
+            color: 0,
+            updateMaxWidth: 0,
+            updateMaxHeight: 0,
+            offsetY: 0,
+        }
     }
 }
 pub trait BasicHudDyn: std::any::Any + crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface {

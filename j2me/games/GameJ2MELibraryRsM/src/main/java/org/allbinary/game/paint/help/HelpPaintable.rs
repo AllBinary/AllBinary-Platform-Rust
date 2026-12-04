@@ -104,9 +104,9 @@ impl HelpPaintable {
     
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        jcall!(self.myFontProcessor).process(graphics.clone());
+        { if self.myFontProcessor.as_ref().is_some_and(|current| { let processor = current.borrow(); let any: &dyn std::any::Any = &*processor; any.downcast_ref::<crate::org::allbinary::graphics::font::UpdateMyFontProcessor::UpdateMyFontProcessor>().and_then(|p| p.updateMeasurementProcessor.as_ref()).is_some_and(|target| crate::java::lang::JavaSelf::java_self_object_address(target.as_ptr() as *const () as usize) == crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self))) }) { self.updateMeasurement(graphics.clone()); } else { jcall!(self.myFontProcessor).process(graphics.clone()); } };
         let mut halfWidth: i32 = jcall!(self.displayInfo).getLastHalfWidth();
-        jcall!(graphics).setColor(jcall!(self.basicColor).intValue());
+        { let java_receiver = graphics.clone(); let java_arguments = (jcall!(self.basicColor).intValue(),); jcall!(java_receiver).setColor(java_arguments.0); };
         jcall!(graphics).drawString(self.title.clone(), halfWidth - self.titleBeginWidth, self.charHeight.clone(), self.anchor.clone());
         let mut size: i32 = (self.inputInfo.len() as i32).clone();
         for index in (0..size) {

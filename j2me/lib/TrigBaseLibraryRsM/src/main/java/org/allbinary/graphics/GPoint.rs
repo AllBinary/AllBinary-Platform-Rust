@@ -43,7 +43,7 @@ impl GPoint {
     
 
     pub fn getInstance(mut point: Option<Rc<RefCell<dyn GPointDyn>>>) -> Option<Rc<RefCell<dyn GPointDyn>>> {
-        return GPoint::new(jcall!(point).getX(), jcall!(point).getY(), jcall!(point).getZ()).map(|reference| reference as Rc<RefCell<dyn GPointDyn>>);
+        return GPoint::new({ let java_argument = jcall!(point).getX(); java_argument }, { let java_argument = jcall!(point).getY(); java_argument }, { let java_argument = jcall!(point).getZ(); java_argument }).map(|reference| reference as Rc<RefCell<dyn GPointDyn>>);
     }
     
 
@@ -95,7 +95,7 @@ impl GPoint {
     
 
     pub fn toString(&mut self) -> String {
-        return GPoint::toStringStatic(self.getX(), self.getY(), self.getZ());
+        return GPoint::toStringStatic({ let java_argument = { let java_arguments = (); crate::org::allbinary::graphics::GPoint::GPointDyn::getX(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::graphics::GPoint::GPointDyn::getY(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::graphics::GPoint::GPointDyn::getZ(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument });
     }
     
 
@@ -105,13 +105,22 @@ impl GPoint {
         jcall!(stringBuffer).append(GPoint_POINT_LABEL.with(Clone::clone).clone());
         jcall!(stringBuffer).append(({ let java_field = jcall!(positionStrings).X_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(x.clone());
-        jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone());
+        { let java_receiver = stringBuffer.clone(); let java_arguments = (({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone(),); jcall!(java_receiver).append(java_arguments.0); };
         jcall!(stringBuffer).append(({ let java_field = jcall!(positionStrings).Y_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(y.clone());
-        jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone());
+        { let java_receiver = stringBuffer.clone(); let java_arguments = (({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone(),); jcall!(java_receiver).append(java_arguments.0); };
         jcall!(stringBuffer).append(({ let java_field = jcall!(positionStrings).Z_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(z.clone());
         return jcall!(stringBuffer).toString();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            x: 0,
+            y: 0,
+            z: 0,
+        }
     }
 }
 pub trait GPointDyn: std::any::Any {

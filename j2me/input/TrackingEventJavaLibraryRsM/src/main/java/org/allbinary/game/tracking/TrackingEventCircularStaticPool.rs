@@ -68,9 +68,16 @@ impl TrackingEventCircularStaticPool {
     // throws Exception
     // synchronized
     pub fn getNextInstance(&mut self, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) -> Option<Rc<RefCell<TrackingEvent>>> {
-        let mut trackingEvent: Option<Rc<RefCell<TrackingEvent>>> = { let java_object = (jcall!(self.EVENT_POOL).getNextInstance()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<TrackingEvent>>>>().expect("ClassCastException").clone()) };
+        let mut trackingEvent: Option<Rc<RefCell<TrackingEvent>>> = { let java_object = (jcall!(self.EVENT_POOL).getNextInstance()).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(parent) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>>() { return parent.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<TrackingEvent, _>(parent).expect("ClassCastException: incompatible Java class")); } boxed.downcast_ref::<Option<Rc<RefCell<TrackingEvent>>>>().expect("ClassCastException").clone() }) };
         jcall!(trackingEvent).setLayerInterfaceForCircularStaticPool(layerInterface.clone());
         return trackingEvent.clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            EVENT_POOL: None,
+        }
     }
 }
 

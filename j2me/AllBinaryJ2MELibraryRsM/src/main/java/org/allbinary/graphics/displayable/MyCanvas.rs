@@ -133,14 +133,14 @@ impl MyCanvas {
 
     // synchronized
     pub fn isCommand(&mut self, mut command: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>) -> bool {
-        return jcall!(self.commandStack).contains(crate::java_into_object(command.clone()));
+        return jcall!(self.commandStack).contains(crate::java::lang::JavaSelf::java_box_reference(command.clone()));
     }
     
 
     // synchronized
     pub fn addCommand(&mut self, mut command: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>) {
-        if !jcall!(self.commandStack).contains(crate::java_into_object(command.clone())) {
-            jcall!(self.commandStack).push(crate::java_into_object(command.clone()));
+        if !jcall!(self.commandStack).contains(crate::java::lang::JavaSelf::java_box_reference(command.clone())) {
+            jcall!(self.commandStack).push(crate::java::lang::JavaSelf::java_box_reference(command.clone()));
             { let java_arguments = (command.clone(),); self.base.addCommand(java_arguments.0) };
         }
     }
@@ -148,7 +148,7 @@ impl MyCanvas {
 
     // synchronized
     pub fn removeCommand(&mut self, mut command: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>) {
-        jcall!(self.commandStack).removeElement(crate::java_into_object(command.clone()));
+        jcall!(self.commandStack).removeElement(crate::java::lang::JavaSelf::java_box_reference(command.clone()));
         { let java_arguments = (command.clone(),); self.base.removeCommand(java_arguments.0) };
     }
     
@@ -157,7 +157,7 @@ impl MyCanvas {
     pub fn removeAllCommands(&mut self) {
         let mut size: i32 = jcall!(self.commandStack).size();
         for index in (0..size) {
-            { let java_arguments = ({ let erased = (jcall!(self.commandStack).pop()).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::javax::microedition::lcdui::Command::Command>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>) }) },); self.base.removeCommand(java_arguments.0) };
+            { let java_arguments = ({ let erased = (jcall!(self.commandStack).pop()).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::javax::microedition::lcdui::Command::Command>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>) }) },); self.base.removeCommand(java_arguments.0) };
         }
     }
     
@@ -204,7 +204,7 @@ impl MyCanvas {
 
     // throws Exception
     pub fn process(&mut self) {
-        jcall!(self.displayInfo).process();
+        crate::org::allbinary::graphics::displayable::DisplayInfoSingleton::DisplayInfoSingleton::processOnReference((self.displayInfo).clone());
     }
     
 
@@ -264,8 +264,8 @@ impl MyCanvas {
 
     // synchronized
     pub fn addCommandOnReference(mut sharedReceiver: Option<Rc<RefCell<dyn MyCanvasDyn>>>, mut command: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>) {
-        if !jcall!(({ let java_field = jcall!(sharedReceiver).as_MyCanvas_mut().commandStack.clone(); java_field })).contains(crate::java_into_object(command.clone())) {
-            jcall!(({ let java_field = jcall!(sharedReceiver).as_MyCanvas_mut().commandStack.clone(); java_field })).push(crate::java_into_object(command.clone()));
+        if !jcall!(({ let java_field = jcall!(sharedReceiver).as_MyCanvas_mut().commandStack.clone(); java_field })).contains(crate::java::lang::JavaSelf::java_box_reference(command.clone())) {
+            jcall!(({ let java_field = jcall!(sharedReceiver).as_MyCanvas_mut().commandStack.clone(); java_field })).push(crate::java::lang::JavaSelf::java_box_reference(command.clone()));
             crate::javax::microedition::lcdui::Displayable::Displayable::addCommandOnReference(sharedReceiver.clone().map(|r| r as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>), command.clone());
         }
     }

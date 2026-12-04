@@ -41,31 +41,33 @@ impl PaintableForm {
 
     pub fn getNullPaintableForm() -> Option<Rc<RefCell<dyn PaintableFormDyn>>> {
         if match (&unsafe { PaintableForm_NULL_PAINTABLE_FORM.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            unsafe { *PaintableForm_NULL_PAINTABLE_FORM = crate::java_into_object(PaintableForm::new({ let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument }, vec![None; (0) as usize], { let java_argument = ({ let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }).clone(); java_argument }, { let java_argument = ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone(); java_argument })) };
+            unsafe { *PaintableForm_NULL_PAINTABLE_FORM = crate::java::lang::JavaSelf::java_box_reference(PaintableForm::new({ let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument }, vec![None; (0) as usize], { let java_argument = ({ let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }).clone(); java_argument }, { let java_argument = ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone(); java_argument })) };
         }
-        return { let erased = (unsafe { PaintableForm_NULL_PAINTABLE_FORM.clone() }).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn PaintableFormDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::graphics::form::PaintableForm::PaintableForm>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn PaintableFormDyn>>) }) };
+        return { let erased = (unsafe { PaintableForm_NULL_PAINTABLE_FORM.clone() }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn PaintableFormDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::graphics::form::PaintableForm::PaintableForm>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn PaintableFormDyn>>) }) };
     }
     
 
     pub fn new_struct(mut title: String, mut items: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>>, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Self {
-        let mut this = Self {
-            base: ABCustomForm::new_struct(title.clone(), items.clone(), backgroundBasicColor.clone(), foregroundBasicColor.clone()),
-            canvasStrings: None,
-            rectangle: None,
-            x: 0,
-            y: 0,
-            formType: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(title, items, backgroundBasicColor, foregroundBasicColor);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut title: String, mut items: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>>, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) {
+        let this: &mut Self = self;
+    this.base.init_struct(title.clone(), items.clone(), backgroundBasicColor.clone(), foregroundBasicColor.clone());
         this.canvasStrings = CanvasStrings::getInstance();
         this.rectangle = crate::org::allbinary::graphics::RectangleFactory::RectangleFactory_SINGLETON.with(Clone::clone).clone();
         this.formType = ({ let java_field = jcall!(FormTypeFactory::FormTypeFactory::getInstance()).NULL_FORM_TYPE.clone(); java_field }).clone();
         // super(...) is in the struct literal above
-        { let java_arguments = (0,); this.setSelectedIndex(java_arguments.0) };
-        this
+        { let java_arguments = (0,); crate::org::microemu::graphics::form::CustomForm::CustomFormDyn::setSelectedIndex(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::PaintableForm::PaintableFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
     }
 
     pub fn new(mut title: String, mut items: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>>, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(title, items, backgroundBasicColor, foregroundBasicColor)))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(title, items, backgroundBasicColor, foregroundBasicColor);
+        this
     }
     
 

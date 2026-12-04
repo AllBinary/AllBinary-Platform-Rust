@@ -63,13 +63,19 @@ impl DiveAndDirectionalTrackingAIFactory {
     // throws Exception
     pub fn getInstance(&mut self, mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>, mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>) -> Option<Rc<RefCell<dyn ArtificialIntelligenceInterface>>> {
         let mut visitorCanBeNull: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(hashtable).get(crate::java_into_object(crate::java_into_object((crate::org::allbinary::game::ai::BasicAI::BasicAI_AI_VISITOR.with(Clone::clone)).clone())));
-        if visitorCanBeNull.is_none() {
-            visitorCanBeNull = crate::java_into_object({ let java_value = (ThrustAIVisitorFactory::ThrustAIVisitorFactory::getInstance()).clone(); java_value });
+        if crate::java::lang::JavaSelf::java_is_null(&(visitorCanBeNull)) {
+            visitorCanBeNull = crate::java::lang::JavaSelf::java_box_reference({ let java_value = (ThrustAIVisitorFactory::ThrustAIVisitorFactory::getInstance()).clone(); java_value });
         }
         let mut hashtable2: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> = jcall!(BasicProbabilityAIDataFactory::new()).getInstance();
-        jcall!(hashtable2).put(crate::java_into_object(crate::org::allbinary::game::ai::BasicAI::BasicAI_AI_VISITOR.with(Clone::clone).clone()), crate::java_into_object(LastKeyAIVisitorFactory::LastKeyAIVisitorFactory::getInstance()));
+        jcall!(hashtable2).put(crate::java_into_object(crate::org::allbinary::game::ai::BasicAI::BasicAI_AI_VISITOR.with(Clone::clone).clone()), { let java_argument = crate::java::lang::JavaSelf::java_box_reference(LastKeyAIVisitorFactory::LastKeyAIVisitorFactory::getInstance()); java_argument });
         let mut artificialIntelligenceInterface: Option<Rc<RefCell<dyn ArtificialIntelligenceInterface>>> = jcall!(BasicRandomAIFactory::new()).getInstance(hashtable2.clone(), ownerLayerInterface.clone(), gameInput.clone());
-        return DiveAndDirectionalTrackingAI::new(ownerLayerInterface.clone(), artificialIntelligenceInterface.clone(), gameInput.clone(), { let java_object = (visitorCanBeNull).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>>>>().expect("ClassCastException").clone()) }).map(|reference| reference as Rc<RefCell<dyn ArtificialIntelligenceInterface>>).map(|reference| reference as Rc<RefCell<dyn ArtificialIntelligenceInterface>>);
+        return DiveAndDirectionalTrackingAI::new(ownerLayerInterface.clone(), artificialIntelligenceInterface.clone(), gameInput.clone(), { let erased = (visitorCanBeNull).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::logic::util::visitor::Visitor::Visitor>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>>) }) }).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligenceInterface::ArtificialIntelligenceInterface>>).map(|reference| reference as Rc<RefCell<dyn ArtificialIntelligenceInterface>>);
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 

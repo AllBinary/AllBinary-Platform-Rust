@@ -51,25 +51,25 @@ impl Layer {
     
 
     pub fn new_struct(mut width: i32, mut height: i32) -> Self {
-        let mut this = Self {
-            logUtil: None,
-            x: 0,
-            y: 0,
-            z: 0,
-            width: 0,
-            height: 0,
-            visible: false,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(width, height);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut width: i32, mut height: i32) {
+        let this: &mut Self = self;
         this.logUtil = LogUtil::getInstance();
         this.z = 3;
         this.visible = true;
-        { let java_arguments = (width.clone(),); this.setLayerWidth(java_arguments.0) };
-        { let java_arguments = (height.clone(),); this.setLayerHeight(java_arguments.0) };
-        this
+        { let java_arguments = (width.clone(),); crate::org::allbinary::layer::Layer::LayerDyn::setLayerWidth(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::Layer::LayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
+        { let java_arguments = (height.clone(),); crate::org::allbinary::layer::Layer::LayerDyn::setLayerHeight(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::Layer::LayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
     }
 
     pub fn new(mut width: i32, mut height: i32) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(width, height)))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height);
+        this
     }
     
 

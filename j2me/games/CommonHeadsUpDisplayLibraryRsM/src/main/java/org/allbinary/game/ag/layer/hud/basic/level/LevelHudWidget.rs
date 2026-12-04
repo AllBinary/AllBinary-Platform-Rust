@@ -59,16 +59,15 @@ impl LevelHudWidget {
     
 
     pub fn new_struct(mut maxlevel: i32, mut location: i32, mut direction: i32) -> Self {
-        let mut this = Self {
-            base: BasicHud::new_struct(location.clone(), direction.clone(), 2, ({ let java_field = jcall!(BasicColorFactory::getInstance()).GREY.clone(); java_field }).clone()),
-            level: 0,
-            maxlevel: 0,
-            levelString: Vec::new(),
-            levelNumberCharArray: Vec::new(),
-            levelNumberTotalDigits: 0,
-            offset: 0,
-            primitiveLongUtil: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(maxlevel, location, direction);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut maxlevel: i32, mut location: i32, mut direction: i32) {
+        let this: &mut Self = self;
+    this.base.init_struct(location.clone(), direction.clone(), 2, { let java_argument = ({ let java_field = jcall!(BasicColorFactory::getInstance()).GREY.clone(); java_field }).clone(); java_argument });
         this.levelNumberCharArray = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_CHAR_ARRAY.clone(); java_field }).clone();
         // super(...) is in the struct literal above
         this.primitiveLongUtil = { let java_value = (PrimitiveLongUtil::createPowerOfTen(1000)).clone(); java_value };
@@ -78,18 +77,19 @@ impl LevelHudWidget {
         this.level = maxlevel.clone();
         this.update();
         this.updateMaxHeight = 14;
-        this
     }
 
     pub fn new(mut maxlevel: i32, mut location: i32, mut direction: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(maxlevel, location, direction))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(maxlevel, location, direction);
+        this
     }
     
 
     pub fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
         let mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = jcall!(graphics).getFont();
         self.updateMaxWidth = { let java_value = (jcall!(font).getSize() * 4).clone(); java_value };
-        self.offset = { let java_value = (jcall!(font).charsWidth(self.levelString.clone(), 0, (self.levelString.len() as i32).clone()) + jcall!(font).getSize()).clone(); java_value };
+        self.offset = { let java_value = (({ let java_value = crate::javax::microedition::lcdui::Font::Font::charsWidthOnReference((font).clone(), self.levelString.clone(), 0, (self.levelString.len() as i32).clone()); java_value }) + jcall!(font).getSize()).clone(); java_value };
         { let java_arguments = (graphics.clone(),); self.base.updateMeasurement(java_arguments.0) };
     }
     
@@ -136,6 +136,35 @@ impl LevelHudWidget {
     
 
     pub fn paintThreed(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn PaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn PaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " LevelHudWidget BasicHud ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " LevelHudWidget BasicHud ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: BasicHud::default_struct(),
+            level: 0,
+            maxlevel: 0,
+            levelString: Vec::new(),
+            levelNumberCharArray: Vec::new(),
+            levelNumberTotalDigits: 0,
+            offset: 0,
+            primitiveLongUtil: None,
+        }
     }
 }
 impl std::ops::Deref for LevelHudWidget {

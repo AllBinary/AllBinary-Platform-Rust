@@ -156,7 +156,7 @@ impl CombatGameCanvas {
         {
             let mut index: i32 = (unsafe { CombatGameCanvas_basicLayerProcessor.clone() }.len() as i32).clone();
             while { index -= 1; index } >= 0 {
-            jcall!((unsafe { CombatGameCanvas_basicLayerProcessor.clone() })[(index) as usize]).process(self.gameLayerManager.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>));
+            { use crate::org::allbinary::game::combat::destroy::DestroyedLayerProcessor::DestroyedLayerProcessor; let processor = ((unsafe { CombatGameCanvas_basicLayerProcessor.clone() })[(index) as usize]).clone(); let manager = self.gameLayerManager.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>); if let Some(cleanup) = crate::java::lang::JavaSelf::java_interface_cast::<DestroyedLayerProcessor,_>(&processor) { DestroyedLayerProcessor::processOnReference(Some(cleanup), manager); } else { jcall!(processor).process(manager); } };
             }
         }
     }
@@ -168,7 +168,7 @@ impl CombatGameCanvas {
         {
             let mut index: i32 = (unsafe { CombatGameCanvas_basicLayerProcessor.clone() }.len() as i32).clone();
             while { index -= 1; index } >= 0 {
-            jcall!(jcall!((unsafe { CombatGameCanvas_basicLayerProcessor.clone() })[(index) as usize]).getList()).clear();
+            jcall!({ let receiver = jcall!((unsafe { CombatGameCanvas_basicLayerProcessor.clone() })[(index) as usize]).getList(); receiver }).clear();
             }
         }
         jcall!(GroupLayerManagerListener::getInstance()).clear();
@@ -181,6 +181,25 @@ impl CombatGameCanvas {
     // throws Exception
     pub fn cleanupManager(&mut self) {
         jcall!(self.gameLayerManager).cleanup();
+    }
+    
+
+    // throws Exception
+    pub fn initAppOnReference(mut sharedReceiver: Option<Rc<RefCell<dyn CombatGameCanvasDyn>>>, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>) {
+        jcall!(sharedReceiver).CombatGameCanvas_init();
+        crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::initAppOnReference(sharedReceiver.clone().map(|r| r as Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>), abeClientInformation.clone());
+    }
+    
+
+    // throws Exception
+    pub fn processPlayingGameOnReference(mut sharedReceiver: Option<Rc<RefCell<dyn CombatGameCanvasDyn>>>) {
+        crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::processPlayingGameOnReference(sharedReceiver.clone().map(|r| r as Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>));
+        {
+            let mut index: i32 = (unsafe { CombatGameCanvas_basicLayerProcessor.clone() }.len() as i32).clone();
+            while { index -= 1; index } >= 0 {
+            { use crate::org::allbinary::game::combat::destroy::DestroyedLayerProcessor::DestroyedLayerProcessor; let processor = ((unsafe { CombatGameCanvas_basicLayerProcessor.clone() })[(index) as usize]).clone(); let manager = ({ let java_field = jcall!(sharedReceiver).as_CombatGameCanvas_mut().gameLayerManager.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>); if let Some(cleanup) = crate::java::lang::JavaSelf::java_interface_cast::<DestroyedLayerProcessor,_>(&processor) { DestroyedLayerProcessor::processOnReference(Some(cleanup), manager); } else { jcall!(processor).process(manager); } };
+            }
+        }
     }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)
@@ -198,6 +217,7 @@ impl CombatGameCanvas {
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::state::GameStateCompositeInterface::GameStateCompositeInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::state::GameStateCompositeInterface::GameStateCompositeInterface>>));
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::displayable::event::DisplayChangeEventListener::DisplayChangeEventListener>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::event::DisplayChangeEventListener::DisplayChangeEventListener>>));
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::Runnable>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::Runnable>>));
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::displayable::canvas::PopupMenuInterface::PopupMenuInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::PopupMenuInterface::PopupMenuInterface>>));
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::IntermissionCompositeInterface::IntermissionCompositeInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::IntermissionCompositeInterface::IntermissionCompositeInterface>>));
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::IntermissionEnableListenerInterface::IntermissionEnableListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::IntermissionEnableListenerInterface::IntermissionEnableListenerInterface>>));
@@ -294,8 +314,10 @@ impl crate::javax::microedition::lcdui::Displayable::DisplayableDyn for CombatGa
 impl crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn for CombatGameCanvas {
     fn as_AllBinaryGameCanvas(&self) -> &crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas { &self.base }
     fn as_AllBinaryGameCanvas_mut(&mut self) -> &mut crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas { &mut self.base }
+    fn initAppOnReferenceFn(&self) -> fn(address: usize, p1: Option<Rc<RefCell<dyn crate::org::allbinary::logic::system::security::licensing::AbeClientInformationInterface::AbeClientInformationInterface>>>) -> () { |address, p1| crate::org::allbinary::game::combat::canvas::CombatGameCanvas::CombatGameCanvas::initAppOnReference(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::combat::canvas::CombatGameCanvas::CombatGameCanvasDyn>(address), p1) }
     fn initApp(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>) { Self::initApp(self, abeClientInformation) }
     fn cleanupGame(&mut self) { Self::cleanupGame(self) }
+    fn processPlayingGameOnReferenceFn(&self) -> fn(address: usize) -> () { |address| crate::org::allbinary::game::combat::canvas::CombatGameCanvas::CombatGameCanvas::processPlayingGameOnReference(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::combat::canvas::CombatGameCanvas::CombatGameCanvasDyn>(address)) }
     fn processPlayingGame(&mut self) { Self::processPlayingGame(self) }
 }
 impl crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn for CombatGameCanvas {

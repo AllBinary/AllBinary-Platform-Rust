@@ -52,29 +52,49 @@ impl HealthInterface for Health {
 }
 
 impl Health {
+    // The HUD reads the health and owning layer. Deliver changes after the current update has released both.
+    pub fn notify_after_update(listener: Option<Rc<RefCell<dyn HealthListenerInterface>>>) {
+        thread_local! {
+            static PENDING: RefCell<Vec<Rc<RefCell<dyn HealthListenerInterface>>>> = RefCell::new(Vec::new());
+        }
+        if let Some(listener) = listener {
+            PENDING.with(|pending| {
+                let mut pending = pending.borrow_mut();
+                if !pending.iter().any(|other| Rc::ptr_eq(other, &listener)) { pending.push(listener); }
+            });
+        } else {
+            let changes = PENDING.with(|pending| std::mem::take(&mut *pending.borrow_mut()));
+            for listener in changes { listener.borrow_mut().onHealthChange(); }
+        }
+    }
+
     
 
     pub fn new_struct(mut maxHealth: i32) -> Self {
-        let mut this = Self {
-            health: 0,
-            maxHealth: 0,
-            healthListenerInterface: None,
-        };
-        this.healthListenerInterface = crate::org::allbinary::game::health::NullHealthListener::NullHealthListener_NULL_HEALTH_LISTENER.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn HealthListenerInterface>>);
-        this.setMaxHealth(maxHealth.clone());
-        this.setHealth(maxHealth.clone());
-        this
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(maxHealth);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut maxHealth: i32) {
+        let this: &mut Self = self;
+        this.healthListenerInterface = crate::org::allbinary::game::health::NullHealthListener::NullHealthListener_NULL_HEALTH_LISTENER.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::health::HealthListenerInterface::HealthListenerInterface>>);
+        { let java_arguments = (maxHealth.clone(),); this.setMaxHealth(java_arguments.0) };
+        { let java_arguments = (maxHealth.clone(),); this.setHealth(java_arguments.0) };
     }
 
     pub fn new(mut maxHealth: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(maxHealth))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(maxHealth);
+        this
     }
     
 
     pub fn heal(&mut self, mut ahealth: i32) {
         let mut newHealth: i32 = self.getHealth() + ahealth;
         if newHealth > self.getMaxHealth() {
-            { let java_arguments = (self.getMaxHealth(),); self.setHealth(java_arguments.0) };
+            { let java_arguments = ({ let java_argument = self.getMaxHealth(); java_argument },); self.setHealth(java_arguments.0) };
         } else {
             self.setHealth(newHealth.clone());
         }
@@ -82,12 +102,12 @@ impl Health {
     
 
     pub fn healMax(&mut self) {
-        { let java_arguments = (self.getMaxHealth(),); self.setHealth(java_arguments.0) };
+        { let java_arguments = ({ let java_argument = self.getMaxHealth(); java_argument },); self.setHealth(java_arguments.0) };
     }
     
 
     pub fn isDamaged(&mut self) -> bool {
-        if self.getHealth() != self.getMaxHealth() {
+        if ({ let java_value = self.getHealth(); java_value }) != self.getMaxHealth() {
             return true;
         } else {
             return false;
@@ -100,8 +120,8 @@ impl Health {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             jcall!(stringBuffer).append(String::from("******* Trying to heal when damaging. Damage: "));
             jcall!(stringBuffer).appendint(ahealth.clone());
-            jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone());
-            jcall!(stringBuffer).append(self.toString());
+            { let java_receiver = stringBuffer.clone(); let java_arguments = (({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone(),); jcall!(java_receiver).append(java_arguments.0); };
+            { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = self.toString(); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
             ForcedLogUtil::log(jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())));
             return;
         }
@@ -137,8 +157,8 @@ impl Health {
         } else {
             self.health = health.clone();
         }
-        if self.healthListenerInterface.is_some() {
-            jcall!(self.healthListenerInterface).onHealthChange();
+        if !crate::java::lang::JavaSelf::java_is_null(&(self.healthListenerInterface)) {
+            Self::notify_after_update(self.healthListenerInterface.clone());
         }
     }
     
@@ -160,6 +180,26 @@ impl Health {
         jcall!(stringBuffer).append(Health_MAX_HEALTH_LABEL.with(Clone::clone).clone());
         jcall!(stringBuffer).appendint(self.maxHealth.clone());
         return jcall!(stringBuffer).toString();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn HealthInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn HealthInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Health ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            health: 0,
+            maxHealth: 0,
+            healthListenerInterface: None,
+        }
     }
 }
 

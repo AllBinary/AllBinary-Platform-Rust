@@ -68,5 +68,12 @@ impl SpriteFactory {
     pub fn createSprite(&mut self, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut frameWidth: i32, mut frameHeight: i32) -> Option<Rc<RefCell<Sprite>>> {
         return Sprite::new3(image.clone(), frameWidth.clone(), frameHeight.clone());
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+        }
+    }
 }
 

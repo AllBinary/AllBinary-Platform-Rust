@@ -79,6 +79,12 @@ impl GameInputProcessor {
     // throws Exception
     pub fn processReleased(&mut self, mut allbinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>, mut keyAsInteger: Option<i32>) {
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 pub trait GameInputProcessorDyn: std::any::Any {
     fn as_GameInputProcessor(&self) -> &GameInputProcessor;

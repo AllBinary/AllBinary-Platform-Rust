@@ -86,44 +86,49 @@ impl VectorAnimation {
     
 
     pub fn new_struct(mut currentPoints: Vec<Vec<Vec<i32>>>, mut basicColor: Option<Rc<RefCell<BasicColor>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Self {
-        let mut this = Self {
-            base: IndexedAnimation::new_struct(animationBehavior.clone()),
-            currentPoints: Vec::new(),
-            circularIndexUtil: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(currentPoints, basicColor, animationBehavior);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut currentPoints: Vec<Vec<Vec<i32>>>, mut basicColor: Option<Rc<RefCell<BasicColor>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) {
+        let this: &mut Self = self;
+    this.base = IndexedAnimation::new_struct(animationBehavior.clone());
         this.currentPoints = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_INT_ARRAY_ARRAY_ARRAY.clone(); java_field }).clone();
         this.circularIndexUtil = CircularIndexUtil::createInstance(0);
         // super(...) is in the struct literal above
-        this.setPoints(currentPoints.clone());
-        this.setBasicColorP(basicColor.clone());
-        this
+        { let java_arguments = (currentPoints.clone(),); crate::org::allbinary::animation::VectorAnimation::VectorAnimationDyn::setPoints(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::VectorAnimation::VectorAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
+        { let java_arguments = (basicColor.clone(),); crate::org::allbinary::animation::Animation::AnimationDyn::setBasicColorP(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::VectorAnimation::VectorAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
     }
 
     pub fn new(mut currentPoints: Vec<Vec<Vec<i32>>>, mut basicColor: Option<Rc<RefCell<BasicColor>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(currentPoints, basicColor, animationBehavior))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(currentPoints, basicColor, animationBehavior);
+        this
     }
     
 
     pub fn setBasicColorP(&mut self, mut basicColor: Option<Rc<RefCell<BasicColor>>>) {
         let mut changed: bool = false;
-        if self.getBasicColorP().is_none() || ({ let java_value = jcall!(self.getBasicColorP()).intValue(); java_value }) != ({ let java_value = jcall!(basicColor).intValue(); java_value }) {
+        if ({ let java_value = crate::java::lang::JavaSelf::java_is_null(&({ let java_arguments = (); crate::org::allbinary::animation::Animation::AnimationDyn::getBasicColorP(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::VectorAnimation::VectorAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) })); java_value }) || ({ let java_value = jcall!({ let java_arguments = (); crate::org::allbinary::animation::Animation::AnimationDyn::getBasicColorP(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::VectorAnimation::VectorAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).intValue(); java_value }) != ({ let java_value = jcall!(basicColor).intValue(); java_value }) {
             changed = true;
         }
         { let java_arguments = (basicColor.clone(),); self.base.setBasicColorP(java_arguments.0) };
         if changed {
-            self.updateModifiers();
+            { let java_arguments = (); crate::org::allbinary::animation::VectorAnimation::VectorAnimationDyn::updateModifiers(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::VectorAnimation::VectorAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
         }
     }
     
 
     pub fn changeBasicColor(&mut self, mut basicColor: Option<Rc<RefCell<BasicColor>>>) {
         let mut changed: bool = false;
-        if self.getChangeBasicColor().is_none() || ({ let java_value = jcall!(self.getChangeBasicColor()).intValue(); java_value }) != ({ let java_value = jcall!(basicColor).intValue(); java_value }) {
+        if ({ let java_value = crate::java::lang::JavaSelf::java_is_null(&({ let java_arguments = (); crate::org::allbinary::animation::Animation::AnimationDyn::getChangeBasicColor(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::VectorAnimation::VectorAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) })); java_value }) || ({ let java_value = jcall!({ let java_arguments = (); crate::org::allbinary::animation::Animation::AnimationDyn::getChangeBasicColor(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::VectorAnimation::VectorAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).intValue(); java_value }) != ({ let java_value = jcall!(basicColor).intValue(); java_value }) {
             changed = true;
         }
         { let java_arguments = (basicColor.clone(),); self.base.changeBasicColor(java_arguments.0) };
         if changed {
-            self.updateModifiers();
+            { let java_arguments = (); crate::org::allbinary::animation::VectorAnimation::VectorAnimationDyn::updateModifiers(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::VectorAnimation::VectorAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
         }
     }
     
@@ -135,7 +140,7 @@ impl VectorAnimation {
         }
         { let java_arguments = (alpha.clone(),); self.base.setAlpha(java_arguments.0) };
         if changed {
-            self.updateModifiers();
+            { let java_arguments = (); crate::org::allbinary::animation::VectorAnimation::VectorAnimationDyn::updateModifiers(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::VectorAnimation::VectorAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
         }
     }
     
@@ -154,7 +159,7 @@ impl VectorAnimation {
 
     // throws Exception
     pub fn getAnimationSize(&mut self) -> i32 {
-        return self.getSize();
+        return { let java_arguments = (); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::getSize(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::VectorAnimation::VectorAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
     }
     
 
@@ -215,7 +220,7 @@ impl VectorAnimation {
 
     pub fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) {
         jcall!(self.basicSetColorUtil).setBasicColorP(graphics.clone(), self.basicColor.clone());
-        self.paintVectors(graphics.clone(), x.clone(), y.clone());
+        { let java_arguments = (graphics.clone(), x.clone(), y.clone(),); crate::org::allbinary::animation::VectorAnimation::VectorAnimationDyn::paintVectors(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::VectorAnimation::VectorAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1, java_arguments.2) };
     }
     
 
@@ -242,6 +247,43 @@ impl VectorAnimation {
 
     pub fn getBasicColorP(&mut self) -> Option<Rc<RefCell<BasicColor>>> {
         return self.base.getBasicColorP();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn VectorAnimationInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn VectorAnimationInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::AnimationInterface::AnimationInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::AnimationInterface::AnimationInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::IndexedAnimationInterface::IndexedAnimationInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimationInterface::IndexedAnimationInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::SequenceInterface::SequenceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::SequenceInterface::SequenceInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::SequentialAnimationInterface::SequentialAnimationInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::SequentialAnimationInterface::SequentialAnimationInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::color::BasicColorCompositeSetterInterface::BasicColorCompositeSetterInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::color::BasicColorCompositeSetterInterface::BasicColorCompositeSetterInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::color::ColorCompositeInterface::ColorCompositeInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::color::ColorCompositeInterface::ColorCompositeInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::VectorAnimationInterface::VectorAnimationInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " VectorAnimation IndexedAnimation Animation ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::VectorAnimation::VectorAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::VectorAnimation::VectorAnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::Animation::AnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " VectorAnimation IndexedAnimation Animation ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::Animation::AnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " VectorAnimation IndexedAnimation Animation ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::Animation::AnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: IndexedAnimation::default_struct(),
+            currentPoints: Vec::new(),
+            circularIndexUtil: None,
+        }
     }
 }
 impl std::ops::Deref for VectorAnimation {

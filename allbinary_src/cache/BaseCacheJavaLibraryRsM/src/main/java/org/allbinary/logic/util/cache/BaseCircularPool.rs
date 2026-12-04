@@ -81,6 +81,14 @@ impl BaseCircularPool {
     pub fn getInstance(&mut self, mut index: i32) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
         return self.OBJECT_ARRAY[(index) as usize].clone();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            circularIndexUtil: None,
+            OBJECT_ARRAY: Vec::new(),
+        }
+    }
 }
 pub trait BaseCircularPoolDyn: std::any::Any {
     fn as_BaseCircularPool(&self) -> &BaseCircularPool;

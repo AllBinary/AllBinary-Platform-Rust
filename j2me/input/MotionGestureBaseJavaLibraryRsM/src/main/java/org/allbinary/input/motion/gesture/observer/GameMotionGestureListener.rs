@@ -75,24 +75,26 @@ impl GameMotionGestureListener {
     
 
     pub fn new_struct(mut signed: Option<Rc<RefCell<dyn CompleteMotionGestureListenerInterface>>>) -> Self {
-        let mut this = Self {
-            logUtil: None,
-            commonStrings: None,
-            motionGestureCollection: None,
-            touchGestureCollection: None,
-            signed: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(signed);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut signed: Option<Rc<RefCell<dyn CompleteMotionGestureListenerInterface>>>) {
+        let this: &mut Self = self;
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
         this.motionGestureCollection = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         this.touchGestureCollection = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
         jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         this.signed = signed.clone();
-        this
     }
 
     pub fn new(mut signed: Option<Rc<RefCell<dyn CompleteMotionGestureListenerInterface>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(signed))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(signed);
+        this
     }
     
 
@@ -142,13 +144,13 @@ impl GameMotionGestureListener {
     
 
     pub fn onPressedMotionGestureEvent(&mut self, mut ev: Option<Rc<RefCell<MotionGestureEvent>>>) {
-        { let java_receiver = self.touchGestureCollection.clone(); let java_arguments = (crate::java_into_object(jcall!(ev).getMotionGesture()),); jcall!(java_receiver).add(java_arguments.0); };
+        { let java_receiver = self.touchGestureCollection.clone(); let java_arguments = ({ let java_argument = crate::java::lang::JavaSelf::java_box_reference(jcall!(ev).getMotionGesture()); java_argument },); jcall!(java_receiver).add(java_arguments.0); };
     }
     
 
     pub fn released(&mut self, mut ev: Option<Rc<RefCell<MotionGestureEvent>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            { let java_receiver = self.touchGestureCollection.clone(); let java_arguments = (crate::java_into_object(jcall!(ev).getMotionGesture()),); jcall!(java_receiver).add(java_arguments.0); };
+            { let java_receiver = self.touchGestureCollection.clone(); let java_arguments = ({ let java_argument = crate::java::lang::JavaSelf::java_box_reference(jcall!(ev).getMotionGesture()); java_argument },); jcall!(java_receiver).add(java_arguments.0); };
             jcall!(self.signed).onMotionGestureCompleted(self.touchGestureCollection.clone());
             jcall!(self.touchGestureCollection).clear();
         })) {
@@ -158,7 +160,7 @@ impl GameMotionGestureListener {
 
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }).clone());
-            jcall!(stringBuffer).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(jcall!(ev).getMotionGesture())));
+            { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(StringUtil::getInstance()).toString({ let java_argument = crate::java::lang::JavaSelf::java_box_reference(jcall!(ev).getMotionGesture()); java_argument }); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
             { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("release"), crate::java_into_object(e.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
             }
         }
@@ -177,7 +179,7 @@ impl GameMotionGestureListener {
             } else if match (&motionGestureInput, &({ let java_field = jcall!(TouchMotionGestureFactory::getInstance()).RELEASED.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 self.released(ev.clone());
             } else {
-                jcall!(self.motionGestureCollection).add(crate::java_into_object(motionGestureInput.clone()));
+                jcall!(self.motionGestureCollection).add(crate::java::lang::JavaSelf::java_box_reference(motionGestureInput.clone()));
                 jcall!(self.signed).onMotionGestureCompleted(self.motionGestureCollection.clone());
                 jcall!(self.motionGestureCollection).clear();
                 jcall!(self.touchGestureCollection).clear();
@@ -189,9 +191,34 @@ impl GameMotionGestureListener {
 
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }).clone());
-            jcall!(stringBuffer).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(jcall!(ev).getMotionGesture())));
+            { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(StringUtil::getInstance()).toString({ let java_argument = crate::java::lang::JavaSelf::java_box_reference(jcall!(ev).getMotionGesture()); java_argument }); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
             { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("onMotionGestureEvent"), crate::java_into_object(e.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
             }
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn MotionGestureEventListener>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn MotionGestureEventListener>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::input::motion::gesture::observer::BaseMotionGestureEventListener::BaseMotionGestureEventListener>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::input::motion::gesture::observer::BaseMotionGestureEventListener::BaseMotionGestureEventListener>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::input::motion::gesture::observer::MotionGestureEventListener::MotionGestureEventListener>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GameMotionGestureListener ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            motionGestureCollection: None,
+            touchGestureCollection: None,
+            signed: None,
         }
     }
 }

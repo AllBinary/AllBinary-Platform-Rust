@@ -67,7 +67,7 @@ impl Sounds {
     }
 
     pub fn new(mut soundsFactoryInterface: Option<Rc<RefCell<dyn SoundsFactoryInterface>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(soundsFactoryInterface))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(soundsFactoryInterface)))))
     }
     
 
@@ -84,17 +84,17 @@ impl Sounds {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         for i in (0..(soundInterfaceArray.len() as i32)) {
             let mut soundInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>> = soundInterfaceArray[(i) as usize].clone();
-            if soundInterface.is_some() {
+            if !crate::java::lang::JavaSelf::java_is_null(&(soundInterface)) {
                 indexInteger = { let java_value = (jcall!(smallIntegerSingletonFactory).getAt(i.clone())).clone(); java_value };
                 indexString = { let java_value = ((indexInteger).expect("NullPointerException").to_string()).clone(); java_value };
-                jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
+                { let java_receiver = stringBuffer.clone(); let java_arguments = (0, jcall!(stringBuffer).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
                 jcall!(stringBuffer).append(({ let java_field = jcall!(commonLabels).INDEX_LABEL.clone(); java_field }).clone());
                 jcall!(stringBuffer).append(indexString.clone());
                 jcall!(stringBuffer).append(({ let java_field = jcall!(self.soundStrings).SOUND.clone(); java_field }).clone());
-                jcall!(stringBuffer).append({ let java_type: &str = &std::any::type_name_of_val(&soundInterface); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } });
+                { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = { let java_type: &str = &std::any::type_name_of_val(&soundInterface); let java_parts: Vec<&str> = java_type.split("::").collect(); if java_parts.len() >= 3 && java_parts[java_parts.len() - 1] == java_parts[java_parts.len() - 2] { java_parts[1..java_parts.len() - 1].join(".") } else { java_type.to_string() } }; java_argument },); jcall!(java_receiver).append(java_arguments.0); };
                 { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 jcall!(soundInterface).as_Sound_mut().init();
-                jcall!(progressCanvas).addNormalPortion(100, jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.soundStrings).INIT_SOUND.clone(); java_field }).clone()).append(indexString.clone()).toString());
+                { let java_receiver = progressCanvas.clone(); let java_arguments = (100, { let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.soundStrings).INIT_SOUND.clone(); java_field }).clone()).append(indexString.clone()).toString(); java_argument },); jcall!(java_receiver).addNormalPortion(java_arguments.0, java_arguments.1); };
             }
         }
         jcall!(self.soundsFactoryInterface).setInitialized(true);
@@ -109,9 +109,9 @@ impl Sounds {
         let mut progressCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>>> = ProgressCanvasFactory::getInstance();
         let mut player: Option<Rc<RefCell<dyn Player>>> = None;
         for index in (0..(soundInterfaceArray.len() as i32)) {
-            if soundInterfaceArray[(index) as usize].is_some() {
+            if !crate::java::lang::JavaSelf::java_is_null(&(soundInterfaceArray[(index) as usize])) {
                 player = { let java_value = (jcall!(soundInterfaceArray[(index) as usize]).as_Sound_mut().getPlayerP()).clone(); java_value };
-                if player.is_some() {
+                if !crate::java::lang::JavaSelf::java_is_null(&(player)) {
                     jcall!(player).stop();
                     jcall!(progressCanvas).addPortion(100, ({ let java_field = jcall!(self.soundStrings).STOPPING_SOUND.clone(); java_field }).clone(), index.clone());
                 }
@@ -127,13 +127,33 @@ impl Sounds {
         let mut progressCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>>> = ProgressCanvasFactory::getInstance();
         let mut player: Option<Rc<RefCell<dyn Player>>> = None;
         for index in (0..(soundInterfaceArray.len() as i32)) {
-            if soundInterfaceArray[(index) as usize].is_some() {
+            if !crate::java::lang::JavaSelf::java_is_null(&(soundInterfaceArray[(index) as usize])) {
                 player = { let java_value = (jcall!(soundInterfaceArray[(index) as usize]).as_Sound_mut().getPlayerP()).clone(); java_value };
-                if player.is_some() {
+                if !crate::java::lang::JavaSelf::java_is_null(&(player)) {
                     jcall!(player).close();
                     jcall!(progressCanvas).addPortion(100, ({ let java_field = jcall!(self.soundStrings).CLOSING_SOUND.clone(); java_field }).clone(), index.clone());
                 }
             }
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Sounds ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            soundStrings: None,
+            soundsFactoryInterface: None,
         }
     }
 }

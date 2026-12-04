@@ -47,7 +47,7 @@ pub struct BasicWeaponPart {
     pub relativeRelationship: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::RelativeRelationship::RelativeRelationshipDyn>>>,
 }
 
-pub static BasicWeaponPart_NULL_BASIC_WEAPON_PART: crate::JavaStatic<Option<Rc<RefCell<dyn BasicWeaponPartDyn>>>> = crate::JavaStatic::new(|| BasicWeaponPart::createBasicWeaponPart(jcall!(NullAnimationFactory::getFactoryInstance()).getInstance(0)));
+pub static BasicWeaponPart_NULL_BASIC_WEAPON_PART: crate::JavaStatic<Option<Rc<RefCell<dyn BasicWeaponPartDyn>>>> = crate::JavaStatic::new(|| BasicWeaponPart::createBasicWeaponPart({ let java_argument = jcall!(NullAnimationFactory::getFactoryInstance()).getInstance(0); java_argument }));
 impl PartInterface for BasicWeaponPart {
 }
 impl crate::org::allbinary::animation::AnimationInterfaceCompositeInterface::AnimationInterfaceCompositeInterface for BasicWeaponPart {
@@ -70,36 +70,38 @@ impl BasicWeaponPart {
     
 
     pub fn createBasicWeaponPart(mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>) -> Option<Rc<RefCell<dyn BasicWeaponPartDyn>>> {
-        return BasicWeaponPart::new(animationInterface.clone(), crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer_NULL_ALLBINARY_LAYER.with(Clone::clone).clone(), crate::org::allbinary::game::combat::weapon::WeaponProperties::WeaponProperties_NULL_WEAPON_PROPERTIES.with(Clone::clone).clone(), NoScoreable::getInstance().map(|reference| reference as Rc<RefCell<dyn ScoreableInterface>>), crate::org::allbinary::graphics::RelativeRelationship::RelativeRelationship_NULL_RELATIVE_RELATIONSHIP.with(Clone::clone).clone()).map(|reference| reference as Rc<RefCell<dyn BasicWeaponPartDyn>>);
+        return BasicWeaponPart::new(animationInterface.clone(), crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer_NULL_ALLBINARY_LAYER.with(Clone::clone).clone(), crate::org::allbinary::game::combat::weapon::WeaponProperties::WeaponProperties_NULL_WEAPON_PROPERTIES.with(Clone::clone).clone(), { let java_argument = NoScoreable::getInstance().map(|reference| reference as Rc<RefCell<dyn ScoreableInterface>>); java_argument }, crate::org::allbinary::graphics::RelativeRelationship::RelativeRelationship_NULL_RELATIVE_RELATIONSHIP.with(Clone::clone).clone()).map(|reference| reference as Rc<RefCell<dyn BasicWeaponPartDyn>>);
     }
     
 
     pub fn new_struct(mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut sourceLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut weaponProperties: Option<Rc<RefCell<WeaponProperties>>>, mut scoreableInterface: Option<Rc<RefCell<dyn ScoreableInterface>>>, mut relativeRelationship: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::RelativeRelationship::RelativeRelationshipDyn>>>) -> Self {
-        let mut this = Self {
-            animationInterface: None,
-            ownerLayerInterface: None,
-            weaponProperties: None,
-            scoreableInterface: None,
-            relativeRelationship: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(animationInterface, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut sourceLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut weaponProperties: Option<Rc<RefCell<WeaponProperties>>>, mut scoreableInterface: Option<Rc<RefCell<dyn ScoreableInterface>>>, mut relativeRelationship: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::RelativeRelationship::RelativeRelationshipDyn>>>) {
+        let this: &mut Self = self;
         this.animationInterface = jcall!(NullAnimationFactory::getFactoryInstance()).getInstance(0);
         this.ownerLayerInterface = crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer_NULL_ALLBINARY_LAYER.with(Clone::clone).clone();
         this.weaponProperties = crate::org::allbinary::game::combat::weapon::WeaponProperties::WeaponProperties_NULL_WEAPON_PROPERTIES.with(Clone::clone).clone();
         this.scoreableInterface = NoScoreable::getInstance().map(|reference| reference as Rc<RefCell<dyn ScoreableInterface>>);
         this.relativeRelationship = crate::org::allbinary::graphics::RelativeRelationship::RelativeRelationship_NULL_RELATIVE_RELATIONSHIP.with(Clone::clone).clone();
-        this.init(sourceLayerInterface.clone(), weaponProperties.clone(), scoreableInterface.clone(), relativeRelationship.clone());
-        this.setAnimationInterface(animationInterface.clone());
-        this
+        { let java_arguments = (sourceLayerInterface.clone(), weaponProperties.clone(), scoreableInterface.clone(), relativeRelationship.clone(),); crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn::init(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3) };
+        { let java_arguments = (animationInterface.clone(),); crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn::setAnimationInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
     }
 
     pub fn new(mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut sourceLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut weaponProperties: Option<Rc<RefCell<WeaponProperties>>>, mut scoreableInterface: Option<Rc<RefCell<dyn ScoreableInterface>>>, mut relativeRelationship: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::RelativeRelationship::RelativeRelationshipDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(animationInterface, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(animationInterface, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship);
+        this
     }
     
 
     pub fn init(&mut self, mut sourceLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut weaponProperties: Option<Rc<RefCell<WeaponProperties>>>, mut scoreableInterface: Option<Rc<RefCell<dyn ScoreableInterface>>>, mut relativeRelationship: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::RelativeRelationship::RelativeRelationshipDyn>>>) {
-        self.setOwnerLayerInterface(sourceLayerInterface.clone());
-        self.setWeaponProperties(weaponProperties.clone());
+        { let java_arguments = (sourceLayerInterface.clone(),); crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn::setOwnerLayerInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+        { let java_arguments = (weaponProperties.clone(),); crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn::setWeaponProperties(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         self.scoreableInterface = scoreableInterface.clone();
         self.relativeRelationship = relativeRelationship.clone();
     }
@@ -107,13 +109,13 @@ impl BasicWeaponPart {
 
     // throws Exception
     pub fn process(&mut self, mut allbinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>, mut angle: i16, mut otherAngle: i16) {
-        { let java_arguments = (allbinaryLayerManager.clone(), angle.clone(), otherAngle.clone(), self.getWeaponProperties(), self.scoreableInterface.clone(),); self.processScore(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4) };
+        { let java_arguments = (allbinaryLayerManager.clone(), angle.clone(), otherAngle.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn::getWeaponProperties(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument }, self.scoreableInterface.clone(),); <dyn crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn>::processScore(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4) };
     }
     
 
     // throws Exception
     pub fn processScore(&mut self, mut allbinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>, mut angle: i16, mut otherAngle: i16, mut weaponProperties: Option<Rc<RefCell<WeaponProperties>>>, mut scoreableInterface: Option<Rc<RefCell<dyn ScoreableInterface>>>) {
-        panic!("{:?}", format!("{}: {:?}", "Exception", (({ let java_field = jcall!(CommonStrings::getInstance()).NOT_IMPLEMENTED.clone(); java_field }).clone())));
+        panic!("{:?}", format!("{}: {:?}", "Exception", ({ let java_argument = ({ let java_field = jcall!(CommonStrings::getInstance()).NOT_IMPLEMENTED.clone(); java_field }).clone(); java_argument })));
     }
     
 
@@ -138,7 +140,7 @@ impl BasicWeaponPart {
     
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        let mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>> = jcall!(self.getOwnerLayerInterface()).getViewPosition();
+        let mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>> = crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::part_view(({ let java_arguments = (); crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn::getOwnerLayerInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).clone());
         let mut viewX: i32 = jcall!(viewPosition).getX();
         let mut viewY: i32 = jcall!(viewPosition).getY();
         jcall!(self.animationInterface).paintXY(graphics.clone(), viewX.clone(), viewY.clone());
@@ -156,6 +158,33 @@ impl BasicWeaponPart {
 
     pub fn setWeaponProperties(&mut self, mut weaponProperties: Option<Rc<RefCell<WeaponProperties>>>) {
         self.weaponProperties = weaponProperties.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn PartInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn PartInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::AnimationInterfaceCompositeInterface::AnimationInterfaceCompositeInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::AnimationInterfaceCompositeInterface::AnimationInterfaceCompositeInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn SalvoInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn SalvoInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::part::PartInterface::PartInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " BasicWeaponPart ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            animationInterface: None,
+            ownerLayerInterface: None,
+            weaponProperties: None,
+            scoreableInterface: None,
+            relativeRelationship: None,
+        }
     }
 }
 pub trait BasicWeaponPartDyn: std::any::Any + crate::org::allbinary::game::part::weapon::SalvoInterface::SalvoInterface {

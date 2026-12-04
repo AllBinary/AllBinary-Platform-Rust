@@ -48,28 +48,31 @@ impl HealthBar {
     
 
     pub fn new_struct(mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut healthInterface: Option<Rc<RefCell<Health>>>, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::health::HealthBarAnimation::HealthBarAnimationDyn>>>, mut direction: i32) -> Self {
-        let mut this = Self {
-            base: Paintable::new_struct(),
-            animationInterface: None,
-            healthInterface: None,
-            allbinaryLayer: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(layerInterface, healthInterface, animationInterface, direction);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut healthInterface: Option<Rc<RefCell<Health>>>, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::health::HealthBarAnimation::HealthBarAnimationDyn>>>, mut direction: i32) {
+        let this: &mut Self = self;
+    this.base = Paintable::new_struct();
         this.allbinaryLayer = layerInterface.clone();
         this.animationInterface = animationInterface.clone();
-        this.healthInterface = healthInterface.clone().map(|reference| reference as Rc<RefCell<dyn HealthInterface>>);
-        this
+        this.healthInterface = healthInterface.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::health::HealthInterface::HealthInterface>>);
+        jcall!(this.healthInterface).addListener(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::health::HealthListenerInterface::HealthListenerInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*this))));
+        this.onHealthChange();
     }
 
     pub fn new(mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut healthInterface: Option<Rc<RefCell<Health>>>, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::health::HealthBarAnimation::HealthBarAnimationDyn>>>, mut direction: i32) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(layerInterface.clone(), healthInterface.clone(), animationInterface.clone(), direction.clone()))));
-            jcall!(jcall!(this).healthInterface).addListener(this.clone().map(|reference| reference as Rc<RefCell<dyn HealthListenerInterface>>));
-            jcall!(this).onHealthChange();
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(layerInterface, healthInterface, animationInterface, direction);
         this
     }
     
 
     pub fn onHealthChange(&mut self) {
-        { let java_receiver = self.animationInterface.clone(); let java_arguments = (jcall!(self.healthInterface).getHealth() * jcall!(self.allbinaryLayer).getWidth() / jcall!(self.healthInterface).getMaxHealth(),); jcall!(java_receiver).onHealthChange(java_arguments.0); };
+        { let java_receiver = self.animationInterface.clone(); let java_arguments = (({ let java_value = ({ let java_value = jcall!(self.healthInterface).getHealth(); java_value }) * jcall!(self.allbinaryLayer).getWidth(); java_value }) / jcall!(self.healthInterface).getMaxHealth(),); jcall!(java_receiver).onHealthChange(java_arguments.0); };
     }
     
 
@@ -80,6 +83,31 @@ impl HealthBar {
 
     pub fn paintThreed(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
         jcall!(self.animationInterface).paintThreedXYZ(graphics.clone(), 0, 0, 0);
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn HealthListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn HealthListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " HealthBar Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " HealthBar Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: Paintable::default_struct(),
+            animationInterface: None,
+            healthInterface: None,
+            allbinaryLayer: None,
+        }
     }
 }
 impl std::ops::Deref for HealthBar {

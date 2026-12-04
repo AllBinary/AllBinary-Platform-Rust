@@ -86,5 +86,14 @@ impl Intermission {
     pub fn isEnabled(&mut self) -> bool {
         return self.enabled.clone();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            enabled: false,
+            timeElapsedHelper: None,
+            intermissionEnableListener: None,
+        }
+    }
 }
 

@@ -84,5 +84,11 @@ impl FrameUtil {
         }
         return currentAngle.clone();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 

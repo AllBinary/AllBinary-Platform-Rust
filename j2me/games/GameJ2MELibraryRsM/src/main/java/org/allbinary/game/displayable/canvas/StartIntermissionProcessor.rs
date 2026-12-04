@@ -58,15 +58,39 @@ impl StartIntermissionProcessor {
     }
 
     pub fn new(mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(gameCanvas))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(gameCanvas)))))
     }
     
 
     // throws Exception
     pub fn process(&mut self) {
-        if jcall!(jcall!(jcall!(self.gameCanvas).as_AllBinaryGameCanvas_mut().getStartIntermissionInterface()).getTimeDelayHelper()).isElapsedTNT(self.WAIT.clone()) {
+        if jcall!({ let receiver = jcall!({ let receiver = jcall!(self.gameCanvas).as_AllBinaryGameCanvas_mut().getStartIntermissionInterface(); receiver }).getTimeDelayHelper(); receiver }).isElapsedTNT(self.WAIT.clone()) {
             jcall!(self.logUtil).putF(String::from("Intermission End"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
-            jcall!(jcall!(self.gameCanvas).as_AllBinaryGameCanvas_mut().getStartIntermissionInterface()).setEnabled(false);
+            jcall!({ let receiver = jcall!(self.gameCanvas).as_AllBinaryGameCanvas_mut().getStartIntermissionInterface(); receiver }).setEnabled(false);
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " StartIntermissionProcessor Processor ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " StartIntermissionProcessor Processor ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: Processor::default_struct(),
+            logUtil: None,
+            commonStrings: None,
+            gameCanvas: None,
+            WAIT: 0_i64,
         }
     }
 }

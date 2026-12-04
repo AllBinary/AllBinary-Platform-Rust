@@ -111,57 +111,57 @@ impl BasicVelocityProperties {
     pub fn setVelocityWithBigDecimalAndDirection(&mut self, mut magnitudeBasicDecimal: Option<Rc<RefCell<BasicDecimal>>>, mut direction: Option<Rc<RefCell<Direction>>>, mut otherDirection: Option<Rc<RefCell<Direction>>>) {
         let mut angle: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>> = jcall!(self.directionUtil).getAngle(direction.clone());
         let mut otherAngle: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>> = jcall!(self.directionUtil).getAngle(otherDirection.clone());
-        self.setVelocityWithBigDecimal(magnitudeBasicDecimal.clone(), angle.clone(), otherAngle.clone());
+        { let java_arguments = (magnitudeBasicDecimal.clone(), angle.clone(), otherAngle.clone(),); <dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>::setVelocityWithBigDecimal(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1, java_arguments.2) };
     }
     
 
     pub fn setVelocityWithDirection(&mut self, mut magnitude: i64, mut direction: Option<Rc<RefCell<Direction>>>, mut otherDirection: Option<Rc<RefCell<Direction>>>) {
         let mut angle: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>> = jcall!(self.directionUtil).getAngle(direction.clone());
         let mut otherAngle: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>> = jcall!(self.directionUtil).getAngle(otherDirection.clone());
-        self.setVelocity(magnitude.clone(), angle.clone(), otherAngle.clone());
+        { let java_arguments = (magnitude.clone(), angle.clone(), otherAngle.clone(),); <dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>::setVelocity(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1, java_arguments.2) };
     }
     
 
     pub fn addVelocityWithBigDecimalAndDirection(&mut self, mut magnitudeBasicDecimal: Option<Rc<RefCell<BasicDecimal>>>, mut direction: Option<Rc<RefCell<Direction>>>, mut otherDirection: Option<Rc<RefCell<Direction>>>) {
         let mut angle: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>> = jcall!(self.directionUtil).getAngle(direction.clone());
         let mut otherAngle: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>> = jcall!(self.directionUtil).getAngle(otherDirection.clone());
-        self.addVelocityWithBigDecimal(magnitudeBasicDecimal.clone(), angle.clone(), otherAngle.clone());
+        { let java_arguments = (magnitudeBasicDecimal.clone(), angle.clone(), otherAngle.clone(),); <dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>::addVelocityWithBigDecimal(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1, java_arguments.2) };
     }
     
 
     pub fn addVelocityWithDirection(&mut self, mut magnitude: i64, mut direction: Option<Rc<RefCell<Direction>>>, mut otherDirection: Option<Rc<RefCell<Direction>>>) {
         let mut angle: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>> = jcall!(self.directionUtil).getAngle(direction.clone());
         let mut otherAngle: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>> = jcall!(self.directionUtil).getAngle(otherDirection.clone());
-        self.addVelocity(magnitude.clone(), angle.clone(), otherAngle.clone());
+        { let java_arguments = (magnitude.clone(), angle.clone(), otherAngle.clone(),); <dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>::addVelocity(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1, java_arguments.2) };
     }
     
 
     pub fn setVelocityWithBigDecimal(&mut self, mut magnitudeBasicDecimal: Option<Rc<RefCell<BasicDecimal>>>, mut angle: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>>, mut otherAngle: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>>) {
         let mut magnitude: i64 = jcall!(magnitudeBasicDecimal).getUnscaled();
-        self.setVelocity(magnitude.clone(), angle.clone(), otherAngle.clone());
+        { let java_arguments = (magnitude.clone(), angle.clone(), otherAngle.clone(),); <dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>::setVelocity(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1, java_arguments.2) };
     }
     
 
     pub fn addVelocityWithBigDecimal(&mut self, mut magnitudeBasicDecimal: Option<Rc<RefCell<BasicDecimal>>>, mut angle: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>>, mut otherAngle: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>>) {
         let mut magnitude: i64 = jcall!(magnitudeBasicDecimal).getUnscaled();
-        self.addVelocity(magnitude.clone(), angle.clone(), otherAngle.clone());
+        { let java_arguments = (magnitude.clone(), angle.clone(), otherAngle.clone(),); <dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>::addVelocity(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1, java_arguments.2) };
     }
     
 
     pub fn setVelocity(&mut self, mut magnitude: i64, mut angle: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>>, mut otherAngle: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>>) {
-        { let java_arguments = (magnitude.clone(), ((jcall!(angle).getValue()) as i32), ((jcall!(otherAngle).getValue()) as i32),); self.setVelocityi(java_arguments.0, java_arguments.1, java_arguments.2) };
+        { let java_arguments = (magnitude.clone(), { let java_argument = ((jcall!(angle).getValue()) as i32); java_argument }, ((jcall!(otherAngle).getValue()) as i32),); crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn::setVelocityi(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1, java_arguments.2) };
     }
     
 
     pub fn addVelocity(&mut self, mut magnitude: i64, mut angle: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>>, mut otherAngle: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>>) {
-        { let java_arguments = (magnitude.clone(), ((jcall!(angle).getValue()) as i32), ((jcall!(otherAngle).getValue()) as i32),); self.addVelocityi(java_arguments.0, java_arguments.1, java_arguments.2) };
+        { let java_arguments = (magnitude.clone(), { let java_argument = ((jcall!(angle).getValue()) as i32); java_argument }, ((jcall!(otherAngle).getValue()) as i32),); <dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>::addVelocityi(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1, java_arguments.2) };
     }
     
 
     pub fn setVelocityi(&mut self, mut magnitude: i64, mut angle: i32, mut otherAngle: i32) {
-        let mut xVector: i64 = (jcall!(self.axisMathVectorUtil).calculateX(magnitude.clone(), angle.clone()) / ((jcall!(self.velocityXBasicDecimal).getScaledFactorValue()) as i64));
-        let mut yVector: i64 = (jcall!(self.axisMathVectorUtil).calculateY(magnitude.clone(), angle.clone()) / ((jcall!(self.velocityYBasicDecimal).getScaledFactorValue()) as i64));
-        let mut zVector: i64 = (jcall!(self.axisMathVectorUtil).calculateZ(magnitude.clone(), otherAngle.clone()) / ((jcall!(self.velocityZBasicDecimal).getScaledFactorValue()) as i64));
+        let mut xVector: i64 = (({ let java_value = jcall!(self.axisMathVectorUtil).calculateX(magnitude.clone(), angle.clone()); java_value }) / ((jcall!(self.velocityXBasicDecimal).getScaledFactorValue()) as i64));
+        let mut yVector: i64 = (({ let java_value = jcall!(self.axisMathVectorUtil).calculateY(magnitude.clone(), angle.clone()); java_value }) / ((jcall!(self.velocityYBasicDecimal).getScaledFactorValue()) as i64));
+        let mut zVector: i64 = (({ let java_value = jcall!(self.axisMathVectorUtil).calculateZ(magnitude.clone(), otherAngle.clone()); java_value }) / ((jcall!(self.velocityZBasicDecimal).getScaledFactorValue()) as i64));
         jcall!(self.velocityXBasicDecimal).setlong(xVector.clone());
         jcall!(self.velocityYBasicDecimal).setlong(yVector.clone());
         jcall!(self.velocityZBasicDecimal).setlong(zVector.clone());
@@ -169,9 +169,9 @@ impl BasicVelocityProperties {
     
 
     pub fn addVelocityi(&mut self, mut magnitude: i64, mut angle: i32, mut otherAngle: i32) {
-        let mut xVector: i64 = (jcall!(self.axisMathVectorUtil).calculateX(magnitude.clone(), angle.clone()) / ((jcall!(self.velocityXBasicDecimal).getScaledFactorValue()) as i64));
-        let mut yVector: i64 = (jcall!(self.axisMathVectorUtil).calculateY(magnitude.clone(), angle.clone()) / ((jcall!(self.velocityYBasicDecimal).getScaledFactorValue()) as i64));
-        let mut zVector: i64 = (jcall!(self.axisMathVectorUtil).calculateZ(magnitude.clone(), otherAngle.clone()) / ((jcall!(self.velocityZBasicDecimal).getScaledFactorValue()) as i64));
+        let mut xVector: i64 = (({ let java_value = jcall!(self.axisMathVectorUtil).calculateX(magnitude.clone(), angle.clone()); java_value }) / ((jcall!(self.velocityXBasicDecimal).getScaledFactorValue()) as i64));
+        let mut yVector: i64 = (({ let java_value = jcall!(self.axisMathVectorUtil).calculateY(magnitude.clone(), angle.clone()); java_value }) / ((jcall!(self.velocityYBasicDecimal).getScaledFactorValue()) as i64));
+        let mut zVector: i64 = (({ let java_value = jcall!(self.axisMathVectorUtil).calculateZ(magnitude.clone(), otherAngle.clone()); java_value }) / ((jcall!(self.velocityZBasicDecimal).getScaledFactorValue()) as i64));
         jcall!(self.velocityXBasicDecimal).addlong(xVector.clone());
         jcall!(self.velocityYBasicDecimal).addlong(yVector.clone());
         jcall!(self.velocityZBasicDecimal).addlong(zVector.clone());
@@ -185,14 +185,26 @@ impl BasicVelocityProperties {
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
         jcall!(stringBuffer).append(String::from("Velocity "));
         jcall!(stringBuffer).append(({ let java_field = jcall!(positionStrings).X_LABEL.clone(); java_field }).clone());
-        jcall!(stringBuffer).append(jcall!(stringUtil).toString(crate::java_into_object(self.velocityXBasicDecimal.clone())));
+        jcall!(stringBuffer).append({ let java_argument = jcall!(stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(self.velocityXBasicDecimal.clone())); java_argument });
         jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(({ let java_field = jcall!(positionStrings).Y_LABEL.clone(); java_field }).clone());
-        jcall!(stringBuffer).append(jcall!(stringUtil).toString(crate::java_into_object(self.velocityYBasicDecimal.clone())));
+        jcall!(stringBuffer).append({ let java_argument = jcall!(stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(self.velocityYBasicDecimal.clone())); java_argument });
         jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(({ let java_field = jcall!(positionStrings).Z_LABEL.clone(); java_field }).clone());
-        jcall!(stringBuffer).append(jcall!(stringUtil).toString(crate::java_into_object(self.velocityZBasicDecimal.clone())));
+        jcall!(stringBuffer).append({ let java_argument = jcall!(stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(self.velocityZBasicDecimal.clone())); java_argument });
         return jcall!(stringBuffer).toString();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            velocityXBasicDecimal: None,
+            velocityYBasicDecimal: None,
+            velocityZBasicDecimal: None,
+            axisMathVectorUtil: None,
+            directionUtil: None,
+        }
     }
 }
 pub trait BasicVelocityPropertiesDyn: std::any::Any + crate::org::allbinary::game::physics::velocity::BasicVelocityInterface::BasicVelocityInterface {

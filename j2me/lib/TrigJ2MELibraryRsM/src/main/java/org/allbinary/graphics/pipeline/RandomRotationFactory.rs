@@ -67,13 +67,21 @@ impl RandomRotationFactory {
     pub fn getInstanceList(&mut self, mut vector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut howMuch: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
         let mut graphicsPipe: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::pipeline::BasicGraphicsPipeline::BasicGraphicsPipelineDyn>>> = BasicGraphicsPipeline::new(vector.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::pipeline::BasicGraphicsPipeline::BasicGraphicsPipelineDyn>>);
         jcall!(graphicsPipe).createMatrix();
-        jcall!(graphicsPipe).rotateToAngle({ let java_argument = { let java_receiver = self.angleFactory.clone(); let java_arguments = (self.getNextRandomAngle(howMuch.clone()),); let java_result = jcall!(java_receiver).getAt(java_arguments.0); java_result }; java_argument });
+        jcall!(graphicsPipe).rotateToAngle({ let java_argument = crate::org::allbinary::math::AngleFactory::AngleFactory::getAtOnReference((self.angleFactory).clone(), { let java_argument = self.getNextRandomAngle(howMuch.clone()); java_argument }); java_argument });
         return jcall!(graphicsPipe).getMatrix();
     }
     
 
     pub fn getNextRandomAngle(&mut self, mut howMuch: i32) -> i32 {
         return jcall!(self.myRandomFactory).getNextInt(howMuch * 10);
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            myRandomFactory: None,
+            angleFactory: None,
+        }
     }
 }
 

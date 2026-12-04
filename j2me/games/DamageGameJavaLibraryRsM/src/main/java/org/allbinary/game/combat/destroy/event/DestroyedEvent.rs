@@ -42,20 +42,25 @@ impl DestroyedEvent {
     
 
     pub fn new_struct(mut combatGameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>) -> Self {
-        let mut this = Self {
-            base: AllBinaryEventObject::new_struct(crate::java_into_object(DestroyedEventHandler::DestroyedEventHandler::getInstance())),
-            allBinaryGameCanvas: None,
-            allBinaryLayerInterface: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(combatGameCanvas);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut combatGameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>) {
+        let this: &mut Self = self;
+    this.base = AllBinaryEventObject::new_struct({ let java_argument = crate::java::lang::JavaSelf::java_box_reference(DestroyedEventHandler::DestroyedEventHandler::getInstance()); java_argument });
         this.allBinaryGameCanvas = NullGameCanvas::getInstance().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>);
         this.allBinaryLayerInterface = crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer_NULL_ALLBINARY_LAYER.with(Clone::clone).clone();
         // super(...) is in the struct literal above
-        this.setAllBinaryGameCanvas(combatGameCanvas.clone());
-        this
+        { let java_arguments = (combatGameCanvas.clone(),); this.setAllBinaryGameCanvas(java_arguments.0) };
     }
 
     pub fn new(mut combatGameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(combatGameCanvas))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(combatGameCanvas);
+        this
     }
     
 
@@ -83,10 +88,32 @@ impl DestroyedEvent {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(String::from("DestroyedEvent: \n"));
         jcall!(stringBuffer).append(String::from("AllBinaryLayerInterface: "));
-        jcall!(stringBuffer).append(jcall!(self.allBinaryLayerInterface).toString());
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(self.allBinaryLayerInterface).toString(); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
         jcall!(stringBuffer).append(String::from("\nAllBinaryGameCanvas: "));
-        jcall!(stringBuffer).append({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java_into_object(self.getAllBinaryGameCanvas())); java_argument });
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(StringUtil::getInstance()).toString({ let java_argument = crate::java::lang::JavaSelf::java_box_reference(self.getAllBinaryGameCanvas()); java_argument }); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
         return jcall!(stringBuffer).toString();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " DestroyedEvent AllBinaryEventObject ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " DestroyedEvent AllBinaryEventObject ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: AllBinaryEventObject::default_struct(),
+            allBinaryGameCanvas: None,
+            allBinaryLayerInterface: None,
+        }
     }
 }
 impl std::ops::Deref for DestroyedEvent {

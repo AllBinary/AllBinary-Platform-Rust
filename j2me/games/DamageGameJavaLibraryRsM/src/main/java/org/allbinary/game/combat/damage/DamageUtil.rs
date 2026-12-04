@@ -67,23 +67,31 @@ impl DamageUtil {
 
     // throws Exception
     pub fn process(&mut self, mut damageableInterface: Option<Rc<RefCell<dyn DamageableInterface>>>, mut damageableInterface2: Option<Rc<RefCell<dyn DamageableInterface>>>) {
-        jcall!(damageableInterface).damage(jcall!(damageableInterface2).getDamage(0), 0);
+        jcall!(damageableInterface).damage({ let java_argument = jcall!(damageableInterface2).getDamage(0); java_argument }, 0);
     }
     
 
     // throws Exception
     pub fn debugDamage(&mut self, mut collidableInterfaceCompositeInterface1: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>, mut collidableInterfaceCompositeInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>) {
-        let mut collidableDestroyableDamageableLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>> = panic!("ClassCastException: a Rust dyn CollidableCompositeLayer cannot be cast to CollidableDestroyableDamageableLayer");
+        let mut collidableDestroyableDamageableLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>> = (collidableInterfaceCompositeInterface).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"));
         let mut damage: i32 = jcall!(collidableDestroyableDamageableLayer).getDamage(0);
         if damage > 20000 {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             jcall!(stringBuffer).append(String::from("Collision "));
-            jcall!(stringBuffer).append(jcall!(collidableInterfaceCompositeInterface1).as_CollidableCompositeLayer_mut().toString());
+            jcall!(stringBuffer).append({ let java_argument = jcall!(collidableInterfaceCompositeInterface1).as_CollidableCompositeLayer_mut().toString(); java_argument });
             jcall!(stringBuffer).append(String::from(" with: "));
-            jcall!(stringBuffer).append(jcall!(collidableInterfaceCompositeInterface).as_CollidableCompositeLayer_mut().toString());
+            jcall!(stringBuffer).append({ let java_argument = jcall!(collidableInterfaceCompositeInterface).as_CollidableCompositeLayer_mut().toString(); java_argument });
             jcall!(stringBuffer).append(String::from(" damage: "));
             jcall!(stringBuffer).appendint(damage.clone());
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(collidableInterfaceCompositeInterface1.clone()), self.COLLIDE.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java::lang::JavaSelf::java_box_reference(collidableInterfaceCompositeInterface1.clone()), self.COLLIDE.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        }
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            COLLIDE: String::new(),
         }
     }
 }

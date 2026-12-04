@@ -77,13 +77,13 @@ impl HealthBarAnimation {
     }
 
     pub fn new(mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut location: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(layerInterface, location))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(layerInterface, location)))))
     }
     
 
     pub fn onHealthChange(&mut self, mut newX2: i32) {
         self.x2 = newX2.clone();
-        let mut quarter: i32 = (jcall!(self.allbinaryLayer).getWidth() >> 2);
+        let mut quarter: i32 = (crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::paint_coordinate(&self.allbinaryLayer, 3).unwrap_or_else(|| jcall!(self.allbinaryLayer).getWidth()) >> 2);
         if self.x2 > quarter * 3 {
             self.basicColor = { let java_value = (({ let java_field = jcall!(self.basicColorFactory).GREEN.clone(); java_field })).clone(); java_value }.clone();
             self.colorP = { let java_value = (jcall!(self.basicColor).intValue()).clone(); java_value };
@@ -103,11 +103,40 @@ impl HealthBarAnimation {
     pub fn getY(&mut self) -> i32 {
         let mut basicHudFactory: Option<Rc<RefCell<BasicHudFactory>>> = BasicHudFactory::getInstance();
         if self.location == ({ let java_field = jcall!(basicHudFactory).TOPLEFT.clone(); java_field }) {
-            return jcall!(jcall!(self.allbinaryLayer).getViewPosition()).getY() - 4;
+            return jcall!(crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::part_view((self.allbinaryLayer).clone())).getY() - 4;
         } else if self.location == ({ let java_field = jcall!(basicHudFactory).BOTTOMLEFT.clone(); java_field }) {
-            return jcall!(jcall!(self.allbinaryLayer).getViewPosition()).getY2() + 4;
+            return jcall!(crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::part_view((self.allbinaryLayer).clone())).getY2() + 4;
         }
         return -1;
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::AnimationInterface::AnimationInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::AnimationInterface::AnimationInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " HealthBarAnimation Animation ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::health::HealthBarAnimation::HealthBarAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::health::HealthBarAnimation::HealthBarAnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::Animation::AnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " HealthBarAnimation Animation ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::Animation::AnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: Animation::default_struct(),
+            basicColorFactory: None,
+            x2: 0,
+            thickness: 0,
+            location: 0,
+            allbinaryLayer: None,
+        }
     }
 }
 impl std::ops::Deref for HealthBarAnimation {

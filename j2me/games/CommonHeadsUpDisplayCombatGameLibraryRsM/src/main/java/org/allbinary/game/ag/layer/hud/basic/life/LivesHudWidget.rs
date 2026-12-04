@@ -49,12 +49,15 @@ impl LivesHudWidget {
     
 
     pub fn new_struct(mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut lifeInterface: Option<Rc<RefCell<Life>>>, mut location: i32, mut direction: i32) -> Self {
-        let mut this = Self {
-            base: BasicHud::new_struct(location.clone(), direction.clone(), 2, ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone()),
-            lifeInterface: None,
-            xArray: Vec::new(),
-            animationInterface: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(animationInterface, lifeInterface, location, direction);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut lifeInterface: Option<Rc<RefCell<Life>>>, mut location: i32, mut direction: i32) {
+        let this: &mut Self = self;
+    this.base.init_struct(location.clone(), direction.clone(), 2, { let java_argument = ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone(); java_argument });
         // super(...) is in the struct literal above
         this.lifeInterface = lifeInterface.clone();
         let mut size: i32 = ((jcall!(this.getLifeInterface()).getMaxlives()) as i32);
@@ -62,11 +65,12 @@ impl LivesHudWidget {
         this.animationInterface = animationInterface.clone();
         this.updateMaxWidth = { let java_value = (((jcall!(this.lifeInterface).getMaxlives()) as i32) * 16).clone(); java_value };
         this.updateMaxHeight = 16;
-        this
     }
 
     pub fn new(mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut lifeInterface: Option<Rc<RefCell<Life>>>, mut location: i32, mut direction: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(animationInterface, lifeInterface, location, direction))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(animationInterface, lifeInterface, location, direction);
+        this
     }
     
 
@@ -92,11 +96,11 @@ impl LivesHudWidget {
     
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        jcall!(self.myFontProcessor).process(graphics.clone());
+        { if self.myFontProcessor.as_ref().is_some_and(|current| { let processor = current.borrow(); let any: &dyn std::any::Any = &*processor; any.downcast_ref::<crate::org::allbinary::graphics::font::UpdateMyFontProcessor::UpdateMyFontProcessor>().and_then(|p| p.updateMeasurementProcessor.as_ref()).is_some_and(|target| crate::java::lang::JavaSelf::java_self_object_address(target.as_ptr() as *const () as usize) == crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self))) }) { self.updateMeasurement(graphics.clone()); } else { jcall!(self.myFontProcessor).process(graphics.clone()); } };
         {
             let mut index: i32 = ((jcall!(self.getLifeInterface()).get()) as i32);
             while { index -= 1; index } >= 0 {
-            { let java_receiver = self.animationInterface.clone(); let java_arguments = (graphics.clone(), self.xArray[(index) as usize].clone(), self.getY(),); jcall!(java_receiver).paintXY(java_arguments.0, java_arguments.1, java_arguments.2); };
+            { let java_receiver = self.animationInterface.clone(); let java_arguments = (graphics.clone(), self.xArray[(index) as usize].clone(), { let java_argument = self.getY(); java_argument },); jcall!(java_receiver).paintXY(java_arguments.0, java_arguments.1, java_arguments.2); };
             }
         }
     }
@@ -108,6 +112,31 @@ impl LivesHudWidget {
 
     pub fn getLifeInterface(&mut self) -> Option<Rc<RefCell<Life>>> {
         return self.lifeInterface.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn PaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn PaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " LivesHudWidget BasicHud ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " LivesHudWidget BasicHud ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: BasicHud::default_struct(),
+            lifeInterface: None,
+            xArray: Vec::new(),
+            animationInterface: None,
+        }
     }
 }
 impl std::ops::Deref for LivesHudWidget {

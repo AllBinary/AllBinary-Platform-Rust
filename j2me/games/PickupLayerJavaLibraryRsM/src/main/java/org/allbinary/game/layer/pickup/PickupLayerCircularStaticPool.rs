@@ -47,7 +47,7 @@ impl PickupLayerCircularStaticPool {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -58,10 +58,27 @@ impl PickupLayerCircularStaticPool {
 
     // throws Exception
     pub fn getInstanceXYZ(&mut self, mut pickedUpLayerInterfaceFactoryInterface: Option<Rc<RefCell<dyn PickedUpLayerInterfaceFactoryInterface>>>, mut x: i32, mut y: i32, mut z: i32) -> Option<Rc<RefCell<dyn PickedUpLayerInterface>>> {
-        let mut pickupLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::pickup::PickupLayer::PickupLayerDyn>>> = { let java_object = (self.getNextInstance()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::pickup::PickupLayer::PickupLayerDyn>>>>().expect("ClassCastException").clone()) };
+        let mut pickupLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::pickup::PickupLayer::PickupLayerDyn>>> = { let erased = (self.getNextInstance()).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::pickup::PickupLayer::PickupLayerDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::layer::pickup::PickupLayer::PickupLayer>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::pickup::PickupLayer::PickupLayerDyn>>) }) };
         jcall!(pickupLayer).initXYZ(x.clone(), y.clone(), z.clone());
-        jcall!(pickupLayer).init(pickedUpLayerInterfaceFactoryInterface.clone(), jcall!(pickedUpLayerInterfaceFactoryInterface).getAnimationInterface());
-        return pickupLayer.clone().map(|_java_reference| -> Rc<RefCell<dyn PickedUpLayerInterface>> { panic!("ClassCastException: the Rust trait of PickupLayer does not have PickedUpLayerInterface as a base trait") });
+        jcall!(pickupLayer).init(pickedUpLayerInterfaceFactoryInterface.clone(), { let java_argument = jcall!(pickedUpLayerInterfaceFactoryInterface).getAnimationInterface(); java_argument });
+        return pickupLayer.clone().map(|_java_reference| -> Rc<RefCell<dyn PickedUpLayerInterface>> { let source = Some(_java_reference); crate::java::lang::JavaSelf::java_interface_register(&source); crate::java::lang::JavaSelf::java_interface_cast(&source).expect("ClassCastException: incompatible Java interface") });
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " PickupLayerCircularStaticPool AllBinaryLayerCircularPool BaseCircularPool ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::AllBinaryLayerCircularPool::AllBinaryLayerCircularPoolDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerCircularPool::AllBinaryLayerCircularPoolDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::cache::BaseCircularPool::BaseCircularPoolDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::cache::BaseCircularPool::BaseCircularPoolDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " PickupLayerCircularStaticPool AllBinaryLayerCircularPool BaseCircularPool ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::AllBinaryLayerCircularPool::AllBinaryLayerCircularPoolDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerCircularPool::AllBinaryLayerCircularPoolDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::cache::BaseCircularPool::BaseCircularPoolDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::cache::BaseCircularPool::BaseCircularPoolDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " PickupLayerCircularStaticPool AllBinaryLayerCircularPool BaseCircularPool ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::cache::BaseCircularPool::BaseCircularPoolDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::cache::BaseCircularPool::BaseCircularPoolDyn>>));
+        }
+        this
     }
 }
 impl std::ops::Deref for PickupLayerCircularStaticPool {

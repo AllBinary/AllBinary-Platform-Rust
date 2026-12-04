@@ -132,21 +132,15 @@ impl WeaponLayer {
     
 
     pub fn new_struct(mut name: String, mut remoteInfo: Option<Rc<RefCell<RemoteInfo>>>, mut multiPlayerType: i32, mut movement: Option<Rc<RefCell<dyn crate::org::allbinary::physics::movement::Movement::MovementDyn>>>, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut destroyedAnimationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>>) -> Self {
-        let mut this = Self {
-            base: MultiPlayerGameLayer::new_struct(remoteInfo.clone(), ({ let java_field = jcall!(BasicGroupFactory::getInstance()).NONE_ARRAY.clone(); java_field }).clone(), name.clone(), rectangle.clone(), viewPosition.clone()),
-            animationInterface: None,
-            initAnimationInterface: None,
-            destroyedAnimationInterface: None,
-            sourceLayerInterface: None,
-            totalDamage: 0,
-            initDamage: 0,
-            destroyed: false,
-            scoreableInterface: None,
-            movement: None,
-            weaponProperties: None,
-            multiPlayerType: 0,
-            collidableWeaponBehavior: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut name: String, mut remoteInfo: Option<Rc<RefCell<RemoteInfo>>>, mut multiPlayerType: i32, mut movement: Option<Rc<RefCell<dyn crate::org::allbinary::physics::movement::Movement::MovementDyn>>>, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut destroyedAnimationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>>) {
+        let this: &mut Self = self;
+    this.base.init_struct(remoteInfo.clone(), { let java_argument = ({ let java_field = jcall!(BasicGroupFactory::getInstance()).NONE_ARRAY.clone(); java_field }).clone(); java_argument }, name.clone(), rectangle.clone(), viewPosition.clone());
         this.animationInterface = jcall!(NullAnimationFactory::getFactoryInstance()).getInstance(0);
         this.sourceLayerInterface = crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer_NULL_ALLBINARY_LAYER.with(Clone::clone).clone();
         this.destroyed = true;
@@ -155,21 +149,22 @@ impl WeaponLayer {
         this.collidableWeaponBehavior = CollidableWeaponBehavior::getNullInstance();
         // super(...) is in the struct literal above
         this.initAnimationInterface = animationInterface.clone();
-        this.setAnimationInterface(animationInterface.clone());
+        { let java_arguments = (animationInterface.clone(),); crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn::setAnimationInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
         this.destroyedAnimationInterface = destroyedAnimationInterface.clone();
         this.movement = movement.clone();
         this.multiPlayerType = multiPlayerType.clone();
-        this
     }
 
     pub fn new(mut name: String, mut remoteInfo: Option<Rc<RefCell<RemoteInfo>>>, mut multiPlayerType: i32, mut movement: Option<Rc<RefCell<dyn crate::org::allbinary::physics::movement::Movement::MovementDyn>>>, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut destroyedAnimationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition);
+        this
     }
     
 
     pub fn setCollidableInferface(&mut self, mut collidableInferface: Option<Rc<RefCell<dyn crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn>>>) {
         { let java_arguments = (collidableInferface.clone(),); self.base.setCollidableInferface(java_arguments.0) };
-        self.collidableWeaponBehavior = (self.getCollidableInferface()).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<CollidableWeaponBehavior>() }, "ClassCastException: not a CollidableWeaponBehavior"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<CollidableWeaponBehavior>) } });
+        self.collidableWeaponBehavior = ({ let java_arguments = (); <dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>::getCollidableInferface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<CollidableWeaponBehavior>() }, "ClassCastException: not a CollidableWeaponBehavior"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<CollidableWeaponBehavior>) } });
     }
     
 
@@ -183,55 +178,55 @@ impl WeaponLayer {
 
     // throws Exception
     pub fn init(&mut self, mut sourceLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut angle: i32, mut otherAngle: i32, mut weaponProperties: Option<Rc<RefCell<WeaponProperties>>>, mut scoreable: Option<Rc<RefCell<dyn ScoreableInterface>>>) {
-        self.setWeaponPropertiesP(weaponProperties.clone());
-        self.setReadyForExplosion(false);
-        { let java_arguments = (self.getInitAnimationInterfaceP(),); self.setAnimationInterface(java_arguments.0) };
-        self.setOwnerLayerInterface(sourceLayerInterface.clone());
+        { let java_arguments = (weaponProperties.clone(),); crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn::setWeaponPropertiesP(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+        { let java_arguments = (false,); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::setReadyForExplosion(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+        { let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn::getInitAnimationInterfaceP(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument },); crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn::setAnimationInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+        { let java_arguments = (sourceLayerInterface.clone(),); crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn::setOwnerLayerInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         jcall!(self.collidableWeaponBehavior).init(sourceLayerInterface.clone());
-        self.setGroupInterfaces();
-        if scoreable.is_some() {
+        { let java_arguments = (); crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn::setGroupInterfaces(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
+        if !crate::java::lang::JavaSelf::java_is_null(&(scoreable)) {
             self.scoreableInterface = scoreable.clone();
         }
         self.totalDamage = 0;
         self.initDamage = { let java_value = (jcall!(weaponProperties).getDamage()).clone(); java_value };
-        self.setDestroyed(false);
-        { let java_receiver = self.movement.clone(); let java_arguments = (jcall!(weaponProperties).getSpeed(), angle.clone(), otherAngle.clone(),); jcall!(java_receiver).as_Movement_mut().init(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_arguments = (false,); crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn::setDestroyed(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+        { let movement = (self.movement).clone(); let args = ({ let java_argument = jcall!(weaponProperties).getSpeed(); java_argument }, angle.clone(), otherAngle.clone(),); crate::org::allbinary::physics::movement::MovementInterface::MovementInterface::init(&mut *jcall!(movement),args.0,args.1,args.2); };
     }
     
 
     pub fn setGroupInterfaces(&mut self) {
         let mut basicGroupFactory: Option<Rc<RefCell<BasicGroupFactory>>> = BasicGroupFactory::getInstance();
         if match (&jcall!(self.sourceLayerInterface).getGroupInterface()[(0) as usize], &({ let java_field = jcall!(basicGroupFactory).ENEMY.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            { let java_arguments = (({ let java_field = jcall!(basicGroupFactory).ENEMY_ARRAY.clone(); java_field }).clone(),); self.setGroupInterface(java_arguments.0) };
+            { let java_arguments = (({ let java_field = jcall!(basicGroupFactory).ENEMY_ARRAY.clone(); java_field }).clone(),); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::setGroupInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         } else {
-            { let java_arguments = (jcall!(self.sourceLayerInterface).getGroupInterface(),); self.setGroupInterface(java_arguments.0) };
+            { let java_arguments = ({ let java_argument = jcall!(self.sourceLayerInterface).getGroupInterface(); java_argument },); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::setGroupInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         }
     }
     
 
     // throws Exception
     pub fn processTick(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) {
-        if self.isExhausted() && !self.isDestroyed() {
-            if self.isReadyForExplosion() {
-                let mut indexedAnimationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>> = panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation");
+        if ({ let java_value = { let java_arguments = (); crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn::isExhausted(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_value }) && !{ let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } {
+            if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isReadyForExplosion(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } {
+                let mut indexedAnimationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>> = ({ let java_arguments = (); crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn::getAnimationInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"));
                 let mut currentFrame: i32 = jcall!(indexedAnimationInterface).getFrame();
                 if currentFrame < jcall!(indexedAnimationInterface).getAnimationSize() - 1 {
                     jcall!(indexedAnimationInterface).nextFrame();
                 } else {
-                    self.setDestroyed(true);
+                    { let java_arguments = (true,); crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn::setDestroyed(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
                 }
             } else {
-                let mut collidableWeaponBehavior: Option<Rc<RefCell<CollidableWeaponBehavior>>> = (self.getCollidableInferface()).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<CollidableWeaponBehavior>() }, "ClassCastException: not a CollidableWeaponBehavior"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<CollidableWeaponBehavior>) } });
+                let mut collidableWeaponBehavior: Option<Rc<RefCell<CollidableWeaponBehavior>>> = ({ let java_arguments = (); <dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>::getCollidableInferface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<CollidableWeaponBehavior>() }, "ClassCastException: not a CollidableWeaponBehavior"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<CollidableWeaponBehavior>) } });
                 if jcall!(collidableWeaponBehavior).isCollided() {
-                    { let java_arguments = (self.destroyedAnimationInterface.clone(),); self.setAnimationInterface(java_arguments.0) };
-                    jcall!(self.getMovement()).as_Movement_mut().stop();
-                    self.setReadyForExplosion(true);
+                    { let java_arguments = (self.destroyedAnimationInterface.clone(),); crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn::setAnimationInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+                    { let movement = ({ let java_arguments = (); crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn::getMovement(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).clone(); let args = (); crate::org::allbinary::physics::movement::MovementInterface::MovementInterface::stop(&mut *jcall!(movement)); };
+                    { let java_arguments = (true,); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::setReadyForExplosion(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
                 } else {
-                    self.setDestroyed(true);
+                    { let java_arguments = (true,); crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn::setDestroyed(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
                 }
             }
         }
-        jcall!(self.movement).as_Movement_mut().process(None /* Java this: a &mut self method has no Rc of itself */);
+        { use crate::org::allbinary::physics::movement::BasicConstantVelocityMovement::BasicConstantVelocityMovement; let movement = self.movement.clone(); if let Some(concrete) = crate::java::lang::JavaSelf::java_interface_cast::<BasicConstantVelocityMovement,_>(&movement) { concrete.borrow_mut().advance_layer(self); } else { jcall!(movement).process(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self))); } };
         self.totalDamage += ((jcall!(self.weaponProperties).getDissipation()) as i32);
     }
     
@@ -252,7 +247,7 @@ impl WeaponLayer {
     
 
     pub fn isExhausted(&mut self) -> bool {
-        if self.totalDamage > self.getInitDamage() || self.totalDamage < 0 {
+        if self.totalDamage > { let java_arguments = (); crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn::getInitDamage(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } || self.totalDamage < 0 {
             return true;
         } else {
             return false;
@@ -261,9 +256,9 @@ impl WeaponLayer {
     
 
     pub fn getDamage(&mut self, mut damageType: i32) -> i32 {
-        if !self.isExhausted() {
-            let mut total: i32 = self.getInitDamage() - self.totalDamage;
-            self.givePoints(total.clone());
+        if !{ let java_arguments = (); crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn::isExhausted(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } {
+            let mut total: i32 = { let java_arguments = (); crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn::getInitDamage(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } - self.totalDamage;
+            { let java_arguments = (total.clone(),); crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn::givePoints(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
             return total.clone();
         }
         return 0;
@@ -272,9 +267,9 @@ impl WeaponLayer {
 
     pub fn setDestroyed(&mut self, mut destroyed: bool) {
         self.destroyed = destroyed.clone();
-        if self.isDestroyed() {
+        if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } {
             self.scoreableInterface = { let java_value = (NoScoreable::getInstance()).clone(); java_value }.map(|reference| reference as Rc<RefCell<dyn ScoreableInterface>>);
-            jcall!(DestroyedLayerProcessor::getInstance()).add(None /* Java this: a &mut self method has no Rc of itself */);
+            jcall!(DestroyedLayerProcessor::getInstance()).add(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)));
         }
     }
     
@@ -320,14 +315,14 @@ impl WeaponLayer {
     
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        let mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>> = self.getViewPosition();
-        { let java_receiver = self.animationInterface.clone(); let java_arguments = (graphics.clone(), ({ let java_value = jcall!(viewPosition).getX(); java_value }) - self.getHalfWidth(), ({ let java_value = jcall!(viewPosition).getY(); java_value }) - self.getHalfHeight(),); jcall!(java_receiver).paintXY(java_arguments.0, java_arguments.1, java_arguments.2); };
+        let mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>> = { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getViewPosition(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
+        { let java_receiver = self.animationInterface.clone(); let java_arguments = (graphics.clone(), { let java_argument = ({ let java_value = jcall!(viewPosition).getX(); java_value }) - { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getHalfWidth(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument }, ({ let java_value = jcall!(viewPosition).getY(); java_value }) - { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getHalfHeight(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) },); jcall!(java_receiver).paintXY(java_arguments.0, java_arguments.1, java_arguments.2); };
     }
     
 
     pub fn paintThreed(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        let mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>> = self.getViewPosition();
-        { let java_receiver = self.animationInterface.clone(); let java_arguments = (graphics.clone(), ({ let java_value = jcall!(viewPosition).getX(); java_value }) - self.getHalfWidth(), ({ let java_value = jcall!(viewPosition).getY(); java_value }) - self.getHalfHeight(), ({ let java_value = jcall!(viewPosition).getZ(); java_value }) - self.getHalfDepth(),); jcall!(java_receiver).paintThreedXYZ(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+        let mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>> = { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getViewPosition(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
+        { let java_receiver = self.animationInterface.clone(); let java_arguments = (graphics.clone(), { let java_argument = ({ let java_value = jcall!(viewPosition).getX(); java_value }) - { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getHalfWidth(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument }, { let java_argument = ({ let java_value = jcall!(viewPosition).getY(); java_value }) - { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getHalfHeight(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument }, ({ let java_value = jcall!(viewPosition).getZ(); java_value }) - { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getHalfDepth(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) },); jcall!(java_receiver).paintThreedXYZ(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
     }
     
 
@@ -374,6 +369,85 @@ impl WeaponLayer {
     // throws Exception
     pub fn set(&mut self, mut gl: Option<Rc<RefCell<dyn GL>>>) {
         jcall!(self.initAnimationInterface).as_Animation_mut().set(gl.clone());
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn TickableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn TickableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::NamedInterface::NamedInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::NamedInterface::NamedInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::combat::damage::DamageableInterface::DamageableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::combat::damage::DamageableInterface::DamageableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::special::SpecialGameInputInterface::SpecialGameInputInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::special::SpecialGameInputInterface::SpecialGameInputInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::LayerInterface::LayerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::LayerInterface::LayerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::PositionInterface::PositionInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::PositionInterface::PositionInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::combat::destroy::DestroyableInterface::DestroyableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::combat::destroy::DestroyableInterface::DestroyableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::identification::GroupInterfaceCompositeInterface::GroupInterfaceCompositeInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::identification::GroupInterfaceCompositeInterface::GroupInterfaceCompositeInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::view::event::ViewPositionEventListenerInterface::ViewPositionEventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::view::event::ViewPositionEventListenerInterface::ViewPositionEventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::collision::CollidableInterfaceCompositeInterface::CollidableInterfaceCompositeInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::collision::CollidableInterfaceCompositeInterface::CollidableInterfaceCompositeInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::multiplayer::layer::MultiPlayerGameLayerInterface::MultiPlayerGameLayerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::multiplayer::layer::MultiPlayerGameLayerInterface::MultiPlayerGameLayerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::pickup::PickupCompositeInterface::PickupCompositeInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::pickup::PickupCompositeInterface::PickupCompositeInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::tick::TickableInterface::TickableInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " WeaponLayer MultiPlayerGameLayer CollidableDestroyableDamageableLayer CollidableCompositeLayer AllBinaryGameLayer AllBinaryLayer Layer ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::multiplayer::layer::MultiPlayerGameLayer::MultiPlayerGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::multiplayer::layer::MultiPlayerGameLayer::MultiPlayerGameLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::Layer::LayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " WeaponLayer MultiPlayerGameLayer CollidableDestroyableDamageableLayer CollidableCompositeLayer AllBinaryGameLayer AllBinaryLayer Layer ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::multiplayer::layer::MultiPlayerGameLayer::MultiPlayerGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::multiplayer::layer::MultiPlayerGameLayer::MultiPlayerGameLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::Layer::LayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " WeaponLayer MultiPlayerGameLayer CollidableDestroyableDamageableLayer CollidableCompositeLayer AllBinaryGameLayer AllBinaryLayer Layer ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::Layer::LayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " WeaponLayer MultiPlayerGameLayer CollidableDestroyableDamageableLayer CollidableCompositeLayer AllBinaryGameLayer AllBinaryLayer Layer ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::Layer::LayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " WeaponLayer MultiPlayerGameLayer CollidableDestroyableDamageableLayer CollidableCompositeLayer AllBinaryGameLayer AllBinaryLayer Layer ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::Layer::LayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " WeaponLayer MultiPlayerGameLayer CollidableDestroyableDamageableLayer CollidableCompositeLayer AllBinaryGameLayer AllBinaryLayer Layer ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::Layer::LayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " WeaponLayer MultiPlayerGameLayer CollidableDestroyableDamageableLayer CollidableCompositeLayer AllBinaryGameLayer AllBinaryLayer Layer ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::Layer::LayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: MultiPlayerGameLayer::default_struct(),
+            animationInterface: None,
+            initAnimationInterface: None,
+            destroyedAnimationInterface: None,
+            sourceLayerInterface: None,
+            totalDamage: 0,
+            initDamage: 0,
+            destroyed: false,
+            scoreableInterface: None,
+            movement: None,
+            weaponProperties: None,
+            multiPlayerType: 0,
+            collidableWeaponBehavior: None,
+        }
     }
 }
 impl std::ops::Deref for WeaponLayer {

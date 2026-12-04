@@ -67,7 +67,7 @@ impl AnalogInputBuilder {
     }
     
 
-    pub fn disable(&mut self, mut inputProcessorArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>>>, mut collidableDestroyableDamageableLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>>) {
+    pub fn disable(&mut self, mut inputProcessorArray: &mut Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>>>, mut collidableDestroyableDamageableLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>>) {
         inputProcessorArray[(crate::javax::microedition::lcdui::Canvas::Canvas_UP.with(Clone::clone)) as usize] = SpecialUpGameInputProcessor::new(collidableDestroyableDamageableLayer.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>);
         inputProcessorArray[(crate::javax::microedition::lcdui::Canvas::Canvas_DOWN.with(Clone::clone)) as usize] = SpecialDownGameInputProcessor::new(collidableDestroyableDamageableLayer.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>);
         inputProcessorArray[(crate::javax::microedition::lcdui::Canvas::Canvas_RIGHT.with(Clone::clone)) as usize] = SpecialRightGameInputProcessor::new(collidableDestroyableDamageableLayer.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>);
@@ -77,13 +77,19 @@ impl AnalogInputBuilder {
     }
     
 
-    pub fn enable(&mut self, mut inputProcessorArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>>>, mut collidableDestroyableDamageableLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>>) {
+    pub fn enable(&mut self, mut inputProcessorArray: &mut Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>>>, mut collidableDestroyableDamageableLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>>) {
         inputProcessorArray[(crate::javax::microedition::lcdui::Canvas::Canvas_UP.with(Clone::clone)) as usize] = SpecialAnalogUpGameInputProcessor::new(collidableDestroyableDamageableLayer.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>);
         inputProcessorArray[(crate::javax::microedition::lcdui::Canvas::Canvas_DOWN.with(Clone::clone)) as usize] = SpecialAnalogDownGameInputProcessor::new(collidableDestroyableDamageableLayer.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>);
         inputProcessorArray[(crate::javax::microedition::lcdui::Canvas::Canvas_RIGHT.with(Clone::clone)) as usize] = SpecialAnalogRightGameInputProcessor::new(collidableDestroyableDamageableLayer.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>);
         inputProcessorArray[(crate::javax::microedition::lcdui::Canvas::Canvas_LEFT.with(Clone::clone)) as usize] = SpecialAnalogLeftGameInputProcessor::new(collidableDestroyableDamageableLayer.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>);
         inputProcessorArray[(crate::javax::microedition::lcdui::Canvas::Canvas_KEY_NUM0.with(Clone::clone)) as usize] = SpecialAnalogLeftTriggerGameInputProcessor::new(collidableDestroyableDamageableLayer.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>);
         inputProcessorArray[(crate::javax::microedition::lcdui::Canvas::Canvas_KEY_NUM5.with(Clone::clone)) as usize] = SpecialAnalogRightTriggerGameInputProcessor::new(collidableDestroyableDamageableLayer.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>);
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 

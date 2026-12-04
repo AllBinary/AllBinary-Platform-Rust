@@ -67,7 +67,7 @@ impl InputMapping {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -95,27 +95,27 @@ impl InputMapping {
     pub fn remove(&mut self, mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>, mut mappedToInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
-        jcall!(stringBuffer).append(({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }).clone());
-        jcall!(stringBuffer).append(jcall!(stringUtil).toString(crate::java_into_object(input.clone())));
+        { let java_receiver = stringBuffer.clone(); let java_arguments = (({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }).clone(),); jcall!(java_receiver).append(java_arguments.0); };
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(input.clone())); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
         jcall!(stringBuffer).append(String::from(" == "));
-        jcall!(stringBuffer).append(jcall!(stringUtil).toString(crate::java_into_object(mappedToInput.clone())));
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(mappedToInput.clone())); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
         { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("InputMapping::remove"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-        let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = self.getMappedInput(input.clone());
-        if jcall!(list).contains(crate::java_into_object(mappedToInput.clone())) {
-            jcall!(list).remove(crate::java_into_object(mappedToInput.clone()));
-            jcall!(self.mappedList).remove(crate::java_into_object(mappedToInput.clone()));
-            jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
+        let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_arguments = (input.clone(),); crate::org::allbinary::game::input::mapping::InputMapping::InputMappingDyn::getMappedInput(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::mapping::InputMapping::InputMappingDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+        if jcall!(list).contains(crate::java::lang::JavaSelf::java_box_reference(mappedToInput.clone())) {
+            jcall!(list).remove(crate::java::lang::JavaSelf::java_box_reference(mappedToInput.clone()));
+            jcall!(self.mappedList).remove(crate::java::lang::JavaSelf::java_box_reference(mappedToInput.clone()));
+            { let java_receiver = stringBuffer.clone(); let java_arguments = (0, jcall!(stringBuffer).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
             jcall!(stringBuffer).append(String::from("Removed: "));
-            jcall!(stringBuffer).append(jcall!(stringUtil).toString(crate::java_into_object(input.clone())));
+            { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(input.clone())); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
             jcall!(stringBuffer).append(String::from(" == "));
-            jcall!(stringBuffer).append(jcall!(stringUtil).toString(crate::java_into_object(mappedToInput.clone())));
+            { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(mappedToInput.clone())); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
             { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("InputMapping::remove"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         } else {
-            jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
+            { let java_receiver = stringBuffer.clone(); let java_arguments = (0, jcall!(stringBuffer).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
             jcall!(stringBuffer).append(String::from("Not Deleted: "));
-            jcall!(stringBuffer).append(jcall!(stringUtil).toString(crate::java_into_object(input.clone())));
+            { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(input.clone())); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
             jcall!(stringBuffer).append(String::from(" == "));
-            jcall!(stringBuffer).append(jcall!(stringUtil).toString(crate::java_into_object(mappedToInput.clone())));
+            { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(mappedToInput.clone())); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
             { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("InputMapping::remove"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         }
     }
@@ -128,32 +128,53 @@ impl InputMapping {
     
 
     pub fn add(&mut self, mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>, mut mappedToInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) {
-        let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = self.getMappedInput(input.clone());
-        if !jcall!(list).contains(crate::java_into_object(mappedToInput.clone())) {
-            jcall!(list).add(crate::java_into_object(mappedToInput.clone()));
-            jcall!(self.mappedList).add(crate::java_into_object(mappedToInput.clone()));
+        let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_arguments = (input.clone(),); crate::org::allbinary::game::input::mapping::InputMapping::InputMappingDyn::getMappedInput(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::mapping::InputMapping::InputMappingDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+        if !jcall!(list).contains(crate::java::lang::JavaSelf::java_box_reference(mappedToInput.clone())) {
+            jcall!(list).add(crate::java::lang::JavaSelf::java_box_reference(mappedToInput.clone()));
+            jcall!(self.mappedList).add(crate::java::lang::JavaSelf::java_box_reference(mappedToInput.clone()));
         }
     }
     
 
     pub fn isMapped(&mut self, mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) -> bool {
-        return jcall!(self.mappedList).contains(crate::java_into_object(input.clone()));
+        return jcall!(self.mappedList).contains(crate::java::lang::JavaSelf::java_box_reference(input.clone()));
     }
     
 
     pub fn getMappedInput(&mut self, mut id: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
-        let mut mappingInputCanBeNullList: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(self.hashtable).get(crate::java_into_object(id.clone()));
-        if mappingInputCanBeNullList.is_none() {
+        let mut mappingInputCanBeNullList: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(self.hashtable).get(crate::java::lang::JavaSelf::java_box_reference(id.clone()));
+        if crate::java::lang::JavaSelf::java_is_null(&(mappingInputCanBeNullList)) {
             let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
-            jcall!(self.hashtable).put(crate::java_into_object(id.clone()), crate::java_into_object(list.clone()));
+            jcall!(self.hashtable).put(crate::java::lang::JavaSelf::java_box_reference(id.clone()), crate::java::lang::JavaSelf::java_box_reference(list.clone()));
             return list.clone();
         }
-        return { let java_object = (mappingInputCanBeNullList).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>().expect("ClassCastException").clone()) };
+        return { let erased = (mappingInputCanBeNullList).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::util::BasicArrayList::BasicArrayList>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>) }) };
     }
     
 
     pub fn getHashtable(&mut self) -> Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> {
         return self.hashtable.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " InputMapping ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::mapping::InputMapping::InputMappingDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::mapping::InputMapping::InputMappingDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            hashtable: None,
+            mappedList: None,
+        }
     }
 }
 pub trait InputMappingDyn: std::any::Any {

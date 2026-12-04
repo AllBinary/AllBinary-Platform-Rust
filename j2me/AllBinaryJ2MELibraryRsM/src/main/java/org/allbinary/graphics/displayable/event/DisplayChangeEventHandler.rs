@@ -38,6 +38,29 @@ pub struct DisplayChangeEventHandler {
 pub static DisplayChangeEventHandler_SINGLETON: crate::JavaStatic<Option<Rc<RefCell<DisplayChangeEventHandler>>>> = crate::JavaStatic::new(|| DisplayChangeEventHandler::new());
 
 impl DisplayChangeEventHandler {
+    pub fn dispatch_available(event: Option<(Rc<RefCell<dyn DisplayChangeEventListener>>, Option<Rc<RefCell<DisplayChangeEvent>>>)>) {
+        type Delivery = (std::rc::Weak<RefCell<dyn DisplayChangeEventListener>>, Option<Rc<RefCell<DisplayChangeEvent>>>);
+        static PENDING: crate::JavaStatic<RefCell<Vec<Delivery>>> = crate::JavaStatic::new(|| RefCell::new(Vec::new()));
+        let deliveries = if let Some((listener, event)) = event {
+            vec![(Rc::downgrade(&listener), event)]
+        } else {
+            PENDING.with(|pending| std::mem::take(&mut *pending.borrow_mut()))
+        };
+        for (weak, event) in deliveries {
+            if let Some(listener) = weak.upgrade() {
+                if let Ok(mut listener) = listener.try_borrow_mut() {
+                    listener.onDisplayChangeEvent(event);
+                } else {
+                    PENDING.with(|pending| {
+                        let mut pending = pending.borrow_mut();
+                        if let Some(previous) = pending.iter_mut().find(|(w, _)| w.ptr_eq(&weak)) { previous.1 = event; }
+                        else { pending.push((weak, event)); }
+                    });
+                }
+            }
+        }
+    }
+
     
 
     pub fn getInstance() -> Option<Rc<RefCell<DisplayChangeEventHandler>>> {
@@ -53,14 +76,28 @@ impl DisplayChangeEventHandler {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
     // throws Exception
     pub fn process(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
-        let mut displayChangeEventListener: Option<Rc<RefCell<dyn DisplayChangeEventListener>>> = ((|| -> Option<Rc<RefCell<dyn DisplayChangeEventListener>>> { panic!("ClassCastException: a Rust dyn EventListenerInterface cannot be cast to dyn DisplayChangeEventListener") })());
-        jcall!(displayChangeEventListener).onDisplayChangeEvent((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<DisplayChangeEvent>() }, "ClassCastException: not a DisplayChangeEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<DisplayChangeEvent>) } }));
+        let mut displayChangeEventListener: Option<Rc<RefCell<dyn DisplayChangeEventListener>>> = ({ let source = (eventListenerInterface).clone(); source.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn DisplayChangeEventListener, _>(&source).expect("ClassCastException: incompatible Java interface")) });
+        Self::dispatch_available(Some(((displayChangeEventListener).clone().expect("null display listener"), (eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<DisplayChangeEvent>() }, "ClassCastException: not a DisplayChangeEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<DisplayChangeEvent>) } }))));
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandlerInterface::BasicEventHandlerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandlerInterface::BasicEventHandlerInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " DisplayChangeEventHandler BasicEventHandler ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " DisplayChangeEventHandler BasicEventHandler ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>>));
+        }
+        this
     }
 }
 impl std::ops::Deref for DisplayChangeEventHandler {

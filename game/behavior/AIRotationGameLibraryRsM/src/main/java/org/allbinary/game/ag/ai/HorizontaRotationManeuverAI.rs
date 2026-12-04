@@ -65,55 +65,57 @@ impl HorizontaRotationManeuverAI {
     
 
     pub fn new_struct(mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>) -> Self {
-        let mut this = Self {
-            base: BasicAI::new_struct(ownerLayerInterface.clone(), gameInput.clone()),
-            circularIndexUtil: None,
-            currentSpeedDivisor: 0,
-            rotationAnimationInterface: None,
-            baseVelocityInterface: None,
-            velocityInterface: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(ownerLayerInterface, gameInput);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>) {
+        let this: &mut Self = self;
+    this.base = BasicAI::new_struct(ownerLayerInterface.clone(), gameInput.clone());
         this.circularIndexUtil = CircularIndexUtil::createInstanceAt(10, i32::MAX.clone());
         this.currentSpeedDivisor = 5;
         // super(...) is in the struct literal above
-        let mut rotationAnimationInterfaceCompositeInterface: Option<Rc<RefCell<dyn RotationAnimationInterfaceCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to RotationAnimationInterfaceCompositeInterface");
+        let mut rotationAnimationInterfaceCompositeInterface: Option<Rc<RefCell<dyn RotationAnimationInterfaceCompositeInterface>>> = { let reference = (this.getOwnerLayerInterface()).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn RotationAnimationInterfaceCompositeInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) };
         this.rotationAnimationInterface = { let java_value = (jcall!(rotationAnimationInterfaceCompositeInterface).getRotationAnimationInterface()).clone(); java_value }.map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>);
-        let mut velocityInterfaceCompositeInterface: Option<Rc<RefCell<dyn VelocityInterfaceCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to VelocityInterfaceCompositeInterface");
+        let mut velocityInterfaceCompositeInterface: Option<Rc<RefCell<dyn VelocityInterfaceCompositeInterface>>> = { let reference = (this.getOwnerLayerInterface()).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn VelocityInterfaceCompositeInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) };
         this.baseVelocityInterface = { let java_value = (jcall!(velocityInterfaceCompositeInterface).getVelocityProperties()).clone(); java_value };
-        this.velocityInterface = panic!("ClassCastException: a Rust dyn BasicVelocityProperties cannot be cast to VelocityInterface");
-        let mut rotationAnimationInterface: Option<Rc<RefCell<dyn RotationAnimationInterface>>> = panic!("ClassCastException: a Rust dyn IndexedAnimation cannot be cast to RotationAnimationInterface");
+        this.velocityInterface = { let reference = (this.baseVelocityInterface).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn VelocityInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) };
+        let mut rotationAnimationInterface: Option<Rc<RefCell<dyn RotationAnimationInterface>>> = { let reference = (this.rotationAnimationInterface).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn RotationAnimationInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) };
         let mut angleIncrementInfo: Option<Rc<RefCell<AngleIncrementInfo>>> = jcall!(jcall!(rotationAnimationInterface).getAngleInfoP()).getAngleIncrementInfo();
         jcall!(rotationAnimationInterfaceCompositeInterface).setFrame(((({ let java_field = jcall!(angleIncrementInfo).RIGHT_FRAME.clone(); java_field })).unwrap() as i32));
-        this
     }
 
     pub fn new(mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(ownerLayerInterface, gameInput))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(ownerLayerInterface, gameInput);
+        this
     }
     
 
     pub fn transition(&mut self) {
-        let mut rotationAnimationInterface: Option<Rc<RefCell<dyn RotationAnimationInterface>>> = panic!("ClassCastException: a Rust dyn IndexedAnimation cannot be cast to RotationAnimationInterface");
+        let mut rotationAnimationInterface: Option<Rc<RefCell<dyn RotationAnimationInterface>>> = { let reference = (self.rotationAnimationInterface).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn RotationAnimationInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) };
         let mut angleIncrementInfo: Option<Rc<RefCell<AngleIncrementInfo>>> = jcall!(jcall!(rotationAnimationInterface).getAngleInfoP()).getAngleIncrementInfo();
-        let mut rotationAnimationInterfaceCompositeInterface: Option<Rc<RefCell<dyn RotationAnimationInterfaceCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to RotationAnimationInterfaceCompositeInterface");
+        let mut rotationAnimationInterfaceCompositeInterface: Option<Rc<RefCell<dyn RotationAnimationInterfaceCompositeInterface>>> = { let reference = (self.getOwnerLayerInterface()).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn RotationAnimationInterfaceCompositeInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) };
         jcall!(rotationAnimationInterfaceCompositeInterface).setFrame(((({ let java_field = jcall!(angleIncrementInfo).RIGHT_FRAME.clone(); java_field })).unwrap() as i32));
         let mut allbinaryLayer: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = self.getOwnerLayerInterface();
-        jcall!(allbinaryLayer).setPosition(jcall!(allbinaryLayer).getXP(), 1, jcall!(allbinaryLayer).getZP());
+        { let java_receiver = allbinaryLayer.clone(); let java_arguments = ({ let java_argument = jcall!(allbinaryLayer).getXP(); java_argument }, 1, { let java_argument = jcall!(allbinaryLayer).getZP(); java_argument },); jcall!(java_receiver).setPosition(java_arguments.0, java_arguments.1, java_arguments.2); };
     }
     
 
     // throws Exception
     pub fn processAI(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) {
-        let mut rotationAnimationInterface: Option<Rc<RefCell<dyn RotationAnimationInterface>>> = ((|| -> Option<Rc<RefCell<dyn RotationAnimationInterface>>> { panic!("ClassCastException: a Rust dyn IndexedAnimation cannot be cast to RotationAnimationInterface") })());
+        let mut rotationAnimationInterface: Option<Rc<RefCell<dyn RotationAnimationInterface>>> = ({ let reference = (self.rotationAnimationInterface).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn RotationAnimationInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) });
         let mut angleIncrementInfo: Option<Rc<RefCell<AngleIncrementInfo>>> = jcall!(jcall!(rotationAnimationInterface).getAngleInfoP()).getAngleIncrementInfo();
         let mut frame: i32 = jcall!(self.rotationAnimationInterface).getFrame();
         let mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = self.getOwnerLayerInterface();
-        if jcall!(ownerLayerInterface).getXP() - jcall!(ownerLayerInterface).getWidth() <= 0 && frame == ((({ let java_field = jcall!(angleIncrementInfo).LEFT_FRAME.clone(); java_field })).unwrap() as i32) {
+        if ({ let java_value = ({ let java_value = jcall!(ownerLayerInterface).getXP(); java_value }) - jcall!(ownerLayerInterface).getWidth() <= 0; java_value }) && frame == ((({ let java_field = jcall!(angleIncrementInfo).LEFT_FRAME.clone(); java_field })).unwrap() as i32) {
             self.reverse();
             self.drop();
         }
         let mut displayInfo: Option<Rc<RefCell<DisplayInfoSingleton>>> = DisplayInfoSingleton::getInstance();
-        if jcall!(ownerLayerInterface).getX2() + jcall!(ownerLayerInterface).getWidth() > jcall!(displayInfo).getLastWidth() && frame == ((({ let java_field = jcall!(angleIncrementInfo).RIGHT_FRAME.clone(); java_field })).unwrap() as i32) {
+        if ({ let java_value = ({ let java_value = ({ let java_value = jcall!(ownerLayerInterface).getX2(); java_value }) + jcall!(ownerLayerInterface).getWidth(); java_value }) > jcall!(displayInfo).getLastWidth(); java_value }) && frame == ((({ let java_field = jcall!(angleIncrementInfo).RIGHT_FRAME.clone(); java_field })).unwrap() as i32) {
             self.reverse();
             self.accelerate();
             self.drop();
@@ -133,15 +135,15 @@ impl HorizontaRotationManeuverAI {
     
 
     pub fn reverse(&mut self) {
-        let mut rotationAnimationInterface: Option<Rc<RefCell<dyn RotationAnimationInterface>>> = panic!("ClassCastException: a Rust dyn IndexedAnimation cannot be cast to RotationAnimationInterface");
+        let mut rotationAnimationInterface: Option<Rc<RefCell<dyn RotationAnimationInterface>>> = { let reference = (self.rotationAnimationInterface).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn RotationAnimationInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) };
         let mut angleIncrementInfo: Option<Rc<RefCell<AngleIncrementInfo>>> = jcall!(jcall!(rotationAnimationInterface).getAngleInfoP()).getAngleIncrementInfo();
         let mut frame: i32 = jcall!(self.rotationAnimationInterface).getFrame();
         if frame == ((({ let java_field = jcall!(angleIncrementInfo).LEFT_FRAME.clone(); java_field })).unwrap() as i32) {
-            let mut rotationAnimationInterfaceCompositeInterface: Option<Rc<RefCell<dyn RotationAnimationInterfaceCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to RotationAnimationInterfaceCompositeInterface");
+            let mut rotationAnimationInterfaceCompositeInterface: Option<Rc<RefCell<dyn RotationAnimationInterfaceCompositeInterface>>> = { let reference = (self.getOwnerLayerInterface()).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn RotationAnimationInterfaceCompositeInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) };
             jcall!(rotationAnimationInterfaceCompositeInterface).setFrame(((({ let java_field = jcall!(angleIncrementInfo).RIGHT_FRAME.clone(); java_field })).unwrap() as i32));
             jcall!(self.baseVelocityInterface).as_BasicVelocityProperties_mut().zero();
         } else if frame == ((({ let java_field = jcall!(angleIncrementInfo).RIGHT_FRAME.clone(); java_field })).unwrap() as i32) {
-            let mut rotationAnimationInterfaceCompositeInterface: Option<Rc<RefCell<dyn RotationAnimationInterfaceCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to RotationAnimationInterfaceCompositeInterface");
+            let mut rotationAnimationInterfaceCompositeInterface: Option<Rc<RefCell<dyn RotationAnimationInterfaceCompositeInterface>>> = { let reference = (self.getOwnerLayerInterface()).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn RotationAnimationInterfaceCompositeInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) };
             jcall!(rotationAnimationInterfaceCompositeInterface).setFrame(((({ let java_field = jcall!(angleIncrementInfo).LEFT_FRAME.clone(); java_field })).unwrap() as i32));
             jcall!(self.baseVelocityInterface).as_BasicVelocityProperties_mut().zero();
         }
@@ -159,17 +161,50 @@ impl HorizontaRotationManeuverAI {
         let mut displayInfo: Option<Rc<RefCell<DisplayInfoSingleton>>> = DisplayInfoSingleton::getInstance();
         let mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = self.getOwnerLayerInterface();
         let mut y: i32 = jcall!(ownerLayerInterface).getYP();
-        if jcall!(ownerLayerInterface).getY2() + jcall!(ownerLayerInterface).getHeight() > jcall!(displayInfo).getLastHeight() {
+        if ({ let java_value = ({ let java_value = jcall!(ownerLayerInterface).getY2(); java_value }) + jcall!(ownerLayerInterface).getHeight(); java_value }) > jcall!(displayInfo).getLastHeight() {
             y = 0;
         } else {
             y += jcall!(ownerLayerInterface).getHeight() + 1;
         }
-        jcall!(ownerLayerInterface).setPosition(jcall!(ownerLayerInterface).getXP(), y.clone(), jcall!(ownerLayerInterface).getZP());
+        { let java_receiver = ownerLayerInterface.clone(); let java_arguments = ({ let java_argument = jcall!(ownerLayerInterface).getXP(); java_argument }, y.clone(), { let java_argument = jcall!(ownerLayerInterface).getZP(); java_argument },); jcall!(java_receiver).setPosition(java_arguments.0, java_arguments.1, java_arguments.2); };
     }
     
 
     pub fn getId(&mut self) -> i32 {
         return crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligence_AI_ID.with(Clone::clone).clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn ArtificialIntelligenceTransitionInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn ArtificialIntelligenceTransitionInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligenceInterface::ArtificialIntelligenceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligenceInterface::ArtificialIntelligenceInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::IdentifierInterface::IdentifierInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::IdentifierInterface::IdentifierInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " HorizontaRotationManeuverAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " HorizontaRotationManeuverAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " HorizontaRotationManeuverAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: BasicAI::default_struct(),
+            circularIndexUtil: None,
+            currentSpeedDivisor: 0,
+            rotationAnimationInterface: None,
+            baseVelocityInterface: None,
+            velocityInterface: None,
+        }
     }
 }
 impl std::ops::Deref for HorizontaRotationManeuverAI {

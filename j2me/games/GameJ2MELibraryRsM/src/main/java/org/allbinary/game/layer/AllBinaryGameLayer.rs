@@ -175,7 +175,7 @@ impl AllBinaryGameLayer {
 
     // throws Exception
     pub fn onChangeEvent(&mut self, mut layerManagerEvent: Option<Rc<RefCell<ViewPositionEvent>>>) {
-        if GameLayerUtil::GameLayerUtil::isOnScreen(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self))) {
+        if crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::paint_parts(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self)), [self.getXP(),self.getYP(),self.getZP(),self.getWidth(),self.getHeight()], self.viewPosition.clone(), || crate::org::allbinary::game::layer::GameLayerUtil::GameLayerUtil::isOnScreen(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)))) {
             { let java_arguments = (true,); crate::org::allbinary::layer::Layer::LayerDyn::setVisible(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         } else {
             { let java_arguments = (false,); crate::org::allbinary::layer::Layer::LayerDyn::setVisible(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
@@ -184,7 +184,7 @@ impl AllBinaryGameLayer {
     
 
     pub fn paintFirst(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        jcall!(self.paintable).as_Paintable_mut().paint(graphics.clone());
+        crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface::paint(&mut *jcall!(self.paintable), graphics.clone());
     }
     
 
@@ -193,7 +193,7 @@ impl AllBinaryGameLayer {
         let mut viewX: i32 = jcall!(viewPosition).getX();
         let mut viewY: i32 = jcall!(viewPosition).getY();
         jcall!(self.basicSetColorUtil).setBasicColorP(graphics.clone(), self.RED.clone());
-        jcall!(graphics).drawRect(viewX.clone(), viewY.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getWidth(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument }, { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getHeight(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) });
+        { let java_receiver = graphics.clone(); let java_arguments = (viewX.clone(), viewY.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getWidth(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getHeight(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument },); jcall!(java_receiver).drawRect(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
     }
     
 
@@ -206,6 +206,12 @@ impl AllBinaryGameLayer {
     pub fn setHeight(&mut self, mut height: i32) {
         { let java_arguments = (height.clone(),); self.base.setLayerHeight(java_arguments.0) };
         { let java_arguments = (height >> 1,); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::setHalfHeight(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+    }
+    
+
+    // throws Exception
+    pub fn processInputOnReference(mut sharedReceiver: Option<Rc<RefCell<dyn AllBinaryGameLayerDyn>>>, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) {
+        panic!("{:?}", format!("{}: {:?}", "Exception", (({ let java_field = jcall!(({ let java_field = jcall!(sharedReceiver).as_AllBinaryGameLayer_mut().commonStrings.clone(); java_field })).NOT_IMPLEMENTED.clone(); java_field }).clone())));
     }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)
@@ -260,6 +266,7 @@ pub trait AllBinaryGameLayerDyn: crate::org::allbinary::layer::AllBinaryLayer::A
     fn as_AllBinaryGameLayer_mut(&mut self) -> &mut AllBinaryGameLayer;
     fn r#move(&mut self) { AllBinaryGameLayer::r#move(self.as_AllBinaryGameLayer_mut()) }
     fn getGameKeyEventList(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> { AllBinaryGameLayer::getGameKeyEventList(self.as_AllBinaryGameLayer_mut()) }
+    fn processInputOnReferenceFn(&self) -> fn(address: usize, p1: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) -> () { |address, p1| crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayer::processInputOnReference(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>(address), p1) }
     fn processInput(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) { AllBinaryGameLayer::processInput(self.as_AllBinaryGameLayer_mut(), allBinaryLayerManager) }
     fn processTick(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) { AllBinaryGameLayer::processTick(self.as_AllBinaryGameLayer_mut(), allBinaryLayerManager) }
     fn onEvent(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) { AllBinaryGameLayer::onEvent(self.as_AllBinaryGameLayer_mut(), eventObject) }

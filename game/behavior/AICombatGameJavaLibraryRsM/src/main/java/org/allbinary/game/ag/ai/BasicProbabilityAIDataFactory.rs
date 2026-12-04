@@ -79,5 +79,11 @@ impl BasicProbabilityAIDataFactory {
         let mut inputProbability: Option<Rc<RefCell<InputProbability>>> = InputProbability::new(likelyhoodIntegerArray.clone(), repeatLikelyhoodIntegerArray.clone(), 42, crate::org::allbinary::time::NoTimeDelayHelper::NoTimeDelayHelper_SINGLETON.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>));
         return jcall!(inputProbability).toHashtable();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 

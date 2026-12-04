@@ -47,14 +47,20 @@ impl GameInputProcessorUtil {
     }
     
 
-    pub fn init(mut inputProcessorArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>>>) {
+    pub fn init(mut inputProcessorArray: &mut Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>>>) {
         let mut noInputProcessor: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>> = GameInputProcessor::getInstance();
         let mut total: i32 = ({ let java_field = jcall!(InputFactory::InputFactory::getInstance()).MAX.clone(); java_field }).clone();
         for index in (0..total) {
             let mut inputProcessorCanBeNull: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>> = inputProcessorArray[(index) as usize].clone();
-            if inputProcessorCanBeNull.is_none() {
+            if crate::java::lang::JavaSelf::java_is_null(&(inputProcessorCanBeNull)) {
                 inputProcessorArray[(index) as usize] = noInputProcessor.clone();
             }
+        }
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
         }
     }
 }

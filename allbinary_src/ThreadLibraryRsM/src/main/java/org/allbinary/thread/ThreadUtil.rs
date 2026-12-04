@@ -40,6 +40,17 @@ impl ThreadUtil {
     pub fn toString(&mut self) -> String {
         String::from(std::any::type_name::<Self>())
     }
+    pub fn join_reference(thread: Option<Rc<RefCell<Thread>>>) {
+        let Some(target) = thread else { return };
+        let alive = target.borrow().alive.clone();
+        if !alive.load(std::sync::atomic::Ordering::SeqCst) { return; }
+        let utility = Self::getInstance().expect("null ThreadUtil");
+        let (log, name) = { let util = utility.borrow(); (util.logUtil.clone(), util.JOIN.clone()) };
+        jcall!(log).putF(String::from("Waiting for Thread To Join/End"), crate::java_into_object(String::from(std::any::type_name::<Self>())), name);
+        if Thread::currentThread().is_some_and(|t| std::sync::Arc::ptr_eq(&t.borrow().alive, &alive)) { return; }
+        while alive.load(std::sync::atomic::Ordering::SeqCst) { crate::java::lang::Thread::Thread::sleep(1); }
+    }
+
 
     pub fn new_struct() -> Self {
         let mut this = Self {
@@ -86,6 +97,14 @@ impl ThreadUtil {
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " ThreadUtil ");
         }
         this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            JOIN: String::new(),
+        }
     }
 }
 

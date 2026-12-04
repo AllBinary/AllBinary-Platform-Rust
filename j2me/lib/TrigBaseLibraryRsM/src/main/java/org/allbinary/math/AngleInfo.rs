@@ -45,7 +45,7 @@ impl AngleInfo {
     
 
     pub fn getInstance(mut angleIncrement: i16) -> Option<Rc<RefCell<AngleInfo>>> {
-        return AngleInfo::new(jcall!(AngleIncrementInfoFactory::AngleIncrementInfoFactory::getInstance()).getAt(angleIncrement.clone()));
+        return AngleInfo::new({ let java_argument = jcall!(AngleIncrementInfoFactory::AngleIncrementInfoFactory::getInstance()).getAt(angleIncrement.clone()); java_argument });
     }
     
 
@@ -92,8 +92,17 @@ impl AngleInfo {
         jcall!(stringBuffer).append(AngleInfo_ANGLE.with(Clone::clone).clone());
         jcall!(stringBuffer).appendshort(self.angle.clone());
         jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone());
-        jcall!(stringBuffer).append({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java_into_object(self.getAngleIncrementInfo())); java_argument });
+        jcall!(stringBuffer).append({ let java_argument = jcall!(StringUtil::getInstance()).toString({ let java_argument = crate::java_into_object(self.getAngleIncrementInfo()); java_argument }); java_argument });
         return jcall!(stringBuffer).toString();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            angleIncrementInfo: None,
+            angle: 0,
+            frameUtil: None,
+        }
     }
 }
 

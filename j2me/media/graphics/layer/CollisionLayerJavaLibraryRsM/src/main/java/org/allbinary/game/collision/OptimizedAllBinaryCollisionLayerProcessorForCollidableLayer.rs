@@ -58,13 +58,13 @@ impl OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
     // throws Exception
     pub fn processAt(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut startIndex: i32) {
-        let mut collidableInterfaceCompositeInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to CollidableCompositeLayer");
+        let mut collidableInterfaceCompositeInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>> = (layerInterface).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"));
         let mut collidableBase: Option<Rc<RefCell<dyn crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn>>> = jcall!(collidableInterfaceCompositeInterface).as_CollidableCompositeLayer_mut().getCollidableInferface();
         if jcall!(collidableBase).isCollidable(collidableInterfaceCompositeInterface.clone()) {
             let mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>> = self.getLayerManager();
@@ -72,9 +72,9 @@ impl OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer {
             let mut collidableInterfaceCompositeInterface2: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>> = None;
             let mut collidableBase2: Option<Rc<RefCell<dyn crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn>>> = None;
             for index in (startIndex + 1..size) {
-                collidableInterfaceCompositeInterface2 = { let java_value = (panic!("ClassCastException: a Rust dyn Layer cannot be cast to CollidableCompositeLayer")).clone(); java_value };
+                collidableInterfaceCompositeInterface2 = { let java_value = ((jcall!(layerManager).getLayerAt(index.clone())).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"))).clone(); java_value };
                 collidableBase2 = { let java_value = (jcall!(collidableInterfaceCompositeInterface2).as_CollidableCompositeLayer_mut().getCollidableInferface()).clone(); java_value };
-                if jcall!(collidableBase2).isCollidable(collidableInterfaceCompositeInterface.clone()) && jcall!(collidableBase).isCollision(collidableInterfaceCompositeInterface.clone(), collidableInterfaceCompositeInterface2.clone()) {
+                if ({ let java_value = jcall!(collidableBase2).isCollidable(collidableInterfaceCompositeInterface.clone()); java_value }) && jcall!(collidableBase).isCollision(collidableInterfaceCompositeInterface.clone(), collidableInterfaceCompositeInterface2.clone()) {
                     jcall!(collidableBase).collide(collidableInterfaceCompositeInterface.clone(), collidableInterfaceCompositeInterface2.clone());
                     jcall!(collidableBase2).collide(collidableInterfaceCompositeInterface2.clone(), collidableInterfaceCompositeInterface.clone());
                 }
@@ -89,6 +89,21 @@ impl OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer {
         } else {
             return false;
         }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::BasicLayerProcessorInterface::BasicLayerProcessorInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::BasicLayerProcessorInterface::BasicLayerProcessorInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::LayerProcessorInterface::LayerProcessorInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::LayerProcessorInterface::LayerProcessorInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer LayerProcessor ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::LayerProcessor::LayerProcessorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::LayerProcessor::LayerProcessorDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer LayerProcessor ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::LayerProcessor::LayerProcessorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::LayerProcessor::LayerProcessorDyn>>));
+        }
+        this
     }
 }
 impl std::ops::Deref for OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer {

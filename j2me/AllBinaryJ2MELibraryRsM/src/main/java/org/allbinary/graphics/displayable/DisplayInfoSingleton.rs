@@ -404,7 +404,7 @@ impl DisplayInfoSingleton {
         jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonLabels).HEIGHT_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(self.lastHalf[(self.HEIGHT) as usize].clone());
         jcall!(stringBuffer).append(({ let java_field = jcall!(self.commonSeps).SPACE.clone(); java_field }).clone());
-        jcall!(stringBuffer).append((if self.isPortrait() { self.PORTRAIT.clone() } else { self.LANDSCAPE.clone() }));
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ((if self.isPortrait() { self.PORTRAIT.clone() } else { self.LANDSCAPE.clone() }),); jcall!(java_receiver).append(java_arguments.0); };
         return jcall!(stringBuffer).toString();
     }
     
@@ -499,6 +499,41 @@ impl DisplayInfoSingleton {
 
     pub fn getyOffset(&mut self) -> i32 {
         return self.yOffset.clone();
+    }
+    
+
+    pub fn processOnReference(mut sharedReceiver: Option<Rc<RefCell<DisplayInfoSingleton>>>) {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            if jcall!(({ let java_field = jcall!(sharedReceiver).list.clone(); java_field })).size() > 0 {
+                crate::org::allbinary::graphics::displayable::DisplayInfoSingleton::DisplayInfoSingleton::processForcedOnReference((sharedReceiver).clone());
+            }
+            jcall!(({ let java_field = jcall!(sharedReceiver).list.clone(); java_field })).clear();
+        })) {
+            Ok(_) => {}
+            Err(e) => {
+            let e: String = crate::java::lang::Exception::java_panic_message(&e);
+
+            PreLogUtil::putOE(({ let java_field = jcall!(({ let java_field = jcall!(sharedReceiver).commonStrings.clone(); java_field })).EXCEPTION.clone(); java_field }).clone(), crate::java::lang::JavaSelf::java_box_reference(sharedReceiver.clone()), ({ let java_field = jcall!(sharedReceiver).FIRE_METHOD_NAME.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
+            }
+        }
+    }
+    
+
+    pub fn processForcedOnReference(mut sharedReceiver: Option<Rc<RefCell<DisplayInfoSingleton>>>) {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            let mut swtJOGLProcessor: Option<Rc<RefCell<SWTJOGLProcessor>>> = SWTJOGLProcessor::getInstance();
+            jcall!(swtJOGLProcessor).clear();
+            jcall!(DisplayChangeEventHandler::getInstance()).fireEvent(({ let java_field = jcall!(sharedReceiver).displayChangeEvent.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+            jcall!(LastDisplayChangeEventHandler::getInstance()).fireEvent(({ let java_field = jcall!(sharedReceiver).displayChangeEvent.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+            jcall!(swtJOGLProcessor).onSurfaceChanged();
+        })) {
+            Ok(_) => {}
+            Err(e) => {
+            let e: String = crate::java::lang::Exception::java_panic_message(&e);
+
+            PreLogUtil::putOE(({ let java_field = jcall!(({ let java_field = jcall!(sharedReceiver).commonStrings.clone(); java_field })).EXCEPTION.clone(); java_field }).clone(), crate::java::lang::JavaSelf::java_box_reference(sharedReceiver.clone()), ({ let java_field = jcall!(sharedReceiver).FIRE_METHOD_NAME.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
+            }
+        }
     }
     
 

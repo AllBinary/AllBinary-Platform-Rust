@@ -70,11 +70,11 @@ impl GameInput {
 
     // synchronized
     pub fn add(&mut self, mut gameKeyEvent: Option<Rc<RefCell<GameKeyEvent>>>) {
-        if self.isRemoveDuplicateKeyPresses && jcall!(self.gameKeyEventList).contains(crate::java_into_object(gameKeyEvent.clone())) {
+        if self.isRemoveDuplicateKeyPresses && jcall!(self.gameKeyEventList).contains(crate::java::lang::JavaSelf::java_box_reference(gameKeyEvent.clone())) {
             return;
         }
         if !crate::java::lang::JavaSelf::java_is_null(&(gameKeyEvent)) {
-            jcall!(self.gameKeyEventList).add(crate::java_into_object(gameKeyEvent.clone()));
+            jcall!(self.gameKeyEventList).add(crate::java::lang::JavaSelf::java_box_reference(gameKeyEvent.clone()));
         } else {
             jcall!(self.logUtil).putF(String::from("Danger Passed Null GameKeyEvent"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }).clone());
         }
@@ -83,13 +83,13 @@ impl GameInput {
 
     // synchronized
     pub fn addForRemoval(&mut self, mut gameKeyEvent: Option<Rc<RefCell<GameKeyEvent>>>) {
-        jcall!(self.removalGameKeyEventList).add(crate::java_into_object(gameKeyEvent.clone()));
+        jcall!(self.removalGameKeyEventList).add(crate::java::lang::JavaSelf::java_box_reference(gameKeyEvent.clone()));
     }
     
 
     // synchronized
     pub fn isForRemoval(&mut self, mut gameKeyEvent: Option<Rc<RefCell<GameKeyEvent>>>) -> bool {
-        return jcall!(self.removalGameKeyEventList).contains(crate::java_into_object(gameKeyEvent.clone()));
+        return jcall!(self.removalGameKeyEventList).contains(crate::java::lang::JavaSelf::java_box_reference(gameKeyEvent.clone()));
     }
     
 
@@ -106,7 +106,7 @@ impl GameInput {
         {
             let mut index: i32 = jcall!(list).size();
             while { index -= 1; index } >= 0 {
-            gameKeyEvent = { let java_value = ({ let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<GameKeyEvent>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
+            gameKeyEvent = { let java_value = ({ let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(parent) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>>() { return parent.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<GameKeyEvent, _>(parent).expect("ClassCastException: incompatible Java class")); } boxed.downcast_ref::<Option<Rc<RefCell<GameKeyEvent>>>>().expect("ClassCastException").clone() }) }).clone(); java_value };
             if jcall!(gameKeyEvent).getSourceId() != 1 {
                 jcall!(list).removeAt(index.clone());
             }

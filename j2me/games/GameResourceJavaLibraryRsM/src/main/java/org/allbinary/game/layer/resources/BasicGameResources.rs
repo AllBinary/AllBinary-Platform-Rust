@@ -59,7 +59,7 @@ impl BasicGameResources {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -67,9 +67,9 @@ impl BasicGameResources {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut scale: i32 = ((jcall!(({ let java_field = jcall!(GameConfigurationCentral::getInstance()).SCALE.clone(); java_field })).getValue()).unwrap() as i32);
             if scale > 1 && scale - 1 < (SIZE.len() as i32) {
-                self.append(ROOT.clone(), SIZE[(scale - 1) as usize].clone());
+                { let java_arguments = (ROOT.clone(), SIZE[(scale - 1) as usize].clone(),); crate::org::allbinary::game::layer::resources::BasicGameResources::BasicGameResourcesDyn::append(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::resources::BasicGameResources::BasicGameResourcesDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1) };
             } else {
-                panic!("{:?}", format!("{}: {:?}", "Exception", (jcall!(StringMaker::new()).append(String::from("Invalid Value: ")).appendint(scale.clone()).toString())));
+                panic!("{:?}", format!("{}: {:?}", "Exception", ({ let java_argument = jcall!(StringMaker::new()).append(String::from("Invalid Value: ")).appendint(scale.clone()).toString(); java_argument })));
             }
         })) {
             Ok(_) => {}
@@ -86,13 +86,13 @@ impl BasicGameResources {
     // throws Exception
     pub fn append(&mut self, mut ROOT: String, mut sizeString: String) {
         let mut DESTROY: String = String::from("_destroy");
-        let mut string: String = self.getString();
-        jcall!(BasicGameResources_stringBuffer.with(Clone::clone)).delete(0, jcall!(BasicGameResources_stringBuffer.with(Clone::clone)).length());
+        let mut string: String = { let java_arguments = (); crate::org::allbinary::game::layer::resources::BasicGameResources::BasicGameResourcesDyn::getString(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::resources::BasicGameResources::BasicGameResourcesDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
+        { let java_receiver = BasicGameResources_stringBuffer.with(Clone::clone).clone(); let java_arguments = (0, jcall!(BasicGameResources_stringBuffer.with(Clone::clone)).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
         jcall!(BasicGameResources_stringBuffer.with(Clone::clone)).append(ROOT.clone());
         jcall!(BasicGameResources_stringBuffer.with(Clone::clone)).append(string.clone());
         jcall!(BasicGameResources_stringBuffer.with(Clone::clone)).append(sizeString.clone());
         self.RESOURCE = { let java_value = (jcall!(BasicGameResources_stringBuffer.with(Clone::clone)).toString()).clone(); java_value };
-        jcall!(BasicGameResources_stringBuffer.with(Clone::clone)).delete(0, jcall!(BasicGameResources_stringBuffer.with(Clone::clone)).length());
+        { let java_receiver = BasicGameResources_stringBuffer.with(Clone::clone).clone(); let java_arguments = (0, jcall!(BasicGameResources_stringBuffer.with(Clone::clone)).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
         jcall!(BasicGameResources_stringBuffer.with(Clone::clone)).append(ROOT.clone());
         jcall!(BasicGameResources_stringBuffer.with(Clone::clone)).append(DESTROY.clone());
         jcall!(BasicGameResources_stringBuffer.with(Clone::clone)).append(string.clone());
@@ -104,6 +104,26 @@ impl BasicGameResources {
     // throws Exception
     pub fn getString(&mut self) -> String {
         return jcall!(GameGraphicsResourceUtil::GameGraphicsResourceUtil::getInstance()).getName();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " BasicGameResources ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::resources::BasicGameResources::BasicGameResourcesDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::resources::BasicGameResources::BasicGameResourcesDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            RESOURCE: String::new(),
+            RESOURCE_DESTROY: String::new(),
+        }
     }
 }
 pub trait BasicGameResourcesDyn: std::any::Any {

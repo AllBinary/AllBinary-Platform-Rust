@@ -56,17 +56,15 @@ impl NumberStringHud {
     
 
     pub fn new_struct(mut prependString: String, mut max: i32, mut location: i32, mut direction: i32, mut bufferZone: i32, mut basicColor: Option<Rc<RefCell<BasicColor>>>) -> Self {
-        let mut this = Self {
-            base: BasicHud::new_struct(location.clone(), direction.clone(), bufferZone.clone(), basicColor.clone()),
-            primitiveLongUtil: None,
-            prependString: String::new(),
-            PREPEND_STRING: Vec::new(),
-            value: 0,
-            max: 0,
-            offset: 0,
-            valueString: Vec::new(),
-            valueTotalDigits: 0,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(prependString, max, location, direction, bufferZone, basicColor);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut prependString: String, mut max: i32, mut location: i32, mut direction: i32, mut bufferZone: i32, mut basicColor: Option<Rc<RefCell<BasicColor>>>) {
+        let this: &mut Self = self;
+    this.base.init_struct(location.clone(), direction.clone(), bufferZone.clone(), basicColor.clone());
         // super(...) is in the struct literal above
         this.prependString = prependString.clone();
         this.PREPEND_STRING = { let java_value = (prependString.chars().collect::<Vec<char>>()).clone(); java_value };
@@ -75,19 +73,20 @@ impl NumberStringHud {
         this.max = max.clone();
         this.value = 0;
         if direction == 0 {
-            panic!("{:?}", format!("{}: {:?}", "RuntimeException", (({ let java_field = jcall!(BasicHudFactory::getInstance()).DIRECTION_EXCEPTION.clone(); java_field }).clone())));
+            panic!("{:?}", format!("{}: {:?}", "RuntimeException", ({ let java_argument = ({ let java_field = jcall!(BasicHudFactory::getInstance()).DIRECTION_EXCEPTION.clone(); java_field }).clone(); java_argument })));
         }
-        this
     }
 
     pub fn new(mut prependString: String, mut max: i32, mut location: i32, mut direction: i32, mut bufferZone: i32, mut basicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(prependString, max, location, direction, bufferZone, basicColor))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(prependString, max, location, direction, bufferZone, basicColor);
+        this
     }
     
 
     pub fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
         let mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = jcall!(graphics).getFont();
-        self.offset = { let java_value = (jcall!(font).stringWidth(self.prependString.clone()) + MyFontProcessor::defaultCharWidth(font.clone())).clone(); java_value };
+        self.offset = { let java_value = (({ let java_value = crate::javax::microedition::lcdui::Font::Font::stringWidthOnReference((font).clone(), self.prependString.clone()); java_value }) + MyFontProcessor::defaultCharWidth(font.clone())).clone(); java_value };
         { let java_arguments = (graphics.clone(),); self.base.updateMeasurement(java_arguments.0) };
     }
     
@@ -98,7 +97,7 @@ impl NumberStringHud {
     
 
     pub fn add(&mut self, mut value: i32) {
-        { let java_arguments = (self.value + value,); self.set(java_arguments.0) };
+        { let java_arguments = (self.value + value,); crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn::set(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
 
@@ -113,7 +112,7 @@ impl NumberStringHud {
     
 
     pub fn reduce(&mut self, mut value: i32) {
-        { let java_arguments = (self.value - value,); self.set(java_arguments.0) };
+        { let java_arguments = (self.value - value,); crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn::set(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
 
@@ -123,18 +122,49 @@ impl NumberStringHud {
     
 
     pub fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) {
-        jcall!(self.myFontProcessor).process(graphics.clone());
+        { if self.myFontProcessor.as_ref().is_some_and(|current| { let processor = current.borrow(); let any: &dyn std::any::Any = &*processor; any.downcast_ref::<crate::org::allbinary::graphics::font::UpdateMyFontProcessor::UpdateMyFontProcessor>().and_then(|p| p.updateMeasurementProcessor.as_ref()).is_some_and(|target| crate::java::lang::JavaSelf::java_self_object_address(target.as_ptr() as *const () as usize) == crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self))) }) { self.updateMeasurement(graphics.clone()); } else { jcall!(self.myFontProcessor).process(graphics.clone()); } };
         let mut charArray: Vec<char> = self.PREPEND_STRING.clone();
         let mut len: i32 = (self.PREPEND_STRING.len() as i32).clone();
         let mut charArray2: Vec<char> = self.valueString.clone();
         let mut len2: i32 = self.valueTotalDigits.clone();
-        { let java_receiver = self.basicSetColorUtil.clone(); let java_arguments = (graphics.clone(), self.getBasicColorP(),); jcall!(java_receiver).setBasicColorP(java_arguments.0, java_arguments.1); };
+        { let java_receiver = self.basicSetColorUtil.clone(); let java_arguments = (graphics.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn::getBasicColorP(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument },); jcall!(java_receiver).setBasicColorP(java_arguments.0, java_arguments.1); };
         jcall!(graphics).drawChars(charArray.clone(), 0, len.clone(), x.clone(), y.clone(), 0);
         jcall!(graphics).drawChars(charArray2.clone(), 0, len2.clone(), x - self.offset, y.clone(), 0);
     }
     
 
     pub fn paintThreed(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn PaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn PaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " NumberStringHud BasicHud ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " NumberStringHud BasicHud ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: BasicHud::default_struct(),
+            primitiveLongUtil: None,
+            prependString: String::new(),
+            PREPEND_STRING: Vec::new(),
+            value: 0,
+            max: 0,
+            offset: 0,
+            valueString: Vec::new(),
+            valueTotalDigits: 0,
+        }
     }
 }
 impl std::ops::Deref for NumberStringHud {

@@ -58,7 +58,7 @@ impl EndGameProcessor {
     }
 
     pub fn new(mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(gameCanvas))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(gameCanvas)))))
     }
     
 
@@ -67,19 +67,42 @@ impl EndGameProcessor {
         if jcall!(self.gameCanvas).isHighScoreSubmitted() {
             if jcall!(jcall!(self.gameCanvas).getGameStateTimeHelper()).isElapsedTNT(self.WAIT.clone()) {
                 if match (&jcall!(self.gameCanvas).getGameState(), &({ let java_field = jcall!(self.gameStateFactory).SHOW_END_RESULT_GAME_STATE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                    let mut highScoresBase: Option<Rc<RefCell<dyn crate::org::allbinary::game::score::HighScoresHelperBase::HighScoresHelperBaseDyn>>> = panic!("ClassCastException: a Rust dyn HighScoresHelperBaseInterface cannot be cast to HighScoresHelperBase");
+                    let mut highScoresBase: Option<Rc<RefCell<dyn crate::org::allbinary::game::score::HighScoresHelperBase::HighScoresHelperBaseDyn>>> = (({ let java_field = jcall!(self.gameCanvas).as_AllBinaryGameCanvas_mut().highScoresHelper.clone(); java_field })).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::score::HighScoresHelperBase::HighScoresHelperBaseDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"));
                     let mut highScores: Option<Rc<RefCell<dyn crate::org::allbinary::game::score::HighScores::HighScoresDyn>>> = jcall!(highScoresBase).getSelectedHighScores();
                     if !match (&highScores, &NullHighScoresSingletonFactory::getInstance()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                         jcall!(highScoresBase).selectHighScores();
                         jcall!(jcall!(self.gameCanvas).getRealHighScoresPaintable()).setHighScores(highScores.clone());
                         jcall!(self.gameCanvas).setGameState(({ let java_field = jcall!(self.gameStateFactory).SHOW_HIGH_SCORE_GAME_STATE.clone(); java_field }).clone());
-                        { let java_receiver = self.gameCanvas.clone(); let java_arguments = (jcall!(self.gameCanvas).getRealHighScoresPaintable().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>),); jcall!(java_receiver).setHighScoresPaintable(java_arguments.0); };
+                        { let java_receiver = self.gameCanvas.clone(); let java_arguments = ({ let java_argument = jcall!(self.gameCanvas).getRealHighScoresPaintable().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>); java_argument },); jcall!(java_receiver).setHighScoresPaintable(java_arguments.0); };
                     }
                 } else if match (&jcall!(self.gameCanvas).getGameState(), &({ let java_field = jcall!(self.gameStateFactory).SHOW_HIGH_SCORE_GAME_STATE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                     jcall!(self.gameCanvas).setGameState(({ let java_field = jcall!(self.gameStateFactory).SHOW_END_RESULT_GAME_STATE.clone(); java_field }).clone());
-                    { let java_receiver = self.gameCanvas.clone(); let java_arguments = (NullPaintable::getInstance(),); jcall!(java_receiver).setHighScoresPaintable(java_arguments.0); };
+                    { let java_receiver = self.gameCanvas.clone(); let java_arguments = ({ let java_argument = NullPaintable::getInstance(); java_argument },); jcall!(java_receiver).setHighScoresPaintable(java_arguments.0); };
                 }
             }
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " EndGameProcessor Processor ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " EndGameProcessor Processor ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: Processor::default_struct(),
+            gameStateFactory: None,
+            gameCanvas: None,
+            WAIT: 0_i64,
         }
     }
 }

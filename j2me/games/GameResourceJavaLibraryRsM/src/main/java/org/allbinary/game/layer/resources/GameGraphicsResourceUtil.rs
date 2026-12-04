@@ -56,17 +56,19 @@ impl GameGraphicsResourceUtil {
         if match (&unsafe { GameGraphicsResourceUtil_instance.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             unsafe { *GameGraphicsResourceUtil_instance = crate::java_into_object(GameGraphicsResourceUtil::new()) };
         }
-        return { let java_object = (unsafe { GameGraphicsResourceUtil_instance.clone() }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<GameGraphicsResourceUtil>>>>().expect("ClassCastException").clone()) };
+        return { let java_object = (unsafe { GameGraphicsResourceUtil_instance.clone() }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::<Option<Rc<RefCell<GameGraphicsResourceUtil>>>>().expect("ClassCastException").clone() }) };
     }
     
 
     pub fn new_struct() -> Self {
-        let mut this = Self {
-            logUtil: None,
-            SPRITE: String::new(),
-            QUARTER: String::new(),
-            name: String::new(),
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct();
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self) {
+        let this: &mut Self = self;
         this.logUtil = LogUtil::getInstance();
         this.SPRITE = String::from("_sprite");
         this.QUARTER = String::from("_quarter");
@@ -82,11 +84,12 @@ impl GameGraphicsResourceUtil {
             jcall!(this.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
-        this
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
+        this
     }
     
 
@@ -112,7 +115,7 @@ impl GameGraphicsResourceUtil {
     pub fn getStringForFeature(&mut self, mut graphicsFeature: Option<Rc<RefCell<GraphicsFeature>>>) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         let mut graphicsFeatureFactory: Option<Rc<RefCell<GraphicsFeatureFactory>>> = GraphicsFeatureFactory::getInstance();
-        jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
+        { let java_receiver = stringBuffer.clone(); let java_arguments = (0, jcall!(stringBuffer).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
         if jcall!(features).isFeature(({ let java_field = jcall!(graphicsFeatureFactory).VECTOR_GRAPHICS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
         } else if jcall!(features).isFeature(({ let java_field = jcall!(graphicsFeatureFactory).IMAGE_GRAPHICS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
@@ -136,6 +139,26 @@ impl GameGraphicsResourceUtil {
 
     pub fn getName(&mut self) -> String {
         return self.name.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GameGraphicsResourceUtil ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            SPRITE: String::new(),
+            QUARTER: String::new(),
+            name: String::new(),
+        }
     }
 }
 

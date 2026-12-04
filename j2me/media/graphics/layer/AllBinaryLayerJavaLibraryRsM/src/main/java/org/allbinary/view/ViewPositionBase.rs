@@ -44,26 +44,47 @@ impl ViewPositionBase {
     }
 
     pub fn new(mut x: i32, mut y: i32, mut z: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(x, y, z))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(x, y, z)))))
     }
     
 
     pub fn getX2(&mut self) -> i32 {
-        return self.getX();
+        return { let java_arguments = (); crate::org::allbinary::graphics::GPoint::GPointDyn::getX(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
     }
     
 
     pub fn getY2(&mut self) -> i32 {
-        return self.getY();
+        return { let java_arguments = (); crate::org::allbinary::graphics::GPoint::GPointDyn::getY(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
     }
     
 
     pub fn getZ2(&mut self) -> i32 {
-        return self.getZ();
+        return { let java_arguments = (); crate::org::allbinary::graphics::GPoint::GPointDyn::getZ(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
     }
     
 
     pub fn setAllbinaryLayer(&mut self, mut allbinaryLayer: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) {
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " ViewPositionBase GPoint ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " ViewPositionBase GPoint ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: GPoint::default_struct(),
+        }
     }
 }
 impl std::ops::Deref for ViewPositionBase {

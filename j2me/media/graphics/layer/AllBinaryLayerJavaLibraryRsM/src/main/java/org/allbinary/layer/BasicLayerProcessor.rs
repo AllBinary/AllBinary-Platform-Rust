@@ -62,20 +62,28 @@ impl BasicLayerProcessor {
     
 
     pub fn add(&mut self, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) {
-        if !jcall!(self.list).contains(crate::java_into_object(layerInterface.clone())) {
-            jcall!(self.list).add(crate::java_into_object(layerInterface.clone()));
+        if !jcall!(self.list).contains(crate::java::lang::JavaSelf::java_box_reference(layerInterface.clone())) {
+            jcall!(self.list).add(crate::java::lang::JavaSelf::java_box_reference(layerInterface.clone()));
         }
     }
     
 
     // throws Exception
     pub fn process(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) {
-        panic!("{:?}", format!("{}: {:?}", "Exception", (({ let java_field = jcall!(CommonStrings::getInstance()).NOT_IMPLEMENTED.clone(); java_field }).clone())));
+        panic!("{:?}", format!("{}: {:?}", "Exception", ({ let java_argument = ({ let java_field = jcall!(CommonStrings::getInstance()).NOT_IMPLEMENTED.clone(); java_field }).clone(); java_argument })));
     }
     
 
     pub fn getList(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
         return self.list.clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            list: None,
+        }
     }
 }
 pub trait BasicLayerProcessorDyn: std::any::Any {

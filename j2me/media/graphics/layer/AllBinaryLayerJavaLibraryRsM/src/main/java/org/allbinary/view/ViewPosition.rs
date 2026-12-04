@@ -52,42 +52,68 @@ impl ViewPosition {
     }
 
     pub fn new(mut x: i32, mut y: i32, mut z: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(x, y, z))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(x, y, z)))))
     }
     
 
     pub fn getX(&mut self) -> i32 {
-        return jcall!(self.allbinaryLayer).getXP();
+        return crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::paint_coordinate(&self.allbinaryLayer, 0).unwrap_or_else(|| jcall!(self.allbinaryLayer).getXP());
     }
     
 
     pub fn getY(&mut self) -> i32 {
-        return jcall!(self.allbinaryLayer).getYP();
+        return crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::paint_coordinate(&self.allbinaryLayer, 1).unwrap_or_else(|| jcall!(self.allbinaryLayer).getYP());
     }
     
 
     pub fn getZ(&mut self) -> i32 {
-        return jcall!(self.allbinaryLayer).getZP();
+        return crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::paint_coordinate(&self.allbinaryLayer, 2).unwrap_or_else(|| jcall!(self.allbinaryLayer).getZP());
     }
     
 
     pub fn getX2(&mut self) -> i32 {
-        return self.getX() + ({ let java_value = jcall!(self.allbinaryLayer).getWidth(); java_value });
+        return ({ let java_value = { let java_arguments = (); crate::org::allbinary::graphics::GPoint::GPointDyn::getX(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::view::ViewPosition::ViewPositionDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_value }) + ({ let java_value = crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::paint_coordinate(&self.allbinaryLayer, 3).unwrap_or_else(|| jcall!(self.allbinaryLayer).getWidth()); java_value });
     }
     
 
     pub fn getY2(&mut self) -> i32 {
-        return self.getY() + ({ let java_value = jcall!(self.allbinaryLayer).getHeight(); java_value });
+        return ({ let java_value = { let java_arguments = (); crate::org::allbinary::graphics::GPoint::GPointDyn::getY(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::view::ViewPosition::ViewPositionDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_value }) + ({ let java_value = crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::paint_coordinate(&self.allbinaryLayer, 4).unwrap_or_else(|| jcall!(self.allbinaryLayer).getHeight()); java_value });
     }
     
 
     pub fn getZ2(&mut self) -> i32 {
-        return (((((self.getZ()) as i64) + ({ let java_value = jcall!(self.allbinaryLayer).getDepth(); java_value }))) as i32);
+        return (((({ let java_value = (({ let java_arguments = (); crate::org::allbinary::graphics::GPoint::GPointDyn::getZ(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::view::ViewPosition::ViewPositionDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }) as i64); java_value }) + ({ let java_value = jcall!(self.allbinaryLayer).getDepth(); java_value }))) as i32);
     }
     
 
     pub fn setAllbinaryLayer(&mut self, mut allbinaryLayer: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) {
-        self.allbinaryLayer = { let java_object = (allbinaryLayer).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>>().expect("ClassCastException").clone()) };
+        self.allbinaryLayer = { let erased = (allbinaryLayer).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>) }) };
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " ViewPosition ViewPositionBase GPoint ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::view::ViewPosition::ViewPositionDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::view::ViewPosition::ViewPositionDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " ViewPosition ViewPositionBase GPoint ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " ViewPosition ViewPositionBase GPoint ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: ViewPositionBase::default_struct(),
+            allbinaryLayer: None,
+        }
     }
 }
 impl std::ops::Deref for ViewPosition {

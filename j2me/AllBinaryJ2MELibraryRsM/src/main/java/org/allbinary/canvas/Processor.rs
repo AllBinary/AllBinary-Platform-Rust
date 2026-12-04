@@ -61,6 +61,12 @@ impl Processor {
     // throws Exception
     pub fn processt(&mut self, mut timeDelta: i64) {
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 pub trait ProcessorDyn: std::any::Any {
     fn as_Processor(&self) -> &Processor;

@@ -100,7 +100,7 @@ impl BaseResourceAnimationInterfaceFactoryInterfaceFactory {
     pub fn init(&mut self, mut level: i32) {
         let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
         { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(String::from("Available List of Animations: ")).append({ let java_argument = jcall!(self.hashtable).toString(); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).INIT.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-        self.setInitialized(true);
+        { let java_arguments = (true,); crate::org::allbinary::animation::resource::BaseResourceAnimationInterfaceFactoryInterfaceFactory::BaseResourceAnimationInterfaceFactoryInterfaceFactoryDyn::setInitialized(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::resource::BaseResourceAnimationInterfaceFactoryInterfaceFactory::BaseResourceAnimationInterfaceFactoryInterfaceFactoryDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
 
@@ -110,6 +110,7 @@ impl BaseResourceAnimationInterfaceFactoryInterfaceFactory {
     
 
     // throws Exception
+    #[cfg_attr(debug_assertions, track_caller)]
     pub fn add(&mut self, mut resource: String, mut animationInterfaceFactoryInterface: Option<Rc<RefCell<dyn BasicAnimationInterfaceFactoryInterface>>>) {
         if jcall!(self.hashtable).containsKey(crate::java_into_object(crate::java_into_object((resource).clone()))) {
             panic!("{:?}", format!("{}: {:?}", "Exception", ({ let java_argument = jcall!(StringMaker::new()).append(String::from("Resource Already Created: ")).append(resource.clone()).toString(); java_argument })));
@@ -124,7 +125,7 @@ impl BaseResourceAnimationInterfaceFactoryInterfaceFactory {
         if crate::java::lang::JavaSelf::java_is_null(&(basicAnimationInterfaceFactoryInterfaceCanBeNull)) {
             return unsafe { crate::org::allbinary::animation::NullAnimationFactory::NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORY.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn BasicAnimationInterfaceFactoryInterface>>);
         }
-        return { let java_object = (basicAnimationInterfaceFactoryInterfaceCanBeNull).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn BasicAnimationInterfaceFactoryInterface>>>>().expect("ClassCastException").clone()) };
+        return { let java_object = (basicAnimationInterfaceFactoryInterfaceCanBeNull).clone(); java_object.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } object.borrow().downcast_ref::<Option<Rc<RefCell<dyn BasicAnimationInterfaceFactoryInterface>>>>().expect("ClassCastException").clone() }) };
     }
     
 
@@ -241,6 +242,7 @@ pub trait BaseResourceAnimationInterfaceFactoryInterfaceFactoryDyn: std::any::An
     fn getName(&mut self) -> String { BaseResourceAnimationInterfaceFactoryInterfaceFactory::getName(self.as_BaseResourceAnimationInterfaceFactoryInterfaceFactory_mut()) }
     fn init(&mut self, mut level: i32) { BaseResourceAnimationInterfaceFactoryInterfaceFactory::init(self.as_BaseResourceAnimationInterfaceFactoryInterfaceFactory_mut(), level) }
     fn initImageCache(&mut self, mut imageCache: Option<Rc<RefCell<dyn crate::org::allbinary::image::ImageCache::ImageCacheDyn>>>, mut level: i32) { BaseResourceAnimationInterfaceFactoryInterfaceFactory::initImageCache(self.as_BaseResourceAnimationInterfaceFactoryInterfaceFactory_mut(), imageCache, level) }
+    #[cfg_attr(debug_assertions, track_caller)]
     fn add(&mut self, mut resource: String, mut animationInterfaceFactoryInterface: Option<Rc<RefCell<dyn BasicAnimationInterfaceFactoryInterface>>>) { BaseResourceAnimationInterfaceFactoryInterfaceFactory::add(self.as_BaseResourceAnimationInterfaceFactoryInterfaceFactory_mut(), resource, animationInterfaceFactoryInterface) }
     fn getBasicAnimationInterfaceFactoryInstance(&mut self, mut resource: String) -> Option<Rc<RefCell<dyn BasicAnimationInterfaceFactoryInterface>>> { BaseResourceAnimationInterfaceFactoryInterfaceFactory::getBasicAnimationInterfaceFactoryInstance(self.as_BaseResourceAnimationInterfaceFactoryInterfaceFactory_mut(), resource) }
     fn getRectangle(&mut self, mut resource: String) -> Option<Rc<RefCell<Rectangle>>> { BaseResourceAnimationInterfaceFactoryInterfaceFactory::getRectangle(self.as_BaseResourceAnimationInterfaceFactoryInterfaceFactory_mut(), resource) }

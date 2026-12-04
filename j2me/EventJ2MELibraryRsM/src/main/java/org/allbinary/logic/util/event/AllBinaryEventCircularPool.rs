@@ -46,7 +46,7 @@ impl AllBinaryEventCircularPool {
     }
 
     pub fn new(mut max: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(max))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(max)))))
     }
     
 
@@ -54,7 +54,27 @@ impl AllBinaryEventCircularPool {
         jcall!(self.circularIndexUtil).setIndex(0);
         let mut size: i32 = jcall!(self.circularIndexUtil).getSize();
         for index in (0..size) {
-            { let java_index = (index) as usize; self.OBJECT_ARRAY[java_index] = crate::java_into_object(jcall!(allBinaryEventObjectFactoryInterface).getInstance()); };
+            { let java_index = (index) as usize; self.OBJECT_ARRAY[java_index] = crate::java::lang::JavaSelf::java_box_reference(jcall!(allBinaryEventObjectFactoryInterface).getInstance()); };
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " AllBinaryEventCircularPool BaseCircularPool ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::cache::BaseCircularPool::BaseCircularPoolDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::cache::BaseCircularPool::BaseCircularPoolDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " AllBinaryEventCircularPool BaseCircularPool ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::cache::BaseCircularPool::BaseCircularPoolDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::cache::BaseCircularPool::BaseCircularPoolDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: BaseCircularPool::default_struct(),
         }
     }
 }

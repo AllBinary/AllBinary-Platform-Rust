@@ -57,6 +57,13 @@ impl InputProcessor {
 
     pub fn keyReleasedByDevice(&mut self, mut canvas: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>>, mut keyCode: i32, mut deviceId: i32) {
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            gameInputStrings: None,
+        }
+    }
 }
 pub trait InputProcessorDyn: std::any::Any {
     fn as_InputProcessor(&self) -> &InputProcessor;

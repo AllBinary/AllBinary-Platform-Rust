@@ -70,6 +70,12 @@ impl PickedUpLayerInterfaceFactoryBase {
     pub fn getPickedUpLayerType(&mut self) -> Option<Rc<RefCell<PickedUpLayerType>>> {
         panic!("{:?}", format!("{}: {:?}", "RuntimeException", ()));
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 pub trait PickedUpLayerInterfaceFactoryBaseDyn: std::any::Any + crate::org::allbinary::game::layer::pickup::PickedUpLayerInterfaceFactoryInterface::PickedUpLayerInterfaceFactoryInterface {
     fn as_PickedUpLayerInterfaceFactoryBase(&self) -> &PickedUpLayerInterfaceFactoryBase;

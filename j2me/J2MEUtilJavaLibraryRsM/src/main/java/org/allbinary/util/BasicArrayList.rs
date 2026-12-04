@@ -58,9 +58,9 @@ impl BasicArrayList {
             jcall!(stringBuffer).appendint(index.clone());
             jcall!(stringBuffer).append(BasicArrayList_SIZE.with(Clone::clone).clone());
             jcall!(stringBuffer).appendint(self.currentIndex.clone());
-            panic!("{:?}", format!("{}: {:?}", "IndexOutOfBoundsException", (jcall!(stringBuffer).toString())));
+            panic!("{:?}", format!("{}: {:?}", "IndexOutOfBoundsException", ({ let java_argument = jcall!(stringBuffer).toString(); java_argument })));
         }
-        { let java_arguments = (self.currentIndex + 1,); self.ensureCapacity(java_arguments.0) };
+        { let java_arguments = (self.currentIndex + 1,); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::ensureCapacity(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         
                 { let java_copy_source = self.objectArray[(index) as usize..(index + self.currentIndex - index) as usize].to_vec(); let java_copy_start = (index + 1) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); self.objectArray[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
         { let java_index = (index) as usize; self.objectArray[java_index] = element.clone(); };
@@ -69,7 +69,7 @@ impl BasicArrayList {
     
 
     pub fn add(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> bool {
-        { let java_arguments = (self.currentIndex + 1,); self.ensureCapacity(java_arguments.0) };
+        { let java_arguments = (self.currentIndex + 1,); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::ensureCapacity(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         { let java_index = ({ let value = self.currentIndex; self.currentIndex += 1; value }) as usize; self.objectArray[java_index] = anyType.clone(); };
         return true;
     }
@@ -82,7 +82,7 @@ impl BasicArrayList {
             jcall!(stringBuffer).appendint(index.clone());
             jcall!(stringBuffer).append(BasicArrayList_SIZE.with(Clone::clone).clone());
             jcall!(stringBuffer).appendint(self.currentIndex.clone());
-            panic!("{:?}", format!("{}: {:?}", "IndexOutOfBoundsException", (jcall!(stringBuffer).toString())));
+            panic!("{:?}", format!("{}: {:?}", "IndexOutOfBoundsException", ({ let java_argument = jcall!(stringBuffer).toString(); java_argument })));
         }
         let mut oldValue: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = self.objectArray[(index) as usize].clone();
         let mut numMoved: i32 = self.currentIndex - index - 1;
@@ -96,9 +96,9 @@ impl BasicArrayList {
     
 
     pub fn remove(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> bool {
-        if anyType.is_none() {
+        if crate::java::lang::JavaSelf::java_is_null(&(anyType)) {
             for index in (0..self.currentIndex) {
-                if self.objectArray[(index) as usize].is_none() {
+                if crate::java::lang::JavaSelf::java_is_null(&(self.objectArray[(index) as usize])) {
                     let mut numMoved: i32 = self.currentIndex - index - 1;
                     if numMoved > 0 {
                         
@@ -129,7 +129,7 @@ impl BasicArrayList {
         let mut result: bool = true;
         let mut size: i32 = jcall!(list).size();
         for index in (0..size) {
-            if { let java_arguments = (crate::java_into_object(jcall!(list).get(index.clone())),); self.remove(java_arguments.0) } {
+            if { let java_arguments = ({ let java_argument = crate::java_into_object(jcall!(list).get(index.clone())); java_argument },); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::remove(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) } {
             } else {
                 result = false;
             }
@@ -139,7 +139,7 @@ impl BasicArrayList {
     
 
     pub fn addAll2(&mut self, mut list: Option<Rc<RefCell<dyn BasicArrayListDyn>>>) -> bool {
-        { let java_arguments = (self.currentIndex + ({ let java_field = jcall!(list).as_BasicArrayList_mut().currentIndex.clone(); java_field }),); self.ensureCapacity(java_arguments.0) };
+        { let java_arguments = (self.currentIndex + ({ let java_field = jcall!(list).as_BasicArrayList_mut().currentIndex.clone(); java_field }),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::ensureCapacity(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         let mut listSize: i32 = ({ let java_field = jcall!(list).as_BasicArrayList_mut().currentIndex.clone(); java_field }).clone();
         for index in (0..listSize) {
             { let java_index = ({ let value = self.currentIndex; self.currentIndex += 1; value }) as usize; self.objectArray[java_index] = { let java_value = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_value }.clone(); };
@@ -150,13 +150,13 @@ impl BasicArrayList {
 
     pub fn addAllList(&mut self, mut list: Option<Rc<RefCell<dyn BasicArrayListDyn>>>) -> bool {
         let mut newObjectArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(list).toArray();
-        return self.addAll(newObjectArray.clone());
+        return { let java_arguments = (newObjectArray.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::addAll(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
 
     pub fn addAll(&mut self, mut newObjectArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>>) -> bool {
         let mut numSize: i32 = (newObjectArray.len() as i32).clone();
-        { let java_arguments = (self.currentIndex + numSize,); self.ensureCapacity(java_arguments.0) };
+        { let java_arguments = (self.currentIndex + numSize,); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::ensureCapacity(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         
                 { let java_copy_source = newObjectArray[(0) as usize..(0 + numSize) as usize].to_vec(); let java_copy_start = (self.currentIndex) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); self.objectArray[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
         self.currentIndex += numSize.clone();
@@ -185,9 +185,9 @@ impl BasicArrayList {
     
 
     pub fn indexOf(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> i32 {
-        if anyType.is_none() {
+        if crate::java::lang::JavaSelf::java_is_null(&(anyType)) {
             for i in (0..self.currentIndex) {
-                if self.objectArray[(i) as usize].is_none() {
+                if crate::java::lang::JavaSelf::java_is_null(&(self.objectArray[(i) as usize])) {
                     return i.clone();
                 }
             }
@@ -203,9 +203,9 @@ impl BasicArrayList {
     
 
     pub fn lastIndexOf(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> i32 {
-        if anyType.is_none() {
+        if crate::java::lang::JavaSelf::java_is_null(&(anyType)) {
             for i in (0..=self.currentIndex - 1).rev() {
-                if self.objectArray[(i) as usize].is_none() {
+                if crate::java::lang::JavaSelf::java_is_null(&(self.objectArray[(i) as usize])) {
                     return i.clone();
                 }
             }
@@ -227,7 +227,7 @@ impl BasicArrayList {
             jcall!(stringBuffer).appendint(index.clone());
             jcall!(stringBuffer).append(BasicArrayList_SIZE.with(Clone::clone).clone());
             jcall!(stringBuffer).appendint(self.currentIndex.clone());
-            panic!("{:?}", format!("{}: {:?}", "IndexOutOfBoundsException", (jcall!(stringBuffer).toString())));
+            panic!("{:?}", format!("{}: {:?}", "IndexOutOfBoundsException", ({ let java_argument = jcall!(stringBuffer).toString(); java_argument })));
         }
         return self.objectArray[(index) as usize].clone();
     }
@@ -240,7 +240,7 @@ impl BasicArrayList {
             jcall!(stringBuffer).appendint(index.clone());
             jcall!(stringBuffer).append(BasicArrayList_SIZE.with(Clone::clone).clone());
             jcall!(stringBuffer).appendint(self.currentIndex.clone());
-            panic!("{:?}", format!("{}: {:?}", "IndexOutOfBoundsException", (jcall!(stringBuffer).toString())));
+            panic!("{:?}", format!("{}: {:?}", "IndexOutOfBoundsException", ({ let java_argument = jcall!(stringBuffer).toString(); java_argument })));
         }
         let mut oldValue: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = self.objectArray[(index) as usize].clone();
         { let java_index = (index) as usize; self.objectArray[java_index] = element.clone(); };
@@ -267,7 +267,7 @@ impl BasicArrayList {
     
 
     pub fn contains(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> bool {
-        return self.indexOf(crate::java_into_object(anyType.clone())) >= 0;
+        return { let java_arguments = (anyType.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::indexOf(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) } >= 0;
     }
     
 
@@ -278,7 +278,7 @@ impl BasicArrayList {
 
     pub fn toArrayType(&mut self, mut objectArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>>) -> Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> {
         if (objectArray.len() as i32) < self.currentIndex {
-            return { let java_receiver = self.arrayUtil.clone(); let java_arguments = (self.objectArray.clone(), self.currentIndex.clone(), std::any::type_name_of_val(&objectArray),); let java_result = jcall!(java_receiver).copyOfType(java_arguments.0, java_arguments.1, java_arguments.2); java_result };
+            return { let java_receiver = self.arrayUtil.clone(); let java_arguments = (self.objectArray.clone(), self.currentIndex.clone(), { let java_argument = std::any::type_name_of_val(&objectArray); java_argument },); let java_result = jcall!(java_receiver).copyOfType(java_arguments.0, java_arguments.1, java_arguments.2); java_result };
         }
         
                 { let java_copy_source = self.objectArray[(0) as usize..(0 + self.currentIndex) as usize].to_vec(); let java_copy_start = (0) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); objectArray[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
@@ -290,12 +290,12 @@ impl BasicArrayList {
     
 
     pub fn clone(&mut self) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
-        let mut size: i32 = self.size();
+        let mut size: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
         let mut list: Option<Rc<RefCell<dyn BasicArrayListDyn>>> = BasicArrayListS::new(size.clone()).map(|reference| reference as Rc<RefCell<dyn BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn BasicArrayListDyn>>);
         let mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = None;
         for index in (0..size) {
             anyType = { let java_value = (self.objectArray[(index) as usize]).clone(); java_value }.clone();
-            jcall!(list).add(crate::java_into_object(anyType.clone()));
+            jcall!(list).add(anyType.clone());
         }
         return (|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(list.clone());
     }
@@ -305,10 +305,19 @@ impl BasicArrayList {
         let mut COMMA_SEP: String = ({ let java_field = jcall!(CommonSeps::getInstance()).COMMA_SEP.clone(); java_field }).clone();
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         for index in (0..self.currentIndex) {
-            jcall!(stringBuffer).append({ let java_object = (self.objectArray[(index) as usize]).clone(); let value = jcall!(java_object); let value = value.as_ref(); if let Some(text) = value.downcast_ref::<String>() { text.clone() } else if let Some(number) = value.downcast_ref::<i32>() { number.to_string() } else if let Some(number) = value.downcast_ref::<i64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f32>() { number.to_string() } else { format!("{:?}", value.type_id()) } });
+            jcall!(stringBuffer).append({ let java_argument = { let java_object = (self.objectArray[(index) as usize]).clone(); let value = jcall!(java_object); let value = value.as_ref(); if let Some(text) = value.downcast_ref::<String>() { text.clone() } else if let Some(number) = value.downcast_ref::<i32>() { number.to_string() } else if let Some(number) = value.downcast_ref::<i64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f32>() { number.to_string() } else { format!("{:?}", value.type_id()) } }; java_argument });
             jcall!(stringBuffer).append(COMMA_SEP.clone());
         }
         return jcall!(stringBuffer).toString();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            arrayUtil: None,
+            objectArray: Vec::new(),
+            currentIndex: 0,
+        }
     }
 }
 pub trait BasicArrayListDyn: std::any::Any {

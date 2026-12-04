@@ -48,17 +48,23 @@ impl CommandTextItem {
     
 
     pub fn new_struct(mut command: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>, mut layout: i32, mut altText: String, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Self {
-        let mut this = Self {
-            base: ABTextItem::new_struct(jcall!(command).getLabel(), layout.clone(), altText.clone(), backgroundBasicColor.clone(), foregroundBasicColor.clone()),
-            command: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(command, layout, altText, backgroundBasicColor, foregroundBasicColor);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut command: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>, mut layout: i32, mut altText: String, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) {
+        let this: &mut Self = self;
+    this.base.init_struct({ let java_argument = jcall!(command).getLabel(); java_argument }, layout.clone(), altText.clone(), backgroundBasicColor.clone(), foregroundBasicColor.clone());
         // super(...) is in the struct literal above
         this.command = command.clone();
-        this
     }
 
     pub fn new(mut command: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>, mut layout: i32, mut altText: String, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(command, layout, altText, backgroundBasicColor, foregroundBasicColor))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(command, layout, altText, backgroundBasicColor, foregroundBasicColor);
+        this
     }
     
 
@@ -69,6 +75,52 @@ impl CommandTextItem {
 
     pub fn getCommand(&mut self) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>> {
         return self.command.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::item::ABCustomItemInterface::ABCustomItemInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItemInterface::ABCustomItemInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::item::CustomItemInterface::CustomItemInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::item::CustomItemInterface::CustomItemInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " CommandTextItem ABTextItem TextItem CustomCustomItem ABCustomItem CustomItem ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::item::ABTextItem::ABTextItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABTextItem::ABTextItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::item::TextItem::TextItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::item::TextItem::TextItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::item::CustomCustomItem::CustomCustomItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::item::CustomCustomItem::CustomCustomItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::item::CustomItem::CustomItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::item::CustomItem::CustomItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " CommandTextItem ABTextItem TextItem CustomCustomItem ABCustomItem CustomItem ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::item::ABTextItem::ABTextItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABTextItem::ABTextItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::item::TextItem::TextItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::item::TextItem::TextItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::item::CustomCustomItem::CustomCustomItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::item::CustomCustomItem::CustomCustomItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::item::CustomItem::CustomItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::item::CustomItem::CustomItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " CommandTextItem ABTextItem TextItem CustomCustomItem ABCustomItem CustomItem ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::item::TextItem::TextItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::item::TextItem::TextItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::item::CustomCustomItem::CustomCustomItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::item::CustomCustomItem::CustomCustomItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::item::CustomItem::CustomItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::item::CustomItem::CustomItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " CommandTextItem ABTextItem TextItem CustomCustomItem ABCustomItem CustomItem ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::item::CustomCustomItem::CustomCustomItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::item::CustomCustomItem::CustomCustomItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::item::CustomItem::CustomItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::item::CustomItem::CustomItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " CommandTextItem ABTextItem TextItem CustomCustomItem ABCustomItem CustomItem ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::item::CustomItem::CustomItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::item::CustomItem::CustomItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " CommandTextItem ABTextItem TextItem CustomCustomItem ABCustomItem CustomItem ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::item::CustomItem::CustomItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::item::CustomItem::CustomItemDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: ABTextItem::default_struct(),
+            command: None,
+        }
     }
 }
 impl std::ops::Deref for CommandTextItem {

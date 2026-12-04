@@ -88,7 +88,7 @@ impl HighScoreNamePersistanceSingleton {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -122,8 +122,8 @@ impl HighScoreNamePersistanceSingleton {
     pub fn delete(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut gameInfo: Option<Rc<RefCell<GameInfo>>>, mut deleteId: i32) {
         let mut recordStore: Option<Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>> = unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordStore::NullRecordStore_NULL_RECORD_STORE.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>);
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("Deleting: ")).appendint(deleteId.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).delete.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-            recordStore = { let java_value = (RecordStore::openRecordStore(self.getRecordId(abeClientInformation.clone()), true)).clone(); java_value };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(String::from("Deleting: ")).appendint(deleteId.clone()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).delete.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            recordStore = { let java_value = (RecordStore::openRecordStore({ let java_argument = self.getRecordId(abeClientInformation.clone()); java_argument }, true)).clone(); java_value };
             jcall!(recordStore).deleteRecord(deleteId.clone());
         })) {
             Ok(_) => {}
@@ -134,7 +134,7 @@ impl HighScoreNamePersistanceSingleton {
             }
         }
         { // finally
-            if recordStore.is_some() {
+            if !crate::java::lang::JavaSelf::java_is_null(&(recordStore)) {
                 PreLogUtil::put(String::from("Closing RecordStore"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).delete.clone(); java_field }).clone());
                 jcall!(recordStore).closeRecordStore();
             }
@@ -152,22 +152,22 @@ impl HighScoreNamePersistanceSingleton {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             if self.name == ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }) {
                 let mut LOADING_ID: String = String::from("Loading id: ");
-                recordStore = { let java_value = (RecordStore::openRecordStore(self.getRecordId(abeClientInformation.clone()), true)).clone(); java_value };
-                let mut recordEnum: Option<Rc<RefCell<dyn RecordEnumeration>>> = jcall!(recordStore).enumerateRecords(unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordFilter::NullRecordFilter_NULL_RECORD_FILTER.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordFilter::RecordFilter>>), crate::org::allbinary::game::configuration::persistance::NullRecordComparator::NullRecordComparator_NULL_RECORD_COMPARATOR.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordComparator::RecordComparator>>), true);
+                recordStore = { let java_value = (RecordStore::openRecordStore({ let java_argument = self.getRecordId(abeClientInformation.clone()); java_argument }, true)).clone(); java_value };
+                let mut recordEnum: Option<Rc<RefCell<dyn RecordEnumeration>>> = { use crate::org::microemu::util::RecordStoreImpl::RecordStoreImpl; let receiver = (recordStore).clone(); if let Some(store) = crate::java::lang::JavaSelf::java_interface_cast::<RecordStoreImpl, _>(&receiver) { RecordStoreImpl::enumerateRecordsOnReference(Some(store), unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordFilter::NullRecordFilter_NULL_RECORD_FILTER.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordFilter::RecordFilter>>), crate::org::allbinary::game::configuration::persistance::NullRecordComparator::NullRecordComparator_NULL_RECORD_COMPARATOR.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordComparator::RecordComparator>>), true) } else { jcall!(receiver).enumerateRecords(unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordFilter::NullRecordFilter_NULL_RECORD_FILTER.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordFilter::RecordFilter>>), crate::org::allbinary::game::configuration::persistance::NullRecordComparator::NullRecordComparator_NULL_RECORD_COMPARATOR.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordComparator::RecordComparator>>), true) } };
                 let mut smallIntegerSingletonFactory: Option<Rc<RefCell<SmallIntegerSingletonFactory>>> = SmallIntegerSingletonFactory::getInstance();
                 let mut recordAsBytes: Vec<i8> = Vec::new();
                 let mut byteArrayInputStream: Option<Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>> = None;
                 let mut inputStream: Option<Rc<RefCell<DataInputStream>>> = None;
                 while jcall!(recordEnum).hasNextElement() {
                     let mut id: i32 = jcall!(recordEnum).nextRecordId();
-                    { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(LOADING_ID.clone()).appendint(id.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).LOAD.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                    { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(LOADING_ID.clone()).appendint(id.clone()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).LOAD.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                     recordAsBytes = { let java_value = (jcall!(self.tsUtil).getRecord(crate::java_into_object(recordStore.clone()), id.clone())).clone(); java_value };
                     byteArrayInputStream = crate::java::io::InputStream::InputStream::new1(recordAsBytes.clone()).map(|reference| reference as Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>);
                     inputStream = DataInputStream::new(byteArrayInputStream.clone());
                     while jcall!(inputStream).available() > 0 {
                         self.name = { let java_value = (jcall!(inputStream).readUTF()).clone(); java_value };
                     }
-                    { let java_receiver = self.nameBasicArrayList.clone(); let java_arguments = (crate::java_into_object(jcall!(smallIntegerSingletonFactory).getAt(id.clone())),); jcall!(java_receiver).add(java_arguments.0); };
+                    { let java_receiver = self.nameBasicArrayList.clone(); let java_arguments = ({ let java_argument = crate::java_into_object(jcall!(smallIntegerSingletonFactory).getAt(id.clone())); java_argument },); jcall!(java_receiver).add(java_arguments.0); };
                 }
             }
         })) {
@@ -176,12 +176,12 @@ impl HighScoreNamePersistanceSingleton {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             { let java_arguments = (abeClientInformation.clone(), gameInfo.clone(), self.name.clone(),); self.save(java_arguments.0, java_arguments.1, java_arguments.2) };
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }).clone()).append(jcall!(ExceptionUtil::getInstance()).getStackTrace(e.clone())).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).LOAD.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }).clone()).append({ let java_argument = jcall!(ExceptionUtil::getInstance()).getStackTrace(e.clone()); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).LOAD.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             }
         }
         { // finally
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                if recordStore.is_some() {
+                if !crate::java::lang::JavaSelf::java_is_null(&(recordStore)) {
                     PreLogUtil::put(String::from("Closing RecordStore"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).LOAD.clone(); java_field }).clone());
                     jcall!(recordStore).closeRecordStore();
                 }
@@ -201,8 +201,8 @@ impl HighScoreNamePersistanceSingleton {
     pub fn save(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut gameInfo: Option<Rc<RefCell<GameInfo>>>, mut name: String) {
         let mut recordStore: Option<Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>> = unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordStore::NullRecordStore_NULL_RECORD_STORE.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>);
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("Saving: ")).append(name.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).SAVE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-            recordStore = { let java_value = (RecordStore::openRecordStore(self.getRecordId(abeClientInformation.clone()), true)).clone(); java_value };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(String::from("Saving: ")).append(name.clone()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).SAVE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            recordStore = { let java_value = (RecordStore::openRecordStore({ let java_argument = self.getRecordId(abeClientInformation.clone()); java_argument }, true)).clone(); java_value };
             let mut byteArrayOutputStream: Option<Rc<RefCell<crate::java::io::OutputStream::OutputStream>>> = crate::java::io::OutputStream::OutputStream::new();
             let mut outputStream: Option<Rc<RefCell<DataOutputStream>>> = DataOutputStream::new(byteArrayOutputStream.clone());
             jcall!(outputStream).writeUTF(name.clone());
@@ -219,7 +219,7 @@ impl HighScoreNamePersistanceSingleton {
         }
         { // finally
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                if recordStore.is_some() {
+                if !crate::java::lang::JavaSelf::java_is_null(&(recordStore)) {
                     PreLogUtil::put(String::from("Closing RecordStore"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).SAVE.clone(); java_field }).clone());
                     jcall!(recordStore).closeRecordStore();
                 }
@@ -231,6 +231,29 @@ impl HighScoreNamePersistanceSingleton {
                 jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).SAVE.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
                 }
             }
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " HighScoreNamePersistanceSingleton ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            tsUtil: None,
+            commonStrings: None,
+            platformRecordIdUtil: None,
+            RECORD_ID: String::new(),
+            name: String::new(),
+            nameBasicArrayList: None,
         }
     }
 }

@@ -64,27 +64,20 @@ impl TouchButton {
 
     // throws Exception
     pub fn createButton(mut touchButtonInput: Option<Rc<RefCell<TouchButtonInput>>>, mut touchButtonResource: Option<Rc<RefCell<dyn crate::org::allbinary::input::motion::button::TouchButtonResource::TouchButtonResourceDyn>>>, mut rawRectangle: Option<Rc<RefCell<Rectangle>>>, mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>>, mut xBorder: i32, mut yBorder: i32) -> Option<Rc<RefCell<dyn TouchButtonDyn>>> {
-        return TouchButton::new(touchButtonInput.clone(), jcall!(jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).get(({ let java_field = jcall!(touchButtonResource).as_TouchButtonResource_mut().RESOURCE.clone(); java_field }).clone())).getInstance(0), jcall!(jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).get(({ let java_field = jcall!(touchButtonResource).as_TouchButtonResource_mut().HINT.clone(); java_field }).clone())).getInstance(0), rawRectangle.clone(), cellPosition.clone(), xBorder.clone(), yBorder.clone()).map(|reference| reference as Rc<RefCell<dyn TouchButtonDyn>>);
+        return TouchButton::new(touchButtonInput.clone(), { let java_argument = jcall!({ let receiver = jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).get(({ let java_field = jcall!(touchButtonResource).as_TouchButtonResource_mut().RESOURCE.clone(); java_field }).clone()); receiver }).getInstance(0); java_argument }, { let java_argument = jcall!({ let receiver = jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).get(({ let java_field = jcall!(touchButtonResource).as_TouchButtonResource_mut().HINT.clone(); java_field }).clone()); receiver }).getInstance(0); java_argument }, rawRectangle.clone(), cellPosition.clone(), xBorder.clone(), yBorder.clone()).map(|reference| reference as Rc<RefCell<dyn TouchButtonDyn>>);
     }
     
 
     pub fn new_struct(mut touchButtonInput: Option<Rc<RefCell<TouchButtonInput>>>, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut hintAnimationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut rawRectangle: Option<Rc<RefCell<Rectangle>>>, mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>>, mut xBorder: i32, mut yBorder: i32) -> Self {
-        let mut this = Self {
-            base: Paintable::new_struct(),
-            logUtil: None,
-            commonStrings: None,
-            touchButtonInput: None,
-            animationInterface: None,
-            hintAnimationInterface: None,
-            rawRectangle: None,
-            xBorder: 0,
-            yBorder: 0,
-            rectangleP: None,
-            cellPositionP: None,
-            animationX: 0,
-            animationY: 0,
-            hintAnimationY: 0,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(touchButtonInput, animationInterface, hintAnimationInterface, rawRectangle, cellPosition, xBorder, yBorder);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut touchButtonInput: Option<Rc<RefCell<TouchButtonInput>>>, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut hintAnimationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut rawRectangle: Option<Rc<RefCell<Rectangle>>>, mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>>, mut xBorder: i32, mut yBorder: i32) {
+        let this: &mut Self = self;
+    this.base = Paintable::new_struct();
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
         this.rectangleP = crate::org::allbinary::graphics::RectangleFactory::RectangleFactory_SINGLETON.with(Clone::clone).clone();
@@ -95,13 +88,14 @@ impl TouchButton {
         this.cellPositionP = cellPosition.clone();
         this.xBorder = xBorder.clone();
         this.yBorder = yBorder.clone();
-        this.updateRectangle();
-        { let java_receiver = this.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(String::from("Created: ")).append(this.toString()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-        this
+        { let java_arguments = (); crate::org::allbinary::input::motion::button::TouchButton::TouchButtonDyn::updateRectangle(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::input::motion::button::TouchButton::TouchButtonDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this)) };
+        { let java_receiver = this.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(String::from("Created: ")).append({ let java_argument = { let java_arguments = (); <dyn crate::org::allbinary::input::motion::button::TouchButton::TouchButtonDyn>::toString(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::input::motion::button::TouchButton::TouchButtonDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this)) }; java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
     }
 
     pub fn new(mut touchButtonInput: Option<Rc<RefCell<TouchButtonInput>>>, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut hintAnimationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut rawRectangle: Option<Rc<RefCell<Rectangle>>>, mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>>, mut xBorder: i32, mut yBorder: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(touchButtonInput, animationInterface, hintAnimationInterface, rawRectangle, cellPosition, xBorder, yBorder))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(touchButtonInput, animationInterface, hintAnimationInterface, rawRectangle, cellPosition, xBorder, yBorder);
+        this
     }
     
 
@@ -118,9 +112,9 @@ impl TouchButton {
     pub fn updateRectangle(&mut self) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut pointFactory: Option<Rc<RefCell<PointFactory>>> = PointFactory::getInstance();
-            let mut x: i32 = jcall!(self.rawRectangle).getWidth() * jcall!(self.cellPositionP).getColumn();
-            let mut y: i32 = jcall!(self.rawRectangle).getHeight() * jcall!(self.cellPositionP).getRow();
-            self.rectangleP = { let java_value = (Rectangle::new(jcall!(pointFactory).createXY(x + self.xBorder, y + self.yBorder), jcall!(self.rawRectangle).getWidth(), jcall!(self.rawRectangle).getHeight())).clone(); java_value };
+            let mut x: i32 = ({ let java_value = jcall!(self.rawRectangle).getWidth(); java_value }) * jcall!(self.cellPositionP).getColumn();
+            let mut y: i32 = ({ let java_value = jcall!(self.rawRectangle).getHeight(); java_value }) * jcall!(self.cellPositionP).getRow();
+            self.rectangleP = { let java_value = (Rectangle::new({ let java_argument = jcall!(pointFactory).createXY(x + self.xBorder, y + self.yBorder); java_argument }, { let java_argument = jcall!(self.rawRectangle).getWidth(); java_argument }, { let java_argument = jcall!(self.rawRectangle).getHeight(); java_argument })).clone(); java_value };
             let mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = jcall!(self.rectangleP).getPoint();
             self.animationX = { let java_value = (jcall!(point).getX()).clone(); java_value };
             self.animationY = { let java_value = (jcall!(point).getY()).clone(); java_value };
@@ -155,14 +149,49 @@ impl TouchButton {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         let mut stringUtil: Option<Rc<RefCell<StringUtil>>> = StringUtil::getInstance();
         jcall!(stringBuffer).append(String::from("TouchButton: "));
-        jcall!(stringBuffer).append({ let java_argument = jcall!(stringUtil).toString(crate::java_into_object(self.getRectangle())); java_argument });
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = { let java_receiver = stringUtil.clone(); let java_arguments = ({ let java_argument = crate::java::lang::JavaSelf::java_box_reference({ let java_arguments = (); crate::org::allbinary::input::motion::button::TouchButton::TouchButtonDyn::getRectangle(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::input::motion::button::TouchButton::TouchButtonDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }); java_argument },); let java_result = jcall!(java_receiver).toString(java_arguments.0); java_result }; java_argument },); jcall!(java_receiver).append(java_arguments.0); };
         jcall!(stringBuffer).append(String::from(" CellPosition: "));
-        jcall!(stringBuffer).append(jcall!(stringUtil).toString(crate::java_into_object(self.cellPositionP.clone())));
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(self.cellPositionP.clone())); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
         jcall!(stringBuffer).append(String::from(" xBorder: "));
         jcall!(stringBuffer).appendint(self.xBorder.clone());
         jcall!(stringBuffer).append(String::from(" yBorder: "));
         jcall!(stringBuffer).appendint(self.yBorder.clone());
         return jcall!(stringBuffer).toString();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " TouchButton Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::input::motion::button::TouchButton::TouchButtonDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::input::motion::button::TouchButton::TouchButtonDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " TouchButton Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: Paintable::default_struct(),
+            logUtil: None,
+            commonStrings: None,
+            touchButtonInput: None,
+            animationInterface: None,
+            hintAnimationInterface: None,
+            rawRectangle: None,
+            xBorder: 0,
+            yBorder: 0,
+            rectangleP: None,
+            cellPositionP: None,
+            animationX: 0,
+            animationY: 0,
+            hintAnimationY: 0,
+        }
     }
 }
 impl std::ops::Deref for TouchButton {

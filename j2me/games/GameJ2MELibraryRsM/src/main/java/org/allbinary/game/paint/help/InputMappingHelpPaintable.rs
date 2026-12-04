@@ -140,8 +140,8 @@ impl InputMappingHelpPaintable {
             jcall!(updateMyFontProperties).sepArray[(index) as usize] = vec![String::new(); (size2) as usize];
             jcall!(updateMyFontProperties).sepWidthArray[(index) as usize] = vec![0; (size2) as usize];
             for index2 in (0..size2) {
-                input = { let java_value = ({ let erased = (jcall!(list).as_BasicArrayList_mut().objectArray[(index2) as usize]).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::input::Input::Input>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>) }) }).clone(); java_value };
-                jcall!(updateMyFontProperties).inputDeltaXArray[(index) as usize][(index2) as usize] = crate::javax::microedition::lcdui::Font::Font::stringWidthOnReference((font).clone(), jcall!(input).getName());
+                input = { let java_value = ({ let erased = (jcall!(list).as_BasicArrayList_mut().objectArray[(index2) as usize]).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::input::Input::Input>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>) }) }).clone(); java_value };
+                jcall!(updateMyFontProperties).inputDeltaXArray[(index) as usize][(index2) as usize] = crate::javax::microedition::lcdui::Font::Font::stringWidthOnReference((font).clone(), { let java_argument = jcall!(input).getName(); java_argument });
                 jcall!(updateMyFontProperties).sepArray[(index) as usize][(index2) as usize] = self.EMPTY_STRING.clone();
                 if index2 + 1 < jcall!(list).size() {
                     if jcall!(list).size() == 2 {
@@ -166,7 +166,7 @@ impl InputMappingHelpPaintable {
 
     pub fn update(&mut self, mut selectedGameKey: Option<Rc<RefCell<GameKey>>>, mut selectedInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) {
         let mut stringMaker: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(stringMaker).append(({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }).clone()).append(String::from("selected GameKey: ")).append({ let java_argument = jcall!(self.stringUtil).toString(crate::java_into_object(selectedGameKey.clone())); java_argument }).append(String::from(" Input: ")).append({ let java_argument = jcall!(self.stringUtil).toString(crate::java_into_object(selectedInput.clone())); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(stringMaker).append(({ let java_field = jcall!(CommonLabels::getInstance()).START_LABEL.clone(); java_field }).clone()).append(String::from("selected GameKey: ")).append({ let java_argument = jcall!(self.stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(selectedGameKey.clone())); java_argument }).append(String::from(" Input: ")).append({ let java_argument = jcall!(self.stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(selectedInput.clone())); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         let mut gameKeyMapping: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>>> = jcall!(PlatformInputMappingFactory::getInstance()).getPersistentInputMappingInstance();
         let mut size: i32 = (self.gameInputMappingArray.len() as i32).clone();
         let mut keyInfo: Vec<String> = vec![String::new(); (size) as usize];
@@ -179,7 +179,7 @@ impl InputMappingHelpPaintable {
         for index in (0..size) {
             gameInputMapping = { let java_value = (self.gameInputMappingArray[(index) as usize]).clone(); java_value }.clone();
             gameKey = { let java_value = (jcall!(gameInputMapping).getGameKey()).clone(); java_value };
-            list = { let java_value = (jcall!(jcall!(gameKeyMapping).getInputMapping()).getMappedInput(gameKey.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>))).clone(); java_value };
+            list = { let java_value = (jcall!({ let receiver = jcall!(gameKeyMapping).getInputMapping(); receiver }).getMappedInput(gameKey.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>))).clone(); java_value };
             let mut size2: i32 = jcall!(list).size();
             inputBasicColorArray[(index) as usize] = vec![None; (size2) as usize];
             for index2 in (0..size2) {
@@ -187,12 +187,12 @@ impl InputMappingHelpPaintable {
             }
             if match (&gameKey, &selectedGameKey) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 { let java_receiver = stringMaker.clone(); let java_arguments = (0, jcall!(stringMaker).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
-                { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(stringMaker).append(String::from("Found: selected GameKey: ")).append({ let java_argument = jcall!(self.stringUtil).toString(crate::java_into_object(selectedGameKey.clone())); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(stringMaker).append(String::from("Found: selected GameKey: ")).append({ let java_argument = jcall!(self.stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(selectedGameKey.clone())); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 actionBasicColor[(index) as usize] = self.selectedBasicColor.clone();
-                let mut indexOfSelectedInput: i32 = jcall!(list).indexOf(crate::java_into_object(selectedInput.clone()));
+                let mut indexOfSelectedInput: i32 = jcall!(list).indexOf(crate::java::lang::JavaSelf::java_box_reference(selectedInput.clone()));
                 if indexOfSelectedInput >= 0 {
                     { let java_receiver = stringMaker.clone(); let java_arguments = (0, jcall!(stringMaker).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
-                    { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(stringMaker).append(String::from("Found: selected Input: ")).append({ let java_argument = jcall!(self.stringUtil).toString(crate::java_into_object(selectedInput.clone())); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                    { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(stringMaker).append(String::from("Found: selected Input: ")).append({ let java_argument = jcall!(self.stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(selectedInput.clone())); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                     inputBasicColorArray[(index) as usize][(indexOfSelectedInput) as usize] = self.selectedBasicColor.clone();
                 }
             } else {
@@ -214,8 +214,8 @@ impl InputMappingHelpPaintable {
         let mut key: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>> = None;
         let mut size: i32 = jcall!(keyList).size();
         for index in (0..size) {
-            key = { let java_value = ({ let erased = (jcall!(keyList).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::input::Input::Input>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>) }) }).clone(); java_value };
-            jcall!(stringBuffer).append({ let java_argument = jcall!(key).getName(); java_argument });
+            key = { let java_value = ({ let erased = (jcall!(keyList).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::input::Input::Input>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>) }) }).clone(); java_value };
+            { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(key).getName(); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
             if index + 1 < jcall!(keyList).size() {
                 if jcall!(keyList).size() == 2 {
                     jcall!(stringBuffer).append(InputMappingHelpPaintable_AND.with(Clone::clone).clone());
@@ -233,9 +233,9 @@ impl InputMappingHelpPaintable {
     
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        jcall!(self.myFontProcessor).process(graphics.clone());
+        { if self.myFontProcessor.as_ref().is_some_and(|current| { let processor = current.borrow(); let any: &dyn std::any::Any = &*processor; any.downcast_ref::<crate::org::allbinary::graphics::font::UpdateMyFontProcessor::UpdateMyFontProcessor>().and_then(|p| p.updateMeasurementProcessor.as_ref()).is_some_and(|target| crate::java::lang::JavaSelf::java_self_object_address(target.as_ptr() as *const () as usize) == crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self))) }) { self.updateMeasurement(graphics.clone()); } else { jcall!(self.myFontProcessor).process(graphics.clone()); } };
         let mut halfWidth: i32 = jcall!(self.displayInfo).getLastHalfWidth();
-        jcall!(graphics).setColor(jcall!(self.basicColor).intValue());
+        { let java_receiver = graphics.clone(); let java_arguments = (jcall!(self.basicColor).intValue(),); jcall!(java_receiver).setColor(java_arguments.0); };
         jcall!(graphics).drawString(self.title.clone(), halfWidth - self.titleBeginWidth, ({ let java_field = jcall!(self.updateMyFontProperties).charHeight.clone(); java_field }).clone(), self.anchor.clone());
         let mut inputInfo: Vec<String> = self.inputInfo.clone();
         let mut size: i32 = (inputInfo.len() as i32).clone();
@@ -253,17 +253,17 @@ impl InputMappingHelpPaintable {
             list = { let java_value = (self.keyMappingArray[(index) as usize]).clone(); java_value }.clone();
             size2 = { let java_value = (jcall!(list).size()).clone(); java_value };
             beginWidth = { let java_value = (jcall!(self.updateMyFontProperties).keymappingBeginWidthArray[(index) as usize]).clone(); java_value }.clone();
-            jcall!(graphics).setColor(jcall!(self.actionBasicColor[(index) as usize]).intValue());
+            { let java_receiver = graphics.clone(); let java_arguments = (jcall!(self.actionBasicColor[(index) as usize]).intValue(),); jcall!(java_receiver).setColor(java_arguments.0); };
             actionString = { let java_value = (jcall!(self.updateMyFontProperties).actionStringArray[(index) as usize]).clone(); java_value }.clone();
             jcall!(graphics).drawString(actionString.clone(), halfWidth - beginWidth + deltaX, y.clone(), self.anchor.clone());
             deltaX += jcall!(self.updateMyFontProperties).actionStringDeltaXArray[(index) as usize].clone();
             for index2 in (0..size2) {
-                input = { let java_value = ({ let erased = (jcall!(list).as_BasicArrayList_mut().objectArray[(index2) as usize]).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::input::Input::Input>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>) }) }).clone(); java_value };
-                jcall!(graphics).setColor(jcall!(self.inputBasicColorArray[(index) as usize][(index2) as usize]).intValue());
-                jcall!(graphics).drawString(jcall!(input).getName(), halfWidth - beginWidth + deltaX, y.clone(), self.anchor.clone());
+                input = { let java_value = ({ let erased = (jcall!(list).as_BasicArrayList_mut().objectArray[(index2) as usize]).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::input::Input::Input>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>) }) }).clone(); java_value };
+                { let java_receiver = graphics.clone(); let java_arguments = (jcall!(self.inputBasicColorArray[(index) as usize][(index2) as usize]).intValue(),); jcall!(java_receiver).setColor(java_arguments.0); };
+                { let java_receiver = graphics.clone(); let java_arguments = ({ let java_argument = jcall!(input).getName(); java_argument }, halfWidth - beginWidth + deltaX, y.clone(), self.anchor.clone(),); jcall!(java_receiver).drawString(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
                 deltaX += jcall!(self.updateMyFontProperties).inputDeltaXArray[(index) as usize][(index2) as usize].clone();
                 sep = { let java_value = (jcall!(self.updateMyFontProperties).sepArray[(index) as usize][(index2) as usize]).clone(); java_value }.clone();
-                jcall!(graphics).setColor(jcall!(self.basicColor).intValue());
+                { let java_receiver = graphics.clone(); let java_arguments = (jcall!(self.basicColor).intValue(),); jcall!(java_receiver).setColor(java_arguments.0); };
                 jcall!(graphics).drawString(sep.clone(), halfWidth - beginWidth + deltaX, y.clone(), self.anchor.clone());
                 deltaX += jcall!(self.updateMyFontProperties).sepWidthArray[(index) as usize][(index2) as usize].clone();
             }

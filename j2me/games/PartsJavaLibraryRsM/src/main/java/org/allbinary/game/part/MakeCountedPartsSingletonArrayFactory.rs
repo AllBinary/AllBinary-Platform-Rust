@@ -60,7 +60,7 @@ impl MakeCountedPartsSingletonArrayFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -79,8 +79,8 @@ impl MakeCountedPartsSingletonArrayFactory {
         let mut layerInterfaceFactoryInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::CountedPickedUpLayerInterfaceFactoryDyn>>> = None;
         let mut size: i32 = jcall!(countedBasicArrayList).size();
         for index in (0..size) {
-            layerInterfaceFactoryInterface = { let java_value = ({ let java_object = (jcall!(countedBasicArrayList).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::CountedPickedUpLayerInterfaceFactoryDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
-            jcall!(self.list).add(crate::java_into_object(CountedLayerInterfaceFactoryPart::new(0, layerInterfaceFactoryInterface.clone())));
+            layerInterfaceFactoryInterface = { let java_value = ({ let erased = (jcall!(countedBasicArrayList).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::CountedPickedUpLayerInterfaceFactoryDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::CountedPickedUpLayerInterfaceFactory>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::CountedPickedUpLayerInterfaceFactoryDyn>>) }) }).clone(); java_value };
+            jcall!(self.list).add(crate::java::lang::JavaSelf::java_box_reference(CountedLayerInterfaceFactoryPart::new(0, layerInterfaceFactoryInterface.clone())));
         }
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(String::from("Total Parts: "));
@@ -92,9 +92,27 @@ impl MakeCountedPartsSingletonArrayFactory {
         let mut newPartInterfaceArray: Vec<Option<Rc<RefCell<dyn PartInterface>>>> = vec![None; (jcall!(self.list).size()) as usize];
         let mut newSize: i32 = (newPartInterfaceArray.len() as i32).clone();
         for index in (0..newSize) {
-            newPartInterfaceArray[(index) as usize] = { let java_object = (jcall!(self.list).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn PartInterface>>>>().expect("ClassCastException").clone()) };
+            newPartInterfaceArray[(index) as usize] = { let java_object = (jcall!(self.list).get(index.clone())).clone(); java_object.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } object.borrow().downcast_ref::<Option<Rc<RefCell<dyn PartInterface>>>>().expect("ClassCastException").clone() }) };
         }
         return newPartInterfaceArray.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " MakeCountedPartsSingletonArrayFactory ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            list: None,
+        }
     }
 }
 

@@ -70,26 +70,30 @@ impl GameOptionsForm {
     
 
     pub fn new_struct(mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>, mut title: String, mut backgrounBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Self {
-        let mut this = Self {
-            base: CommandForm::new_struct(commandListener.clone(), title.clone(), backgrounBasicColor.clone(), foregroundBasicColor.clone()),
-            meUtil: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(commandListener, title, backgrounBasicColor, foregroundBasicColor);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>, mut title: String, mut backgrounBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) {
+        let this: &mut Self = self;
+    this.base.init_struct(commandListener.clone(), title.clone(), backgrounBasicColor.clone(), foregroundBasicColor.clone());
         this.meUtil = MIDPUtil::getInstance();
         // super(...) is in the struct literal above
         jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         this.addConfiguration();
         let mut gameFeatureFormUtil: Option<Rc<RefCell<GameFeatureFormUtil>>> = GameFeatureFormUtil::getInstance();
-        this
+        jcall!(gameFeatureFormUtil).addChoiceGroup(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::graphics::displayable::screen::CommandForm::CommandFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*this)), { let java_argument = jcall!(GameFeatureChoiceGroups::getExclusiveInstance()).get(); java_argument }, crate::javax::microedition::lcdui::Choice::Choice_EXCLUSIVE.with(Clone::clone).clone());
+        jcall!(gameFeatureFormUtil).addChoiceGroup(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::graphics::displayable::screen::CommandForm::CommandFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*this)), { let java_argument = jcall!(GameFeatureChoiceGroups::getMultipleInstance()).get(); java_argument }, crate::javax::microedition::lcdui::Choice::Choice_MULTIPLE.with(Clone::clone).clone());
+        { let java_arguments = (commandListener.clone(),); this.initCommands(java_arguments.0) };
+        { let java_arguments = (GameFeatureItemStateListener::new(crate::java::lang::JavaSelf::java_self::<crate::org::allbinary::game::configuration::GameOptionsForm::GameOptionsForm>(crate::java::lang::JavaSelf::java_self_address(&*this))).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::ItemStateListener::ItemStateListener>>),); this.setItemStateListener(java_arguments.0) };
+        this.addTextFieldsIfSimulated();
     }
 
     pub fn new(mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>, mut title: String, mut backgrounBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(commandListener.clone(), title.clone(), backgrounBasicColor.clone(), foregroundBasicColor.clone()))));
-            let mut gameFeatureFormUtil: Option<Rc<RefCell<GameFeatureFormUtil>>> = GameFeatureFormUtil::getInstance();
-            jcall!(gameFeatureFormUtil).addChoiceGroup(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::screen::CommandForm::CommandFormDyn>>), jcall!(GameFeatureChoiceGroups::getExclusiveInstance()).get(), crate::javax::microedition::lcdui::Choice::Choice_EXCLUSIVE.with(Clone::clone).clone());
-            jcall!(gameFeatureFormUtil).addChoiceGroup(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::screen::CommandForm::CommandFormDyn>>), jcall!(GameFeatureChoiceGroups::getMultipleInstance()).get(), crate::javax::microedition::lcdui::Choice::Choice_MULTIPLE.with(Clone::clone).clone());
-            jcall!(this).initCommands(commandListener.clone());
-            jcall!(this).setItemStateListener(GameFeatureItemStateListener::new(this.clone()).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::ItemStateListener::ItemStateListener>>));
-            jcall!(this).addTextFieldsIfSimulated();
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(commandListener, title, backgrounBasicColor, foregroundBasicColor);
         this
     }
     
@@ -104,11 +108,11 @@ impl GameOptionsForm {
     pub fn addTextFieldsIfSimulated(&mut self) {
         let mut key: String = ({ let java_field = jcall!(OrientationData::getInstance()).ORIENTATION_SENSOR_INPUT.clone(); java_field }).clone();
         let mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> = jcall!(GameFeatureChoiceGroups::getExclusiveInstance()).get();
-        if hashtable.is_some() {
+        if !crate::java::lang::JavaSelf::java_is_null(&(hashtable)) {
             let mut listCanBeNull: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(hashtable).get(crate::java_into_object(key.clone()));
-            if listCanBeNull.is_some() {
-                let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_object = (listCanBeNull).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>().expect("ClassCastException").clone()) };
-                if jcall!(list).contains(crate::java_into_object(({ let java_field = jcall!(SensorFeatureFactory::getInstance()).SIMULATED_ORIENTATION_SENSORS.clone(); java_field }).clone())) {
+            if !crate::java::lang::JavaSelf::java_is_null(&(listCanBeNull)) {
+                let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let erased = (listCanBeNull).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::util::BasicArrayList::BasicArrayList>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>) }) };
+                if jcall!(list).contains(crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(SensorFeatureFactory::getInstance()).SIMULATED_ORIENTATION_SENSORS.clone(); java_field }).clone())) {
                     self.addTextFields();
                 }
             }
@@ -123,9 +127,9 @@ impl GameOptionsForm {
         let mut gameConfigurationTextInput: Option<Rc<RefCell<GameConfigurationTextInput>>> = None;
         let mut textField: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::TextField::TextFieldDyn>>> = None;
         for index in (0..size) {
-            gameConfigurationTextInput = { let java_value = ({ let java_object = (jcall!(hashtable).get(crate::java_into_object((objectArray[(index) as usize]).clone()))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<GameConfigurationTextInput>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
-            textField = { let java_value = (TextField::new(jcall!(gameConfigurationTextInput).getLabel(), jcall!(gameConfigurationTextInput).getText(), 30, crate::javax::microedition::lcdui::TextField::TextField_ANY.with(Clone::clone).clone()).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::TextField::TextFieldDyn>>)).clone(); java_value };
-            jcall!(self.meUtil).appendItem(None /* Java this: a &mut self method has no Rc of itself */, textField.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Item::ItemDyn>>));
+            gameConfigurationTextInput = { let java_value = ({ let java_object = (jcall!(hashtable).get(crate::java_into_object((objectArray[(index) as usize]).clone()))).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::<Option<Rc<RefCell<GameConfigurationTextInput>>>>().expect("ClassCastException").clone() }) }).clone(); java_value };
+            textField = { let java_value = (TextField::new({ let java_argument = jcall!(gameConfigurationTextInput).getLabel(); java_argument }, { let java_argument = jcall!(gameConfigurationTextInput).getText(); java_argument }, 30, crate::javax::microedition::lcdui::TextField::TextField_ANY.with(Clone::clone).clone()).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::TextField::TextFieldDyn>>)).clone(); java_value };
+            self.appendItem((textField).clone().map(|item| item as Rc<RefCell<dyn crate::javax::microedition::lcdui::Item::ItemDyn>>));
         }
     }
     
@@ -140,13 +144,13 @@ impl GameOptionsForm {
         let mut gameConfiguration: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>> = None;
         let mut gauge: Option<Rc<RefCell<GameConfigurationGauge>>> = None;
         for index in (0..size) {
-            gameConfiguration = { let java_value = ({ let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
-            jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).append(NAME.clone()).append(jcall!(gameConfiguration).toString()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), METHOD_NAME.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            gameConfiguration = { let java_value = ({ let erased = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::configuration::GameConfiguration::GameConfiguration>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>) }) }).clone(); java_value };
+            { let java_receiver = stringMaker.clone(); let java_arguments = (0, jcall!(stringMaker).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(stringMaker).append(NAME.clone()).append({ let java_argument = jcall!(gameConfiguration).toString(); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), METHOD_NAME.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             gauge = GameConfigurationGauge::new(gameConfiguration.clone());
             jcall!(gauge).setDefaultCommand(GAUGE_CHANGE.clone());
-            jcall!(gauge).setItemCommandListener(GameFeatureItemCommandListener::new(None /* Java this: a &mut self method has no Rc of itself */).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::ItemCommandListener::ItemCommandListener>>));
-            jcall!(self.meUtil).appendItem(None /* Java this: a &mut self method has no Rc of itself */, gauge.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Item::ItemDyn>>));
+            jcall!(gauge).setItemCommandListener(GameFeatureItemCommandListener::new(crate::java::lang::JavaSelf::java_self::<crate::org::allbinary::game::configuration::GameOptionsForm::GameOptionsForm>(crate::java::lang::JavaSelf::java_self_address(&*self))).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::ItemCommandListener::ItemCommandListener>>));
+            self.appendItem((gauge).clone().map(|item| item as Rc<RefCell<dyn crate::javax::microedition::lcdui::Item::ItemDyn>>));
         }
     }
     
@@ -166,16 +170,16 @@ impl GameOptionsForm {
         let mut item: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Item::ItemDyn>>> = None;
         for index in (0..size) {
             item = self.get(index.clone());
-            if (item).is_some() /* instanceof GameConfigurationGauge */ {
+            if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::allbinary::game::configuration::GameConfigurationGauge::GameConfigurationGauge, _>(&(item)).is_some() {
                 jcall!(GameConfigurationUtil::GameConfigurationUtil::getInstance()).update((item).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<GameConfigurationGauge>() }, "ClassCastException: not a GameConfigurationGauge"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<GameConfigurationGauge>) } }));
-            } else if (item).is_some() /* instanceof TextField */ {
-                GameConfigurationTextInput::update((|| -> _ { panic!("ClassCastException: a Rust dyn Item cannot be cast to TextField") })());
+            } else if crate::java::lang::JavaSelf::java_interface_cast::<dyn crate::javax::microedition::lcdui::TextField::TextFieldDyn, _>(&(item)).is_some() {
+                GameConfigurationTextInput::update((item).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::javax::microedition::lcdui::TextField::TextFieldDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class")));
             }
         }
         jcall!(GameConfigurationUtil::GameConfigurationUtil::getInstance()).updateCompetitionValue();
         let mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashtable();
         let mut SCALE: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>> = ({ let java_field = jcall!(GameConfigurationCentral::GameConfigurationCentral::getInstance()).SCALE.clone(); java_field }).clone();
-        jcall!(hashtable).put(crate::java_into_object(jcall!(SCALE).getName()), crate::java_into_object((((jcall!(SCALE).getValue()).unwrap() as i32)).to_string()));
+        jcall!(hashtable).put({ let java_argument = crate::java_into_object(jcall!(SCALE).getName()); java_argument }, crate::java_into_object(({ let java_argument = ((jcall!(SCALE).getValue()).unwrap() as i32); java_argument }).to_string()));
         let mut keyValuePersistance: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::persistance::KeyValuePersistance::KeyValuePersistanceDyn>>> = GameConfigurationPersistanceSingleton::getInstance().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::persistance::KeyValuePersistance::KeyValuePersistanceDyn>>);
         jcall!(keyValuePersistance).clear();
         jcall!(keyValuePersistance).loadAll(abeClientInformation.clone());
@@ -186,6 +190,45 @@ impl GameOptionsForm {
         for index in (0..size2) {
             integer = { let java_value = ({ let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<i32>().copied().or_else(|| object.downcast_ref::<Option<i32>>().copied().flatten()).expect("ClassCastException") }) }).clone(); java_value };
             jcall!(keyValuePersistance).delete(abeClientInformation.clone(), ((integer).unwrap() as i32));
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::displayable::canvas::MenuListener::MenuListener>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::MenuListener::MenuListener>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::displayable::command::MyCommandInterface::MyCommandInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::command::MyCommandInterface::MyCommandInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GameOptionsForm CommandForm Form Screen Displayable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::displayable::screen::CommandForm::CommandFormDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::screen::CommandForm::CommandFormDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Form::FormDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Form::FormDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Screen::ScreenDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Screen::ScreenDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GameOptionsForm CommandForm Form Screen Displayable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::displayable::screen::CommandForm::CommandFormDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::screen::CommandForm::CommandFormDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Form::FormDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Form::FormDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Screen::ScreenDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Screen::ScreenDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " GameOptionsForm CommandForm Form Screen Displayable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Form::FormDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Form::FormDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Screen::ScreenDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Screen::ScreenDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " GameOptionsForm CommandForm Form Screen Displayable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Screen::ScreenDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Screen::ScreenDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " GameOptionsForm CommandForm Form Screen Displayable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: CommandForm::default_struct(),
+            meUtil: None,
         }
     }
 }
@@ -203,6 +246,7 @@ impl crate::javax::microedition::lcdui::Displayable::DisplayableDyn for GameOpti
     fn addCommand(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>) { crate::org::allbinary::graphics::displayable::screen::CommandForm::CommandForm::addCommand(crate::org::allbinary::graphics::displayable::screen::CommandForm::CommandFormDyn::as_CommandForm_mut(self), p1) }
     fn getWidth(&mut self) -> i32 { crate::javax::microedition::lcdui::Form::Form::getWidth(crate::javax::microedition::lcdui::Form::FormDyn::as_Form_mut(self)) }
     fn getHeight(&mut self) -> i32 { crate::javax::microedition::lcdui::Form::Form::getHeight(crate::javax::microedition::lcdui::Form::FormDyn::as_Form_mut(self)) }
+    fn getCommands(&mut self) -> Option<Rc<RefCell<crate::Vector<crate::JavaObject>>>> { crate::javax::microedition::lcdui::Form::Form::getCommands(crate::javax::microedition::lcdui::Form::FormDyn::as_Form_mut(self)) }
     fn hideNotify(&mut self) { crate::javax::microedition::lcdui::Form::Form::hideNotify(crate::javax::microedition::lcdui::Form::FormDyn::as_Form_mut(self)) }
     fn keyPressed(&mut self, p1: i32) { crate::javax::microedition::lcdui::Form::Form::keyPressed(crate::javax::microedition::lcdui::Form::FormDyn::as_Form_mut(self), p1) }
     fn keyRepeated(&mut self, p1: i32) { crate::javax::microedition::lcdui::Screen::Screen::keyRepeated(crate::javax::microedition::lcdui::Screen::ScreenDyn::as_Screen_mut(self), p1) }

@@ -67,7 +67,7 @@ impl DrawVerticalStringUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -79,7 +79,7 @@ impl DrawVerticalStringUtil {
     pub fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut string: String) {
         let mut openGLFeatureUtil: Option<Rc<RefCell<OpenGLFeatureUtil>>> = OpenGLFeatureUtil::getInstance();
         let mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = jcall!(graphics).getFont();
-        self.charHeight = { let java_value = (jcall!(font).getHeight()).clone(); java_value };
+        self.charHeight = { let java_value = (crate::javax::microedition::lcdui::Font::Font::getHeightOnReference((font).clone())).clone(); java_value };
         self.offsetY = 0;
         if J2MEUtil::isHTML() {
             self.charHeight += 1;
@@ -96,7 +96,7 @@ impl DrawVerticalStringUtil {
         for index in (0..=size - 1).rev() {
             aChar = { let java_value = (string.chars().nth((index.clone()) as usize).unwrap()).clone(); java_value };
             if jcall!(openGLFeatureUtil).isAnyThreed() {
-                offsetXArray[(index) as usize] = jcall!(font).charWidth(aChar.clone()) / 2;
+                offsetXArray[(index) as usize] = crate::javax::microedition::lcdui::Font::Font::charWidthOnReference((font).clone(), aChar.clone()) / 2;
             }
         }
         self.offsetXArray = offsetXArray.clone();
@@ -114,7 +114,7 @@ impl DrawVerticalStringUtil {
     
 
     pub fn drawCenterString(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut string: String, mut offset: i32, mut length: i32, mut x: i32, mut y: i32) {
-        let mut width: i32 = (jcall!(jcall!(graphics).getFont()).substringWidth(string.clone(), offset.clone(), length.clone()) >> 1);
+        let mut width: i32 = (crate::javax::microedition::lcdui::Font::Font::substringWidthOnReference(({ let receiver = jcall!(graphics).getFont(); receiver }).clone(), string.clone(), offset.clone(), length.clone()) >> 1);
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             jcall!(graphics).drawSubstring(string.clone(), offset.clone(), length.clone(), x - width, y.clone(), self.anchor.clone());
         })) {
@@ -122,7 +122,7 @@ impl DrawVerticalStringUtil {
             Err(e) => {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
-            PreLogUtil::put(jcall!(StringMaker::new()).append(String::from("Exception: stringLength: ")).appendint((string.chars().count() as i32)).append(String::from(" offset: ")).appendint(offset.clone()).append(String::from(" currentLength: ")).appendint(length.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("drawCenterString"));
+            PreLogUtil::put({ let java_argument = jcall!(StringMaker::new()).append(String::from("Exception: stringLength: ")).appendint((string.chars().count() as i32)).append(String::from(" offset: ")).appendint(offset.clone()).append(String::from(" currentLength: ")).appendint(length.clone()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("drawCenterString"));
             }
         }
     }
@@ -133,7 +133,7 @@ impl DrawVerticalStringUtil {
         for index in (0..(stringArray.len() as i32)) {
             let mut string: String = stringArray[(index) as usize].clone();
             if string != self.EMPTY_STRING {
-                let mut width: i32 = jcall!(jcall!(graphics).getFont()).stringWidth(string.clone());
+                let mut width: i32 = crate::javax::microedition::lcdui::Font::Font::stringWidthOnReference(({ let receiver = jcall!(graphics).getFont(); receiver }).clone(), string.clone());
                 let mut minTotalLines: i32 = 1;
                 if width > maxWidth {
                     minTotalLines = (width / maxWidth) + 1;
@@ -160,6 +160,27 @@ impl DrawVerticalStringUtil {
                 }
                 extraLines -= 1;
             }
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " DrawVerticalStringUtil ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            EMPTY_STRING: String::new(),
+            anchor: 0,
+            charHeight: 0,
+            offsetY: 0,
+            offsetXArray: Vec::new(),
         }
     }
 }

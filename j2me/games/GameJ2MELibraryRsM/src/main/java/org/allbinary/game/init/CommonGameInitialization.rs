@@ -57,7 +57,7 @@ impl CommonGameInitialization {
     }
 
     pub fn new(mut resourceInitializationArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::resource::ResourceInitialization::ResourceInitializationDyn>>>>, mut portion: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(resourceInitializationArray, portion))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(resourceInitializationArray, portion)))))
     }
     
 
@@ -65,7 +65,7 @@ impl CommonGameInitialization {
     pub fn init(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>, mut level: i32) {
         { let java_arguments = (abeClientInformation.clone(), commandListener.clone(), level.clone(),); self.base.init(java_arguments.0, java_arguments.1, java_arguments.2) };
         let mut resourceLoadingLevelFactory: Option<Rc<RefCell<ResourceLoadingLevelFactory>>> = ResourceLoadingLevelFactory::getInstance();
-        if !self.isGameInitialized() && level == jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_ALL.clone(); java_field })).getLevel() {
+        if ({ let java_value = !self.isGameInitialized(); java_value }) && level == jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_ALL.clone(); java_field })).getLevel() {
             self.setGameInitialized(true);
             let mut progressCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>>> = ProgressCanvasFactory::getInstance();
             jcall!(SmallIntegerSingletonFactory::getInstance()).init();
@@ -74,8 +74,8 @@ impl CommonGameInitialization {
             jcall!(progressCanvas).addNormalPortion(50, String::from("Points"));
             AngleFactory::getInstance();
             jcall!(progressCanvas).addNormalPortion(50, String::from("Angles"));
-            self.initGame();
-            jcall!(self.resourceInitializationArray[(self.GAME_RESOURCES) as usize]).as_ResourceInitialization_mut().init();
+            CommonGameInitializationDyn::initGame(crate::java::lang::JavaSelf::java_self_dyn::<dyn CommonGameInitializationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self));
+            crate::org::allbinary::init::InitInterface::InitInterface::init(&mut *jcall!(self.resourceInitializationArray[(self.GAME_RESOURCES) as usize]));
         }
         { let java_arguments = (level.clone(),); self.base.resourceInitialization(java_arguments.0) };
     }
@@ -84,6 +84,29 @@ impl CommonGameInitialization {
     // throws Exception
     pub fn initGame(&mut self) {
         panic!("{:?}", format!("{}: {:?}", "Exception", (({ let java_field = jcall!(self.commonStrings).NOT_IMPLEMENTED.clone(); java_field }).clone())));
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::init::GameInitializationInterface::GameInitializationInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::init::GameInitializationInterface::GameInitializationInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " CommonGameInitialization BaseGameInitialization ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::init::CommonGameInitialization::CommonGameInitializationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::init::CommonGameInitialization::CommonGameInitializationDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " CommonGameInitialization BaseGameInitialization ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: BaseGameInitialization::default_struct(),
+            commonStrings: None,
+        }
     }
 }
 impl std::ops::Deref for CommonGameInitialization {

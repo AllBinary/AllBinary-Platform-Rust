@@ -69,9 +69,16 @@ impl DestroyEventCircularStaticPool {
 
     // throws Exception
     pub fn getInstanceForLayer(&mut self, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) -> Option<Rc<RefCell<DestroyedEvent>>> {
-        let mut destroyedEvent: Option<Rc<RefCell<DestroyedEvent>>> = { let java_object = (jcall!(self.EVENT_POOL).getNextInstance()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<DestroyedEvent>>>>().expect("ClassCastException").clone()) };
+        let mut destroyedEvent: Option<Rc<RefCell<DestroyedEvent>>> = { let java_object = (jcall!(self.EVENT_POOL).getNextInstance()).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(parent) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>>() { return parent.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<DestroyedEvent, _>(parent).expect("ClassCastException: incompatible Java class")); } boxed.downcast_ref::<Option<Rc<RefCell<DestroyedEvent>>>>().expect("ClassCastException").clone() }) };
         jcall!(destroyedEvent).setLayerInterfaceForCircularStaticPool(layerInterface.clone());
         return destroyedEvent.clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            EVENT_POOL: None,
+        }
     }
 }
 

@@ -72,7 +72,7 @@ impl GameConfigurationUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -85,7 +85,7 @@ impl GameConfigurationUtil {
     pub fn change(&mut self, mut gameOptionsForm: Option<Rc<RefCell<GameOptionsForm>>>, mut gauge: Option<Rc<RefCell<GameConfigurationGauge>>>) {
         self.update(gauge.clone());
         let mut gameConfigurationSingleton: Option<Rc<RefCell<GameConfigurationSingleton>>> = GameConfigurationSingleton::getInstance();
-        let mut gameConfiguration: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>> = jcall!(gameConfigurationSingleton).getInstanceByName(jcall!(gauge).getLabel());
+        let mut gameConfiguration: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>> = jcall!(gameConfigurationSingleton).getInstanceByName({ let java_argument = jcall!(gauge).getLabel(); java_argument });
         self.updateChallange(gameOptionsForm.clone(), gameConfiguration.clone());
     }
     
@@ -93,14 +93,14 @@ impl GameConfigurationUtil {
     // throws Exception
     pub fn update(&mut self, mut gauge: Option<Rc<RefCell<GameConfigurationGauge>>>) {
         let mut gameConfigurationSingleton: Option<Rc<RefCell<GameConfigurationSingleton>>> = GameConfigurationSingleton::getInstance();
-        let mut gameConfiguration: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>> = jcall!(gameConfigurationSingleton).getInstanceByName(jcall!(gauge).getLabel());
+        let mut gameConfiguration: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>> = jcall!(gameConfigurationSingleton).getInstanceByName({ let java_argument = jcall!(gauge).getLabel(); java_argument });
         let mut smallIntegerSingletonFactory: Option<Rc<RefCell<SmallIntegerSingletonFactory>>> = SmallIntegerSingletonFactory::getInstance();
-        let mut value: Option<i32> = jcall!(smallIntegerSingletonFactory).getAt(jcall!(gauge).getValue() + ((jcall!(gameConfiguration).getMinValue()).unwrap() as i32));
+        let mut value: Option<i32> = jcall!(smallIntegerSingletonFactory).getAt(({ let java_value = jcall!(gauge).getValue(); java_value }) + ((jcall!(gameConfiguration).getMinValue()).unwrap() as i32));
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(self.GAUGE_UPDATE.clone());
-        jcall!(stringBuffer).append(jcall!(gameConfiguration).getName());
+        jcall!(stringBuffer).append({ let java_argument = jcall!(gameConfiguration).getName(); java_argument });
         jcall!(stringBuffer).append(self.FROM.clone());
-        jcall!(stringBuffer).appendint(((jcall!(gameConfiguration).getValue()).unwrap() as i32));
+        jcall!(stringBuffer).appendint({ let java_argument = ((jcall!(gameConfiguration).getValue()).unwrap() as i32); java_argument });
         jcall!(stringBuffer).append(self.TO.clone());
         jcall!(stringBuffer).appendint(((value).unwrap() as i32));
         { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
@@ -111,15 +111,15 @@ impl GameConfigurationUtil {
     // throws Exception
     pub fn setDefault(&mut self, mut gauge: Option<Rc<RefCell<GameConfigurationGauge>>>) {
         let mut gameConfigurationSingleton: Option<Rc<RefCell<GameConfigurationSingleton>>> = GameConfigurationSingleton::getInstance();
-        let mut gameConfiguration: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>> = jcall!(gameConfigurationSingleton).getInstanceByName(jcall!(gauge).getLabel());
+        let mut gameConfiguration: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>> = jcall!(gameConfigurationSingleton).getInstanceByName({ let java_argument = jcall!(gauge).getLabel(); java_argument });
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(String::from("Gauge Default: "));
-        jcall!(stringBuffer).append(jcall!(gameConfiguration).getName());
+        jcall!(stringBuffer).append({ let java_argument = jcall!(gameConfiguration).getName(); java_argument });
         jcall!(stringBuffer).append(self.TO.clone());
-        jcall!(stringBuffer).appendint(((jcall!(gameConfiguration).getDefaultValue()).unwrap() as i32));
+        jcall!(stringBuffer).appendint({ let java_argument = ((jcall!(gameConfiguration).getDefaultValue()).unwrap() as i32); java_argument });
         { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setDefault"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-        jcall!(gauge).setValue(((jcall!(gameConfiguration).getDefaultValue()).unwrap() as i32) - ((jcall!(gameConfiguration).getMinValue()).unwrap() as i32));
-        jcall!(gameConfiguration).setValue(jcall!(gameConfiguration).getDefaultValue());
+        jcall!(gauge).setValue(({ let java_value = ((jcall!(gameConfiguration).getDefaultValue()).unwrap() as i32); java_value }) - ((jcall!(gameConfiguration).getMinValue()).unwrap() as i32));
+        { let java_receiver = gameConfiguration.clone(); let java_arguments = ({ let java_argument = jcall!(gameConfiguration).getDefaultValue(); java_argument },); jcall!(java_receiver).setValue(java_arguments.0); };
     }
     
 
@@ -129,25 +129,25 @@ impl GameConfigurationUtil {
         let mut gameConfigurationCentral: Option<Rc<RefCell<GameConfigurationCentral>>> = GameConfigurationCentral::getInstance();
         if match (&gameConfiguration, &({ let java_field = jcall!(gameConfigurationCentral).CHALLENGE_LEVEL.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updateChallange"));
-            jcall!(({ let java_field = jcall!(gameConfigurationCentral).COLLIDE_DAMAGE.clone(); java_field })).setValue(jcall!(gameConfiguration).getValue());
-            jcall!(({ let java_field = jcall!(gameConfigurationCentral).ATTACK_CHALLENGE_LEVEL.clone(); java_field })).setValue(jcall!(gameConfiguration).getValue());
-            jcall!(({ let java_field = jcall!(gameConfigurationCentral).DURABILITY_CHALLENGE_LEVEL.clone(); java_field })).setValue(jcall!(gameConfiguration).getValue());
-            jcall!(({ let java_field = jcall!(gameConfigurationCentral).SPEED_CHALLENGE_LEVEL.clone(); java_field })).setValue(jcall!(gameConfiguration).getValue());
+            { let java_receiver = ({ let java_field = jcall!(gameConfigurationCentral).COLLIDE_DAMAGE.clone(); java_field }).clone(); let java_arguments = ({ let java_argument = jcall!(gameConfiguration).getValue(); java_argument },); jcall!(java_receiver).setValue(java_arguments.0); };
+            { let java_receiver = ({ let java_field = jcall!(gameConfigurationCentral).ATTACK_CHALLENGE_LEVEL.clone(); java_field }).clone(); let java_arguments = ({ let java_argument = jcall!(gameConfiguration).getValue(); java_argument },); jcall!(java_receiver).setValue(java_arguments.0); };
+            { let java_receiver = ({ let java_field = jcall!(gameConfigurationCentral).DURABILITY_CHALLENGE_LEVEL.clone(); java_field }).clone(); let java_arguments = ({ let java_argument = jcall!(gameConfiguration).getValue(); java_argument },); jcall!(java_receiver).setValue(java_arguments.0); };
+            { let java_receiver = ({ let java_field = jcall!(gameConfigurationCentral).SPEED_CHALLENGE_LEVEL.clone(); java_field }).clone(); let java_arguments = ({ let java_argument = jcall!(gameConfiguration).getValue(); java_argument },); jcall!(java_receiver).setValue(java_arguments.0); };
             let mut size: i32 = jcall!(gameOptionsForm).size();
             for index in (0..size) {
                 let mut item: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Item::ItemDyn>>> = jcall!(gameOptionsForm).get(index.clone());
-                if (item).is_some() /* instanceof GameConfigurationGauge */ {
+                if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::allbinary::game::configuration::GameConfigurationGauge::GameConfigurationGauge, _>(&(item)).is_some() {
                     let mut gauge: Option<Rc<RefCell<GameConfigurationGauge>>> = (item).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<GameConfigurationGauge>() }, "ClassCastException: not a GameConfigurationGauge"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<GameConfigurationGauge>) } });
                     let mut name: String = jcall!(item).getLabel();
                     let mut nextGameConfiguration: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>> = jcall!(gameConfigurationSingleton).getInstanceByName(name.clone());
                     if match (&nextGameConfiguration, &({ let java_field = jcall!(gameConfigurationCentral).COLLIDE_DAMAGE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                        jcall!(gauge).setValue(((jcall!(({ let java_field = jcall!(gameConfigurationCentral).COLLIDE_DAMAGE.clone(); java_field })).getValue()).unwrap() as i32) - ((jcall!(gameConfiguration).getMinValue()).unwrap() as i32));
+                        jcall!(gauge).setValue(({ let java_value = ((jcall!(({ let java_field = jcall!(gameConfigurationCentral).COLLIDE_DAMAGE.clone(); java_field })).getValue()).unwrap() as i32); java_value }) - ((jcall!(gameConfiguration).getMinValue()).unwrap() as i32));
                     } else if match (&nextGameConfiguration, &({ let java_field = jcall!(gameConfigurationCentral).DURABILITY_CHALLENGE_LEVEL.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                        jcall!(gauge).setValue(((jcall!(({ let java_field = jcall!(gameConfigurationCentral).DURABILITY_CHALLENGE_LEVEL.clone(); java_field })).getValue()).unwrap() as i32) - ((jcall!(gameConfiguration).getMinValue()).unwrap() as i32));
+                        jcall!(gauge).setValue(({ let java_value = ((jcall!(({ let java_field = jcall!(gameConfigurationCentral).DURABILITY_CHALLENGE_LEVEL.clone(); java_field })).getValue()).unwrap() as i32); java_value }) - ((jcall!(gameConfiguration).getMinValue()).unwrap() as i32));
                     } else if match (&nextGameConfiguration, &({ let java_field = jcall!(gameConfigurationCentral).ATTACK_CHALLENGE_LEVEL.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                        jcall!(gauge).setValue(((jcall!(({ let java_field = jcall!(gameConfigurationCentral).ATTACK_CHALLENGE_LEVEL.clone(); java_field })).getValue()).unwrap() as i32) - ((jcall!(gameConfiguration).getMinValue()).unwrap() as i32));
+                        jcall!(gauge).setValue(({ let java_value = ((jcall!(({ let java_field = jcall!(gameConfigurationCentral).ATTACK_CHALLENGE_LEVEL.clone(); java_field })).getValue()).unwrap() as i32); java_value }) - ((jcall!(gameConfiguration).getMinValue()).unwrap() as i32));
                     } else if match (&nextGameConfiguration, &({ let java_field = jcall!(gameConfigurationCentral).SPEED_CHALLENGE_LEVEL.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                        jcall!(gauge).setValue(((jcall!(({ let java_field = jcall!(gameConfigurationCentral).SPEED_CHALLENGE_LEVEL.clone(); java_field })).getValue()).unwrap() as i32) - ((jcall!(gameConfiguration).getMinValue()).unwrap() as i32));
+                        jcall!(gauge).setValue(({ let java_value = ((jcall!(({ let java_field = jcall!(gameConfigurationCentral).SPEED_CHALLENGE_LEVEL.clone(); java_field })).getValue()).unwrap() as i32); java_value }) - ((jcall!(gameConfiguration).getMinValue()).unwrap() as i32));
                     }
                 }
             }
@@ -158,13 +158,35 @@ impl GameConfigurationUtil {
     pub fn updateCompetitionValue(&mut self) {
         jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updateCompetitionValue"));
         let mut gameConfigurationCentral: Option<Rc<RefCell<GameConfigurationCentral>>> = GameConfigurationCentral::getInstance();
-        self.COMPETITION_VALUE = { let java_value = (((jcall!(({ let java_field = jcall!(gameConfigurationCentral).COLLIDE_DAMAGE.clone(); java_field })).getValue()).unwrap() as i32) + ((jcall!(({ let java_field = jcall!(gameConfigurationCentral).ATTACK_CHALLENGE_LEVEL.clone(); java_field })).getValue()).unwrap() as i32) + ((jcall!(({ let java_field = jcall!(gameConfigurationCentral).DURABILITY_CHALLENGE_LEVEL.clone(); java_field })).getValue()).unwrap() as i32) + ((jcall!(({ let java_field = jcall!(gameConfigurationCentral).SPEED_CHALLENGE_LEVEL.clone(); java_field })).getValue()).unwrap() as i32)).clone(); java_value };
+        self.COMPETITION_VALUE = { let java_value = (({ let java_value = ({ let java_value = ({ let java_value = ((jcall!(({ let java_field = jcall!(gameConfigurationCentral).COLLIDE_DAMAGE.clone(); java_field })).getValue()).unwrap() as i32); java_value }) + ((jcall!(({ let java_field = jcall!(gameConfigurationCentral).ATTACK_CHALLENGE_LEVEL.clone(); java_field })).getValue()).unwrap() as i32); java_value }) + ((jcall!(({ let java_field = jcall!(gameConfigurationCentral).DURABILITY_CHALLENGE_LEVEL.clone(); java_field })).getValue()).unwrap() as i32); java_value }) + ((jcall!(({ let java_field = jcall!(gameConfigurationCentral).SPEED_CHALLENGE_LEVEL.clone(); java_field })).getValue()).unwrap() as i32)).clone(); java_value };
         self.COMPETITION_VALUE = (self.COMPETITION_VALUE >> 2);
     }
     
 
     pub fn getCompetitionValue(&mut self) -> i32 {
         return self.COMPETITION_VALUE.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GameConfigurationUtil ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            GAUGE_UPDATE: String::new(),
+            FROM: String::new(),
+            TO: String::new(),
+            COMPETITION_VALUE: 0,
+        }
     }
 }
 

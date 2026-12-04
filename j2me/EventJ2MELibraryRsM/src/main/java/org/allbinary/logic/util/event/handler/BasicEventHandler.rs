@@ -85,8 +85,8 @@ impl BasicEventHandler {
         let mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>> = None;
         let mut size: i32 = jcall!(vector).size();
         for index in (0..size) {
-            eventListenerInterface = { let java_value = ({ let java_object = (jcall!(vector).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn EventListenerInterface>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
-            self.addListenerInterface(eventListenerInterface.clone());
+            eventListenerInterface = { let java_value = ({ let java_object = (jcall!(vector).get(index.clone())).clone(); java_object.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } object.borrow().downcast_ref::<Option<Rc<RefCell<dyn EventListenerInterface>>>>().expect("ClassCastException").clone() }) }).clone(); java_value };
+            { let java_arguments = (eventListenerInterface.clone(),); <dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>::addListenerInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         }
     }
     
@@ -95,33 +95,33 @@ impl BasicEventHandler {
         let mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>> = None;
         let mut size: i32 = jcall!(vector).size();
         for index in (0..size) {
-            eventListenerInterface = { let java_value = ({ let java_object = (jcall!(vector).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn EventListenerInterface>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
-            self.removeListener(eventListenerInterface.clone());
+            eventListenerInterface = { let java_value = ({ let java_object = (jcall!(vector).get(index.clone())).clone(); java_object.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } object.borrow().downcast_ref::<Option<Rc<RefCell<dyn EventListenerInterface>>>>().expect("ClassCastException").clone() }) }).clone(); java_value };
+            { let java_arguments = (eventListenerInterface.clone(),); <dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>::removeListener(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         }
     }
     
 
     pub fn addListenerSingleThreaded(&mut self, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
-        if !jcall!(self.eventListenerInterfaceList).contains(crate::java_into_object(eventListenerInterface.clone())) {
-            jcall!(self.eventListenerInterfaceList).add(crate::java_into_object(eventListenerInterface.clone()));
+        if !jcall!(self.eventListenerInterfaceList).contains(crate::java::lang::JavaSelf::java_box_reference(eventListenerInterface.clone())) {
+            jcall!(self.eventListenerInterfaceList).add(crate::java::lang::JavaSelf::java_box_reference(eventListenerInterface.clone()));
         }
     }
     
 
     pub fn addListenerInterface(&mut self, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
-        if !jcall!(self.eventListenerInterfaceList).contains(crate::java_into_object(eventListenerInterface.clone())) {
-            jcall!(self.eventListenerInterfaceList).add(crate::java_into_object(eventListenerInterface.clone()));
+        if !jcall!(self.eventListenerInterfaceList).contains(crate::java::lang::JavaSelf::java_box_reference(eventListenerInterface.clone())) {
+            jcall!(self.eventListenerInterfaceList).add(crate::java::lang::JavaSelf::java_box_reference(eventListenerInterface.clone()));
         }
     }
     
 
     pub fn removeListenerSingleThreaded(&mut self, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
-        jcall!(self.eventListenerInterfaceList).remove(crate::java_into_object(eventListenerInterface.clone()));
+        jcall!(self.eventListenerInterfaceList).remove(crate::java::lang::JavaSelf::java_box_reference(eventListenerInterface.clone()));
     }
     
 
     pub fn removeListener(&mut self, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
-        jcall!(self.eventListenerInterfaceList).remove(crate::java_into_object(eventListenerInterface.clone()));
+        jcall!(self.eventListenerInterfaceList).remove(crate::java::lang::JavaSelf::java_box_reference(eventListenerInterface.clone()));
     }
     
 
@@ -131,8 +131,8 @@ impl BasicEventHandler {
         let mut index: i32 = 0;
         while index < jcall!(self.eventListenerInterfaceList).size() {
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                eventListenerInterface = { let java_value = ({ let java_object = (jcall!(self.eventListenerInterfaceList).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn EventListenerInterface>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
-                self.process(eventObject.clone(), eventListenerInterface.clone());
+                eventListenerInterface = { let java_value = ({ let java_object = (jcall!(self.eventListenerInterfaceList).get(index.clone())).clone(); java_object.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } object.borrow().downcast_ref::<Option<Rc<RefCell<dyn EventListenerInterface>>>>().expect("ClassCastException").clone() }) }).clone(); java_value };
+                BasicEventHandlerDyn::process(crate::java::lang::JavaSelf::java_self_dyn::<dyn BasicEventHandlerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), eventObject.clone(), eventListenerInterface.clone());
             })) {
                 Ok(_) => {}
                 Err(e) => {
@@ -160,14 +160,14 @@ impl BasicEventHandler {
     pub fn toString(&mut self) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(({ let java_field = jcall!(self.eventStrings).TOTAL_LISTENERS.clone(); java_field }).clone());
-        jcall!(stringBuffer).appendint(jcall!(self.eventListenerInterfaceList).size());
+        { let java_receiver = stringBuffer.clone(); let java_arguments = (jcall!(self.eventListenerInterfaceList).size(),); jcall!(java_receiver).appendint(java_arguments.0); };
         let mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>> = None;
         let mut index: i32 = 0;
         while index < jcall!(self.eventListenerInterfaceList).size() {
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                eventListenerInterface = { let java_value = ({ let java_object = (jcall!(self.eventListenerInterfaceList).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn EventListenerInterface>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
+                eventListenerInterface = { let java_value = ({ let java_object = (jcall!(self.eventListenerInterfaceList).get(index.clone())).clone(); java_object.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } object.borrow().downcast_ref::<Option<Rc<RefCell<dyn EventListenerInterface>>>>().expect("ClassCastException").clone() }) }).clone(); java_value };
                 jcall!(stringBuffer).append(({ let java_field = jcall!(self.eventStrings).LISTENER_LABEL.clone(); java_field }).clone());
-                jcall!(stringBuffer).append({ let java_argument = jcall!(eventListenerInterface).toString(); java_argument });
+                { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(eventListenerInterface).toString(); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
             })) {
                 Ok(_) => {}
                 Err(e) => {
@@ -179,6 +179,27 @@ impl BasicEventHandler {
             index += 1;
         }
         return jcall!(stringBuffer).toString();
+    }
+    
+
+    // throws Exception
+    pub fn fireEventOnReference(mut sharedReceiver: Option<Rc<RefCell<dyn BasicEventHandlerDyn>>>, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) {
+        let mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>> = None;
+        let mut index: i32 = 0;
+        while index < jcall!(({ let java_field = jcall!(sharedReceiver).as_BasicEventHandler_mut().eventListenerInterfaceList.clone(); java_field })).size() {
+            match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                eventListenerInterface = { let java_value = ({ let java_object = (jcall!(({ let java_field = jcall!(sharedReceiver).as_BasicEventHandler_mut().eventListenerInterfaceList.clone(); java_field })).get(index.clone())).clone(); java_object.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } object.borrow().downcast_ref::<Option<Rc<RefCell<dyn EventListenerInterface>>>>().expect("ClassCastException").clone() }) }).clone(); java_value };
+                { use crate::org::allbinary::game::combat::destroy::event::DestroyedEventHandler::DestroyedEventHandler; if let Some(handler) = crate::java::lang::JavaSelf::java_interface_cast::<DestroyedEventHandler,_>(&sharedReceiver) { DestroyedEventHandler::processOnReference(Some(handler), eventObject.clone(), eventListenerInterface.clone()); } else { jcall!(sharedReceiver).process(eventObject.clone(), eventListenerInterface.clone()); } };
+            })) {
+                Ok(_) => {}
+                Err(e) => {
+            let e: String = crate::java::lang::Exception::java_panic_message(&e);
+
+                jcall!(({ let java_field = jcall!(sharedReceiver).as_BasicEventHandler_mut().logUtil.clone(); java_field })).put(({ let java_field = jcall!(({ let java_field = jcall!(sharedReceiver).as_BasicEventHandler_mut().commonStrings.clone(); java_field })).EXCEPTION.clone(); java_field }).clone(), crate::java::lang::JavaSelf::java_box_reference(sharedReceiver.clone()), ({ let java_field = jcall!(({ let java_field = jcall!(sharedReceiver).as_BasicEventHandler_mut().eventStrings.clone(); java_field })).FIRE_EVENT.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
+                }
+            }
+            index += 1;
+        }
     }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)

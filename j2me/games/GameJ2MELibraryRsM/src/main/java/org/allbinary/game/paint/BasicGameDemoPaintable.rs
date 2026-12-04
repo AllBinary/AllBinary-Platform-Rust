@@ -42,39 +42,42 @@ impl BasicGameDemoPaintable {
     
 
     pub fn new_struct(mut mainDemoStatePaintable: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>>, mut ownershipPaintable: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>>, mut helpPaintableInterface: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>>) -> Self {
-        let mut this = Self {
-            base: StatePaintable::new_struct(),
-            mainDemoStatePaintable: None,
-            ownershipPaintable: None,
-            helpPaintableInterface: None,
-            currentStatePaintable: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(mainDemoStatePaintable, ownershipPaintable, helpPaintableInterface);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut mainDemoStatePaintable: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>>, mut ownershipPaintable: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>>, mut helpPaintableInterface: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>>) {
+        let this: &mut Self = self;
+    this.base = StatePaintable::new_struct();
         this.currentStatePaintable = NullPaintable::getInstance();
         this.mainDemoStatePaintable = mainDemoStatePaintable.clone();
-        { let java_arguments = (NullPaintable::getInstance(),); this.setCurrentStatePaintable(java_arguments.0) };
+        { let java_arguments = ({ let java_argument = NullPaintable::getInstance(); java_argument },); crate::org::allbinary::game::paint::BasicGameDemoPaintable::BasicGameDemoPaintableDyn::setCurrentStatePaintable(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::paint::BasicGameDemoPaintable::BasicGameDemoPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
         this.ownershipPaintable = ownershipPaintable.clone();
         this.helpPaintableInterface = helpPaintableInterface.clone();
-        this
     }
 
     pub fn new(mut mainDemoStatePaintable: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>>, mut ownershipPaintable: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>>, mut helpPaintableInterface: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(mainDemoStatePaintable, ownershipPaintable, helpPaintableInterface)))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(mainDemoStatePaintable, ownershipPaintable, helpPaintableInterface);
+        this
     }
     
 
     pub fn setState(&mut self, mut state: i32) {
         if state == 0 {
-            { let java_arguments = (self.getMainDemoStatePaintable(),); self.setCurrentStatePaintable(java_arguments.0) };
+            { let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::game::paint::BasicGameDemoPaintable::BasicGameDemoPaintableDyn::getMainDemoStatePaintable(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::paint::BasicGameDemoPaintable::BasicGameDemoPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument },); crate::org::allbinary::game::paint::BasicGameDemoPaintable::BasicGameDemoPaintableDyn::setCurrentStatePaintable(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::paint::BasicGameDemoPaintable::BasicGameDemoPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         } else if state == 1 {
-            { let java_arguments = (self.helpPaintableInterface.clone(),); self.setCurrentStatePaintable(java_arguments.0) };
+            { let java_arguments = (self.helpPaintableInterface.clone(),); crate::org::allbinary::game::paint::BasicGameDemoPaintable::BasicGameDemoPaintableDyn::setCurrentStatePaintable(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::paint::BasicGameDemoPaintable::BasicGameDemoPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         } else {
-            { let java_arguments = (self.ownershipPaintable.clone(),); self.setCurrentStatePaintable(java_arguments.0) };
+            { let java_arguments = (self.ownershipPaintable.clone(),); crate::org::allbinary::game::paint::BasicGameDemoPaintable::BasicGameDemoPaintableDyn::setCurrentStatePaintable(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::paint::BasicGameDemoPaintable::BasicGameDemoPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         }
     }
     
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        jcall!(self.getCurrentStatePaintable()).as_Paintable_mut().paint(graphics.clone());
+        crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface::paint(&mut *jcall!({ let java_arguments = (); crate::org::allbinary::game::paint::BasicGameDemoPaintable::BasicGameDemoPaintableDyn::getCurrentStatePaintable(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::paint::BasicGameDemoPaintable::BasicGameDemoPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }), graphics.clone());
     }
     
 

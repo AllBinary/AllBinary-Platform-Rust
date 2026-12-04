@@ -103,7 +103,7 @@ impl BaseGameInitialization {
     // throws Exception
     pub fn initKeyMapping(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut portion: i32) {
         if jcall!(ChangedGameFeatureListener::getInstance()).isChangedFeature(({ let java_field = jcall!(InputFeatureFactory::getInstance()).INPUT_MAPPING.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
-            jcall!(jcall!(PlatformInputMappingFactory::getInstance()).getPersistentInputMappingInstance()).init(abeClientInformation.clone());
+            jcall!({ let receiver = jcall!(PlatformInputMappingFactory::getInstance()).getPersistentInputMappingInstance(); receiver }).init(abeClientInformation.clone());
             jcall!(ProgressCanvasFactory::getInstance()).addNormalPortion(50, String::from("Game Keys"));
             jcall!(ChangedGameFeatureListener::getInstance()).remove(({ let java_field = jcall!(InputFeatureFactory::getInstance()).INPUT_MAPPING.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>));
         }
@@ -113,25 +113,25 @@ impl BaseGameInitialization {
     // throws Exception
     pub fn init(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>, mut level: i32) {
         let mut resourceLoadingLevelFactory: Option<Rc<RefCell<ResourceLoadingLevelFactory>>> = ResourceLoadingLevelFactory::getInstance();
-        if !self.isInitialized() && (level == jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_ALL.clone(); java_field })).getLevel() || level == jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_EARLY.clone(); java_field })).getLevel()) {
+        if ({ let java_value = !{ let java_arguments = (); crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn::isInitialized(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_value }) && (({ let java_value = level == jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_ALL.clone(); java_field })).getLevel(); java_value }) || level == jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_EARLY.clone(); java_field })).getLevel()) {
             let mut localPortion: i32 = 40;
             if level == jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_EARLY.clone(); java_field })).getLevel() {
                 localPortion = 8;
             }
-            self.setInitialized(true);
-            { let java_arguments = (self.getPortion(),); self.initKey(java_arguments.0) };
-            { let java_arguments = (abeClientInformation.clone(), self.getPortion(),); self.initKeyMapping(java_arguments.0, java_arguments.1) };
+            { let java_arguments = (true,); crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn::setInitialized(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+            { let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn::getPortion(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument },); crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn::initKey(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+            { let java_arguments = (abeClientInformation.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn::getPortion(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument },); crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn::initKeyMapping(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1) };
             jcall!(GameKeyEventFactory::getInstance()).init();
             let mut progressCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::ProgressCanvasDyn>>> = ProgressCanvasFactory::getInstance();
             jcall!(progressCanvas).addNormalPortion(localPortion.clone(), String::from("Game Key Events"));
-            jcall!(BasicTouchInputFactory::getInstance()).init(jcall!(jcall!(PlatformInputMappingFactory::getInstance()).getPersistentInputMappingInstance()).getInputMapping());
+            jcall!(BasicTouchInputFactory::getInstance()).init({ let java_argument = jcall!({ let receiver = jcall!(PlatformInputMappingFactory::getInstance()).getPersistentInputMappingInstance(); receiver }).getInputMapping(); java_argument });
             CancelTouchButtonInputFactory::getInstance();
             jcall!(progressCanvas).addNormalPortion(localPortion.clone(), String::from("Touch Input"));
             jcall!(CompleteMotionGestureInputToGameMotionGestureInput::getInstance()).init();
             jcall!(progressCanvas).addNormalPortion(localPortion.clone(), String::from("Motion Input"));
             GameFeatureImageCacheFactory::init();
             jcall!(progressCanvas).addNormalPortion(localPortion.clone(), String::from("Image Cache"));
-            jcall!(self.resourceInitializationArray[(self.EARLY_RESOURCES) as usize]).as_ResourceInitialization_mut().init();
+            crate::org::allbinary::init::InitInterface::InitInterface::init(&mut *jcall!(self.resourceInitializationArray[(self.EARLY_RESOURCES) as usize]));
         }
     }
     
@@ -139,18 +139,18 @@ impl BaseGameInitialization {
     // throws Exception
     pub fn resourceInitialization(&mut self, mut level: i32) {
         let mut resourceLoadingLevelFactory: Option<Rc<RefCell<ResourceLoadingLevelFactory>>> = ResourceLoadingLevelFactory::getInstance();
-        if self.resourceAnimationChange() && level == jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_EARLY.clone(); java_field })).getLevel() {
-            self.clearResources();
-            jcall!(self.resourceInitializationArray[(self.EARLY_CHANGABLE_RESOURCES) as usize]).as_ResourceInitialization_mut().init();
+        if ({ let java_value = { let java_arguments = (); crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn::resourceAnimationChange(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_value }) && level == jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_EARLY.clone(); java_field })).getLevel() {
+            { let java_arguments = (); crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn::clearResources(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
+            crate::org::allbinary::init::InitInterface::InitInterface::init(&mut *jcall!(self.resourceInitializationArray[(self.EARLY_CHANGABLE_RESOURCES) as usize]));
         }
-        if self.resourceAnimationChange() && level == jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_ALL.clone(); java_field })).getLevel() {
+        if ({ let java_value = { let java_arguments = (); crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn::resourceAnimationChange(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_value }) && level == jcall!(({ let java_field = jcall!(resourceLoadingLevelFactory).LOAD_ALL.clone(); java_field })).getLevel() {
             if self.allLoaded {
-                self.clearResources();
+                { let java_arguments = (); crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn::clearResources(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::init::BaseGameInitialization::BaseGameInitializationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
             }
-            if jcall!(jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).getList()).size() == 0 {
-                jcall!(self.resourceInitializationArray[(self.EARLY_CHANGABLE_RESOURCES) as usize]).as_ResourceInitialization_mut().init();
+            if jcall!({ let receiver = jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).getList(); receiver }).size() == 0 {
+                crate::org::allbinary::init::InitInterface::InitInterface::init(&mut *jcall!(self.resourceInitializationArray[(self.EARLY_CHANGABLE_RESOURCES) as usize]));
             }
-            jcall!(self.resourceInitializationArray[(self.GAME_CHANGABLE_RESOURCES) as usize]).as_ResourceInitialization_mut().init();
+            crate::org::allbinary::init::InitInterface::InitInterface::init(&mut *jcall!(self.resourceInitializationArray[(self.GAME_CHANGABLE_RESOURCES) as usize]));
             self.allLoaded = true;
         }
     }
@@ -200,6 +200,21 @@ impl BaseGameInitialization {
 
     pub fn isInitialized(&mut self) -> bool {
         return self.initialized.clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            resourceInitializationArray: Vec::new(),
+            portion: 0,
+            initialized: false,
+            EARLY_RESOURCES: 0,
+            GAME_RESOURCES: 0,
+            EARLY_CHANGABLE_RESOURCES: 0,
+            GAME_CHANGABLE_RESOURCES: 0,
+            gameInitialized: false,
+            allLoaded: false,
+        }
     }
 }
 pub trait BaseGameInitializationDyn: std::any::Any + crate::org::allbinary::game::init::GameInitializationInterface::GameInitializationInterface {

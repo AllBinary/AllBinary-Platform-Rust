@@ -74,7 +74,7 @@ impl LayerPlacer {
         let mut size: i32 = jcall!(list).size();
         let mut layerPlacementInterface: Option<Rc<RefCell<dyn LayerPlacementInterface>>> = None;
         for index in (0..size) {
-            layerPlacementInterface = { let java_value = ({ let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn LayerPlacementInterface>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
+            layerPlacementInterface = { let java_value = ({ let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } object.borrow().downcast_ref::<Option<Rc<RefCell<dyn LayerPlacementInterface>>>>().expect("ClassCastException").clone() }) }).clone(); java_value };
             self.process(layerPlacementInterface.clone());
         }
     }
@@ -93,11 +93,11 @@ impl LayerPlacer {
         let mut z: i32 = 0;
         let mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = None;
         while jcall!(self.enumerationUtil).hasMoreElements(enumeration.clone()) {
-            point = { let java_value = ({ let java_object = (jcall!(self.enumerationUtil).nextElement(enumeration.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
-            layerHashtable = { let java_value = ({ let java_object = (jcall!(hashtable).get(crate::java_into_object(point.clone()))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
-            x = { let java_value = (jcall!(point).getX() + jcall!(relativePoint).getX()).clone(); java_value };
-            y = { let java_value = (jcall!(point).getY() + jcall!(relativePoint).getY()).clone(); java_value };
-            z = { let java_value = (jcall!(point).getZ() + jcall!(relativePoint).getZ()).clone(); java_value };
+            point = { let java_value = ({ let erased = (jcall!(self.enumerationUtil).nextElement(enumeration.clone())).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::graphics::GPoint::GPoint>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>) }) }).clone(); java_value };
+            layerHashtable = { let java_value = ({ let java_object = (jcall!(hashtable).get(crate::java::lang::JavaSelf::java_box_reference(point.clone()))).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::<Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>>().expect("ClassCastException").clone() }) }).clone(); java_value };
+            x = { let java_value = (({ let java_value = jcall!(point).getX(); java_value }) + jcall!(relativePoint).getX()).clone(); java_value };
+            y = { let java_value = (({ let java_value = jcall!(point).getY(); java_value }) + jcall!(relativePoint).getY()).clone(); java_value };
+            z = { let java_value = (({ let java_value = jcall!(point).getZ(); java_value }) + jcall!(relativePoint).getZ()).clone(); java_value };
             layerInterface = { let java_value = (jcall!(layerInterfaceFactory).getNexInstance(layerHashtable.clone(), x.clone(), y.clone(), z.clone())).clone(); java_value };
             jcall!(self.layerInterfaceVisitor).visit(layerInterface.clone());
         }
@@ -122,6 +122,15 @@ impl LayerPlacer {
             return jcall!(pointFactory).createXY(x.clone(), y.clone());
         } else {
             panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("PlacementType Not Recognized"))));
+        }
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            enumerationUtil: None,
+            layerInterfaceVisitor: None,
+            dimension: None,
         }
     }
 }

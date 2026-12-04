@@ -64,7 +64,7 @@ impl GameRunnable {
     
 
     pub fn run(&mut self) {
-        jcall!(DisplayInfoSingleton::getInstance()).process();
+        crate::org::allbinary::graphics::displayable::DisplayInfoSingleton::DisplayInfoSingleton::processOnReference((DisplayInfoSingleton::getInstance()).clone());
     }
     
 

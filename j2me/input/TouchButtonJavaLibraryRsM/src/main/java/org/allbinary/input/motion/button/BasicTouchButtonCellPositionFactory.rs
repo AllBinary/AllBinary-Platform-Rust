@@ -65,7 +65,82 @@ impl BasicTouchButtonCellPositionFactory {
     
 
     pub fn new_struct() -> Self {
-        let mut this = Self {
+        let mut java_value = Self::default_struct();
+        java_value.init_struct();
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self) {
+        let this: &mut Self = self;
+        this.logUtil = LogUtil::getInstance();
+        this.commonStrings = CommonStrings::getInstance();
+        jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
+        let mut touchButtonLocationHelper: Option<Rc<RefCell<TouchButtonLocationHelper>>> = TouchButtonLocationHelper::new();
+        let mut cellPositionFactory: Option<Rc<RefCell<CellPositionFactory>>> = CellPositionFactory::getInstance();
+        { let java_receiver = cellPositionFactory.clone(); let java_arguments = ({ let java_argument = jcall!(touchButtonLocationHelper).getTotalColumns(); java_argument }, { let java_argument = jcall!(touchButtonLocationHelper).getTotalRows(); java_argument },); jcall!(java_receiver).init(java_arguments.0, java_arguments.1); };
+        this.TOP_LEFT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(0, 0)).clone(); java_value };
+        this.TOP_RIGHT = { let java_value = ({ let java_receiver = cellPositionFactory.clone(); let java_arguments = (jcall!(touchButtonLocationHelper).getTotalColumns() - 1, 0,); let java_result = jcall!(java_receiver).getInstanceColRow(java_arguments.0, java_arguments.1); java_result }).clone(); java_value };
+        this.BOTTOM_LEFT = { let java_value = ({ let java_receiver = cellPositionFactory.clone(); let java_arguments = (0, jcall!(touchButtonLocationHelper).getTotalRows() - 1,); let java_result = jcall!(java_receiver).getInstanceColRow(java_arguments.0, java_arguments.1); java_result }).clone(); java_value };
+        this.BOTTOM_RIGHT = { let java_value = ({ let java_receiver = cellPositionFactory.clone(); let java_arguments = ({ let java_argument = jcall!(touchButtonLocationHelper).getTotalColumns() - 1; java_argument }, jcall!(touchButtonLocationHelper).getTotalRows() - 1,); let java_result = jcall!(java_receiver).getInstanceColRow(java_arguments.0, java_arguments.1); java_result }).clone(); java_value };
+        this.BOTTOM_SECOND_FROM_RIGHT = { let java_value = ({ let java_receiver = cellPositionFactory.clone(); let java_arguments = ({ let java_argument = jcall!(touchButtonLocationHelper).getTotalColumns() - 2; java_argument }, jcall!(touchButtonLocationHelper).getTotalRows() - 1,); let java_result = jcall!(java_receiver).getInstanceColRow(java_arguments.0, java_arguments.1); java_result }).clone(); java_value };
+        this.SECOND_FROM_BOTTOM_RIGHT = { let java_value = ({ let java_receiver = cellPositionFactory.clone(); let java_arguments = ({ let java_argument = jcall!(touchButtonLocationHelper).getTotalColumns() - 1; java_argument }, jcall!(touchButtonLocationHelper).getTotalRows() - 2,); let java_result = jcall!(java_receiver).getInstanceColRow(java_arguments.0, java_arguments.1); java_result }).clone(); java_value };
+        this.SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT = { let java_value = ({ let java_receiver = cellPositionFactory.clone(); let java_arguments = ({ let java_argument = jcall!(touchButtonLocationHelper).getTotalColumns() - 2; java_argument }, jcall!(touchButtonLocationHelper).getTotalRows() - 2,); let java_result = jcall!(java_receiver).getInstanceColRow(java_arguments.0, java_arguments.1); java_result }).clone(); java_value };
+        this.BOTTOM_SECOND_FROM_LEFT = { let java_value = ({ let java_receiver = cellPositionFactory.clone(); let java_arguments = (1, jcall!(touchButtonLocationHelper).getTotalRows() - 1,); let java_result = jcall!(java_receiver).getInstanceColRow(java_arguments.0, java_arguments.1); java_result }).clone(); java_value };
+        this.SECOND_FROM_BOTTOM_LEFT = { let java_value = ({ let java_receiver = cellPositionFactory.clone(); let java_arguments = (0, jcall!(touchButtonLocationHelper).getTotalRows() - 2,); let java_result = jcall!(java_receiver).getInstanceColRow(java_arguments.0, java_arguments.1); java_result }).clone(); java_value };
+        this.SECOND_FROM_BOTTOM_SECOND_FROM_LEFT = { let java_value = ({ let java_receiver = cellPositionFactory.clone(); let java_arguments = (1, jcall!(touchButtonLocationHelper).getTotalRows() - 2,); let java_result = jcall!(java_receiver).getInstanceColRow(java_arguments.0, java_arguments.1); java_result }).clone(); java_value };
+        if jcall!(touchButtonLocationHelper).getTotalRows() > 2 {
+            this.SECOND_FROM_TOP_LEFT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(0, 1)).clone(); java_value };
+            this.SECOND_FROM_TOP_RIGHT = { let java_value = ({ let java_receiver = cellPositionFactory.clone(); let java_arguments = (jcall!(touchButtonLocationHelper).getTotalColumns() - 1, 1,); let java_result = jcall!(java_receiver).getInstanceColRow(java_arguments.0, java_arguments.1); java_result }).clone(); java_value };
+        } else {
+            this.SECOND_FROM_TOP_LEFT = { let java_value = (({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
+            this.SECOND_FROM_TOP_RIGHT = { let java_value = (({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
+        }
+        if jcall!(touchButtonLocationHelper).getTotalRows() >= 4 {
+            this.THIRD_FROM_BOTTOM_RIGHT = { let java_value = ({ let java_receiver = cellPositionFactory.clone(); let java_arguments = ({ let java_argument = jcall!(touchButtonLocationHelper).getTotalColumns() - 1; java_argument }, jcall!(touchButtonLocationHelper).getTotalRows() - 3,); let java_result = jcall!(java_receiver).getInstanceColRow(java_arguments.0, java_arguments.1); java_result }).clone(); java_value };
+            this.FOURTH_FROM_BOTTOM_RIGHT = { let java_value = ({ let java_receiver = cellPositionFactory.clone(); let java_arguments = ({ let java_argument = jcall!(touchButtonLocationHelper).getTotalColumns() - 1; java_argument }, jcall!(touchButtonLocationHelper).getTotalRows() - 4,); let java_result = jcall!(java_receiver).getInstanceColRow(java_arguments.0, java_arguments.1); java_result }).clone(); java_value };
+            this.THIRD_FROM_BOTTOM_LEFT = { let java_value = ({ let java_receiver = cellPositionFactory.clone(); let java_arguments = (0, jcall!(touchButtonLocationHelper).getTotalRows() - 3,); let java_result = jcall!(java_receiver).getInstanceColRow(java_arguments.0, java_arguments.1); java_result }).clone(); java_value };
+        } else {
+            this.THIRD_FROM_BOTTOM_RIGHT = { let java_value = (({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
+            this.FOURTH_FROM_BOTTOM_RIGHT = { let java_value = (({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
+            this.THIRD_FROM_BOTTOM_LEFT = { let java_value = (({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
+        }
+        if jcall!(touchButtonLocationHelper).getTotalColumns() >= 4 {
+            this.SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT = { let java_value = ({ let java_receiver = cellPositionFactory.clone(); let java_arguments = ({ let java_argument = jcall!(touchButtonLocationHelper).getTotalColumns() - 3; java_argument }, jcall!(touchButtonLocationHelper).getTotalRows() - 2,); let java_result = jcall!(java_receiver).getInstanceColRow(java_arguments.0, java_arguments.1); java_result }).clone(); java_value };
+            this.SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT = { let java_value = ({ let java_receiver = cellPositionFactory.clone(); let java_arguments = ({ let java_argument = jcall!(touchButtonLocationHelper).getTotalColumns() - 4; java_argument }, jcall!(touchButtonLocationHelper).getTotalRows() - 2,); let java_result = jcall!(java_receiver).getInstanceColRow(java_arguments.0, java_arguments.1); java_result }).clone(); java_value };
+            this.BOTTOM_THIRD_FROM_RIGHT = { let java_value = ({ let java_receiver = cellPositionFactory.clone(); let java_arguments = ({ let java_argument = jcall!(touchButtonLocationHelper).getTotalColumns() - 3; java_argument }, jcall!(touchButtonLocationHelper).getTotalRows() - 1,); let java_result = jcall!(java_receiver).getInstanceColRow(java_arguments.0, java_arguments.1); java_result }).clone(); java_value };
+            this.BOTTOM_FOURTH_FROM_RIGHT = { let java_value = ({ let java_receiver = cellPositionFactory.clone(); let java_arguments = ({ let java_argument = jcall!(touchButtonLocationHelper).getTotalColumns() - 4; java_argument }, jcall!(touchButtonLocationHelper).getTotalRows() - 1,); let java_result = jcall!(java_receiver).getInstanceColRow(java_arguments.0, java_arguments.1); java_result }).clone(); java_value };
+            this.TOP_SECOND_FROM_LEFT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(1, 0)).clone(); java_value };
+            this.TOP_SECOND_FROM_RIGHT = { let java_value = ({ let java_receiver = cellPositionFactory.clone(); let java_arguments = (jcall!(touchButtonLocationHelper).getTotalColumns() - 2, 0,); let java_result = jcall!(java_receiver).getInstanceColRow(java_arguments.0, java_arguments.1); java_result }).clone(); java_value };
+        } else {
+            this.SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT = { let java_value = (({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
+            this.SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT = { let java_value = (({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
+            this.BOTTOM_THIRD_FROM_RIGHT = { let java_value = (({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
+            this.BOTTOM_FOURTH_FROM_RIGHT = { let java_value = (({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
+            this.TOP_SECOND_FROM_LEFT = { let java_value = (({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
+            this.TOP_SECOND_FROM_RIGHT = { let java_value = (({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
+        }
+    }
+
+    pub fn new() -> Option<Rc<RefCell<Self>>> {
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
+        this
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " BasicTouchButtonCellPositionFactory ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
             logUtil: None,
             commonStrings: None,
             TOP_RIGHT: None,
@@ -89,59 +164,7 @@ impl BasicTouchButtonCellPositionFactory {
             THIRD_FROM_BOTTOM_LEFT: None,
             BOTTOM_LEFT: None,
             SECOND_FROM_BOTTOM_SECOND_FROM_LEFT: None,
-        };
-        this.logUtil = LogUtil::getInstance();
-        this.commonStrings = CommonStrings::getInstance();
-        jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
-        let mut touchButtonLocationHelper: Option<Rc<RefCell<TouchButtonLocationHelper>>> = TouchButtonLocationHelper::new();
-        let mut cellPositionFactory: Option<Rc<RefCell<CellPositionFactory>>> = CellPositionFactory::getInstance();
-        jcall!(cellPositionFactory).init(jcall!(touchButtonLocationHelper).getTotalColumns(), jcall!(touchButtonLocationHelper).getTotalRows());
-        this.TOP_LEFT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(0, 0)).clone(); java_value };
-        this.TOP_RIGHT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(jcall!(touchButtonLocationHelper).getTotalColumns() - 1, 0)).clone(); java_value };
-        this.BOTTOM_LEFT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(0, jcall!(touchButtonLocationHelper).getTotalRows() - 1)).clone(); java_value };
-        this.BOTTOM_RIGHT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(jcall!(touchButtonLocationHelper).getTotalColumns() - 1, jcall!(touchButtonLocationHelper).getTotalRows() - 1)).clone(); java_value };
-        this.BOTTOM_SECOND_FROM_RIGHT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(jcall!(touchButtonLocationHelper).getTotalColumns() - 2, jcall!(touchButtonLocationHelper).getTotalRows() - 1)).clone(); java_value };
-        this.SECOND_FROM_BOTTOM_RIGHT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(jcall!(touchButtonLocationHelper).getTotalColumns() - 1, jcall!(touchButtonLocationHelper).getTotalRows() - 2)).clone(); java_value };
-        this.SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(jcall!(touchButtonLocationHelper).getTotalColumns() - 2, jcall!(touchButtonLocationHelper).getTotalRows() - 2)).clone(); java_value };
-        this.BOTTOM_SECOND_FROM_LEFT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(1, jcall!(touchButtonLocationHelper).getTotalRows() - 1)).clone(); java_value };
-        this.SECOND_FROM_BOTTOM_LEFT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(0, jcall!(touchButtonLocationHelper).getTotalRows() - 2)).clone(); java_value };
-        this.SECOND_FROM_BOTTOM_SECOND_FROM_LEFT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(1, jcall!(touchButtonLocationHelper).getTotalRows() - 2)).clone(); java_value };
-        if jcall!(touchButtonLocationHelper).getTotalRows() > 2 {
-            this.SECOND_FROM_TOP_LEFT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(0, 1)).clone(); java_value };
-            this.SECOND_FROM_TOP_RIGHT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(jcall!(touchButtonLocationHelper).getTotalColumns() - 1, 1)).clone(); java_value };
-        } else {
-            this.SECOND_FROM_TOP_LEFT = { let java_value = (({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
-            this.SECOND_FROM_TOP_RIGHT = { let java_value = (({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
         }
-        if jcall!(touchButtonLocationHelper).getTotalRows() >= 4 {
-            this.THIRD_FROM_BOTTOM_RIGHT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(jcall!(touchButtonLocationHelper).getTotalColumns() - 1, jcall!(touchButtonLocationHelper).getTotalRows() - 3)).clone(); java_value };
-            this.FOURTH_FROM_BOTTOM_RIGHT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(jcall!(touchButtonLocationHelper).getTotalColumns() - 1, jcall!(touchButtonLocationHelper).getTotalRows() - 4)).clone(); java_value };
-            this.THIRD_FROM_BOTTOM_LEFT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(0, jcall!(touchButtonLocationHelper).getTotalRows() - 3)).clone(); java_value };
-        } else {
-            this.THIRD_FROM_BOTTOM_RIGHT = { let java_value = (({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
-            this.FOURTH_FROM_BOTTOM_RIGHT = { let java_value = (({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
-            this.THIRD_FROM_BOTTOM_LEFT = { let java_value = (({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
-        }
-        if jcall!(touchButtonLocationHelper).getTotalColumns() >= 4 {
-            this.SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(jcall!(touchButtonLocationHelper).getTotalColumns() - 3, jcall!(touchButtonLocationHelper).getTotalRows() - 2)).clone(); java_value };
-            this.SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(jcall!(touchButtonLocationHelper).getTotalColumns() - 4, jcall!(touchButtonLocationHelper).getTotalRows() - 2)).clone(); java_value };
-            this.BOTTOM_THIRD_FROM_RIGHT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(jcall!(touchButtonLocationHelper).getTotalColumns() - 3, jcall!(touchButtonLocationHelper).getTotalRows() - 1)).clone(); java_value };
-            this.BOTTOM_FOURTH_FROM_RIGHT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(jcall!(touchButtonLocationHelper).getTotalColumns() - 4, jcall!(touchButtonLocationHelper).getTotalRows() - 1)).clone(); java_value };
-            this.TOP_SECOND_FROM_LEFT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(1, 0)).clone(); java_value };
-            this.TOP_SECOND_FROM_RIGHT = { let java_value = (jcall!(cellPositionFactory).getInstanceColRow(jcall!(touchButtonLocationHelper).getTotalColumns() - 2, 0)).clone(); java_value };
-        } else {
-            this.SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT = { let java_value = (({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
-            this.SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT = { let java_value = (({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
-            this.BOTTOM_THIRD_FROM_RIGHT = { let java_value = (({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
-            this.BOTTOM_FOURTH_FROM_RIGHT = { let java_value = (({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
-            this.TOP_SECOND_FROM_LEFT = { let java_value = (({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
-            this.TOP_SECOND_FROM_RIGHT = { let java_value = (({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })).clone(); java_value }.clone();
-        }
-        this
-    }
-
-    pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
     }
 }
 

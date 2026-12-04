@@ -85,7 +85,7 @@ impl AngleFactory {
         this.QUARTER_TOTAL_ANGLE = 90;
         this.angleArray = vec![None; (((this.TOTAL_ANGLE) as i32)) as usize];
         this.NEGATIVE_ONE = ((-1) as i16);
-        this.NOT_ANGLE = NamedAngle::new(this.NEGATIVE_ONE.clone(), ({ let java_field = jcall!(CommonStrings::getInstance()).EMPTY.clone(); java_field }).clone());
+        this.NOT_ANGLE = NamedAngle::new(this.NEGATIVE_ONE.clone(), { let java_argument = ({ let java_field = jcall!(CommonStrings::getInstance()).EMPTY.clone(); java_field }).clone(); java_argument });
         this.frameUtil = FrameUtil::getInstance();
         let mut commonPhoneStrings: Option<Rc<RefCell<CommonPhoneStrings>>> = CommonPhoneStrings::getInstance();
         let mut total: i16 = (((this.angleArray.len() as i32)) as i16);
@@ -146,9 +146,32 @@ impl AngleFactory {
         let mut stringMaker: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         let mut angleFactory: Option<Rc<RefCell<AngleFactory>>> = AngleFactory::getInstance();
         for index in (0..360) {
-            jcall!(stringMaker).appendint(index.clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).FORWARD_SLASH.clone(); java_field }).clone()).appendshort(jcall!(jcall!(angleFactory).getClosestDirection(index.clone())).getValue()).append(({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }).clone());
+            jcall!(stringMaker).appendint(index.clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).FORWARD_SLASH.clone(); java_field }).clone()).appendshort({ let java_argument = jcall!(jcall!(angleFactory).getClosestDirection(index.clone())).getValue(); java_argument }).append(({ let java_field = jcall!(CommonSeps::getInstance()).NEW_LINE.clone(); java_field }).clone());
         }
         jcall!(LogUtil::getInstance()).putF(jcall!(stringMaker).toString(), crate::java_into_object(String::from("main")), String::from("main"));
+    }
+    
+
+    pub fn getAtOnReference(mut sharedReceiver: Option<Rc<RefCell<AngleFactory>>>, mut index: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>> {
+        let mut adjustedIndex: i32 = jcall!(({ let java_field = jcall!(sharedReceiver).frameUtil.clone(); java_field })).adjustAngleToFrameAngle(index.clone());
+        return jcall!(sharedReceiver).angleArray[(adjustedIndex) as usize].clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            TOTAL_ANGLE: 0,
+            QUARTER_TOTAL_ANGLE: 0,
+            angleArray: Vec::new(),
+            NEGATIVE_ONE: 0,
+            NOT_ANGLE: None,
+            DOWN: None,
+            UP: None,
+            LEFT: None,
+            RIGHT: None,
+            frameUtil: None,
+        }
     }
 }
 

@@ -89,11 +89,11 @@ impl TsUtil {
 
     // throws RecordStoreNotOpenException, InvalidRecordIDException, RecordStoreException
     pub fn getRecord(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut recordId: i32) -> Vec<i8> {
-        let mut recordStore: Option<Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>> = { let java_object = (anyType).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>>>().expect("ClassCastException").clone()) };
+        let mut recordStore: Option<Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>> = { let erased = (anyType).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::javax::microedition::rms::RecordStore::RecordStore>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>) }) };
         let mut data: Vec<i8> = Vec::new();
         { // synchronized (self)
             data = { let java_value = (vec![0; (jcall!(recordStore).getRecordSize(recordId.clone())) as usize]).clone(); java_value };
-            jcall!(recordStore).getRecord3(recordId.clone(), data.clone(), 0);
+            { let bytes = jcall!(recordStore).getRecord(recordId); let offset = (0) as usize; data[offset..offset + bytes.len()].copy_from_slice(&bytes); bytes.len() as i32 };
         }
         return (if (data.len() as i32) < 1 { ({ let java_field = jcall!(NullUtil::getInstance()).NULL_BYTE_ARRAY.clone(); java_field }).clone() } else { data.clone() });
     }
@@ -135,7 +135,7 @@ impl TsUtil {
     
 
     pub fn isItemListener(&mut self, mut owner: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>>) -> bool {
-        if (owner).is_some() /* instanceof Form */ {
+        if crate::java::lang::JavaSelf::java_interface_cast::<dyn crate::javax::microedition::lcdui::Form::FormDyn, _>(&(owner)).is_some() {
             return true;
         } else {
             return false;
@@ -145,6 +145,12 @@ impl TsUtil {
 
     pub fn gc(&mut self) {
         ();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 

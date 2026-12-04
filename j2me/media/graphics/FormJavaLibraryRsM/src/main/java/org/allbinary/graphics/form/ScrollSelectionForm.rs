@@ -82,7 +82,7 @@ impl ScrollSelectionForm {
             } else {
                 let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
                 let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
-                jcall!(logUtil).putF(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(logUtil.clone()), ({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone());
+                jcall!(logUtil).putF(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java::lang::JavaSelf::java_box_reference(logUtil.clone()), ({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone());
                 return Some(PaintableForm::getNullPaintableForm());
             }None
         })) {
@@ -92,7 +92,7 @@ impl ScrollSelectionForm {
 
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
             let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
-            jcall!(logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(logUtil.clone()), ({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
+            jcall!(logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java::lang::JavaSelf::java_box_reference(logUtil.clone()), ({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             return PaintableForm::getNullPaintableForm();
             None
             }
@@ -102,17 +102,17 @@ impl ScrollSelectionForm {
 
     pub fn getNullScrollSelectionForm() -> Option<Rc<RefCell<dyn ScrollSelectionFormDyn>>> {
         if match (&unsafe { ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            unsafe { *ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM = crate::java_into_object(ScrollSelectionForm::createForm({ let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument }, vec![None; (0) as usize], { let java_argument = ItemPaintableFactory::getInstance(); java_argument }, 0, { let java_argument = ({ let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }).clone(); java_argument }, ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone())) };
+            unsafe { *ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM = { let assigned = crate::java::lang::JavaSelf::java_box_reference(ScrollSelectionForm::createForm({ let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument }, vec![None; (0) as usize], { let java_argument = ItemPaintableFactory::getInstance(); java_argument }, 0, { let java_argument = ({ let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }).clone(); java_argument }, ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone())); assigned } };
         }
-        return { let erased = (unsafe { ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM.clone() }).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn ScrollSelectionFormDyn>>>>() { return view.clone(); } if let Some(parent) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::PaintableForm::PaintableFormDyn>>>>() { return parent.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn ScrollSelectionFormDyn, _>(parent).expect("ClassCastException: incompatible Java class")); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionForm>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn ScrollSelectionFormDyn>>) }) };
+        return { let erased = (unsafe { ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM.clone() }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn ScrollSelectionFormDyn>>>>() { return view.clone(); } if let Some(parent) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::PaintableForm::PaintableFormDyn>>>>() { return parent.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn ScrollSelectionFormDyn, _>(parent).expect("ClassCastException: incompatible Java class")); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionForm>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn ScrollSelectionFormDyn>>) }) };
     }
     
 
     pub fn getNullScrollSelectionFormHorizontal() -> Option<Rc<RefCell<dyn ScrollSelectionFormDyn>>> {
         if match (&unsafe { ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            unsafe { *ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM = crate::java_into_object(ScrollSelectionForm::createForm({ let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument }, vec![None; (0) as usize], { let java_argument = ItemPaintableFactory::getInstance(); java_argument }, 0, { let java_argument = ({ let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }).clone(); java_argument }, ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone())) };
+            unsafe { *ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM = { let assigned = crate::java::lang::JavaSelf::java_box_reference(ScrollSelectionForm::createForm({ let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument }, vec![None; (0) as usize], { let java_argument = ItemPaintableFactory::getInstance(); java_argument }, 0, { let java_argument = ({ let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }).clone(); java_argument }, ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone())); assigned } };
         }
-        return { let erased = (unsafe { ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM.clone() }).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn ScrollSelectionFormDyn>>>>() { return view.clone(); } if let Some(parent) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::PaintableForm::PaintableFormDyn>>>>() { return parent.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn ScrollSelectionFormDyn, _>(parent).expect("ClassCastException: incompatible Java class")); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionForm>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn ScrollSelectionFormDyn>>) }) };
+        return { let erased = (unsafe { ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM.clone() }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn ScrollSelectionFormDyn>>>>() { return view.clone(); } if let Some(parent) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::PaintableForm::PaintableFormDyn>>>>() { return parent.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn ScrollSelectionFormDyn, _>(parent).expect("ClassCastException: incompatible Java class")); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionForm>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn ScrollSelectionFormDyn>>) }) };
     }
     
 
@@ -125,7 +125,7 @@ impl ScrollSelectionForm {
     // The Java constructor on the object (two-phase construction: this is registered)
     pub fn init_struct(&mut self, mut title: String, mut items: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>>, mut formPaintableFactory: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::ItemPaintableFactory::ItemPaintableFactoryDyn>>>, mut border: i32, mut adjustedExtraBorder: i32, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) {
         let this: &mut Self = self;
-    this.base = PaintableForm::new_struct(title.clone(), items.clone(), backgroundBasicColor.clone(), foregroundBasicColor.clone());
+    this.base.init_struct(title.clone(), items.clone(), backgroundBasicColor.clone(), foregroundBasicColor.clone());
         this.rectangleCollisionUtil = RectangleCollisionUtil::getInstance();
         this.scrollSelectionFormFormTypeItemIndexPaintable = ItemIndexPaintable::getInstance();
         this.formTypeItemIndexDx = ItemIndexDx::getInstance();
@@ -243,7 +243,7 @@ impl ScrollSelectionForm {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(({ let java_field = jcall!(commonLabels).START_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(start.clone());
-        jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone());
+        { let java_receiver = stringBuffer.clone(); let java_arguments = (({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone(),); jcall!(java_receiver).append(java_arguments.0); };
         jcall!(stringBuffer).append(({ let java_field = jcall!(commonLabels).TOTAL_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(size.clone());
         { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ScrollSelectionForm_GET_SELECTED_INDEX.with(Clone::clone).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
@@ -255,12 +255,18 @@ impl ScrollSelectionForm {
             item = { let java_arguments = (index.clone(),); crate::org::microemu::graphics::form::CustomForm::CustomFormDyn::get(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
             width = { let java_value = (jcall!(item).getMinimumWidth()).clone(); java_value };
             height = { let java_value = (jcall!(item).getMinimumHeight()).clone(); java_value };
-            diffX = { let java_value = (jcall!(self.formTypeItemIndexDx).getDx(index.clone(), item.clone(), dx.clone(), dy.clone())).clone(); java_value };
-            if { let java_receiver = self.rectangleCollisionUtil.clone(); let java_arguments = (diffX.clone(), dy - self.halfBorder, diffX + width + self.border, dy + height + self.halfBorder + 1, { let java_argument = jcall!(point).getX(); java_argument }, jcall!(point).getY(),); let java_result = jcall!(java_receiver).isInside(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result } {
+            diffX = { let java_value = (
+{ let offsets = self.formTypeItemIndexDx.clone(); let kind = std::any::Any::type_id(&*jcall!(offsets));
+  if kind == std::any::TypeId::of::<ScrollSelectionFormHorizontalDx>() { self.getSelectedIndexForPointHorizontalDx(index.clone(), item.clone(), dx.clone(), dy.clone()) }
+  else if kind == std::any::TypeId::of::<ScrollSelectionFormTempHorizontalDx>() { self.getSelectedIndexForPointTempHorizontalDx(index.clone(), item.clone(), dx.clone(), dy.clone()) }
+  else if kind == std::any::TypeId::of::<ScrollSelectionFormVericalDx>() { self.getSelectedIndexForPointVerticalDx(index.clone(), item.clone(), dx.clone(), dy.clone()) }
+  else { jcall!(offsets).getDx(index.clone(), item.clone(), dx.clone(), dy.clone()) } }
+).clone(); java_value };
+            if { let java_receiver = self.rectangleCollisionUtil.clone(); let java_arguments = (diffX.clone(), dy - self.halfBorder, diffX + width + self.border, dy + height + self.halfBorder + 1, { let java_argument = jcall!(point).getX(); java_argument }, { let java_argument = jcall!(point).getY(); java_argument },); let java_result = jcall!(java_receiver).isInside(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result } {
                 { let java_receiver = stringBuffer.clone(); let java_arguments = (0, jcall!(stringBuffer).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
                 jcall!(stringBuffer).append(({ let java_field = jcall!(commonLabels).ITEM_LABEL.clone(); java_field }).clone());
-                jcall!(stringBuffer).append({ let java_argument = jcall!(item).getLabel(); java_argument });
-                jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone());
+                { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(item).getLabel(); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
+                { let java_receiver = stringBuffer.clone(); let java_arguments = (({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone(),); jcall!(java_receiver).append(java_arguments.0); };
                 jcall!(stringBuffer).append(({ let java_field = jcall!(commonLabels).INDEX_LABEL.clone(); java_field }).clone());
                 jcall!(stringBuffer).appendint(index.clone());
                 { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ScrollSelectionForm_GET_SELECTED_INDEX.with(Clone::clone).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
@@ -321,8 +327,8 @@ impl ScrollSelectionForm {
     
 
     pub fn isInForm(&mut self, mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>) -> bool {
-        if { let java_receiver = self.rectangleCollisionUtil.clone(); let java_arguments = (self.x.clone(), self.y - self.halfBorder, { let java_argument = jcall!(self.rectangle).getMaxX() + self.border; java_argument }, { let java_argument = jcall!(self.rectangle).getMaxY() + self.border; java_argument }, { let java_argument = jcall!(point).getX(); java_argument }, jcall!(point).getY(),); let java_result = jcall!(java_receiver).isInside(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result } {
-            { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java_into_object(point.clone())); java_argument }).append(ScrollSelectionForm_INSIDE_FORM.with(Clone::clone).clone()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ScrollSelectionForm_IS_IN_FORM.with(Clone::clone).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        if { let java_receiver = self.rectangleCollisionUtil.clone(); let java_arguments = (self.x.clone(), self.y - self.halfBorder, { let java_argument = jcall!(self.rectangle).getMaxX() + self.border; java_argument }, { let java_argument = jcall!(self.rectangle).getMaxY() + self.border; java_argument }, { let java_argument = jcall!(point).getX(); java_argument }, { let java_argument = jcall!(point).getY(); java_argument },); let java_result = jcall!(java_receiver).isInside(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result } {
+            { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java::lang::JavaSelf::java_box_reference(point.clone())); java_argument }).append(ScrollSelectionForm_INSIDE_FORM.with(Clone::clone).clone()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ScrollSelectionForm_IS_IN_FORM.with(Clone::clone).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             return true;
         }
         return false;
@@ -334,18 +340,30 @@ impl ScrollSelectionForm {
         jcall!(item).paintXY(graphics.clone(), x.clone(), y.clone());
         let mut width: i32 = jcall!(item).getMinimumWidth();
         let mut height: i32 = jcall!(item).getMinimumHeight();
-        jcall!(graphics).setColor({ let java_argument = jcall!({ let java_arguments = (); crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn::getButtonBasicColor(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).intValue(); java_argument });
+        { let java_receiver = graphics.clone(); let java_arguments = ({ let java_argument = jcall!({ let java_arguments = (); crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn::getButtonBasicColor(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).intValue(); java_argument },); jcall!(java_receiver).setColor(java_arguments.0); };
         let mut adjustedBorder: i32 = 3;
         jcall!(graphics).drawRect(x - self.halfBorder - adjustedBorder, y - self.halfBorder - adjustedBorder, width + self.border + self.adjustedExtraBorder, height + self.border + self.adjustedExtraBorder);
-        return jcall!(self.scrollSelectionFormFormTypeItemIndexPaintable).paint(graphics.clone(), index.clone(), item.clone(), x.clone(), y.clone());
+        return 
+{ let painter = self.scrollSelectionFormFormTypeItemIndexPaintable.clone(); let kind = std::any::Any::type_id(&*jcall!(painter));
+  if kind == std::any::TypeId::of::<ScrollSelectionFormHorizontalPaintable>() { self.paintItemHorizontal(graphics.clone(), index.clone(), item.clone(), x.clone(), y.clone()) }
+  else if kind == std::any::TypeId::of::<ScrollSelectionFormTempHorizontalPaintable>() { self.paintItemTempHorizontal(graphics.clone(), index.clone(), item.clone(), x.clone(), y.clone()) }
+  else if kind == std::any::TypeId::of::<ScrollSelectionFormVerticalPaintable>() { self.paintItemVertical(graphics.clone(), index.clone(), item.clone(), x.clone(), y.clone()) }
+  else { jcall!(painter).paint(graphics.clone(), index.clone(), item.clone(), x.clone(), y.clone()) } }
+;
     }
     
 
     // throws Exception
     pub fn paintUnselectedItem(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut index: i32, mut item: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>, mut x: i32, mut y: i32) -> i32 {
-        jcall!(graphics).setColor({ let java_argument = jcall!({ let java_arguments = (); crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn::getButtonBasicColor(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).intValue(); java_argument });
+        { let java_receiver = graphics.clone(); let java_arguments = ({ let java_argument = jcall!({ let java_arguments = (); crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn::getButtonBasicColor(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).intValue(); java_argument },); jcall!(java_receiver).setColor(java_arguments.0); };
         jcall!(item).paintUnselected(graphics.clone(), x.clone(), y.clone());
-        return jcall!(self.scrollSelectionFormFormTypeItemIndexPaintable).paint(graphics.clone(), index.clone(), item.clone(), x.clone(), y.clone());
+        return 
+{ let painter = self.scrollSelectionFormFormTypeItemIndexPaintable.clone(); let kind = std::any::Any::type_id(&*jcall!(painter));
+  if kind == std::any::TypeId::of::<ScrollSelectionFormHorizontalPaintable>() { self.paintItemHorizontal(graphics.clone(), index.clone(), item.clone(), x.clone(), y.clone()) }
+  else if kind == std::any::TypeId::of::<ScrollSelectionFormTempHorizontalPaintable>() { self.paintItemTempHorizontal(graphics.clone(), index.clone(), item.clone(), x.clone(), y.clone()) }
+  else if kind == std::any::TypeId::of::<ScrollSelectionFormVerticalPaintable>() { self.paintItemVertical(graphics.clone(), index.clone(), item.clone(), x.clone(), y.clone()) }
+  else { jcall!(painter).paint(graphics.clone(), index.clone(), item.clone(), x.clone(), y.clone()) } }
+;
     }
     
 

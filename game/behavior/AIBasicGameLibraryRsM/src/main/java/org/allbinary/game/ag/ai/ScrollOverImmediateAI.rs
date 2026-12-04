@@ -43,6 +43,29 @@ impl crate::org::allbinary::graphics::IdentifierInterface::IdentifierInterface f
 }
 
 impl ScrollOverImmediateAI {
+    pub fn process_current_layer(owner: &mut dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn) {
+        let mut x: i32 = owner.getXP();
+        let mut y: i32 = owner.getYP();
+        let mut x2: i32 = owner.getX2();
+        let mut y2: i32 = owner.getY2();
+        let mut width: i32 = owner.getWidth();
+        let mut height: i32 = owner.getHeight();
+        let mut displayInfo: Option<Rc<RefCell<DisplayInfoSingleton>>> = DisplayInfoSingleton::getInstance();
+        if x2 > jcall!(displayInfo).getLastWidth() {
+            { let java_arguments = (0, y.clone(), { let java_argument = owner.getZP(); java_argument },); owner.setPosition(java_arguments.0, java_arguments.1, java_arguments.2); };
+        }
+        if y2 > jcall!(displayInfo).getLastHeight() {
+            { let java_arguments = (x.clone(), 0, { let java_argument = owner.getZP(); java_argument },); owner.setPosition(java_arguments.0, java_arguments.1, java_arguments.2); };
+        }
+        if x < 0 {
+            { let java_arguments = ({ let java_argument = jcall!(displayInfo).getLastWidth() - width; java_argument }, y.clone(), { let java_argument = owner.getZP(); java_argument },); owner.setPosition(java_arguments.0, java_arguments.1, java_arguments.2); };
+        }
+        if y < 0 {
+            { let java_arguments = (x.clone(), { let java_argument = jcall!(displayInfo).getLastHeight() - height; java_argument }, { let java_argument = owner.getZP(); java_argument },); owner.setPosition(java_arguments.0, java_arguments.1, java_arguments.2); };
+        }
+
+    }
+
     
 
     pub fn new_struct(mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>) -> Self {
@@ -54,7 +77,7 @@ impl ScrollOverImmediateAI {
     }
 
     pub fn new(mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(ownerLayerInterface, gameInput))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(ownerLayerInterface, gameInput)))))
     }
     
 
@@ -69,16 +92,43 @@ impl ScrollOverImmediateAI {
         let mut height: i32 = jcall!(ownerLayerInterface).getHeight();
         let mut displayInfo: Option<Rc<RefCell<DisplayInfoSingleton>>> = DisplayInfoSingleton::getInstance();
         if x2 > jcall!(displayInfo).getLastWidth() {
-            jcall!(ownerLayerInterface).setPosition(0, y.clone(), jcall!(ownerLayerInterface).getZP());
+            { let java_receiver = ownerLayerInterface.clone(); let java_arguments = (0, y.clone(), { let java_argument = jcall!(ownerLayerInterface).getZP(); java_argument },); jcall!(java_receiver).setPosition(java_arguments.0, java_arguments.1, java_arguments.2); };
         }
         if y2 > jcall!(displayInfo).getLastHeight() {
-            jcall!(ownerLayerInterface).setPosition(x.clone(), 0, jcall!(ownerLayerInterface).getZP());
+            { let java_receiver = ownerLayerInterface.clone(); let java_arguments = (x.clone(), 0, { let java_argument = jcall!(ownerLayerInterface).getZP(); java_argument },); jcall!(java_receiver).setPosition(java_arguments.0, java_arguments.1, java_arguments.2); };
         }
         if x < 0 {
-            jcall!(ownerLayerInterface).setPosition(jcall!(displayInfo).getLastWidth() - width, y.clone(), jcall!(ownerLayerInterface).getZP());
+            { let java_receiver = ownerLayerInterface.clone(); let java_arguments = ({ let java_argument = jcall!(displayInfo).getLastWidth() - width; java_argument }, y.clone(), { let java_argument = jcall!(ownerLayerInterface).getZP(); java_argument },); jcall!(java_receiver).setPosition(java_arguments.0, java_arguments.1, java_arguments.2); };
         }
         if y < 0 {
-            jcall!(ownerLayerInterface).setPosition(x.clone(), jcall!(displayInfo).getLastHeight() - height, jcall!(ownerLayerInterface).getZP());
+            { let java_receiver = ownerLayerInterface.clone(); let java_arguments = (x.clone(), { let java_argument = jcall!(displayInfo).getLastHeight() - height; java_argument }, { let java_argument = jcall!(ownerLayerInterface).getZP(); java_argument },); jcall!(java_receiver).setPosition(java_arguments.0, java_arguments.1, java_arguments.2); };
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligenceInterface::ArtificialIntelligenceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligenceInterface::ArtificialIntelligenceInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::IdentifierInterface::IdentifierInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::IdentifierInterface::IdentifierInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " ScrollOverImmediateAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " ScrollOverImmediateAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " ScrollOverImmediateAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: BasicAI::default_struct(),
         }
     }
 }

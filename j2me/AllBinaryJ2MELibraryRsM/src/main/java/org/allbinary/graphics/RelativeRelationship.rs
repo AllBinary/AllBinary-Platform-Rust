@@ -35,7 +35,7 @@ pub struct RelativeRelationship {
     pub z: i32,
 }
 
-pub static RelativeRelationship_NULL_RELATIVE_RELATIONSHIP: crate::JavaStatic<Option<Rc<RefCell<dyn RelativeRelationshipDyn>>>> = crate::JavaStatic::new(|| RelativeRelationship::new(({ let java_field = jcall!(PointFactory::PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }).clone(), jcall!(BasicArrayListUtil::getInstance()).getImmutableInstance()).map(|reference| reference as Rc<RefCell<dyn RelativeRelationshipDyn>>));
+pub static RelativeRelationship_NULL_RELATIVE_RELATIONSHIP: crate::JavaStatic<Option<Rc<RefCell<dyn RelativeRelationshipDyn>>>> = crate::JavaStatic::new(|| RelativeRelationship::new({ let java_argument = ({ let java_field = jcall!(PointFactory::PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }).clone(); java_argument }, { let java_argument = jcall!(BasicArrayListUtil::getInstance()).getImmutableInstance(); java_argument }).map(|reference| reference as Rc<RefCell<dyn RelativeRelationshipDyn>>));
 
 impl RelativeRelationship {
 
@@ -85,6 +85,16 @@ impl RelativeRelationship {
 
     pub fn setTypesAllowedList(&mut self, mut typesAllowedList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) {
         self.typesAllowedList = typesAllowedList.clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            typesAllowedList: None,
+            x: 0,
+            y: 0,
+            z: 0,
+        }
     }
 }
 pub trait RelativeRelationshipDyn: std::any::Any {

@@ -74,7 +74,7 @@ impl InputPersistance {
     }
 
     pub fn new(mut name: String) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(name))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(name)))))
     }
     
 
@@ -82,8 +82,8 @@ impl InputPersistance {
     pub fn loadAll(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>) {
         let mut recordStore: Option<Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>> = unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordStore::NullRecordStore_NULL_RECORD_STORE.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>);
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            recordStore = { let java_value = (RecordStore::openRecordStore(self.getRecordId(abeClientInformation.clone()), true)).clone(); java_value };
-            let mut recordEnum: Option<Rc<RefCell<dyn RecordEnumeration>>> = jcall!(recordStore).enumerateRecords(unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordFilter::NullRecordFilter_NULL_RECORD_FILTER.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordFilter::RecordFilter>>), crate::org::allbinary::game::configuration::persistance::NullRecordComparator::NullRecordComparator_NULL_RECORD_COMPARATOR.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordComparator::RecordComparator>>), true);
+            recordStore = { let java_value = (RecordStore::openRecordStore({ let java_argument = self.getRecordId(abeClientInformation.clone()); java_argument }, true)).clone(); java_value };
+            let mut recordEnum: Option<Rc<RefCell<dyn RecordEnumeration>>> = { use crate::org::microemu::util::RecordStoreImpl::RecordStoreImpl; let receiver = (recordStore).clone(); if let Some(store) = crate::java::lang::JavaSelf::java_interface_cast::<RecordStoreImpl, _>(&receiver) { RecordStoreImpl::enumerateRecordsOnReference(Some(store), unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordFilter::NullRecordFilter_NULL_RECORD_FILTER.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordFilter::RecordFilter>>), crate::org::allbinary::game::configuration::persistance::NullRecordComparator::NullRecordComparator_NULL_RECORD_COMPARATOR.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordComparator::RecordComparator>>), true) } else { jcall!(receiver).enumerateRecords(unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordFilter::NullRecordFilter_NULL_RECORD_FILTER.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordFilter::RecordFilter>>), crate::org::allbinary::game::configuration::persistance::NullRecordComparator::NullRecordComparator_NULL_RECORD_COMPARATOR.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordComparator::RecordComparator>>), true) } };
             let mut gameActionInputId: i64 = 0_i64;
             let mut inputId: i64 = 0_i64;
             let mut gameActionInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>> = None;
@@ -99,9 +99,9 @@ impl InputPersistance {
             let mut inputStream: Option<Rc<RefCell<DataInputStream>>> = None;
             while jcall!(recordEnum).hasNextElement() {
                 let mut id: i32 = jcall!(recordEnum).nextRecordId();
-                jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).append(({ let java_field = jcall!(self.persistanceStrings).LOADING_ID.clone(); java_field }).clone()).appendint(id.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.persistanceStrings).LOAD_ALL.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-                recordAsBytes = { let java_value = (jcall!(self.tsUtil).getRecord(crate::java_into_object(recordStore.clone()), id.clone())).clone(); java_value };
+                { let java_receiver = stringBuffer.clone(); let java_arguments = (0, jcall!(stringBuffer).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
+                { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(stringBuffer).append(({ let java_field = jcall!(self.persistanceStrings).LOADING_ID.clone(); java_field }).clone()).appendint(id.clone()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.persistanceStrings).LOAD_ALL.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                recordAsBytes = { let java_value = (jcall!(self.tsUtil).getRecord(crate::java::lang::JavaSelf::java_box_reference(recordStore.clone()), id.clone())).clone(); java_value };
                 if !recordAsBytes.is_empty() {
                     byteArrayInputStream = crate::java::io::InputStream::InputStream::new1(recordAsBytes.clone()).map(|reference| reference as Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>);
                     inputStream = DataInputStream::new(byteArrayInputStream.clone());
@@ -116,8 +116,8 @@ impl InputPersistance {
                         inputId = ((value) as i64);
                         gameActionInput = { let java_value = (jcall!(gameKeyFactory).getGameKey(((gameActionInputId) as i32))).clone(); java_value }.map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>);
                         input = { let java_value = (jcall!(inputFactory).getInstanceById(((inputId) as i32))).clone(); java_value };
-                        if match (&input, &({ let java_field = jcall!(inputFactory).NO_INPUT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || gameActionInput.is_none() {
-                            jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
+                        if match (&input, &({ let java_field = jcall!(inputFactory).NO_INPUT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } || crate::java::lang::JavaSelf::java_is_null(&(gameActionInput)) {
+                            { let java_receiver = stringBuffer.clone(); let java_arguments = (0, jcall!(stringBuffer).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
                             if match (&input, &({ let java_field = jcall!(inputFactory).NO_INPUT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                                 jcall!(stringBuffer).append(({ let java_field = jcall!(self.persistanceStrings).ERROR_LOADING_ID.clone(); java_field }).clone());
                                 jcall!(stringBuffer).appendlong(inputId.clone());
@@ -125,8 +125,8 @@ impl InputPersistance {
                                 jcall!(stringBuffer).appendlong(gameActionInputId.clone());
                                 PreLogUtil::put(jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.persistanceStrings).LOAD_ALL.clone(); java_field }).clone());
                             }
-                            if gameActionInput.is_none() {
-                                jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
+                            if crate::java::lang::JavaSelf::java_is_null(&(gameActionInput)) {
+                                { let java_receiver = stringBuffer.clone(); let java_arguments = (0, jcall!(stringBuffer).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
                                 jcall!(stringBuffer).append(({ let java_field = jcall!(self.persistanceStrings).ERROR_LOADING.clone(); java_field }).clone());
                                 jcall!(stringBuffer).appendlong(gameActionInputId.clone());
                                 jcall!(stringBuffer).append(({ let java_field = jcall!(self.persistanceStrings).ID.clone(); java_field }).clone());
@@ -135,10 +135,10 @@ impl InputPersistance {
                             }
                         } else {
                         }
-                        jcall!(hashtable).put(crate::java_into_object(input.clone()), crate::java_into_object(gameActionInput.clone()));
+                        jcall!(hashtable).put(crate::java::lang::JavaSelf::java_box_reference(input.clone()), crate::java::lang::JavaSelf::java_box_reference(gameActionInput.clone()));
                     }
-                    jcall!(self.valueList).add(crate::java_into_object(hashtable.clone()));
-                    { let java_receiver = self.idList.clone(); let java_arguments = (crate::java_into_object(jcall!(smallIntegerSingletonFactory).getAt(id.clone())),); jcall!(java_receiver).add(java_arguments.0); };
+                    jcall!(self.valueList).add(crate::java::lang::JavaSelf::java_box_reference(hashtable.clone()));
+                    { let java_receiver = self.idList.clone(); let java_arguments = ({ let java_argument = crate::java_into_object(jcall!(smallIntegerSingletonFactory).getAt(id.clone())); java_argument },); jcall!(java_receiver).add(java_arguments.0); };
                 } else {
                 }
             }
@@ -151,7 +151,7 @@ impl InputPersistance {
             }
         }
         { // finally
-            if recordStore.is_some() {
+            if !crate::java::lang::JavaSelf::java_is_null(&(recordStore)) {
                 PreLogUtil::put(({ let java_field = jcall!(self.persistanceStrings).CLOSING_RECORDSTORE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.persistanceStrings).LOAD_ALL.clone(); java_field }).clone());
                 jcall!(recordStore).closeRecordStore();
             }
@@ -164,8 +164,8 @@ impl InputPersistance {
         let mut recordStore: Option<Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>> = unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordStore::NullRecordStore_NULL_RECORD_STORE.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>);
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-            PreLogUtil::put(jcall!(stringBuffer).append(({ let java_field = jcall!(self.persistanceStrings).SAVING.clone(); java_field }).clone()).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(hashtable.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).SAVE.clone(); java_field }).clone());
-            recordStore = { let java_value = (RecordStore::openRecordStore(self.getRecordId(abeClientInformation.clone()), true)).clone(); java_value };
+            PreLogUtil::put({ let java_argument = jcall!(stringBuffer).append(({ let java_field = jcall!(self.persistanceStrings).SAVING.clone(); java_field }).clone()).append({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java::lang::JavaSelf::java_box_reference(hashtable.clone())); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).SAVE.clone(); java_field }).clone());
+            recordStore = { let java_value = (RecordStore::openRecordStore({ let java_argument = self.getRecordId(abeClientInformation.clone()); java_argument }, true)).clone(); java_value };
             let mut byteArrayOutputStream: Option<Rc<RefCell<crate::java::io::OutputStream::OutputStream>>> = crate::java::io::OutputStream::OutputStream::new();
             let mut outputStream: Option<Rc<RefCell<DataOutputStream>>> = DataOutputStream::new(byteArrayOutputStream.clone());
             let mut gameActionInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>> = None;
@@ -177,19 +177,19 @@ impl InputPersistance {
             let mut inputObjectArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(self.hashtableUtil).getKeysAsArray(hashtable.clone());
             let mut size: i32 = (inputObjectArray.len() as i32).clone();
             for index in (0..size) {
-                gameActionInput = { let java_object = (inputObjectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>>().expect("ClassCastException").clone()) };
-                list = { let java_value = ({ let java_object = (jcall!(hashtable).get(crate::java_into_object((inputObjectArray[(index) as usize]).clone()))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
+                gameActionInput = { let erased = (inputObjectArray[(index) as usize]).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::input::Input::Input>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>) }) };
+                list = { let java_value = ({ let erased = (jcall!(hashtable).get(crate::java_into_object((inputObjectArray[(index) as usize]).clone()))).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::util::BasicArrayList::BasicArrayList>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>) }) }).clone(); java_value };
                 for index2 in (0..{ let java_bound = jcall!(list).size(); java_bound }) {
-                    let mut gameActionInputIdAsString: String = (jcall!(smallIntegerSingletonFactory).getAt(jcall!(gameActionInput).getId())).expect("NullPointerException").to_string();
+                    let mut gameActionInputIdAsString: String = ({ let java_receiver = smallIntegerSingletonFactory.clone(); let java_arguments = ({ let java_argument = jcall!(gameActionInput).getId(); java_argument },); let java_result = jcall!(java_receiver).getAt(java_arguments.0); java_result }).expect("NullPointerException").to_string();
                     jcall!(outputStream).writeUTF(gameActionInputIdAsString.clone());
                     jcall!(outputStream).writeUTF(({ let java_field = jcall!(commonSeps).EQUALS.clone(); java_field }).clone());
-                    input = { let java_value = ({ let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index2) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
-                    let mut inputIdAsString: String = (jcall!(smallIntegerSingletonFactory).getAt(jcall!(input).getId())).expect("NullPointerException").to_string();
+                    input = { let java_value = ({ let erased = (jcall!(list).as_BasicArrayList_mut().objectArray[(index2) as usize]).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::input::Input::Input>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>) }) }).clone(); java_value };
+                    let mut inputIdAsString: String = ({ let java_receiver = smallIntegerSingletonFactory.clone(); let java_arguments = ({ let java_argument = jcall!(input).getId(); java_argument },); let java_result = jcall!(java_receiver).getAt(java_arguments.0); java_result }).expect("NullPointerException").to_string();
                     jcall!(outputStream).writeUTF(inputIdAsString.clone());
                 }
             }
             savedGameBytes = { let java_value = (jcall!(byteArrayOutputStream).toByteArray()).clone(); java_value };
-            jcall!(recordStore).addRecord(savedGameBytes.clone(), 0, (savedGameBytes.len() as i32).clone());
+            { use crate::org::microemu::util::RecordStoreImpl::RecordStoreImpl; let receiver = (recordStore).clone(); if let Some(store) = crate::java::lang::JavaSelf::java_interface_cast::<RecordStoreImpl, _>(&receiver) { RecordStoreImpl::addRecordOnReference(Some(store), savedGameBytes.clone(), 0, (savedGameBytes.len() as i32).clone()) } else { jcall!(receiver).addRecord(savedGameBytes.clone(), 0, (savedGameBytes.len() as i32).clone()) } };
         })) {
             Ok(_) => {}
             Err(e) => {
@@ -199,10 +199,32 @@ impl InputPersistance {
             }
         }
         { // finally
-            if recordStore.is_some() {
+            if !crate::java::lang::JavaSelf::java_is_null(&(recordStore)) {
                 PreLogUtil::put(({ let java_field = jcall!(self.persistanceStrings).CLOSING_RECORDSTORE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).SAVE.clone(); java_field }).clone());
                 jcall!(recordStore).closeRecordStore();
             }
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " InputPersistance BasicPersitance ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::configuration::persistance::BasicPersitance::BasicPersitanceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::configuration::persistance::BasicPersitance::BasicPersitanceDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " InputPersistance BasicPersitance ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::configuration::persistance::BasicPersitance::BasicPersitanceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::configuration::persistance::BasicPersitance::BasicPersitanceDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: BasicPersitance::default_struct(),
+            tsUtil: None,
+            hashtableUtil: None,
         }
     }
 }

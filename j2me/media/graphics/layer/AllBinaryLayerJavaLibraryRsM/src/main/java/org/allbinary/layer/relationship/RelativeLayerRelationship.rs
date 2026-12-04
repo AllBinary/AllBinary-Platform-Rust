@@ -50,22 +50,44 @@ impl RelativeLayerRelationship {
     }
 
     pub fn new(mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>, mut typesAllowedList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(layer, point, typesAllowedList))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(layer, point, typesAllowedList)))))
     }
     
 
     pub fn getX(&mut self) -> i32 {
-        return jcall!(self.layer).getXP() + self.base.getX();
+        return ({ let java_value = crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::paint_coordinate(&self.layer, 0).unwrap_or_else(|| jcall!(self.layer).getXP()); java_value }) + self.base.getX();
     }
     
 
     pub fn getY(&mut self) -> i32 {
-        return jcall!(self.layer).getYP() + self.base.getY();
+        return ({ let java_value = crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::paint_coordinate(&self.layer, 1).unwrap_or_else(|| jcall!(self.layer).getYP()); java_value }) + self.base.getY();
     }
     
 
     pub fn getZ(&mut self) -> i32 {
-        return jcall!(self.layer).getZP() + self.base.getZ();
+        return ({ let java_value = crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::paint_coordinate(&self.layer, 2).unwrap_or_else(|| jcall!(self.layer).getZP()); java_value }) + self.base.getZ();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " RelativeLayerRelationship RelativeRelationship ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::relationship::RelativeLayerRelationship::RelativeLayerRelationshipDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::relationship::RelativeLayerRelationship::RelativeLayerRelationshipDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::RelativeRelationship::RelativeRelationshipDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::RelativeRelationship::RelativeRelationshipDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " RelativeLayerRelationship RelativeRelationship ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::RelativeRelationship::RelativeRelationshipDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::RelativeRelationship::RelativeRelationshipDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: RelativeRelationship::default_struct(),
+            layer: None,
+        }
     }
 }
 impl std::ops::Deref for RelativeLayerRelationship {

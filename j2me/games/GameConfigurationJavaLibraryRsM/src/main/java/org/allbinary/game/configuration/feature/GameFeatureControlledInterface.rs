@@ -37,6 +37,8 @@ pub trait GameFeatureControlledInterface: std::any::Any + crate::java::lang::Obj
     
 
     fn isLoadingLevel(&mut self, level: i32) -> bool;
+    fn resource_init_on_reference(&self) -> Option<fn(usize,i32)> { None }
+
 }
 
 

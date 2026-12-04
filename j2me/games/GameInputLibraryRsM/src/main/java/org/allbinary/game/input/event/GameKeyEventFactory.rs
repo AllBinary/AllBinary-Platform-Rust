@@ -53,7 +53,7 @@ impl GameKeyEventFactory {
         if match (&unsafe { GameKeyEventFactory_instance.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             unsafe { *GameKeyEventFactory_instance = crate::java_into_object(GameKeyEventFactory::new()) };
         }
-        return { let java_object = (unsafe { GameKeyEventFactory_instance.clone() }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<GameKeyEventFactory>>>>().expect("ClassCastException").clone()) };
+        return { let java_object = (unsafe { GameKeyEventFactory_instance.clone() }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::<Option<Rc<RefCell<GameKeyEventFactory>>>>().expect("ClassCastException").clone() }) };
     }
     
 
@@ -106,6 +106,31 @@ impl GameKeyEventFactory {
     pub fn getInstanceForInput(&mut self, mut anyType: Option<Rc<RefCell<dyn GameKeyEventSourceInterface>>>, mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) -> Option<Rc<RefCell<GameKeyEvent>>> {
         let mut gameKeyEvent: Option<Rc<RefCell<GameKeyEvent>>> = self.ARRAY[(jcall!(anyType).getSourceId()) as usize][(jcall!(input).getId()) as usize].clone();
         return gameKeyEvent.clone();
+    }
+    
+
+    // throws Exception
+    pub fn getInstanceForKeyWithSourceId(&mut self, mut sourceId: i32, mut key: i32) -> Option<Rc<RefCell<GameKeyEvent>>> {
+        let mut gameKeyEvent: Option<Rc<RefCell<GameKeyEvent>>> = self.ARRAY[(sourceId) as usize][(key) as usize].clone();
+        return gameKeyEvent.clone();
+    }
+    
+
+    // throws Exception
+    pub fn getInstanceForInputWithSourceId(&mut self, mut sourceId: i32, mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) -> Option<Rc<RefCell<GameKeyEvent>>> {
+        let mut gameKeyEvent: Option<Rc<RefCell<GameKeyEvent>>> = self.ARRAY[(sourceId) as usize][(jcall!(input).getId()) as usize].clone();
+        return gameKeyEvent.clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            TOUCH_BUTTON_SOURCE_ID: 0,
+            MOTION_GESTURE_SOURCE_ID: 0,
+            MAX_SOURCES: 0,
+            ARRAY: Vec::new(),
+        }
     }
 }
 

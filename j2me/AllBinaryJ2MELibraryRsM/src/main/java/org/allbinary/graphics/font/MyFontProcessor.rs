@@ -50,7 +50,7 @@ impl MyFontProcessor {
     
 
     pub fn defaultCharWidth(mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>>) -> i32 {
-        return jcall!(font).charWidth('C');
+        return crate::javax::microedition::lcdui::Font::Font::charWidthOnReference((font).clone(), 'C');
     }
     
 
@@ -65,6 +65,12 @@ impl MyFontProcessor {
     
 
     pub fn process(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 pub trait MyFontProcessorDyn: std::any::Any {

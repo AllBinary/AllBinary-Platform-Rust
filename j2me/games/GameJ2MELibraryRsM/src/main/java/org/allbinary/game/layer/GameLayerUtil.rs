@@ -52,8 +52,8 @@ impl GameLayerUtil {
 
     pub fn isOnScreen(mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) -> bool {
         let mut displayInfo: Option<Rc<RefCell<DisplayInfoSingleton>>> = DisplayInfoSingleton::getInstance();
-        let mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>> = jcall!(layer).getViewPosition();
-        return GameLayerUtil::isInside(jcall!(viewPosition).getX(), jcall!(viewPosition).getY(), jcall!(viewPosition).getX2(), jcall!(viewPosition).getY2(), 0, 0, jcall!(displayInfo).getLastWidth(), jcall!(displayInfo).getLastHeight());
+        let mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>> = crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::part_view((layer).clone());
+        return GameLayerUtil::isInside({ let java_argument = jcall!(viewPosition).getX(); java_argument }, { let java_argument = jcall!(viewPosition).getY(); java_argument }, { let java_argument = jcall!(viewPosition).getX2(); java_argument }, { let java_argument = jcall!(viewPosition).getY2(); java_argument }, 0, 0, { let java_argument = jcall!(displayInfo).getLastWidth(); java_argument }, { let java_argument = jcall!(displayInfo).getLastHeight(); java_argument });
     }
     
 
@@ -62,6 +62,12 @@ impl GameLayerUtil {
             return true;
         } else {
             return false;
+        }
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
         }
     }
 }

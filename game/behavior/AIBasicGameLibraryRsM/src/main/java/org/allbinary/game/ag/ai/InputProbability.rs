@@ -60,7 +60,7 @@ impl InputProbability {
     }
 
     pub fn new(mut likelyhoodIntegerArray: Vec<Vec<Option<i32>>>, mut repeatLikelyhoodIntegerArray: Vec<Option<i32>>, mut max: i32, mut timeDelayHelper: Option<Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(likelyhoodIntegerArray, repeatLikelyhoodIntegerArray, max, timeDelayHelper))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(likelyhoodIntegerArray, repeatLikelyhoodIntegerArray, max, timeDelayHelper)))))
     }
     
 
@@ -86,8 +86,28 @@ impl InputProbability {
 
     pub fn toHashtable(&mut self) -> Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> {
         let mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashtable();
-        jcall!(hashtable).put(crate::java_into_object(unsafe { InputProbability_INPUT_PROBABILITY.clone() }.clone()), None /* Java this: a &mut self method has no Rc of itself */);
+        jcall!(hashtable).put(crate::java_into_object(unsafe { InputProbability_INPUT_PROBABILITY.clone() }.clone()), crate::java_into_object(crate::java::lang::JavaSelf::java_self::<crate::org::allbinary::game::ag::ai::InputProbability::InputProbability>(crate::java::lang::JavaSelf::java_self_address(&*self))));
         return hashtable.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " InputProbability ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            likelyhoodIntegerArray: Vec::new(),
+            repeatLikelyhoodIntegerArray: Vec::new(),
+            max: 0,
+            timeDelayHelper: None,
+        }
     }
 }
 

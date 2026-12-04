@@ -97,25 +97,15 @@ impl DiveAndDirectionalTrackingAI {
     
 
     pub fn new_struct(mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut artificialIntelligenceInterface: Option<Rc<RefCell<dyn ArtificialIntelligenceInterface>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>, mut visitor: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>>>) -> Self {
-        let mut this = Self {
-            base: BasicAI::new_struct(ownerLayerInterface.clone(), gameInput.clone()),
-            mathUtil: None,
-            directionFactory: None,
-            gameTickTimeDelayHelper: None,
-            timeDelayHelper: None,
-            list: None,
-            directionalInterface: None,
-            velocityInterface: None,
-            directionToKeyMap: Vec::new(),
-            initialDropped: false,
-            diveP: false,
-            directionOfTarget: None,
-            MIN_DISTANCE: 0,
-            lastTrackingLayerInterface: None,
-            artificialIntelligenceInterface: None,
-            aiVistor: None,
-            lastDirection: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(ownerLayerInterface, artificialIntelligenceInterface, gameInput, visitor);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut artificialIntelligenceInterface: Option<Rc<RefCell<dyn ArtificialIntelligenceInterface>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>, mut visitor: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>>>) {
+        let this: &mut Self = self;
+    this.base = BasicAI::new_struct(ownerLayerInterface.clone(), gameInput.clone());
         this.mathUtil = MathUtil::getInstance();
         this.directionFactory = DirectionFactory::getInstance();
         this.gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory::getInstance();
@@ -129,19 +119,17 @@ impl DiveAndDirectionalTrackingAI {
         // super(...) is in the struct literal above
         this.aiVistor = visitor.clone();
         this.artificialIntelligenceInterface = artificialIntelligenceInterface.clone();
-        let mut directionalCompositeInterface: Option<Rc<RefCell<dyn DirectionalCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to DirectionalCompositeInterface");
+        let mut directionalCompositeInterface: Option<Rc<RefCell<dyn DirectionalCompositeInterface>>> = { let reference = (this.getOwnerLayerInterface()).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn DirectionalCompositeInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) };
         this.directionalInterface = { let java_value = (jcall!(directionalCompositeInterface).getDirectionalInterface()).clone(); java_value };
-        let mut velocityInterfaceCompositeInterface: Option<Rc<RefCell<dyn VelocityInterfaceCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to VelocityInterfaceCompositeInterface");
+        let mut velocityInterfaceCompositeInterface: Option<Rc<RefCell<dyn VelocityInterfaceCompositeInterface>>> = { let reference = (this.getOwnerLayerInterface()).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn VelocityInterfaceCompositeInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) };
         this.velocityInterface = { let java_value = (jcall!(velocityInterfaceCompositeInterface).getVelocityProperties()).clone(); java_value };
-        this
+        jcall!(DestroyedEventHandler::getInstance()).addListenerInterface(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*this))));
+        this.init();
     }
 
     pub fn new(mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut artificialIntelligenceInterface: Option<Rc<RefCell<dyn ArtificialIntelligenceInterface>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>, mut visitor: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(ownerLayerInterface.clone(), artificialIntelligenceInterface.clone(), gameInput.clone(), visitor.clone()))));
-            let mut directionalCompositeInterface: Option<Rc<RefCell<dyn DirectionalCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to DirectionalCompositeInterface");
-            let mut velocityInterfaceCompositeInterface: Option<Rc<RefCell<dyn VelocityInterfaceCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to VelocityInterfaceCompositeInterface");
-            jcall!(DestroyedEventHandler::getInstance()).addListenerInterface(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>>));
-            jcall!(this).init();
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(ownerLayerInterface, artificialIntelligenceInterface, gameInput, visitor);
         this
     }
     
@@ -165,7 +153,7 @@ impl DiveAndDirectionalTrackingAI {
     pub fn init(&mut self) {
         self.diveP = false;
         self.directionOfTarget = { let java_value = (({ let java_field = jcall!(DirectionFactory::getInstance()).NOT_BORDERED_WITH.clone(); java_field })).clone(); java_value }.clone();
-        jcall!(TrackingEventHandler::getInstance()).addListenerInterface(None /* Java this: a &mut self method has no Rc of itself */);
+        jcall!(TrackingEventHandler::getInstance()).addListenerInterface(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self))));
     }
     
 
@@ -174,7 +162,7 @@ impl DiveAndDirectionalTrackingAI {
         if jcall!(self.list).size() == 0 {
             return;
         }
-        let mut lastTrackingEvent: Option<Rc<RefCell<TrackingEvent>>> = { let java_object = (jcall!(self.list).removeAt(0)).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<TrackingEvent>>>>().expect("ClassCastException").clone()) };
+        let mut lastTrackingEvent: Option<Rc<RefCell<TrackingEvent>>> = { let java_object = (jcall!(self.list).removeAt(0)).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(parent) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>>() { return parent.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<TrackingEvent, _>(parent).expect("ClassCastException: incompatible Java class")); } boxed.downcast_ref::<Option<Rc<RefCell<TrackingEvent>>>>().expect("ClassCastException").clone() }) };
         self.lastTrackingLayerInterface = { let java_value = (jcall!(lastTrackingEvent).getLayerInterface()).clone(); java_value };
         let mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = self.lastTrackingLayerInterface.clone();
         let mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = self.getOwnerLayerInterface();
@@ -185,10 +173,10 @@ impl DiveAndDirectionalTrackingAI {
         }
         let mut x: i32 = jcall!(self.lastTrackingLayerInterface).getXP();
         let mut y: i32 = jcall!(self.lastTrackingLayerInterface).getYP();
-        let mut yDistance: i32 = jcall!(ownerLayerInterface).getYP() - y - jcall!(ownerLayerInterface).getHeight();
-        let mut xDistance: i32 = jcall!(ownerLayerInterface).getXP() - x - jcall!(ownerLayerInterface).getWidth();
+        let mut yDistance: i32 = ({ let java_value = jcall!(ownerLayerInterface).getYP() - y; java_value }) - jcall!(ownerLayerInterface).getHeight();
+        let mut xDistance: i32 = ({ let java_value = jcall!(ownerLayerInterface).getXP() - x; java_value }) - jcall!(ownerLayerInterface).getWidth();
         let mut directionFactory: Option<Rc<RefCell<DirectionFactory>>> = DirectionFactory::getInstance();
-        if jcall!(self.mathUtil).abs(yDistance.clone()) > jcall!(self.mathUtil).abs(xDistance.clone()) {
+        if ({ let java_value = jcall!(self.mathUtil).abs(yDistance.clone()); java_value }) > jcall!(self.mathUtil).abs(xDistance.clone()) {
             if yDistance > self.MIN_DISTANCE {
                 self.directionOfTarget = { let java_value = (({ let java_field = jcall!(directionFactory).UP.clone(); java_field })).clone(); java_value }.clone();
             } else if yDistance < -self.MIN_DISTANCE {
@@ -225,7 +213,7 @@ impl DiveAndDirectionalTrackingAI {
         if jcall!(ownerLayerInterface).getXP() > x {
             self.moveLeft();
         }
-        if jcall!(ownerLayerInterface).getXP() > x - 3 && jcall!(ownerLayerInterface).getXP() < x + 3 {
+        if ({ let java_value = jcall!(ownerLayerInterface).getXP() > x - 3; java_value }) && jcall!(ownerLayerInterface).getXP() < x + 3 {
             self.setDive();
         }
     }
@@ -240,7 +228,7 @@ impl DiveAndDirectionalTrackingAI {
         if jcall!(ownerLayerInterface).getYP() > y {
             self.moveUp();
         }
-        if jcall!(ownerLayerInterface).getYP() > y - 3 && jcall!(ownerLayerInterface).getYP() < y + 3 {
+        if ({ let java_value = jcall!(ownerLayerInterface).getYP() > y - 3; java_value }) && jcall!(ownerLayerInterface).getYP() < y + 3 {
             self.setDive();
         }
     }
@@ -249,7 +237,7 @@ impl DiveAndDirectionalTrackingAI {
     pub fn setDive(&mut self) {
         self.diveP = true;
         jcall!(self.velocityInterface).as_BasicVelocityProperties_mut().zero();
-        jcall!(TrackingEventHandler::getInstance()).removeListener(None /* Java this: a &mut self method has no Rc of itself */);
+        jcall!(TrackingEventHandler::getInstance()).removeListener(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self))));
     }
     
 
@@ -257,7 +245,7 @@ impl DiveAndDirectionalTrackingAI {
     pub fn moveRight(&mut self) {
         { let java_arguments = (({ let java_field = jcall!(self.directionFactory).RIGHT.clone(); java_field }).clone(),); self.setLastDirection(java_arguments.0) };
         jcall!(self.directionalInterface).setFrameByDirection(self.lastDirection.clone());
-        jcall!(self.aiVistor).as_Visitor_mut().visit(None /* Java this: a &mut self method has no Rc of itself */);
+        { use crate::org::allbinary::game::ag::ai::{ThrustAIVisitor::ThrustAIVisitor, LastKeyAIVisitor::LastKeyAIVisitor}; let visitor = (self.aiVistor).clone(); let kind = std::any::Any::type_id(&*jcall!(visitor)); if kind == std::any::TypeId::of::<ThrustAIVisitor>() { ThrustAIVisitor::visit_current_ai(self); } else if kind == std::any::TypeId::of::<LastKeyAIVisitor>() { LastKeyAIVisitor::visit_current_ai(self); } else { crate::org::allbinary::logic::util::visitor::VisitorInterface::VisitorInterface::visit(&mut *jcall!(visitor), crate::java::lang::JavaSelf::java_box_reference(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self))))); } };
     }
     
 
@@ -265,7 +253,7 @@ impl DiveAndDirectionalTrackingAI {
     pub fn moveLeft(&mut self) {
         { let java_arguments = (({ let java_field = jcall!(self.directionFactory).LEFT.clone(); java_field }).clone(),); self.setLastDirection(java_arguments.0) };
         jcall!(self.directionalInterface).setFrameByDirection(self.lastDirection.clone());
-        jcall!(self.aiVistor).as_Visitor_mut().visit(None /* Java this: a &mut self method has no Rc of itself */);
+        { use crate::org::allbinary::game::ag::ai::{ThrustAIVisitor::ThrustAIVisitor, LastKeyAIVisitor::LastKeyAIVisitor}; let visitor = (self.aiVistor).clone(); let kind = std::any::Any::type_id(&*jcall!(visitor)); if kind == std::any::TypeId::of::<ThrustAIVisitor>() { ThrustAIVisitor::visit_current_ai(self); } else if kind == std::any::TypeId::of::<LastKeyAIVisitor>() { LastKeyAIVisitor::visit_current_ai(self); } else { crate::org::allbinary::logic::util::visitor::VisitorInterface::VisitorInterface::visit(&mut *jcall!(visitor), crate::java::lang::JavaSelf::java_box_reference(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self))))); } };
     }
     
 
@@ -273,7 +261,7 @@ impl DiveAndDirectionalTrackingAI {
     pub fn moveDown(&mut self) {
         { let java_arguments = (({ let java_field = jcall!(self.directionFactory).DOWN.clone(); java_field }).clone(),); self.setLastDirection(java_arguments.0) };
         jcall!(self.directionalInterface).setFrameByDirection(self.lastDirection.clone());
-        jcall!(self.aiVistor).as_Visitor_mut().visit(None /* Java this: a &mut self method has no Rc of itself */);
+        { use crate::org::allbinary::game::ag::ai::{ThrustAIVisitor::ThrustAIVisitor, LastKeyAIVisitor::LastKeyAIVisitor}; let visitor = (self.aiVistor).clone(); let kind = std::any::Any::type_id(&*jcall!(visitor)); if kind == std::any::TypeId::of::<ThrustAIVisitor>() { ThrustAIVisitor::visit_current_ai(self); } else if kind == std::any::TypeId::of::<LastKeyAIVisitor>() { LastKeyAIVisitor::visit_current_ai(self); } else { crate::org::allbinary::logic::util::visitor::VisitorInterface::VisitorInterface::visit(&mut *jcall!(visitor), crate::java::lang::JavaSelf::java_box_reference(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self))))); } };
     }
     
 
@@ -281,14 +269,14 @@ impl DiveAndDirectionalTrackingAI {
     pub fn moveUp(&mut self) {
         { let java_arguments = (({ let java_field = jcall!(self.directionFactory).UP.clone(); java_field }).clone(),); self.setLastDirection(java_arguments.0) };
         jcall!(self.directionalInterface).setFrameByDirection(self.lastDirection.clone());
-        jcall!(self.aiVistor).as_Visitor_mut().visit(None /* Java this: a &mut self method has no Rc of itself */);
+        { use crate::org::allbinary::game::ag::ai::{ThrustAIVisitor::ThrustAIVisitor, LastKeyAIVisitor::LastKeyAIVisitor}; let visitor = (self.aiVistor).clone(); let kind = std::any::Any::type_id(&*jcall!(visitor)); if kind == std::any::TypeId::of::<ThrustAIVisitor>() { ThrustAIVisitor::visit_current_ai(self); } else if kind == std::any::TypeId::of::<LastKeyAIVisitor>() { LastKeyAIVisitor::visit_current_ai(self); } else { crate::org::allbinary::logic::util::visitor::VisitorInterface::VisitorInterface::visit(&mut *jcall!(visitor), crate::java::lang::JavaSelf::java_box_reference(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self))))); } };
     }
     
 
     // throws Exception
     pub fn dive(&mut self) {
         jcall!(self.directionalInterface).setFrameByDirection(self.directionOfTarget.clone());
-        jcall!(self.aiVistor).as_Visitor_mut().visit(None /* Java this: a &mut self method has no Rc of itself */);
+        { use crate::org::allbinary::game::ag::ai::{ThrustAIVisitor::ThrustAIVisitor, LastKeyAIVisitor::LastKeyAIVisitor}; let visitor = (self.aiVistor).clone(); let kind = std::any::Any::type_id(&*jcall!(visitor)); if kind == std::any::TypeId::of::<ThrustAIVisitor>() { ThrustAIVisitor::visit_current_ai(self); } else if kind == std::any::TypeId::of::<LastKeyAIVisitor>() { LastKeyAIVisitor::visit_current_ai(self); } else { crate::org::allbinary::logic::util::visitor::VisitorInterface::VisitorInterface::visit(&mut *jcall!(visitor), crate::java::lang::JavaSelf::java_box_reference(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self))))); } };
     }
     
 
@@ -302,7 +290,7 @@ impl DiveAndDirectionalTrackingAI {
     pub fn drop(&mut self) {
         if jcall!(self.timeDelayHelper).isTime(({ let java_field = jcall!(self.gameTickTimeDelayHelper).startTime.clone(); java_field }).clone()) {
             self.initialDropped = true;
-            jcall!(self.aiVistor).as_Visitor_mut().visit(None /* Java this: a &mut self method has no Rc of itself */);
+            { use crate::org::allbinary::game::ag::ai::{ThrustAIVisitor::ThrustAIVisitor, LastKeyAIVisitor::LastKeyAIVisitor}; let visitor = (self.aiVistor).clone(); let kind = std::any::Any::type_id(&*jcall!(visitor)); if kind == std::any::TypeId::of::<ThrustAIVisitor>() { ThrustAIVisitor::visit_current_ai(self); } else if kind == std::any::TypeId::of::<LastKeyAIVisitor>() { LastKeyAIVisitor::visit_current_ai(self); } else { crate::org::allbinary::logic::util::visitor::VisitorInterface::VisitorInterface::visit(&mut *jcall!(visitor), crate::java::lang::JavaSelf::java_box_reference(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self))))); } };
         }
     }
     
@@ -344,14 +332,14 @@ impl DiveAndDirectionalTrackingAI {
     
 
     pub fn onMovement(&mut self, mut trackingEvent: Option<Rc<RefCell<TrackingEvent>>>) {
-        jcall!(self.list).add(crate::java_into_object(trackingEvent.clone()));
+        jcall!(self.list).add(crate::java::lang::JavaSelf::java_box_reference(trackingEvent.clone()));
     }
     
 
     pub fn onDestroyed(&mut self, mut destroyedEvent: Option<Rc<RefCell<DestroyedEvent>>>) {
         if match (&self.getOwnerLayerInterface(), &({ let java_value = jcall!(destroyedEvent).getLayerInterface(); java_value })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            jcall!(TrackingEventHandler::getInstance()).removeListener(None /* Java this: a &mut self method has no Rc of itself */);
-            jcall!(DestroyedEventHandler::getInstance()).removeListener(None /* Java this: a &mut self method has no Rc of itself */);
+            jcall!(TrackingEventHandler::getInstance()).removeListener(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self))));
+            jcall!(DestroyedEventHandler::getInstance()).removeListener(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self))));
         }
     }
     
@@ -386,10 +374,58 @@ impl DiveAndDirectionalTrackingAI {
 
     pub fn toString(&mut self) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        jcall!(stringBuffer).append(self.base.toString());
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = self.base.toString(); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
         jcall!(stringBuffer).append(String::from(" LastDirection: "));
-        jcall!(stringBuffer).append({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java_into_object(self.getLastDirection())); java_argument });
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(StringUtil::getInstance()).toString({ let java_argument = crate::java::lang::JavaSelf::java_box_reference(self.getLastDirection()); java_argument }); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
         return jcall!(stringBuffer).toString();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn TrackingEventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn TrackingEventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn DestroyedEventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn DestroyedEventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn ArtificialIntelligenceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn ArtificialIntelligenceInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::IdentifierInterface::IdentifierInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::IdentifierInterface::IdentifierInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::tracking::TrackingEventListenerInterface::TrackingEventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::combat::destroy::event::DestroyedEventListenerInterface::DestroyedEventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " DiveAndDirectionalTrackingAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " DiveAndDirectionalTrackingAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " DiveAndDirectionalTrackingAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: BasicAI::default_struct(),
+            mathUtil: None,
+            directionFactory: None,
+            gameTickTimeDelayHelper: None,
+            timeDelayHelper: None,
+            list: None,
+            directionalInterface: None,
+            velocityInterface: None,
+            directionToKeyMap: Vec::new(),
+            initialDropped: false,
+            diveP: false,
+            directionOfTarget: None,
+            MIN_DISTANCE: 0,
+            lastTrackingLayerInterface: None,
+            artificialIntelligenceInterface: None,
+            aiVistor: None,
+            lastDirection: None,
+        }
     }
 }
 impl std::ops::Deref for DiveAndDirectionalTrackingAI {

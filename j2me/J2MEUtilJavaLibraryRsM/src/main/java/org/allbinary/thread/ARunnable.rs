@@ -54,6 +54,12 @@ impl ARunnable {
 
     pub fn run(&mut self) {
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 pub trait ARunnableDyn: std::any::Any + crate::Runnable {
     fn as_ARunnable(&self) -> &ARunnable;

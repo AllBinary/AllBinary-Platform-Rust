@@ -44,15 +44,14 @@ impl LayerManager {
     
 
     pub fn new_struct(mut layerManagerLogging: Option<Rc<RefCell<dyn crate::org::allbinary::layer::LayerManagerLoggingBase::LayerManagerLoggingBaseDyn>>>) -> Self {
-        let mut this = Self {
-            logUtil: None,
-            commonStrings: None,
-            systemWrapper: None,
-            tsUtil: None,
-            layerManagerLogging: None,
-            list: None,
-            anyType: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(layerManagerLogging);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut layerManagerLogging: Option<Rc<RefCell<dyn crate::org::allbinary::layer::LayerManagerLoggingBase::LayerManagerLoggingBaseDyn>>>) {
+        let this: &mut Self = self;
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
         this.systemWrapper = ABSystemWrapper::getInstance();
@@ -61,33 +60,34 @@ impl LayerManager {
         this.anyType = SynchObject::new();
         jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         this.layerManagerLogging = layerManagerLogging.clone();
-        this
     }
 
     pub fn new(mut layerManagerLogging: Option<Rc<RefCell<dyn crate::org::allbinary::layer::LayerManagerLoggingBase::LayerManagerLoggingBaseDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(layerManagerLogging))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(layerManagerLogging);
+        this
     }
     
 
     pub fn contains(&mut self, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) -> bool {
-        return jcall!(self.list).contains(crate::java_into_object(layerInterface.clone()));
+        return jcall!(self.list).contains(crate::java::lang::JavaSelf::java_box_reference(layerInterface.clone()));
     }
     
 
     // throws Exception
     pub fn update(&mut self, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) {
-        let mut had: bool = jcall!(self.list).remove(crate::java_into_object(layerInterface.clone()));
+        let mut had: bool = jcall!(self.list).remove(crate::java::lang::JavaSelf::java_box_reference(layerInterface.clone()));
         if had {
             let mut nextLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = None;
             let mut size: i32 = jcall!(self.list).size();
             for index in (0..size) {
-                nextLayerInterface = { let java_value = ({ let java_object = (jcall!(self.list).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
-                if jcall!(layerInterface).getZP() > jcall!(nextLayerInterface).getZP() {
-                    jcall!(self.list).addAt(index.clone(), crate::java_into_object(layerInterface.clone()));
+                nextLayerInterface = { let java_value = ({ let erased = (jcall!(self.list).get(index.clone())).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>) }) }).clone(); java_value };
+                if ({ let java_value = jcall!(layerInterface).getZP(); java_value }) > jcall!(nextLayerInterface).getZP() {
+                    jcall!(self.list).addAt(index.clone(), crate::java::lang::JavaSelf::java_box_reference(layerInterface.clone()));
                     return;
                 }
             }
-            jcall!(self.list).add(crate::java_into_object(layerInterface.clone()));
+            jcall!(self.list).add(crate::java::lang::JavaSelf::java_box_reference(layerInterface.clone()));
         }
     }
     
@@ -97,27 +97,27 @@ impl LayerManager {
         let mut nextLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = None;
         let mut size: i32 = jcall!(self.list).size();
         for index in (0..size) {
-            nextLayerInterface = { let java_value = ({ let java_object = (jcall!(self.list).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
-            if jcall!(layerInterface).getZP() > jcall!(nextLayerInterface).getZP() {
-                self.appendAt(layerInterface.clone(), index.clone());
+            nextLayerInterface = { let java_value = ({ let erased = (jcall!(self.list).get(index.clone())).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>) }) }).clone(); java_value };
+            if ({ let java_value = jcall!(layerInterface).getZP(); java_value }) > jcall!(nextLayerInterface).getZP() {
+                { let java_arguments = (layerInterface.clone(), index.clone(),); crate::org::allbinary::layer::LayerManager::LayerManagerDyn::appendAt(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1) };
                 return;
             }
         }
-        self.append(layerInterface.clone());
+        { let java_arguments = (layerInterface.clone(),); crate::org::allbinary::layer::LayerManager::LayerManagerDyn::append(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
 
     // throws Exception
     pub fn append(&mut self, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) {
         jcall!(self.layerManagerLogging).append(layerInterface.clone());
-        jcall!(self.list).add(crate::java_into_object(layerInterface.clone()));
+        jcall!(self.list).add(crate::java::lang::JavaSelf::java_box_reference(layerInterface.clone()));
     }
     
 
     // throws Exception
     pub fn appendAt(&mut self, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut index: i32) {
         jcall!(self.layerManagerLogging).appendAt(layerInterface.clone(), index.clone());
-        jcall!(self.list).addAt(index.clone(), crate::java_into_object(layerInterface.clone()));
+        jcall!(self.list).addAt(index.clone(), crate::java::lang::JavaSelf::java_box_reference(layerInterface.clone()));
     }
     
 
@@ -125,14 +125,14 @@ impl LayerManager {
     pub fn remove(&mut self, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) {
         { // synchronized (self.anyType)
             jcall!(self.layerManagerLogging).remove(layerInterface.clone());
-            let mut result: bool = jcall!(self.list).remove(crate::java_into_object(layerInterface.clone()));
-            jcall!(self.layerManagerLogging).removeResult(None /* Java this: a &mut self method has no Rc of itself */, layerInterface.clone(), result.clone());
+            let mut result: bool = jcall!(self.list).remove(crate::java::lang::JavaSelf::java_box_reference(layerInterface.clone()));
+            jcall!(self.layerManagerLogging).removeResult(crate::java::lang::JavaSelf::java_self(crate::java::lang::JavaSelf::java_self_address(&*self)), layerInterface.clone(), result.clone());
         }
     }
     
 
     pub fn getLayerAt(&mut self, mut index: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>> {
-        return { let java_object = (jcall!(self.list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>>>().expect("ClassCastException").clone()) };
+        return { let erased = (jcall!(self.list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::layer::Layer::Layer>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>) }) };
     }
     
 
@@ -158,12 +158,36 @@ impl LayerManager {
             {
                 let mut index: i32 = jcall!(self.list).size();
                 while { index -= 1; index } >= 0 {
-                comp = { let java_value = ({ let java_object = (jcall!(self.list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
-                if comp.is_some() && jcall!(comp).isVisible() {
-                    jcall!(comp).paint(g.clone());
+                comp = { let java_value = ({ let erased = (jcall!(self.list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::layer::Layer::Layer>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>) }) }).clone(); java_value };
+                if !crate::java::lang::JavaSelf::java_is_null(&(comp)) && jcall!(comp).isVisible() {
+                    crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::paint_layer(comp.clone(), g.clone());
                 }
                 }
             }
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " LayerManager ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            systemWrapper: None,
+            tsUtil: None,
+            layerManagerLogging: None,
+            list: None,
+            anyType: None,
         }
     }
 }

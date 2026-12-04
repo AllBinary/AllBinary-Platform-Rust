@@ -73,7 +73,7 @@ impl IndependentVectorExplosionRotationAnimationFactory {
     }
 
     pub fn new(mut vectorInfo: Option<Rc<RefCell<VectorInfo>>>, mut basicColor: Option<Rc<RefCell<BasicColor>>>, mut vectorAnimationFactoryInterface: Option<Rc<RefCell<dyn VectorAnimationFactoryInterface>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(vectorInfo, basicColor, vectorAnimationFactoryInterface))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(vectorInfo, basicColor, vectorAnimationFactoryInterface)))))
     }
     
 
@@ -86,12 +86,36 @@ impl IndependentVectorExplosionRotationAnimationFactory {
     // throws Exception
     pub fn getInstanceAnimation(&mut self, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> {
         let mut frame: i32 = 0;
-        if animationInterface.is_some() {
-            let mut rotationAnimationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>> = panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation");
+        if !crate::java::lang::JavaSelf::java_is_null(&(animationInterface)) {
+            let mut rotationAnimationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>> = (animationInterface).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"));
             frame = { let java_value = (jcall!(rotationAnimationInterface).getFrame()).clone(); java_value };
         }
-        let mut points: Vec<Vec<Vec<i32>>> = jcall!(self.vectorExplosionGenerator).getInstance3(self.framePoints[(frame) as usize].clone(), 6, ({ let java_field = jcall!(self.vectorExplosionGenerator).ROTATION.clone(); java_field }).clone());
+        let mut points: Vec<Vec<Vec<i32>>> = { let java_receiver = self.vectorExplosionGenerator.clone(); let java_arguments = (self.framePoints[(frame) as usize].clone(), 6, ({ let java_field = jcall!(self.vectorExplosionGenerator).ROTATION.clone(); java_field }).clone(),); let java_result = jcall!(java_receiver).getInstance3(java_arguments.0, java_arguments.1, java_arguments.2); java_result };
         return jcall!(self.vectorAnimationFactoryInterface).getInstance(points.clone(), self.basicColor.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn ProceduralAnimationInterfaceFactoryInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn ProceduralAnimationInterfaceFactoryInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::BasicAnimationInterfaceFactoryInterface::BasicAnimationInterfaceFactoryInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::BasicAnimationInterfaceFactoryInterface::BasicAnimationInterfaceFactoryInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface::ProceduralAnimationInterfaceFactoryInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " IndependentVectorExplosionRotationAnimationFactory ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            framePoints: Vec::new(),
+            vectorInfo: None,
+            basicColor: None,
+            vectorAnimationFactoryInterface: None,
+            vectorExplosionGenerator: None,
+        }
     }
 }
 

@@ -50,7 +50,7 @@ pub struct PtsDamageFloaters {
     pub myRandomFactory: Option<Rc<RefCell<MyRandomFactory>>>,
 }
 
-pub static PtsDamageFloaters_basicColorArrayIndexer: crate::JavaStatic<Option<Rc<RefCell<BasicColorArrayIndexer>>>> = crate::JavaStatic::new(|| BasicColorArrayIndexer::new(vec![({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone(), ({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field }).clone(), ({ let java_field = jcall!(BasicColorFactory::getInstance()).YELLOW.clone(); java_field }).clone(), ({ let java_field = jcall!(BasicColorFactory::getInstance()).BLUE.clone(); java_field }).clone()]));
+pub static PtsDamageFloaters_basicColorArrayIndexer: crate::JavaStatic<Option<Rc<RefCell<BasicColorArrayIndexer>>>> = crate::JavaStatic::new(|| BasicColorArrayIndexer::new({ let java_argument = vec![({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone(), ({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field }).clone(), ({ let java_field = jcall!(BasicColorFactory::getInstance()).YELLOW.clone(); java_field }).clone(), ({ let java_field = jcall!(BasicColorFactory::getInstance()).BLUE.clone(); java_field }).clone()]; java_argument }));
 
 impl PtsDamageFloaters {
     
@@ -83,7 +83,7 @@ impl PtsDamageFloaters {
     }
 
     pub fn new(mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(layerInterface))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(layerInterface)))))
     }
     
 
@@ -97,17 +97,50 @@ impl PtsDamageFloaters {
     
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        let mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>> = jcall!(self.layerInterface).getViewPosition();
+        let mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>> = crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::part_view((self.layerInterface).clone());
         let mut x: i32 = jcall!(viewPosition).getX();
         let mut y: i32 = jcall!(viewPosition).getY();
         for index in (0..=(self.lastDamage.len() as i32) - 1).rev() {
             if self.lastDamage[(index) as usize] != 0 {
                 let mut delta: i32 = 10 * (index + 2);
-                { let java_receiver = self.basicSetColorUtil.clone(); let java_arguments = (graphics.clone(), jcall!(PtsDamageFloaters_basicColorArrayIndexer.with(Clone::clone)).get(),); jcall!(java_receiver).setBasicColorP(java_arguments.0, java_arguments.1); };
-                jcall!(graphics).drawChars(self.lastDamageString[(index) as usize].clone(), 0, self.lastDamageStringSizeArray[(index) as usize].clone(), x - jcall!(self.myRandomFactory).getNextInt(delta.clone()), y - delta, 0);
+                { let java_receiver = self.basicSetColorUtil.clone(); let java_arguments = (graphics.clone(), { let java_argument = jcall!(PtsDamageFloaters_basicColorArrayIndexer.with(Clone::clone)).get(); java_argument },); jcall!(java_receiver).setBasicColorP(java_arguments.0, java_arguments.1); };
+                { let java_receiver = graphics.clone(); let java_arguments = (self.lastDamageString[(index) as usize].clone(), 0, self.lastDamageStringSizeArray[(index) as usize].clone(), x - jcall!(self.myRandomFactory).getNextInt(delta.clone()), y - delta, 0,); jcall!(java_receiver).drawChars(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); };
                 jcall!(PtsDamageFloaters_basicColorArrayIndexer.with(Clone::clone)).next();
             }
             { let java_index = (index) as usize; self.lastDamage[java_index] = 0; };
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " PtsDamageFloaters DamageFloaters Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::combat::damage::DamageFloaters::DamageFloatersDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::combat::damage::DamageFloaters::DamageFloatersDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " PtsDamageFloaters DamageFloaters Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::combat::damage::DamageFloaters::DamageFloatersDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::combat::damage::DamageFloaters::DamageFloatersDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " PtsDamageFloaters DamageFloaters Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: DamageFloaters::new_struct(),
+            basicSetColorUtil: None,
+            layerInterface: None,
+            lastDamage: Vec::new(),
+            lastDamageString: Vec::new(),
+            lastDamageStringSizeArray: Vec::new(),
+            circularIndexUtil: None,
+            primitiveLongUtil: None,
+            myRandomFactory: None,
         }
     }
 }

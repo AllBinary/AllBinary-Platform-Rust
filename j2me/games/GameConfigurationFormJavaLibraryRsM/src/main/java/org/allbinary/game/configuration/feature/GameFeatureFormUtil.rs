@@ -65,7 +65,7 @@ impl GameFeatureFormUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -76,17 +76,17 @@ impl GameFeatureFormUtil {
 
     pub fn getChoiceGroup(&mut self, mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>, mut name: String, mut option: i32) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::ChoiceGroup::ChoiceGroupDyn>>> {
         let mut stringMaker: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        let mut choiceGroup: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::ChoiceGroup::ChoiceGroupDyn>>> = ChoiceGroup::new4(name.clone(), option.clone(), jcall!(StringUtil::getInstance()).getArrayInstance(), crate::javax::microedition::lcdui::NullImage::NullImage_NULL_IMAGE_ARRAY.with(Clone::clone).clone()).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::ChoiceGroup::ChoiceGroupDyn>>);
-        let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_object = (jcall!(hashtable).get(crate::java_into_object(crate::java_into_object((name).clone())))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>().expect("ClassCastException").clone()) };
+        let mut choiceGroup: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::ChoiceGroup::ChoiceGroupDyn>>> = ChoiceGroup::new4(name.clone(), option.clone(), { let java_argument = jcall!(StringUtil::getInstance()).getArrayInstance(); java_argument }, crate::javax::microedition::lcdui::NullImage::NullImage_NULL_IMAGE_ARRAY.with(Clone::clone).clone()).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::ChoiceGroup::ChoiceGroupDyn>>);
+        let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let erased = (jcall!(hashtable).get(crate::java_into_object(crate::java_into_object((name).clone())))).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::util::BasicArrayList::BasicArrayList>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>) }) };
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
         let mut ADD_CHOICE: String = String::from(": Adding Choice: ");
         let mut GET_CHOICE_GROUP: String = String::from("getChoiceGroup");
         let mut size: i32 = jcall!(list).size();
         for index in (0..size) {
-            let mut gameFeature: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>> = { let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>>>().expect("ClassCastException").clone()) };
-            jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).append(name.clone()).append(ADD_CHOICE.clone()).append(jcall!(gameFeature).toString()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), GET_CHOICE_GROUP.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-            jcall!(choiceGroup).as_ChoiceGroup_mut().append(jcall!(gameFeature).toString(), crate::javax::microedition::lcdui::NullImage::NullImage_NULL_IMAGE.with(Clone::clone).clone());
+            let mut gameFeature: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>> = { let erased = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::configuration::feature::Feature::Feature>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>) }) };
+            { let java_receiver = stringMaker.clone(); let java_arguments = (0, jcall!(stringMaker).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(stringMaker).append(name.clone()).append(ADD_CHOICE.clone()).append({ let java_argument = jcall!(gameFeature).toString(); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), GET_CHOICE_GROUP.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            jcall!(choiceGroup).as_ChoiceGroup_mut().append({ let java_argument = jcall!(gameFeature).toString(); java_argument }, crate::javax::microedition::lcdui::NullImage::NullImage_NULL_IMAGE.with(Clone::clone).clone());
             if jcall!(features).isFeature(gameFeature.clone()) {
                 jcall!(choiceGroup).as_ChoiceGroup_mut().setSelectedIndex(index.clone(), true);
             }
@@ -104,9 +104,9 @@ impl GameFeatureFormUtil {
         let mut name: String = String::new();
         for index in (0..size) {
             name = { let java_object = (objectArray[(index) as usize]).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
-            jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringMaker).append(ADDING_CHOICE_GROUP.clone()).append(name.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ADD_CHOICE_GROUP.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-            { let java_receiver = self.meUtil.clone(); let java_arguments = (form.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Form::FormDyn>>), self.getChoiceGroup(hashtable.clone(), name.clone(), option.clone()).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Item::ItemDyn>>),); jcall!(java_receiver).appendItem(java_arguments.0, java_arguments.1); };
+            { let java_receiver = stringMaker.clone(); let java_arguments = (0, jcall!(stringMaker).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(stringMaker).append(ADDING_CHOICE_GROUP.clone()).append(name.clone()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ADD_CHOICE_GROUP.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            { let util = (self.meUtil).clone(); let form = (form).clone().map(|r| r as Rc<RefCell<dyn crate::javax::microedition::lcdui::Form::FormDyn>>); let item = (self.getChoiceGroup(hashtable.clone(), name.clone(), option.clone())).clone().map(|r| r as Rc<RefCell<dyn crate::javax::microedition::lcdui::Item::ItemDyn>>); let result = jcall!(util).appendItem(form, item); result };
         }
     }
     
@@ -116,11 +116,29 @@ impl GameFeatureFormUtil {
         let mut size: i32 = jcall!(form).size();
         for index in (0..size) {
             let mut item: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Item::ItemDyn>>> = jcall!(form).get(index.clone());
-            if (item).is_some() /* instanceof GameConfigurationGauge */ {
+            if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::allbinary::game::configuration::GameConfigurationGauge::GameConfigurationGauge, _>(&(item)).is_some() {
                 jcall!(GameConfigurationUtil::getInstance()).setDefault((item).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<GameConfigurationGauge>() }, "ClassCastException: not a GameConfigurationGauge"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<GameConfigurationGauge>) } }));
-            } else if (item).is_some() /* instanceof ChoiceGroup */ {
-                jcall!(GameFeatureUtil::GameFeatureUtil::getInstance()).setDefault((|| -> _ { panic!("ClassCastException: a Rust dyn Item cannot be cast to ChoiceGroup") })());
+            } else if crate::java::lang::JavaSelf::java_interface_cast::<dyn crate::javax::microedition::lcdui::ChoiceGroup::ChoiceGroupDyn, _>(&(item)).is_some() {
+                jcall!(GameFeatureUtil::GameFeatureUtil::getInstance()).setDefault((item).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::javax::microedition::lcdui::ChoiceGroup::ChoiceGroupDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class")));
             }
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GameFeatureFormUtil ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            meUtil: None,
         }
     }
 }

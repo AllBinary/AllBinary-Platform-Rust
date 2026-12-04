@@ -75,13 +75,13 @@ impl BasicPersitance {
     }
 
     pub fn new(mut recordId: String) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(recordId))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(recordId)))))
     }
     
 
     // throws Exception
     pub fn deleteRecoreStore(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>) {
-        RecordStore::deleteRecordStore(self.getRecordId(abeClientInformation.clone()));
+        RecordStore::deleteRecordStore({ let java_argument = self.getRecordId(abeClientInformation.clone()); java_argument });
     }
     
 
@@ -100,8 +100,8 @@ impl BasicPersitance {
     pub fn delete(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut deleteId: i32) {
         let mut recordStore: Option<Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>> = unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordStore::NullRecordStore_NULL_RECORD_STORE.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>);
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.persistanceStrings).DELETING_WITH_ID.clone(); java_field }).clone()).appendint(deleteId.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).delete.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-            recordStore = { let java_value = (RecordStore::openRecordStore(self.getRecordId(abeClientInformation.clone()), true)).clone(); java_value };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.persistanceStrings).DELETING_WITH_ID.clone(); java_field }).clone()).appendint(deleteId.clone()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).delete.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            recordStore = { let java_value = (RecordStore::openRecordStore({ let java_argument = self.getRecordId(abeClientInformation.clone()); java_argument }, true)).clone(); java_value };
             jcall!(recordStore).deleteRecord(deleteId.clone());
         })) {
             Ok(_) => {}
@@ -112,7 +112,7 @@ impl BasicPersitance {
             }
         }
         { // finally
-            if recordStore.is_some() {
+            if !crate::java::lang::JavaSelf::java_is_null(&(recordStore)) {
                 PreLogUtil::put(({ let java_field = jcall!(self.persistanceStrings).CLOSING_RECORDSTORE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).delete.clone(); java_field }).clone());
                 jcall!(recordStore).closeRecordStore();
             }
@@ -138,6 +138,30 @@ impl BasicPersitance {
     pub fn clear(&mut self) {
         jcall!(self.valueList).clear();
         jcall!(self.idList).clear();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " BasicPersitance ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::configuration::persistance::BasicPersitance::BasicPersitanceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::configuration::persistance::BasicPersitance::BasicPersitanceDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            persistanceStrings: None,
+            platformRecordIdUtil: None,
+            recordId: String::new(),
+            valueList: None,
+            idList: None,
+        }
     }
 }
 pub trait BasicPersitanceDyn: std::any::Any {

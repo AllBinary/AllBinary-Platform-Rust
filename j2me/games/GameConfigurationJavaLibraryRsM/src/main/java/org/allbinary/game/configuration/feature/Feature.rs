@@ -38,38 +38,61 @@ impl Feature {
     
 
     pub fn new_struct(mut name: String) -> Self {
-        let mut this = Self {
-            name: String::new(),
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(name);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut name: String) {
+        let this: &mut Self = self;
         this.name = name.clone();
-        this
+        Feature::add(name.clone(), crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>(crate::java::lang::JavaSelf::java_self_address(&*this)));
+        jcall!(ChangedGameFeatureListener::getInstance()).add(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>(crate::java::lang::JavaSelf::java_self_address(&*this)));
     }
 
     pub fn new(mut name: String) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(name.clone()))));
-            Feature::add(name.clone(), this.clone().map(|reference| reference as Rc<RefCell<dyn FeatureDyn>>));
-            jcall!(ChangedGameFeatureListener::getInstance()).add(this.clone().map(|reference| reference as Rc<RefCell<dyn FeatureDyn>>));
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(name);
         this
     }
     
 
     pub fn getInstance(mut name: String) -> Option<Rc<RefCell<dyn FeatureDyn>>> {
-        return { let java_object = (jcall!(unsafe { Feature_hashtable.clone() }).get(crate::java_into_object(name.clone()))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn FeatureDyn>>>>().expect("ClassCastException").clone()) };
+        return { let erased = (jcall!(unsafe { Feature_hashtable.clone() }).get(crate::java_into_object(name.clone()))).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn FeatureDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::configuration::feature::Feature::Feature>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn FeatureDyn>>) }) };
     }
     
 
     pub fn add(mut name: String, mut gameFeature: Option<Rc<RefCell<dyn FeatureDyn>>>) {
-        jcall!(unsafe { Feature_hashtable.clone() }).put(crate::java_into_object(name.clone()), crate::java_into_object(gameFeature.clone()));
+        jcall!(unsafe { Feature_hashtable.clone() }).put(crate::java_into_object(name.clone()), crate::java::lang::JavaSelf::java_box_reference(gameFeature.clone()));
     }
     
 
     pub fn toString(&mut self) -> String {
-        return self.getName();
+        return { let java_arguments = (); crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn::getName(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
     }
     
 
     pub fn getName(&mut self) -> String {
         return self.name.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Feature ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            name: String::new(),
+        }
     }
 }
 pub trait FeatureDyn: std::any::Any {

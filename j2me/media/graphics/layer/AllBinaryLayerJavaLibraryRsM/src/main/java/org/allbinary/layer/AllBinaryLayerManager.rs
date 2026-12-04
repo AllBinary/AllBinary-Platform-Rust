@@ -44,23 +44,25 @@ impl AllBinaryLayerManager {
     
 
     pub fn new_struct() -> Self {
-        let mut this = Self {
-            base: LayerManager::new_struct(LayerManagerNoDebug::LayerManagerNoDebug::getInstance().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::LayerManagerLoggingBase::LayerManagerLoggingBaseDyn>>)),
-            layerManagerEventHandler: None,
-            createLayerManagerEvent: None,
-            deleteLayerManagerEvent: None,
-            basicLayerProcessorArray: Vec::new(),
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct();
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self) {
+        let this: &mut Self = self;
+    this.base.init_struct({ let java_argument = LayerManagerNoDebug::LayerManagerNoDebug::getInstance().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::LayerManagerLoggingBase::LayerManagerLoggingBaseDyn>>); java_argument });
         this.layerManagerEventHandler = LayerManagerEventHandler::getInstance();
+        this.createLayerManagerEvent = LayerManagerEvent::new(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this)), ({ let java_field = jcall!(this.layerManagerEventHandler).CREATE.clone(); java_field }).clone());
+        this.deleteLayerManagerEvent = LayerManagerEvent::new(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this)), ({ let java_field = jcall!(this.layerManagerEventHandler).DELETE.clone(); java_field }).clone());
         this.basicLayerProcessorArray = vec![None; (0) as usize];
         // super(...) is in the struct literal above
-        this
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct())));
-        jcall!(this).createLayerManagerEvent = LayerManagerEvent::new(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>), ({ let java_field = jcall!(jcall!(this).layerManagerEventHandler).CREATE.clone(); java_field }).clone());
-        jcall!(this).deleteLayerManagerEvent = LayerManagerEvent::new(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>), ({ let java_field = jcall!(jcall!(this).layerManagerEventHandler).DELETE.clone(); java_field }).clone());
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
         this
     }
     
@@ -85,8 +87,8 @@ impl AllBinaryLayerManager {
 
     // throws Exception
     pub fn append(&mut self, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) {
-        if !self.contains(layerInterface.clone()) {
-            self.appendProcessors(layerInterface.clone());
+        if !{ let java_arguments = (layerInterface.clone(),); crate::org::allbinary::layer::LayerManager::LayerManagerDyn::contains(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) } {
+            { let java_arguments = (layerInterface.clone(),); crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn::appendProcessors(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
             { let java_arguments = (layerInterface.clone(),); self.base.append(java_arguments.0) };
         }
     }
@@ -94,8 +96,8 @@ impl AllBinaryLayerManager {
 
     // throws Exception
     pub fn appendAt(&mut self, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut index: i32) {
-        if !self.contains(layerInterface.clone()) {
-            self.appendProcessors(layerInterface.clone());
+        if !{ let java_arguments = (layerInterface.clone(),); crate::org::allbinary::layer::LayerManager::LayerManagerDyn::contains(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) } {
+            { let java_arguments = (layerInterface.clone(),); crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn::appendProcessors(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
             { let java_arguments = (layerInterface.clone(), index.clone(),); self.base.appendAt(java_arguments.0, java_arguments.1) };
         }
     }
@@ -111,7 +113,7 @@ impl AllBinaryLayerManager {
             while { index -= 1; index } >= 0 {
             layerProcessorInterface = { let java_value = (self.basicLayerProcessorArray[(index) as usize]).clone(); java_value }.clone();
             if jcall!(layerProcessorInterface).isProcessorLayer(layerInterface.clone()) {
-                jcall!(jcall!(layerProcessorInterface).getLayerManager()).append(layerInterface.clone());
+                jcall!({ let receiver = jcall!(layerProcessorInterface).getLayerManager(); receiver }).append(layerInterface.clone());
             }
             }
         }
@@ -128,7 +130,7 @@ impl AllBinaryLayerManager {
             let mut index: i32 = (self.basicLayerProcessorArray.len() as i32).clone();
             while { index -= 1; index } >= 0 {
             layerProcessorInterface = { let java_value = (self.basicLayerProcessorArray[(index) as usize]).clone(); java_value }.clone();
-            jcall!(jcall!(layerProcessorInterface).getLayerManager()).remove(layerInterface.clone());
+            jcall!({ let receiver = jcall!(layerProcessorInterface).getLayerManager(); receiver }).remove(layerInterface.clone());
             }
         }
         { let java_arguments = (layerInterface.clone(),); self.base.remove(java_arguments.0) };
@@ -141,7 +143,7 @@ impl AllBinaryLayerManager {
         let mut size: i32 = (self.basicLayerProcessorArray.len() as i32).clone();
         for index in (0..size) {
             layerProcessorInterface = { let java_value = (self.basicLayerProcessorArray[(index) as usize]).clone(); java_value }.clone();
-            jcall!(layerProcessorInterface).process(None /* Java this: a &mut self method has no Rc of itself */);
+            jcall!(layerProcessorInterface).process(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)));
         }
     }
     
@@ -152,9 +154,45 @@ impl AllBinaryLayerManager {
         let mut size: i32 = (self.basicLayerProcessorArray.len() as i32).clone();
         for index in (0..size) {
             layerProcessorInterface = { let java_value = (self.basicLayerProcessorArray[(index) as usize]).clone(); java_value }.clone();
-            jcall!(jcall!(layerProcessorInterface).getLayerManager()).cleanup();
+            jcall!({ let receiver = jcall!(layerProcessorInterface).getLayerManager(); receiver }).cleanup();
         }
         self.base.cleanup();
+    }
+    
+
+    // throws Exception
+    pub fn processOnReference(mut sharedReceiver: Option<Rc<RefCell<dyn AllBinaryLayerManagerDyn>>>) {
+        let mut layerProcessorInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::LayerProcessor::LayerProcessorDyn>>> = None;
+        let mut size: i32 = (({ let java_field = jcall!(sharedReceiver).as_AllBinaryLayerManager_mut().basicLayerProcessorArray.clone(); java_field }).len() as i32).clone();
+        for index in (0..size) {
+            layerProcessorInterface = { let java_value = (jcall!(sharedReceiver).as_AllBinaryLayerManager_mut().basicLayerProcessorArray[(index) as usize]).clone(); java_value }.clone();
+            { use crate::org::allbinary::game::input::OptimizedGameInputLayerProcessorForCollidableLayer::OptimizedGameInputLayerProcessorForCollidableLayer as InputProcessor; if std::any::Any::type_id(&*jcall!(layerProcessorInterface)) == std::any::TypeId::of::<InputProcessor>() { crate::org::allbinary::layer::LayerProcessor::LayerProcessor::processOnReference(layerProcessorInterface.clone(), sharedReceiver.clone()); } else { jcall!(layerProcessorInterface).process(sharedReceiver.clone()); } };
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " AllBinaryLayerManager LayerManager ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " AllBinaryLayerManager LayerManager ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: LayerManager::default_struct(),
+            layerManagerEventHandler: None,
+            createLayerManagerEvent: None,
+            deleteLayerManagerEvent: None,
+            basicLayerProcessorArray: Vec::new(),
+        }
     }
 }
 impl std::ops::Deref for AllBinaryLayerManager {

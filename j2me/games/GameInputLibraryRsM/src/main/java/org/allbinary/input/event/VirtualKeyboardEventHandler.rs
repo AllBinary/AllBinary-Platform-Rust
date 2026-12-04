@@ -50,13 +50,13 @@ impl VirtualKeyboardEventHandler {
             SHOW_EVENT: None,
             HIDE_EVENT: None,
         };
-        this.SHOW_EVENT = VirtualKeyboardEvent::new(crate::java_into_object(({ let java_field = jcall!(BooleanFactory::getInstance()).TRUE.clone(); java_field }).clone()));
-        this.HIDE_EVENT = VirtualKeyboardEvent::new(crate::java_into_object(({ let java_field = jcall!(BooleanFactory::getInstance()).FALSE.clone(); java_field }).clone()));
+        this.SHOW_EVENT = VirtualKeyboardEvent::new({ let java_argument = crate::java_into_object(({ let java_field = jcall!(BooleanFactory::getInstance()).TRUE.clone(); java_field }).clone()); java_argument });
+        this.HIDE_EVENT = VirtualKeyboardEvent::new({ let java_argument = crate::java_into_object(({ let java_field = jcall!(BooleanFactory::getInstance()).FALSE.clone(); java_field }).clone()); java_argument });
         this
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -67,14 +67,14 @@ impl VirtualKeyboardEventHandler {
 
     // throws Exception
     pub fn process(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
-        let mut virtualKeyboardEventListenerInterface: Option<Rc<RefCell<dyn VirtualKeyboardEventListenerInterface>>> = (|| -> Option<Rc<RefCell<dyn VirtualKeyboardEventListenerInterface>>> { panic!("ClassCastException: a Rust dyn EventListenerInterface cannot be cast to dyn VirtualKeyboardEventListenerInterface") })();
+        let mut virtualKeyboardEventListenerInterface: Option<Rc<RefCell<dyn VirtualKeyboardEventListenerInterface>>> = { let source = (eventListenerInterface).clone(); source.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn VirtualKeyboardEventListenerInterface, _>(&source).expect("ClassCastException: incompatible Java interface")) };
         jcall!(virtualKeyboardEventListenerInterface).onVirtualKeyboardEvent((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<VirtualKeyboardEvent>() }, "ClassCastException: not a VirtualKeyboardEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<VirtualKeyboardEvent>) } }));
     }
     
 
     pub fn open(&mut self) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            std::thread::sleep(std::time::Duration::from_millis((120) as u64));
+            crate::java::lang::Thread::Thread::sleep((120) as i64);
             { let java_arguments = (self.SHOW_EVENT.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>),); self.fireEvent(java_arguments.0) };
         })) {
             Ok(_) => {}
@@ -90,7 +90,7 @@ impl VirtualKeyboardEventHandler {
     // throws Exception
     pub fn close(&mut self) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            std::thread::sleep(std::time::Duration::from_millis((120) as u64));
+            crate::java::lang::Thread::Thread::sleep((120) as i64);
             { let java_arguments = (self.HIDE_EVENT.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>),); self.fireEvent(java_arguments.0) };
         })) {
             Ok(_) => {}
@@ -100,6 +100,20 @@ impl VirtualKeyboardEventHandler {
             jcall!(self.logUtil).put(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).CLOSE.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandlerInterface::BasicEventHandlerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandlerInterface::BasicEventHandlerInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " VirtualKeyboardEventHandler BasicEventHandler ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " VirtualKeyboardEventHandler BasicEventHandler ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>>));
+        }
+        this
     }
 }
 impl std::ops::Deref for VirtualKeyboardEventHandler {

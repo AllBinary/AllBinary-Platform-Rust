@@ -75,10 +75,18 @@ impl RepaintBehavior {
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
         let mut openGLFeatureFactory: Option<Rc<RefCell<OpenGLFeatureFactory>>> = OpenGLFeatureFactory::getInstance();
         if jcall!(features).isFeature(({ let java_field = jcall!(openGLFeatureFactory).OPENGL.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
-            jcall!(DisplayInfoSingleton::getInstance()).process();
+            crate::org::allbinary::graphics::displayable::DisplayInfoSingleton::DisplayInfoSingleton::processOnReference((DisplayInfoSingleton::getInstance()).clone());
         } else {
             let mut thread: Option<Rc<RefCell<Thread>>> = Thread::new2(RepaintRunnable::new(canvas.clone()), self.NAME.clone());
             jcall!(thread).start();
+        }
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            NAME: String::new(),
         }
     }
 }

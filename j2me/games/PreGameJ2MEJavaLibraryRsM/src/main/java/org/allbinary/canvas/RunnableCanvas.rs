@@ -154,7 +154,7 @@ impl RunnableCanvas {
         if !self.running {
             self.thread = { let java_value = (crate::org::allbinary::thread::NullThread::NullThread_NULL_THREAD.with(Clone::clone)).clone(); java_value }.clone();
             { // synchronized (self)
-                jcall!(self.threadObjectUtil).notifyObject(crate::java_into_object(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self))));
+                { let receiver = (self.threadObjectUtil).clone(); let args = (crate::java_into_object(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self))),); receiver.as_ref().expect("null thread utility"); crate::java::lang::ObjectMonitor::notify() };
             }
         }
         { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(self.IS_RUNNING.clone()).appendboolean(self.running.clone()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), self.SET_RUNNING.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
@@ -169,11 +169,11 @@ impl RunnableCanvas {
             let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             jcall!(stringBuffer).append(self.THREAD.clone());
             if !crate::java::lang::JavaSelf::java_is_null(&(self.thread)) {
-                jcall!(stringBuffer).append({ let java_argument = jcall!(self.thread).toString(); java_argument });
+                { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(self.thread).toString(); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
             }
             jcall!(stringBuffer).append(self.NOT_EQUAL.clone());
             if !crate::java::lang::JavaSelf::java_is_null(&(self.currentThread)) {
-                jcall!(stringBuffer).append({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java_into_object(self.currentThread.clone())); java_argument });
+                { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java::lang::JavaSelf::java_box_reference(self.currentThread.clone())); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
             }
             { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.IS_RUNNING.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             return false;
@@ -226,7 +226,7 @@ impl RunnableCanvas {
     pub fn stopWaiting(&mut self) {
         self.notified = true;
         { // synchronized (self)
-            jcall!(self.threadObjectUtil).notifyObject(crate::java_into_object(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self))));
+            { let receiver = (self.threadObjectUtil).clone(); let args = (crate::java_into_object(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self))),); receiver.as_ref().expect("null thread utility"); crate::java::lang::ObjectMonitor::notify() };
         }
         { let java_arguments = (); crate::javax::microedition::lcdui::Displayable::DisplayableDyn::repaint(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
     }
@@ -237,9 +237,9 @@ impl RunnableCanvas {
     pub fn waitOnNotify(&mut self, mut wait: i64) {
         if !self.notified {
             if wait > 0_i64 {
-                jcall!(self.threadObjectUtil).waitObjectFor(crate::java_into_object(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self))), wait);
+                { let receiver = (self.threadObjectUtil).clone(); let args = (crate::java_into_object(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self))), wait,); receiver.as_ref().expect("null thread utility"); crate::java::lang::JavaLock::waitUnlocked(args.1 as i64) };
             } else {
-                jcall!(self.threadObjectUtil).waitObject(crate::java_into_object(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self))));
+                { let receiver = (self.threadObjectUtil).clone(); let args = (crate::java_into_object(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self))),); receiver.as_ref().expect("null thread utility"); crate::java::lang::ObjectMonitor::wait() };
             }
         }
     }
@@ -264,7 +264,7 @@ impl RunnableCanvas {
 
     // throws Exception
     pub fn processLoopSleep(&mut self) {
-        jcall!(self.runnableCanvasRefreshHelper).process();
+        { let helper = self.runnableCanvasRefreshHelper.clone(); if std::any::Any::type_id(&*jcall!(helper)) == std::any::TypeId::of::<crate::org::allbinary::canvas::RunnableCanvasRefreshHelper::RunnableCanvasRefreshHelper>() { self.repaint(); } else { jcall!(helper).process(); } };
         if { let java_arguments = (); crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::isPaused(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } {
             let mut stringMaker: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
             if ({ let java_value = { let java_arguments = (); crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn::isRunning(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_value }) && !{ let java_arguments = (); crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn::isSingleThread(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } {
@@ -331,12 +331,12 @@ impl RunnableCanvas {
             if ({ let java_value = jcall!(sharedReceiver).isRunning(); java_value }) && !jcall!(sharedReceiver).isSingleThread() {
                 { let java_receiver = stringMaker.clone(); let java_arguments = (0, jcall!(stringMaker).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
                 let mut currentTimeMillis: i64 = jcall!(({ let java_field = jcall!(sharedReceiver).as_RunnableCanvas_mut().systemWrapper.clone(); java_field })).currentTimeMillis();
-                { let java_receiver = ({ let java_field = jcall!(sharedReceiver).as_RunnableCanvas_mut().logUtil.clone(); java_field }).clone(); let java_arguments = ({ let java_argument = jcall!(stringMaker).append(({ let java_field = jcall!(sharedReceiver).as_RunnableCanvas_mut().START_PAUSE.clone(); java_field }).clone()).appendlong(currentTimeMillis.clone()).append(({ let java_field = jcall!(sharedReceiver).as_RunnableCanvas_mut().PAUSE_SLEEP.clone(); java_field }).clone()).appendlong(({ let java_field = jcall!(sharedReceiver).as_RunnableCanvas_mut().pauseWait.clone(); java_field }).clone()).toString(); java_argument }, crate::java_into_object(sharedReceiver.clone()), ({ let java_field = jcall!(sharedReceiver).as_RunnableCanvas_mut().PROCESS_LOOP_SLEEP.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                { let java_receiver = ({ let java_field = jcall!(sharedReceiver).as_RunnableCanvas_mut().logUtil.clone(); java_field }).clone(); let java_arguments = ({ let java_argument = jcall!(stringMaker).append(({ let java_field = jcall!(sharedReceiver).as_RunnableCanvas_mut().START_PAUSE.clone(); java_field }).clone()).appendlong(currentTimeMillis.clone()).append(({ let java_field = jcall!(sharedReceiver).as_RunnableCanvas_mut().PAUSE_SLEEP.clone(); java_field }).clone()).appendlong(({ let java_field = jcall!(sharedReceiver).as_RunnableCanvas_mut().pauseWait.clone(); java_field }).clone()).toString(); java_argument }, crate::java::lang::JavaSelf::java_box_reference(sharedReceiver.clone()), ({ let java_field = jcall!(sharedReceiver).as_RunnableCanvas_mut().PROCESS_LOOP_SLEEP.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 while ({ let java_value = ({ let java_value = jcall!(sharedReceiver).isPaused(); java_value }) && jcall!(sharedReceiver).isRunning(); java_value }) && !jcall!(sharedReceiver).isSingleThread() {
                     Self::processSleepOnReference(sharedReceiver.clone());
                     if !jcall!(sharedReceiver).isPausable() {
                         { let java_receiver = stringMaker.clone(); let java_arguments = (0, jcall!(stringMaker).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
-                        { let java_receiver = ({ let java_field = jcall!(sharedReceiver).as_RunnableCanvas_mut().logUtil.clone(); java_field }).clone(); let java_arguments = ({ let java_argument = jcall!(stringMaker).append(({ let java_field = jcall!(sharedReceiver).as_RunnableCanvas_mut().END_PAUSE.clone(); java_field }).clone()).appendlong(currentTimeMillis.clone()).toString(); java_argument }, crate::java_into_object(sharedReceiver.clone()), ({ let java_field = jcall!(sharedReceiver).as_RunnableCanvas_mut().PROCESS_LOOP_SLEEP.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                        { let java_receiver = ({ let java_field = jcall!(sharedReceiver).as_RunnableCanvas_mut().logUtil.clone(); java_field }).clone(); let java_arguments = ({ let java_argument = jcall!(stringMaker).append(({ let java_field = jcall!(sharedReceiver).as_RunnableCanvas_mut().END_PAUSE.clone(); java_field }).clone()).appendlong(currentTimeMillis.clone()).toString(); java_argument }, crate::java::lang::JavaSelf::java_box_reference(sharedReceiver.clone()), ({ let java_field = jcall!(sharedReceiver).as_RunnableCanvas_mut().PROCESS_LOOP_SLEEP.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                         return;
                     }
                 }

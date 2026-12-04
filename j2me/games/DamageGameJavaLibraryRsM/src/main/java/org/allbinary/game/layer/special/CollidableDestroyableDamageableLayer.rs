@@ -141,9 +141,9 @@ impl CollidableDestroyableDamageableLayer {
 
     pub fn getNullInstance() -> Option<Rc<RefCell<dyn CollidableDestroyableDamageableLayerDyn>>> {
         if match (&unsafe { CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            unsafe { *CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = crate::java_into_object(CollidableDestroyableDamageableLayer::new({ let java_argument = ({ let java_field = jcall!(BasicGroupFactory::getInstance()).NONE_ARRAY.clone(); java_field }).clone(); java_argument }, { let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument }, crate::org::allbinary::graphics::RectangleFactory::RectangleFactory_SINGLETON.with(Clone::clone).clone(), crate::org::allbinary::view::ViewPositionBase::ViewPositionBase_NULL_VIEW_POSITION.with(Clone::clone).clone())) };
+            unsafe { *CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = crate::java::lang::JavaSelf::java_box_reference(CollidableDestroyableDamageableLayer::new({ let java_argument = ({ let java_field = jcall!(BasicGroupFactory::getInstance()).NONE_ARRAY.clone(); java_field }).clone(); java_argument }, { let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument }, crate::org::allbinary::graphics::RectangleFactory::RectangleFactory_SINGLETON.with(Clone::clone).clone(), crate::org::allbinary::view::ViewPositionBase::ViewPositionBase_NULL_VIEW_POSITION.with(Clone::clone).clone())) };
         }
-        return { let erased = (unsafe { CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER.clone() }).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn CollidableDestroyableDamageableLayerDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayer>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn CollidableDestroyableDamageableLayerDyn>>) }) };
+        return { let erased = (unsafe { CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER.clone() }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn CollidableDestroyableDamageableLayerDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayer>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn CollidableDestroyableDamageableLayerDyn>>) }) };
     }
     
 
@@ -389,13 +389,13 @@ impl CollidableDestroyableDamageableLayer {
         let mut groupInterfaceArray: Vec<Option<Rc<RefCell<Group>>>> = { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getGroupInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
         let mut size: i32 = (groupInterfaceArray.len() as i32).clone();
         for index in (0..size) {
-            jcall!(stringBuffer).append({ let java_argument = jcall!(groupInterfaceArray[(index) as usize]).toString(); java_argument });
+            { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(groupInterfaceArray[(index) as usize]).toString(); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
             jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).COMMA.clone(); java_field }).clone());
         }
         let mut pickupBehavior: Option<Rc<RefCell<PickupBehavior>>> = { let java_arguments = (); <dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>::getPickupBehavior(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
         if !crate::java::lang::JavaSelf::java_is_null(&(pickupBehavior)) {
             jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }).clone());
-            jcall!(stringBuffer).append({ let java_argument = jcall!(pickupBehavior).toString(); java_argument });
+            { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(pickupBehavior).toString(); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
         }
         jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).NEW_LINE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(CollidableDestroyableDamageableLayer_READYFOREXPLOSION.with(Clone::clone).clone());
@@ -416,6 +416,11 @@ impl CollidableDestroyableDamageableLayer {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         { let java_arguments = (stringBuffer.clone(),); crate::org::allbinary::layer::Layer::LayerDyn::toStringAppend(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         return jcall!(stringBuffer).toString();
+    }
+    
+
+    // throws Exception
+    pub fn fireOnReference(mut sharedReceiver: Option<Rc<RefCell<dyn CollidableDestroyableDamageableLayerDyn>>>, mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>, mut gameKeyEvent: Option<Rc<RefCell<GameKeyEvent>>>) {
     }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)
@@ -513,6 +518,7 @@ pub trait CollidableDestroyableDamageableLayerDyn: crate::org::allbinary::game::
     fn left(&mut self) { CollidableDestroyableDamageableLayer::left(self.as_CollidableDestroyableDamageableLayer_mut()) }
     fn strafeLeft(&mut self) { CollidableDestroyableDamageableLayer::strafeLeft(self.as_CollidableDestroyableDamageableLayer_mut()) }
     fn strafeRight(&mut self) { CollidableDestroyableDamageableLayer::strafeRight(self.as_CollidableDestroyableDamageableLayer_mut()) }
+    fn fireOnReferenceFn(&self) -> fn(address: usize, p1: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>, p2: Option<Rc<RefCell<crate::org::allbinary::game::input::event::GameKeyEvent::GameKeyEvent>>>) -> () { |address, p1, p2| crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayer::fireOnReference(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>(address), p1, p2) }
     fn fire(&mut self, mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>, mut gameKeyEvent: Option<Rc<RefCell<GameKeyEvent>>>) { CollidableDestroyableDamageableLayer::fire(self.as_CollidableDestroyableDamageableLayer_mut(), layerManager, gameKeyEvent) }
     fn special1(&mut self, mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>, mut gameKeyEvent: Option<Rc<RefCell<GameKeyEvent>>>) { CollidableDestroyableDamageableLayer::special1(self.as_CollidableDestroyableDamageableLayer_mut(), layerManager, gameKeyEvent) }
     fn special2(&mut self, mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>, mut gameKeyEvent: Option<Rc<RefCell<GameKeyEvent>>>) { CollidableDestroyableDamageableLayer::special2(self.as_CollidableDestroyableDamageableLayer_mut(), layerManager, gameKeyEvent) }

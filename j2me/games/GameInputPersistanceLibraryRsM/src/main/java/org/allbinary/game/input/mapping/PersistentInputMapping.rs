@@ -66,40 +66,39 @@ impl PersistentInputMapping {
 
     pub fn getNullInstance() -> Option<Rc<RefCell<dyn PersistentInputMappingDyn>>> {
         if match (&unsafe { PersistentInputMapping_instance.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            unsafe { *PersistentInputMapping_instance = crate::java_into_object(PersistentInputMapping::new(({ let java_field = jcall!(GamePersistanceStrings::getInstance()).SAVED_INPUT_CONFIGURATION_RECORD_ID.clone(); java_field }).clone())) };
+            unsafe { *PersistentInputMapping_instance = crate::java::lang::JavaSelf::java_box_reference(PersistentInputMapping::new({ let java_argument = ({ let java_field = jcall!(GamePersistanceStrings::getInstance()).SAVED_INPUT_CONFIGURATION_RECORD_ID.clone(); java_field }).clone(); java_argument })) };
         }
-        return { let erased = (unsafe { PersistentInputMapping_instance.clone() }).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn PersistentInputMappingDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMapping>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn PersistentInputMappingDyn>>) }) };
+        return { let erased = (unsafe { PersistentInputMapping_instance.clone() }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn PersistentInputMappingDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMapping>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn PersistentInputMappingDyn>>) }) };
     }
     
 
     pub fn new_struct(mut name: String) -> Self {
-        let mut this = Self {
-            logUtil: None,
-            commonStrings: None,
-            enumerationUtil: None,
-            inputMapping: None,
-            inputMappingEventListenerInterface: None,
-            inputPersistance: None,
-            inputMappingEvent: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(name);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut name: String) {
+        let this: &mut Self = self;
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
         this.enumerationUtil = EnumerationUtil::getInstance();
         this.inputMapping = InputToGameKeyMapping::new();
         this.inputMappingEventListenerInterface = crate::org::allbinary::game::input::mapping::event::NullInputMappingEventListener::NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENER.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn InputMappingEventListenerInterface>>);
+        this.inputMappingEvent = InputMappingEvent::new(crate::java_into_object(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>(crate::java::lang::JavaSelf::java_self_address(&*this))));
         this.inputPersistance = InputPersistance::new(name.clone());
-        this
     }
 
     pub fn new(mut name: String) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(name.clone()))));
-        jcall!(this).inputMappingEvent = InputMappingEvent::new((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()));
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(name);
         this
     }
     
 
     pub fn getTotalMapped(&mut self) -> i32 {
-        return jcall!(jcall!(self.getInputMapping()).getHashtable()).size();
+        return jcall!({ let receiver = jcall!({ let java_arguments = (); crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn::getInputMapping(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).getHashtable(); receiver }).size();
     }
     
 
@@ -115,25 +114,25 @@ impl PersistentInputMapping {
 
     // throws Exception
     pub fn setDefault(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>) {
-        jcall!(self.getInputMapping()).removeAll();
-        jcall!(self.getInputMapping()).addMapping(self.getDefault());
-        self.save(abeClientInformation.clone());
+        jcall!({ let java_arguments = (); crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn::getInputMapping(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).removeAll();
+        jcall!({ let java_arguments = (); crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn::getInputMapping(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).addMapping({ let java_argument = { let java_arguments = (); crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn::getDefault(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument });
+        { let java_arguments = (abeClientInformation.clone(),); crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn::save(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
 
     // throws Exception
     pub fn update(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>) {
         jcall!(self.inputPersistance).deleteAll(abeClientInformation.clone());
-        self.save(abeClientInformation.clone());
+        { let java_arguments = (abeClientInformation.clone(),); crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn::save(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
 
     // throws Exception
     pub fn save(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>) {
-        { let java_receiver = self.inputPersistance.clone(); let java_arguments = (abeClientInformation.clone(), { let java_argument = jcall!(self.getInputMapping()).getHashtable(); java_argument },); jcall!(java_receiver).save(java_arguments.0, java_arguments.1); };
-        { let java_receiver = self.inputMappingEvent.clone(); let java_arguments = (self.getInputMapping(),); jcall!(java_receiver).setInputToGameKeyMapping(java_arguments.0); };
-        if !crate::java::lang::JavaSelf::java_is_null(&(self.getInputMappingEventListenerInterface())) {
-            jcall!(self.getInputMappingEventListenerInterface()).onInputMappingEvent(self.inputMappingEvent.clone());
+        { let java_receiver = self.inputPersistance.clone(); let java_arguments = (abeClientInformation.clone(), { let java_argument = jcall!({ let java_arguments = (); crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn::getInputMapping(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).getHashtable(); java_argument },); jcall!(java_receiver).save(java_arguments.0, java_arguments.1); };
+        { let java_receiver = self.inputMappingEvent.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn::getInputMapping(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument },); jcall!(java_receiver).setInputToGameKeyMapping(java_arguments.0); };
+        if !crate::java::lang::JavaSelf::java_is_null(&({ let java_arguments = (); crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn::getInputMappingEventListenerInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) })) {
+            jcall!({ let java_arguments = (); crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn::getInputMappingEventListenerInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).onInputMappingEvent(self.inputMappingEvent.clone());
         }
     }
     
@@ -150,7 +149,7 @@ impl PersistentInputMapping {
 
             PreLogUtil::putOE(({ let java_field = jcall!(self.commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             jcall!(self.inputPersistance).deleteRecoreStore(abeClientInformation.clone());
-            self.setDefault(abeClientInformation.clone());
+            { let java_arguments = (abeClientInformation.clone(),); crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn::setDefault(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
             jcall!(self.inputPersistance).loadAll(abeClientInformation.clone());
             }
         }
@@ -162,18 +161,18 @@ impl PersistentInputMapping {
         let mut mappedToInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>> = None;
         let mut gameActionInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>> = None;
         for index in (0..size) {
-            hashtable = { let java_value = ({ let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
+            hashtable = { let java_value = ({ let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::<Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>>().expect("ClassCastException").clone() }) }).clone(); java_value };
             enumeration = { let java_value = (jcall!(hashtable).keys()).clone(); java_value };
             while jcall!(self.enumerationUtil).hasMoreElements(enumeration.clone()) {
-                mappedToInput = { let java_value = ({ let erased = (jcall!(self.enumerationUtil).nextElement(enumeration.clone())).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::input::Input::Input>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>) }) }).clone(); java_value };
-                gameActionInput = { let java_value = ({ let erased = (jcall!(hashtable).get(crate::java_into_object(mappedToInput.clone()))).clone(); erased.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::input::Input::Input>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>) }) }).clone(); java_value };
+                mappedToInput = { let java_value = ({ let erased = (jcall!(self.enumerationUtil).nextElement(enumeration.clone())).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::input::Input::Input>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>) }) }).clone(); java_value };
+                gameActionInput = { let java_value = ({ let erased = (jcall!(hashtable).get(crate::java::lang::JavaSelf::java_box_reference(mappedToInput.clone()))).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::input::Input::Input>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>) }) }).clone(); java_value };
                 totalMappedTo += 1;
-                jcall!(self.getInputMapping()).add(gameActionInput.clone(), mappedToInput.clone());
+                jcall!({ let java_arguments = (); crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn::getInputMapping(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).add(gameActionInput.clone(), mappedToInput.clone());
             }
         }
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(String::from("End - Total Loaded Keys Mapped: "));
-        jcall!(stringBuffer).appendint(self.getTotalMapped());
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn::getTotalMapped(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument },); jcall!(java_receiver).appendint(java_arguments.0); };
         jcall!(stringBuffer).append(String::from(" to: "));
         jcall!(stringBuffer).appendint(totalMappedTo.clone());
         { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).INIT.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
@@ -204,6 +203,30 @@ impl PersistentInputMapping {
     // throws Exception
     pub fn isSystemInput(&mut self, mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) -> bool {
         panic!("{:?}", format!("{}: {:?}", "Exception", (({ let java_field = jcall!(self.commonStrings).NOT_IMPLEMENTED.clone(); java_field }).clone())));
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " PersistentInputMapping ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            enumerationUtil: None,
+            inputMapping: None,
+            inputMappingEventListenerInterface: None,
+            inputPersistance: None,
+            inputMappingEvent: None,
+        }
     }
 }
 pub trait PersistentInputMappingDyn: std::any::Any {

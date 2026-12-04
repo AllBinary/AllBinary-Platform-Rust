@@ -72,7 +72,7 @@ impl DefaultGameInitializationListener {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct())));
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))));
             let mut gameInitializedEventHandler: Option<Rc<RefCell<GameInitializedEventHandler>>> = GameInitializedEventHandler::getInstance();
             jcall!(gameInitializedEventHandler).addListenerInterface(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>>));
         this
@@ -91,9 +91,9 @@ impl DefaultGameInitializationListener {
             jcall!(self.logUtil).putF(({ let java_field = jcall!(commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ON_GAME_INITIALIZED.clone());
             while !jcall!(self.swtJOGLProcessor).isHolderCreated() {
                 jcall!(self.logUtil).putF(({ let java_field = jcall!(commonStrings).UPDATE.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ON_GAME_INITIALIZED.clone());
-                std::thread::sleep(std::time::Duration::from_millis((20) as u64));
+                crate::java::lang::Thread::Thread::sleep((20) as i64);
             }
-            jcall!(FeatureResourceInitializationUtil::getInstance()).init(jcall!(gameInitializedEvent).getLevel());
+            jcall!(FeatureResourceInitializationUtil::getInstance()).init({ let java_argument = jcall!(gameInitializedEvent).getLevel(); java_argument });
             if self.firstTime {
                 self.firstTime = false;
             } else {
@@ -106,6 +106,28 @@ impl DefaultGameInitializationListener {
 
             jcall!(self.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ON_GAME_INITIALIZED.clone(), crate::java_into_object(e.clone()));
             }
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn GameInitializedListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn GameInitializedListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::configuration::event::GameInitializedListenerInterface::GameInitializedListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " DefaultGameInitializationListener ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            swtJOGLProcessor: None,
+            firstTime: false,
         }
     }
 }

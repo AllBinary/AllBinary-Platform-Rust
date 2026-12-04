@@ -67,9 +67,9 @@ impl GameCanvasRunnable {
 
     pub fn run(&mut self) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            jcall!(jcall!(self.allBinaryGameCanvas).getLoopTimeHelperP()).setStartTime(jcall!(self.gameTickTimeDelayHelper).setStartTime());
+            jcall!({ let receiver = jcall!(self.allBinaryGameCanvas).getLoopTimeHelperP(); receiver }).setStartTime(jcall!(self.gameTickTimeDelayHelper).setStartTime());
             jcall!(self.gameTickDisplayInfoSingleton).update();
-            jcall!(self.allBinaryGameCanvas).processGame();
+            { let game = self.allBinaryGameCanvas.clone(); crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::processGameOnReference(game); crate::org::allbinary::game::health::Health::Health::notify_after_update(None); };
         })) {
             Ok(_) => {}
             Err(e) => {

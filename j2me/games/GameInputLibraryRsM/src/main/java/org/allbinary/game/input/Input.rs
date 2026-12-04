@@ -42,8 +42,8 @@ impl Input {
             name: String::new(),
         };
         this.name = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
-        this.setId(id.clone());
-        this.setName(name.clone());
+        { let java_arguments = (id.clone(),); this.setId(java_arguments.0) };
+        { let java_arguments = (name.clone(),); this.setName(java_arguments.0) };
         this
     }
 
@@ -75,10 +75,18 @@ impl Input {
     pub fn toString(&mut self) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(String::from("Name: "));
-        jcall!(stringBuffer).append(self.getName());
+        jcall!(stringBuffer).append({ let java_argument = self.getName(); java_argument });
         jcall!(stringBuffer).append(String::from(" Id: "));
-        jcall!(stringBuffer).appendint(self.getId());
+        jcall!(stringBuffer).appendint({ let java_argument = self.getId(); java_argument });
         return jcall!(stringBuffer).toString();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            id: 0,
+            name: String::new(),
+        }
     }
 }
 pub trait InputDyn: std::any::Any {

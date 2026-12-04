@@ -78,7 +78,111 @@ impl StartIntermissionPaintable {
     
 
     pub fn new_struct(mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>, mut stringArray: Vec<String>, mut basicColor: Option<Rc<RefCell<BasicColor>>>, mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>>) -> Self {
-        let mut this = Self {
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(gameCanvas, stringArray, basicColor, font);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>, mut stringArray: Vec<String>, mut basicColor: Option<Rc<RefCell<BasicColor>>>, mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>>) {
+        let this: &mut Self = self;
+    this.base = InitUpdatePaintable::new_struct();
+        this.fontDebugFactory = FontDebugFactory::getInstance();
+        this.basicSetColorUtil = BasicColorSetUtil::getInstance();
+        this.updateMyFontProcessor = UpdateMyFontProcessor::new(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*this)))).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>);
+        this.myFontProcessor = this.updateMyFontProcessor.clone();
+        this.basicColor = ({ let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }).clone();
+        this.lineYOffsetArray = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_INT_ARRAY.clone(); java_field }).clone();
+        this.hasChanged = true;
+        this.anchor = unsafe { crate::org::allbinary::graphics::Anchor::Anchor_TOP_LEFT.clone() }.clone();
+        this.BEGIN_LEVEL = String::from("Begin Level ");
+        this.EMPTY_STRING = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
+        this.gameCanvas = gameCanvas.clone();
+        this.stringArray = stringArray.clone();
+        this.lastWidth = { let java_value = (vec![0; ((this.stringArray.len() as i32)) as usize]).clone(); java_value };
+        { let java_arguments = (basicColor.clone(),); crate::org::allbinary::graphics::paint::Paintable::PaintableDyn::setBasicColorP(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::displayable::canvas::StartIntermissionPaintable::StartIntermissionPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
+        this.color = { let java_value = (jcall!(basicColor).intValue()).clone(); java_value };
+        this.fontSize = { let java_value = (jcall!(font).getSize()).clone(); java_value };
+        this.font = font.clone();
+    }
+
+    pub fn new(mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>, mut stringArray: Vec<String>, mut basicColor: Option<Rc<RefCell<BasicColor>>>, mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>>) -> Option<Rc<RefCell<Self>>> {
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(gameCanvas, stringArray, basicColor, font);
+        this
+    }
+    
+
+    pub fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
+        let mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = jcall!(graphics).getFont();
+        self.fontHeightP = { let java_value = (crate::javax::microedition::lcdui::Font::Font::getHeightOnReference((font).clone())).clone(); java_value };
+        self.myFontProcessor = { let java_value = (MyFontProcessor::getInstance()).clone(); java_value };
+    }
+    
+
+    pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
+        { if matches!((&self.myFontProcessor,&self.updateMyFontProcessor),(Some(current),Some(update)) if std::ptr::addr_eq(Rc::as_ptr(current),Rc::as_ptr(update))) { crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface::updateMeasurement(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self)), self), graphics.clone()); } else { jcall!(self.myFontProcessor).process(graphics.clone()); } };
+        let mut existingFont: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = jcall!(graphics).getFont();
+        jcall!(self.fontDebugFactory).setFont(self.font.clone(), graphics.clone());
+        let mut displayInfo: Option<Rc<RefCell<DisplayInfoSingleton>>> = DisplayInfoSingleton::getInstance();
+        jcall!(self.basicSetColorUtil).setBasicColorP3(graphics.clone(), self.basicColor.clone(), self.color.clone());
+        let mut beginWidth: i32 = 0;
+        for index in (0..=(self.lineYOffsetArray.len() as i32) - 1).rev() {
+            if self.hasChanged {
+                { let java_index = (index) as usize; self.lastWidth[java_index] = (crate::javax::microedition::lcdui::Font::Font::stringWidthOnReference(({ let receiver = jcall!(graphics).getFont(); receiver }).clone(), self.stringArray[(index) as usize].clone()) >> 1); };
+            }
+            beginWidth = { let java_value = (self.lastWidth[(index) as usize]).clone(); java_value }.clone();
+            { let java_receiver = graphics.clone(); let java_arguments = (self.stringArray[(index) as usize].clone(), { let java_argument = jcall!(displayInfo).getLastHalfWidth() - beginWidth; java_argument }, jcall!(displayInfo).getLastHalfHeight() - self.lineYOffsetArray[(index) as usize], self.anchor.clone(),); jcall!(java_receiver).drawString(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+        }
+        self.hasChanged = false;
+        jcall!(self.fontDebugFactory).setFont(existingFont.clone(), graphics.clone());
+    }
+    
+
+    pub fn update(&mut self) {
+        let mut level: i32 = jcall!({ let receiver = jcall!({ let receiver = jcall!(self.gameCanvas).getLayerManager(); receiver }).getGameInfo(); receiver }).getCurrentLevel();
+        self.stringArray[(0) as usize] = jcall!(StringMaker::new()).append(self.BEGIN_LEVEL.clone()).appendint(level.clone()).toString();
+        for index in (1..=(self.stringArray.len() as i32) - 1).rev() {
+            { let java_index = (index) as usize; self.stringArray[java_index] = self.EMPTY_STRING.clone(); };
+        }
+    }
+    
+
+    pub fn setBasicColorP(&mut self, mut basicColor: Option<Rc<RefCell<BasicColor>>>) {
+        self.basicColor = basicColor.clone();
+    }
+    
+
+    pub fn getBasicColorP(&mut self) -> Option<Rc<RefCell<BasicColor>>> {
+        return self.basicColor.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn UpdateMyFontInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::InitUpdatePaintableInterface::InitUpdatePaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::InitUpdatePaintableInterface::InitUpdatePaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::init::InitInterface::InitInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::init::InitInterface::InitInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::init::UpdateInterface::UpdateInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::init::UpdateInterface::UpdateInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " StartIntermissionPaintable InitUpdatePaintable Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::displayable::canvas::StartIntermissionPaintable::StartIntermissionPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::StartIntermissionPaintable::StartIntermissionPaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::InitUpdatePaintable::InitUpdatePaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::InitUpdatePaintable::InitUpdatePaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " StartIntermissionPaintable InitUpdatePaintable Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::InitUpdatePaintable::InitUpdatePaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::InitUpdatePaintable::InitUpdatePaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " StartIntermissionPaintable InitUpdatePaintable Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
             base: InitUpdatePaintable::new_struct(),
             fontDebugFactory: None,
             basicSetColorUtil: None,
@@ -97,75 +201,7 @@ impl StartIntermissionPaintable {
             fontHeightP: 0,
             BEGIN_LEVEL: String::new(),
             EMPTY_STRING: String::new(),
-        };
-        this.fontDebugFactory = FontDebugFactory::getInstance();
-        this.basicSetColorUtil = BasicColorSetUtil::getInstance();
-        this.myFontProcessor = this.updateMyFontProcessor.clone();
-        this.basicColor = ({ let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }).clone();
-        this.lineYOffsetArray = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_INT_ARRAY.clone(); java_field }).clone();
-        this.hasChanged = true;
-        this.anchor = unsafe { crate::org::allbinary::graphics::Anchor::Anchor_TOP_LEFT.clone() }.clone();
-        this.BEGIN_LEVEL = String::from("Begin Level ");
-        this.EMPTY_STRING = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
-        this.gameCanvas = gameCanvas.clone();
-        this.stringArray = stringArray.clone();
-        this.lastWidth = { let java_value = (vec![0; ((this.stringArray.len() as i32)) as usize]).clone(); java_value };
-        this.setBasicColorP(basicColor.clone());
-        this.color = { let java_value = (jcall!(basicColor).intValue()).clone(); java_value };
-        this.fontSize = { let java_value = (jcall!(font).getSize()).clone(); java_value };
-        this.font = font.clone();
-        this
-    }
-
-    pub fn new(mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>, mut stringArray: Vec<String>, mut basicColor: Option<Rc<RefCell<BasicColor>>>, mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(gameCanvas.clone(), stringArray.clone(), basicColor.clone(), font.clone()))));
-        jcall!(this).updateMyFontProcessor = UpdateMyFontProcessor::new(this.clone().map(|reference| reference as Rc<RefCell<dyn UpdateMyFontInterface>>)).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>);
-        this
-    }
-    
-
-    pub fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        let mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = jcall!(graphics).getFont();
-        self.fontHeightP = { let java_value = (jcall!(font).getHeight()).clone(); java_value };
-        self.myFontProcessor = { let java_value = (MyFontProcessor::getInstance()).clone(); java_value };
-    }
-    
-
-    pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        jcall!(self.myFontProcessor).process(graphics.clone());
-        let mut existingFont: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = jcall!(graphics).getFont();
-        jcall!(self.fontDebugFactory).setFont(self.font.clone(), graphics.clone());
-        let mut displayInfo: Option<Rc<RefCell<DisplayInfoSingleton>>> = DisplayInfoSingleton::getInstance();
-        jcall!(self.basicSetColorUtil).setBasicColorP3(graphics.clone(), self.basicColor.clone(), self.color.clone());
-        let mut beginWidth: i32 = 0;
-        for index in (0..=(self.lineYOffsetArray.len() as i32) - 1).rev() {
-            if self.hasChanged {
-                { let java_index = (index) as usize; self.lastWidth[java_index] = (jcall!(jcall!(graphics).getFont()).stringWidth(self.stringArray[(index) as usize].clone()) >> 1); };
-            }
-            beginWidth = { let java_value = (self.lastWidth[(index) as usize]).clone(); java_value }.clone();
-            jcall!(graphics).drawString(self.stringArray[(index) as usize].clone(), jcall!(displayInfo).getLastHalfWidth() - beginWidth, jcall!(displayInfo).getLastHalfHeight() - self.lineYOffsetArray[(index) as usize], self.anchor.clone());
         }
-        self.hasChanged = false;
-        jcall!(self.fontDebugFactory).setFont(existingFont.clone(), graphics.clone());
-    }
-    
-
-    pub fn update(&mut self) {
-        let mut level: i32 = jcall!(jcall!(jcall!(self.gameCanvas).getLayerManager()).getGameInfo()).getCurrentLevel();
-        self.stringArray[(0) as usize] = jcall!(StringMaker::new()).append(self.BEGIN_LEVEL.clone()).appendint(level.clone()).toString();
-        for index in (1..=(self.stringArray.len() as i32) - 1).rev() {
-            { let java_index = (index) as usize; self.stringArray[java_index] = self.EMPTY_STRING.clone(); };
-        }
-    }
-    
-
-    pub fn setBasicColorP(&mut self, mut basicColor: Option<Rc<RefCell<BasicColor>>>) {
-        self.basicColor = basicColor.clone();
-    }
-    
-
-    pub fn getBasicColorP(&mut self) -> Option<Rc<RefCell<BasicColor>>> {
-        return self.basicColor.clone();
     }
 }
 impl std::ops::Deref for StartIntermissionPaintable {

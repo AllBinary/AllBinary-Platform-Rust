@@ -61,12 +61,18 @@ impl BasicRandomAIFactory {
 
     // throws Exception
     pub fn getInstance(&mut self, mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>, mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>) -> Option<Rc<RefCell<dyn ArtificialIntelligenceInterface>>> {
-        let mut visitor: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>>> = { let java_object = (jcall!(hashtable).get(crate::java_into_object(crate::java_into_object((crate::org::allbinary::game::ai::BasicAI::BasicAI_AI_VISITOR.with(Clone::clone)).clone())))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>>>>().expect("ClassCastException").clone()) };
-        if visitor.is_none() {
+        let mut visitor: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>>> = { let erased = (jcall!(hashtable).get(crate::java_into_object(crate::java_into_object((crate::org::allbinary::game::ai::BasicAI::BasicAI_AI_VISITOR.with(Clone::clone)).clone())))).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::logic::util::visitor::Visitor::Visitor>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>>) }) };
+        if crate::java::lang::JavaSelf::java_is_null(&(visitor)) {
             panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("No Visitor Provided"))));
         }
-        let mut inputProbability: Option<Rc<RefCell<InputProbability>>> = { let java_object = (jcall!(hashtable).get(crate::java_into_object(crate::java_into_object((unsafe { crate::org::allbinary::game::ag::ai::InputProbability::InputProbability_INPUT_PROBABILITY.clone() }).clone())))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<InputProbability>>>>().expect("ClassCastException").clone()) };
-        return BasicRandomAI::new(ownerLayerInterface.clone(), gameInput.clone(), inputProbability.clone(), visitor.clone()).map(|reference| reference as Rc<RefCell<dyn ArtificialIntelligenceInterface>>).map(|reference| reference as Rc<RefCell<dyn ArtificialIntelligenceInterface>>);
+        let mut inputProbability: Option<Rc<RefCell<InputProbability>>> = { let java_object = (jcall!(hashtable).get(crate::java_into_object(crate::java_into_object((unsafe { crate::org::allbinary::game::ag::ai::InputProbability::InputProbability_INPUT_PROBABILITY.clone() }).clone())))).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::<Option<Rc<RefCell<InputProbability>>>>().expect("ClassCastException").clone() }) };
+        return BasicRandomAI::new(ownerLayerInterface.clone(), gameInput.clone(), inputProbability.clone(), visitor.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligenceInterface::ArtificialIntelligenceInterface>>).map(|reference| reference as Rc<RefCell<dyn ArtificialIntelligenceInterface>>);
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 

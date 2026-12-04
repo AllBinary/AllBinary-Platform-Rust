@@ -70,13 +70,13 @@ impl VectorRotationGenerator {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
     // Java overloaded method: Rust needs a different name
     pub fn getInstance1(&mut self, mut vectorRotationInfo: Option<Rc<RefCell<VectorInfo>>>) -> Vec<Vec<Vec<i32>>> {
-        return { let java_arguments = (jcall!(vectorRotationInfo).getWidth(), jcall!(vectorRotationInfo).getHeight(), jcall!(vectorRotationInfo).getPoints(), jcall!(vectorRotationInfo).getTotalFrames(),); self.getInstanceFrames(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3) };
+        return { let java_arguments = ({ let java_argument = jcall!(vectorRotationInfo).getWidth(); java_argument }, { let java_argument = jcall!(vectorRotationInfo).getHeight(); java_argument }, { let java_argument = jcall!(vectorRotationInfo).getPoints(); java_argument }, { let java_argument = jcall!(vectorRotationInfo).getTotalFrames(); java_argument },); self.getInstanceFrames(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3) };
     }
     
 
@@ -89,11 +89,11 @@ impl VectorRotationGenerator {
             let mut pointFactory: Option<Rc<RefCell<PointFactory>>> = PointFactory::getInstance();
             let mut size: i32 = (points.len() as i32).clone();
             for index in (0..size) {
-                jcall!(pointBasicArrayList).add(crate::java_into_object(jcall!(pointFactory).createXY(points[(index) as usize][(0) as usize].clone(), points[(index) as usize][(1) as usize].clone())));
+                jcall!(pointBasicArrayList).add(crate::java::lang::JavaSelf::java_box_reference(jcall!(pointFactory).createXY(points[(index) as usize][(0) as usize].clone(), points[(index) as usize][(1) as usize].clone())));
             }
             let mut index: i32 = 0;
             while index < ((totalAngle) as i32) {
-                jcall!(pointsBasicArrayList).add(crate::java_into_object({ let java_arguments = (width.clone(), height.clone(), pointBasicArrayList.clone(), jcall!(self.angleFactory).getAt(index.clone()),); self.getListAtAngle(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3) }));
+                jcall!(pointsBasicArrayList).add({ let java_argument = crate::java::lang::JavaSelf::java_box_reference({ let java_arguments = (width.clone(), height.clone(), pointBasicArrayList.clone(), { let java_argument = crate::org::allbinary::math::AngleFactory::AngleFactory::getAtOnReference((self.angleFactory).clone(), index.clone()); java_argument },); self.getListAtAngle(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3) }); java_argument });
                 index += angleIncrement.clone();
             }
             let mut newPoints: Vec<Vec<Vec<i32>>> = { let java_receiver = self.vectorAnimationUtil.clone(); let java_arguments = (pointsBasicArrayList.clone(), jcall!(pointBasicArrayList).size(),); let java_result = jcall!(java_receiver).toAnimationArrayFromListOfPointListWithPointsPerFrame(java_arguments.0, java_arguments.1); java_result };
@@ -120,6 +120,25 @@ impl VectorRotationGenerator {
         jcall!(graphicsPipe).rotateToAngle(angle.clone());
         jcall!(graphicsPipe).translate((width >> 1).clone(), (height >> 1).clone());
         return jcall!(graphicsPipe).getMatrix();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " VectorRotationGenerator ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            vectorAnimationUtil: None,
+            angleFactory: None,
+        }
     }
 }
 

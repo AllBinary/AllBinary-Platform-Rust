@@ -118,9 +118,9 @@ impl NullGameCanvas {
 
     pub fn getInstance() -> Option<Rc<RefCell<NullGameCanvas>>> {
         if match (&unsafe { NullGameCanvas_instance.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            unsafe { *NullGameCanvas_instance = crate::java_into_object(NullGameCanvas::createNull()) };
+            unsafe { *NullGameCanvas_instance = { let assigned = crate::java_into_object(NullGameCanvas::createNull()); assigned } };
         }
-        return { let java_object = (unsafe { NullGameCanvas_instance.clone() }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<NullGameCanvas>>>>().expect("ClassCastException").clone()) };
+        return { let java_object = (unsafe { NullGameCanvas_instance.clone() }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(parent) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>>() { return parent.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<NullGameCanvas, _>(parent).expect("ClassCastException: incompatible Java class")); } boxed.downcast_ref::<Option<Rc<RefCell<NullGameCanvas>>>>().expect("ClassCastException").clone() }) };
     }
     
 
@@ -217,6 +217,11 @@ impl NullGameCanvas {
     pub fn getType(&mut self) -> i32 {
         return NullGameCanvas_TYPE.with(Clone::clone).clone();
     }
+    
+
+    // throws Exception
+    pub fn buildGameInitOnReference(mut sharedReceiver: Option<Rc<RefCell<NullGameCanvas>>>, mut isProgress: bool) {
+    }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)
     pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
@@ -233,6 +238,7 @@ impl NullGameCanvas {
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>>));
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>>));
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::thread::RunnableInterface::RunnableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::thread::RunnableInterface::RunnableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::Runnable>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::Runnable>>));
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::displayable::canvas::PopupMenuInterface::PopupMenuInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::PopupMenuInterface::PopupMenuInterface>>));
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::IntermissionCompositeInterface::IntermissionCompositeInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::IntermissionCompositeInterface::IntermissionCompositeInterface>>));
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::IntermissionEnableListenerInterface::IntermissionEnableListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::IntermissionEnableListenerInterface::IntermissionEnableListenerInterface>>));
@@ -289,6 +295,7 @@ impl crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllB
     fn as_AllBinaryGameCanvas(&self) -> &crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas { &self.base }
     fn as_AllBinaryGameCanvas_mut(&mut self) -> &mut crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas { &mut self.base }
     fn isGameOver(&mut self) -> bool { Self::isGameOver(self) }
+    fn buildGameInitOnReferenceFn(&self) -> fn(address: usize, p1: bool) -> () { |address, p1| crate::org::allbinary::game::displayable::canvas::NullGameCanvas::NullGameCanvas::buildGameInitOnReference(crate::java::lang::JavaSelf::java_self::<crate::org::allbinary::game::displayable::canvas::NullGameCanvas::NullGameCanvas>(address), p1) }
     fn buildGameInit(&mut self, mut isProgress: bool) { Self::buildGameInit(self, isProgress) }
 }
 impl crate::javax::microedition::lcdui::Canvas::CanvasDyn for NullGameCanvas {

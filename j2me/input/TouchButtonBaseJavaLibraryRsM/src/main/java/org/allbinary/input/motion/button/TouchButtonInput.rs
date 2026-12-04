@@ -51,34 +51,35 @@ impl TouchButtonInput {
     
 
     pub fn new_struct(mut id: i32, mut name: String) -> Self {
-        let mut this = Self {
-            base: Input::new_struct(id.clone(), name.clone()),
-            logUtil: None,
-            gameKeyEventFactory: None,
-            TOUCH_BUTTON_SOURCE_ID: 0,
-            gameKeyEvent: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(id, name);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut id: i32, mut name: String) {
+        let this: &mut Self = self;
+    this.base = Input::new_struct(id.clone(), name.clone());
         this.logUtil = LogUtil::getInstance();
         this.gameKeyEventFactory = GameKeyEventFactory::getInstance();
         this.TOUCH_BUTTON_SOURCE_ID = ({ let java_field = jcall!(this.gameKeyEventFactory).TOUCH_BUTTON_SOURCE_ID.clone(); java_field }).clone();
         this.gameKeyEvent = crate::org::allbinary::game::input::event::GameKeyEvent::GameKeyEvent_NONE.with(Clone::clone).clone();
         // super(...) is in the struct literal above
         let mut inputFactory: Option<Rc<RefCell<InputFactory>>> = InputFactory::getInstance();
-        this
+        jcall!(inputFactory).add({ let java_argument = this.getId(); java_argument }, crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::input::Input::InputDyn>(crate::java::lang::JavaSelf::java_self_address(&*this)));
     }
 
     pub fn new(mut id: i32, mut name: String) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(id.clone(), name.clone()))));
-            let mut inputFactory: Option<Rc<RefCell<InputFactory>>> = InputFactory::getInstance();
-            jcall!(inputFactory).add(jcall!(this).getId(), this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>));
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(id, name);
         this
     }
     
 
     pub fn update(&mut self, mut inputToGameKeyMapping: Option<Rc<RefCell<InputToGameKeyMapping>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let mut gameKey: Option<Rc<RefCell<GameKey>>> = jcall!(inputToGameKeyMapping).getInstance(self.getId());
-            self.gameKeyEvent = { let java_value = (jcall!(self.gameKeyEventFactory).getInstanceForInput(None /* Java this: a &mut self method has no Rc of itself */, gameKey.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>))).clone(); java_value };
+            let mut gameKey: Option<Rc<RefCell<GameKey>>> = jcall!(inputToGameKeyMapping).getInstance({ let java_argument = self.getId(); java_argument });
+            self.gameKeyEvent = { let java_value = ({ let source_id = self.getSourceId(); jcall!(self.gameKeyEventFactory).getInstanceForInputWithSourceId(source_id, gameKey.clone().map(|r| r as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>)) }).clone(); java_value };
         })) {
             Ok(_) => {}
             Err(e) => {
@@ -98,6 +99,31 @@ impl TouchButtonInput {
 
     pub fn getGameKeyEvent(&mut self) -> Option<Rc<RefCell<GameKeyEvent>>> {
         return self.gameKeyEvent.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn GameKeyEventSourceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn GameKeyEventSourceInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " TouchButtonInput Input ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::Input::InputDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " TouchButtonInput Input ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::Input::InputDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: Input::default_struct(),
+            logUtil: None,
+            gameKeyEventFactory: None,
+            TOUCH_BUTTON_SOURCE_ID: 0,
+            gameKeyEvent: None,
+        }
     }
 }
 impl std::ops::Deref for TouchButtonInput {

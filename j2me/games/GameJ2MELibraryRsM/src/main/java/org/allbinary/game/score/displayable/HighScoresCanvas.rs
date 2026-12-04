@@ -91,23 +91,18 @@ impl HighScoresCanvas {
     
 
     pub fn new_struct(mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>, mut allBinaryGameLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>>, mut gameInfo: Option<Rc<RefCell<GameInfo>>>, mut paintable: Option<Rc<RefCell<HighScoresPaintable>>>, mut highScoresFactoryInterface: Option<Rc<RefCell<dyn HighScoresFactoryInterface>>>, mut highScoresCanvasInputProcessorFactoryInterface: Option<Rc<RefCell<dyn HighScoresCanvasInputProcessorFactoryInterface>>>) -> Self {
-        let mut this = Self {
-            base: GameCommandCanvas::new_struct(commandListener.clone(), HighScoresCanvas_NAME.with(Clone::clone).clone(), jcall!(allBinaryGameLayerManager).getBackgroundBasicColor(), jcall!(allBinaryGameLayerManager).getForegroundBasicColor()),
-            paintable: None,
-            highScoreCommandsFactory: None,
-            waitPaintable: None,
-            highScoresPaintable: None,
-            highScoresFactoryInterface: None,
-            colorFillPaintable: None,
-            highScoresHelper: None,
-            gameInfo: None,
-            highScoresCanvasInputProcessor: None,
-            currentCommand: None,
-            hasPainted: false,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(commandListener, allBinaryGameLayerManager, gameInfo, paintable, highScoresFactoryInterface, highScoresCanvasInputProcessorFactoryInterface);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>, mut allBinaryGameLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>>, mut gameInfo: Option<Rc<RefCell<GameInfo>>>, mut paintable: Option<Rc<RefCell<HighScoresPaintable>>>, mut highScoresFactoryInterface: Option<Rc<RefCell<dyn HighScoresFactoryInterface>>>, mut highScoresCanvasInputProcessorFactoryInterface: Option<Rc<RefCell<dyn HighScoresCanvasInputProcessorFactoryInterface>>>) {
+        let this: &mut Self = self;
+    this.base.init_struct(commandListener.clone(), HighScoresCanvas_NAME.with(Clone::clone).clone(), { let java_argument = jcall!(allBinaryGameLayerManager).getBackgroundBasicColor(); java_argument }, { let java_argument = jcall!(allBinaryGameLayerManager).getForegroundBasicColor(); java_argument });
         this.paintable = NullPaintable::getInstance();
         this.highScoreCommandsFactory = HighScoreCommandsFactory::getInstance();
-        this.waitPaintable = SimpleTextPaintable::new(({ let java_field = jcall!(this.commonStrings).PLEASE_WAIT_FOR_SERVER.clone(); java_field }).clone(), ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone());
+        this.waitPaintable = SimpleTextPaintable::new(({ let java_field = jcall!(this.commonStrings).PLEASE_WAIT_FOR_SERVER.clone(); java_field }).clone(), { let java_argument = ({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone(); java_argument });
         this.highScoresHelper = HighScoresHelperBase::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::score::HighScoresHelperBase::HighScoresHelperBaseDyn>>);
         this.currentCommand = jcall!(this.highScoreCommandsFactory).HIGH_SCORE_COMMANDS[(0) as usize].clone();
         this.hasPainted = false;
@@ -115,24 +110,24 @@ impl HighScoresCanvas {
         jcall!(this.logUtil).putF(({ let java_field = jcall!(this.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         this.highScoresPaintable = paintable.clone();
         this.highScoresFactoryInterface = highScoresFactoryInterface.clone();
-        this
+        this.highScoresCanvasInputProcessor = { let java_value = (jcall!(highScoresCanvasInputProcessorFactoryInterface).getInstance(crate::java::lang::JavaSelf::java_self::<crate::org::allbinary::game::score::displayable::HighScoresCanvas::HighScoresCanvas>(crate::java::lang::JavaSelf::java_self_address(&*this)))).clone(); java_value };
+        this.gameInfo = gameInfo.clone();
+        { let java_receiver = this.waitPaintable.clone(); let java_arguments = ({ let java_argument = jcall!(allBinaryGameLayerManager).getForegroundBasicColor(); java_argument },); jcall!(java_receiver).setBasicColorP(java_arguments.0); };
+        jcall!(this.getHighScoresPaintable()).setBasicColorP({ let java_argument = jcall!(allBinaryGameLayerManager).getForegroundBasicColor(); java_argument });
+        this.colorFillPaintable = { let java_value = (jcall!(ColorFillPaintableFactory::getInstance()).getInstance2({ let java_argument = jcall!(allBinaryGameLayerManager).getBackgroundBasicColor(); java_argument }, false)).clone(); java_value };
+        if ({ let java_value = (jcall!(this.highScoresHelper).getHighScoresArray().len() as i32); java_value }) == (({ let java_field = jcall!(NoHighScoresFactory::getInstance()).NO_HIGH_SCORES.clone(); java_field }).len() as i32) {
+            { let java_arguments = (this.waitPaintable.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>),); this.setPaintable(java_arguments.0) };
+        } else {
+            jcall!(this.logUtil).putF(String::from("Show HighScores that are already loaded"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(this.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
+            { let java_arguments = (this.currentCommand.clone(),); this.updateCommand(java_arguments.0) };
+            { let java_arguments = ({ let java_argument = this.getHighScoresPaintable().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>); java_argument },); this.setPaintable(java_arguments.0) };
+        }
+        { let pool = (SecondaryThreadPool::getInstance()).clone(); let task = HighScoreRunnable::new(crate::java::lang::JavaSelf::java_self::<crate::org::allbinary::game::score::displayable::HighScoresCanvas::HighScoresCanvas>(crate::java::lang::JavaSelf::java_self_address(&*this))).map(|reference| reference as Rc<RefCell<dyn crate::Runnable>>); let standard = { let value = pool.as_ref().expect("null thread pool").borrow(); (&*value as &dyn std::any::Any).is::<crate::org::allbinary::thread::ThreadPool::ThreadPool>() }; if standard { crate::org::allbinary::thread::ThreadPool::ThreadPool::runTaskOnReference(pool.clone(), task) } else { let result = jcall!(pool).runTask(task); result } };
     }
 
     pub fn new(mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>, mut allBinaryGameLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>>, mut gameInfo: Option<Rc<RefCell<GameInfo>>>, mut paintable: Option<Rc<RefCell<HighScoresPaintable>>>, mut highScoresFactoryInterface: Option<Rc<RefCell<dyn HighScoresFactoryInterface>>>, mut highScoresCanvasInputProcessorFactoryInterface: Option<Rc<RefCell<dyn HighScoresCanvasInputProcessorFactoryInterface>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(commandListener.clone(), allBinaryGameLayerManager.clone(), gameInfo.clone(), paintable.clone(), highScoresFactoryInterface.clone(), highScoresCanvasInputProcessorFactoryInterface.clone()))));
-            jcall!(this).highScoresCanvasInputProcessor = { let java_value = (jcall!(highScoresCanvasInputProcessorFactoryInterface).getInstance(this.clone())).clone(); java_value };
-            jcall!(this).gameInfo = gameInfo.clone();
-            { let java_receiver = jcall!(this).waitPaintable.clone(); let java_arguments = (jcall!(allBinaryGameLayerManager).getForegroundBasicColor(),); jcall!(java_receiver).setBasicColorP(java_arguments.0); };
-            jcall!(jcall!(this).getHighScoresPaintable()).setBasicColorP(jcall!(allBinaryGameLayerManager).getForegroundBasicColor());
-            jcall!(this).colorFillPaintable = { let java_value = (jcall!(ColorFillPaintableFactory::getInstance()).getInstance2(jcall!(allBinaryGameLayerManager).getBackgroundBasicColor(), false)).clone(); java_value };
-            if (jcall!(jcall!(this).highScoresHelper).getHighScoresArray().len() as i32) == (({ let java_field = jcall!(NoHighScoresFactory::getInstance()).NO_HIGH_SCORES.clone(); java_field }).len() as i32) {
-            { let java_arguments = (jcall!(this).waitPaintable.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>),); jcall!(this).setPaintable(java_arguments.0) };
-        } else {
-            jcall!(jcall!(this).logUtil).putF(String::from("Show HighScores that are already loaded"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(jcall!(this).commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
-            { let java_arguments = (jcall!(this).currentCommand.clone(),); jcall!(this).updateCommand(java_arguments.0) };
-            { let java_arguments = (jcall!(this).getHighScoresPaintable().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>),); jcall!(this).setPaintable(java_arguments.0) };
-        }
-            jcall!(SecondaryThreadPool::getInstance()).runTask(HighScoreRunnable::new(this.clone()).map(|reference| reference as Rc<RefCell<dyn crate::Runnable>>));
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(commandListener, allBinaryGameLayerManager, gameInfo, paintable, highScoresFactoryInterface, highScoresCanvasInputProcessorFactoryInterface);
         this
     }
     
@@ -158,8 +153,8 @@ impl HighScoresCanvas {
     
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        jcall!(self.colorFillPaintable).as_ColorFillBasePaintable_mut().paint(graphics.clone());
-        jcall!(self.paintable).as_Paintable_mut().paint(graphics.clone());
+        crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface::paint(&mut *jcall!(self.colorFillPaintable), graphics.clone());
+        crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface::paint(&mut *jcall!(self.paintable), graphics.clone());
         if !match (&self.waitPaintable, &self.paintable) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             jcall!(self.highScoresCanvasInputProcessor).paint(graphics.clone());
         }
@@ -170,7 +165,7 @@ impl HighScoresCanvas {
 
     pub fn executeUpdate(&mut self) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            { let java_receiver = self.highScoresFactoryInterface.clone(); let java_arguments = (self.getGameInfo(), None /* Java this: a &mut self method has no Rc of itself */,); jcall!(java_receiver).fetchHighScores(java_arguments.0, java_arguments.1); };
+            { let java_receiver = self.highScoresFactoryInterface.clone(); let java_arguments = ({ let java_argument = self.getGameInfo(); java_argument }, crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::score::HighScoresResultsListener::HighScoresResultsListener>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self))),); jcall!(java_receiver).fetchHighScores(java_arguments.0, java_arguments.1); };
         })) {
             Ok(_) => {}
             Err(e) => {
@@ -190,13 +185,13 @@ impl HighScoresCanvas {
     pub fn setHighScoresArray(&mut self, mut highScoresArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::score::HighScores::HighScoresDyn>>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             if !highScoresArray.is_empty() {
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone()).appendint((highScoresArray.len() as i32).clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setHighScoresArray"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone()).appendint((highScoresArray.len() as i32).clone()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setHighScoresArray"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             } else {
                 jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setHighScoresArray"));
             }
             jcall!(self.highScoresHelper).setHighScoresArray(highScoresArray.clone());
             { let java_arguments = (self.currentCommand.clone(),); self.updateCommand(java_arguments.0) };
-            { let java_arguments = (self.getHighScoresPaintable().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>),); self.setPaintable(java_arguments.0) };
+            { let java_arguments = ({ let java_argument = self.getHighScoresPaintable().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>); java_argument },); self.setPaintable(java_arguments.0) };
         })) {
             Ok(_) => {}
             Err(e) => {
@@ -210,7 +205,7 @@ impl HighScoresCanvas {
 
     // throws Exception
     pub fn updateCommand(&mut self, mut command: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>) {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone()).append(jcall!(self.stringUtil).toString(crate::java_into_object(command.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone()).append({ let java_argument = jcall!(self.stringUtil).toString(crate::java::lang::JavaSelf::java_box_reference(command.clone())); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).UPDATE.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         let mut gameCommandsFactory: Option<Rc<RefCell<GameCommandsFactory>>> = GameCommandsFactory::getInstance();
         if jcall!(self.highScoreCommandsFactory).isHighScoreCommand(command.clone()) {
             let mut index: i32 = jcall!(self.highScoreCommandsFactory).getIndex(command.clone());
@@ -222,7 +217,7 @@ impl HighScoresCanvas {
             if (highScoresArray.len() as i32) > 0 {
                 jcall!(self.getHighScoresPaintable()).setHighScores(highScoresArray[(index) as usize].clone());
             } else {
-                jcall!(self.getHighScoresPaintable()).setHighScores(NullHighScoresSingletonFactory::getInstance());
+                jcall!(self.getHighScoresPaintable()).setHighScores({ let java_argument = NullHighScoresSingletonFactory::getInstance(); java_argument });
             }
             if index != nextIndex {
                 self.removeAllCommands();
@@ -234,7 +229,7 @@ impl HighScoresCanvas {
         self.close();
         self.base.initMenu();
         self.open();
-        jcall!(self.repaintBehavior).onChangeRepaint(None /* Java this: a &mut self method has no Rc of itself */);
+        jcall!(self.repaintBehavior).onChangeRepaint(crate::java::lang::JavaSelf::java_self::<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)));
     }
     
 
@@ -245,7 +240,61 @@ impl HighScoresCanvas {
 
     pub fn setPaintable(&mut self, mut paintable: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>>) {
         self.paintable = paintable.clone();
-        jcall!(self.repaintBehavior).onChangeRepaint(None /* Java this: a &mut self method has no Rc of itself */);
+        jcall!(self.repaintBehavior).onChangeRepaint(crate::java::lang::JavaSelf::java_self::<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)));
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn HighScoresResultsListener>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn HighScoresResultsListener>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::displayable::canvas::MenuListener::MenuListener>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::MenuListener::MenuListener>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::displayable::event::DisplayChangeEventListener::DisplayChangeEventListener>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::event::DisplayChangeEventListener::DisplayChangeEventListener>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::displayable::DisplayableInterface::DisplayableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::DisplayableInterface::DisplayableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::displayable::command::MyCommandInterface::MyCommandInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::command::MyCommandInterface::MyCommandInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " HighScoresCanvas GameCommandCanvas MyCanvas Canvas Displayable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::displayable::canvas::GameCommandCanvas::GameCommandCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::GameCommandCanvas::GameCommandCanvasDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " HighScoresCanvas GameCommandCanvas MyCanvas Canvas Displayable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::displayable::canvas::GameCommandCanvas::GameCommandCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::GameCommandCanvas::GameCommandCanvasDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " HighScoresCanvas GameCommandCanvas MyCanvas Canvas Displayable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " HighScoresCanvas GameCommandCanvas MyCanvas Canvas Displayable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " HighScoresCanvas GameCommandCanvas MyCanvas Canvas Displayable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: GameCommandCanvas::default_struct(),
+            paintable: None,
+            highScoreCommandsFactory: None,
+            waitPaintable: None,
+            highScoresPaintable: None,
+            highScoresFactoryInterface: None,
+            colorFillPaintable: None,
+            highScoresHelper: None,
+            gameInfo: None,
+            highScoresCanvasInputProcessor: None,
+            currentCommand: None,
+            hasPainted: false,
+        }
     }
 }
 impl std::ops::Deref for HighScoresCanvas {

@@ -67,6 +67,12 @@ impl Movement {
 
     pub fn stop(&mut self) {
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 pub trait MovementDyn: std::any::Any + crate::org::allbinary::physics::movement::MovementInterface::MovementInterface {
     fn as_Movement(&self) -> &Movement;

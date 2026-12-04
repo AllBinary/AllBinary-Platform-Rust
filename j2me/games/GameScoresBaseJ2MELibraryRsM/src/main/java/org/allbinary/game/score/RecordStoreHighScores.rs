@@ -100,24 +100,24 @@ impl RecordStoreHighScores {
     }
 
     pub fn new(mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut gameInfo: Option<Rc<RefCell<GameInfo>>>, mut name: String, mut heading: String, mut columnTwoHeading: String, mut recordComparatorInterface: Option<Rc<RefCell<dyn RecordComparator>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(abeClientInformation, gameInfo, name, heading, columnTwoHeading, recordComparatorInterface))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(abeClientInformation, gameInfo, name, heading, columnTwoHeading, recordComparatorInterface)))))
     }
     
 
     // synchronized
     pub fn getInstance(mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut gameInfo: Option<Rc<RefCell<GameInfo>>>, mut highScoreName: String, mut heading: String, mut columnTwoHeading: String, mut recordComparatorInterface: Option<Rc<RefCell<dyn RecordComparator>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::score::HighScores::HighScoresDyn>>> {
         let mut highScoresCanBeNull: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(RecordStoreHighScores_hashTable.with(Clone::clone)).get(crate::java_into_object(crate::java_into_object((highScoreName).clone())));
-        if highScoresCanBeNull.is_none() {
+        if crate::java::lang::JavaSelf::java_is_null(&(highScoresCanBeNull)) {
             let mut highScores: Option<Rc<RefCell<dyn crate::org::allbinary::game::score::HighScores::HighScoresDyn>>> = RecordStoreHighScores::new(abeClientInformation.clone(), gameInfo.clone(), highScoreName.clone(), heading.clone(), columnTwoHeading.clone(), recordComparatorInterface.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::score::HighScores::HighScoresDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::score::HighScores::HighScoresDyn>>);
-            jcall!(RecordStoreHighScores_hashTable.with(Clone::clone)).put(crate::java_into_object(jcall!(highScores).getName()), crate::java_into_object(highScores.clone()));
+            { let java_receiver = RecordStoreHighScores_hashTable.with(Clone::clone).clone(); let java_arguments = ({ let java_argument = crate::java_into_object(jcall!(highScores).getName()); java_argument }, crate::java::lang::JavaSelf::java_box_reference(highScores.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
             return highScores.clone();
         }
-        return { let java_object = (highScoresCanBeNull).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::score::HighScores::HighScoresDyn>>>>().expect("ClassCastException").clone()) };
+        return { let erased = (highScoresCanBeNull).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::score::HighScores::HighScoresDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::score::HighScores::HighScores>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::score::HighScores::HighScoresDyn>>) }) };
     }
     
 
     pub fn getRecordId(&mut self, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>) -> String {
-        return { let java_receiver = self.platformRecordIdUtil.clone(); let java_arguments = (abeClientInformation.clone(), { let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).append(self.getName()).append(self.RECORD_ID.clone()).toString(); java_argument },); let java_result = jcall!(java_receiver).getRecordId(java_arguments.0, java_arguments.1); java_result };
+        return { let java_receiver = self.platformRecordIdUtil.clone(); let java_arguments = (abeClientInformation.clone(), { let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).append({ let java_argument = self.getName(); java_argument }).append(self.RECORD_ID.clone()).toString(); java_argument },); let java_result = jcall!(java_receiver).getRecordId(java_arguments.0, java_arguments.1); java_result };
     }
     
 
@@ -125,12 +125,12 @@ impl RecordStoreHighScores {
     pub fn addHighScore(&mut self, mut newHighScore: Option<Rc<RefCell<HighScore>>>) {
         let mut recordStore: Option<Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>> = unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordStore::NullRecordStore_NULL_RECORD_STORE.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>);
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("Adding HighScore: ")).appendlong(jcall!(newHighScore).getScore()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(String::from("Adding HighScore: ")).appendlong({ let java_argument = jcall!(newHighScore).getScore(); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             if self.isTooManyHighScores() {
                 jcall!(self.logUtil).putF(String::from("Removing Lowest Score"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }).clone());
                 self.removeLowestHighScore();
             }
-            recordStore = { let java_value = (RecordStore::openRecordStore({ let java_arguments = (self.abeClientInformation.clone(),); self.getRecordId(java_arguments.0) }, true)).clone(); java_value };
+            recordStore = { let java_value = (RecordStore::openRecordStore({ let java_argument = { let java_arguments = (self.abeClientInformation.clone(),); self.getRecordId(java_arguments.0) }; java_argument }, true)).clone(); java_value };
             let mut highScoreBytes: Vec<i8> = jcall!(newHighScore).getAsBytes();
             let mut recordId: i32 = jcall!(recordStore).addRecord(highScoreBytes.clone(), 0, (highScoreBytes.len() as i32).clone());
             self.load();
@@ -144,7 +144,7 @@ impl RecordStoreHighScores {
         }
         { // finally
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                if recordStore.is_some() {
+                if !crate::java::lang::JavaSelf::java_is_null(&(recordStore)) {
                     PreLogUtil::put(String::from("Closing RecordStore"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).ADD.clone(); java_field }).clone());
                     jcall!(recordStore).closeRecordStore();
                 }
@@ -163,10 +163,10 @@ impl RecordStoreHighScores {
     pub fn removeLowestHighScore(&mut self) {
         let mut recordStore: Option<Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>> = unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordStore::NullRecordStore_NULL_RECORD_STORE.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>);
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            recordStore = { let java_value = (RecordStore::openRecordStore({ let java_arguments = (self.abeClientInformation.clone(),); self.getRecordId(java_arguments.0) }, true)).clone(); java_value };
-            let mut recordEnum: Option<Rc<RefCell<dyn RecordEnumeration>>> = jcall!(recordStore).enumerateRecords(unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordFilter::NullRecordFilter_NULL_RECORD_FILTER.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordFilter::RecordFilter>>), crate::org::allbinary::game::configuration::persistance::NullRecordComparator::NullRecordComparator_NULL_RECORD_COMPARATOR.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn RecordComparator>>), true);
+            recordStore = { let java_value = (RecordStore::openRecordStore({ let java_argument = { let java_arguments = (self.abeClientInformation.clone(),); self.getRecordId(java_arguments.0) }; java_argument }, true)).clone(); java_value };
+            let mut recordEnum: Option<Rc<RefCell<dyn RecordEnumeration>>> = { use crate::org::microemu::util::RecordStoreImpl::RecordStoreImpl; let receiver = (recordStore).clone(); if let Some(store) = crate::java::lang::JavaSelf::java_interface_cast::<RecordStoreImpl, _>(&receiver) { RecordStoreImpl::enumerateRecordsOnReference(Some(store), unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordFilter::NullRecordFilter_NULL_RECORD_FILTER.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordFilter::RecordFilter>>), crate::org::allbinary::game::configuration::persistance::NullRecordComparator::NullRecordComparator_NULL_RECORD_COMPARATOR.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn RecordComparator>>), true) } else { jcall!(receiver).enumerateRecords(unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordFilter::NullRecordFilter_NULL_RECORD_FILTER.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordFilter::RecordFilter>>), crate::org::allbinary::game::configuration::persistance::NullRecordComparator::NullRecordComparator_NULL_RECORD_COMPARATOR.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn RecordComparator>>), true) } };
             let mut scoreComparator: Option<Rc<RefCell<ScoreComparator>>> = ((self.recordComparatorInterface).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<ScoreComparator>() }, "ClassCastException: not a ScoreComparator"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<ScoreComparator>) } }));
-            let mut bestHighScore: Option<Rc<RefCell<HighScore>>> = HighScore::new(-1, String::from("none"), crate::org::allbinary::game::GameInfo::GameInfo_NONE.with(Clone::clone).clone(), jcall!(scoreComparator).getBestScore());
+            let mut bestHighScore: Option<Rc<RefCell<HighScore>>> = HighScore::new(-1, String::from("none"), crate::org::allbinary::game::GameInfo::GameInfo_NONE.with(Clone::clone).clone(), { let java_argument = jcall!(scoreComparator).getBestScore(); java_argument });
             let mut recordAsBytes: Vec<i8> = Vec::new();
             let mut byteArrayInputStream: Option<Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>> = None;
             let mut inputStream: Option<Rc<RefCell<DataInputStream>>> = None;
@@ -179,14 +179,14 @@ impl RecordStoreHighScores {
                     let mut name: String = jcall!(inputStream).readUTF();
                     let mut nextScore: i64 = jcall!(inputStream).readLong();
                     let mut nextCurrentHighScore: Option<Rc<RefCell<HighScore>>> = HighScore::new(id.clone(), name.clone(), crate::org::allbinary::game::GameInfo::GameInfo_NONE.with(Clone::clone).clone(), nextScore.clone());
-                    if { let java_receiver = self.recordComparatorInterface.clone(); let java_arguments = (jcall!(nextCurrentHighScore).getAsBytes(), jcall!(bestHighScore).getAsBytes(),); let java_result = jcall!(java_receiver).compare(java_arguments.0, java_arguments.1); java_result } == crate::javax::microedition::rms::RecordComparator::RecordComparator_FOLLOWS.with(Clone::clone) {
+                    if { let java_receiver = self.recordComparatorInterface.clone(); let java_arguments = ({ let java_argument = jcall!(nextCurrentHighScore).getAsBytes(); java_argument }, { let java_argument = jcall!(bestHighScore).getAsBytes(); java_argument },); let java_result = jcall!(java_receiver).compare(java_arguments.0, java_arguments.1); java_result } == crate::javax::microedition::rms::RecordComparator::RecordComparator_FOLLOWS.with(Clone::clone) {
                         bestHighScore = nextCurrentHighScore.clone();
                     }
                 }
             }
             if jcall!(bestHighScore).getId() != -1 {
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("Removing Lowest HighScore: ")).appendlong(jcall!(bestHighScore).getScore()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).LOAD.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-                jcall!(recordStore).deleteRecord(jcall!(bestHighScore).getId());
+                { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(String::from("Removing Lowest HighScore: ")).appendlong({ let java_argument = jcall!(bestHighScore).getScore(); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).LOAD.clone(); java_field }).clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+                jcall!(recordStore).deleteRecord({ let java_argument = jcall!(bestHighScore).getId(); java_argument });
             }
         })) {
             Ok(_) => {}
@@ -198,7 +198,7 @@ impl RecordStoreHighScores {
         }
         { // finally
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                if recordStore.is_some() {
+                if !crate::java::lang::JavaSelf::java_is_null(&(recordStore)) {
                     PreLogUtil::put(String::from("Closing RecordStore"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("removeLowestHighScore"));
                     jcall!(recordStore).closeRecordStore();
                 }
@@ -217,9 +217,9 @@ impl RecordStoreHighScores {
     pub fn load(&mut self) {
         let mut recordStore: Option<Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>> = unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordStore::NullRecordStore_NULL_RECORD_STORE.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordStore::RecordStoreDyn>>);
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            recordStore = { let java_value = (RecordStore::openRecordStore({ let java_arguments = (self.abeClientInformation.clone(),); self.getRecordId(java_arguments.0) }, true)).clone(); java_value };
+            recordStore = { let java_value = (RecordStore::openRecordStore({ let java_argument = { let java_arguments = (self.abeClientInformation.clone(),); self.getRecordId(java_arguments.0) }; java_argument }, true)).clone(); java_value };
             self.setList(BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayListD::BasicArrayListDDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>));
-            let mut recordEnum: Option<Rc<RefCell<dyn RecordEnumeration>>> = jcall!(recordStore).enumerateRecords(unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordFilter::NullRecordFilter_NULL_RECORD_FILTER.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordFilter::RecordFilter>>), crate::org::allbinary::game::configuration::persistance::NullRecordComparator::NullRecordComparator_NULL_RECORD_COMPARATOR.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn RecordComparator>>), true);
+            let mut recordEnum: Option<Rc<RefCell<dyn RecordEnumeration>>> = { use crate::org::microemu::util::RecordStoreImpl::RecordStoreImpl; let receiver = (recordStore).clone(); if let Some(store) = crate::java::lang::JavaSelf::java_interface_cast::<RecordStoreImpl, _>(&receiver) { RecordStoreImpl::enumerateRecordsOnReference(Some(store), unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordFilter::NullRecordFilter_NULL_RECORD_FILTER.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordFilter::RecordFilter>>), crate::org::allbinary::game::configuration::persistance::NullRecordComparator::NullRecordComparator_NULL_RECORD_COMPARATOR.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn RecordComparator>>), true) } else { jcall!(receiver).enumerateRecords(unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordFilter::NullRecordFilter_NULL_RECORD_FILTER.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordFilter::RecordFilter>>), crate::org::allbinary::game::configuration::persistance::NullRecordComparator::NullRecordComparator_NULL_RECORD_COMPARATOR.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn RecordComparator>>), true) } };
             let mut recordAsBytes: Vec<i8> = Vec::new();
             let mut byteArrayInputStream: Option<Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>> = None;
             let mut inputStream: Option<Rc<RefCell<DataInputStream>>> = None;
@@ -237,8 +237,8 @@ impl RecordStoreHighScores {
                         let mut size: i32 = jcall!(list).size();
                         let mut lastIndex: i32 = size.clone();
                         for index in (0..size) {
-                            let mut highScore: Option<Rc<RefCell<HighScore>>> = { let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<HighScore>>>>().expect("ClassCastException").clone()) };
-                            if { let java_receiver = self.recordComparatorInterface.clone(); let java_arguments = (jcall!(newHighScore).getAsBytes(), jcall!(highScore).getAsBytes(),); let java_result = jcall!(java_receiver).compare(java_arguments.0, java_arguments.1); java_result } == crate::javax::microedition::rms::RecordComparator::RecordComparator_PRECEDES.with(Clone::clone) {
+                            let mut highScore: Option<Rc<RefCell<HighScore>>> = { let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::<Option<Rc<RefCell<HighScore>>>>().expect("ClassCastException").clone() }) };
+                            if { let java_receiver = self.recordComparatorInterface.clone(); let java_arguments = ({ let java_argument = jcall!(newHighScore).getAsBytes(); java_argument }, { let java_argument = jcall!(highScore).getAsBytes(); java_argument },); let java_result = jcall!(java_receiver).compare(java_arguments.0, java_arguments.1); java_result } == crate::javax::microedition::rms::RecordComparator::RecordComparator_PRECEDES.with(Clone::clone) {
                                 lastIndex = index.clone();
                                 break;
                             }
@@ -265,7 +265,7 @@ impl RecordStoreHighScores {
         }
         { // finally
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                if recordStore.is_some() {
+                if !crate::java::lang::JavaSelf::java_is_null(&(recordStore)) {
                     PreLogUtil::put(String::from("Closing RecordStore"), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).LOAD.clone(); java_field }).clone());
                     jcall!(recordStore).closeRecordStore();
                 }
@@ -282,10 +282,10 @@ impl RecordStoreHighScores {
     
 
     pub fn isTooManyHighScores(&mut self) -> bool {
-        if self.getList().is_some() && ({ let java_value = jcall!(self.getList()).size(); java_value }) < self.MAXHIGHSCORES {
+        if ({ let java_value = !crate::java::lang::JavaSelf::java_is_null(&(self.getList())); java_value }) && ({ let java_value = jcall!(self.getList()).size(); java_value }) < self.MAXHIGHSCORES {
             return false;
         } else {
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("HighScores RecordStore Max Reached: ")).appendint(self.MAXHIGHSCORES.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("isTooManyHighScores"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(String::from("HighScores RecordStore Max Reached: ")).appendint(self.MAXHIGHSCORES.clone()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("isTooManyHighScores"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             return true;
         }
     }
@@ -302,8 +302,8 @@ impl RecordStoreHighScores {
                 let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = self.getList();
                 let mut size: i32 = jcall!(list).size();
                 for index in (0..size) {
-                    let mut highScore: Option<Rc<RefCell<HighScore>>> = { let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<HighScore>>>>().expect("ClassCastException").clone()) };
-                    if { let java_receiver = self.recordComparatorInterface.clone(); let java_arguments = (jcall!(newHighScore).getAsBytes(), jcall!(highScore).getAsBytes(),); let java_result = jcall!(java_receiver).compare(java_arguments.0, java_arguments.1); java_result } == crate::javax::microedition::rms::RecordComparator::RecordComparator_FOLLOWS.with(Clone::clone) {
+                    let mut highScore: Option<Rc<RefCell<HighScore>>> = { let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::<Option<Rc<RefCell<HighScore>>>>().expect("ClassCastException").clone() }) };
+                    if { let java_receiver = self.recordComparatorInterface.clone(); let java_arguments = ({ let java_argument = jcall!(newHighScore).getAsBytes(); java_argument }, { let java_argument = jcall!(highScore).getAsBytes(); java_argument },); let java_result = jcall!(java_receiver).compare(java_arguments.0, java_arguments.1); java_result } == crate::javax::microedition::rms::RecordComparator::RecordComparator_FOLLOWS.with(Clone::clone) {
                         jcall!(self.logUtil).putF(String::from("Obtained a High Score"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("isBestScore"));
                         return Some(true);
                     }
@@ -326,15 +326,45 @@ impl RecordStoreHighScores {
 
     pub fn toString(&mut self) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        jcall!(stringBuffer).append(self.base.toString());
+        jcall!(stringBuffer).append({ let java_argument = self.base.toString(); java_argument });
         let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = self.getList();
         let mut size: i32 = jcall!(list).size();
         for index in (0..size) {
-            let mut highScore: Option<Rc<RefCell<HighScore>>> = { let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<HighScore>>>>().expect("ClassCastException").clone()) };
-            jcall!(stringBuffer).append(jcall!(highScore).getScoreString());
+            let mut highScore: Option<Rc<RefCell<HighScore>>> = { let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::<Option<Rc<RefCell<HighScore>>>>().expect("ClassCastException").clone() }) };
+            jcall!(stringBuffer).append({ let java_argument = jcall!(highScore).getScoreString(); java_argument });
             jcall!(stringBuffer).append(({ let java_field = jcall!(CommonSeps::getInstance()).COMMA_SEP.clone(); java_field }).clone());
         }
         return jcall!(stringBuffer).toString();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::score::HighScoresInterface::HighScoresInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::score::HighScoresInterface::HighScoresInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " RecordStoreHighScores HighScores ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::score::HighScores::HighScoresDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::score::HighScores::HighScoresDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " RecordStoreHighScores HighScores ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::score::HighScores::HighScoresDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::score::HighScores::HighScoresDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: HighScores::default_struct(),
+            logUtil: None,
+            commonStrings: None,
+            platformRecordIdUtil: None,
+            tsUtil: None,
+            RECORD_ID: String::new(),
+            MAXHIGHSCORES: 0,
+            gameInfo: None,
+            abeClientInformation: None,
+            recordComparatorInterface: None,
+        }
     }
 }
 impl std::ops::Deref for RecordStoreHighScores {
