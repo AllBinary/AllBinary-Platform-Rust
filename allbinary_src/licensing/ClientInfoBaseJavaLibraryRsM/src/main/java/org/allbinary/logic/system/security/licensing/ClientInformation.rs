@@ -77,17 +77,14 @@ impl ClientInformation {
     
 
     pub fn new_struct(mut name: String, mut version: String, mut specialName: String, mut shortName: String) -> Self {
-        let mut this = Self {
-            operatingSystemInterface: None,
-            tsUtil: None,
-            name: String::new(),
-            shortName: String::new(),
-            version: String::new(),
-            specialName: String::new(),
-            hardSale: false,
-            licenseId: String::new(),
-            licenseServers: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(name, version, specialName, shortName);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut name: String, mut version: String, mut specialName: String, mut shortName: String) {
+        let this: &mut Self = self;
         this.operatingSystemInterface = crate::org::allbinary::logic::system::os::NoOperatingSystem::NoOperatingSystem_NO_OPERATING_SYSTEM.with(Clone::clone).clone();
         this.tsUtil = TsUtil::getInstance();
         this.hardSale = true;
@@ -97,12 +94,13 @@ impl ClientInformation {
         this.version = version.clone();
         this.specialName = specialName.clone();
         this.shortName = { let java_value = (jcall!(StringMaker::new()).append(shortName.clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).append(version.clone()).toString()).clone(); java_value };
-        this.init();
-        this
+        { let java_arguments = (); <dyn crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn>::init(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this)) };
     }
 
     pub fn new(mut name: String, mut version: String, mut specialName: String, mut shortName: String) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(name, version, specialName, shortName))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(name, version, specialName, shortName);
+        this
     }
     
 
@@ -152,16 +150,16 @@ impl ClientInformation {
 
     pub fn toHashtable(&mut self) -> Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> {
         let mut abeClientInformationData: Option<Rc<RefCell<AbeClientInformationData>>> = AbeClientInformationData::getInstance();
-        let mut genericOperatingSystem: Option<Rc<RefCell<dyn crate::org::allbinary::logic::system::os::GenericOperatingSystem::GenericOperatingSystemDyn>>> = self.getOperatingSystemInterface();
+        let mut genericOperatingSystem: Option<Rc<RefCell<dyn crate::org::allbinary::logic::system::os::GenericOperatingSystem::GenericOperatingSystemDyn>>> = { let java_arguments = (); <dyn crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn>::getOperatingSystemInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
         let mut clientInfoHashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> = jcall!(StdUtil::getInstance()).createHashtable();
         jcall!(clientInfoHashtable).put(crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).NAME.clone(); java_field }).clone()), crate::java_into_object(self.name.clone()));
         jcall!(clientInfoHashtable).put(crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).VERSION.clone(); java_field }).clone()), crate::java_into_object(self.version.clone()));
         jcall!(clientInfoHashtable).put(crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).SPECIALNAME.clone(); java_field }).clone()), crate::java_into_object(self.specialName.clone()));
-        jcall!(clientInfoHashtable).put(crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).LICENSEID.clone(); java_field }).clone()), crate::java_into_object(self.getLicenseId()));
-        jcall!(clientInfoHashtable).put(crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).OSNAME.clone(); java_field }).clone()), crate::java_into_object(jcall!(genericOperatingSystem).as_GenericOperatingSystem_mut().getName()));
-        jcall!(clientInfoHashtable).put(crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).OSARCH.clone(); java_field }).clone()), crate::java_into_object(jcall!(genericOperatingSystem).as_GenericOperatingSystem_mut().getArch()));
-        jcall!(clientInfoHashtable).put(crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).OSVERSION.clone(); java_field }).clone()), crate::java_into_object(jcall!(genericOperatingSystem).as_GenericOperatingSystem_mut().getVersion()));
-        jcall!(clientInfoHashtable).put(crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).OS.clone(); java_field }).clone()), crate::java_into_object(jcall!(genericOperatingSystem).as_GenericOperatingSystem_mut().toString()));
+        { let java_receiver = clientInfoHashtable.clone(); let java_arguments = (crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).LICENSEID.clone(); java_field }).clone()), { let java_argument = crate::java_into_object({ let java_arguments = (); <dyn crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn>::getLicenseId(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }); java_argument },); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
+        { let java_receiver = clientInfoHashtable.clone(); let java_arguments = (crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).OSNAME.clone(); java_field }).clone()), { let java_argument = crate::java_into_object(jcall!(genericOperatingSystem).as_GenericOperatingSystem_mut().getName()); java_argument },); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
+        { let java_receiver = clientInfoHashtable.clone(); let java_arguments = (crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).OSARCH.clone(); java_field }).clone()), { let java_argument = crate::java_into_object(jcall!(genericOperatingSystem).as_GenericOperatingSystem_mut().getArch()); java_argument },); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
+        { let java_receiver = clientInfoHashtable.clone(); let java_arguments = (crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).OSVERSION.clone(); java_field }).clone()), { let java_argument = crate::java_into_object(jcall!(genericOperatingSystem).as_GenericOperatingSystem_mut().getVersion()); java_argument },); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
+        { let java_receiver = clientInfoHashtable.clone(); let java_arguments = (crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).OS.clone(); java_field }).clone()), crate::java_into_object(jcall!(genericOperatingSystem).as_GenericOperatingSystem_mut().toString()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
         let mut hardwareInterface: Option<Rc<RefCell<dyn HardwareInterface>>> = jcall!(SystemHardwareFactory::getInstance()).getInstance1(genericOperatingSystem.clone());
         let mut hardwareString: String = jcall!(hardwareInterface).toString();
         jcall!(clientInfoHashtable).put(crate::java_into_object(({ let java_field = jcall!(abeClientInformationData).HARDWARE.clone(); java_field }).clone()), crate::java_into_object(hardwareString.clone()));
@@ -170,7 +168,7 @@ impl ClientInformation {
     
 
     pub fn isSameId(&mut self, mut alicenseId: String) -> bool {
-        if ({ let java_value = { let left = (self.getLicenseId()).clone(); let right = (alicenseId).clone(); let mut left_units = left.encode_utf16(); let mut right_units = right.encode_utf16(); loop { match (left_units.next(), right_units.next()) { (Some(a), Some(b)) if a != b => break a as i32 - b as i32, (Some(_), Some(_)) => {}, (None, None) => break 0, _ => break left.encode_utf16().count() as i32 - right.encode_utf16().count() as i32 } } }; java_value }) == 0 {
+        if ({ let java_value = { let left = ({ let java_arguments = (); <dyn crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn>::getLicenseId(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).clone(); let right = (alicenseId).clone(); let mut left_units = left.encode_utf16(); let mut right_units = right.encode_utf16(); loop { match (left_units.next(), right_units.next()) { (Some(a), Some(b)) if a != b => break a as i32 - b as i32, (Some(_), Some(_)) => {}, (None, None) => break 0, _ => break left.encode_utf16().count() as i32 - right.encode_utf16().count() as i32 } } }; java_value }) == 0 {
             return true;
         } else {
             return false;
@@ -224,6 +222,33 @@ impl ClientInformation {
 
     pub fn toShortString(&mut self) -> String {
         return self.shortName.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn AbeClientInformationInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn AbeClientInformationInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " ClientInformation ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            operatingSystemInterface: None,
+            tsUtil: None,
+            name: String::new(),
+            shortName: String::new(),
+            version: String::new(),
+            specialName: String::new(),
+            hardSale: false,
+            licenseId: String::new(),
+            licenseServers: None,
+        }
     }
 }
 pub trait ClientInformationDyn: std::any::Any + crate::org::allbinary::logic::system::security::licensing::AbeClientInformationInterface::AbeClientInformationInterface {

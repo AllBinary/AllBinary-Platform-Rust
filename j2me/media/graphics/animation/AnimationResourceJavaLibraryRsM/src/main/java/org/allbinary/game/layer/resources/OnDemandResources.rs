@@ -69,6 +69,13 @@ impl OnDemandResources {
     pub fn initAt(&mut self, mut imageCache: Option<Rc<RefCell<dyn crate::org::allbinary::image::ImageCache::ImageCacheDyn>>>, mut resourceAnimationInterfaceFactoryInterfaceFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::resource::BaseResourceAnimationInterfaceFactoryInterfaceFactory::BaseResourceAnimationInterfaceFactoryInterfaceFactoryDyn>>>, mut portion: i32, mut loadingString: String, mut index: i32) -> i32 {
         return 0;
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+        }
+    }
 }
 pub trait OnDemandResourcesDyn: std::any::Any {
     fn as_OnDemandResources(&self) -> &OnDemandResources;

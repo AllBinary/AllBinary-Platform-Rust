@@ -121,24 +121,24 @@ impl ThreadPool {
     pub fn runTaskWithPriority(&mut self, mut task: Option<Rc<RefCell<dyn PriorityRunnable>>>) {
         { // synchronized (self)
             if !self.isAlive {
-                self.init();
+                { let java_arguments = (); crate::org::allbinary::thread::ThreadPool::ThreadPoolDyn::init(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::thread::ThreadPool::ThreadPoolDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
             }
             if !crate::java::lang::JavaSelf::java_is_null(&(task)) {
                 let mut size: i32 = jcall!(self.taskQueue).size();
                 let mut runnable: Option<Rc<RefCell<dyn PriorityRunnable>>> = None;
                 let mut lowerPriorityRunnable: Option<Rc<RefCell<dyn PriorityRunnable>>> = ({ let java_field = jcall!(self.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field }).clone();
                 for index in (0..size) {
-                    runnable = { let java_value = ({ let java_object = (jcall!(self.taskQueue).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn PriorityRunnable>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
+                    runnable = { let java_value = ({ let java_object = (jcall!(self.taskQueue).get(index.clone())).clone(); java_object.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } object.borrow().downcast_ref::<Option<Rc<RefCell<dyn PriorityRunnable>>>>().expect("ClassCastException").clone() }) }).clone(); java_value };
                     if ({ let java_value = jcall!(runnable).getPriority(); java_value }) > jcall!(task).getPriority() {
                         lowerPriorityRunnable = runnable.clone();
                         break;
                     }
                 }
                 if match (&lowerPriorityRunnable, &({ let java_field = jcall!(self.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                    jcall!(self.taskQueue).add(crate::java_into_object(task.clone()));
+                    jcall!(self.taskQueue).add(crate::java::lang::JavaSelf::java_box_reference(task.clone()));
                 } else {
-                    let mut index: i32 = jcall!(self.taskQueue).indexOf(crate::java_into_object(lowerPriorityRunnable.clone()));
-                    jcall!(self.taskQueue).addAt(index.clone(), crate::java_into_object(task.clone()));
+                    let mut index: i32 = jcall!(self.taskQueue).indexOf(crate::java::lang::JavaSelf::java_box_reference(lowerPriorityRunnable.clone()));
+                    jcall!(self.taskQueue).addAt(index.clone(), crate::java::lang::JavaSelf::java_box_reference(task.clone()));
                 }
                 crate::java::lang::ObjectMonitor::notify();
             }
@@ -149,10 +149,10 @@ impl ThreadPool {
     pub fn runTask(&mut self, mut task: Option<Rc<RefCell<dyn Runnable>>>) {
         { // synchronized (self)
             if !self.isAlive {
-                self.init();
+                { let java_arguments = (); crate::org::allbinary::thread::ThreadPool::ThreadPoolDyn::init(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::thread::ThreadPool::ThreadPoolDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
             }
             if !crate::java::lang::JavaSelf::java_is_null(&(task)) {
-                jcall!(self.taskQueue).add(crate::java_into_object(task.clone()));
+                jcall!(self.taskQueue).add(crate::java::lang::JavaSelf::java_box_reference(task.clone()));
                 crate::java::lang::ObjectMonitor::notify();
             }
         }
@@ -168,7 +168,7 @@ impl ThreadPool {
                 }
                 crate::java::lang::ObjectMonitor::wait();
             }
-            let mut runnable: Option<Rc<RefCell<dyn Runnable>>> = { let java_object = (jcall!(self.taskQueue).removeAt(0)).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn Runnable>>>>().expect("ClassCastException").clone()) };
+            let mut runnable: Option<Rc<RefCell<dyn Runnable>>> = { let java_object = (jcall!(self.taskQueue).removeAt(0)).clone(); java_object.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } object.borrow().downcast_ref::<Option<Rc<RefCell<dyn Runnable>>>>().expect("ClassCastException").clone() }) };
             return runnable.clone();
         }
     }
@@ -265,17 +265,17 @@ impl ThreadPool {
                 let mut runnable: Option<Rc<RefCell<dyn PriorityRunnable>>> = None;
                 let mut lowerPriorityRunnable: Option<Rc<RefCell<dyn PriorityRunnable>>> = ({ let java_field = jcall!(({ let java_field = jcall!(sharedReceiver).as_ThreadPool_mut().threadObjectUtil.clone(); java_field })).NULL_PRIORITY_RUNNABLE.clone(); java_field }).clone();
                 for index in (0..size) {
-                    runnable = { let java_value = ({ let java_object = (jcall!(({ let java_field = jcall!(sharedReceiver).as_ThreadPool_mut().taskQueue.clone(); java_field })).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn PriorityRunnable>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
+                    runnable = { let java_value = ({ let java_object = (jcall!(({ let java_field = jcall!(sharedReceiver).as_ThreadPool_mut().taskQueue.clone(); java_field })).get(index.clone())).clone(); java_object.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } object.borrow().downcast_ref::<Option<Rc<RefCell<dyn PriorityRunnable>>>>().expect("ClassCastException").clone() }) }).clone(); java_value };
                     if ({ let java_value = jcall!(runnable).getPriority(); java_value }) > jcall!(task).getPriority() {
                         lowerPriorityRunnable = runnable.clone();
                         break;
                     }
                 }
                 if match (&lowerPriorityRunnable, &({ let java_field = jcall!(({ let java_field = jcall!(sharedReceiver).as_ThreadPool_mut().threadObjectUtil.clone(); java_field })).NULL_PRIORITY_RUNNABLE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                    jcall!(({ let java_field = jcall!(sharedReceiver).as_ThreadPool_mut().taskQueue.clone(); java_field })).add(crate::java_into_object(task.clone()));
+                    jcall!(({ let java_field = jcall!(sharedReceiver).as_ThreadPool_mut().taskQueue.clone(); java_field })).add(crate::java::lang::JavaSelf::java_box_reference(task.clone()));
                 } else {
-                    let mut index: i32 = jcall!(({ let java_field = jcall!(sharedReceiver).as_ThreadPool_mut().taskQueue.clone(); java_field })).indexOf(crate::java_into_object(lowerPriorityRunnable.clone()));
-                    jcall!(({ let java_field = jcall!(sharedReceiver).as_ThreadPool_mut().taskQueue.clone(); java_field })).addAt(index.clone(), crate::java_into_object(task.clone()));
+                    let mut index: i32 = jcall!(({ let java_field = jcall!(sharedReceiver).as_ThreadPool_mut().taskQueue.clone(); java_field })).indexOf(crate::java::lang::JavaSelf::java_box_reference(lowerPriorityRunnable.clone()));
+                    jcall!(({ let java_field = jcall!(sharedReceiver).as_ThreadPool_mut().taskQueue.clone(); java_field })).addAt(index.clone(), crate::java::lang::JavaSelf::java_box_reference(task.clone()));
                 }
                 crate::java::lang::ObjectMonitor::notify();
             }
@@ -289,7 +289,7 @@ impl ThreadPool {
                 { let pool = (sharedReceiver).clone(); let standard = { let value = pool.as_ref().expect("null thread pool").borrow(); (&*value as &dyn std::any::Any).is::<crate::org::allbinary::thread::ThreadPool::ThreadPool>() }; if standard { crate::org::allbinary::thread::ThreadPool::ThreadPool::initOnReference(pool.clone()) } else { let result = jcall!(pool).init(); result } };
             }
             if !crate::java::lang::JavaSelf::java_is_null(&(task)) {
-                jcall!(({ let java_field = jcall!(sharedReceiver).as_ThreadPool_mut().taskQueue.clone(); java_field })).add(crate::java_into_object(task.clone()));
+                jcall!(({ let java_field = jcall!(sharedReceiver).as_ThreadPool_mut().taskQueue.clone(); java_field })).add(crate::java::lang::JavaSelf::java_box_reference(task.clone()));
                 crate::java::lang::ObjectMonitor::notify();
             }
         }
@@ -305,7 +305,7 @@ impl ThreadPool {
                 }
                 crate::java::lang::ObjectMonitor::wait();
             }
-            let mut runnable: Option<Rc<RefCell<dyn Runnable>>> = { let java_object = (jcall!(({ let java_field = jcall!(sharedReceiver).as_ThreadPool_mut().taskQueue.clone(); java_field })).removeAt(0)).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn Runnable>>>>().expect("ClassCastException").clone()) };
+            let mut runnable: Option<Rc<RefCell<dyn Runnable>>> = { let java_object = (jcall!(({ let java_field = jcall!(sharedReceiver).as_ThreadPool_mut().taskQueue.clone(); java_field })).removeAt(0)).clone(); java_object.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } object.borrow().downcast_ref::<Option<Rc<RefCell<dyn Runnable>>>>().expect("ClassCastException").clone() }) };
             return runnable.clone();
         }
     }
@@ -328,6 +328,24 @@ impl ThreadPool {
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::thread::ThreadPool::ThreadPoolDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::thread::ThreadPool::ThreadPoolDyn>>));
         }
         this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            NULL_RUNNABLE: None,
+            threadPoolStrings: None,
+            threadObjectUtil: None,
+            poolName: String::new(),
+            priority: 0,
+            isAlive: false,
+            taskQueue: None,
+            threadID: 0,
+            numThreads: 0,
+            runningTask: false,
+        }
     }
 }
 pub trait ThreadPoolDyn: std::any::Any {

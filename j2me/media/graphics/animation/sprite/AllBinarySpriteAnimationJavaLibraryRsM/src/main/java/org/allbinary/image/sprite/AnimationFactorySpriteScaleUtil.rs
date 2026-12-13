@@ -118,5 +118,16 @@ impl AnimationFactorySpriteScaleUtil {
         }
         return sprite.clone();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            imageCache: None,
+            imageScaleUtil: None,
+            openGLUtil: None,
+            j2seMath: None,
+            openGLESImageExclusionUtil: None,
+        }
+    }
 }
 

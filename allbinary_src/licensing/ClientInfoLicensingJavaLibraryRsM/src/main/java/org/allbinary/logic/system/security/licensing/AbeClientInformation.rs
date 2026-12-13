@@ -46,33 +46,39 @@ impl AbeClientInformation {
     
 
     pub fn new_struct(mut name: String, mut version: String, mut specialName: String, mut shortName: String) -> Self {
-        let mut this = Self {
-            base: ClientInformation::new_struct(name.clone(), version.clone(), specialName.clone(), shortName.clone()),
-            logUtil: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(name, version, specialName, shortName);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut name: String, mut version: String, mut specialName: String, mut shortName: String) {
+        let this: &mut Self = self;
+    this.base.init_struct(name.clone(), version.clone(), specialName.clone(), shortName.clone());
         this.logUtil = LogUtil::getInstance();
         // super(...) is in the struct literal above
-        this
     }
 
     pub fn new(mut name: String, mut version: String, mut specialName: String, mut shortName: String) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(name, version, specialName, shortName))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(name, version, specialName, shortName);
+        this
     }
     
 
     pub fn init(&mut self) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            { let java_arguments = (jcall!(OperatingSystemFactory::getInstance()).getOperatingSystemInstance(),); self.setOperatingSystemInterface(java_arguments.0) };
+            { let java_arguments = ({ let java_argument = jcall!(OperatingSystemFactory::getInstance()).getOperatingSystemInstance(); java_argument },); crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn::setOperatingSystemInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::logic::system::security::licensing::AbeClientInformation::AbeClientInformationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
             let mut licenseInitInfo: Option<Rc<RefCell<LicenseInitInfo>>> = jcall!(LicenseInitInfoUtil::getInstance()).read();
-            { let java_arguments = (jcall!(licenseInitInfo).getLicenseId(),); self.setLicenseId(java_arguments.0) };
-            { let java_arguments = (jcall!(licenseInitInfo).getServerList(),); self.setLicenseServers(java_arguments.0) };
+            { let java_arguments = ({ let java_argument = jcall!(licenseInitInfo).getLicenseId(); java_argument },); crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn::setLicenseId(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::logic::system::security::licensing::AbeClientInformation::AbeClientInformationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+            { let java_arguments = ({ let java_argument = jcall!(licenseInitInfo).getServerList(); java_argument },); crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn::setLicenseServers(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::logic::system::security::licensing::AbeClientInformation::AbeClientInformationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
             let mut stringValidationUtil: Option<Rc<RefCell<StringValidationUtil>>> = StringValidationUtil::getInstance();
-            if jcall!(stringValidationUtil).isEmpty(self.getLicenseId()) {
+            if { let java_receiver = stringValidationUtil.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); <dyn crate::org::allbinary::logic::system::security::licensing::AbeClientInformation::AbeClientInformationDyn>::getLicenseId(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::logic::system::security::licensing::AbeClientInformation::AbeClientInformationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument },); let java_result = jcall!(java_receiver).isEmpty(java_arguments.0); java_result } {
                 let mut NONE: String = String::from("No License Id");
-                self.setLicenseId(NONE.clone());
+                { let java_arguments = (NONE.clone(),); crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn::setLicenseId(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::logic::system::security::licensing::AbeClientInformation::AbeClientInformationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
             }
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
-            PreLogUtil::put({ let java_argument = jcall!(StringMaker::new()).append(String::from("Special Name: ")).append(self.getSpecialName()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
+            PreLogUtil::put({ let java_argument = jcall!(StringMaker::new()).append(String::from("Special Name: ")).append({ let java_argument = { let java_arguments = (); <dyn crate::org::allbinary::logic::system::security::licensing::AbeClientInformation::AbeClientInformationDyn>::getSpecialName(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::logic::system::security::licensing::AbeClientInformation::AbeClientInformationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
         })) {
             Ok(_) => {}
             Err(e) => {
@@ -82,6 +88,29 @@ impl AbeClientInformation {
             let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
             jcall!(logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::system::security::licensing::AbeClientInformationInterface::AbeClientInformationInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::system::security::licensing::AbeClientInformationInterface::AbeClientInformationInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " AbeClientInformation ClientInformation ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::system::security::licensing::AbeClientInformation::AbeClientInformationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::system::security::licensing::AbeClientInformation::AbeClientInformationDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " AbeClientInformation ClientInformation ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::system::security::licensing::ClientInformation::ClientInformationDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: ClientInformation::default_struct(),
+            logUtil: None,
         }
     }
 }

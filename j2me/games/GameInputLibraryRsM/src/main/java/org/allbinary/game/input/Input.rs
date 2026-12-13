@@ -37,18 +37,23 @@ impl Input {
     
 
     pub fn new_struct(mut id: i32, mut name: String) -> Self {
-        let mut this = Self {
-            id: 0,
-            name: String::new(),
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(id, name);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut id: i32, mut name: String) {
+        let this: &mut Self = self;
         this.name = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
-        { let java_arguments = (id.clone(),); this.setId(java_arguments.0) };
-        { let java_arguments = (name.clone(),); this.setName(java_arguments.0) };
-        this
+        { let java_arguments = (id.clone(),); crate::org::allbinary::game::input::Input::InputDyn::setId(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::Input::InputDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
+        { let java_arguments = (name.clone(),); crate::org::allbinary::game::input::Input::InputDyn::setName(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::Input::InputDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
     }
 
     pub fn new(mut id: i32, mut name: String) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(id, name))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(id, name);
+        this
     }
     
 
@@ -75,10 +80,21 @@ impl Input {
     pub fn toString(&mut self) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(String::from("Name: "));
-        jcall!(stringBuffer).append({ let java_argument = self.getName(); java_argument });
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::game::input::Input::InputDyn::getName(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::Input::InputDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument },); jcall!(java_receiver).append(java_arguments.0); };
         jcall!(stringBuffer).append(String::from(" Id: "));
-        jcall!(stringBuffer).appendint({ let java_argument = self.getId(); java_argument });
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::game::input::Input::InputDyn::getId(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::input::Input::InputDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument },); jcall!(java_receiver).appendint(java_arguments.0); };
         return jcall!(stringBuffer).toString();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Input ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::Input::InputDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>));
+        }
+        this
     }
 
     // The object before its constructor runs (two-phase construction, see new)
