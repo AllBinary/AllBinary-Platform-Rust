@@ -62,5 +62,13 @@ impl RaceTrackFrictionProperties {
     pub fn getGroundFrictionNominator(&mut self) -> i32 {
         return self.GROUND_FRICTION_NOMINATOR.clone();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            ROAD_FRICTION_NOMINATOR: 0,
+            GROUND_FRICTION_NOMINATOR: 0,
+        }
+    }
 }
 

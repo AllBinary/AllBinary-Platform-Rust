@@ -82,9 +82,9 @@ impl AnimationFactorySpriteScaleUtil {
     
 
     // throws Exception
-    pub fn createImage(&mut self, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut width: i32, mut height: i32, mut scaleWidth: i32, mut scaleHeight: i32) -> Option<Rc<RefCell<Sprite>>> {
+    pub fn createImage(&mut self, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut width: i32, mut height: i32, mut scaleWidth: i32, mut scaleHeight: i32) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::game::Sprite::SpriteDyn>>> {
         let mut spriteFactory: Option<Rc<RefCell<SpriteFactory>>> = SpriteFactory::getInstance();
-        let mut sprite: Option<Rc<RefCell<Sprite>>> = None;
+        let mut sprite: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::game::Sprite::SpriteDyn>>> = None;
         let mut scaledImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = None;
         if scaleWidth != 0 && scaleHeight != 0 {
             let mut scaleX: f32 = (((scaleWidth) as f32)) / (((width) as f32));

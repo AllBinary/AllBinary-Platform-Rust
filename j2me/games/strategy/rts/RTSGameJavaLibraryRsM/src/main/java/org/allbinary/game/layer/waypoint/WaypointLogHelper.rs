@@ -99,6 +99,12 @@ impl WaypointLogHelper {
 
     pub fn setNextUnvisitedPathGeographicMapCellPosition(&mut self, mut associatedAdvancedRTSGameLayer: Option<Rc<RefCell<dyn PathFindingLayerInterface>>>, mut existingNextUnvisitedPathGeographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>, mut nextUnvisitedPathGeographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>) {
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 pub trait WaypointLogHelperDyn: std::any::Any {
     fn as_WaypointLogHelper(&self) -> &WaypointLogHelper;

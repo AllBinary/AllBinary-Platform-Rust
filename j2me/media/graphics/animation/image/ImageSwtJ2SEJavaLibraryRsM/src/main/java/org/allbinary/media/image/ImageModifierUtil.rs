@@ -66,7 +66,7 @@ impl ImageModifierUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -83,16 +83,16 @@ impl ImageModifierUtil {
         let mut newBufferedImage: Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>> = None;
         if jcall!(image).isMutable() {
             let mut swtImage: Option<Rc<RefCell<SwtMutableImage>>> = (image).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtMutableImage>() }, "ClassCastException: not a SwtMutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtMutableImage>) } });
-            newBufferedImage = { let java_value = ({ let java_object = (jcall!(swtImage).getImage()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
+            newBufferedImage = { let java_value = ({ let erased = ({ let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getImage(jcall!(swtImage)) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::javax::microedition::lcdui::Image::Image>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>) }) }).clone(); java_value };
         } else {
             let mut swtImage: Option<Rc<RefCell<SwtImmutableImage>>> = (image).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtImmutableImage>() }, "ClassCastException: not a SwtImmutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtImmutableImage>) } });
-            newBufferedImage = { let java_value = ({ let java_object = (jcall!(swtImage).getImage()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
+            newBufferedImage = { let java_value = ({ let erased = ({ let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getImage(jcall!(swtImage)) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::javax::microedition::lcdui::Image::Image>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>) }) }).clone(); java_value };
         }
         let mut r: i16 = ({ let java_field = jcall!(basicColor).red.clone(); java_field }).clone();
         let mut g: i16 = ({ let java_field = jcall!(basicColor).green.clone(); java_field }).clone();
         let mut b: i16 = ({ let java_field = jcall!(basicColor).blue.clone(); java_field }).clone();
-        let mut width: i32 = jcall!(image).getWidth();
-        let mut height: i32 = jcall!(image).getHeight();
+        let mut width: i32 = { let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getWidth(jcall!(image)) };
+        let mut height: i32 = { let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getHeight(jcall!(image)) };
         let mut imageData: Option<Rc<RefCell<ImageData>>> = jcall!(newBufferedImage).getImageData();
         if ({ let java_field = jcall!(imageData).depth.clone(); java_field }) == 24 {
             let mut rx: i32 = 0;
@@ -118,7 +118,7 @@ impl ImageModifierUtil {
 
     pub fn changeColor(&mut self, mut unusedOriginalImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut imageIndex: i32, mut basicColor: Option<Rc<RefCell<BasicColor>>>) {
         if { let java_receiver = self.features.clone(); let java_arguments = (({ let java_field = jcall!(OpenGLFeatureFactory::getInstance()).OPENGL.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>),); let java_result = jcall!(java_receiver).isFeature(java_arguments.0); java_result } {
-            if jcall!(image).getType() >= crate::org::allbinary::image::opengles::OpenGLESImage::OpenGLESImage_TYPE.with(Clone::clone) {
+            if { let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getType(jcall!(image)) } >= crate::org::allbinary::image::opengles::OpenGLESImage::OpenGLESImage_TYPE.with(Clone::clone) {
                 let mut openGLESImage: Option<Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImage::OpenGLESImageDyn>>> = SwtOpenGLESImageBridge::SwtOpenGLESImageBridge::getOpenGLESImage(image.clone());
                 jcall!(openGLESImage).as_OpenGLESImage_mut().imageProcessor = ModifierOpenGLESImageProcessor::getInstance().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImageProcessor::OpenGLESImageProcessorDyn>>);
                 jcall!(({ let java_field = jcall!(openGLESImage).as_OpenGLESImage_mut().openGLESImageProperties.clone(); java_field })).redf = jcall!(basicColor).getRedComponent();
@@ -130,10 +130,10 @@ impl ImageModifierUtil {
         let mut newBufferedImage: Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>> = None;
         if jcall!(image).isMutable() {
             let mut swtImage: Option<Rc<RefCell<SwtMutableImage>>> = (image).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtMutableImage>() }, "ClassCastException: not a SwtMutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtMutableImage>) } });
-            newBufferedImage = { let java_value = ({ let java_object = (jcall!(swtImage).getImage()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
+            newBufferedImage = { let java_value = ({ let erased = ({ let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getImage(jcall!(swtImage)) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::javax::microedition::lcdui::Image::Image>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>) }) }).clone(); java_value };
         } else {
             let mut swtImage: Option<Rc<RefCell<SwtImmutableImage>>> = (image).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtImmutableImage>() }, "ClassCastException: not a SwtImmutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtImmutableImage>) } });
-            newBufferedImage = { let java_value = ({ let java_object = (jcall!(swtImage).getImage()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
+            newBufferedImage = { let java_value = ({ let erased = ({ let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getImage(jcall!(swtImage)) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::javax::microedition::lcdui::Image::Image>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>) }) }).clone(); java_value };
         }
         let mut MAX: f32 = 255.0_f32;
         let mut r: f32 = (((({ let java_field = jcall!(basicColor).red.clone(); java_field })) as f32)) / MAX;
@@ -162,7 +162,7 @@ impl ImageModifierUtil {
 
     pub fn setAlpha(&mut self, mut unusedOriginalImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut imageIndex: i32, mut alphaInt: i32) {
         if { let java_receiver = self.features.clone(); let java_arguments = (({ let java_field = jcall!(OpenGLFeatureFactory::getInstance()).OPENGL.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>),); let java_result = jcall!(java_receiver).isFeature(java_arguments.0); java_result } {
-            if jcall!(image).getType() >= crate::org::allbinary::image::opengles::OpenGLESImage::OpenGLESImage_TYPE.with(Clone::clone) {
+            if { let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getType(jcall!(image)) } >= crate::org::allbinary::image::opengles::OpenGLESImage::OpenGLESImage_TYPE.with(Clone::clone) {
                 let mut openGLESImage: Option<Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImage::OpenGLESImageDyn>>> = SwtOpenGLESImageBridge::SwtOpenGLESImageBridge::getOpenGLESImage(image.clone());
                 jcall!(openGLESImage).as_OpenGLESImage_mut().imageProcessor = ModifierOpenGLESImageProcessor::getInstance().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImageProcessor::OpenGLESImageProcessorDyn>>);
                 jcall!(({ let java_field = jcall!(openGLESImage).as_OpenGLESImage_mut().openGLESImageProperties.clone(); java_field })).alphaf = (((alphaInt) as f32)) / 255.0_f32;
@@ -178,10 +178,10 @@ impl ImageModifierUtil {
         let mut newBufferedImage: Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>> = None;
         if jcall!(image).isMutable() {
             let mut swtImage: Option<Rc<RefCell<SwtMutableImage>>> = (image).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtMutableImage>() }, "ClassCastException: not a SwtMutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtMutableImage>) } });
-            newBufferedImage = { let java_value = ({ let java_object = (jcall!(swtImage).getImage()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
+            newBufferedImage = { let java_value = ({ let erased = ({ let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getImage(jcall!(swtImage)) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::javax::microedition::lcdui::Image::Image>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>) }) }).clone(); java_value };
         } else {
             let mut swtImage: Option<Rc<RefCell<SwtImmutableImage>>> = (image).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtImmutableImage>() }, "ClassCastException: not a SwtImmutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtImmutableImage>) } });
-            newBufferedImage = { let java_value = ({ let java_object = (jcall!(swtImage).getImage()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
+            newBufferedImage = { let java_value = ({ let erased = ({ let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getImage(jcall!(swtImage)) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::javax::microedition::lcdui::Image::Image>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>) }) }).clone(); java_value };
         }
         jcall!(jcall!(newBufferedImage).getImageData()).alpha = ((alpha) as i32).clone();
     }
@@ -217,6 +217,25 @@ impl ImageModifierUtil {
     
 
     pub fn reset(&mut self) {
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " ImageModifierUtil ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            imageCopyUtil: None,
+            features: None,
+        }
     }
 }
 

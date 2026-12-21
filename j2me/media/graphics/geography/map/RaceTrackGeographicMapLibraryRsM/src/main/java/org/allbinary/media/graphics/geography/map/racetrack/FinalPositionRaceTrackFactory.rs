@@ -57,7 +57,13 @@ impl FinalPositionRaceTrackFactory {
 
     // synchronized
     pub fn reset() {
-        unsafe { *FinalPositionRaceTrackFactory_index = FinalPositionRaceTrackFactory_FIRST_POSITION.with(Clone::clone).clone() };
+        unsafe { *FinalPositionRaceTrackFactory_index = { let assigned = FinalPositionRaceTrackFactory_FIRST_POSITION.with(Clone::clone).clone(); assigned } };
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 

@@ -53,7 +53,7 @@ impl LayerUtil {
         let mut positionStrings: Option<Rc<RefCell<PositionStrings>>> = PositionStrings::getInstance();
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(LayerUtil_HASHTABLE.with(Clone::clone).clone());
-        jcall!(stringBuffer).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(hashtable.clone())));
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java::lang::JavaSelf::java_box_reference(hashtable.clone())); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
         jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone());
         jcall!(stringBuffer).append(({ let java_field = jcall!(positionStrings).X_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(x.clone());
@@ -64,6 +64,12 @@ impl LayerUtil {
         jcall!(stringBuffer).append(({ let java_field = jcall!(positionStrings).Z_LABEL.clone(); java_field }).clone());
         jcall!(stringBuffer).appendint(z.clone());
         return jcall!(stringBuffer).toString();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 

@@ -48,7 +48,7 @@ impl ImmutableBasicArrayList {
     }
 
     pub fn new(mut name: String, mut size: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(name, size))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(name, size)))))
     }
     
 
@@ -65,6 +65,31 @@ impl ImmutableBasicArrayList {
 
     pub fn toString(&mut self) -> String {
         return self.name.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " ImmutableBasicArrayList BasicArrayListS BasicArrayList ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::util::BasicArrayListS::BasicArrayListSDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayListS::BasicArrayListSDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " ImmutableBasicArrayList BasicArrayListS BasicArrayList ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::util::BasicArrayListS::BasicArrayListSDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayListS::BasicArrayListSDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " ImmutableBasicArrayList BasicArrayListS BasicArrayList ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: BasicArrayListS::default_struct(),
+            name: String::new(),
+        }
     }
 }
 impl std::ops::Deref for ImmutableBasicArrayList {

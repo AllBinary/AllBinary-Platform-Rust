@@ -49,27 +49,49 @@ impl StaticTileLayerIntoPositionViewPosition {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
     pub fn getX(&mut self) -> i32 {
-        return self.base.getX() - jcall!(unsafe { StaticTileLayerIntoPositionViewPosition_tiledLayer.clone() }).getXP();
+        return ({ let java_value = self.base.getX(); java_value }) - { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(unsafe { StaticTileLayerIntoPositionViewPosition_tiledLayer.clone() })) };
     }
     
 
     pub fn getY(&mut self) -> i32 {
-        return self.base.getY() - jcall!(unsafe { StaticTileLayerIntoPositionViewPosition_tiledLayer.clone() }).getYP();
+        return ({ let java_value = self.base.getY(); java_value }) - { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(unsafe { StaticTileLayerIntoPositionViewPosition_tiledLayer.clone() })) };
     }
     
 
     pub fn getZ(&mut self) -> i32 {
-        return self.base.getZ() - jcall!(unsafe { StaticTileLayerIntoPositionViewPosition_tiledLayer.clone() }).getZP();
+        return ({ let java_value = self.base.getZ(); java_value }) - { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getZP(jcall!(unsafe { StaticTileLayerIntoPositionViewPosition_tiledLayer.clone() })) };
     }
     
 
     pub fn setTiledLayer(mut tiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>>) {
         unsafe { *StaticTileLayerIntoPositionViewPosition_tiledLayer = tiledLayer.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>) };
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " StaticTileLayerIntoPositionViewPosition ViewPosition ViewPositionBase GPoint ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::view::ViewPosition::ViewPositionDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::view::ViewPosition::ViewPositionDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " StaticTileLayerIntoPositionViewPosition ViewPosition ViewPositionBase GPoint ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::view::ViewPosition::ViewPositionDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::view::ViewPosition::ViewPositionDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " StaticTileLayerIntoPositionViewPosition ViewPosition ViewPositionBase GPoint ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " StaticTileLayerIntoPositionViewPosition ViewPosition ViewPositionBase GPoint ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>));
+        }
+        this
     }
 }
 impl std::ops::Deref for StaticTileLayerIntoPositionViewPosition {

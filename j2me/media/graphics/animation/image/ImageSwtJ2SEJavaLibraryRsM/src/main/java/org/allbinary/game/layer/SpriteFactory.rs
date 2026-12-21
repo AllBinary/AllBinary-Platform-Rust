@@ -38,7 +38,7 @@ pub struct SpriteFactory {
 
 pub static SpriteFactory_instance: crate::JavaStatic<Option<Rc<RefCell<SpriteFactory>>>> = crate::JavaStatic::new(|| SpriteFactory::new());
 impl SpriteFactoryInterface for SpriteFactory {
-    fn createSprite(&mut self, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut frameWidth: i32, mut frameHeight: i32) -> Option<Rc<RefCell<Sprite>>> { Self::createSprite(self, image, frameWidth, frameHeight) }
+    fn createSprite(&mut self, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut frameWidth: i32, mut frameHeight: i32) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::game::Sprite::SpriteDyn>>> { Self::createSprite(self, image, frameWidth, frameHeight) }
 }
 
 impl SpriteFactory {
@@ -65,8 +65,8 @@ impl SpriteFactory {
     }
     
 
-    pub fn createSprite(&mut self, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut frameWidth: i32, mut frameHeight: i32) -> Option<Rc<RefCell<Sprite>>> {
-        return Sprite::new3(image.clone(), frameWidth.clone(), frameHeight.clone());
+    pub fn createSprite(&mut self, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut frameWidth: i32, mut frameHeight: i32) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::game::Sprite::SpriteDyn>>> {
+        return Sprite::new3(image.clone(), frameWidth.clone(), frameHeight.clone()).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::game::Sprite::SpriteDyn>>);
     }
 
     // The object before its constructor runs (two-phase construction, see new)

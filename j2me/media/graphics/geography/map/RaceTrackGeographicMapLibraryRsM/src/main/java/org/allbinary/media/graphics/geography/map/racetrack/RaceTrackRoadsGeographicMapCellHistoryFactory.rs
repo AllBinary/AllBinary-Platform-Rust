@@ -52,5 +52,11 @@ impl RaceTrackRoadsGeographicMapCellHistoryFactory {
     pub fn getInstance() -> Option<Rc<RefCell<GeographicMapCellHistory>>> {
         return unsafe { RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistory.clone() }.clone();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 

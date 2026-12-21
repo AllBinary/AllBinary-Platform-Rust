@@ -43,7 +43,7 @@ impl BasicPlatormGeographicMapCellType {
 
     pub fn createType(mut r#type: i32) -> Option<Rc<RefCell<BasicPlatormGeographicMapCellType>>> {
         let mut types: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListS::new(1).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
-        jcall!(types).add(crate::java_into_object(jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(r#type.clone())));
+        { let java_arguments = ({ let java_argument = crate::java_into_object(jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(r#type.clone())); java_argument },); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(types), java_arguments.0) };
         let mut basicPlatormGeographicMapCellType: Option<Rc<RefCell<BasicPlatormGeographicMapCellType>>> = BasicPlatormGeographicMapCellType::new(types.clone());
         return basicPlatormGeographicMapCellType.clone();
     }
@@ -53,12 +53,12 @@ impl BasicPlatormGeographicMapCellType {
         let mut this = Self {
             types: Vec::new(),
         };
-        let mut size: i32 = jcall!(types).size();
+        let mut size: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(types)) };
         let mut typeArray: Vec<i32> = vec![0; (size) as usize];
         let mut typeAsInteger: Option<i32> = None;
         let mut r#type: i32 = 0;
         for index in (0..size) {
-            typeAsInteger = { let java_value = (({ let java_object = (jcall!(types).get(index.clone())).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<i32>().copied().or_else(|| object.downcast_ref::<Option<i32>>().copied().flatten()).expect("ClassCastException") }) })).clone(); java_value };
+            typeAsInteger = { let java_value = (({ let java_object = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(types), java_arguments.0) }).clone(); java_object.as_ref().map(|object| { let object = object.borrow(); object.downcast_ref::<i32>().copied().or_else(|| object.downcast_ref::<Option<i32>>().copied().flatten()).expect("ClassCastException") }) })).clone(); java_value };
             r#type = { let java_value = (((typeAsInteger).unwrap() as i32)).clone(); java_value };
             GeographicMapCellType::new(r#type.clone(), 0).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellTypeDyn>>);
             typeArray[(index) as usize] = r#type.clone();
@@ -73,7 +73,7 @@ impl BasicPlatormGeographicMapCellType {
     
 
     pub fn isType(&mut self, mut r#type: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellTypeDyn>>>) -> bool {
-        return { let java_arguments = (jcall!(r#type).getType(),); self.hasType(java_arguments.0) };
+        return { let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellTypeDyn::getType(jcall!(r#type)) }; java_argument },); self.hasType(java_arguments.0) };
     }
     
 
@@ -85,6 +85,13 @@ impl BasicPlatormGeographicMapCellType {
             }
         }
         return false;
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            types: Vec::new(),
+        }
     }
 }
 

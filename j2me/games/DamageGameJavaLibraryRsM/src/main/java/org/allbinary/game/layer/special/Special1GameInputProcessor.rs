@@ -53,7 +53,7 @@ impl Special1GameInputProcessor {
 
     // throws Exception
     pub fn processEvent(&mut self, mut allbinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>, mut gameKeyEvent: Option<Rc<RefCell<GameKeyEvent>>>) {
-        { use crate::org::allbinary::game::ag::minispacewar::layer::EnemyShip::{EnemyShip,EnemyShipDyn}; let layer = (self.collidableDestroyableDamageableLayer).clone(); if let Some(enemy) = crate::java::lang::JavaSelf::java_interface_cast::<dyn EnemyShipDyn,_>(&layer) { EnemyShip::special1OnReference(Some(enemy), allbinaryLayerManager.clone(), gameKeyEvent.clone()); } else { jcall!(layer).special1(allbinaryLayerManager.clone(), gameKeyEvent.clone()); } };
+        { let java_arguments = (allbinaryLayerManager.clone(), gameKeyEvent.clone(),); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::special1(jcall!(self.collidableDestroyableDamageableLayer), java_arguments.0, java_arguments.1) };
     }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)

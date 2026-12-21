@@ -39,18 +39,24 @@ impl TerrainEvent {
     
 
     pub fn new_struct(mut basicTerrainInfo: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Self {
-        let mut this = Self {
-            base: AllBinaryEventObject::new_struct(crate::java_into_object(basicTerrainInfo.clone())),
-            basicTerrainInfo: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(basicTerrainInfo);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut basicTerrainInfo: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) {
+        let this: &mut Self = self;
+    this.base = AllBinaryEventObject::new_struct(basicTerrainInfo.clone());
         this.basicTerrainInfo = crate::org::allbinary::game::terrain::BasicTerrainInfo::BasicTerrainInfo_NULL_BASIC_TERRAIN_INFO.with(Clone::clone).clone();
         // super(...) is in the struct literal above
         { let java_arguments = (this.basicTerrainInfo.clone(),); this.setBasicTerrainInfo(java_arguments.0) };
-        this
     }
 
     pub fn new(mut basicTerrainInfo: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(basicTerrainInfo))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(basicTerrainInfo);
+        this
     }
     
 
@@ -58,7 +64,7 @@ impl TerrainEvent {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(String::from("TerrainEvent: \n"));
         jcall!(stringBuffer).append(String::from("LayerInterface: "));
-        jcall!(stringBuffer).append(jcall!(self.basicTerrainInfo).toString());
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(self.basicTerrainInfo).toString(); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
         return jcall!(stringBuffer).toString();
     }
     
@@ -75,6 +81,27 @@ impl TerrainEvent {
 
     pub fn setBasicTerrainInfoForCircularStaticPool(&mut self, mut basicTerrainInfo: Option<Rc<RefCell<BasicTerrainInfo>>>) {
         self.basicTerrainInfo = basicTerrainInfo.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " TerrainEvent AllBinaryEventObject ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " TerrainEvent AllBinaryEventObject ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: AllBinaryEventObject::default_struct(),
+            basicTerrainInfo: None,
+        }
     }
 }
 impl std::ops::Deref for TerrainEvent {

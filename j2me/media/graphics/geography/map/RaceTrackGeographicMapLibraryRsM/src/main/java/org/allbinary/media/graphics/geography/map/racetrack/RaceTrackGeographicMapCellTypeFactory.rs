@@ -85,22 +85,22 @@ impl RaceTrackGeographicMapCellTypeFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
     pub fn getStartType(&mut self) -> i32 {
-        return jcall!(self.START_LINE_ROAD_CELL_TYPE).getType();
+        return { let java_arguments = (); crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellTypeDyn::getType(jcall!(self.START_LINE_ROAD_CELL_TYPE)) };
     }
     
 
     pub fn getEndType(&mut self) -> i32 {
-        return jcall!(self.FINISH_LINE_ROAD_CELL_TYPE).getType();
+        return { let java_arguments = (); crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellTypeDyn::getType(jcall!(self.FINISH_LINE_ROAD_CELL_TYPE)) };
     }
     
 
     pub fn getEmptyType(&mut self) -> i32 {
-        return jcall!(self.EMPTY_CELL_TYPE).getType();
+        return { let java_arguments = (); crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellTypeDyn::getType(jcall!(self.EMPTY_CELL_TYPE)) };
     }
     
 
@@ -109,6 +109,20 @@ impl RaceTrackGeographicMapCellTypeFactory {
             return true;
         }
         return false;
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " RaceTrackGeographicMapCellTypeFactory GeographicMapCellTypeFactory ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypeFactory::RaceTrackGeographicMapCellTypeFactoryDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypeFactory::RaceTrackGeographicMapCellTypeFactoryDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory::GeographicMapCellTypeFactoryDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory::GeographicMapCellTypeFactoryDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " RaceTrackGeographicMapCellTypeFactory GeographicMapCellTypeFactory ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory::GeographicMapCellTypeFactoryDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory::GeographicMapCellTypeFactoryDyn>>));
+        }
+        this
     }
 }
 impl std::ops::Deref for RaceTrackGeographicMapCellTypeFactory {

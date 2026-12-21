@@ -58,14 +58,14 @@ impl ConstantVelocityNotifyViewChangeMovement {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
     pub fn init(&mut self, mut speedBasicDecimal: Option<Rc<RefCell<BasicDecimal>>>, mut angle: i32, mut otherAngle: i32) {
         self.speedBasicDecimal = speedBasicDecimal.clone();
         let mut angleFactory: Option<Rc<RefCell<AngleFactory>>> = AngleFactory::getInstance();
-        { let java_receiver = self.basicVelocityProperties.clone(); let java_arguments = (speedBasicDecimal.clone(), jcall!(angleFactory).getAt(angle.clone()), jcall!(angleFactory).getAt(otherAngle.clone()),); jcall!(java_receiver).as_BasicVelocityProperties_mut().setVelocityWithBigDecimal(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_arguments = (speedBasicDecimal.clone(), { let java_argument = crate::org::allbinary::math::AngleFactory::AngleFactory::getAtOnReference((angleFactory).clone(), angle.clone()); java_argument }, { let java_argument = crate::org::allbinary::math::AngleFactory::AngleFactory::getAtOnReference((angleFactory).clone(), otherAngle.clone()); java_argument },); crate::org::allbinary::game::physics::velocity::BasicVelocityInterface::BasicVelocityInterface::setVelocityWithBigDecimal(jcall!(self.basicVelocityProperties), java_arguments.0, java_arguments.1, java_arguments.2) };
     }
     
 
@@ -74,16 +74,16 @@ impl ConstantVelocityNotifyViewChangeMovement {
         let mut xVector: i32 = (((jcall!(self.axisMathVectorUtil).calculateX(radius.clone(), angle.clone()) / ((scaleFactorValue) as i64))) as i32);
         let mut yVector: i32 = (((jcall!(self.axisMathVectorUtil).calculateY(radius.clone(), angle.clone()) / ((scaleFactorValue) as i64))) as i32);
         let mut zVector: i32 = (((jcall!(self.axisMathVectorUtil).calculateZ(radius.clone(), otherAngle.clone()) / ((scaleFactorValue) as i64))) as i32);
-        jcall!(layer).moveDXYZ(xVector.clone(), yVector.clone(), zVector.clone());
+        { let java_arguments = (xVector.clone(), yVector.clone(), zVector.clone(),); crate::org::allbinary::layer::Layer::LayerDyn::moveDXYZ(jcall!(layer), java_arguments.0, java_arguments.1, java_arguments.2) };
     }
     
 
     // throws Exception
     pub fn process(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>>>) {
-        let mut x: i32 = jcall!(jcall!(self.basicVelocityProperties).as_BasicVelocityProperties_mut().getVelocityXBasicDecimalP()).getScaled();
-        let mut y: i32 = jcall!(jcall!(self.basicVelocityProperties).as_BasicVelocityProperties_mut().getVelocityYBasicDecimalP()).getScaled();
-        let mut z: i32 = jcall!(jcall!(self.basicVelocityProperties).getVelocityZBasicDecimalP()).getScaled();
-        jcall!(layer).moveDXYZ(x.clone(), y.clone(), z.clone());
+        let mut x: i32 = jcall!({ let java_arguments = (); crate::org::allbinary::game::physics::velocity::BasicVelocityInterface::BasicVelocityInterface::getVelocityXBasicDecimalP(jcall!(self.basicVelocityProperties)) }).getScaled();
+        let mut y: i32 = jcall!({ let java_arguments = (); crate::org::allbinary::game::physics::velocity::BasicVelocityInterface::BasicVelocityInterface::getVelocityYBasicDecimalP(jcall!(self.basicVelocityProperties)) }).getScaled();
+        let mut z: i32 = jcall!({ let receiver = jcall!(self.basicVelocityProperties).getVelocityZBasicDecimalP(); receiver }).getScaled();
+        { let java_arguments = (x.clone(), y.clone(), z.clone(),); crate::org::allbinary::layer::Layer::LayerDyn::moveDXYZ(jcall!(layer), java_arguments.0, java_arguments.1, java_arguments.2) };
         if x != 0 || y != 0 || z != 0 {
             jcall!(layer).onViewPositionChangeEvent();
         }
@@ -91,7 +91,21 @@ impl ConstantVelocityNotifyViewChangeMovement {
     
 
     pub fn stop(&mut self) {
-        jcall!(self.basicVelocityProperties).as_BasicVelocityProperties_mut().zero();
+        { let java_arguments = (); crate::org::allbinary::game::physics::velocity::BasicVelocityInterface::BasicVelocityInterface::zero(jcall!(self.basicVelocityProperties)) };
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::physics::movement::MovementInterface::MovementInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::physics::movement::MovementInterface::MovementInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " ConstantVelocityNotifyViewChangeMovement Movement ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::physics::movement::Movement::MovementDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::physics::movement::Movement::MovementDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " ConstantVelocityNotifyViewChangeMovement Movement ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::physics::movement::Movement::MovementDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::physics::movement::Movement::MovementDyn>>));
+        }
+        this
     }
 }
 impl std::ops::Deref for ConstantVelocityNotifyViewChangeMovement {

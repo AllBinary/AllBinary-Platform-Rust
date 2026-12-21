@@ -54,15 +54,15 @@ impl TimeHudWidget {
     
 
     pub fn new_struct(mut location: i32, mut direction: i32, mut bufferZone: i32, mut basicColor: Option<Rc<RefCell<BasicColor>>>, mut timer: Option<Rc<RefCell<HudTimer>>>) -> Self {
-        let mut this = Self {
-            base: BasicHud::new_struct(location.clone(), direction.clone(), bufferZone.clone(), basicColor.clone()),
-            TIME_STRING: String::new(),
-            TIME_CHAR_ARRAY: Vec::new(),
-            offset: 0,
-            string: Vec::new(),
-            totalDigits: 0,
-            timer: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(location, direction, bufferZone, basicColor, timer);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut location: i32, mut direction: i32, mut bufferZone: i32, mut basicColor: Option<Rc<RefCell<BasicColor>>>, mut timer: Option<Rc<RefCell<HudTimer>>>) {
+        let this: &mut Self = self;
+    this.base.init_struct(location.clone(), direction.clone(), bufferZone.clone(), basicColor.clone());
         this.TIME_STRING = String::from("Time ");
         this.TIME_CHAR_ARRAY = vec!['T', 'i', 'm', 'e', ' '];
         this.string = ({ let java_field = jcall!(PrimitiveLongSingleton::getInstance()).ZERO.clone(); java_field }).clone();
@@ -71,18 +71,19 @@ impl TimeHudWidget {
         this.timer = timer.clone();
         this.set();
         this.updateMaxHeight = 14;
-        this
     }
 
     pub fn new(mut location: i32, mut direction: i32, mut bufferZone: i32, mut basicColor: Option<Rc<RefCell<BasicColor>>>, mut timer: Option<Rc<RefCell<HudTimer>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(location, direction, bufferZone, basicColor, timer))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(location, direction, bufferZone, basicColor, timer);
+        this
     }
     
 
     pub fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
         let mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = jcall!(graphics).getFont();
         self.updateMaxWidth = { let java_value = (jcall!(font).getSize() * 5).clone(); java_value };
-        self.offset = { let java_value = (jcall!(font).stringWidth(self.TIME_STRING.clone()) + MyFontProcessor::defaultStringWidth(font.clone(), 3)).clone(); java_value };
+        self.offset = { let java_value = (({ let java_value = crate::javax::microedition::lcdui::Font::Font::stringWidthOnReference((font).clone(), self.TIME_STRING.clone()); java_value }) + MyFontProcessor::defaultStringWidth(font.clone(), 3)).clone(); java_value };
         { let java_arguments = (graphics.clone(),); self.base.updateMeasurement(java_arguments.0) };
     }
     
@@ -106,6 +107,33 @@ impl TimeHudWidget {
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
         { let java_arguments = (graphics.clone(), self.TIME_CHAR_ARRAY.clone(), 0, (self.TIME_CHAR_ARRAY.len() as i32).clone(), self.string.clone(), 0, self.totalDigits.clone(), self.offset.clone(),); self.base.paintDX(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5, java_arguments.6, java_arguments.7) };
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " TimeHudWidget BasicHud ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " TimeHudWidget BasicHud ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: BasicHud::default_struct(),
+            TIME_STRING: String::new(),
+            TIME_CHAR_ARRAY: Vec::new(),
+            offset: 0,
+            string: Vec::new(),
+            totalDigits: 0,
+            timer: None,
+        }
     }
 }
 impl std::ops::Deref for TimeHudWidget {

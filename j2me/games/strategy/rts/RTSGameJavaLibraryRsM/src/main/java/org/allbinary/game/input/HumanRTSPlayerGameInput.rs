@@ -82,7 +82,7 @@ pub struct HumanRTSPlayerGameInput {
     pub touchMotionGestureFactory: Option<Rc<RefCell<TouchMotionGestureFactory>>>,
     pub PRESSED: Option<Rc<RefCell<MotionGestureInput>>>,
     pub RELEASED: Option<Rc<RefCell<MotionGestureInput>>>,
-    pub touchButtonsBuilderFactory: Option<Rc<RefCell<TouchButtonsBuilderFactory>>>,
+    pub touchButtonsBuilderFactory: Option<Rc<RefCell<dyn crate::org::allbinary::input::motion::button::TouchButtonsBuilderFactory::TouchButtonsBuilderFactoryDyn>>>,
     pub notYoursGameNotificationEvent: Option<Rc<RefCell<GameNotificationEvent>>>,
     pub selectedRtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>>,
     pub startPoint: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>,
@@ -117,27 +117,16 @@ impl crate::org::allbinary::game::input::event::UpGameKeyEventListenerInterface:
 impl HumanRTSPlayerGameInput {
     
 
-    pub fn new_struct(mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>, mut inputList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut playerInputId: i32, mut towerInfoPaintable: Option<Rc<RefCell<RTSLayerInfoPaintable>>>, mut rtsPlayerLayerInterface: Option<Rc<RefCell<dyn RTSPlayerLayerInterface>>>, mut layerPositionFinderInterface: Option<Rc<RefCell<dyn LayerPositionFinderInterface>>>, mut selectRTSLayerVisitorFactoryInterface: Option<Rc<RefCell<dyn SelectRTSLayerVisitorFactoryInterface>>>, mut touchButtonsBuilderFactory: Option<Rc<RefCell<TouchButtonsBuilderFactory>>>) -> Self {
-        let mut this = Self {
-            base: RTSPlayerGameInput::new_struct(gameCanvas.clone(), inputList.clone(), playerInputId.clone(), towerInfoPaintable.clone(), rtsPlayerLayerInterface.clone(), layerPositionFinderInterface.clone(), selectRTSLayerVisitorFactoryInterface.clone()),
-            isDragging: false,
-            gameStateFactory: None,
-            rectangleCollisionUtil: None,
-            touchMotionGestureFactory: None,
-            PRESSED: None,
-            RELEASED: None,
-            touchButtonsBuilderFactory: None,
-            notYoursGameNotificationEvent: None,
-            selectedRtsLayer: None,
-            startPoint: None,
-            endPoint: None,
-            POSSIBLE: String::new(),
-            AT: String::new(),
-            METHOD: String::new(),
-            ADDING: String::new(),
-            SPACE: String::new(),
-            multiSelectPaintable: None,
-        };
+    pub fn new_struct(mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>, mut inputList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut playerInputId: i32, mut towerInfoPaintable: Option<Rc<RefCell<RTSLayerInfoPaintable>>>, mut rtsPlayerLayerInterface: Option<Rc<RefCell<dyn RTSPlayerLayerInterface>>>, mut layerPositionFinderInterface: Option<Rc<RefCell<dyn LayerPositionFinderInterface>>>, mut selectRTSLayerVisitorFactoryInterface: Option<Rc<RefCell<dyn SelectRTSLayerVisitorFactoryInterface>>>, mut touchButtonsBuilderFactory: Option<Rc<RefCell<dyn crate::org::allbinary::input::motion::button::TouchButtonsBuilderFactory::TouchButtonsBuilderFactoryDyn>>>) -> Self {
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface, touchButtonsBuilderFactory);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>, mut inputList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut playerInputId: i32, mut towerInfoPaintable: Option<Rc<RefCell<RTSLayerInfoPaintable>>>, mut rtsPlayerLayerInterface: Option<Rc<RefCell<dyn RTSPlayerLayerInterface>>>, mut layerPositionFinderInterface: Option<Rc<RefCell<dyn LayerPositionFinderInterface>>>, mut selectRTSLayerVisitorFactoryInterface: Option<Rc<RefCell<dyn SelectRTSLayerVisitorFactoryInterface>>>, mut touchButtonsBuilderFactory: Option<Rc<RefCell<dyn crate::org::allbinary::input::motion::button::TouchButtonsBuilderFactory::TouchButtonsBuilderFactoryDyn>>>) {
+        let this: &mut Self = self;
+    this.base.init_struct(gameCanvas.clone(), inputList.clone(), playerInputId.clone(), towerInfoPaintable.clone(), rtsPlayerLayerInterface.clone(), layerPositionFinderInterface.clone(), selectRTSLayerVisitorFactoryInterface.clone());
         this.isDragging = false;
         this.gameStateFactory = GameStateFactory::getInstance();
         this.rectangleCollisionUtil = RectangleCollisionUtil::getInstance();
@@ -156,51 +145,50 @@ impl HumanRTSPlayerGameInput {
         // super(...) is in the struct literal above
         this.touchButtonsBuilderFactory = touchButtonsBuilderFactory.clone();
         let mut basicColorFactory: Option<Rc<RefCell<BasicColorFactory>>> = BasicColorFactory::getInstance();
-        this
+        this.notYoursGameNotificationEvent = { let java_value = (GameNotificationEvent::new(crate::java::lang::JavaSelf::java_box_reference(crate::java::lang::JavaSelf::java_self::<crate::org::allbinary::game::input::HumanRTSPlayerGameInput::HumanRTSPlayerGameInput>(crate::java::lang::JavaSelf::java_self_address(&*this))), { let java_argument = ({ let java_field = jcall!(RTSGameStrings::getInstance()).NOT_YOURS.clone(); java_field }).clone(); java_argument }, { let java_argument = jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(2); java_argument }, ({ let java_field = jcall!(basicColorFactory).PINK.clone(); java_field }).clone(), { let java_argument = ({ let java_field = jcall!(BooleanFactory::getInstance()).FALSE.clone(); java_field }).clone(); java_argument })).clone(); java_value };
+        { let java_arguments = (crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*this))),); crate::org::allbinary::logic::util::event::handler::BasicEventHandlerInterface::BasicEventHandlerInterface::addListenerInterface(jcall!(BasicMotionGesturesHandler::getInstance()), java_arguments.0) };
     }
 
-    pub fn new(mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>, mut inputList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut playerInputId: i32, mut towerInfoPaintable: Option<Rc<RefCell<RTSLayerInfoPaintable>>>, mut rtsPlayerLayerInterface: Option<Rc<RefCell<dyn RTSPlayerLayerInterface>>>, mut layerPositionFinderInterface: Option<Rc<RefCell<dyn LayerPositionFinderInterface>>>, mut selectRTSLayerVisitorFactoryInterface: Option<Rc<RefCell<dyn SelectRTSLayerVisitorFactoryInterface>>>, mut touchButtonsBuilderFactory: Option<Rc<RefCell<TouchButtonsBuilderFactory>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(gameCanvas.clone(), inputList.clone(), playerInputId.clone(), towerInfoPaintable.clone(), rtsPlayerLayerInterface.clone(), layerPositionFinderInterface.clone(), selectRTSLayerVisitorFactoryInterface.clone(), touchButtonsBuilderFactory.clone()))));
-            let mut basicColorFactory: Option<Rc<RefCell<BasicColorFactory>>> = BasicColorFactory::getInstance();
-            jcall!(this).notYoursGameNotificationEvent = { let java_value = (GameNotificationEvent::new((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()), ({ let java_field = jcall!(RTSGameStrings::getInstance()).NOT_YOURS.clone(); java_field }).clone(), jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(2), ({ let java_field = jcall!(basicColorFactory).PINK.clone(); java_field }).clone(), ({ let java_field = jcall!(BooleanFactory::getInstance()).FALSE.clone(); java_field }).clone())).clone(); java_value };
-            jcall!(BasicMotionGesturesHandler::getInstance()).addListenerInterface(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>>));
+    pub fn new(mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>, mut inputList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut playerInputId: i32, mut towerInfoPaintable: Option<Rc<RefCell<RTSLayerInfoPaintable>>>, mut rtsPlayerLayerInterface: Option<Rc<RefCell<dyn RTSPlayerLayerInterface>>>, mut layerPositionFinderInterface: Option<Rc<RefCell<dyn LayerPositionFinderInterface>>>, mut selectRTSLayerVisitorFactoryInterface: Option<Rc<RefCell<dyn SelectRTSLayerVisitorFactoryInterface>>>, mut touchButtonsBuilderFactory: Option<Rc<RefCell<dyn crate::org::allbinary::input::motion::button::TouchButtonsBuilderFactory::TouchButtonsBuilderFactoryDyn>>>) -> Option<Rc<RefCell<Self>>> {
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface, touchButtonsBuilderFactory);
         this
     }
     
 
     // throws Exception
     pub fn setAllBinaryGameLayerManager(&mut self, mut allBinaryGameLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>>) {
-        let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface");
+        let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = { let reference = (allBinaryGameLayerManager).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn GeographicMapCompositeInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) };
         let mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>> = jcall!(geographicMapCompositeInterface).getGeographicMapInterface()[(0) as usize].clone();
-        { let java_receiver = self.notYoursGameNotificationEvent.clone(); let java_arguments = (jcall!(geographicMapInterface).getForegroundBasicColor(),); jcall!(java_receiver).setBasicColorP(java_arguments.0); };
+        { let java_receiver = self.notYoursGameNotificationEvent.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn::getForegroundBasicColor(jcall!(geographicMapInterface)) }; java_argument },); jcall!(java_receiver).setBasicColorP(java_arguments.0); };
     }
     
 
     // throws Exception
     pub fn processDraggingMotionInput(&mut self, mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) -> bool {
-        let mut motionGestureEvent: Option<Rc<RefCell<MotionGestureEvent>>> = { let java_object = (jcall!(self.getMotionGestureInputList()).get(({ let java_value = jcall!(self.getMotionGestureInputList()).size(); java_value }) - 1)).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<MotionGestureEvent>>>>().expect("ClassCastException").clone()) };
+        let mut motionGestureEvent: Option<Rc<RefCell<MotionGestureEvent>>> = { let java_object = ({ let java_arguments = (({ let java_value = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.getMotionGestureInputList())) }; java_value }) - 1,); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(self.getMotionGestureInputList()), java_arguments.0) }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(parent) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>>() { return parent.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<MotionGestureEvent, _>(parent).expect("ClassCastException: incompatible Java class")); } boxed.downcast_ref::<Option<Rc<RefCell<MotionGestureEvent>>>>().expect("ClassCastException").clone() }) };
         let mut motionGestureInput: Option<Rc<RefCell<MotionGestureInput>>> = jcall!(motionGestureEvent).getMotionGesture();
         let mut rtsFormInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::form::RTSFormInput::RTSFormInputDyn>>> = self.getSelectedRtsFormInput();
         if match (&motionGestureInput, &self.PRESSED) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             let mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = jcall!(motionGestureEvent).getCurrentPoint();
-            if jcall!(jcall!(self.getRtsPlayerLayerInterface()).getCurrentScrollSelectionForm()).isInForm(point.clone()) {
-                self.isDragging = { let java_value = (jcall!(rtsFormInput).processSticky(self.getSelectedRtsLayer(), self.getRtsPlayerLayerInterface(), layerManager.clone(), point.clone())).clone(); java_value };
+            if jcall!({ let receiver = jcall!(self.getRtsPlayerLayerInterface()).getCurrentScrollSelectionForm(); receiver }).isInForm(point.clone()) {
+                self.isDragging = { let java_value = ({ let java_receiver = rtsFormInput.clone(); let java_arguments = ({ let java_argument = self.getSelectedRtsLayer(); java_argument }, { let java_argument = self.getRtsPlayerLayerInterface(); java_argument }, layerManager.clone(), point.clone(),); let java_result = jcall!(java_receiver).processSticky(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); java_result }).clone(); java_value };
             }
         } else if match (&motionGestureInput, &self.RELEASED) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             let mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = jcall!(motionGestureEvent).getCurrentPoint();
-            if jcall!(jcall!(self.getRtsPlayerLayerInterface()).getCurrentScrollSelectionForm()).isInForm(point.clone()) {
-                jcall!(rtsFormInput).processAtPoint(self.getSelectedRtsLayer(), self.getRtsPlayerLayerInterface(), layerManager.clone(), point.clone());
+            if jcall!({ let receiver = jcall!(self.getRtsPlayerLayerInterface()).getCurrentScrollSelectionForm(); receiver }).isInForm(point.clone()) {
+                { let java_receiver = rtsFormInput.clone(); let java_arguments = ({ let java_argument = self.getSelectedRtsLayer(); java_argument }, { let java_argument = self.getRtsPlayerLayerInterface(); java_argument }, layerManager.clone(), point.clone(),); jcall!(java_receiver).processAtPoint(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
             } else if jcall!(rtsFormInput).isStickyItemSelected() {
                 let mut previousRtsFormInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::form::RTSFormInput::RTSFormInputDyn>>> = rtsFormInput.clone();
                 self.select(motionGestureEvent.clone());
                 jcall!(self.getSelectedBuildingPlayerGameInput()).selectAllPreselected();
-                jcall!(previousRtsFormInput).processAtPoint(self.getSelectedRtsLayer(), self.getRtsPlayerLayerInterface(), layerManager.clone(), point.clone());
+                { let java_receiver = previousRtsFormInput.clone(); let java_arguments = ({ let java_argument = self.getSelectedRtsLayer(); java_argument }, { let java_argument = self.getRtsPlayerLayerInterface(); java_argument }, layerManager.clone(), point.clone(),); jcall!(java_receiver).processAtPoint(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
                 jcall!(self.getSelectedBuildingPlayerGameInput()).deselectAllPreselected();
             } else {
                 self.select(motionGestureEvent.clone());
             }
             jcall!(rtsFormInput).setStickyItemSelected(false);
-            jcall!(rtsFormInput).setSelectedStickyItem(ABCustomItem::getNullInstance());
+            { let java_receiver = rtsFormInput.clone(); let java_arguments = ({ let java_argument = ABCustomItem::getNullInstance(); java_argument },); jcall!(java_receiver).setSelectedStickyItem(java_arguments.0); };
             jcall!(rtsFormInput).setSelectedStickyItemIndex(-1);
             return true;
         }
@@ -233,29 +221,29 @@ impl HumanRTSPlayerGameInput {
         jcall!(stringBuffer).appendint(rectY2.clone());
         { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> = None;
-        for index in (0..={ let java_bound = jcall!(rtsLayerList).size() - 1; java_bound }).rev() {
-            rtsLayer = { let java_value = ({ let java_object = (jcall!(rtsLayerList).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
-            jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
+        for index in (0..={ let java_bound = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(rtsLayerList)) } - 1; java_bound }).rev() {
+            rtsLayer = { let java_value = ({ let erased = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(rtsLayerList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::layer::RTSLayer::RTSLayer>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>) }) }).clone(); java_value };
+            { let java_receiver = stringBuffer.clone(); let java_arguments = (0, jcall!(stringBuffer).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
             let mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>> = jcall!(rtsLayer).getViewPosition();
             jcall!(stringBuffer).append(self.POSSIBLE.clone());
-            jcall!(stringBuffer).append(jcall!(rtsLayer).getName());
+            { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getName(jcall!(rtsLayer)) }; java_argument },); jcall!(java_receiver).append(java_arguments.0); };
             jcall!(stringBuffer).append(self.SPACE.clone());
             jcall!(stringBuffer).append(self.AT.clone());
-            jcall!(stringBuffer).appendint((jcall!(viewPosition).getX() + jcall!(rtsLayer).getHalfWidth()).clone());
+            { let java_receiver = stringBuffer.clone(); let java_arguments = ((({ let java_value = jcall!(viewPosition).getX(); java_value }) + { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getHalfWidth(jcall!(rtsLayer)) }).clone(),); jcall!(java_receiver).appendint(java_arguments.0); };
             jcall!(stringBuffer).append(self.SPACE.clone());
-            jcall!(stringBuffer).appendint((jcall!(viewPosition).getY() + jcall!(rtsLayer).getHalfHeight()).clone());
+            { let java_receiver = stringBuffer.clone(); let java_arguments = ((({ let java_value = jcall!(viewPosition).getY(); java_value }) + { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getHalfHeight(jcall!(rtsLayer)) }).clone(),); jcall!(java_receiver).appendint(java_arguments.0); };
             { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-            if { let java_receiver = self.rectangleCollisionUtil.clone(); let java_arguments = (rectX1.clone(), rectY1.clone(), rectX2.clone(), rectY2.clone(), jcall!(viewPosition).getX() + jcall!(rtsLayer).getHalfWidth(), jcall!(viewPosition).getY() + jcall!(rtsLayer).getHalfHeight(),); let java_result = jcall!(java_receiver).isInside(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result } {
-                { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(self.ADDING.clone()).append(jcall!(rtsLayer).getName()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            if { let java_receiver = self.rectangleCollisionUtil.clone(); let java_arguments = (rectX1.clone(), rectY1.clone(), rectX2.clone(), rectY2.clone(), { let java_argument = ({ let java_value = jcall!(viewPosition).getX(); java_value }) + { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getHalfWidth(jcall!(rtsLayer)) }; java_argument }, ({ let java_value = jcall!(viewPosition).getY(); java_value }) + { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getHalfHeight(jcall!(rtsLayer)) },); let java_result = jcall!(java_receiver).isInside(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result } {
+                { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(self.ADDING.clone()).append({ let java_argument = { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getName(jcall!(rtsLayer)) }; java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), self.METHOD.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
                 jcall!(rtsLayer).select();
                 jcall!(self.getSelectedBuildingPlayerGameInput()).addSelectedRTSLayer(rtsLayer.clone());
             }
         }
         let mut gameLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>> = jcall!(self.getSelectedBuildingPlayerGameInput()).getLastSelectedRtsLayer();
         if !match (&gameLayer, &CollidableDestroyableDamageableLayer::getNullInstance()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            let mut lastRTSLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> = panic!("ClassCastException: a Rust dyn CollidableDestroyableDamageableLayer cannot be cast to RTSLayer");
+            let mut lastRTSLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> = (gameLayer).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"));
             if !match (&jcall!(lastRTSLayer).getScrollSelectionForm(), &ScrollSelectionForm::getNullScrollSelectionForm()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                { let java_arguments = (jcall!(lastRTSLayer).getScrollSelectionForm(), jcall!(lastRTSLayer).getRTSFormInput(),); self.updateForm(java_arguments.0, java_arguments.1) };
+                { let java_arguments = ({ let java_argument = jcall!(lastRTSLayer).getScrollSelectionForm(); java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn::getRTSFormInput(jcall!(lastRTSLayer)) }; java_argument },); self.updateForm(java_arguments.0, java_arguments.1) };
                 self.setSelectedRtsLayer(lastRTSLayer.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>));
             }
         }
@@ -265,8 +253,8 @@ impl HumanRTSPlayerGameInput {
 
     // throws Exception
     pub fn processSelectionBoxMotionInput(&mut self, mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) {
-        for index in (0..={ let java_bound = ({ let java_value = jcall!(self.getMotionGestureInputList()).size(); java_value }) - 1; java_bound }).rev() {
-            let mut motionGestureEvent: Option<Rc<RefCell<MotionGestureEvent>>> = { let java_object = (jcall!(self.getMotionGestureInputList()).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<MotionGestureEvent>>>>().expect("ClassCastException").clone()) };
+        for index in (0..={ let java_bound = ({ let java_value = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.getMotionGestureInputList())) }; java_value }) - 1; java_bound }).rev() {
+            let mut motionGestureEvent: Option<Rc<RefCell<MotionGestureEvent>>> = { let java_object = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(self.getMotionGestureInputList()), java_arguments.0) }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(parent) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>>() { return parent.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<MotionGestureEvent, _>(parent).expect("ClassCastException: incompatible Java class")); } boxed.downcast_ref::<Option<Rc<RefCell<MotionGestureEvent>>>>().expect("ClassCastException").clone() }) };
             let mut motionGestureInput: Option<Rc<RefCell<MotionGestureInput>>> = jcall!(motionGestureEvent).getMotionGesture();
             let mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = jcall!(motionGestureEvent).getCurrentPoint();
             if match (&motionGestureInput, &({ let java_field = jcall!(self.touchMotionGestureFactory).PRESSED.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
@@ -286,7 +274,7 @@ impl HumanRTSPlayerGameInput {
 
     // throws Exception
     pub fn processMotionInput(&mut self, mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) {
-        if ({ let java_value = jcall!(self.getMotionGestureInputList()).size(); java_value }) > 0 {
+        if ({ let java_value = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.getMotionGestureInputList())) }; java_value }) > 0 {
             let mut endDrag: bool = self.processDraggingMotionInput(layerManager.clone());
             if !self.isDragging {
                 self.processSelectionBoxMotionInput(layerManager.clone());
@@ -295,28 +283,28 @@ impl HumanRTSPlayerGameInput {
                 self.isDragging = false;
             }
         }
-        jcall!(self.getMotionGestureInputList()).clear();
+        { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::clear(jcall!(self.getMotionGestureInputList())) };
     }
     
 
     pub fn setSelectedRtsFormInput(&mut self, mut selectedRtsFormInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::form::RTSFormInput::RTSFormInputDyn>>>) {
         let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonLabels::getInstance()).START.clone(); java_field }).clone()).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(selectedRtsFormInput.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setSelectedRtsFormInput"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonLabels::getInstance()).START.clone(); java_field }).clone()).append({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java::lang::JavaSelf::java_box_reference(selectedRtsFormInput.clone())); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setSelectedRtsFormInput"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         { let java_arguments = (selectedRtsFormInput.clone(),); self.base.setSelectedRtsFormInput(java_arguments.0) };
-        { let java_arguments = (CollidableDestroyableDamageableLayer::getNullInstance(),); self.setSelectedRtsLayer(java_arguments.0) };
+        { let java_arguments = ({ let java_argument = CollidableDestroyableDamageableLayer::getNullInstance(); java_argument },); self.setSelectedRtsLayer(java_arguments.0) };
     }
     
 
     pub fn updateFormForLayer(&mut self, mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>>) {
         let mut scrollSelectionForm: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn>>> = jcall!(rtsLayer).getScrollSelectionForm();
-        if !match (&scrollSelectionForm, &ScrollSelectionForm::getNullScrollSelectionForm()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } && match (&jcall!(self.getRtsPlayerLayerInterface()).getGroupInterface()[(0) as usize], &jcall!(rtsLayer).getGroupInterface()[(0) as usize]) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            { let java_arguments = (scrollSelectionForm.clone(), jcall!(rtsLayer).getRTSFormInput(),); self.updateForm(java_arguments.0, java_arguments.1) };
-            jcall!(self.getSelectedBuildingPlayerGameInput()).setSelectedRTSLayer(CollidableDestroyableDamageableLayer::getNullInstance());
+        if ({ let java_value = !match (&scrollSelectionForm, &ScrollSelectionForm::getNullScrollSelectionForm()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false }; java_value }) && match (&jcall!(self.getRtsPlayerLayerInterface()).getGroupInterface()[(0) as usize], &{ let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getGroupInterface(jcall!(rtsLayer)) }[(0) as usize]) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            { let java_arguments = (scrollSelectionForm.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn::getRTSFormInput(jcall!(rtsLayer)) }; java_argument },); self.updateForm(java_arguments.0, java_arguments.1) };
+            jcall!(self.getSelectedBuildingPlayerGameInput()).setSelectedRTSLayer({ let java_argument = CollidableDestroyableDamageableLayer::getNullInstance(); java_argument });
             self.setSelectedRtsLayer(rtsLayer.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>));
         } else {
             jcall!(self.getRtsPlayerLayerInterface()).setCurrentScrollSelectionForm({ let java_argument = jcall!(self.getRtsPlayerLayerInterface()).getBuildingScrollSelectionForm(); java_argument });
             { let java_arguments = ({ let java_argument = jcall!(self.getRtsPlayerLayerInterface()).getRTSFormInput(); java_argument },); self.setSelectedRtsFormInput(java_arguments.0) };
-            jcall!(self.getSelectedBuildingPlayerGameInput()).setSelectedRTSLayer(CollidableDestroyableDamageableLayer::getNullInstance());
+            jcall!(self.getSelectedBuildingPlayerGameInput()).setSelectedRTSLayer({ let java_argument = CollidableDestroyableDamageableLayer::getNullInstance(); java_argument });
         }
     }
     
@@ -329,27 +317,27 @@ impl HumanRTSPlayerGameInput {
 
     // throws Exception
     pub fn setSelectedRTSLayer(&mut self, mut rtSLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>>, mut geographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>) {
-        if !match (&rtSLayer, &CollidableDestroyableDamageableLayer::getNullInstance()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } && !match (&jcall!(self.getRtsPlayerLayerInterface()).getGroupInterface()[(0) as usize], &jcall!(rtSLayer).getGroupInterface()[(0) as usize]) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            jcall!(self.getRtsPlayerLayerInterface()).add(ErrorSound::getInstance());
-            jcall!(GameNotificationEventHandler::getInstance()).fireEvent(self.notYoursGameNotificationEvent.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+        if ({ let java_value = !match (&rtSLayer, &CollidableDestroyableDamageableLayer::getNullInstance()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false }; java_value }) && !match (&jcall!(self.getRtsPlayerLayerInterface()).getGroupInterface()[(0) as usize], &{ let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getGroupInterface(jcall!(rtSLayer)) }[(0) as usize]) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            jcall!(self.getRtsPlayerLayerInterface()).add({ let java_argument = ErrorSound::getInstance(); java_argument });
+            { let java_arguments = (self.notYoursGameNotificationEvent.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>),); crate::org::allbinary::logic::util::event::handler::BasicEventHandlerInterface::BasicEventHandlerInterface::fireEvent(jcall!(GameNotificationEventHandler::getInstance()), java_arguments.0) };
             return;
         }
         let mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>> = self.getGameCanvas();
         if !match (&rtSLayer, &CollidableDestroyableDamageableLayer::getNullInstance()) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            jcall!(self.getRtsPlayerLayerInterface()).add(SelectBuildingSound::getInstance());
-            let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> = panic!("ClassCastException: a Rust dyn CollidableDestroyableDamageableLayer cannot be cast to RTSLayer");
+            jcall!(self.getRtsPlayerLayerInterface()).add({ let java_argument = SelectBuildingSound::getInstance(); java_argument });
+            let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> = (rtSLayer).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"));
             jcall!(rtsLayer).select();
             self.updateFormForLayer(rtsLayer.clone());
-            if match (&jcall!(gameCanvas).getGameState(), &({ let java_field = jcall!(self.gameStateFactory).PLAYING_GAME_STATE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                if jcall!(rtsLayer).as_RTSLayer_mut().isSelfUpgradeable() {
+            if match (&{ let java_arguments = (); crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::getGameState(jcall!(gameCanvas)) }, &({ let java_field = jcall!(self.gameStateFactory).PLAYING_GAME_STATE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+                if { let java_arguments = (); crate::org::allbinary::game::layer::RTSInterface::RTSInterface::isSelfUpgradeable(jcall!(rtsLayer)) } {
                     jcall!(gameCanvas).updateCurrentTouchInputFactory(RTSTouchButtonsBuilder::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::input::motion::button::BaseTouchInput::BaseTouchInputDyn>>));
                 } else {
                     jcall!(gameCanvas).updateCurrentTouchInputFactory(NoBuildingSelectedTouchButtonsBuilder::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::input::motion::button::BaseTouchInput::BaseTouchInputDyn>>));
                 }
             } else {
                 let mut endLevelTouchButtonsBuilder: Option<Rc<RefCell<EndLevelTouchButtonsBuilder>>> = EndLevelTouchButtonsBuilder::new();
-                if self.touchButtonsBuilderFactory.is_some() {
-                    jcall!(endLevelTouchButtonsBuilder).add(jcall!(self.touchButtonsBuilderFactory).getInstance());
+                if !crate::java::lang::JavaSelf::java_is_null(&(self.touchButtonsBuilderFactory)) {
+                    { let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::input::motion::button::TouchButtonsBuilderFactory::TouchButtonsBuilderFactoryDyn::getInstance(jcall!(self.touchButtonsBuilderFactory)) }; java_argument },); crate::org::allbinary::input::motion::button::TouchButtonsListBuilder::TouchButtonsListBuilderDyn::add(jcall!(endLevelTouchButtonsBuilder), java_arguments.0) };
                 }
                 jcall!(gameCanvas).updateCurrentTouchInputFactory(endLevelTouchButtonsBuilder.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::input::motion::button::BaseTouchInput::BaseTouchInputDyn>>));
             }
@@ -357,13 +345,13 @@ impl HumanRTSPlayerGameInput {
             jcall!(self.logUtil).putF(String::from("Set Player Default Form"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("setSelectedRTSLayer"));
             jcall!(self.getRtsPlayerLayerInterface()).setCurrentScrollSelectionForm({ let java_argument = jcall!(self.getRtsPlayerLayerInterface()).getBuildingScrollSelectionForm(); java_argument });
             { let java_arguments = ({ let java_argument = jcall!(self.getRtsPlayerLayerInterface()).getRTSFormInput(); java_argument },); self.setSelectedRtsFormInput(java_arguments.0) };
-            jcall!(self.getSelectedBuildingPlayerGameInput()).setSelectedRTSLayer(CollidableDestroyableDamageableLayer::getNullInstance());
-            if match (&jcall!(gameCanvas).getGameState(), &({ let java_field = jcall!(self.gameStateFactory).PLAYING_GAME_STATE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            jcall!(self.getSelectedBuildingPlayerGameInput()).setSelectedRTSLayer({ let java_argument = CollidableDestroyableDamageableLayer::getNullInstance(); java_argument });
+            if match (&{ let java_arguments = (); crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::getGameState(jcall!(gameCanvas)) }, &({ let java_field = jcall!(self.gameStateFactory).PLAYING_GAME_STATE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 jcall!(gameCanvas).updateCurrentTouchInputFactory(NoBuildingSelectedTouchButtonsBuilder::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::input::motion::button::BaseTouchInput::BaseTouchInputDyn>>));
             } else {
                 let mut endLevelNoBuildingSelectedTouchButtonsBuilder: Option<Rc<RefCell<EndLevelNoBuildingSelectedTouchButtonsBuilder>>> = EndLevelNoBuildingSelectedTouchButtonsBuilder::new();
-                if self.touchButtonsBuilderFactory.is_some() {
-                    jcall!(endLevelNoBuildingSelectedTouchButtonsBuilder).add(jcall!(self.touchButtonsBuilderFactory).getInstance());
+                if !crate::java::lang::JavaSelf::java_is_null(&(self.touchButtonsBuilderFactory)) {
+                    { let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::input::motion::button::TouchButtonsBuilderFactory::TouchButtonsBuilderFactoryDyn::getInstance(jcall!(self.touchButtonsBuilderFactory)) }; java_argument },); crate::org::allbinary::input::motion::button::TouchButtonsListBuilder::TouchButtonsListBuilderDyn::add(jcall!(endLevelNoBuildingSelectedTouchButtonsBuilder), java_arguments.0) };
                 }
                 jcall!(gameCanvas).updateCurrentTouchInputFactory(endLevelNoBuildingSelectedTouchButtonsBuilder.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::input::motion::button::BaseTouchInput::BaseTouchInputDyn>>));
             }
@@ -376,25 +364,25 @@ impl HumanRTSPlayerGameInput {
 
     pub fn updatePaintable(&mut self) {
         let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(self.getSelectedBuildingPlayerGameInput()).getSelectedBasicArrayList();
-        if jcall!(list).size() > 1 {
-            let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryGameCanvas cannot be cast to GeographicMapCompositeInterface");
+        if { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(list)) } > 1 {
+            let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = { let reference = (self.getGameCanvas()).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn GeographicMapCompositeInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) };
             let mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>> = jcall!(geographicMapCompositeInterface).getGeographicMapInterface()[(0) as usize].clone();
-            { let java_receiver = self.multiSelectPaintable.clone(); let java_arguments = (jcall!(geographicMapInterface).getForegroundBasicColor(),); jcall!(java_receiver).setBasicColorP(java_arguments.0); };
+            { let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn::getForegroundBasicColor(jcall!(geographicMapInterface)) }; java_argument },); crate::org::allbinary::graphics::paint::Paintable::PaintableDyn::setBasicColorP(jcall!(self.multiSelectPaintable), java_arguments.0) };
             jcall!(self.multiSelectPaintable).update(list.clone());
             jcall!(self.getRTSLayerInfoPaintable()).updateRTSLayerInfoSelection(self.multiSelectPaintable.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn>>));
-        } else if jcall!(list).size() == 1 {
-            let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> = { let java_object = (jcall!(list).get(0)).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>>>().expect("ClassCastException").clone()) };
+        } else if { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(list)) } == 1 {
+            let mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>> = { let erased = ({ let java_arguments = (0,); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(list), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::layer::RTSLayer::RTSLayer>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>) }) };
             jcall!(self.getRTSLayerInfoPaintable()).updateRTSLayerInfoSelection(jcall!(rtsLayer).createHudPaintable());
         } else {
-            jcall!(self.getRTSLayerInfoPaintable()).updateRTSLayerInfoInit(NullInitUpdatePaintable::getInstance());
+            jcall!(self.getRTSLayerInfoPaintable()).updateRTSLayerInfoInit({ let java_argument = NullInitUpdatePaintable::getInstance(); java_argument });
         }
     }
     
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
         { let java_arguments = (graphics.clone(),); self.base.paint(java_arguments.0) };
-        if !match (&self.startPoint, &({ let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } && !match (&self.endPoint, &({ let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            jcall!(graphics).setColor(jcall!(({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field })).intValue());
+        if ({ let java_value = !match (&self.startPoint, &({ let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false }; java_value }) && !match (&self.endPoint, &({ let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            { let java_receiver = graphics.clone(); let java_arguments = (jcall!(({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field })).intValue(),); jcall!(java_receiver).setColor(java_arguments.0); };
             let mut rectX1: i32 = jcall!(self.startPoint).getX();
             let mut rectY1: i32 = jcall!(self.startPoint).getY();
             let mut rectX2: i32 = jcall!(self.endPoint).getX();
@@ -413,7 +401,7 @@ impl HumanRTSPlayerGameInput {
     
 
     pub fn onMotionGestureEvent(&mut self, mut motionGestureEvent: Option<Rc<RefCell<MotionGestureEvent>>>) {
-        jcall!(self.getMotionGestureInputList()).add(crate::java_into_object(motionGestureEvent.clone()));
+        { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(motionGestureEvent.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(self.getMotionGestureInputList()), java_arguments.0) };
     }
     
 
@@ -428,6 +416,59 @@ impl HumanRTSPlayerGameInput {
 
     pub fn setSelectedRtsLayer(&mut self, mut selectedRtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>>) {
         self.selectedRtsLayer = selectedRtsLayer.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn BaseMotionGestureEventListener>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn BaseMotionGestureEventListener>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::event::DownGameKeyEventListenerInterface::DownGameKeyEventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::event::DownGameKeyEventListenerInterface::DownGameKeyEventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::event::GameKeyEventListenerInterface::GameKeyEventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::event::GameKeyEventListenerInterface::GameKeyEventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::event::PressGameKeyEventListenerInterface::PressGameKeyEventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::event::PressGameKeyEventListenerInterface::PressGameKeyEventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::event::UpGameKeyEventListenerInterface::UpGameKeyEventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::event::UpGameKeyEventListenerInterface::UpGameKeyEventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::input::motion::gesture::observer::BaseMotionGestureEventListener::BaseMotionGestureEventListener>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " HumanRTSPlayerGameInput RTSPlayerGameInput PlayerGameInput GameInput ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::RTSPlayerGameInput::RTSPlayerGameInputDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::RTSPlayerGameInput::RTSPlayerGameInputDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " HumanRTSPlayerGameInput RTSPlayerGameInput PlayerGameInput GameInput ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::RTSPlayerGameInput::RTSPlayerGameInputDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::RTSPlayerGameInput::RTSPlayerGameInputDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " HumanRTSPlayerGameInput RTSPlayerGameInput PlayerGameInput GameInput ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " HumanRTSPlayerGameInput RTSPlayerGameInput PlayerGameInput GameInput ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: RTSPlayerGameInput::default_struct(),
+            isDragging: false,
+            gameStateFactory: None,
+            rectangleCollisionUtil: None,
+            touchMotionGestureFactory: None,
+            PRESSED: None,
+            RELEASED: None,
+            touchButtonsBuilderFactory: None,
+            notYoursGameNotificationEvent: None,
+            selectedRtsLayer: None,
+            startPoint: None,
+            endPoint: None,
+            POSSIBLE: String::new(),
+            AT: String::new(),
+            METHOD: String::new(),
+            ADDING: String::new(),
+            SPACE: String::new(),
+            multiSelectPaintable: None,
+        }
     }
 }
 impl std::ops::Deref for HumanRTSPlayerGameInput {

@@ -65,6 +65,13 @@ impl CollisionHelper {
     pub fn setOwnerLayerInterface(&mut self, mut sourceLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) {
         self.sourceLayerInterface = sourceLayerInterface.clone();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            sourceLayerInterface: None,
+        }
+    }
 }
 pub trait CollisionHelperDyn: std::any::Any {
     fn as_CollisionHelper(&self) -> &CollisionHelper;

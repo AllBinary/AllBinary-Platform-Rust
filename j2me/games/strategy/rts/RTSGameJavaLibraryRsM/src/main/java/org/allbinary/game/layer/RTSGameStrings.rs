@@ -98,5 +98,27 @@ impl RTSGameStrings {
     pub fn getInstance() -> Option<Rc<RefCell<RTSGameStrings>>> {
         return RTSGameStrings_instance.with(Clone::clone).clone();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            DRAG_TO_SPOT: String::new(),
+            NOT_YOURS: String::new(),
+            NEW_UNIT: String::new(),
+            NEW_WAYPOINT: String::new(),
+            BUILDING: String::new(),
+            UPGRADE: String::new(),
+            DOWNGRADE: String::new(),
+            NO_MONEY: String::new(),
+            SPOT_TAKEN: String::new(),
+            BUILDING_COLLISION: String::new(),
+            STRUCTURE_TO_CLOSE: String::new(),
+            MAP_EDGE: String::new(),
+            ROAD_COLLISION: String::new(),
+            SELECT_BUILD_SPOT: String::new(),
+            BUILD_ON_PATH: String::new(),
+            DRAGGABLE: String::new(),
+        }
+    }
 }
 

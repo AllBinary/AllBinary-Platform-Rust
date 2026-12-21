@@ -53,5 +53,12 @@ impl LockedResources {
     pub fn getInstance() -> Option<Rc<RefCell<LockedResources>>> {
         return LockedResources_instance.with(Clone::clone).clone();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            LOCKED_DEMO_GAME_FEATURE_RESOURCE: String::new(),
+        }
+    }
 }
 

@@ -41,28 +41,61 @@ impl ScoreHudWidget {
 
     // throws Exception
     pub fn getInstance(mut maxscore: i32, mut location: i32, mut direction: i32) -> Option<Rc<RefCell<ScoreHudWidget>>> {
-        return ScoreHudWidget::new(maxscore.clone(), location.clone(), direction.clone(), 2, ({ let java_field = jcall!(BasicColorFactory::getInstance()).GREY.clone(); java_field }).clone());
+        return ScoreHudWidget::new(maxscore.clone(), location.clone(), direction.clone(), 2, { let java_argument = ({ let java_field = jcall!(BasicColorFactory::getInstance()).GREY.clone(); java_field }).clone(); java_argument });
     }
     
 
     pub fn new_struct(mut maxscore: i32, mut location: i32, mut direction: i32, mut bufferZone: i32, mut basicColor: Option<Rc<RefCell<BasicColor>>>) -> Self {
-        let mut this = Self {
-            base: NumberStringHud::new_struct(String::from("Pts "), maxscore.clone(), location.clone(), direction.clone(), bufferZone.clone(), basicColor.clone()),
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(maxscore, location, direction, bufferZone, basicColor);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut maxscore: i32, mut location: i32, mut direction: i32, mut bufferZone: i32, mut basicColor: Option<Rc<RefCell<BasicColor>>>) {
+        let this: &mut Self = self;
+    this.base.init_struct(String::from("Pts "), maxscore.clone(), location.clone(), direction.clone(), bufferZone.clone(), basicColor.clone());
         // super(...) is in the struct literal above
         this.updateMaxHeight = 14;
-        this
     }
 
     pub fn new(mut maxscore: i32, mut location: i32, mut direction: i32, mut bufferZone: i32, mut basicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(maxscore, location, direction, bufferZone, basicColor))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(maxscore, location, direction, bufferZone, basicColor);
+        this
     }
     
 
     pub fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
         let mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = jcall!(graphics).getFont();
-        self.updateMaxWidth = { let java_value = (jcall!(font).getSize() * 5).clone(); java_value };
+        self.updateMaxWidth = { let java_value = ({ let java_arguments = (); crate::javax::microedition::lcdui::Font::FontDyn::getSize(jcall!(font)) } * 5).clone(); java_value };
         { let java_arguments = (graphics.clone(),); self.base.updateMeasurement(java_arguments.0) };
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " ScoreHudWidget NumberStringHud BasicHud ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " ScoreHudWidget NumberStringHud BasicHud ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ag::layer::hud::basic::NumberStringHud::NumberStringHudDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " ScoreHudWidget NumberStringHud BasicHud ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: NumberStringHud::default_struct(),
+        }
     }
 }
 impl std::ops::Deref for ScoreHudWidget {

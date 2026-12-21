@@ -88,7 +88,7 @@ impl StraightMultiProjectileWeaponPart {
     // throws Exception
     pub fn processScore(&mut self, mut allbinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>, mut angle: i16, mut otherAngle: i16, mut weaponProperties: Option<Rc<RefCell<WeaponProperties>>>, mut scoreableInterface: Option<Rc<RefCell<dyn ScoreableInterface>>>) {
         let mut sourceLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = { let java_arguments = (); crate::org::allbinary::game::part::weapon::BasicWeaponPart::BasicWeaponPartDyn::getOwnerLayerInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::part::weapon::StraightMultiProjectileWeaponPart::StraightMultiProjectileWeaponPartDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
-        let mut reducedWidth: i32 = (jcall!(sourceLayerInterface).getWidth() * 8 / 10);
+        let mut reducedWidth: i32 = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getWidth(jcall!(sourceLayerInterface)) } * 8 / 10);
         let mut halfWidth: i32 = (reducedWidth >> 1);
         let mut x: i32 = jcall!(self.relativeRelationship).getX();
         let mut y: i32 = jcall!(self.relativeRelationship).getY();
@@ -105,7 +105,7 @@ impl StraightMultiProjectileWeaponPart {
             cosine = { let java_value = ((((next) as i64) * jcall!(self.noDecimalTrigTable).cos(((angle) as i32)))).clone(); java_value };
             beamY = { let java_value = (-(((cosine / ((({ let java_field = jcall!(self.noDecimalTrigTable).SCALE.clone(); java_field })) as i64))) as i32)).clone(); java_value };
             weaponLayer = { let java_value = (jcall!(self.weaponLayerCircularStaticPool).getInstanceWeaponLayer(sourceLayerInterface.clone(), x + beamX, y + beamY, 0, ((angle) as i32), ((otherAngle) as i32), weaponProperties.clone(), scoreableInterface.clone())).clone(); java_value };
-            jcall!(allbinaryLayerManager).append(weaponLayer.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>));
+            { let java_arguments = (weaponLayer.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>),); crate::org::allbinary::layer::LayerManager::LayerManagerDyn::append(jcall!(allbinaryLayerManager), java_arguments.0) };
             next += increment.clone();
         }
     }

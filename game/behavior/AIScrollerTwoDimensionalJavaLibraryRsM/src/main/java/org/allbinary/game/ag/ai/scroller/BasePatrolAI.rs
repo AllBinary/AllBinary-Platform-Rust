@@ -76,20 +76,20 @@ impl BasePatrolAI {
     }
 
     pub fn new(mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>, mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(hashtable, ownerLayerInterface, gameInput))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(hashtable, ownerLayerInterface, gameInput)))))
     }
     
 
     pub fn update(&mut self) {
-        self.updateTotalDistance();
-        self.changeDirectionIfReachedPacingAreaMax();
+        { let java_arguments = (); crate::org::allbinary::game::ag::ai::scroller::BasePatrolAI::BasePatrolAIDyn::updateTotalDistance(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::ag::ai::scroller::BasePatrolAI::BasePatrolAIDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
+        { let java_arguments = (); crate::org::allbinary::game::ag::ai::scroller::BasePatrolAI::BasePatrolAIDyn::changeDirectionIfReachedPacingAreaMax(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::ag::ai::scroller::BasePatrolAI::BasePatrolAIDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
     }
     
 
     pub fn updateTotalDistance(&mut self) {
-        let mut velocityInterfaceCompositeInterface: Option<Rc<RefCell<dyn VelocityInterfaceCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to VelocityInterfaceCompositeInterface");
+        let mut velocityInterfaceCompositeInterface: Option<Rc<RefCell<dyn VelocityInterfaceCompositeInterface>>> = { let reference = ({ let java_arguments = (); crate::org::allbinary::game::ai::BasicAI::BasicAIDyn::getOwnerLayerInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::ag::ai::scroller::BasePatrolAI::BasePatrolAIDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn VelocityInterfaceCompositeInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) };
         let mut velocityProperties: Option<Rc<RefCell<dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>>> = jcall!(velocityInterfaceCompositeInterface).getVelocityProperties();
-        self.xTotalDistance += jcall!(jcall!(velocityProperties).as_BasicVelocityProperties_mut().getVelocityXBasicDecimalP()).getScaled();
+        self.xTotalDistance += jcall!({ let java_arguments = (); crate::org::allbinary::game::physics::velocity::BasicVelocityInterface::BasicVelocityInterface::getVelocityXBasicDecimalP(jcall!(velocityProperties)) }).getScaled();
     }
     
 
@@ -97,7 +97,7 @@ impl BasePatrolAI {
         let mut mathUtil: Option<Rc<RefCell<MathUtil>>> = MathUtil::getInstance();
         let mut totalDistance: i32 = jcall!(mathUtil).abs(self.xTotalDistance.clone());
         if totalDistance > self.currentDistance {
-            self.nextDirection();
+            { let java_arguments = (); crate::org::allbinary::game::ag::ai::scroller::BasePatrolAI::BasePatrolAIDyn::nextDirection(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::ag::ai::scroller::BasePatrolAI::BasePatrolAIDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
         }
     }
     
@@ -116,6 +116,39 @@ impl BasePatrolAI {
     
 
     pub fn disable(&mut self) {
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligenceInterface::ArtificialIntelligenceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligenceInterface::ArtificialIntelligenceInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::IdentifierInterface::IdentifierInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::IdentifierInterface::IdentifierInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " BasePatrolAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ag::ai::scroller::BasePatrolAI::BasePatrolAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ag::ai::scroller::BasePatrolAI::BasePatrolAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " BasePatrolAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " BasePatrolAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: BasicAI::default_struct(),
+            maxDistance: None,
+            currentDistance: 0,
+            xTotalDistance: 0,
+            lastKeyDirection: 0,
+            keyDirection: 0,
+        }
     }
 }
 impl std::ops::Deref for BasePatrolAI {

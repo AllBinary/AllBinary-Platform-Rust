@@ -49,6 +49,12 @@ impl ItemPaintable {
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut currentIndex: i32, mut x: i32, mut y: i32) {
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 pub trait ItemPaintableDyn: std::any::Any {
     fn as_ItemPaintable(&self) -> &ItemPaintable;

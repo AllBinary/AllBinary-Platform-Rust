@@ -37,6 +37,12 @@ impl V {
     pub fn getId(&mut self) -> i32 {
         return 0;
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 pub trait VDyn: std::any::Any {
     fn as_V(&self) -> &V;

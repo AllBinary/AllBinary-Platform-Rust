@@ -30,7 +30,7 @@ macro_rules! jcall {
 pub struct NullRTSFormInputFactory {
 }
 
-pub static NullRTSFormInputFactory_SINGLETON: crate::JavaStatic<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::form::RTSFormInput::RTSFormInputDyn>>>> = crate::JavaStatic::new(|| RTSFormInput::new(({ let java_field = jcall!(BasicGroupFactory::getInstance()).NONE_ARRAY.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::form::RTSFormInput::RTSFormInputDyn>>));
+pub static NullRTSFormInputFactory_SINGLETON: crate::JavaStatic<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::form::RTSFormInput::RTSFormInputDyn>>>> = crate::JavaStatic::new(|| RTSFormInput::new({ let java_argument = ({ let java_field = jcall!(BasicGroupFactory::getInstance()).NONE_ARRAY.clone(); java_field }).clone(); java_argument }).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::form::RTSFormInput::RTSFormInputDyn>>));
 
 impl NullRTSFormInputFactory {
 
@@ -51,6 +51,12 @@ impl NullRTSFormInputFactory {
 
     pub fn getInstance() -> Option<Rc<RefCell<dyn crate::org::allbinary::game::input::form::RTSFormInput::RTSFormInputDyn>>> {
         return NullRTSFormInputFactory_SINGLETON.with(Clone::clone).clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 

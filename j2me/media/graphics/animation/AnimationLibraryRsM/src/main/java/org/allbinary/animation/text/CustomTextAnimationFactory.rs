@@ -96,7 +96,7 @@ impl CustomTextAnimationFactory {
     }
 
     pub fn new(mut text: String, mut fontSize: i32, mut animationBehaviorFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehaviorFactory::AnimationBehaviorFactoryDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(text, fontSize, animationBehaviorFactory))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(text, fontSize, animationBehaviorFactory)))))
     }
     
 
@@ -104,11 +104,11 @@ impl CustomTextAnimationFactory {
     pub fn getInstance(&mut self, mut instanceId: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> {
         let mut customTextAnimation: Option<Rc<RefCell<dyn crate::org::allbinary::animation::text::CustomTextAnimation::CustomTextAnimationDyn>>> = None;
         if self.dx != 0 || self.dy != 0 {
-            customTextAnimation = { let java_value = (AdjustCustomTextAnimation::new(self.text.clone(), ({ let java_field = jcall!(self.scaleProperties).scaleHeight.clone(); java_field }).clone(), self.dx.clone(), self.dy.clone(), jcall!(self.animationBehaviorFactory).getOrCreateInstance()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::text::CustomTextAnimation::CustomTextAnimationDyn>>)).clone(); java_value };
+            customTextAnimation = { let java_value = (AdjustCustomTextAnimation::new(self.text.clone(), ({ let java_field = jcall!(self.scaleProperties).scaleHeight.clone(); java_field }).clone(), self.dx.clone(), self.dy.clone(), { let java_argument = jcall!(self.animationBehaviorFactory).getOrCreateInstance(); java_argument }).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::text::CustomTextAnimation::CustomTextAnimationDyn>>)).clone(); java_value };
         } else {
-            customTextAnimation = { let java_value = (CustomTextAnimation::new(self.text.clone(), ({ let java_field = jcall!(self.scaleProperties).scaleHeight.clone(); java_field }).clone(), jcall!(self.animationBehaviorFactory).getOrCreateInstance()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::text::CustomTextAnimation::CustomTextAnimationDyn>>)).clone(); java_value };
+            customTextAnimation = { let java_value = (CustomTextAnimation::new(self.text.clone(), ({ let java_field = jcall!(self.scaleProperties).scaleHeight.clone(); java_field }).clone(), { let java_argument = jcall!(self.animationBehaviorFactory).getOrCreateInstance(); java_argument }).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::text::CustomTextAnimation::CustomTextAnimationDyn>>)).clone(); java_value };
         }
-        jcall!(customTextAnimation).setBasicColorP(self.basicColor.clone());
+        { let java_arguments = (self.basicColor.clone(),); crate::org::allbinary::animation::Animation::AnimationDyn::setBasicColorP(jcall!(customTextAnimation), java_arguments.0) };
         return customTextAnimation.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
     }
     
@@ -118,12 +118,40 @@ impl CustomTextAnimationFactory {
     
 
     pub fn getWidth(&mut self) -> i32 {
-        return jcall!(self.font).stringWidth(self.text.clone());
+        return crate::javax::microedition::lcdui::Font::Font::stringWidthOnReference((self.font).clone(), self.text.clone());
     }
     
 
     pub fn getHeight(&mut self) -> i32 {
-        return jcall!(self.font).getHeight();
+        return crate::javax::microedition::lcdui::Font::Font::getHeightOnReference((self.font).clone());
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn AnimationInterfaceFactoryInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::BasicAnimationInterfaceFactoryInterface::BasicAnimationInterfaceFactoryInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::BasicAnimationInterfaceFactoryInterface::BasicAnimationInterfaceFactoryInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::AnimationInterfaceFactoryInterface::AnimationInterfaceFactoryInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " CustomTextAnimationFactory ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            animationBehaviorFactory: None,
+            basicColor: None,
+            text: String::new(),
+            initScaleHeight: 0,
+            dx: 0,
+            dy: 0,
+            font: None,
+            scaleProperties: None,
+        }
     }
 }
 

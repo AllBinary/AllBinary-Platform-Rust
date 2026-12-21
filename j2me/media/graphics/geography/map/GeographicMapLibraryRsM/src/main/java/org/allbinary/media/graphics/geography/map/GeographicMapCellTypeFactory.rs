@@ -89,6 +89,14 @@ impl GeographicMapCellTypeFactory {
     pub fn isPath(&mut self, mut cellType: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellTypeDyn>>>) -> bool {
         panic!("{:?}", format!("{}: {:?}", "RuntimeException", ()));
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            geographicMapCellTypeArray: Vec::new(),
+        }
+    }
 }
 pub trait GeographicMapCellTypeFactoryDyn: std::any::Any {
     fn as_GeographicMapCellTypeFactory(&self) -> &GeographicMapCellTypeFactory;

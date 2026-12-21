@@ -68,29 +68,32 @@ impl PacePatrolAI {
     
 
     pub fn new_struct(mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>, mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>) -> Self {
-        let mut this = Self {
-            base: BasePatrolAI::new_struct(hashtable.clone(), ownerLayerInterface.clone(), gameInput.clone()),
-            trackingList: None,
-            firingDistance: 0,
-            isFollowLimitedByTerrain: false,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(hashtable, ownerLayerInterface, gameInput);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>, mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>) {
+        let this: &mut Self = self;
+    this.base = BasePatrolAI::new_struct(hashtable.clone(), ownerLayerInterface.clone(), gameInput.clone());
         this.isFollowLimitedByTerrain = false;
         // super(...) is in the struct literal above
-        this
+        { let java_arguments = (crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*this))),); crate::org::allbinary::logic::util::event::handler::BasicEventHandlerInterface::BasicEventHandlerInterface::addListenerInterface(jcall!(TrackingEventHandler::getInstance()), java_arguments.0) };
+        this.trackingList = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
     }
 
     pub fn new(mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>, mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(hashtable.clone(), ownerLayerInterface.clone(), gameInput.clone()))));
-            jcall!(TrackingEventHandler::getInstance()).addListenerInterface(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>>));
-            jcall!(this).trackingList = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(hashtable, ownerLayerInterface, gameInput);
         this
     }
     
 
     // throws Exception
     pub fn processAI(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) {
-        self.update();
-        let mut direction: Option<Rc<RefCell<Direction>>> = self.setFiringDirectionForTargetIfInRange();
+        { let java_arguments = (); crate::org::allbinary::game::ag::ai::scroller::BasePatrolAI::BasePatrolAIDyn::update(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::ag::ai::scroller::PacePatrolAI::PacePatrolAIDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
+        let mut direction: Option<Rc<RefCell<Direction>>> = { let java_arguments = (); crate::org::allbinary::game::ag::ai::scroller::PacePatrolAI::PacePatrolAIDyn::setFiringDirectionForTargetIfInRange(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::ag::ai::scroller::PacePatrolAI::PacePatrolAIDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
         let mut directionFactory: Option<Rc<RefCell<DirectionFactory>>> = DirectionFactory::getInstance();
         if match (&direction, &({ let java_field = jcall!(directionFactory).LEFT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             if self.lastKeyDirection != self.base.keyDirection || !self.isFollowLimitedByTerrain {
@@ -116,24 +119,24 @@ impl PacePatrolAI {
 
     pub fn setFiringDirectionForTargetIfInRange(&mut self) -> Option<Rc<RefCell<Direction>>> {
         let mut directionFactory: Option<Rc<RefCell<DirectionFactory>>> = DirectionFactory::getInstance();
-        let mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = self.getOwnerLayerInterface();
+        let mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = { let java_arguments = (); crate::org::allbinary::game::ai::BasicAI::BasicAIDyn::getOwnerLayerInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::ag::ai::scroller::PacePatrolAI::PacePatrolAIDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
         let mut direction: Option<Rc<RefCell<Direction>>> = ({ let java_field = jcall!(directionFactory).NOT_BORDERED_WITH.clone(); java_field }).clone();
         let mut lastTrackingEvent: Option<Rc<RefCell<TrackingEvent>>> = None;
         let mut lastTrackingLayerInterface: Option<Rc<RefCell<dyn LayerInterface>>> = None;
         let mut directionCompositeInterface: Option<Rc<RefCell<dyn DirectionCompositeInterface>>> = None;
-        let mut size: i32 = jcall!(self.trackingList).size();
+        let mut size: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.trackingList)) };
         for index in (0..size) {
-            lastTrackingEvent = { let java_value = ({ let java_object = (jcall!(self.trackingList).get(0)).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<TrackingEvent>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
-            lastTrackingLayerInterface = { let java_value = (jcall!(lastTrackingEvent).getLayerInterface()).clone(); java_value }.map(|_java_reference| -> Rc<RefCell<dyn LayerInterface>> { panic!("ClassCastException: the Rust trait of AllBinaryLayer does not have LayerInterface as a base trait") });
+            lastTrackingEvent = { let java_value = ({ let java_object = ({ let java_arguments = (0,); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(self.trackingList), java_arguments.0) }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(parent) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>>() { return parent.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<TrackingEvent, _>(parent).expect("ClassCastException: incompatible Java class")); } boxed.downcast_ref::<Option<Rc<RefCell<TrackingEvent>>>>().expect("ClassCastException").clone() }) }).clone(); java_value };
+            lastTrackingLayerInterface = { let java_value = (jcall!(lastTrackingEvent).getLayerInterface()).clone(); java_value }.map(|_java_reference| -> Rc<RefCell<dyn LayerInterface>> { let source = Some(_java_reference); crate::java::lang::JavaSelf::java_interface_register(&source); crate::java::lang::JavaSelf::java_interface_cast(&source).expect("ClassCastException: incompatible Java interface") });
             let mut x: i32 = jcall!(lastTrackingLayerInterface).getXP();
             let mut y: i32 = jcall!(lastTrackingLayerInterface).getYP();
-            let mut yDistance: i32 = jcall!(ownerLayerInterface).getYP() - y - jcall!(ownerLayerInterface).getHeight();
-            let mut xDistance: i32 = jcall!(ownerLayerInterface).getXP() - x - jcall!(ownerLayerInterface).getWidth();
+            let mut yDistance: i32 = ({ let java_value = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(ownerLayerInterface)) } - y; java_value }) - { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getHeight(jcall!(ownerLayerInterface)) };
+            let mut xDistance: i32 = ({ let java_value = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(ownerLayerInterface)) } - x; java_value }) - { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getWidth(jcall!(ownerLayerInterface)) };
             let mut absXDistance: i32 = (xDistance.clone()).abs();
             let mut absYDistance: i32 = (yDistance.clone()).abs();
             if absYDistance <= 100 {
-                if absXDistance < self.getFiringDistance() / 2 {
-                    directionCompositeInterface = panic!("ClassCastException: a Rust dyn AllBinaryLayer cannot be cast to DirectionCompositeInterface");
+                if absXDistance < { let java_arguments = (); crate::org::allbinary::game::ag::ai::scroller::PacePatrolAI::PacePatrolAIDyn::getFiringDistance(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::ag::ai::scroller::PacePatrolAI::PacePatrolAIDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } / 2 {
+                    directionCompositeInterface = { let reference = ({ let java_arguments = (); crate::org::allbinary::game::ai::BasicAI::BasicAIDyn::getOwnerLayerInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::ag::ai::scroller::PacePatrolAI::PacePatrolAIDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn DirectionCompositeInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) };
                     if xDistance < 0 && match (&jcall!(directionCompositeInterface).getDirection(), &({ let java_field = jcall!(directionFactory).RIGHT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                         direction = { let java_value = (({ let java_field = jcall!(directionFactory).RIGHT.clone(); java_field })).clone(); java_value }.clone();
                     } else if xDistance > 0 && match (&jcall!(directionCompositeInterface).getDirection(), &({ let java_field = jcall!(directionFactory).LEFT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
@@ -156,8 +159,8 @@ impl PacePatrolAI {
     
 
     pub fn onMovement(&mut self, mut trackingEvent: Option<Rc<RefCell<TrackingEvent>>>) {
-        jcall!(self.trackingList).clear();
-        jcall!(self.trackingList).add(crate::java_into_object(trackingEvent.clone()));
+        { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::clear(jcall!(self.trackingList)) };
+        { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(trackingEvent.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(self.trackingList), java_arguments.0) };
     }
     
 
@@ -168,6 +171,45 @@ impl PacePatrolAI {
 
     pub fn setFiringDistance(&mut self, mut firingDistance: i32) {
         self.firingDistance = firingDistance.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn TrackingEventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn TrackingEventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligenceInterface::ArtificialIntelligenceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligenceInterface::ArtificialIntelligenceInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::IdentifierInterface::IdentifierInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::IdentifierInterface::IdentifierInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::tracking::TrackingEventListenerInterface::TrackingEventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " PacePatrolAI BasePatrolAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ag::ai::scroller::PacePatrolAI::PacePatrolAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ag::ai::scroller::PacePatrolAI::PacePatrolAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ag::ai::scroller::BasePatrolAI::BasePatrolAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ag::ai::scroller::BasePatrolAI::BasePatrolAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " PacePatrolAI BasePatrolAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ag::ai::scroller::BasePatrolAI::BasePatrolAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ag::ai::scroller::BasePatrolAI::BasePatrolAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " PacePatrolAI BasePatrolAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " PacePatrolAI BasePatrolAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: BasePatrolAI::default_struct(),
+            trackingList: None,
+            firingDistance: 0,
+            isFollowLimitedByTerrain: false,
+        }
     }
 }
 impl std::ops::Deref for PacePatrolAI {

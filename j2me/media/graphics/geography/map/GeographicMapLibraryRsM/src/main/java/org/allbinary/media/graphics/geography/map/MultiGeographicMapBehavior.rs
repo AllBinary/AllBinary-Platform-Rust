@@ -57,11 +57,17 @@ impl MultiGeographicMapBehavior {
         {
             let mut index: i32 = size.clone();
             while { index -= 1; index } >= 0 {
-            cellType = { let java_value = (jcall!(geographicMapInterfaceArray[(index) as usize]).getCellTypeAt(geographicMapCellPosition.clone())).clone(); java_value };
+            cellType = { let java_value = ({ let java_arguments = (geographicMapCellPosition.clone(),); crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn::getCellTypeAt(jcall!(geographicMapInterfaceArray[(index) as usize]), java_arguments.0) }).clone(); java_value };
             geographicMapCellTypeArray[(index) as usize] = cellType.clone();
             }
         }
         return geographicMapCellTypeArray.clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 

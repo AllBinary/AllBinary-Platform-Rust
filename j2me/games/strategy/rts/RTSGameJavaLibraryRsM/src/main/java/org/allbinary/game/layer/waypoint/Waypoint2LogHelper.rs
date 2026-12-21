@@ -138,6 +138,12 @@ impl Waypoint2LogHelper {
 
     pub fn targetMovedSoRetarget(&mut self, mut associatedAdvancedRTSGameLayer: Option<Rc<RefCell<dyn PathFindingLayerInterface>>>) {
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 pub trait Waypoint2LogHelperDyn: std::any::Any {
     fn as_Waypoint2LogHelper(&self) -> &Waypoint2LogHelper;

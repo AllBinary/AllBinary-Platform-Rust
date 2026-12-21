@@ -79,15 +79,15 @@ impl GeographicMapCellPositionArea {
     }
 
     pub fn new(mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(layerInterface))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(layerInterface)))))
     }
     
 
     // throws Exception
     pub fn update(&mut self, mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>>) {
-        self.occupyingGeographicMapCellPositionList = { let java_value = ({ let java_receiver = self.layerCoveringCellPositionsUtil.clone(); let java_arguments = (geographicMapInterface.clone(), self.layerInterface.clone(), jcall!(self.layerInterface).getXP(), jcall!(self.layerInterface).getYP(), self.reusableOccupyingGeographicMapCellPositionList.clone(),); let java_result = jcall!(java_receiver).getAllXY(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4); java_result }).clone(); java_value };
+        self.occupyingGeographicMapCellPositionList = { let java_value = ({ let java_receiver = self.layerCoveringCellPositionsUtil.clone(); let java_arguments = (geographicMapInterface.clone(), self.layerInterface.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(self.layerInterface)) }; java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(self.layerInterface)) }; java_argument }, self.reusableOccupyingGeographicMapCellPositionList.clone(),); let java_result = jcall!(java_receiver).getAllXY(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4); java_result }).clone(); java_value };
         self.surroundingGeographicMapCellPositionList = { let java_value = (jcall!(self.cellPositionsUtil).getAllSurrounding(geographicMapInterface.clone(), self.occupyingGeographicMapCellPositionList.clone(), self.reusableSurroundingGeographicMapCellPositionList.clone())).clone(); java_value };
-        { let java_receiver = self.surroundingCircularIndexUtil.clone(); let java_arguments = (jcall!(self.surroundingGeographicMapCellPositionList).size(),); jcall!(java_receiver).setSize(java_arguments.0); };
+        { let java_receiver = self.surroundingCircularIndexUtil.clone(); let java_arguments = ({ let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.surroundingGeographicMapCellPositionList)) },); jcall!(java_receiver).setSize(java_arguments.0); };
     }
     
 
@@ -102,9 +102,39 @@ impl GeographicMapCellPositionArea {
     
 
     pub fn getNextSurroundingGeographicMapCellPosition(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> {
-        let mut geographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = { let java_object = ({ let java_receiver = self.surroundingGeographicMapCellPositionList.clone(); let java_arguments = (jcall!(self.surroundingCircularIndexUtil).getIndex(),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>>().expect("ClassCastException").clone()) };
+        let mut geographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = { let erased = ({ let java_arguments = ({ let java_argument = jcall!(self.surroundingCircularIndexUtil).getIndex(); java_argument },); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(self.surroundingGeographicMapCellPositionList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPosition>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>) }) };
         jcall!(self.surroundingCircularIndexUtil).next();
         return geographicMapCellPosition.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::GeographicMapCellPositionAreaInterface::GeographicMapCellPositionAreaInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::GeographicMapCellPositionAreaInterface::GeographicMapCellPositionAreaInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GeographicMapCellPositionArea GeographicMapCellPositionAreaBase ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::GeographicMapCellPositionAreaBase::GeographicMapCellPositionAreaBaseDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::GeographicMapCellPositionAreaBase::GeographicMapCellPositionAreaBaseDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GeographicMapCellPositionArea GeographicMapCellPositionAreaBase ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::GeographicMapCellPositionAreaBase::GeographicMapCellPositionAreaBaseDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::GeographicMapCellPositionAreaBase::GeographicMapCellPositionAreaBaseDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: GeographicMapCellPositionAreaBase::default_struct(),
+            cellPositionsUtil: None,
+            layerCoveringCellPositionsUtil: None,
+            reusableOccupyingGeographicMapCellPositionList: None,
+            reusableSurroundingGeographicMapCellPositionList: None,
+            surroundingCircularIndexUtil: None,
+            layerInterface: None,
+            LIST: None,
+            occupyingGeographicMapCellPositionList: None,
+            surroundingGeographicMapCellPositionList: None,
+        }
     }
 }
 impl std::ops::Deref for GeographicMapCellPositionArea {

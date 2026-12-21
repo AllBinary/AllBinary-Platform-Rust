@@ -77,6 +77,12 @@ impl BaseDropCellPositionGenerator {
     // throws Exception
     pub fn processTick(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) {
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 pub trait BaseDropCellPositionGeneratorDyn: std::any::Any + crate::org::allbinary::media::graphics::geography::map::drop::DropCellPositionGeneratorInterface::DropCellPositionGeneratorInterface {
     fn as_BaseDropCellPositionGenerator(&self) -> &BaseDropCellPositionGenerator;

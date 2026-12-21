@@ -51,7 +51,13 @@ impl FrictionProperties {
     
 
     pub fn friction(&mut self, mut velocityProperties: Option<Rc<RefCell<VelocityProperties>>>, mut nominator: i32) {
-        jcall!(crate::org::allbinary::game::physics::velocity::DragVelocityBehavior::DragVelocityBehavior_instance.with(Clone::clone)).reduce(velocityProperties.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>>), nominator.clone(), FrictionData::getFrictionDenominator());
+        { let java_receiver = crate::org::allbinary::game::physics::velocity::DragVelocityBehavior::DragVelocityBehavior_instance.with(Clone::clone).clone(); let java_arguments = (velocityProperties.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>>), nominator.clone(), { let java_argument = FrictionData::getFrictionDenominator(); java_argument },); jcall!(java_receiver).reduce(java_arguments.0, java_arguments.1, java_arguments.2); };
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 pub trait FrictionPropertiesDyn: std::any::Any {

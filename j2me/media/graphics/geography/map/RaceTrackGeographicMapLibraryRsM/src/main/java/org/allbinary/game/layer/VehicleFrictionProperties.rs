@@ -55,7 +55,7 @@ impl VehicleFrictionProperties {
     }
 
     pub fn new(mut tireFriction: i32, mut brakeFriction: i32, mut airFriction: i32, mut crashFriction: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(tireFriction, brakeFriction, airFriction, crashFriction))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(tireFriction, brakeFriction, airFriction, crashFriction)))))
     }
     
 
@@ -76,6 +76,30 @@ impl VehicleFrictionProperties {
 
     pub fn getCrashFrictionNominator(&mut self) -> i32 {
         return self.CRASH_FRICTION_NOMINATOR.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " VehicleFrictionProperties FrictionProperties ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::physics::FrictionProperties::FrictionPropertiesDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::physics::FrictionProperties::FrictionPropertiesDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " VehicleFrictionProperties FrictionProperties ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::physics::FrictionProperties::FrictionPropertiesDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::physics::FrictionProperties::FrictionPropertiesDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: FrictionProperties::default_struct(),
+            TIRE_FRICTION_NOMINATOR: 0,
+            BRAKE_FRICTION_NOMINATOR: 0,
+            AIR_FRICTION_NOMINATOR: 0,
+            CRASH_FRICTION_NOMINATOR: 0,
+        }
     }
 }
 impl std::ops::Deref for VehicleFrictionProperties {

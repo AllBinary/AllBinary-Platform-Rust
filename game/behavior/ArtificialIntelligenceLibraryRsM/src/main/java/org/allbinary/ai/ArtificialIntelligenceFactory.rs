@@ -57,5 +57,20 @@ impl ArtificialIntelligenceFactory {
     pub fn getInstance(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>> {
         panic!("{:?}", format!("{}: {:?}", "RuntimeException", ()));
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
+pub trait ArtificialIntelligenceFactoryDyn: std::any::Any + crate::org::allbinary::ai::ArtificialIntelligenceFactoryInterface::ArtificialIntelligenceFactoryInterface {
+    fn as_ArtificialIntelligenceFactory(&self) -> &ArtificialIntelligenceFactory;
+    fn as_ArtificialIntelligenceFactory_mut(&mut self) -> &mut ArtificialIntelligenceFactory;
+}
+impl ArtificialIntelligenceFactoryDyn for ArtificialIntelligenceFactory {
+    fn as_ArtificialIntelligenceFactory(&self) -> &ArtificialIntelligenceFactory { self }
+    fn as_ArtificialIntelligenceFactory_mut(&mut self) -> &mut ArtificialIntelligenceFactory { self }
+}
+
 

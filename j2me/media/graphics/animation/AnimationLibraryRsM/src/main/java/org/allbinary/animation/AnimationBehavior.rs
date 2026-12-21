@@ -54,6 +54,12 @@ impl AnimationBehavior {
 
     pub fn reset(&mut self) {
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 pub trait AnimationBehaviorDyn: std::any::Any {
     fn as_AnimationBehavior(&self) -> &AnimationBehavior;

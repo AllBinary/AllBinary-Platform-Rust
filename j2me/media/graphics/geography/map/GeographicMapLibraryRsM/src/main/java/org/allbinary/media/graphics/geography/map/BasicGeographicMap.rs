@@ -69,23 +69,25 @@ impl BasicGeographicMap {
     
 
     pub fn new_struct(mut id: Option<i32>, mut name: String, mut cellTypeIdToGeographicMapCellType: Vec<i32>, mut tiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut geographicMapCellPositionFactoryInterface: Option<Rc<RefCell<dyn GeographicMapCellPositionFactoryInterface>>>, mut geographicMapCellPositionBaseFactory: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPositionBaseFactory::GeographicMapCellPositionBaseFactoryDyn>>>, mut geographicMapCellTypeFactory: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory::GeographicMapCellTypeFactoryDyn>>>) -> Self {
-        let mut this = Self {
-            base: SimpleGeographicMap::new_struct(id.clone(), name.clone(), cellTypeIdToGeographicMapCellType.clone(), tiledLayer.clone(), foregroundBasicColor.clone(), backgroundBasicColor.clone()),
-            mathUtil: None,
-            geographicMapCellPositionFactory: None,
-            geographicMapCellPositionFactoryInterface: None,
-            geographicMapCellTypeFactory: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut id: Option<i32>, mut name: String, mut cellTypeIdToGeographicMapCellType: Vec<i32>, mut tiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut geographicMapCellPositionFactoryInterface: Option<Rc<RefCell<dyn GeographicMapCellPositionFactoryInterface>>>, mut geographicMapCellPositionBaseFactory: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPositionBaseFactory::GeographicMapCellPositionBaseFactoryDyn>>>, mut geographicMapCellTypeFactory: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory::GeographicMapCellTypeFactoryDyn>>>) {
+        let this: &mut Self = self;
+    this.base.init_struct(id.clone(), name.clone(), cellTypeIdToGeographicMapCellType.clone(), tiledLayer.clone(), foregroundBasicColor.clone(), backgroundBasicColor.clone());
         this.mathUtil = MathUtil::getInstance();
         // super(...) is in the struct literal above
         this.geographicMapCellPositionFactoryInterface = geographicMapCellPositionFactoryInterface.clone();
-        this
+        this.geographicMapCellPositionFactory = { let java_value = ({ let java_arguments = (crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>(crate::java::lang::JavaSelf::java_self_address(&*this)),); crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPositionBaseFactory::GeographicMapCellPositionBaseFactoryDyn::getInstance(jcall!(geographicMapCellPositionBaseFactory), java_arguments.0) }).clone(); java_value };
+        this.geographicMapCellTypeFactory = geographicMapCellTypeFactory.clone();
     }
 
     pub fn new(mut id: Option<i32>, mut name: String, mut cellTypeIdToGeographicMapCellType: Vec<i32>, mut tiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut geographicMapCellPositionFactoryInterface: Option<Rc<RefCell<dyn GeographicMapCellPositionFactoryInterface>>>, mut geographicMapCellPositionBaseFactory: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPositionBaseFactory::GeographicMapCellPositionBaseFactoryDyn>>>, mut geographicMapCellTypeFactory: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory::GeographicMapCellTypeFactoryDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(id.clone(), name.clone(), cellTypeIdToGeographicMapCellType.clone(), tiledLayer.clone(), foregroundBasicColor.clone(), backgroundBasicColor.clone(), geographicMapCellPositionFactoryInterface.clone(), geographicMapCellPositionBaseFactory.clone(), geographicMapCellTypeFactory.clone()))));
-            jcall!(this).geographicMapCellPositionFactory = { let java_value = (jcall!(geographicMapCellPositionBaseFactory).getInstance(this.clone().map(|reference| reference as Rc<RefCell<dyn BasicGeographicMapDyn>>))).clone(); java_value };
-            jcall!(this).geographicMapCellTypeFactory = geographicMapCellTypeFactory.clone();
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory);
         this
     }
     
@@ -94,16 +96,16 @@ impl BasicGeographicMap {
     pub fn getCellPosition(&mut self, mut direction: i32, mut oldGeographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> {
         match direction {
             switch_value if switch_value == 0 => {
-                return { let java_receiver = self.geographicMapCellPositionFactory.clone(); let java_arguments = (jcall!(oldGeographicMapCellPosition).getColumn() - 1, jcall!(oldGeographicMapCellPosition).getRow(),); let java_result = jcall!(java_receiver).getAt(java_arguments.0, java_arguments.1); java_result };
+                return { let java_receiver = self.geographicMapCellPositionFactory.clone(); let java_arguments = ({ let java_argument = jcall!(oldGeographicMapCellPosition).getColumn() - 1; java_argument }, { let java_argument = jcall!(oldGeographicMapCellPosition).getRow(); java_argument },); let java_result = jcall!(java_receiver).getAt(java_arguments.0, java_arguments.1); java_result };
             }
             switch_value if switch_value == 1 => {
-                return { let java_receiver = self.geographicMapCellPositionFactory.clone(); let java_arguments = (jcall!(oldGeographicMapCellPosition).getColumn() + 1, jcall!(oldGeographicMapCellPosition).getRow(),); let java_result = jcall!(java_receiver).getAt(java_arguments.0, java_arguments.1); java_result };
+                return { let java_receiver = self.geographicMapCellPositionFactory.clone(); let java_arguments = ({ let java_argument = jcall!(oldGeographicMapCellPosition).getColumn() + 1; java_argument }, { let java_argument = jcall!(oldGeographicMapCellPosition).getRow(); java_argument },); let java_result = jcall!(java_receiver).getAt(java_arguments.0, java_arguments.1); java_result };
             }
             switch_value if switch_value == 2 => {
-                return { let java_receiver = self.geographicMapCellPositionFactory.clone(); let java_arguments = (jcall!(oldGeographicMapCellPosition).getColumn(), jcall!(oldGeographicMapCellPosition).getRow() - 1,); let java_result = jcall!(java_receiver).getAt(java_arguments.0, java_arguments.1); java_result };
+                return { let java_receiver = self.geographicMapCellPositionFactory.clone(); let java_arguments = ({ let java_argument = jcall!(oldGeographicMapCellPosition).getColumn(); java_argument }, jcall!(oldGeographicMapCellPosition).getRow() - 1,); let java_result = jcall!(java_receiver).getAt(java_arguments.0, java_arguments.1); java_result };
             }
             switch_value if switch_value == 3 => {
-                return { let java_receiver = self.geographicMapCellPositionFactory.clone(); let java_arguments = (jcall!(oldGeographicMapCellPosition).getColumn(), jcall!(oldGeographicMapCellPosition).getRow() + 1,); let java_result = jcall!(java_receiver).getAt(java_arguments.0, java_arguments.1); java_result };
+                return { let java_receiver = self.geographicMapCellPositionFactory.clone(); let java_arguments = ({ let java_argument = jcall!(oldGeographicMapCellPosition).getColumn(); java_argument }, jcall!(oldGeographicMapCellPosition).getRow() + 1,); let java_result = jcall!(java_receiver).getAt(java_arguments.0, java_arguments.1); java_result };
             }
             _ => {
                 panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("Only Four Directions"))));
@@ -117,28 +119,28 @@ impl BasicGeographicMap {
         match direction {
             switch_value if switch_value == 0 => {
                 if jcall!(oldGeographicMapCellPosition).getColumn() - 1 >= 0 {
-                    return { let java_receiver = self.geographicMapCellPositionFactory.clone(); let java_arguments = (jcall!(oldGeographicMapCellPosition).getColumn() - 1, jcall!(oldGeographicMapCellPosition).getRow(),); let java_result = jcall!(java_receiver).getAt(java_arguments.0, java_arguments.1); java_result };
+                    return { let java_receiver = self.geographicMapCellPositionFactory.clone(); let java_arguments = ({ let java_argument = jcall!(oldGeographicMapCellPosition).getColumn() - 1; java_argument }, { let java_argument = jcall!(oldGeographicMapCellPosition).getRow(); java_argument },); let java_result = jcall!(java_receiver).getAt(java_arguments.0, java_arguments.1); java_result };
                 } else {
                     return crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
                 }
             }
             switch_value if switch_value == 1 => {
-                if jcall!(oldGeographicMapCellPosition).getColumn() + 1 < ({ let java_value = jcall!(self.getAllBinaryTiledLayer()).getColumns(); java_value }) {
-                    return { let java_receiver = self.geographicMapCellPositionFactory.clone(); let java_arguments = (jcall!(oldGeographicMapCellPosition).getColumn() + 1, jcall!(oldGeographicMapCellPosition).getRow(),); let java_result = jcall!(java_receiver).getAt(java_arguments.0, java_arguments.1); java_result };
+                if ({ let java_value = jcall!(oldGeographicMapCellPosition).getColumn() + 1; java_value }) < ({ let java_value = jcall!({ let java_arguments = (); crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn::getAllBinaryTiledLayer(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).getColumns(); java_value }) {
+                    return { let java_receiver = self.geographicMapCellPositionFactory.clone(); let java_arguments = ({ let java_argument = jcall!(oldGeographicMapCellPosition).getColumn() + 1; java_argument }, { let java_argument = jcall!(oldGeographicMapCellPosition).getRow(); java_argument },); let java_result = jcall!(java_receiver).getAt(java_arguments.0, java_arguments.1); java_result };
                 } else {
                     return crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
                 }
             }
             switch_value if switch_value == 2 => {
                 if jcall!(oldGeographicMapCellPosition).getRow() - 1 >= 0 {
-                    return { let java_receiver = self.geographicMapCellPositionFactory.clone(); let java_arguments = (jcall!(oldGeographicMapCellPosition).getColumn(), jcall!(oldGeographicMapCellPosition).getRow() - 1,); let java_result = jcall!(java_receiver).getAt(java_arguments.0, java_arguments.1); java_result };
+                    return { let java_receiver = self.geographicMapCellPositionFactory.clone(); let java_arguments = ({ let java_argument = jcall!(oldGeographicMapCellPosition).getColumn(); java_argument }, jcall!(oldGeographicMapCellPosition).getRow() - 1,); let java_result = jcall!(java_receiver).getAt(java_arguments.0, java_arguments.1); java_result };
                 } else {
                     return crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
                 }
             }
             switch_value if switch_value == 3 => {
-                if jcall!(oldGeographicMapCellPosition).getRow() + 1 < ({ let java_value = jcall!(self.getAllBinaryTiledLayer()).getRows(); java_value }) {
-                    return { let java_receiver = self.geographicMapCellPositionFactory.clone(); let java_arguments = (jcall!(oldGeographicMapCellPosition).getColumn(), jcall!(oldGeographicMapCellPosition).getRow() + 1,); let java_result = jcall!(java_receiver).getAt(java_arguments.0, java_arguments.1); java_result };
+                if ({ let java_value = jcall!(oldGeographicMapCellPosition).getRow() + 1; java_value }) < ({ let java_value = jcall!({ let java_arguments = (); crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn::getAllBinaryTiledLayer(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).getRows(); java_value }) {
+                    return { let java_receiver = self.geographicMapCellPositionFactory.clone(); let java_arguments = ({ let java_argument = jcall!(oldGeographicMapCellPosition).getColumn(); java_argument }, jcall!(oldGeographicMapCellPosition).getRow() + 1,); let java_result = jcall!(java_receiver).getAt(java_arguments.0, java_arguments.1); java_result };
                 } else {
                     return crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION.with(Clone::clone).clone();
                 }
@@ -153,7 +155,7 @@ impl BasicGeographicMap {
     // throws Exception
     pub fn isOfFourDirections(&mut self, mut oldGeographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>, mut newGeographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>) -> bool {
         for index in (0..4) {
-            if match (&newGeographicMapCellPosition, &self.getCellPositionNoThrow(index.clone(), oldGeographicMapCellPosition.clone())) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if match (&newGeographicMapCellPosition, &{ let java_arguments = (index.clone(), oldGeographicMapCellPosition.clone(),); crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn::getCellPositionNoThrow(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1) }) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 return true;
             }
         }
@@ -163,7 +165,7 @@ impl BasicGeographicMap {
 
     // throws Exception
     pub fn getCellPositionAtXY(&mut self, mut x: i32, mut y: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> {
-        let mut allBinaryTiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = self.getAllBinaryTiledLayer();
+        let mut allBinaryTiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = { let java_arguments = (); crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn::getAllBinaryTiledLayer(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
         let mut i_column: i32 = { let java_receiver = self.mathUtil.clone(); let java_arguments = (x / jcall!(allBinaryTiledLayer).getCellHeight(),); let java_result = jcall!(java_receiver).abs(java_arguments.0); java_result };
         let mut i_row: i32 = { let java_receiver = self.mathUtil.clone(); let java_arguments = (y / jcall!(allBinaryTiledLayer).getCellWidth(),); let java_result = jcall!(java_receiver).abs(java_arguments.0); java_result };
         return jcall!(self.geographicMapCellPositionFactory).getAt(i_column.clone(), i_row.clone());
@@ -171,10 +173,10 @@ impl BasicGeographicMap {
     
 
     pub fn getCellPositionAtXYNoThrow(&mut self, mut x: i32, mut y: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> {
-        let mut allBinaryTiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = self.getAllBinaryTiledLayer();
+        let mut allBinaryTiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = { let java_arguments = (); crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn::getAllBinaryTiledLayer(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
         let mut i_column: i32 = { let java_receiver = self.mathUtil.clone(); let java_arguments = (x / jcall!(allBinaryTiledLayer).getCellHeight(),); let java_result = jcall!(java_receiver).abs(java_arguments.0); java_result };
         let mut i_row: i32 = { let java_receiver = self.mathUtil.clone(); let java_arguments = (y / jcall!(allBinaryTiledLayer).getCellWidth(),); let java_result = jcall!(java_receiver).abs(java_arguments.0); java_result };
-        if jcall!(allBinaryTiledLayer).getColumns() > i_column && jcall!(allBinaryTiledLayer).getRows() > i_row {
+        if ({ let java_value = jcall!(allBinaryTiledLayer).getColumns() > i_column; java_value }) && jcall!(allBinaryTiledLayer).getRows() > i_row {
             let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 return Some(jcall!(self.geographicMapCellPositionFactory).getAt(i_column.clone(), i_row.clone()));
             })) {
@@ -196,10 +198,10 @@ impl BasicGeographicMap {
 
     // throws Exception
     pub fn isOnMap(&mut self, mut geographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>) -> bool {
-        let mut allBinaryTiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = self.getAllBinaryTiledLayer();
+        let mut allBinaryTiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = { let java_arguments = (); crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn::getAllBinaryTiledLayer(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
         let mut i_column: i32 = jcall!(geographicMapCellPosition).getColumn();
         let mut i_row: i32 = jcall!(geographicMapCellPosition).getRow();
-        if jcall!(allBinaryTiledLayer).getColumns() > i_column && jcall!(allBinaryTiledLayer).getRows() > i_row {
+        if ({ let java_value = jcall!(allBinaryTiledLayer).getColumns() > i_column; java_value }) && jcall!(allBinaryTiledLayer).getRows() > i_row {
             return true;
         } else {
             return false;
@@ -209,16 +211,16 @@ impl BasicGeographicMap {
 
     // throws Exception
     pub fn getCellPositionAtNoThrow(&mut self, mut x: i32, mut y: i32, mut x2: i32, mut y2: i32, mut geographicMapCellPositionList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
-        jcall!(geographicMapCellPositionList).clear();
-        let mut allBinaryTiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = self.getAllBinaryTiledLayer();
+        { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::clear(jcall!(geographicMapCellPositionList)) };
+        let mut allBinaryTiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = { let java_arguments = (); crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn::getAllBinaryTiledLayer(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
         let mut i_columnMin: i32 = { let java_receiver = self.mathUtil.clone(); let java_arguments = (x / jcall!(allBinaryTiledLayer).getCellHeight(),); let java_result = jcall!(java_receiver).abs(java_arguments.0); java_result };
         let mut i_rowMin: i32 = { let java_receiver = self.mathUtil.clone(); let java_arguments = (y / jcall!(allBinaryTiledLayer).getCellWidth(),); let java_result = jcall!(java_receiver).abs(java_arguments.0); java_result };
         let mut i_columnMax: i32 = { let java_receiver = self.mathUtil.clone(); let java_arguments = (x2 / jcall!(allBinaryTiledLayer).getCellHeight(),); let java_result = jcall!(java_receiver).abs(java_arguments.0); java_result } + 1;
         let mut i_rowMax: i32 = { let java_receiver = self.mathUtil.clone(); let java_arguments = (y2 / jcall!(allBinaryTiledLayer).getCellWidth(),); let java_result = jcall!(java_receiver).abs(java_arguments.0); java_result } + 1;
         for columnIndex in (i_columnMin..i_columnMax) {
             for rowIndex in (i_rowMin..i_rowMax) {
-                if jcall!(allBinaryTiledLayer).getColumns() > columnIndex && jcall!(allBinaryTiledLayer).getRows() > rowIndex {
-                    jcall!(geographicMapCellPositionList).add(crate::java_into_object(jcall!(self.geographicMapCellPositionFactory).getAt(columnIndex.clone(), rowIndex.clone())));
+                if ({ let java_value = jcall!(allBinaryTiledLayer).getColumns() > columnIndex; java_value }) && jcall!(allBinaryTiledLayer).getRows() > rowIndex {
+                    { let java_arguments = ({ let java_argument = crate::java::lang::JavaSelf::java_box_reference(jcall!(self.geographicMapCellPositionFactory).getAt(columnIndex.clone(), rowIndex.clone())); java_argument },); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(geographicMapCellPositionList), java_arguments.0) };
                 }
             }
         }
@@ -231,13 +233,13 @@ impl BasicGeographicMap {
         let mut hasChanged: bool = false;
         let mut size: i32 = (cellPositionArray.len() as i32).clone();
         let mut size2: i32 = (cellPositionArray[(0) as usize].len() as i32).clone();
-        let mut xPortion: i32 = jcall!(layer).getXP() / (size - 1);
-        let mut yPortion: i32 = jcall!(layer).getYP() / (size - 1);
+        let mut xPortion: i32 = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(layer)) } / (size - 1);
+        let mut yPortion: i32 = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(layer)) } / (size - 1);
         for index in (0..size) {
             for index2 in (0..size2) {
                 let mut x: i32 = xPortion * index;
                 let mut y: i32 = yPortion * index;
-                cellPositionArray[(index) as usize][(index2) as usize] = self.getCellPositionAtXY(x.clone(), y.clone());
+                cellPositionArray[(index) as usize][(index2) as usize] = { let java_arguments = (x.clone(), y.clone(),); crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn::getCellPositionAtXY(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1) };
                 if !match (&currentCellPositionArray[(index) as usize][(index2) as usize], &cellPositionArray[(index) as usize][(index2) as usize]) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                     hasChanged = true;
                 }
@@ -249,8 +251,8 @@ impl BasicGeographicMap {
 
     // throws Exception
     pub fn getCellTypeAtXY(&mut self, mut x: i32, mut y: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellTypeDyn>>> {
-        let mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = self.getCellPositionAtXY(x.clone(), y.clone());
-        return self.getCellTypeAt(cellPosition.clone());
+        let mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = { let java_arguments = (x.clone(), y.clone(),); crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn::getCellPositionAtXY(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1) };
+        return { let java_arguments = (cellPosition.clone(),); crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn::getCellTypeAt(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
 
@@ -307,6 +309,32 @@ impl BasicGeographicMap {
 
     pub fn getBackgroundBasicColor(&mut self) -> Option<Rc<RefCell<BasicColor>>> {
         return self.base.getBackgroundBasicColor();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn GeographicMapInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn GeographicMapInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " BasicGeographicMap SimpleGeographicMap ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " BasicGeographicMap SimpleGeographicMap ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: SimpleGeographicMap::default_struct(),
+            mathUtil: None,
+            geographicMapCellPositionFactory: None,
+            geographicMapCellPositionFactoryInterface: None,
+            geographicMapCellTypeFactory: None,
+        }
     }
 }
 impl std::ops::Deref for BasicGeographicMap {

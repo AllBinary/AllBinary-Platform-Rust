@@ -21,11 +21,11 @@ pub trait AllBinaryTiledLayerFactoryInterface: std::any::Any + crate::java::lang
     
 
     // throws Exception
-    fn getInstance(&mut self, raceTrackInfo: Option<Rc<RefCell<RaceTrackInfo>>>, raceTrackData: Option<Rc<RefCell<RaceTrackData>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>>;
+    fn getInstance(&mut self, raceTrackInfo: Option<Rc<RefCell<RaceTrackInfo>>>, raceTrackData: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackData::RaceTrackDataDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>>;
     
 
     // throws Exception
-    fn getMiniInstance(&mut self, raceTrackData: Option<Rc<RefCell<RaceTrackData>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>>;
+    fn getMiniInstance(&mut self, raceTrackData: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackData::RaceTrackDataDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>>;
 }
 
 

@@ -75,7 +75,7 @@ impl ImageScaleUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -91,8 +91,8 @@ impl ImageScaleUtil {
             jcall!(self.logUtil).putF(self.NO_COPY.clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
             return originalImage.clone();
         }
-        let mut width: i32 = jcall!(originalImage).getWidth();
-        let mut height: i32 = jcall!(originalImage).getHeight();
+        let mut width: i32 = { let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getWidth(jcall!(originalImage)) };
+        let mut height: i32 = { let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getHeight(jcall!(originalImage)) };
         let mut scaleX: f32 = scaleNominatorX / scaleDenominatorX;
         let mut scaleY: f32 = scaleNominatorY / scaleDenominatorY;
         let mut scaledImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = jcall!(self.imageCopyUtil).createImageWH(originalImage.clone(), (((scaleX * ((width) as f32))) as i32), (((scaleY * ((height) as f32))) as i32), mutable.clone());
@@ -108,10 +108,32 @@ impl ImageScaleUtil {
 
     // throws Exception
     pub fn scale(&mut self, mut originalImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut originalImageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>, mut ximageToShowArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>, mut unused: i32, mut scaleX: f32, mut scaleY: f32, mut maxScaleX: f32, mut maxScaleY: f32, mut mutable: bool) {
-        let mut width: i32 = jcall!(originalImage).getWidth();
-        let mut height: i32 = jcall!(originalImage).getHeight();
+        let mut width: i32 = { let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getWidth(jcall!(originalImage)) };
+        let mut height: i32 = { let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getHeight(jcall!(originalImage)) };
         let mut scaledImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = jcall!(self.imageCopyUtil).createImageWH(originalImage.clone(), (((scaleX * ((width) as f32))) as i32), (((scaleY * ((height) as f32))) as i32), mutable.clone());
         originalImageArray[(0) as usize] = scaledImage.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " ImageScaleUtil ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            imageCopyUtil: None,
+            gameFeatureFactory: None,
+            features: None,
+            NO_COPY: String::new(),
+        }
     }
 }
 

@@ -56,7 +56,7 @@ impl UpgradeDowngradeTouchButtonsBuilder {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -69,10 +69,10 @@ impl UpgradeDowngradeTouchButtonsBuilder {
             let mut basicTouchButtonCellPositionFactory: Option<Rc<RefCell<BasicTouchButtonCellPositionFactory>>> = BasicTouchButtonCellPositionFactory::new();
             if !match (&({ let java_field = jcall!(basicTouchButtonCellPositionFactory).SECOND_FROM_TOP_LEFT.clone(); java_field }), &({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } && !match (&({ let java_field = jcall!(basicTouchButtonCellPositionFactory).SECOND_FROM_TOP_RIGHT.clone(); java_field }), &({ let java_field = jcall!(cellPositionFactory).NONE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 let mut commonButtons: Option<Rc<RefCell<CommonButtons>>> = CommonButtons::getInstance();
-                let mut UP: Option<Rc<RefCell<dyn crate::org::allbinary::input::motion::button::TouchButton::TouchButtonDyn>>> = TouchButton::createButton(({ let java_field = jcall!(BasicTouchInputFactory::BasicTouchInputFactory::getInstance()).SPECIAL_BUTTON_TWO.clone(); java_field }).clone(), TouchButtonUpgradeResource::getInstance(), ({ let java_field = jcall!(commonButtons).NORMAL_BUTTON.clone(); java_field }).clone(), ({ let java_field = jcall!(basicTouchButtonCellPositionFactory).SECOND_FROM_TOP_LEFT.clone(); java_field }).clone(), jcall!(touchButtonLocationHelper).getColumnsRemainderHalf(), jcall!(touchButtonLocationHelper).getRowsRemainderHalf());
-                let mut DOWN: Option<Rc<RefCell<dyn crate::org::allbinary::input::motion::button::TouchButton::TouchButtonDyn>>> = TouchButton::createButton(({ let java_field = jcall!(BasicTouchInputFactory::BasicTouchInputFactory::getInstance()).SPECIAL_BUTTON_ONE.clone(); java_field }).clone(), TouchButtonDowngradeResource::getInstance(), ({ let java_field = jcall!(commonButtons).NORMAL_BUTTON.clone(); java_field }).clone(), ({ let java_field = jcall!(basicTouchButtonCellPositionFactory).SECOND_FROM_TOP_RIGHT.clone(); java_field }).clone(), jcall!(touchButtonLocationHelper).getColumnsRemainderHalf(), jcall!(touchButtonLocationHelper).getRowsRemainderHalf());
-                jcall!(list).add(crate::java_into_object(UP.clone()));
-                jcall!(list).add(crate::java_into_object(DOWN.clone()));
+                let mut UP: Option<Rc<RefCell<dyn crate::org::allbinary::input::motion::button::TouchButton::TouchButtonDyn>>> = TouchButton::createButton({ let java_argument = ({ let java_field = jcall!(BasicTouchInputFactory::BasicTouchInputFactory::getInstance()).SPECIAL_BUTTON_TWO.clone(); java_field }).clone(); java_argument }, { let java_argument = TouchButtonUpgradeResource::getInstance(); java_argument }, ({ let java_field = jcall!(commonButtons).NORMAL_BUTTON.clone(); java_field }).clone(), ({ let java_field = jcall!(basicTouchButtonCellPositionFactory).SECOND_FROM_TOP_LEFT.clone(); java_field }).clone(), { let java_argument = jcall!(touchButtonLocationHelper).getColumnsRemainderHalf(); java_argument }, { let java_argument = jcall!(touchButtonLocationHelper).getRowsRemainderHalf(); java_argument });
+                let mut DOWN: Option<Rc<RefCell<dyn crate::org::allbinary::input::motion::button::TouchButton::TouchButtonDyn>>> = TouchButton::createButton({ let java_argument = ({ let java_field = jcall!(BasicTouchInputFactory::BasicTouchInputFactory::getInstance()).SPECIAL_BUTTON_ONE.clone(); java_field }).clone(); java_argument }, { let java_argument = TouchButtonDowngradeResource::getInstance(); java_argument }, ({ let java_field = jcall!(commonButtons).NORMAL_BUTTON.clone(); java_field }).clone(), ({ let java_field = jcall!(basicTouchButtonCellPositionFactory).SECOND_FROM_TOP_RIGHT.clone(); java_field }).clone(), { let java_argument = jcall!(touchButtonLocationHelper).getColumnsRemainderHalf(); java_argument }, { let java_argument = jcall!(touchButtonLocationHelper).getRowsRemainderHalf(); java_argument });
+                { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(UP.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(list), java_arguments.0) };
+                { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(DOWN.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(list), java_arguments.0) };
             }
             return Some(list.clone());
         })) {
@@ -85,6 +85,19 @@ impl UpgradeDowngradeTouchButtonsBuilder {
             None
             }
         };if let Some(java_return) = java_try_result { return java_return; }unreachable!("try statement")
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " UpgradeDowngradeTouchButtonsBuilder BaseTouchInput ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::input::motion::button::BaseTouchInput::BaseTouchInputDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::input::motion::button::BaseTouchInput::BaseTouchInputDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " UpgradeDowngradeTouchButtonsBuilder BaseTouchInput ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::input::motion::button::BaseTouchInput::BaseTouchInputDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::input::motion::button::BaseTouchInput::BaseTouchInputDyn>>));
+        }
+        this
     }
 }
 impl std::ops::Deref for UpgradeDowngradeTouchButtonsBuilder {

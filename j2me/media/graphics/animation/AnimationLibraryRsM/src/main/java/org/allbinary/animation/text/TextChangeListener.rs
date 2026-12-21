@@ -28,7 +28,7 @@ macro_rules! jcall {
 pub struct TextChangeListener {
 }
 
-pub static TextChangeListener_instance: crate::JavaStatic<Option<Rc<RefCell<TextChangeListener>>>> = crate::JavaStatic::new(|| TextChangeListener::new());
+pub static TextChangeListener_instance: crate::JavaStatic<Option<Rc<RefCell<dyn TextChangeListenerDyn>>>> = crate::JavaStatic::new(|| TextChangeListener::new().map(|reference| reference as Rc<RefCell<dyn TextChangeListenerDyn>>));
 
 impl TextChangeListener {
 
@@ -47,12 +47,28 @@ impl TextChangeListener {
     }
     
 
-    pub fn getInstance() -> Option<Rc<RefCell<TextChangeListener>>> {
+    pub fn getInstance() -> Option<Rc<RefCell<dyn TextChangeListenerDyn>>> {
         return TextChangeListener_instance.with(Clone::clone).clone();
     }
     
 
     pub fn onMeasure(&mut self) {
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
+pub trait TextChangeListenerDyn: std::any::Any {
+    fn as_TextChangeListener(&self) -> &TextChangeListener;
+    fn as_TextChangeListener_mut(&mut self) -> &mut TextChangeListener;
+    fn onMeasure(&mut self) { TextChangeListener::onMeasure(self.as_TextChangeListener_mut()) }
+}
+impl TextChangeListenerDyn for TextChangeListener {
+    fn as_TextChangeListener(&self) -> &TextChangeListener { self }
+    fn as_TextChangeListener_mut(&mut self) -> &mut TextChangeListener { self }
+}
+
 

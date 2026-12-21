@@ -59,6 +59,12 @@ impl WaypointRunnableLogHelper {
 
     pub fn end(&mut self, mut pathFindingLayerInterface: Option<Rc<RefCell<dyn PathFindingLayerInterface>>>) {
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 pub trait WaypointRunnableLogHelperDyn: std::any::Any {
     fn as_WaypointRunnableLogHelper(&self) -> &WaypointRunnableLogHelper;

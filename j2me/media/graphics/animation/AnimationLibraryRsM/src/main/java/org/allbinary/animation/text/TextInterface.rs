@@ -29,7 +29,7 @@ macro_rules! jcall {
 pub trait TextInterface: std::any::Any + crate::java::lang::Object::JavaObjectToString {
     
 
-    fn setTextWithOnMeasure(&mut self, text: String, textChangeListener: Option<Rc<RefCell<TextChangeListener>>>);
+    fn setTextWithOnMeasure(&mut self, text: String, textChangeListener: Option<Rc<RefCell<dyn crate::org::allbinary::animation::text::TextChangeListener::TextChangeListenerDyn>>>);
     
 
     fn getText(&mut self) -> String;

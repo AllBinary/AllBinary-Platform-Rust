@@ -65,14 +65,14 @@ impl DownKeyEventHandler {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
     pub fn removeAllListeners(&mut self) {
         self.base.removeAllListeners();
         for index in (0..=(DownKeyEventHandler_instanceArray.with(Clone::clone).len() as i32) - 1).rev() {
-            jcall!(DownKeyEventHandler_instanceArray.with(Clone::clone)[(index) as usize]).as_DownKeyEventHandlerBase_mut().removeAllListeners();
+            { let java_arguments = (); crate::org::allbinary::logic::util::event::handler::BasicEventHandlerInterface::BasicEventHandlerInterface::removeAllListeners(jcall!(DownKeyEventHandler_instanceArray.with(Clone::clone)[(index) as usize])) };
         }
     }
     
@@ -89,8 +89,26 @@ impl DownKeyEventHandler {
     pub fn removeListener(&mut self, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
         { let java_arguments = (eventListenerInterface.clone(),); self.base.removeListener(java_arguments.0) };
         for index in (0..=(DownKeyEventHandler_instanceArray.with(Clone::clone).len() as i32) - 1).rev() {
-            jcall!(DownKeyEventHandler_instanceArray.with(Clone::clone)[(index) as usize]).as_DownKeyEventHandlerBase_mut().removeListener(eventListenerInterface.clone());
+            { let java_arguments = (eventListenerInterface.clone(),); crate::org::allbinary::logic::util::event::handler::BasicEventHandlerInterface::BasicEventHandlerInterface::removeListener(jcall!(DownKeyEventHandler_instanceArray.with(Clone::clone)[(index) as usize]), java_arguments.0) };
         }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandlerInterface::BasicEventHandlerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandlerInterface::BasicEventHandlerInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " DownKeyEventHandler DownKeyEventHandlerBase BasicEventHandler ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::event::DownKeyEventHandlerBase::DownKeyEventHandlerBaseDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::event::DownKeyEventHandlerBase::DownKeyEventHandlerBaseDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " DownKeyEventHandler DownKeyEventHandlerBase BasicEventHandler ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::event::DownKeyEventHandlerBase::DownKeyEventHandlerBaseDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::event::DownKeyEventHandlerBase::DownKeyEventHandlerBaseDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " DownKeyEventHandler DownKeyEventHandlerBase BasicEventHandler ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>>));
+        }
+        this
     }
 }
 impl std::ops::Deref for DownKeyEventHandler {

@@ -54,11 +54,11 @@ impl TerrainEventHandler {
 
     pub fn getInstance(mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<TerrainEventHandler>>> {
         let mut eventHandlerCanBeNull: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(unsafe { TerrainEventHandler_hashtable.clone() }).get(anyType.clone());
-        if eventHandlerCanBeNull.is_none() {
-            eventHandlerCanBeNull = crate::java_into_object(TerrainEventHandler::new());
+        if crate::java::lang::JavaSelf::java_is_null(&(eventHandlerCanBeNull)) {
+            eventHandlerCanBeNull = crate::java::lang::JavaSelf::java_box_reference(TerrainEventHandler::new());
             jcall!(unsafe { TerrainEventHandler_hashtable.clone() }).put(anyType.clone(), eventHandlerCanBeNull.clone());
         }
-        return { let java_object = (eventHandlerCanBeNull).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<TerrainEventHandler>>>>().expect("ClassCastException").clone()) };
+        return { let java_object = (eventHandlerCanBeNull).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(parent) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>>>>() { return parent.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<TerrainEventHandler, _>(parent).expect("ClassCastException: incompatible Java class")); } boxed.downcast_ref::<Option<Rc<RefCell<TerrainEventHandler>>>>().expect("ClassCastException").clone() }) };
     }
     
 
@@ -72,25 +72,25 @@ impl TerrainEventHandler {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
     pub fn addListener(&mut self, mut terrainEventListener: Option<Rc<RefCell<TerrainEventListener>>>) {
-        if !jcall!(self.list).contains(crate::java_into_object(terrainEventListener.clone())) {
-            jcall!(self.list).add(crate::java_into_object(terrainEventListener.clone()));
+        if !jcall!(self.list).contains(crate::java::lang::JavaSelf::java_box_reference(terrainEventListener.clone())) {
+            { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(terrainEventListener.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(self.list), java_arguments.0) };
         }
     }
     
 
     pub fn removeAllListeners(&mut self) {
-        jcall!(self.list).clear();
+        { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::clear(jcall!(self.list)) };
         self.base.removeAllListeners();
     }
     
 
     pub fn removeListener(&mut self, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
-        jcall!(self.list).remove(crate::java_into_object(eventListenerInterface.clone()));
+        jcall!(self.list).remove(crate::java::lang::JavaSelf::java_box_reference(eventListenerInterface.clone()));
         { let java_arguments = (eventListenerInterface.clone(),); self.base.removeListener(java_arguments.0) };
     }
     
@@ -98,10 +98,10 @@ impl TerrainEventHandler {
     // throws Exception
     pub fn fireEvent(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) {
         {
-            let mut index: i32 = jcall!(self.list).size();
+            let mut index: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.list)) };
             while { index -= 1; index } >= 0 {
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                let mut terrainEventListener: Option<Rc<RefCell<TerrainEventListener>>> = { let java_object = (jcall!(self.list).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<TerrainEventListener>>>>().expect("ClassCastException").clone()) };
+                let mut terrainEventListener: Option<Rc<RefCell<TerrainEventListener>>> = { let java_object = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(self.list), java_arguments.0) }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::<Option<Rc<RefCell<TerrainEventListener>>>>().expect("ClassCastException").clone() }) };
                 jcall!(terrainEventListener).onTerrainEvent((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<TerrainEvent>() }, "ClassCastException: not a TerrainEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<TerrainEvent>) } }));
             })) {
                 Ok(_) => {}
@@ -119,8 +119,22 @@ impl TerrainEventHandler {
 
     // throws Exception
     pub fn process(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
-        let mut terrainEventListenerInterface: Option<Rc<RefCell<dyn TerrainEventListenerInterface>>> = (|| -> Option<Rc<RefCell<dyn TerrainEventListenerInterface>>> { panic!("ClassCastException: a Rust dyn EventListenerInterface cannot be cast to dyn TerrainEventListenerInterface") })();
+        let mut terrainEventListenerInterface: Option<Rc<RefCell<dyn TerrainEventListenerInterface>>> = { let source = (eventListenerInterface).clone(); source.as_ref().map(|reference| crate::java::lang::JavaSelf::java_interface_cast::<dyn TerrainEventListenerInterface, _>(&source).expect("ClassCastException: incompatible Java interface")) };
         jcall!(terrainEventListenerInterface).onTerrainEvent((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<TerrainEvent>() }, "ClassCastException: not a TerrainEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<TerrainEvent>) } }));
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandlerInterface::BasicEventHandlerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandlerInterface::BasicEventHandlerInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " TerrainEventHandler BasicEventHandler ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " TerrainEventHandler BasicEventHandler ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>>));
+        }
+        this
     }
 }
 impl std::ops::Deref for TerrainEventHandler {

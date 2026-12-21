@@ -60,9 +60,18 @@ impl RaceGameStateFactory {
 
     pub fn getInstance() -> Option<Rc<RefCell<RaceGameStateFactory>>> {
         if match (&unsafe { RaceGameStateFactory_instance.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            unsafe { *RaceGameStateFactory_instance = crate::java_into_object(RaceGameStateFactory::new()) };
+            unsafe { *RaceGameStateFactory_instance = crate::java::lang::JavaSelf::java_box_reference(RaceGameStateFactory::new()) };
         }
-        return { let java_object = (unsafe { RaceGameStateFactory_instance.clone() }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<RaceGameStateFactory>>>>().expect("ClassCastException").clone()) };
+        return { let java_object = (unsafe { RaceGameStateFactory_instance.clone() }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::<Option<Rc<RefCell<RaceGameStateFactory>>>>().expect("ClassCastException").clone() }) };
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            START_GAME_STATE: None,
+            YELLOW_LIGHT_GAME_STATE: None,
+            RED_LIGHT_GAME_STATE: None,
+        }
     }
 }
 

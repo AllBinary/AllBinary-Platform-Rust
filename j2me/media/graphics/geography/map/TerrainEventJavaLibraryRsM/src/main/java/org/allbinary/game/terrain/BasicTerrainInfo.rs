@@ -31,7 +31,7 @@ pub struct BasicTerrainInfo {
     pub angle: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>>,
 }
 
-pub static BasicTerrainInfo_NULL_BASIC_TERRAIN_INFO: crate::JavaStatic<Option<Rc<RefCell<BasicTerrainInfo>>>> = crate::JavaStatic::new(|| BasicTerrainInfo::new(({ let java_field = jcall!(AngleFactory::getInstance()).NOT_ANGLE.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>)));
+pub static BasicTerrainInfo_NULL_BASIC_TERRAIN_INFO: crate::JavaStatic<Option<Rc<RefCell<BasicTerrainInfo>>>> = crate::JavaStatic::new(|| BasicTerrainInfo::new({ let java_argument = ({ let java_field = jcall!(AngleFactory::getInstance()).NOT_ANGLE.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>); java_argument }));
 
 impl BasicTerrainInfo {
 
@@ -60,6 +60,13 @@ impl BasicTerrainInfo {
 
     pub fn setAngle(&mut self, mut angle: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>>) {
         self.angle = angle.clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            angle: None,
+        }
     }
 }
 

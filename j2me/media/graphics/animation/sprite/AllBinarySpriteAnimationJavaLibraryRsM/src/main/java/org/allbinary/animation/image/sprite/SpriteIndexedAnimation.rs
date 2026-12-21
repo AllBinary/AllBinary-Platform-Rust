@@ -39,7 +39,7 @@ macro_rules! jcall {
 
 pub struct SpriteIndexedAnimation {
     pub base: IndexedAnimation,
-    pub sprite: Option<Rc<RefCell<Sprite>>>,
+    pub sprite: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::game::Sprite::SpriteDyn>>>,
     pub image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>,
     pub basicColorArray: Vec<Option<Rc<RefCell<BasicColor>>>>,
 }
@@ -74,14 +74,14 @@ impl crate::org::allbinary::graphics::paint::LocationPaintableInterface::Locatio
 impl SpriteIndexedAnimation {
     
 
-    pub fn new_struct(mut sprite: Option<Rc<RefCell<Sprite>>>, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut basicColorArray: Vec<Option<Rc<RefCell<BasicColor>>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Self {
+    pub fn new_struct(mut sprite: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::game::Sprite::SpriteDyn>>>, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut basicColorArray: Vec<Option<Rc<RefCell<BasicColor>>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Self {
         let mut java_value = Self::default_struct();
         java_value.init_struct(sprite, image, basicColorArray, animationBehavior);
         java_value
     }
 
     // The Java constructor on the object (two-phase construction: this is registered)
-    pub fn init_struct(&mut self, mut sprite: Option<Rc<RefCell<Sprite>>>, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut basicColorArray: Vec<Option<Rc<RefCell<BasicColor>>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) {
+    pub fn init_struct(&mut self, mut sprite: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::game::Sprite::SpriteDyn>>>, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut basicColorArray: Vec<Option<Rc<RefCell<BasicColor>>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) {
         let this: &mut Self = self;
     this.base = IndexedAnimation::new_struct(animationBehavior.clone());
         // super(...) is in the struct literal above
@@ -93,7 +93,7 @@ impl SpriteIndexedAnimation {
         }
     }
 
-    pub fn new(mut sprite: Option<Rc<RefCell<Sprite>>>, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut basicColorArray: Vec<Option<Rc<RefCell<BasicColor>>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Option<Rc<RefCell<Self>>> {
+    pub fn new(mut sprite: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::game::Sprite::SpriteDyn>>>, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut basicColorArray: Vec<Option<Rc<RefCell<BasicColor>>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Option<Rc<RefCell<Self>>> {
         let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(sprite, image, basicColorArray, animationBehavior);
         this
@@ -128,23 +128,23 @@ impl SpriteIndexedAnimation {
     pub fn paintFrame(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut frame: i32, mut x: i32, mut y: i32) {
         { let java_arguments = (frame.clone(),); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::setFrame(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::image::sprite::SpriteIndexedAnimation::SpriteIndexedAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         jcall!(self.sprite).setPosition(x.clone(), y.clone());
-        jcall!(self.sprite).paint(graphics.clone());
+        { let java_arguments = (graphics.clone(),); crate::javax::microedition::lcdui::game::Layer::LayerDyn::paint(jcall!(self.sprite), java_arguments.0) };
     }
     
 
     pub fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) {
         jcall!(self.sprite).setPosition(x.clone(), y.clone());
-        jcall!(self.sprite).paint(graphics.clone());
+        { let java_arguments = (graphics.clone(),); crate::javax::microedition::lcdui::game::Layer::LayerDyn::paint(jcall!(self.sprite), java_arguments.0) };
     }
     
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        jcall!(self.sprite).paint(graphics.clone());
+        { let java_arguments = (graphics.clone(),); crate::javax::microedition::lcdui::game::Layer::LayerDyn::paint(jcall!(self.sprite), java_arguments.0) };
     }
     
 
     pub fn nextFrame(&mut self) {
-        jcall!(self.sprite).nextFrame();
+        { let java_arguments = (); crate::javax::microedition::lcdui::game::Sprite::SpriteDyn::nextFrame(jcall!(self.sprite)) };
     }
     
 
@@ -159,17 +159,17 @@ impl SpriteIndexedAnimation {
     
 
     pub fn setFrame(&mut self, mut frame: i32) {
-        jcall!(self.sprite).setFrame(frame.clone());
+        { let java_arguments = (frame.clone(),); crate::javax::microedition::lcdui::game::Sprite::SpriteDyn::setFrame(jcall!(self.sprite), java_arguments.0) };
     }
     
 
     pub fn getFrame(&mut self) -> i32 {
-        return jcall!(self.sprite).getFrame();
+        return { let java_arguments = (); crate::javax::microedition::lcdui::game::Sprite::SpriteDyn::getFrame(jcall!(self.sprite)) };
     }
     
 
     pub fn isLastFrame(&mut self) -> bool {
-        if ({ let java_value = jcall!(self.sprite).getFrame(); java_value }) == { let java_arguments = (); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::getSize(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::image::sprite::SpriteIndexedAnimation::SpriteIndexedAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } - 1 {
+        if ({ let java_value = { let java_arguments = (); crate::javax::microedition::lcdui::game::Sprite::SpriteDyn::getFrame(jcall!(self.sprite)) }; java_value }) == { let java_arguments = (); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::getSize(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::image::sprite::SpriteIndexedAnimation::SpriteIndexedAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } - 1 {
             return true;
         } else {
             return false;

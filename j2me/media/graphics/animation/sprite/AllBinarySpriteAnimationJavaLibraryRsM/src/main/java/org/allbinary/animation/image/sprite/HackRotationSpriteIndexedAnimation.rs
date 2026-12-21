@@ -36,7 +36,7 @@ macro_rules! jcall {
 
 pub struct HackRotationSpriteIndexedAnimation {
     pub base: RotationAnimation,
-    pub sprite: Option<Rc<RefCell<Sprite>>>,
+    pub sprite: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::game::Sprite::SpriteDyn>>>,
     pub image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>,
 }
 
@@ -75,7 +75,7 @@ impl crate::org::allbinary::graphics::paint::LocationPaintableInterface::Locatio
 impl HackRotationSpriteIndexedAnimation {
     
 
-    pub fn new_struct(mut sprite: Option<Rc<RefCell<Sprite>>>, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut angleInfo: Option<Rc<RefCell<AngleInfo>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Self {
+    pub fn new_struct(mut sprite: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::game::Sprite::SpriteDyn>>>, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut angleInfo: Option<Rc<RefCell<AngleInfo>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Self {
         let mut this = Self {
             base: RotationAnimation::new_struct(angleInfo.clone(), { let java_argument = CircularIndexUtil::createInstance(360 / ((jcall!({ let receiver = jcall!(angleInfo).getAngleIncrementInfo(); receiver }).getAngleIncrement()) as i32)); java_argument }, animationBehavior.clone()),
             sprite: None,
@@ -87,7 +87,7 @@ impl HackRotationSpriteIndexedAnimation {
         this
     }
 
-    pub fn new(mut sprite: Option<Rc<RefCell<Sprite>>>, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut angleInfo: Option<Rc<RefCell<AngleInfo>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Option<Rc<RefCell<Self>>> {
+    pub fn new(mut sprite: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::game::Sprite::SpriteDyn>>>, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut angleInfo: Option<Rc<RefCell<AngleInfo>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Option<Rc<RefCell<Self>>> {
         Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(sprite, image, angleInfo, animationBehavior)))))
     }
     
@@ -111,12 +111,12 @@ impl HackRotationSpriteIndexedAnimation {
     
 
     pub fn paint(&mut self, mut g: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        jcall!(self.sprite).paint(g.clone());
+        { let java_arguments = (g.clone(),); crate::javax::microedition::lcdui::game::Layer::LayerDyn::paint(jcall!(self.sprite), java_arguments.0) };
     }
     
 
     pub fn nextRotation(&mut self) {
-        jcall!(self.sprite).nextFrame();
+        { let java_arguments = (); crate::javax::microedition::lcdui::game::Sprite::SpriteDyn::nextFrame(jcall!(self.sprite)) };
     }
     
 
@@ -131,12 +131,12 @@ impl HackRotationSpriteIndexedAnimation {
     
 
     pub fn setFrame(&mut self, mut frame: i32) {
-        jcall!(self.sprite).setFrame(frame.clone());
+        { let java_arguments = (frame.clone(),); crate::javax::microedition::lcdui::game::Sprite::SpriteDyn::setFrame(jcall!(self.sprite), java_arguments.0) };
     }
     
 
     pub fn getFrame(&mut self) -> i32 {
-        return jcall!(self.sprite).getFrame();
+        return { let java_arguments = (); crate::javax::microedition::lcdui::game::Sprite::SpriteDyn::getFrame(jcall!(self.sprite)) };
     }
     
 

@@ -92,7 +92,7 @@ impl PlayerComposite {
     }
 
     pub fn new(mut player: Option<Rc<RefCell<dyn Player>>>, mut repeatTime: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(player, repeatTime))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(player, repeatTime)))))
     }
     
 
@@ -227,13 +227,37 @@ impl PlayerComposite {
     
 
     pub fn setVolume(&mut self, mut leftVolume: i32, mut rightVolume: i32) {
-        let mut controllable2: Option<Rc<RefCell<dyn Controllable2>>> = ((|| -> Option<Rc<RefCell<dyn Controllable2>>> { panic!("ClassCastException: a Rust dyn Player cannot be cast to Controllable2") })());
+        let mut controllable2: Option<Rc<RefCell<dyn Controllable2>>> = ({ let reference = (self.player).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn Controllable2, _>(&reference).expect("ClassCastException: unregistered Java interface")) });
         jcall!(controllable2).setVolume(leftVolume.clone(), rightVolume.clone());
     }
     
 
     pub fn getPlayerP(&mut self) -> Option<Rc<RefCell<dyn Player>>> {
         return self.player.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn Controllable>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn Controllable>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn Player>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn Player>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::media::Player::Player>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " PlayerComposite ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            player: None,
+            timeElapsedHelper: None,
+            gameTickTimeDelayHelper: None,
+        }
     }
 }
 

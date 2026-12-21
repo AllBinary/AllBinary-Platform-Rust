@@ -52,18 +52,18 @@ impl UpgradableWideRTSLayerPaintable {
     }
 
     pub fn new(mut upgradableRTSLayerHudPaintable: Option<Rc<RefCell<UpgradableRTSLayerHudPaintable>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(upgradableRTSLayerHudPaintable))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(upgradableRTSLayerHudPaintable)))))
     }
     
 
     pub fn update(&mut self, mut rtsLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>>) {
         { let java_arguments = (rtsLayer.clone(),); self.base.update(java_arguments.0) };
-        { let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(self.getUpgradeCost()).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone()).append(self.getDownGradeCost()).toString(); java_argument },); self.setCost(java_arguments.0) };
+        { let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append({ let java_argument = self.getUpgradeCost(); java_argument }).append(({ let java_field = jcall!(CommonSeps::getInstance()).SPACE.clone(); java_field }).clone()).append({ let java_argument = self.getDownGradeCost(); java_argument }).toString(); java_argument },); self.setCost(java_arguments.0) };
     }
     
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        jcall!(graphics).drawString(self.getCost(), ({ let java_field = jcall!(self.upgradableRTSLayerHudPaintable).textX.clone(); java_field }).clone(), ({ let java_field = jcall!(self.upgradableRTSLayerHudPaintable).costY.clone(); java_field }).clone(), 0);
+        { let java_receiver = graphics.clone(); let java_arguments = ({ let java_argument = self.getCost(); java_argument }, ({ let java_field = jcall!(self.upgradableRTSLayerHudPaintable).textX.clone(); java_field }).clone(), ({ let java_field = jcall!(self.upgradableRTSLayerHudPaintable).costY.clone(); java_field }).clone(), 0,); jcall!(java_receiver).drawString(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
     }
     
 
@@ -74,6 +74,32 @@ impl UpgradableWideRTSLayerPaintable {
 
     pub fn getCost(&mut self) -> String {
         return self.cost.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " UpgradableWideRTSLayerPaintable RTSLayerCompositePaintable Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::RTSLayerCompositePaintable::RTSLayerCompositePaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayerCompositePaintable::RTSLayerCompositePaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " UpgradableWideRTSLayerPaintable RTSLayerCompositePaintable Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::RTSLayerCompositePaintable::RTSLayerCompositePaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayerCompositePaintable::RTSLayerCompositePaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " UpgradableWideRTSLayerPaintable RTSLayerCompositePaintable Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: RTSLayerCompositePaintable::default_struct(),
+            cost: String::new(),
+        }
     }
 }
 impl std::ops::Deref for UpgradableWideRTSLayerPaintable {

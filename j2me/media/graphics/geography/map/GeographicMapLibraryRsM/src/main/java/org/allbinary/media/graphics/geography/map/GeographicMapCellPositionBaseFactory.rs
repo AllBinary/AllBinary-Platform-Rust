@@ -53,6 +53,12 @@ impl GeographicMapCellPositionBaseFactory {
     pub fn getInstance(&mut self, mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory::BasicGeographicMapCellPositionFactoryDyn>>> {
         return BasicGeographicMapCellPositionFactory::new(geographicMapInterface.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory::BasicGeographicMapCellPositionFactoryDyn>>);
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 pub trait GeographicMapCellPositionBaseFactoryDyn: std::any::Any {
     fn as_GeographicMapCellPositionBaseFactory(&self) -> &GeographicMapCellPositionBaseFactory;

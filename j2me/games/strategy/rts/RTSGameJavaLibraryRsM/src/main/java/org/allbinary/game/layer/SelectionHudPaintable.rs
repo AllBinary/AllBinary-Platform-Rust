@@ -74,45 +74,37 @@ impl SelectionHudPaintable {
     
 
     pub fn new_struct() -> Self {
-        let mut this = Self {
-            base: InitUpdatePaintable::new_struct(),
-            y: 0,
-            primitiveLongUtil: None,
-            updateMyFontProcessor: None,
-            myFontProcessor: None,
-            x: 0,
-            textX: 0,
-            imageX: 0,
-            basicColor: None,
-            color: 0,
-            width: 0,
-            height: 0,
-            name: String::new(),
-            animationInterface: None,
-            backgroundColor: 0,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct();
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self) {
+        let this: &mut Self = self;
+    this.base = InitUpdatePaintable::new_struct();
         this.y = ({ let java_field = jcall!(CommonButtons::getInstance()).STANDARD_BUTTON_SIZE.clone(); java_field }) + 17;
+        this.updateMyFontProcessor = UpdateMyFontProcessor::new(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*this)))).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>);
         this.myFontProcessor = this.updateMyFontProcessor.clone();
         this.basicColor = ({ let java_field = jcall!(BasicColorFactory::getInstance()).BLACK.clone(); java_field }).clone();
         this.name = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         this.animationInterface = jcall!(NullAnimationFactory::getFactoryInstance()).getInstance(0);
         this.backgroundColor = jcall!(({ let java_field = jcall!(BasicColorFactory::getInstance()).GREY.clone(); java_field })).intValue();
-        this.update();
+        { let java_arguments = (); crate::org::allbinary::graphics::paint::InitUpdatePaintable::InitUpdatePaintableDyn::update(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this)) };
         this.primitiveLongUtil = { let java_value = (PrimitiveLongUtil::createPowerOfTen(10000)).clone(); java_value };
-        this
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct())));
-        jcall!(this).updateMyFontProcessor = UpdateMyFontProcessor::new(this.clone().map(|reference| reference as Rc<RefCell<dyn UpdateMyFontInterface>>)).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>);
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
         this
     }
     
 
     pub fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
         let mut commonButtons: Option<Rc<RefCell<CommonButtons>>> = CommonButtons::getInstance();
-        let mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = jcall!(graphics).getFont();
-        { let java_arguments = (({ let java_field = jcall!(commonButtons).STANDARD_BUTTON_SIZE.clone(); java_field }) + jcall!(font).getHeight(),); self.setHeight(java_arguments.0) };
+        let mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = { let java_arguments = (); crate::javax::microedition::lcdui::Graphics::GraphicsDyn::getFont(jcall!(graphics)) };
+        { let java_arguments = (({ let java_field = jcall!(commonButtons).STANDARD_BUTTON_SIZE.clone(); java_field }) + crate::javax::microedition::lcdui::Font::Font::getHeightOnReference((font).clone()),); crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn::setHeight(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         self.myFontProcessor = { let java_value = (MyFontProcessor::getInstance()).clone(); java_value };
     }
     
@@ -122,9 +114,9 @@ impl SelectionHudPaintable {
         let mut touchButtonLocationHelper: Option<Rc<RefCell<TouchButtonLocationHelper>>> = TouchButtonLocationHelper::new();
         let mut displayInfoSingleton: Option<Rc<RefCell<DisplayInfoSingleton>>> = DisplayInfoSingleton::getInstance();
         self.x = { let java_value = (({ let java_field = jcall!(commonButtons).STANDARD_BUTTON_SIZE.clone(); java_field }) + jcall!(touchButtonLocationHelper).getColumnsRemainderHalf()).clone(); java_value };
-        self.textX = self.getX() + 4;
-        self.width = { let java_value = (({ let java_value = jcall!(displayInfoSingleton).getLastWidth(); java_value }) - self.getX() * 2).clone(); java_value };
-        self.imageX = { let java_value = (self.getWidth() + ({ let java_value = jcall!(touchButtonLocationHelper).getColumnsRemainderHalf(); java_value }) - 10).clone(); java_value };
+        self.textX = { let java_arguments = (); crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn::getX(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } + 4;
+        self.width = { let java_value = (({ let java_value = jcall!(displayInfoSingleton).getLastWidth(); java_value }) - { let java_arguments = (); crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn::getX(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } * 2).clone(); java_value };
+        self.imageX = { let java_value = (({ let java_value = { let java_arguments = (); crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn::getWidth(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_value }) + ({ let java_value = jcall!(touchButtonLocationHelper).getColumnsRemainderHalf(); java_value }) - 10).clone(); java_value };
         self.myFontProcessor = self.updateMyFontProcessor.clone();
     }
     
@@ -164,7 +156,7 @@ impl SelectionHudPaintable {
 
     pub fn setBasicColorP(&mut self, mut basicColor: Option<Rc<RefCell<BasicColor>>>) {
         self.basicColor = basicColor.clone();
-        { let java_arguments = (jcall!(basicColor).intValue(),); self.setColor(java_arguments.0) };
+        { let java_arguments = (jcall!(basicColor).intValue(),); crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn::setColor(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
 
@@ -204,11 +196,55 @@ impl SelectionHudPaintable {
     
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        jcall!(self.myFontProcessor).process(graphics.clone());
+        { if matches!((&self.myFontProcessor,&self.updateMyFontProcessor),(Some(current),Some(update)) if std::ptr::addr_eq(Rc::as_ptr(current),Rc::as_ptr(update))) { crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface::updateMeasurement(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self)), self), graphics.clone()); } else { jcall!(self.myFontProcessor).process(graphics.clone()); } };
         jcall!(graphics).setColor(self.backgroundColor.clone());
-        jcall!(graphics).drawRect(self.getX(), self.y.clone(), self.getWidth(), self.getHeight());
-        jcall!(graphics).setColor(self.getColor());
-        jcall!(graphics).drawString(self.getName(), self.textX.clone(), self.y.clone(), 0);
+        { let java_receiver = graphics.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn::getX(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument }, self.y.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn::getWidth(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn::getHeight(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument },); jcall!(java_receiver).drawRect(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+        { let java_receiver = graphics.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn::getColor(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument },); jcall!(java_receiver).setColor(java_arguments.0); };
+        { let java_receiver = graphics.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn::getName(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument }, self.textX.clone(), self.y.clone(), 0,); jcall!(java_receiver).drawString(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn UpdateMyFontInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::InitUpdatePaintableInterface::InitUpdatePaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::InitUpdatePaintableInterface::InitUpdatePaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::init::InitInterface::InitInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::init::InitInterface::InitInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::init::UpdateInterface::UpdateInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::init::UpdateInterface::UpdateInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " SelectionHudPaintable InitUpdatePaintable Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::SelectionHudPaintable::SelectionHudPaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::InitUpdatePaintable::InitUpdatePaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::InitUpdatePaintable::InitUpdatePaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " SelectionHudPaintable InitUpdatePaintable Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::InitUpdatePaintable::InitUpdatePaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::InitUpdatePaintable::InitUpdatePaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " SelectionHudPaintable InitUpdatePaintable Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: InitUpdatePaintable::new_struct(),
+            y: 0,
+            primitiveLongUtil: None,
+            updateMyFontProcessor: None,
+            myFontProcessor: None,
+            x: 0,
+            textX: 0,
+            imageX: 0,
+            basicColor: None,
+            color: 0,
+            width: 0,
+            height: 0,
+            name: String::new(),
+            animationInterface: None,
+            backgroundColor: 0,
+        }
     }
 }
 impl std::ops::Deref for SelectionHudPaintable {

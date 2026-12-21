@@ -60,8 +60,8 @@ impl ReverseVelocityBoundsVisitor {
         };
         this.logUtil = LogUtil::getInstance();
         this.layerInterface = layerInterface.clone();
-        let mut velocityInterfaceCompositeInterface: Option<Rc<RefCell<dyn VelocityInterfaceCompositeInterface>>> = (|| -> Option<Rc<RefCell<dyn VelocityInterfaceCompositeInterface>>> { panic!("ClassCastException: a Rust dyn LayerInterface cannot be cast to dyn VelocityInterfaceCompositeInterface") })();
-        this.velocityInterface = { let java_value = (panic!("ClassCastException: a Rust dyn BasicVelocityProperties cannot be cast to VelocityInterface")).clone(); java_value };
+        let mut velocityInterfaceCompositeInterface: Option<Rc<RefCell<dyn VelocityInterfaceCompositeInterface>>> = { let source = (layerInterface).clone(); source.as_ref().map(|reference| crate::java::lang::JavaSelf::java_interface_cast::<dyn VelocityInterfaceCompositeInterface, _>(&source).expect("ClassCastException: incompatible Java interface")) };
+        this.velocityInterface = { let java_value = ({ let reference = (jcall!(velocityInterfaceCompositeInterface).getVelocityProperties()).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn VelocityInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) }).clone(); java_value };
         this
     }
 
@@ -81,30 +81,48 @@ impl ReverseVelocityBoundsVisitor {
     
 
     pub fn minX(&mut self) {
-        if jcall!(jcall!(self.velocityInterface).getVelocityXBasicDecimalP()).getUnscaled() < 0_i64 {
-            jcall!(jcall!(self.velocityInterface).getVelocityXBasicDecimalP()).multiplyint(-1);
+        if jcall!({ let receiver = jcall!(self.velocityInterface).getVelocityXBasicDecimalP(); receiver }).getUnscaled() < 0_i64 {
+            jcall!({ let receiver = jcall!(self.velocityInterface).getVelocityXBasicDecimalP(); receiver }).multiplyint(-1);
         }
     }
     
 
     pub fn maxX(&mut self) {
-        if jcall!(jcall!(self.velocityInterface).getVelocityXBasicDecimalP()).getUnscaled() > 0_i64 {
-            jcall!(jcall!(self.velocityInterface).getVelocityXBasicDecimalP()).multiplyint(-1);
+        if jcall!({ let receiver = jcall!(self.velocityInterface).getVelocityXBasicDecimalP(); receiver }).getUnscaled() > 0_i64 {
+            jcall!({ let receiver = jcall!(self.velocityInterface).getVelocityXBasicDecimalP(); receiver }).multiplyint(-1);
         }
     }
     
 
     pub fn minY(&mut self) {
-        if jcall!(jcall!(self.velocityInterface).getVelocityYBasicDecimalP()).getUnscaled() < 0_i64 {
-            jcall!(jcall!(self.velocityInterface).getVelocityYBasicDecimalP()).multiplyint(-1);
+        if jcall!({ let receiver = jcall!(self.velocityInterface).getVelocityYBasicDecimalP(); receiver }).getUnscaled() < 0_i64 {
+            jcall!({ let receiver = jcall!(self.velocityInterface).getVelocityYBasicDecimalP(); receiver }).multiplyint(-1);
         }
     }
     
 
     pub fn maxY(&mut self) {
-        if jcall!(jcall!(self.velocityInterface).getVelocityYBasicDecimalP()).getUnscaled() > 0_i64 {
-            jcall!(jcall!(self.velocityInterface).getVelocityYBasicDecimalP()).multiplyint(-1);
+        if jcall!({ let receiver = jcall!(self.velocityInterface).getVelocityYBasicDecimalP(); receiver }).getUnscaled() > 0_i64 {
+            jcall!({ let receiver = jcall!(self.velocityInterface).getVelocityYBasicDecimalP(); receiver }).multiplyint(-1);
+        }
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            velocityInterface: None,
+            layerInterface: None,
         }
     }
 }
+pub trait ReverseVelocityBoundsVisitorDyn: std::any::Any + crate::org::allbinary::bounds::BoundsVisitorInterface::BoundsVisitorInterface {
+    fn as_ReverseVelocityBoundsVisitor(&self) -> &ReverseVelocityBoundsVisitor;
+    fn as_ReverseVelocityBoundsVisitor_mut(&mut self) -> &mut ReverseVelocityBoundsVisitor;
+}
+impl ReverseVelocityBoundsVisitorDyn for ReverseVelocityBoundsVisitor {
+    fn as_ReverseVelocityBoundsVisitor(&self) -> &ReverseVelocityBoundsVisitor { self }
+    fn as_ReverseVelocityBoundsVisitor_mut(&mut self) -> &mut ReverseVelocityBoundsVisitor { self }
+}
+
 

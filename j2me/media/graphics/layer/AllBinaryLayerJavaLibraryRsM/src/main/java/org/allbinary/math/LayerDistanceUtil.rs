@@ -59,24 +59,31 @@ impl LayerDistanceUtil {
     
 
     pub fn getDistance(&mut self, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut layerInterface2: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) -> i32 {
-        let mut dx: i32 = (jcall!(layerInterface).getXP() + jcall!(layerInterface).getHalfWidth()) - (jcall!(layerInterface2).getXP() + jcall!(layerInterface2).getHalfWidth());
-        let mut dy: i32 = (jcall!(layerInterface).getYP() + jcall!(layerInterface).getHalfHeight()) - (jcall!(layerInterface2).getYP() + jcall!(layerInterface2).getHalfHeight());
+        let mut dx: i32 = ({ let java_value = (({ let java_value = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(layerInterface)) }; java_value }) + { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getHalfWidth(jcall!(layerInterface)) }); java_value }) - (({ let java_value = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(layerInterface2)) }; java_value }) + { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getHalfWidth(jcall!(layerInterface2)) });
+        let mut dy: i32 = ({ let java_value = (({ let java_value = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(layerInterface)) }; java_value }) + { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getHalfHeight(jcall!(layerInterface)) }); java_value }) - (({ let java_value = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(layerInterface2)) }; java_value }) + { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getHalfHeight(jcall!(layerInterface2)) });
         return jcall!(self.mathUtil).sqrt((dx * dx) + (dy * dy));
     }
     
 
     pub fn getDistance3D(&mut self, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut layerInterface2: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) -> i32 {
-        let mut dx: i32 = (jcall!(layerInterface).getXP() + jcall!(layerInterface).getHalfWidth()) - (jcall!(layerInterface2).getXP() + jcall!(layerInterface2).getHalfWidth());
-        let mut dy: i32 = (jcall!(layerInterface).getYP() + jcall!(layerInterface).getHalfHeight()) - (jcall!(layerInterface2).getYP() + jcall!(layerInterface2).getHalfHeight());
-        let mut dz: i32 = (jcall!(layerInterface).getZP() + jcall!(layerInterface).getHalfDepth()) - (jcall!(layerInterface2).getZP() + jcall!(layerInterface2).getHalfDepth());
+        let mut dx: i32 = ({ let java_value = (({ let java_value = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(layerInterface)) }; java_value }) + { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getHalfWidth(jcall!(layerInterface)) }); java_value }) - (({ let java_value = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(layerInterface2)) }; java_value }) + { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getHalfWidth(jcall!(layerInterface2)) });
+        let mut dy: i32 = ({ let java_value = (({ let java_value = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(layerInterface)) }; java_value }) + { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getHalfHeight(jcall!(layerInterface)) }); java_value }) - (({ let java_value = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(layerInterface2)) }; java_value }) + { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getHalfHeight(jcall!(layerInterface2)) });
+        let mut dz: i32 = ({ let java_value = (({ let java_value = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getZP(jcall!(layerInterface)) }; java_value }) + jcall!(layerInterface).getHalfDepth()); java_value }) - (({ let java_value = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getZP(jcall!(layerInterface2)) }; java_value }) + jcall!(layerInterface2).getHalfDepth());
         return jcall!(self.mathUtil).sqrt((dx * dx) + (dy * dy) + (dz * dz));
     }
     
 
     pub fn getDistanceAt(&mut self, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>) -> i32 {
-        let mut dx: i32 = jcall!(layerInterface).getXP() - jcall!(point).getX();
-        let mut dy: i32 = jcall!(layerInterface).getYP() - jcall!(point).getY();
+        let mut dx: i32 = ({ let java_value = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(layerInterface)) }; java_value }) - jcall!(point).getX();
+        let mut dy: i32 = ({ let java_value = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(layerInterface)) }; java_value }) - jcall!(point).getY();
         return jcall!(self.mathUtil).sqrt((dx * dx) + (dy * dy));
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            mathUtil: None,
+        }
     }
 }
 

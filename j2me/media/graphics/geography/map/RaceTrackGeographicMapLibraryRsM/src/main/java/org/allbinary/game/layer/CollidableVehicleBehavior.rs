@@ -70,21 +70,21 @@ impl CollidableVehicleBehavior {
     }
 
     pub fn new(mut collidable: bool) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(collidable))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(collidable)))))
     }
     
 
     // throws Exception
     pub fn collide(&mut self, mut ownerLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>, mut collidableInterfaceCompositeInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>) {
         let mut collisionTypeFactory: Option<Rc<RefCell<CollisionTypeFactory>>> = CollisionTypeFactory::getInstance();
-        let mut collisionType: Option<Rc<RefCell<CollisionType>>> = jcall!(jcall!(collidableInterfaceCompositeInterface).as_CollidableCompositeLayer_mut().getCollidableInferface()).getCollisionTypeWith(ownerLayer.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>));
+        let mut collisionType: Option<Rc<RefCell<CollisionType>>> = { let java_arguments = (ownerLayer.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>),); crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn::getCollisionTypeWith(jcall!({ let java_arguments = (); crate::org::allbinary::game::collision::CollidableInterfaceCompositeInterface::CollidableInterfaceCompositeInterface::getCollidableInferface(jcall!(collidableInterfaceCompositeInterface)) }), java_arguments.0) };
         if match (&collisionType, &({ let java_field = jcall!(collisionTypeFactory).PICKUP.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            let mut collidableDestroyableDamageableLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>> = ((|| -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>> { panic!("ClassCastException: a Rust dyn CollidableCompositeLayer cannot be cast to CollidableDestroyableDamageableLayer") })());
-            jcall!(jcall!(collidableDestroyableDamageableLayer).as_CollidableDestroyableDamageableLayer_mut().getPickupBehavior()).doPickupLayer((|| -> _ { panic!("ClassCastException: a Rust dyn CollidableCompositeLayer cannot be cast to PickedUpLayerInterface") })());
+            let mut collidableDestroyableDamageableLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>> = ((ownerLayer).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class")));
+            jcall!({ let java_arguments = (); crate::org::allbinary::game::layer::pickup::PickupCompositeInterface::PickupCompositeInterface::getPickupBehavior(jcall!(collidableDestroyableDamageableLayer)) }).doPickupLayer({ let reference = (collidableInterfaceCompositeInterface).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn PickedUpLayerInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) });
         } else if match (&collisionType, &({ let java_field = jcall!(collisionTypeFactory).COLLISION.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             { let java_arguments = (ownerLayer.clone(), collidableInterfaceCompositeInterface.clone(),); self.base.collide(java_arguments.0, java_arguments.1) };
         } else {
-            self.collideVehicle(ownerLayer.clone(), (|| -> _ { panic!("ClassCastException: a Rust dyn CollidableCompositeLayer cannot be cast to VehiclePropertiesCompositeInterface") })());
+            { let java_arguments = (ownerLayer.clone(), { let reference = (collidableInterfaceCompositeInterface).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn VehiclePropertiesCompositeInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) },); crate::org::allbinary::game::layer::CollidableVehicleBehavior::CollidableVehicleBehaviorDyn::collideVehicle(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::CollidableVehicleBehavior::CollidableVehicleBehaviorDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1) };
         }
     }
     
@@ -95,32 +95,62 @@ impl CollidableVehicleBehavior {
     
 
     pub fn collideVehicle(&mut self, mut ownerLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>, mut vehiclePropertiesCompositeInterface: Option<Rc<RefCell<dyn VehiclePropertiesCompositeInterface>>>) {
-        let mut ownerVehicleLayerInterface: Option<Rc<RefCell<dyn VehiclePropertiesCompositeInterface>>> = ((|| -> Option<Rc<RefCell<dyn VehiclePropertiesCompositeInterface>>> { panic!("ClassCastException: a Rust dyn CollidableCompositeLayer cannot be cast to VehiclePropertiesCompositeInterface") })());
+        let mut ownerVehicleLayerInterface: Option<Rc<RefCell<dyn VehiclePropertiesCompositeInterface>>> = ({ let reference = (ownerLayer).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn VehiclePropertiesCompositeInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) });
         let mut ownerVehicleProperties: Option<Rc<RefCell<VehicleProperties>>> = jcall!(ownerVehicleLayerInterface).getVehicleProperties();
         let mut vehicleProperties: Option<Rc<RefCell<VehicleProperties>>> = jcall!(vehiclePropertiesCompositeInterface).getVehicleProperties();
-        let mut impactVelocityX: i64 = jcall!(jcall!(jcall!(ownerVehicleProperties).getVelocityProperties()).getVelocityXBasicDecimalP()).getUnscaled() - jcall!(jcall!(jcall!(vehicleProperties).getVelocityProperties()).getVelocityXBasicDecimalP()).getUnscaled();
-        let mut impactVelocityY: i64 = jcall!(jcall!(jcall!(ownerVehicleProperties).getVelocityProperties()).getVelocityYBasicDecimalP()).getUnscaled() - jcall!(jcall!(jcall!(vehicleProperties).getVelocityProperties()).getVelocityYBasicDecimalP()).getUnscaled();
+        let mut impactVelocityX: i64 = ({ let java_value = jcall!({ let java_arguments = (); crate::org::allbinary::game::physics::velocity::BasicVelocityInterface::BasicVelocityInterface::getVelocityXBasicDecimalP(jcall!({ let receiver = jcall!(ownerVehicleProperties).getVelocityProperties(); receiver })) }).getUnscaled(); java_value }) - jcall!({ let java_arguments = (); crate::org::allbinary::game::physics::velocity::BasicVelocityInterface::BasicVelocityInterface::getVelocityXBasicDecimalP(jcall!({ let receiver = jcall!(vehicleProperties).getVelocityProperties(); receiver })) }).getUnscaled();
+        let mut impactVelocityY: i64 = ({ let java_value = jcall!({ let java_arguments = (); crate::org::allbinary::game::physics::velocity::BasicVelocityInterface::BasicVelocityInterface::getVelocityYBasicDecimalP(jcall!({ let receiver = jcall!(ownerVehicleProperties).getVelocityProperties(); receiver })) }).getUnscaled(); java_value }) - jcall!({ let java_arguments = (); crate::org::allbinary::game::physics::velocity::BasicVelocityInterface::BasicVelocityInterface::getVelocityYBasicDecimalP(jcall!({ let receiver = jcall!(vehicleProperties).getVelocityProperties(); receiver })) }).getUnscaled();
         if impactVelocityX != 0_i64 {
             self.halfImpactVelocityX = (impactVelocityX >> 1);
-            jcall!(jcall!(jcall!(ownerVehicleProperties).getVelocityProperties()).getVelocityXBasicDecimalP()).addlong(self.halfImpactVelocityX.clone());
-            jcall!(jcall!(jcall!(vehicleProperties).getVelocityProperties()).getVelocityXBasicDecimalP()).addlong(self.halfImpactVelocityX.clone());
+            jcall!({ let java_arguments = (); crate::org::allbinary::game::physics::velocity::BasicVelocityInterface::BasicVelocityInterface::getVelocityXBasicDecimalP(jcall!({ let receiver = jcall!(ownerVehicleProperties).getVelocityProperties(); receiver })) }).addlong(self.halfImpactVelocityX.clone());
+            jcall!({ let java_arguments = (); crate::org::allbinary::game::physics::velocity::BasicVelocityInterface::BasicVelocityInterface::getVelocityXBasicDecimalP(jcall!({ let receiver = jcall!(vehicleProperties).getVelocityProperties(); receiver })) }).addlong(self.halfImpactVelocityX.clone());
         } else {
         }
         if impactVelocityY != 0_i64 {
             self.halfImpactVelocityY = (impactVelocityY >> 1);
-            jcall!(jcall!(jcall!(ownerVehicleProperties).getVelocityProperties()).getVelocityYBasicDecimalP()).addlong(self.halfImpactVelocityY.clone());
-            jcall!(jcall!(jcall!(vehicleProperties).getVelocityProperties()).getVelocityXBasicDecimalP()).addlong(self.halfImpactVelocityY.clone());
+            jcall!({ let java_arguments = (); crate::org::allbinary::game::physics::velocity::BasicVelocityInterface::BasicVelocityInterface::getVelocityYBasicDecimalP(jcall!({ let receiver = jcall!(ownerVehicleProperties).getVelocityProperties(); receiver })) }).addlong(self.halfImpactVelocityY.clone());
+            jcall!({ let java_arguments = (); crate::org::allbinary::game::physics::velocity::BasicVelocityInterface::BasicVelocityInterface::getVelocityXBasicDecimalP(jcall!({ let receiver = jcall!(vehicleProperties).getVelocityProperties(); receiver })) }).addlong(self.halfImpactVelocityY.clone());
         } else {
         }
-        self.collideFriction(ownerVehicleLayerInterface.clone());
-        self.collideFriction(vehiclePropertiesCompositeInterface.clone());
+        { let java_arguments = (ownerVehicleLayerInterface.clone(),); crate::org::allbinary::game::layer::CollidableVehicleBehavior::CollidableVehicleBehaviorDyn::collideFriction(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::CollidableVehicleBehavior::CollidableVehicleBehaviorDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+        { let java_arguments = (vehiclePropertiesCompositeInterface.clone(),); crate::org::allbinary::game::layer::CollidableVehicleBehavior::CollidableVehicleBehaviorDyn::collideFriction(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::CollidableVehicleBehavior::CollidableVehicleBehaviorDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         self.totalImpactVelocity = impactVelocityX + impactVelocityY;
     }
     
 
     pub fn collideFriction(&mut self, mut vehiclePropertiesCompositeInterface: Option<Rc<RefCell<dyn VehiclePropertiesCompositeInterface>>>) {
-        let mut vehicleFrictionProperties: Option<Rc<RefCell<VehicleFrictionProperties>>> = jcall!(jcall!(vehiclePropertiesCompositeInterface).getVehicleProperties()).getVehicleFrictionProperties();
-        jcall!(jcall!(jcall!(vehiclePropertiesCompositeInterface).getVehicleProperties()).getVehicleFrictionProperties()).friction(jcall!(jcall!(vehiclePropertiesCompositeInterface).getVehicleProperties()).getVelocityProperties(), jcall!(vehicleFrictionProperties).getCrashFrictionNominator());
+        let mut vehicleFrictionProperties: Option<Rc<RefCell<VehicleFrictionProperties>>> = jcall!({ let receiver = jcall!(vehiclePropertiesCompositeInterface).getVehicleProperties(); receiver }).getVehicleFrictionProperties();
+        jcall!({ let receiver = jcall!({ let receiver = jcall!(vehiclePropertiesCompositeInterface).getVehicleProperties(); receiver }).getVehicleFrictionProperties(); receiver }).friction({ let java_argument = jcall!({ let receiver = jcall!(vehiclePropertiesCompositeInterface).getVehicleProperties(); receiver }).getVelocityProperties(); java_argument }, { let java_argument = jcall!(vehicleFrictionProperties).getCrashFrictionNominator(); java_argument });
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::collision::CollidableInterface::CollidableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::collision::CollidableInterface::CollidableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::NamedInterface::NamedInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::NamedInterface::NamedInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " CollidableVehicleBehavior CollidableDestroyableDamageableBehavior CollidableBaseBehavior ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::CollidableVehicleBehavior::CollidableVehicleBehaviorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableVehicleBehavior::CollidableVehicleBehaviorDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableBehavior::CollidableDestroyableDamageableBehaviorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableBehavior::CollidableDestroyableDamageableBehaviorDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " CollidableVehicleBehavior CollidableDestroyableDamageableBehavior CollidableBaseBehavior ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableBehavior::CollidableDestroyableDamageableBehaviorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableBehavior::CollidableDestroyableDamageableBehaviorDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " CollidableVehicleBehavior CollidableDestroyableDamageableBehavior CollidableBaseBehavior ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: CollidableDestroyableDamageableBehavior::default_struct(),
+            totalImpactVelocity: 0_i64,
+            halfImpactVelocityX: 0_i64,
+            halfImpactVelocityY: 0_i64,
+        }
     }
 }
 impl std::ops::Deref for CollidableVehicleBehavior {
@@ -129,6 +159,17 @@ impl std::ops::Deref for CollidableVehicleBehavior {
 }
 impl std::ops::DerefMut for CollidableVehicleBehavior {
     fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+pub trait CollidableVehicleBehaviorDyn: crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableBehavior::CollidableDestroyableDamageableBehaviorDyn {
+    fn as_CollidableVehicleBehavior(&self) -> &CollidableVehicleBehavior;
+    fn as_CollidableVehicleBehavior_mut(&mut self) -> &mut CollidableVehicleBehavior;
+    fn collideVehicle(&mut self, mut ownerLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>, mut vehiclePropertiesCompositeInterface: Option<Rc<RefCell<dyn VehiclePropertiesCompositeInterface>>>) { CollidableVehicleBehavior::collideVehicle(self.as_CollidableVehicleBehavior_mut(), ownerLayer, vehiclePropertiesCompositeInterface) }
+    fn collideFriction(&mut self, mut vehiclePropertiesCompositeInterface: Option<Rc<RefCell<dyn VehiclePropertiesCompositeInterface>>>) { CollidableVehicleBehavior::collideFriction(self.as_CollidableVehicleBehavior_mut(), vehiclePropertiesCompositeInterface) }
+}
+impl CollidableVehicleBehaviorDyn for CollidableVehicleBehavior {
+    fn as_CollidableVehicleBehavior(&self) -> &CollidableVehicleBehavior { self }
+    fn as_CollidableVehicleBehavior_mut(&mut self) -> &mut CollidableVehicleBehavior { self }
 }
 
 impl crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn for CollidableVehicleBehavior {

@@ -48,15 +48,21 @@ impl TiledLayerFactory {
     }
     
 
-    pub fn getInstance(&mut self, mut raceTrackData: Option<Rc<RefCell<RaceTrackData>>>) -> Option<Rc<RefCell<TiledLayer>>> {
+    pub fn getInstance(&mut self, mut raceTrackData: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackData::RaceTrackDataDyn>>>) -> Option<Rc<RefCell<TiledLayer>>> {
         let mut mapArray: Vec<Vec<i32>> = jcall!(raceTrackData).getMapArray();
-        return TiledLayer::new((mapArray[(0) as usize].len() as i32).clone(), (mapArray.len() as i32).clone(), jcall!(raceTrackData).getTileSetImage(), jcall!(raceTrackData).getCellWidth(), jcall!(raceTrackData).getCellHeight());
+        return TiledLayer::new((mapArray[(0) as usize].len() as i32).clone(), (mapArray.len() as i32).clone(), { let java_argument = jcall!(raceTrackData).getTileSetImage(); java_argument }, { let java_argument = jcall!(raceTrackData).getCellWidth(); java_argument }, { let java_argument = jcall!(raceTrackData).getCellHeight(); java_argument });
     }
     
 
-    pub fn getMiniInstance(&mut self, mut raceTrackData: Option<Rc<RefCell<RaceTrackData>>>) -> Option<Rc<RefCell<TiledLayer>>> {
+    pub fn getMiniInstance(&mut self, mut raceTrackData: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackData::RaceTrackDataDyn>>>) -> Option<Rc<RefCell<TiledLayer>>> {
         let mut mapArray: Vec<Vec<i32>> = jcall!(raceTrackData).getMapArray();
-        return TiledLayer::new((mapArray[(0) as usize].len() as i32).clone(), (mapArray.len() as i32).clone(), jcall!(raceTrackData).getMiniTileSetImage(), jcall!(raceTrackData).getMiniCellWidth(), jcall!(raceTrackData).getMiniCellHeight());
+        return TiledLayer::new((mapArray[(0) as usize].len() as i32).clone(), (mapArray.len() as i32).clone(), { let java_argument = jcall!(raceTrackData).getMiniTileSetImage(); java_argument }, { let java_argument = jcall!(raceTrackData).getMiniCellWidth(); java_argument }, { let java_argument = jcall!(raceTrackData).getMiniCellHeight(); java_argument });
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 

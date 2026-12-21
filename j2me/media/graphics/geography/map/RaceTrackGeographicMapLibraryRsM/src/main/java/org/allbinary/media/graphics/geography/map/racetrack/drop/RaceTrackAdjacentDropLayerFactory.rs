@@ -59,7 +59,7 @@ impl RaceTrackAdjacentDropLayerFactory {
     
 
     pub fn clear(&mut self) {
-        jcall!(self.list).clear();
+        { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::clear(jcall!(self.list)) };
     }
     
 
@@ -69,17 +69,25 @@ impl RaceTrackAdjacentDropLayerFactory {
     
 
     pub fn getSize(&mut self) -> i32 {
-        return jcall!(self.list).size();
+        return { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.list)) };
     }
     
 
     pub fn getRandomInstance(&mut self) -> Option<Rc<RefCell<dyn LayerInterfaceFactoryInterface>>> {
-        return { let java_object = (jcall!(self.basicArrayListUtil).getRandom(self.list.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn LayerInterfaceFactoryInterface>>>>().expect("ClassCastException").clone()) };
+        return { let java_object = (jcall!(self.basicArrayListUtil).getRandom(self.list.clone())).clone(); java_object.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } object.borrow().downcast_ref::<Option<Rc<RefCell<dyn LayerInterfaceFactoryInterface>>>>().expect("ClassCastException").clone() }) };
     }
     
 
     pub fn add(&mut self, mut layerInterfaceFactoryInterface: Option<Rc<RefCell<dyn LayerInterfaceFactoryInterface>>>) {
-        jcall!(self.list).add(crate::java_into_object(layerInterfaceFactoryInterface.clone()));
+        { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(layerInterfaceFactoryInterface.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(self.list), java_arguments.0) };
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            list: None,
+            basicArrayListUtil: None,
+        }
     }
 }
 

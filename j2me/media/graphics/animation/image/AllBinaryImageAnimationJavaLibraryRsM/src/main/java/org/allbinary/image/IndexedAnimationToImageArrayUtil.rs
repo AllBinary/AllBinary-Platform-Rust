@@ -54,10 +54,16 @@ impl IndexedAnimationToImageArrayUtil {
         let mut size: i32 = jcall!(sequentialAnimationInterface).getAnimationSize();
         let mut imageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>> = vec![None; (size) as usize];
         for index in (0..size) {
-            jcall!(sequentialAnimationInterface).setFrame(index.clone());
+            { let java_arguments = (index.clone(),); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::setFrame(jcall!(sequentialAnimationInterface), java_arguments.0) };
             imageArray[(index) as usize] = jcall!(AnimationFrameToImageUtil::AnimationFrameToImageUtil::getInstance()).getInstanceWH(width.clone(), height.clone(), sequentialAnimationInterface.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>));
         }
         return imageArray.clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 

@@ -54,9 +54,9 @@ impl ImageTypeUtil {
         this.JPG = String::from("jpg");
         this.GIF = String::from("gif");
         this.list = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
-        jcall!(this.list).add(crate::java_into_object(this.JPG.clone()));
-        jcall!(this.list).add(crate::java_into_object(this.GIF.clone()));
-        jcall!(this.list).add(crate::java_into_object(this.PNG.clone()));
+        { let java_arguments = (crate::java_into_object(this.JPG.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(this.list), java_arguments.0) };
+        { let java_arguments = (crate::java_into_object(this.GIF.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(this.list), java_arguments.0) };
+        { let java_arguments = (crate::java_into_object(this.PNG.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(this.list), java_arguments.0) };
         this
     }
 
@@ -67,8 +67,8 @@ impl ImageTypeUtil {
 
     pub fn isSupported(&mut self, mut mediaFileType: String) -> bool {
         mediaFileType = { let java_value = (mediaFileType.to_lowercase()).clone(); java_value };
-        for index in (0..={ let java_bound = jcall!(self.list).size() - 1; java_bound }).rev() {
-            let mut name: String = { let java_object = (jcall!(self.list).get(index.clone())).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
+        for index in (0..={ let java_bound = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.list)) } - 1; java_bound }).rev() {
+            let mut name: String = { let java_object = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(self.list), java_arguments.0) }).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() };
             if (mediaFileType.cmp(&name.clone()) as i32) == 0 {
                 return true;
             }
@@ -79,6 +79,16 @@ impl ImageTypeUtil {
 
     pub fn getInstance() -> Option<Rc<RefCell<ImageTypeUtil>>> {
         return unsafe { ImageTypeUtil_SINGLETON.clone() }.clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            PNG: String::new(),
+            JPG: String::new(),
+            GIF: String::new(),
+            list: None,
+        }
     }
 }
 

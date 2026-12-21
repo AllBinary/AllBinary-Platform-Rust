@@ -42,7 +42,7 @@ impl GeographicMapCellPositionEvent {
 
     pub fn new_struct(mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut geographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>>) -> Self {
         let mut this = Self {
-            base: AllBinaryEventObject::new_struct(crate::java_into_object(anyType.clone())),
+            base: AllBinaryEventObject::new_struct(anyType.clone()),
             geographicMapCellPosition: None,
         };
         this.geographicMapCellPosition = ({ let java_field = jcall!(CellPositionFactory::getInstance()).NONE.clone(); java_field }).clone();
@@ -52,7 +52,7 @@ impl GeographicMapCellPositionEvent {
     }
 
     pub fn new(mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut geographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(anyType, geographicMapCellPosition))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(anyType, geographicMapCellPosition)))))
     }
     
 
@@ -67,7 +67,7 @@ impl GeographicMapCellPositionEvent {
     
 
     pub fn getGeographicMapCellPosition(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> {
-        return panic!("ClassCastException: a Rust dyn CellPosition cannot be cast to GeographicMapCellPosition");
+        return (self.geographicMapCellPosition).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"));
     }
     
 
@@ -75,8 +75,29 @@ impl GeographicMapCellPositionEvent {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(String::from("CellPositionEvent: "));
         jcall!(stringBuffer).append(String::from("\nGeographicMapCellPosition: "));
-        jcall!(stringBuffer).append({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java_into_object(self.getGeographicMapCellPosition())); java_argument });
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(StringUtil::getInstance()).toString({ let java_argument = crate::java::lang::JavaSelf::java_box_reference(self.getGeographicMapCellPosition()); java_argument }); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
         return jcall!(stringBuffer).toString();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GeographicMapCellPositionEvent AllBinaryEventObject ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GeographicMapCellPositionEvent AllBinaryEventObject ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: AllBinaryEventObject::default_struct(),
+            geographicMapCellPosition: None,
+        }
     }
 }
 impl std::ops::Deref for GeographicMapCellPositionEvent {

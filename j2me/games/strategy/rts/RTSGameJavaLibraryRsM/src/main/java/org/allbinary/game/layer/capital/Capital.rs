@@ -62,6 +62,13 @@ impl Capital {
     pub fn addMoney(&mut self, mut points: i32) {
         self.value += points.clone();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            value: 0,
+        }
+    }
 }
 pub trait CapitalDyn: std::any::Any {
     fn as_Capital(&self) -> &Capital;

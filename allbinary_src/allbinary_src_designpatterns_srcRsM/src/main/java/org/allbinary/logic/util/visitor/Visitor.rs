@@ -63,6 +63,13 @@ impl Visitor {
     pub fn getInstance() -> Option<Rc<RefCell<dyn VisitorDyn>>> {
         return Visitor_instance.with(Clone::clone).clone();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            nullUtil: None,
+        }
+    }
 }
 pub trait VisitorDyn: std::any::Any + crate::org::allbinary::logic::util::visitor::VisitorInterface::VisitorInterface {
     fn as_Visitor(&self) -> &Visitor;

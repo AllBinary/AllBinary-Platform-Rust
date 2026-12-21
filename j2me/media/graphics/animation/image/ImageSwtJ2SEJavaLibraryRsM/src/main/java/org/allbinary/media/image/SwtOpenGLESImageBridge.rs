@@ -51,17 +51,23 @@ impl SwtOpenGLESImageBridge {
     
 
     pub fn getOpenGLESImage(mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImage::OpenGLESImageDyn>>> {
-        return panic!("ClassCastException: a Rust dyn Image cannot be cast to OpenGLESImage");
+        return (image).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::image::opengles::OpenGLESImage::OpenGLESImageDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"));
     }
     
 
     pub fn getBitmapImage(mut image: Option<Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImage::OpenGLESImageDyn>>>) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> {
-        return jcall!(({ let java_field = jcall!(image).as_OpenGLESImage_mut().openGLBitmap.clone(); java_field })).getImage();
+        return { let java_arguments = (); crate::org::allbinary::platform::graphics::PlatformBitmapBase::PlatformBitmapBaseDyn::getImage(jcall!(({ let java_field = jcall!(image).as_OpenGLESImage_mut().openGLBitmap.clone(); java_field }))) };
     }
     
 
     pub fn asImage(mut image: Option<Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImage::OpenGLESImageDyn>>>) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> {
         return image.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>);
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 

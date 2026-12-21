@@ -57,7 +57,7 @@ impl RotationAnimationFactory {
 
     pub fn createFactory() -> Option<Rc<RefCell<RotationAnimationFactory>>> {
         let mut totalAngle: i16 = ({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field }).clone();
-        return RotationAnimationFactory::new(totalAngle.clone(), (((((totalAngle) as i32) / jcall!(GameConfigurationCentral::getInstance()).getGameControlFidelity())) as i16));
+        return RotationAnimationFactory::new(totalAngle.clone(), { let java_argument = (((((totalAngle) as i32) / jcall!(GameConfigurationCentral::getInstance()).getGameControlFidelity())) as i16); java_argument });
     }
     
 
@@ -72,23 +72,46 @@ impl RotationAnimationFactory {
     }
 
     pub fn new(mut totalAngle: i16, mut angleIncrement: i16) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(totalAngle, angleIncrement))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(totalAngle, angleIncrement)))))
     }
     
 
     // throws Exception
     pub fn getInstance(&mut self, mut instanceId: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> {
-        return NullRotationAnimation::NullRotationAnimation::createTotalAngle(AngleInfo::getInstance(self.angleIncrement.clone()), self.totalAngle.clone(), AnimationBehavior::AnimationBehavior::getInstance()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
+        return NullRotationAnimation::NullRotationAnimation::createTotalAngle({ let java_argument = AngleInfo::getInstance(self.angleIncrement.clone()); java_argument }, self.totalAngle.clone(), { let java_argument = AnimationBehavior::AnimationBehavior::getInstance(); java_argument }).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
     }
     
 
     // throws Exception
     pub fn getInstanceAnimation(&mut self, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> {
-        return NullRotationAnimation::NullRotationAnimation::createTotalAngle(AngleInfo::getInstance(self.angleIncrement.clone()), self.totalAngle.clone(), AnimationBehavior::AnimationBehavior::getInstance()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
+        return NullRotationAnimation::NullRotationAnimation::createTotalAngle({ let java_argument = AngleInfo::getInstance(self.angleIncrement.clone()); java_argument }, self.totalAngle.clone(), { let java_argument = AnimationBehavior::AnimationBehavior::getInstance(); java_argument }).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
     }
     
 
     pub fn setInitialScale(&mut self, mut scaleProperties: Option<Rc<RefCell<ScaleProperties>>>) {
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn AnimationInterfaceFactoryInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::BasicAnimationInterfaceFactoryInterface::BasicAnimationInterfaceFactoryInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::BasicAnimationInterfaceFactoryInterface::BasicAnimationInterfaceFactoryInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn ProceduralAnimationInterfaceFactoryInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn ProceduralAnimationInterfaceFactoryInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::AnimationInterfaceFactoryInterface::AnimationInterfaceFactoryInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface::ProceduralAnimationInterfaceFactoryInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " RotationAnimationFactory ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            totalAngle: 0,
+            angleIncrement: 0,
+        }
     }
 }
 

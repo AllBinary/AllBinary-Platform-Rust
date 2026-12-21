@@ -59,8 +59,14 @@ impl PacePatrolAIFactory {
 
     // throws Exception
     pub fn getInstance(&mut self, mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>, mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>) -> Option<Rc<RefCell<dyn ArtificialIntelligenceInterface>>> {
-        jcall!(hashtable).put(crate::java_into_object(crate::org::allbinary::game::ag::ai::scroller::BasePatrolAI::BasePatrolAI_MAX_DISTANCE.with(Clone::clone).clone()), crate::java_into_object(jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(220)));
-        return PacePatrolAI::new(hashtable.clone(), ownerLayerInterface.clone(), gameInput.clone()).map(|reference| reference as Rc<RefCell<dyn ArtificialIntelligenceInterface>>).map(|_java_reference| -> Rc<RefCell<dyn ArtificialIntelligenceInterface>> { panic!("ClassCastException: the Rust trait of PacePatrolAI does not have ArtificialIntelligenceInterface as a base trait") });
+        { let java_receiver = hashtable.clone(); let java_arguments = (crate::java_into_object(crate::org::allbinary::game::ag::ai::scroller::BasePatrolAI::BasePatrolAI_MAX_DISTANCE.with(Clone::clone).clone()), { let java_argument = crate::java_into_object(jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(220)); java_argument },); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
+        return PacePatrolAI::new(hashtable.clone(), ownerLayerInterface.clone(), gameInput.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligenceInterface::ArtificialIntelligenceInterface>>).map(|reference| crate::java::lang::JavaSelf::java_interface_cast::<dyn crate::org::allbinary::ai::ArtificialIntelligenceInterface::ArtificialIntelligenceInterface, _>(&Some(reference)).expect("ClassCastException: incompatible Java interface"));
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 

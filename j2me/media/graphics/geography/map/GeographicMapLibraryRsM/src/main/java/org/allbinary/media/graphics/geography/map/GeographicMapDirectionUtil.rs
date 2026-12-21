@@ -149,9 +149,9 @@ impl GeographicMapDirectionUtil {
             return ({ let java_field = jcall!(directionFactory).DOWN.clone(); java_field }).clone();
         }
         let mut stringMaker: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        let mut string: String = jcall!(stringMaker).append(CellPosition::toStringCellPosition(fromGeographicMapCellPosition.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>))).append(String::from(" == ")).append(CellPosition::toStringCellPosition(toGeographicMapCellPosition.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>))).toString();
-        jcall!(stringMaker).delete(0, jcall!(stringMaker).length());
-        panic!("{:?}", format!("{}: {:?}", "Exception", (jcall!(stringMaker).append(String::from("Error: ")).append(string.clone()).toString())));
+        let mut string: String = jcall!(stringMaker).append({ let java_argument = CellPosition::toStringCellPosition(fromGeographicMapCellPosition.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>)); java_argument }).append(String::from(" == ")).append({ let java_argument = CellPosition::toStringCellPosition(toGeographicMapCellPosition.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>)); java_argument }).toString();
+        { let java_receiver = stringMaker.clone(); let java_arguments = (0, jcall!(stringMaker).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
+        panic!("{:?}", format!("{}: {:?}", "Exception", ({ let java_argument = jcall!(stringMaker).append(String::from("Error: ")).append(string.clone()).toString(); java_argument })));
     }
     
 
@@ -189,10 +189,19 @@ impl GeographicMapDirectionUtil {
         }
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(self.ERROR.clone());
-        jcall!(stringBuffer).append(CellPosition::toStringCellPosition(fromGeographicMapCellPosition.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>)));
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = CellPosition::toStringCellPosition(fromGeographicMapCellPosition.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>)); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
         jcall!(stringBuffer).append(self.EQUAL.clone());
-        jcall!(stringBuffer).append(CellPosition::toStringCellPosition(toGeographicMapCellPosition.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>)));
-        panic!("{:?}", format!("{}: {:?}", "Exception", (jcall!(stringBuffer).toString())));
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = CellPosition::toStringCellPosition(toGeographicMapCellPosition.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>)); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
+        panic!("{:?}", format!("{}: {:?}", "Exception", ({ let java_argument = jcall!(stringBuffer).toString(); java_argument })));
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            MESSAGE: String::new(),
+            ERROR: String::new(),
+            EQUAL: String::new(),
+        }
     }
 }
 

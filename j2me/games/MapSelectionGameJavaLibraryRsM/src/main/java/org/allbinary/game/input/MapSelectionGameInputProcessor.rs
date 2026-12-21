@@ -78,65 +78,63 @@ impl MapSelectionGameInputProcessor {
     
 
     pub fn new_struct(mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>, mut raceTrackGeographicMapInterfaceFactoryInterface: Option<Rc<RefCell<dyn MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface>>>, mut mapSelectorPaintable: Option<Rc<RefCell<PreGameSelectorPaintable>>>, mut lockedIndex: i32) -> Self {
-        let mut this = Self {
-            base: Processor::new_struct(),
-            logUtil: None,
-            gameCanvas: None,
-            raceTrackGeographicMapInterfaceFactoryInterface: None,
-            preGameSelectorPaintable: None,
-            inputTimeHelper: None,
-            playerGameInput: None,
-            lockedIndex: 0,
-            abRunnable: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(gameCanvas, raceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable, lockedIndex);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>, mut raceTrackGeographicMapInterfaceFactoryInterface: Option<Rc<RefCell<dyn MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface>>>, mut mapSelectorPaintable: Option<Rc<RefCell<PreGameSelectorPaintable>>>, mut lockedIndex: i32) {
+        let this: &mut Self = self;
+    this.base = Processor::new_struct();
         this.logUtil = LogUtil::getInstance();
         this.inputTimeHelper = TimeDelayHelper::new(650).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>);
+        this.abRunnable = MapSelectionRunnable::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::<crate::org::allbinary::game::input::MapSelectionGameInputProcessor::MapSelectionGameInputProcessor>(crate::java::lang::JavaSelf::java_self_address(&*this)), crate::java::lang::JavaSelf::java_self::<crate::org::allbinary::game::input::MapSelectionGameInputProcessor::MapSelectionGameInputProcessor>(crate::java::lang::JavaSelf::java_self_address(&*this))).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::thread::ABRunnable::ABRunnableDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::thread::ABRunnable::ABRunnableDyn>>);
         this.gameCanvas = gameCanvas.clone();
         this.raceTrackGeographicMapInterfaceFactoryInterface = raceTrackGeographicMapInterfaceFactoryInterface.clone();
         this.preGameSelectorPaintable = mapSelectorPaintable.clone();
-        this
+        this.playerGameInput = GameInputProcessorComposite::new(String::from("Map Selection"), crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::input::GameInputProcessorInterface::GameInputProcessorInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*this)))).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>>);
+        this.lockedIndex = lockedIndex.clone();
     }
 
     pub fn new(mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>, mut raceTrackGeographicMapInterfaceFactoryInterface: Option<Rc<RefCell<dyn MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface>>>, mut mapSelectorPaintable: Option<Rc<RefCell<PreGameSelectorPaintable>>>, mut lockedIndex: i32) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(gameCanvas.clone(), raceTrackGeographicMapInterfaceFactoryInterface.clone(), mapSelectorPaintable.clone(), lockedIndex.clone()))));
-        jcall!(this).abRunnable = MapSelectionRunnable::new(Option::as_ref(&this).expect("outer object").as_ptr(), this.clone(), this.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::thread::ABRunnable::ABRunnableDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::thread::ABRunnable::ABRunnableDyn>>);
-            jcall!(this).playerGameInput = GameInputProcessorComposite::new(String::from("Map Selection"), this.clone().map(|reference| reference as Rc<RefCell<dyn GameInputProcessorInterface>>)).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>>);
-            jcall!(this).lockedIndex = lockedIndex.clone();
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(gameCanvas, raceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable, lockedIndex);
         this
     }
     
 
     // throws Exception
     pub fn process(&mut self) {
-        jcall!(self.getPlayerGameInput()).update();
+        { let java_arguments = (); crate::org::allbinary::game::input::GameInput::GameInputDyn::update(jcall!(self.getPlayerGameInput())) };
     }
     
 
     // throws Exception
     pub fn onInput(&mut self, mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) {
-        let mut size: i32 = jcall!(list).size();
+        let mut size: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(list)) };
         for index in (0..size) {
-            let mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(list).get(index.clone());
-            let mut key: i32 = GameKeyEventUtil::getKey(crate::java_into_object(anyType.clone()));
+            let mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = { let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(list), java_arguments.0) };
+            let mut key: i32 = GameKeyEventUtil::getKey(anyType.clone());
             if key == crate::javax::microedition::lcdui::Canvas::Canvas_LEFT.with(Clone::clone) || key == crate::javax::microedition::lcdui::Canvas::Canvas_RIGHT.with(Clone::clone) || key == crate::javax::microedition::lcdui::Canvas::Canvas_UP.with(Clone::clone) || key == crate::javax::microedition::lcdui::Canvas::Canvas_DOWN.with(Clone::clone) {
                 if jcall!(self.inputTimeHelper).isTimeTNT() {
-                    jcall!(SecondaryPlayerQueueFactory::getInstance()).add(SelectSound::getInstance());
-                    jcall!(jcall!(self.preGameSelectorPaintable).getPreGameSelectionForm()).processInputKey(key.clone());
+                    jcall!(SecondaryPlayerQueueFactory::getInstance()).add({ let java_argument = SelectSound::getInstance(); java_argument });
+                    jcall!({ let receiver = jcall!(self.preGameSelectorPaintable).getPreGameSelectionForm(); receiver }).processInputKey(key.clone());
                     break;
                 }
             } else if key == crate::javax::microedition::lcdui::Canvas::Canvas_KEY_NUM0.with(Clone::clone) {
-                let mut selectedIndex: i32 = jcall!(jcall!(self.preGameSelectorPaintable).getPreGameSelectionForm()).getSelectedIndex();
+                let mut selectedIndex: i32 = { let java_arguments = (); crate::org::microemu::graphics::form::CustomForm::CustomFormDyn::getSelectedIndex(jcall!({ let receiver = jcall!(self.preGameSelectorPaintable).getPreGameSelectionForm(); receiver })) };
                 if selectedIndex < self.lockedIndex || !jcall!(LockedUtil::getInstance()).isLocked() {
-                    if !jcall!(self.abRunnable).isRunning() {
-                        jcall!(self.abRunnable).setRunning(true);
-                        jcall!(ThreadObjectUtil::getInstance()).processThread(self.abRunnable.clone().map(|_java_reference| -> Rc<RefCell<dyn crate::Runnable>> { panic!("ClassCastException: the Rust trait of ABRunnable does not have Runnable as a base trait") }));
+                    if !{ let java_arguments = (); crate::org::allbinary::thread::ABRunnable::ABRunnableDyn::isRunning(jcall!(self.abRunnable)) } {
+                        { let java_arguments = (true,); crate::org::allbinary::thread::ABRunnable::ABRunnableDyn::setRunning(jcall!(self.abRunnable), java_arguments.0) };
+                        jcall!(ThreadObjectUtil::getInstance()).processThread(self.abRunnable.clone().map(|_java_reference| -> Rc<RefCell<dyn crate::Runnable>> { let source = Some(_java_reference); crate::java::lang::JavaSelf::java_interface_register(&source); crate::java::lang::JavaSelf::java_interface_cast(&source).expect("ClassCastException: incompatible Java interface") }));
                     }
                     break;
                 } else {
                     jcall!(LockedFeatureNotificationUtil::getInstance()).fire();
                 }
             }
-            jcall!(list).clear();
+            { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::clear(jcall!(list)) };
         }
     }
     
@@ -157,6 +155,44 @@ impl MapSelectionGameInputProcessor {
 
     pub fn getPlayerGameInput(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>>> {
         return self.playerGameInput.clone();
+    }
+    
+
+    // throws Exception
+    pub fn processInputOnReference(mut sharedReceiver: Option<Rc<RefCell<MapSelectionGameInputProcessor>>>, mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) {
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn GameInputProcessorInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn GameInputProcessorInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn PlayerGameInputCompositeInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn PlayerGameInputCompositeInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::GameInputInterface::GameInputInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputInterface::GameInputInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::NamedInterface::NamedInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::NamedInterface::NamedInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::PlayerGameInputCompositeInterface::PlayerGameInputCompositeInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " MapSelectionGameInputProcessor Processor ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " MapSelectionGameInputProcessor Processor ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: Processor::default_struct(),
+            logUtil: None,
+            gameCanvas: None,
+            raceTrackGeographicMapInterfaceFactoryInterface: None,
+            preGameSelectorPaintable: None,
+            inputTimeHelper: None,
+            playerGameInput: None,
+            lockedIndex: 0,
+            abRunnable: None,
+        }
     }
 }
 impl std::ops::Deref for MapSelectionGameInputProcessor {
@@ -205,19 +241,19 @@ impl MapSelectionRunnable {
         }
 
         pub fn new(jouter: *mut MapSelectionGameInputProcessor, jouter_rc: Option<Rc<RefCell<MapSelectionGameInputProcessor>>>, mut inputProcessor: Option<Rc<RefCell<MapSelectionGameInputProcessor>>>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), inputProcessor))))
+            Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), inputProcessor)))))
         }
         
 
         pub fn run(&mut self) {
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 self.setRunning(true);
-                jcall!(SecondaryPlayerQueueFactory::getInstance()).add(SelectSound::getInstance());
-                let mut track: i32 = jcall!(jcall!(({ let java_field = jcall!(self.inputProcessor).preGameSelectorPaintable.clone(); java_field })).getPreGameSelectionForm()).getSelectedIndex() + 1;
+                jcall!(SecondaryPlayerQueueFactory::getInstance()).add({ let java_argument = SelectSound::getInstance(); java_argument });
+                let mut track: i32 = { let java_arguments = (); crate::org::microemu::graphics::form::CustomForm::CustomFormDyn::getSelectedIndex(jcall!({ let receiver = jcall!(({ let java_field = jcall!(self.inputProcessor).preGameSelectorPaintable.clone(); java_field })).getPreGameSelectionForm(); receiver })) } + 1;
                 let mut wave: i32 = jcall!(({ let java_field = jcall!(self.inputProcessor).raceTrackGeographicMapInterfaceFactoryInterface.clone(); java_field })).getFirstWaveWithTrack(track.clone());
-                jcall!(jcall!(jcall!(({ let java_field = jcall!(self.inputProcessor).gameCanvas.clone(); java_field })).getLayerManager()).getGameInfo()).setCurrentLevel(wave.clone());
+                jcall!({ let receiver = jcall!({ let java_arguments = (); crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::getLayerManager(jcall!(({ let java_field = jcall!(self.inputProcessor).gameCanvas.clone(); java_field }))) }).getGameInfo(); receiver }).setCurrentLevel(wave.clone());
                 jcall!(({ let java_field = jcall!(self.inputProcessor).gameCanvas.clone(); java_field })).buildGameInit(false);
-                jcall!(GameKeyEventHandler::getInstance()).removeListener(jcall!(self.inputProcessor).getPlayerGameInput().map(|_java_reference| -> Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>> { panic!("ClassCastException: the Rust trait of PlayerGameInput does not have EventListenerInterface as a base trait") }));
+                jcall!(GameKeyEventHandler::getInstance()).removeListener({ let java_argument = jcall!(self.inputProcessor).getPlayerGameInput().map(|_java_reference| -> Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>> { let source = Some(_java_reference); crate::java::lang::JavaSelf::java_interface_register(&source); crate::java::lang::JavaSelf::java_interface_cast(&source).expect("ClassCastException: incompatible Java interface") }); java_argument });
                 self.setRunning(false);
             })) {
                 Ok(_) => {}
@@ -231,6 +267,21 @@ impl MapSelectionRunnable {
                 }
             }
         }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::thread::RunnableInterface::RunnableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::thread::RunnableInterface::RunnableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::Runnable>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::Runnable>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " MapSelectionRunnable ABRunnable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::thread::ABRunnable::ABRunnableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::thread::ABRunnable::ABRunnableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " MapSelectionRunnable ABRunnable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::thread::ABRunnable::ABRunnableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::thread::ABRunnable::ABRunnableDyn>>));
+        }
+        this
+    }
 }
 impl std::ops::Deref for MapSelectionRunnable {
     type Target = ABRunnable;

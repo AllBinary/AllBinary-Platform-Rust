@@ -56,6 +56,12 @@ impl AnimationBehaviorFactory {
     pub fn getOrCreateInstance(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>> {
         return AnimationBehavior::getInstance();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 pub trait AnimationBehaviorFactoryDyn: std::any::Any {
     fn as_AnimationBehaviorFactory(&self) -> &AnimationBehaviorFactory;

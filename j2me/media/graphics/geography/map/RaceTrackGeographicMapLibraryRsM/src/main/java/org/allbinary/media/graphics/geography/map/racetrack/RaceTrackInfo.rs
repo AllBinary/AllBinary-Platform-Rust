@@ -151,5 +151,19 @@ impl RaceTrackInfo {
     pub fn setRaceTrackFrictionProperties(&mut self, mut raceTrackFrictionProperties: Option<Rc<RefCell<RaceTrackFrictionProperties>>>) {
         self.raceTrackFrictionProperties = raceTrackFrictionProperties.clone();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            id: None,
+            name: String::new(),
+            raceTrackFrictionProperties: None,
+            foregroundBasicColor: None,
+            backgroundBasicColor: None,
+            qualifyTime: 0,
+            worstContinuePosition: 0,
+            totalLaps: 0,
+        }
+    }
 }
 

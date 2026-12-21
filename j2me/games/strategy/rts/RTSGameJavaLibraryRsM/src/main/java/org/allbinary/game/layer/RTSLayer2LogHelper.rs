@@ -91,6 +91,12 @@ impl RTSLayer2LogHelper {
 
     pub fn buildingRight(&mut self) {
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 pub trait RTSLayer2LogHelperDyn: std::any::Any {
     fn as_RTSLayer2LogHelper(&self) -> &RTSLayer2LogHelper;

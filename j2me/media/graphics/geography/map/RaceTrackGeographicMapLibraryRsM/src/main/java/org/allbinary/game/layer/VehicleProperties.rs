@@ -68,5 +68,13 @@ impl VehicleProperties {
     pub fn getVelocityProperties(&mut self) -> Option<Rc<RefCell<VelocityProperties>>> {
         return self.velocityProperties.clone();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            velocityProperties: None,
+            vehicleFrictionProperties: None,
+        }
+    }
 }
 

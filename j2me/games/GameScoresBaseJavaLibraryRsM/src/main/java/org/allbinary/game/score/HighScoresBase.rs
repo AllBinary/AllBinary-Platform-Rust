@@ -74,6 +74,13 @@ impl HighScoresBase {
     pub fn createHighScoresHelper(&mut self) -> Option<Rc<RefCell<dyn HighScoresHelperBaseInterface>>> {
         panic!("{:?}", format!("{}: {:?}", "RuntimeException", ()));
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            commonStrings: None,
+        }
+    }
 }
 pub trait HighScoresBaseDyn: std::any::Any + crate::org::allbinary::game::score::HighScoresFactoryInterface::HighScoresFactoryInterface {
     fn as_HighScoresBase(&self) -> &HighScoresBase;

@@ -130,11 +130,11 @@ impl BaseImageAnimationFactory {
         let mut commonSeps: Option<Rc<RefCell<CommonSeps>>> = CommonSeps::getInstance();
         let mut commonLabels: Option<Rc<RefCell<CommonLabels>>> = CommonLabels::getInstance();
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        jcall!(stringBuffer).append({ let java_argument = String::from(std::any::type_name::<Self>()); java_argument });
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = String::from(std::any::type_name::<Self>()); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
         jcall!(stringBuffer).append(({ let java_field = jcall!(commonLabels).HEIGHT_LABEL.clone(); java_field }).clone());
-        jcall!(stringBuffer).appendint({ let java_argument = jcall!(self.image).getHeight(); java_argument });
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getHeight(jcall!(self.image)) }; java_argument },); jcall!(java_receiver).appendint(java_arguments.0); };
         jcall!(stringBuffer).append(({ let java_field = jcall!(commonSeps).SPACE.clone(); java_field }).clone());
-        jcall!(stringBuffer).append({ let java_argument = jcall!(self.animationFactoryInitializationVisitor).toString(); java_argument });
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(self.animationFactoryInitializationVisitor).toString(); java_argument },); jcall!(java_receiver).append(java_arguments.0); };
         return jcall!(stringBuffer).toString();
     }
 

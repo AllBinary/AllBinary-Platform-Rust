@@ -52,20 +52,26 @@ impl CapitalEventHandlerFactory {
     // Java static initializer: call this once at startup
     pub fn static_init() {
         for index in (0..=(CapitalEventHandlerFactory_capitalEventHandlerArray.with(Clone::clone).len() as i32) - 1).rev() {
-            CapitalEventHandlerFactory_capitalEventHandlerArray.with(Clone::clone)[(index) as usize] = CapitalEventHandler::new();
+            unsafe { (&mut *(CapitalEventHandlerFactory_capitalEventHandlerArray.with(|java_static| java_static as *const _ as usize) as *mut Vec<_>))[(index) as usize] = CapitalEventHandler::new() };
         }
     }
     
 
     pub fn getInstance(mut groupInterface: Option<Rc<RefCell<Group>>>) -> Option<Rc<RefCell<CapitalEventHandler>>> {
         let mut groupId: i32 = ((jcall!(groupInterface).getGroupId()) as i32);
-        return CapitalEventHandlerFactory_capitalEventHandlerArray.with(Clone::clone)[(groupId) as usize].clone();
+        return ({ CapitalEventHandlerFactory::java_class_init(); CapitalEventHandlerFactory_capitalEventHandlerArray.with(Clone::clone) })[(groupId) as usize].clone();
     }
     
 
     pub fn removeAll() {
-        for index in (0..=(CapitalEventHandlerFactory_capitalEventHandlerArray.with(Clone::clone).len() as i32) - 1).rev() {
-            jcall!(CapitalEventHandlerFactory_capitalEventHandlerArray.with(Clone::clone)[(index) as usize]).removeAllListeners();
+        for index in (0..=(({ CapitalEventHandlerFactory::java_class_init(); CapitalEventHandlerFactory_capitalEventHandlerArray.with(Clone::clone) }).len() as i32) - 1).rev() {
+            { let java_arguments = (); crate::org::allbinary::logic::util::event::handler::BasicEventHandlerInterface::BasicEventHandlerInterface::removeAllListeners(jcall!(({ CapitalEventHandlerFactory::java_class_init(); CapitalEventHandlerFactory_capitalEventHandlerArray.with(Clone::clone) })[(index) as usize])) };
+        }
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
         }
     }
 

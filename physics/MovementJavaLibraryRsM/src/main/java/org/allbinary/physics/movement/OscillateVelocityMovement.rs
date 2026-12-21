@@ -43,21 +43,24 @@ impl OscillateVelocityMovement {
     
 
     pub fn new_struct(mut speedBasicDecimal: Option<Rc<RefCell<BasicDecimal>>>, mut oscillateMin: i32, mut oscillateMax: i32) -> Self {
-        let mut this = Self {
-            base: BasicConstantVelocityMovement::new_struct(speedBasicDecimal.clone(), VelocityProperties::new(((jcall!(speedBasicDecimal).getUnscaled()) as i32), ((jcall!(speedBasicDecimal).getUnscaled()) as i32)).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>>)),
-            oscillateMin: 0,
-            oscillateMax: 0,
-            oscillate: 0,
-            oscillatePositive: false,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(speedBasicDecimal, oscillateMin, oscillateMax);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut speedBasicDecimal: Option<Rc<RefCell<BasicDecimal>>>, mut oscillateMin: i32, mut oscillateMax: i32) {
+        let this: &mut Self = self;
+    this.base.init_struct(speedBasicDecimal.clone(), { let java_argument = VelocityProperties::new({ let java_argument = ((jcall!(speedBasicDecimal).getUnscaled()) as i32); java_argument }, { let java_argument = ((jcall!(speedBasicDecimal).getUnscaled()) as i32); java_argument }).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>>); java_argument });
         // super(...) is in the struct literal above
         this.oscillateMin = oscillateMin.clone();
         this.oscillateMax = oscillateMax.clone();
-        this
     }
 
     pub fn new(mut speedBasicDecimal: Option<Rc<RefCell<BasicDecimal>>>, mut oscillateMin: i32, mut oscillateMax: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(speedBasicDecimal, oscillateMin, oscillateMax))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(speedBasicDecimal, oscillateMin, oscillateMax);
+        this
     }
     
 
@@ -71,10 +74,40 @@ impl OscillateVelocityMovement {
         }
         if self.oscillatePositive {
             self.oscillate += 1;
-            jcall!(jcall!(self.getVelocityProperties()).as_BasicVelocityProperties_mut().getVelocityXBasicDecimalP()).addint(2000);
+            jcall!({ let java_arguments = (); crate::org::allbinary::game::physics::velocity::BasicVelocityInterface::BasicVelocityInterface::getVelocityXBasicDecimalP(jcall!(self.getVelocityProperties())) }).addint(2000);
         } else {
             self.oscillate -= 1;
-            jcall!(jcall!(self.getVelocityProperties()).as_BasicVelocityProperties_mut().getVelocityXBasicDecimalP()).subtractint(2000);
+            jcall!({ let java_arguments = (); crate::org::allbinary::game::physics::velocity::BasicVelocityInterface::BasicVelocityInterface::getVelocityXBasicDecimalP(jcall!(self.getVelocityProperties())) }).subtractint(2000);
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::physics::movement::MovementInterface::MovementInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::physics::movement::MovementInterface::MovementInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::physics::velocity::VelocityInterfaceCompositeInterface::VelocityInterfaceCompositeInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::physics::velocity::VelocityInterfaceCompositeInterface::VelocityInterfaceCompositeInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " OscillateVelocityMovement BasicConstantVelocityMovement Movement ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::physics::movement::BasicConstantVelocityMovement::BasicConstantVelocityMovementDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::physics::movement::BasicConstantVelocityMovement::BasicConstantVelocityMovementDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::physics::movement::Movement::MovementDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::physics::movement::Movement::MovementDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " OscillateVelocityMovement BasicConstantVelocityMovement Movement ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::physics::movement::BasicConstantVelocityMovement::BasicConstantVelocityMovementDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::physics::movement::BasicConstantVelocityMovement::BasicConstantVelocityMovementDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::physics::movement::Movement::MovementDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::physics::movement::Movement::MovementDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " OscillateVelocityMovement BasicConstantVelocityMovement Movement ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::physics::movement::Movement::MovementDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::physics::movement::Movement::MovementDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: BasicConstantVelocityMovement::default_struct(),
+            oscillateMin: 0,
+            oscillateMax: 0,
+            oscillate: 0,
+            oscillatePositive: false,
         }
     }
 }

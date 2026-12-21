@@ -87,7 +87,7 @@ impl IndexedAnimation {
     
 
     pub fn reset(&mut self) {
-        jcall!(self.animationBehaviorP).reset();
+        { let java_arguments = (); crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn::reset(jcall!(self.animationBehaviorP)) };
         { let java_arguments = (0,); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::setFrame(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
@@ -135,7 +135,7 @@ impl IndexedAnimation {
     
 
     pub fn setState(&mut self, mut indexedAnimation: Option<Rc<RefCell<dyn IndexedAnimationDyn>>>) {
-        { let java_arguments = ({ let java_argument = jcall!(indexedAnimation).getFrame(); java_argument },); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::setFrame(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+        { let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::getFrame(jcall!(indexedAnimation)) }; java_argument },); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::setFrame(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         { let java_arguments = ({ let java_argument = jcall!(indexedAnimation).getDx(); java_argument },); crate::org::allbinary::animation::Animation::AnimationDyn::setDx(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         { let java_arguments = ({ let java_argument = jcall!(indexedAnimation).getDy(); java_argument },); crate::org::allbinary::animation::Animation::AnimationDyn::setDy(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }

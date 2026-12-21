@@ -252,50 +252,20 @@ impl RTSLayer {
     pub fn createSimulatedInstance(mut remoteInfo: Option<Rc<RefCell<RemoteInfo>>>) -> Option<Rc<RefCell<dyn RTSLayerDyn>>> {
         let mut nullAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>> = NullAnimationFactory::getFactoryInstance().map(|reference| reference as Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>);
         let mut nullIndexedAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>> = NullIndexedAnimationFactory::getFactoryInstance().map(|reference| reference as Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>);
-        return RTSLayer::new(crate::org::allbinary::game::multiplayer::layer::RemoteInfo::RemoteInfo_REMOTE_INFO.with(Clone::clone).clone(), ({ let java_field = jcall!(GroupFactory::getInstance()).NULL_GROUP_ARRAY.clone(); java_field }).clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), crate::org::allbinary::game::health::Health::Health_NULL_HEALTH.with(Clone::clone).clone(), NullRTSFormInputFactory::getInstance(), nullAnimationInterfaceFactoryInterface.clone(), nullIndexedAnimationInterfaceFactoryInterface.clone(), nullAnimationInterfaceFactoryInterface.clone(), nullAnimationInterfaceFactoryInterface.clone(), nullIndexedAnimationInterfaceFactoryInterface.clone(), NullIndexedAnimationFactory::getFactoryInstance().map(|reference| reference as Rc<RefCell<dyn ProceduralAnimationInterfaceFactoryInterface>>), crate::org::allbinary::graphics::RectangleFactory::RectangleFactory_SINGLETON.with(Clone::clone).clone(), 0, 0, TileLayerPositionIntoViewPosition::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>)).map(|reference| reference as Rc<RefCell<dyn RTSLayerDyn>>);
+        return RTSLayer::new(crate::org::allbinary::game::multiplayer::layer::RemoteInfo::RemoteInfo_REMOTE_INFO.with(Clone::clone).clone(), { let java_argument = ({ let java_field = jcall!(GroupFactory::getInstance()).NULL_GROUP_ARRAY.clone(); java_field }).clone(); java_argument }, { let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument }, { let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument }, crate::org::allbinary::game::health::Health::Health_NULL_HEALTH.with(Clone::clone).clone(), { let java_argument = NullRTSFormInputFactory::getInstance(); java_argument }, nullAnimationInterfaceFactoryInterface.clone(), nullIndexedAnimationInterfaceFactoryInterface.clone(), nullAnimationInterfaceFactoryInterface.clone(), nullAnimationInterfaceFactoryInterface.clone(), nullIndexedAnimationInterfaceFactoryInterface.clone(), { let java_argument = NullIndexedAnimationFactory::getFactoryInstance().map(|reference| reference as Rc<RefCell<dyn ProceduralAnimationInterfaceFactoryInterface>>); java_argument }, crate::org::allbinary::graphics::RectangleFactory::RectangleFactory_SINGLETON.with(Clone::clone).clone(), 0, 0, TileLayerPositionIntoViewPosition::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>)).map(|reference| reference as Rc<RefCell<dyn RTSLayerDyn>>);
     }
     
 
     pub fn new_struct(mut remoteInfo: Option<Rc<RefCell<RemoteInfo>>>, mut groupInterface: Vec<Option<Rc<RefCell<Group>>>>, mut rootName: String, mut name: String, mut healthInterface: Option<Rc<RefCell<Health>>>, mut rtsFormInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::form::RTSFormInput::RTSFormInputDyn>>>, mut animationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>, mut emptyAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>, mut baseAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>, mut buildAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>, mut verticleBuildAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>, mut proceduralAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn ProceduralAnimationInterfaceFactoryInterface>>>, mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut x: i32, mut y: i32, mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>>) -> Self {
-        let mut this = Self {
-            base: MultiPlayerGameLayer::new_struct(remoteInfo.clone(), groupInterface.clone(), name.clone(), rectangle.clone(), viewPosition.clone()),
-            debug: false,
-            showMoreCaptionStates: false,
-            inputProcessorArray: Vec::new(),
-            rtsLayer2LogHelper: None,
-            waypointLogHelperP: None,
-            waypoint2LogHelperP: None,
-            waypointRunnableLogHelperP: None,
-            rtsFormInput: None,
-            verticleBuildAnimationInterface: None,
-            rangeAnimation: None,
-            initRangeAnimation: None,
-            sensorRangeAnimation: None,
-            initSensorRangeAnimation: None,
-            baseAnimationInterface: None,
-            buildFrameTimeHelper: None,
-            buildAnimationInterface: None,
-            animationInterface: None,
-            initAnimationInterface: None,
-            indexedButShouldBeRotationAnimationInterface: None,
-            emptyAnimationInterface: None,
-            destroyAnimationInterface: None,
-            fireTimeHelper: None,
-            rootName: String::new(),
-            hashtable: None,
-            BUILD_VALUE: 0,
-            geographicMapCellPositionAreaBase: None,
-            healthInterface: None,
-            level: 0,
-            maxLevel: 0,
-            hackVerticleBuild: 0,
-            slightAngle: 0,
-            percentCompleteP: 0,
-            destroyed: false,
-            selected: false,
-            rtsLayerUtil: None,
-            layerDistanceUtil: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut remoteInfo: Option<Rc<RefCell<RemoteInfo>>>, mut groupInterface: Vec<Option<Rc<RefCell<Group>>>>, mut rootName: String, mut name: String, mut healthInterface: Option<Rc<RefCell<Health>>>, mut rtsFormInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::form::RTSFormInput::RTSFormInputDyn>>>, mut animationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>, mut emptyAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>, mut baseAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>, mut buildAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>, mut verticleBuildAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>, mut proceduralAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn ProceduralAnimationInterfaceFactoryInterface>>>, mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut x: i32, mut y: i32, mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>>) {
+        let this: &mut Self = self;
+    this.base.init_struct(remoteInfo.clone(), groupInterface.clone(), name.clone(), rectangle.clone(), viewPosition.clone());
         this.debug = true;
         this.showMoreCaptionStates = this.debug.clone();
         this.inputProcessorArray = vec![None; (({ let java_field = jcall!(InputFactory::getInstance()).MAX.clone(); java_field })) as usize];
@@ -317,31 +287,30 @@ impl RTSLayer {
         this.rtsLayerUtil = RTSLayerUtil::getInstance();
         this.layerDistanceUtil = LayerDistanceUtil::getInstance();
         // super(...) is in the struct literal above
-        this.initInputProcessors();
+        { let java_arguments = (); crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn::initInputProcessors(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this)) };
         this.rootName = rootName.clone();
         this.healthInterface = healthInterface.clone();
         this.rtsFormInput = rtsFormInput.clone();
-        { let java_arguments = (x.clone(), y.clone(), this.z.clone(),); this.setPosition(java_arguments.0, java_arguments.1, java_arguments.2) };
-        this.verticleBuildAnimationInterface = { let java_value = (panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation")).clone(); java_value };
+        { let java_arguments = (x.clone(), y.clone(), this.z.clone(),); crate::org::allbinary::layer::Layer::LayerDyn::setPosition(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0, java_arguments.1, java_arguments.2) };
+        this.verticleBuildAnimationInterface = { let java_value = ((jcall!(verticleBuildAnimationInterfaceFactoryInterface).getInstance(0)).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"))).clone(); java_value };
         this.buildAnimationInterface = { let java_value = (jcall!(buildAnimationInterfaceFactoryInterface).getInstance(0)).clone(); java_value };
         this.baseAnimationInterface = { let java_value = (jcall!(baseAnimationInterfaceFactoryInterface).getInstance(0)).clone(); java_value };
-        this.emptyAnimationInterface = { let java_value = (panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation")).clone(); java_value };
-        this.indexedButShouldBeRotationAnimationInterface = { let java_value = (panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation")).clone(); java_value };
+        this.emptyAnimationInterface = { let java_value = ((jcall!(emptyAnimationInterfaceFactoryInterface).getInstance(0)).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"))).clone(); java_value };
+        this.indexedButShouldBeRotationAnimationInterface = { let java_value = ((jcall!(animationInterfaceFactoryInterface).getInstance(0)).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"))).clone(); java_value };
         this.initAnimationInterface = this.indexedButShouldBeRotationAnimationInterface.clone();
-        this.destroyAnimationInterface = { let java_value = (panic!("ClassCastException: a Rust dyn Animation cannot be cast to IndexedAnimation")).clone(); java_value };
+        this.destroyAnimationInterface = { let java_value = ((jcall!(proceduralAnimationInterfaceFactoryInterface).getInstanceAnimation(this.indexedButShouldBeRotationAnimationInterface.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>))).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"))).clone(); java_value };
         let mut animation: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> = jcall!(NullAnimationFactory::getFactoryInstance()).getInstance(0);
         this.rangeAnimation = animation.clone();
         this.initRangeAnimation = animation.clone();
         this.sensorRangeAnimation = animation.clone();
         this.initSensorRangeAnimation = animation.clone();
         this.animationInterface = this.initAnimationInterface.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
-        this
+        this.geographicMapCellPositionAreaBase = GeographicMapCellPositionArea::new(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this))).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::GeographicMapCellPositionAreaBase::GeographicMapCellPositionAreaBaseDyn>>);
     }
 
     pub fn new(mut remoteInfo: Option<Rc<RefCell<RemoteInfo>>>, mut groupInterface: Vec<Option<Rc<RefCell<Group>>>>, mut rootName: String, mut name: String, mut healthInterface: Option<Rc<RefCell<Health>>>, mut rtsFormInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::form::RTSFormInput::RTSFormInputDyn>>>, mut animationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>, mut emptyAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>, mut baseAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>, mut buildAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>, mut verticleBuildAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>, mut proceduralAnimationInterfaceFactoryInterface: Option<Rc<RefCell<dyn ProceduralAnimationInterfaceFactoryInterface>>>, mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut x: i32, mut y: i32, mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(remoteInfo.clone(), groupInterface.clone(), rootName.clone(), name.clone(), healthInterface.clone(), rtsFormInput.clone(), animationInterfaceFactoryInterface.clone(), emptyAnimationInterfaceFactoryInterface.clone(), baseAnimationInterfaceFactoryInterface.clone(), buildAnimationInterfaceFactoryInterface.clone(), verticleBuildAnimationInterfaceFactoryInterface.clone(), proceduralAnimationInterfaceFactoryInterface.clone(), rectangle.clone(), x.clone(), y.clone(), viewPosition.clone()))));
-            let mut animation: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> = jcall!(NullAnimationFactory::getFactoryInstance()).getInstance(0);
-            jcall!(this).geographicMapCellPositionAreaBase = GeographicMapCellPositionArea::new(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>)).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::GeographicMapCellPositionAreaBase::GeographicMapCellPositionAreaBaseDyn>>);
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition);
         this
     }
     
@@ -349,24 +318,24 @@ impl RTSLayer {
     // throws Exception
     pub fn setAllBinaryGameLayerManager(&mut self, mut allBinaryGameLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>>) {
         { let java_arguments = (allBinaryGameLayerManager.clone(),); self.base.setAllBinaryGameLayerManager(java_arguments.0) };
-        let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = panic!("ClassCastException: a Rust dyn AllBinaryGameLayerManager cannot be cast to GeographicMapCompositeInterface");
+        let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = { let reference = (self.allBinaryGameLayerManagerP).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn GeographicMapCompositeInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) };
         let mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>> = jcall!(geographicMapCompositeInterface).getGeographicMapInterface()[(0) as usize].clone();
-        let mut tiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = jcall!(geographicMapInterface).getAllBinaryTiledLayer();
-        let mut viewPosition2: Option<Rc<RefCell<TileLayerPositionIntoViewPosition>>> = (self.getViewPosition()).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<TileLayerPositionIntoViewPosition>() }, "ClassCastException: not a TileLayerPositionIntoViewPosition"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<TileLayerPositionIntoViewPosition>) } });
+        let mut tiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = { let java_arguments = (); crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn::getAllBinaryTiledLayer(jcall!(geographicMapInterface)) };
+        let mut viewPosition2: Option<Rc<RefCell<TileLayerPositionIntoViewPosition>>> = ({ let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getViewPosition(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<TileLayerPositionIntoViewPosition>() }, "ClassCastException: not a TileLayerPositionIntoViewPosition"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<TileLayerPositionIntoViewPosition>) } });
         jcall!(viewPosition2).setTiledLayer(tiledLayer.clone());
-        self.updateWaypointBehavior(geographicMapInterface.clone());
+        { let java_arguments = (geographicMapInterface.clone(),); crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn::updateWaypointBehavior(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
 
     // throws Exception
     pub fn updateWaypointBehavior(&mut self, mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>>) {
-        jcall!(self.geographicMapCellPositionAreaBase).as_GeographicMapCellPositionAreaBase_mut().update(geographicMapInterface.clone());
+        { let java_arguments = (geographicMapInterface.clone(),); crate::org::allbinary::game::layer::GeographicMapCellPositionAreaInterface::GeographicMapCellPositionAreaInterface::update(jcall!(self.geographicMapCellPositionAreaBase), java_arguments.0) };
     }
     
 
     // throws Exception
     pub fn construct(&mut self, mut rtsPlayerLayerInterface: Option<Rc<RefCell<dyn RTSPlayerLayerInterface>>>) {
-        jcall!(ViewPositionEventHandler::getInstance()).addListener(None /* Java this: a &mut self method has no Rc of itself */);
+        jcall!(ViewPositionEventHandler::getInstance()).addListener(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)));
         self.animationInterface = self.buildAnimationInterface.clone();
         self.hackVerticleBuild = 0;
     }
@@ -375,7 +344,7 @@ impl RTSLayer {
     pub fn select(&mut self) {
         self.rangeAnimation = self.initRangeAnimation.clone();
         self.sensorRangeAnimation = self.initSensorRangeAnimation.clone();
-        self.setSelected(true);
+        { let java_arguments = (true,); crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn::setSelected(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
 
@@ -383,7 +352,7 @@ impl RTSLayer {
         let mut animation: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> = jcall!(NullAnimationFactory::getFactoryInstance()).getInstance(0);
         self.rangeAnimation = animation.clone();
         self.sensorRangeAnimation = animation.clone();
-        self.setSelected(false);
+        { let java_arguments = (false,); crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn::setSelected(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
 
@@ -408,7 +377,7 @@ impl RTSLayer {
     
 
     pub fn initInputProcessors(&mut self) {
-        GameInputProcessorUtil::init(self.inputProcessorArray.clone());
+        crate::org::allbinary::game::input::GameInputProcessorUtil::GameInputProcessorUtil::init(&mut self.inputProcessorArray);
     }
     
 
@@ -420,10 +389,10 @@ impl RTSLayer {
 
     pub fn processTick(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            if self.isCompleted() {
-                self.processBuiltTick(allBinaryLayerManager.clone());
+            if { let java_arguments = (); <dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>::isCompleted(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } {
+                { let java_arguments = (allBinaryLayerManager.clone(),); crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn::processBuiltTick(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
             } else {
-                self.build();
+                { let java_arguments = (); crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn::build(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
             }
         })) {
             Ok(_) => {}
@@ -456,10 +425,10 @@ impl RTSLayer {
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
         { let java_arguments = (graphics.clone(),); self.base.paintFirst(java_arguments.0) };
-        let mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>> = self.getViewPosition();
+        let mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>> = { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getViewPosition(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
         let mut viewX: i32 = jcall!(viewPosition).getX();
         let mut viewY: i32 = jcall!(viewPosition).getY();
-        jcall!(self.getAnimationInterface()).paintXY(graphics.clone(), viewX.clone(), viewY.clone());
+        { let java_arguments = (graphics.clone(), viewX.clone(), viewY.clone(),); crate::org::allbinary::animation::Animation::AnimationDyn::paintXY(jcall!({ let java_arguments = (); crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn::getAnimationInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }), java_arguments.0, java_arguments.1, java_arguments.2) };
     }
     
 
@@ -474,12 +443,12 @@ impl RTSLayer {
     
 
     pub fn downgrade(&mut self) {
-        jcall!(self.rtsLayerUtil).downgrade(None /* Java this: a &mut self method has no Rc of itself */);
+        jcall!(self.rtsLayerUtil).downgrade(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)));
     }
     
 
     pub fn upgrade(&mut self) {
-        jcall!(self.rtsLayerUtil).upgrade(None /* Java this: a &mut self method has no Rc of itself */);
+        jcall!(self.rtsLayerUtil).upgrade(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)));
     }
     
 
@@ -496,11 +465,11 @@ impl RTSLayer {
     pub fn build(&mut self) {
         if jcall!(self.buildFrameTimeHelper).isTimeTNT() {
             self.animationInterface = self.buildAnimationInterface.clone();
-            jcall!(self.verticleBuildAnimationInterface).nextFrame();
+            { let java_arguments = (); crate::org::allbinary::animation::Animation::AnimationDyn::nextFrame(jcall!(self.verticleBuildAnimationInterface)) };
             self.hackVerticleBuild += 1;
         }
         self.percentCompleteP = 100 * self.hackVerticleBuild / self.BUILD_VALUE;
-        jcall!(self.getHudPaintable()).updateInfo();
+        jcall!({ let java_arguments = (); crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn::getHudPaintable(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).updateInfo();
     }
     
 
@@ -510,22 +479,22 @@ impl RTSLayer {
     
 
     pub fn getCost(&mut self) -> i32 {
-        return jcall!(self.rtsLayerUtil).getCost(None /* Java this: a &mut self method has no Rc of itself */);
+        return jcall!(self.rtsLayerUtil).getCost(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)));
     }
     
 
     pub fn getDowngradeCost(&mut self) -> i32 {
-        return jcall!(self.rtsLayerUtil).getDowngradeCost(None /* Java this: a &mut self method has no Rc of itself */);
+        return jcall!(self.rtsLayerUtil).getDowngradeCost(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)));
     }
     
 
     pub fn getUpgradeCost(&mut self) -> i32 {
-        return jcall!(self.rtsLayerUtil).getUpgradeCost(None /* Java this: a &mut self method has no Rc of itself */);
+        return jcall!(self.rtsLayerUtil).getUpgradeCost(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)));
     }
     
 
     pub fn isUpgradeable(&mut self) -> bool {
-        if self.getLevel() < self.getMaxLevel() {
+        if ({ let java_value = { let java_arguments = (); <dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>::getLevel(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_value }) < { let java_arguments = (); <dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>::getMaxLevel(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } {
             return true;
         } else {
             return false;
@@ -534,7 +503,7 @@ impl RTSLayer {
     
 
     pub fn isDowngradeable(&mut self) -> bool {
-        if self.getLevel() > 1 {
+        if { let java_arguments = (); <dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>::getLevel(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } > 1 {
             return true;
         } else {
             return false;
@@ -569,8 +538,8 @@ impl RTSLayer {
 
     // throws Exception
     pub fn setTarget(&mut self, mut targetGameLayer: Option<Rc<RefCell<dyn PathFindingLayerInterface>>>) {
-        let mut anotherTargetDistance: i32 = jcall!(self.layerDistanceUtil).getDistance(None /* Java this: a &mut self method has no Rc of itself */, (|| -> _ { panic!("ClassCastException: a Rust dyn PathFindingLayerInterface cannot be cast to AllBinaryLayer") })());
-        let mut waypointBehaviorBase: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::WaypointBehaviorBase::WaypointBehaviorBaseDyn>>> = self.getWaypointBehavior();
+        let mut anotherTargetDistance: i32 = jcall!(self.layerDistanceUtil).getDistance(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)), (targetGameLayer).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class")));
+        let mut waypointBehaviorBase: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::WaypointBehaviorBase::WaypointBehaviorBaseDyn>>> = { let java_arguments = (); crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn::getWaypointBehavior(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
         jcall!(waypointBehaviorBase).setTargetWithDistance((targetGameLayer).clone(), anotherTargetDistance.clone());
     }
     
@@ -619,15 +588,15 @@ impl RTSLayer {
     // throws Exception
     pub fn setDestroyed(&mut self, mut destroyed: bool) {
         self.destroyed = destroyed.clone();
-        if self.isDestroyed() {
-            jcall!(DestroyedLayerProcessor::getInstance()).add(None /* Java this: a &mut self method has no Rc of itself */);
-            jcall!(ViewPositionEventHandler::getInstance()).removeListener(None /* Java this: a &mut self method has no Rc of itself */);
+        if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } {
+            { let java_arguments = (crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self)),); crate::org::allbinary::layer::BasicLayerProcessor::BasicLayerProcessorDyn::add(jcall!(DestroyedLayerProcessor::getInstance()), java_arguments.0) };
+            { let java_arguments = (crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self))),); crate::org::allbinary::logic::util::event::handler::BasicEventHandlerInterface::BasicEventHandlerInterface::removeListener(jcall!(ViewPositionEventHandler::getInstance()), java_arguments.0) };
         }
     }
     
 
     pub fn getEndGeographicMapCellPositionList(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
-        return jcall!(self.geographicMapCellPositionAreaBase).as_GeographicMapCellPositionAreaBase_mut().getOccupyingGeographicMapCellPositionList();
+        return { let java_arguments = (); crate::org::allbinary::game::layer::GeographicMapCellPositionAreaInterface::GeographicMapCellPositionAreaInterface::getOccupyingGeographicMapCellPositionList(jcall!(self.geographicMapCellPositionAreaBase)) };
     }
     
 
@@ -774,7 +743,7 @@ impl RTSLayer {
     
 
     pub fn isRTSLayer(mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) -> bool {
-        if jcall!(layerInterface).getType() >= RTSLayer::getMinStaticType() && jcall!(layerInterface).getType() <= RTSLayer::getMaxStaticType() {
+        if ({ let java_value = ({ let java_value = { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getType(jcall!(layerInterface)) }; java_value }) >= RTSLayer::getMinStaticType(); java_value }) && ({ let java_value = { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getType(jcall!(layerInterface)) }; java_value }) <= RTSLayer::getMaxStaticType() {
             return true;
         }
         return false;
@@ -797,17 +766,132 @@ impl RTSLayer {
     
 
     pub fn getRotationAnimationInterface(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn>>> {
-        return panic!("ClassCastException: a Rust dyn IndexedAnimation cannot be cast to RotationAnimation");
+        return (self.indexedButShouldBeRotationAnimationInterface).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"));
     }
     
 
     pub fn setFrame(&mut self, mut index: i32) {
-        jcall!(self.getRotationAnimationInterface()).setFrame(index.clone());
+        { let java_arguments = (index.clone(),); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::setFrame(jcall!({ let java_arguments = (); crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn::getRotationAnimationInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }), java_arguments.0) };
     }
     
 
     pub fn setRotationAnimationInterface(&mut self, mut rotationAnimationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn>>>) {
         self.indexedButShouldBeRotationAnimationInterface = rotationAnimationInterface.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>);
+    }
+    
+
+    // throws Exception
+    pub fn processInputOnReference(mut sharedReceiver: Option<Rc<RefCell<dyn RTSLayerDyn>>>, mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) {
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn TickableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn TickableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::NamedInterface::NamedInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::NamedInterface::NamedInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn GameInputInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn GameInputInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn GameKeyEventSourceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn GameKeyEventSourceInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn RTSInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn RTSInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn PathFindingLayerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn PathFindingLayerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::identification::GroupInterfaceCompositeInterface::GroupInterfaceCompositeInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::identification::GroupInterfaceCompositeInterface::GroupInterfaceCompositeInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::waypoint::WaypointLayerInterface::WaypointLayerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::waypoint::WaypointLayerInterface::WaypointLayerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::combat::destroy::DestroyableInterface::DestroyableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::combat::destroy::DestroyableInterface::DestroyableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::special::SpecialGameInputInterface::SpecialGameInputInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::special::SpecialGameInputInterface::SpecialGameInputInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::LayerInterface::LayerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::LayerInterface::LayerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::PositionInterface::PositionInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::PositionInterface::PositionInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::view::event::ViewPositionEventListenerInterface::ViewPositionEventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::view::event::ViewPositionEventListenerInterface::ViewPositionEventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::combat::damage::DamageableInterface::DamageableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::combat::damage::DamageableInterface::DamageableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::collision::CollidableInterfaceCompositeInterface::CollidableInterfaceCompositeInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::collision::CollidableInterfaceCompositeInterface::CollidableInterfaceCompositeInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::multiplayer::layer::MultiPlayerGameLayerInterface::MultiPlayerGameLayerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::multiplayer::layer::MultiPlayerGameLayerInterface::MultiPlayerGameLayerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::pickup::PickupCompositeInterface::PickupCompositeInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::pickup::PickupCompositeInterface::PickupCompositeInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::tick::TickableInterface::TickableInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputInterface::GameInputInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::PathFindingLayerInterface::PathFindingLayerInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " RTSLayer MultiPlayerGameLayer CollidableDestroyableDamageableLayer CollidableCompositeLayer AllBinaryGameLayer AllBinaryLayer Layer ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::multiplayer::layer::MultiPlayerGameLayer::MultiPlayerGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::multiplayer::layer::MultiPlayerGameLayer::MultiPlayerGameLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::Layer::LayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " RTSLayer MultiPlayerGameLayer CollidableDestroyableDamageableLayer CollidableCompositeLayer AllBinaryGameLayer AllBinaryLayer Layer ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::multiplayer::layer::MultiPlayerGameLayer::MultiPlayerGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::multiplayer::layer::MultiPlayerGameLayer::MultiPlayerGameLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::Layer::LayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " RTSLayer MultiPlayerGameLayer CollidableDestroyableDamageableLayer CollidableCompositeLayer AllBinaryGameLayer AllBinaryLayer Layer ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::Layer::LayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " RTSLayer MultiPlayerGameLayer CollidableDestroyableDamageableLayer CollidableCompositeLayer AllBinaryGameLayer AllBinaryLayer Layer ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::Layer::LayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " RTSLayer MultiPlayerGameLayer CollidableDestroyableDamageableLayer CollidableCompositeLayer AllBinaryGameLayer AllBinaryLayer Layer ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::Layer::LayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " RTSLayer MultiPlayerGameLayer CollidableDestroyableDamageableLayer CollidableCompositeLayer AllBinaryGameLayer AllBinaryLayer Layer ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::Layer::LayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " RTSLayer MultiPlayerGameLayer CollidableDestroyableDamageableLayer CollidableCompositeLayer AllBinaryGameLayer AllBinaryLayer Layer ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::Layer::LayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: MultiPlayerGameLayer::default_struct(),
+            debug: false,
+            showMoreCaptionStates: false,
+            inputProcessorArray: Vec::new(),
+            rtsLayer2LogHelper: None,
+            waypointLogHelperP: None,
+            waypoint2LogHelperP: None,
+            waypointRunnableLogHelperP: None,
+            rtsFormInput: None,
+            verticleBuildAnimationInterface: None,
+            rangeAnimation: None,
+            initRangeAnimation: None,
+            sensorRangeAnimation: None,
+            initSensorRangeAnimation: None,
+            baseAnimationInterface: None,
+            buildFrameTimeHelper: None,
+            buildAnimationInterface: None,
+            animationInterface: None,
+            initAnimationInterface: None,
+            indexedButShouldBeRotationAnimationInterface: None,
+            emptyAnimationInterface: None,
+            destroyAnimationInterface: None,
+            fireTimeHelper: None,
+            rootName: String::new(),
+            hashtable: None,
+            BUILD_VALUE: 0,
+            geographicMapCellPositionAreaBase: None,
+            healthInterface: None,
+            level: 0,
+            maxLevel: 0,
+            hackVerticleBuild: 0,
+            slightAngle: 0,
+            percentCompleteP: 0,
+            destroyed: false,
+            selected: false,
+            rtsLayerUtil: None,
+            layerDistanceUtil: None,
+        }
     }
 }
 impl std::ops::Deref for RTSLayer {
@@ -890,6 +974,7 @@ impl crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCom
 impl crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn for RTSLayer {
     fn as_AllBinaryGameLayer(&self) -> &crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayer { &self.base.base.base.base }
     fn as_AllBinaryGameLayer_mut(&mut self) -> &mut crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayer { &mut self.base.base.base.base }
+    fn processInputOnReferenceFn(&self) -> fn(address: usize, p1: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) -> () { |address, p1| crate::org::allbinary::game::layer::RTSLayer::RTSLayer::processInputOnReference(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(address), p1) }
     fn processInput(&mut self, mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) { Self::processInput(self, layerManager) }
     fn processTick(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) { Self::processTick(self, allBinaryLayerManager) }
 }

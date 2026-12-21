@@ -134,7 +134,7 @@ impl BasicGeographicMapUtil {
             let mut index: i32 = size + startIndex;
             while { index -= 1; index } >= startIndex {
             geographicMapInterface = { let java_value = (geographicMapInterfaceArray[(index) as usize]).clone(); java_value }.clone();
-            tiledLayerArray[({ let value = count; count += 1; value }) as usize] = jcall!(geographicMapInterface).getAllBinaryTiledLayer().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>);
+            tiledLayerArray[({ let value = count; count += 1; value }) as usize] = { let java_arguments = (); crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn::getAllBinaryTiledLayer(jcall!(geographicMapInterface)) }.map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>);
             }
         }
         return tiledLayerArray.clone();
@@ -148,7 +148,7 @@ impl BasicGeographicMapUtil {
             let mut index: i32 = size.clone();
             while { index -= 1; index } >= 0 {
             geographicMapInterface = { let java_value = (geographicMapInterfaceArray[(index) as usize]).clone(); java_value }.clone();
-            jcall!(jcall!(geographicMapInterface).getAllBinaryTiledLayer()).moveDXY(dx.clone(), dy.clone());
+            jcall!({ let java_arguments = (); crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn::getAllBinaryTiledLayer(jcall!(geographicMapInterface)) }).moveDXY(dx.clone(), dy.clone());
             }
         }
     }
@@ -161,8 +161,15 @@ impl BasicGeographicMapUtil {
             let mut index: i32 = size.clone();
             while { index -= 1; index } >= 0 {
             geographicMapInterface = { let java_value = (geographicMapInterfaceArray[(index) as usize]).clone(); java_value }.clone();
-            jcall!(jcall!(geographicMapInterface).getAllBinaryTiledLayer()).setPosition(x.clone(), y.clone(), jcall!(jcall!(geographicMapInterface).getAllBinaryTiledLayer()).getZP());
+            { let java_arguments = (x.clone(), y.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getZP(jcall!({ let java_arguments = (); crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn::getAllBinaryTiledLayer(jcall!(geographicMapInterface)) })) }; java_argument },); crate::org::allbinary::layer::Layer::LayerDyn::setPosition(jcall!({ let java_arguments = (); crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn::getAllBinaryTiledLayer(jcall!(geographicMapInterface)) }), java_arguments.0, java_arguments.1, java_arguments.2) };
             }
+        }
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
         }
     }
 }

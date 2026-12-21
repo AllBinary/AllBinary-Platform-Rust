@@ -73,5 +73,11 @@ impl ImageJ2MEScaleUtil {
         let mut scaledImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = jcall!(ImageCopyUtil::ImageCopyUtil::getInstance()).createImageWH(image.clone(), width.clone(), height.clone(), true);
         return scaledImage.clone();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 

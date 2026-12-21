@@ -77,41 +77,37 @@ impl RTSLayerCostAnimation {
     
 
     pub fn new_struct(mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut layerInterfaceFactoryInterface: Option<Rc<RefCell<dyn CostLayerInterfaceFactoryInterface>>>) -> Self {
-        let mut this = Self {
-            base: Animation::new_struct(),
-            logUtil: None,
-            primitiveLongUtil: None,
-            DOLLAR: String::new(),
-            image: None,
-            layerInterfaceFactoryInterface: None,
-            myFontProcessor: None,
-            costString: Vec::new(),
-            len: 0,
-            adjustedCostX: 0,
-            fontHeight: 0,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(image, layerInterfaceFactoryInterface);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut layerInterfaceFactoryInterface: Option<Rc<RefCell<dyn CostLayerInterfaceFactoryInterface>>>) {
+        let this: &mut Self = self;
+    this.base = Animation::new_struct();
         this.logUtil = LogUtil::getInstance();
         this.primitiveLongUtil = PrimitiveLongUtil::createPowerOfTen(10000);
         this.DOLLAR = String::from("$");
+        this.myFontProcessor = UpdateMyFontProcessor::new(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*this)))).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>);
         this.costString = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_CHAR_ARRAY.clone(); java_field }).clone();
         this.fontHeight = 0;
         this.image = image.clone();
         this.layerInterfaceFactoryInterface = layerInterfaceFactoryInterface.clone();
         this.update();
-        this
     }
 
     pub fn new(mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut layerInterfaceFactoryInterface: Option<Rc<RefCell<dyn CostLayerInterfaceFactoryInterface>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(image.clone(), layerInterfaceFactoryInterface.clone()))));
-        jcall!(this).myFontProcessor = UpdateMyFontProcessor::new(this.clone().map(|reference| reference as Rc<RefCell<dyn UpdateMyFontInterface>>)).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>);
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(image, layerInterfaceFactoryInterface);
         this
     }
     
 
     pub fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
         let mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = jcall!(graphics).getFont();
-        self.fontHeight = { let java_value = (jcall!(font).getHeight()).clone(); java_value };
-        self.adjustedCostX = { let java_value = (jcall!(font).stringWidth(self.DOLLAR.clone())).clone(); java_value };
+        self.fontHeight = { let java_value = (crate::javax::microedition::lcdui::Font::Font::getHeightOnReference((font).clone())).clone(); java_value };
+        self.adjustedCostX = { let java_value = (crate::javax::microedition::lcdui::Font::Font::stringWidthOnReference((font).clone(), self.DOLLAR.clone())).clone(); java_value };
         self.myFontProcessor = { let java_value = (MyFontProcessor::getInstance()).clone(); java_value };
     }
     
@@ -139,18 +135,55 @@ impl RTSLayerCostAnimation {
     // throws Exception
     pub fn update(&mut self) {
         self.len = 0;
-        self.costString = { let java_value = ({ let java_receiver = self.primitiveLongUtil.clone(); let java_arguments = (jcall!(self.layerInterfaceFactoryInterface).getCost(),); let java_result = jcall!(java_receiver).getCharArray(java_arguments.0); java_result }).clone(); java_value };
+        self.costString = { let java_value = ({ let java_receiver = self.primitiveLongUtil.clone(); let java_arguments = ({ let java_argument = jcall!(self.layerInterfaceFactoryInterface).getCost(); java_argument },); let java_result = jcall!(java_receiver).getCharArray(java_arguments.0); java_result }).clone(); java_value };
         self.len = { let java_value = (jcall!(self.primitiveLongUtil).getCurrentTotalDigits()).clone(); java_value };
     }
     
 
     pub fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) {
-        jcall!(self.myFontProcessor).process(graphics.clone());
+        { if self.myFontProcessor.as_ref().is_some_and(|current| { let processor = current.borrow(); let any: &dyn std::any::Any = &*processor; any.downcast_ref::<crate::org::allbinary::graphics::font::UpdateMyFontProcessor::UpdateMyFontProcessor>().and_then(|p| p.updateMeasurementProcessor.as_ref()).is_some_and(|target| crate::java::lang::JavaSelf::java_self_object_address(target.as_ptr() as *const () as usize) == crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self))) }) { crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface::updateMeasurement(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self)), self), graphics.clone()); } else { jcall!(self.myFontProcessor).process(graphics.clone()); } };
         { let java_arguments = (graphics.clone(), x.clone(), y.clone(),); self.base.paintXY(java_arguments.0, java_arguments.1, java_arguments.2) };
-        let mut adjustedCostY: i32 = jcall!(self.image).getHeight() - self.fontHeight;
+        let mut adjustedCostY: i32 = { let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getHeight(jcall!(self.image)) } - self.fontHeight;
         let mut xa: i32 = x + 2;
         jcall!(graphics).drawString(self.DOLLAR.clone(), xa.clone(), y + adjustedCostY, 0);
         jcall!(graphics).drawChars(self.costString.clone(), 0, self.len.clone(), x + self.adjustedCostX, y + adjustedCostY, 0);
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn TechEventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn TechEventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn UpdateMyFontInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::AnimationInterface::AnimationInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::AnimationInterface::AnimationInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::rts::technology::event::TechEventListenerInterface::TechEventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " RTSLayerCostAnimation Animation ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::Animation::AnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " RTSLayerCostAnimation Animation ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::Animation::AnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: Animation::default_struct(),
+            logUtil: None,
+            primitiveLongUtil: None,
+            DOLLAR: String::new(),
+            image: None,
+            layerInterfaceFactoryInterface: None,
+            myFontProcessor: None,
+            costString: Vec::new(),
+            len: 0,
+            adjustedCostX: 0,
+            fontHeight: 0,
+        }
     }
 }
 impl std::ops::Deref for RTSLayerCostAnimation {

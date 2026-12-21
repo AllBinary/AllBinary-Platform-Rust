@@ -71,18 +71,18 @@ impl LayerPlacer {
 
     // throws Exception
     pub fn processList(&mut self, mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) {
-        let mut size: i32 = jcall!(list).size();
+        let mut size: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(list)) };
         let mut layerPlacementInterface: Option<Rc<RefCell<dyn LayerPlacementInterface>>> = None;
         for index in (0..size) {
             layerPlacementInterface = { let java_value = ({ let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } object.borrow().downcast_ref::<Option<Rc<RefCell<dyn LayerPlacementInterface>>>>().expect("ClassCastException").clone() }) }).clone(); java_value };
-            self.process(layerPlacementInterface.clone());
+            { let java_arguments = (layerPlacementInterface.clone(),); crate::org::allbinary::game::layer::LayerPlacer::LayerPlacerDyn::process(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::LayerPlacer::LayerPlacerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         }
     }
     
 
     // throws Exception
     pub fn process(&mut self, mut layerPlacementInterface: Option<Rc<RefCell<dyn LayerPlacementInterface>>>) {
-        let mut relativePoint: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = self.getPoint(layerPlacementInterface.clone());
+        let mut relativePoint: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = { let java_arguments = (layerPlacementInterface.clone(),); crate::org::allbinary::game::layer::LayerPlacer::LayerPlacerDyn::getPoint(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::LayerPlacer::LayerPlacerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         let mut layerInterfaceFactory: Option<Rc<RefCell<LayerInterfaceFactory>>> = LayerInterfaceFactory::getInstance();
         let mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> = jcall!(layerPlacementInterface).getInstance();
         let mut enumeration: Option<Rc<RefCell<dyn Enumeration>>> = jcall!(hashtable).keys();
@@ -134,4 +134,16 @@ impl LayerPlacer {
         }
     }
 }
+pub trait LayerPlacerDyn: std::any::Any {
+    fn as_LayerPlacer(&self) -> &LayerPlacer;
+    fn as_LayerPlacer_mut(&mut self) -> &mut LayerPlacer;
+    fn processList(&mut self, mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) { LayerPlacer::processList(self.as_LayerPlacer_mut(), list) }
+    fn process(&mut self, mut layerPlacementInterface: Option<Rc<RefCell<dyn LayerPlacementInterface>>>) { LayerPlacer::process(self.as_LayerPlacer_mut(), layerPlacementInterface) }
+    fn getPoint(&mut self, mut layerPlacementInterface: Option<Rc<RefCell<dyn LayerPlacementInterface>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> { LayerPlacer::getPoint(self.as_LayerPlacer_mut(), layerPlacementInterface) }
+}
+impl LayerPlacerDyn for LayerPlacer {
+    fn as_LayerPlacer(&self) -> &LayerPlacer { self }
+    fn as_LayerPlacer_mut(&mut self) -> &mut LayerPlacer { self }
+}
+
 

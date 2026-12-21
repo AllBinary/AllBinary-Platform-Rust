@@ -37,10 +37,10 @@ pub trait RaceTrackGeographicMapInterface: GeographicMapInterface {
     fn setRaceTrackInfo(&mut self, aRaceTrackInfo: Option<Rc<RefCell<RaceTrackInfo>>>);
     
 
-    fn getRaceTrackData(&mut self) -> Option<Rc<RefCell<RaceTrackData>>>;
+    fn getRaceTrackData(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackData::RaceTrackDataDyn>>>;
     
 
-    fn setRaceTrackData(&mut self, raceTrackData: Option<Rc<RefCell<RaceTrackData>>>);
+    fn setRaceTrackData(&mut self, raceTrackData: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackData::RaceTrackDataDyn>>>);
 }
 
 

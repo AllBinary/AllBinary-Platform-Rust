@@ -51,5 +51,11 @@ impl FrictionData {
     pub fn getFrictionDenominator() -> i32 {
         return FrictionData_FRICTION_DENOMINATOR.with(Clone::clone).clone();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 

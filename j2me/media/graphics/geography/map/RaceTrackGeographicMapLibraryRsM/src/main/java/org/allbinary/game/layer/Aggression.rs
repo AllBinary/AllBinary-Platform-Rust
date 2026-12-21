@@ -41,22 +41,26 @@ impl Aggression {
     
 
     pub fn new_struct(mut ram: Option<i32>, mut projectile: Option<i32>, mut drops: Option<i32>) -> Self {
-        let mut this = Self {
-            ram: None,
-            projectile: None,
-            drops: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(ram, projectile, drops);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut ram: Option<i32>, mut projectile: Option<i32>, mut drops: Option<i32>) {
+        let this: &mut Self = self;
         this.ram = jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(0);
         this.projectile = jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(0);
         this.drops = jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(0);
-        this.setRam(ram.clone());
-        this.setProjectile(projectile.clone());
-        this.setDrops(drops.clone());
-        this
+        { let java_arguments = (ram.clone(),); this.setRam(java_arguments.0) };
+        { let java_arguments = (projectile.clone(),); this.setProjectile(java_arguments.0) };
+        { let java_arguments = (drops.clone(),); this.setDrops(java_arguments.0) };
     }
 
     pub fn new(mut ram: Option<i32>, mut projectile: Option<i32>, mut drops: Option<i32>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(ram, projectile, drops))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(ram, projectile, drops);
+        this
     }
     
 
@@ -87,6 +91,25 @@ impl Aggression {
 
     pub fn setDrops(&mut self, mut drops: Option<i32>) {
         self.drops = drops.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Aggression ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            ram: None,
+            projectile: None,
+            drops: None,
+        }
     }
 }
 

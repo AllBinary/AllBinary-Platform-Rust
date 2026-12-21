@@ -49,7 +49,7 @@ impl GeographicMapCellPositionEventUtil {
             geographicMapCellPositionEventHandler: None,
         };
         this.geographicMapCellPositionEventHandler = GeographicMapCellPositionEventHandler::getInstance();
-        this.geographicMapCellPositionEvent = { let java_value = (GeographicMapCellPositionEvent::new(crate::java_into_object(anyType.clone()), ({ let java_field = jcall!(CellPositionFactory::getInstance()).NONE.clone(); java_field }).clone())).clone(); java_value };
+        this.geographicMapCellPositionEvent = { let java_value = (GeographicMapCellPositionEvent::new(anyType.clone(), { let java_argument = ({ let java_field = jcall!(CellPositionFactory::getInstance()).NONE.clone(); java_field }).clone(); java_argument })).clone(); java_value };
         this
     }
 
@@ -60,15 +60,23 @@ impl GeographicMapCellPositionEventUtil {
 
     // throws Exception
     pub fn update(&mut self, mut geographicMapCellPositionTracking: Option<Rc<RefCell<GeographicMapCellPositionTracking>>>) {
-        { let java_receiver = self.geographicMapCellPositionEvent.clone(); let java_arguments = (jcall!(geographicMapCellPositionTracking).getCurrentGeographicMapCellPosition(),); jcall!(java_receiver).setGeographicMapCellPosition(java_arguments.0); };
-        jcall!(self.geographicMapCellPositionEventHandler).fireEvent(self.geographicMapCellPositionEvent.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+        { let java_receiver = self.geographicMapCellPositionEvent.clone(); let java_arguments = ({ let java_argument = jcall!(geographicMapCellPositionTracking).getCurrentGeographicMapCellPosition(); java_argument },); jcall!(java_receiver).setGeographicMapCellPosition(java_arguments.0); };
+        { let java_arguments = (self.geographicMapCellPositionEvent.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>),); crate::org::allbinary::logic::util::event::handler::BasicEventHandlerInterface::BasicEventHandlerInterface::fireEvent(jcall!(self.geographicMapCellPositionEventHandler), java_arguments.0) };
     }
     
 
     // throws Exception
     pub fn remove(&mut self, mut geographicMapCellPositionTracking: Option<Rc<RefCell<GeographicMapCellPositionTracking>>>) {
-        { let java_receiver = self.geographicMapCellPositionEvent.clone(); let java_arguments = (jcall!(geographicMapCellPositionTracking).getCurrentGeographicMapCellPosition(),); jcall!(java_receiver).setGeographicMapCellPosition(java_arguments.0); };
+        { let java_receiver = self.geographicMapCellPositionEvent.clone(); let java_arguments = ({ let java_argument = jcall!(geographicMapCellPositionTracking).getCurrentGeographicMapCellPosition(); java_argument },); jcall!(java_receiver).setGeographicMapCellPosition(java_arguments.0); };
         jcall!(self.geographicMapCellPositionEventHandler).fireRemoveEvent(self.geographicMapCellPositionEvent.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            geographicMapCellPositionEvent: None,
+            geographicMapCellPositionEventHandler: None,
+        }
     }
 }
 

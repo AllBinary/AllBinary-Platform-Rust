@@ -188,5 +188,51 @@ impl RaceTrackData {
     pub fn getId(&mut self) -> Option<i32> {
         return self.id.clone();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            tileSetImage: None,
+            miniTileSetImage: None,
+            cellWidth: 0,
+            cellHeight: 0,
+            miniCellWidth: 0,
+            miniCellHeight: 0,
+            mapArray: Vec::new(),
+            cellTypeIdToGeographicMapCellTypeArray: Vec::new(),
+            NO_OVER_PASSES_ARRAY: Vec::new(),
+            overPassGeographicMapCellPositionArray: Vec::new(),
+            id: None,
+        }
+    }
 }
+pub trait RaceTrackDataDyn: std::any::Any {
+    fn as_RaceTrackData(&self) -> &RaceTrackData;
+    fn as_RaceTrackData_mut(&mut self) -> &mut RaceTrackData;
+    fn setMapArray(&mut self, mut mapArray: Vec<Vec<i32>>) { RaceTrackData::setMapArray(self.as_RaceTrackData_mut(), mapArray) }
+    fn getMapArray(&mut self) -> Vec<Vec<i32>> { RaceTrackData::getMapArray(self.as_RaceTrackData_mut()) }
+    fn setCellTypeIdToGeographicMapCellTypeArray(&mut self, mut cellTypeIdToGeographicMapCellTypeArray: Vec<i32>) { RaceTrackData::setCellTypeIdToGeographicMapCellTypeArray(self.as_RaceTrackData_mut(), cellTypeIdToGeographicMapCellTypeArray) }
+    fn getCellTypeIdToGeographicMapCellTypeArray(&mut self) -> Vec<i32> { RaceTrackData::getCellTypeIdToGeographicMapCellTypeArray(self.as_RaceTrackData_mut()) }
+    fn setCellWidth(&mut self, mut cellWidth: i32) { RaceTrackData::setCellWidth(self.as_RaceTrackData_mut(), cellWidth) }
+    fn getCellWidth(&mut self) -> i32 { RaceTrackData::getCellWidth(self.as_RaceTrackData_mut()) }
+    fn setCellHeight(&mut self, mut cellHeight: i32) { RaceTrackData::setCellHeight(self.as_RaceTrackData_mut(), cellHeight) }
+    fn getCellHeight(&mut self) -> i32 { RaceTrackData::getCellHeight(self.as_RaceTrackData_mut()) }
+    fn getOverPassGeographicMapCellPositionArray(&mut self) -> Vec<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>>> { RaceTrackData::getOverPassGeographicMapCellPositionArray(self.as_RaceTrackData_mut()) }
+    fn setOverPassGeographicMapCellPositionArray(&mut self, mut overPassGeographicMapCellPositionArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>>>) { RaceTrackData::setOverPassGeographicMapCellPositionArray(self.as_RaceTrackData_mut(), overPassGeographicMapCellPositionArray) }
+    fn getTileSetImage(&mut self) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> { RaceTrackData::getTileSetImage(self.as_RaceTrackData_mut()) }
+    fn setTileSetImage(&mut self, mut tileSetImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>) { RaceTrackData::setTileSetImage(self.as_RaceTrackData_mut(), tileSetImage) }
+    fn getMiniTileSetImage(&mut self) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> { RaceTrackData::getMiniTileSetImage(self.as_RaceTrackData_mut()) }
+    fn setMiniTileSetImage(&mut self, mut miniTileSetImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>) { RaceTrackData::setMiniTileSetImage(self.as_RaceTrackData_mut(), miniTileSetImage) }
+    fn getMiniCellWidth(&mut self) -> i32 { RaceTrackData::getMiniCellWidth(self.as_RaceTrackData_mut()) }
+    fn setMiniCellWidth(&mut self, mut miniCellWidth: i32) { RaceTrackData::setMiniCellWidth(self.as_RaceTrackData_mut(), miniCellWidth) }
+    fn getMiniCellHeight(&mut self) -> i32 { RaceTrackData::getMiniCellHeight(self.as_RaceTrackData_mut()) }
+    fn setMiniCellHeight(&mut self, mut miniCellHeight: i32) { RaceTrackData::setMiniCellHeight(self.as_RaceTrackData_mut(), miniCellHeight) }
+    fn setId(&mut self, mut id: Option<i32>) { RaceTrackData::setId(self.as_RaceTrackData_mut(), id) }
+    fn getId(&mut self) -> Option<i32> { RaceTrackData::getId(self.as_RaceTrackData_mut()) }
+}
+impl RaceTrackDataDyn for RaceTrackData {
+    fn as_RaceTrackData(&self) -> &RaceTrackData { self }
+    fn as_RaceTrackData_mut(&mut self) -> &mut RaceTrackData { self }
+}
+
 

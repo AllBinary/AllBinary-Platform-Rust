@@ -51,8 +51,15 @@ impl PlayerOwnedRTSLayers {
     pub fn toString(&mut self) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(String::from("All: "));
-        jcall!(stringBuffer).appendint(jcall!(self.rtsLayerList).size());
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.rtsLayerList)) },); jcall!(java_receiver).appendint(java_arguments.0); };
         return jcall!(stringBuffer).toString();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            rtsLayerList: None,
+        }
     }
 }
 pub trait PlayerOwnedRTSLayersDyn: std::any::Any {

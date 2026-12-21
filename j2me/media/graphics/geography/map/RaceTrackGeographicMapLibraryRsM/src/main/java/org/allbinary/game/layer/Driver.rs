@@ -33,7 +33,7 @@ pub struct Driver {
     pub aggression: Option<Rc<RefCell<Aggression>>>,
 }
 
-pub static Driver_NULL_DRIVER: crate::JavaStatic<Option<Rc<RefCell<Driver>>>> = crate::JavaStatic::new(|| Driver::new(jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(0), jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(0), Aggression::new(jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(0), jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(0), jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(0))));
+pub static Driver_NULL_DRIVER: crate::JavaStatic<Option<Rc<RefCell<Driver>>>> = crate::JavaStatic::new(|| Driver::new({ let java_argument = jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(0); java_argument }, { let java_argument = jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(0); java_argument }, { let java_argument = Aggression::new({ let java_argument = jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(0); java_argument }, { let java_argument = jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(0); java_argument }, { let java_argument = jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(0); java_argument }); java_argument }));
 
 impl Driver {
 
@@ -43,21 +43,25 @@ impl Driver {
     
 
     pub fn new_struct(mut turnSpeed: Option<i32>, mut trackPathSelectionSkill: Option<i32>, mut aggression: Option<Rc<RefCell<Aggression>>>) -> Self {
-        let mut this = Self {
-            turnSpeed: None,
-            trackPathSelectionSkill: None,
-            aggression: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(turnSpeed, trackPathSelectionSkill, aggression);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut turnSpeed: Option<i32>, mut trackPathSelectionSkill: Option<i32>, mut aggression: Option<Rc<RefCell<Aggression>>>) {
+        let this: &mut Self = self;
         this.turnSpeed = jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(0);
         this.trackPathSelectionSkill = jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(0);
-        this.setTurnSpeed(turnSpeed.clone());
-        this.setTrackPathSelectionSkill(trackPathSelectionSkill.clone());
+        { let java_arguments = (turnSpeed.clone(),); this.setTurnSpeed(java_arguments.0) };
+        { let java_arguments = (trackPathSelectionSkill.clone(),); this.setTrackPathSelectionSkill(java_arguments.0) };
         this.aggression = aggression.clone();
-        this
     }
 
     pub fn new(mut turnSpeed: Option<i32>, mut trackPathSelectionSkill: Option<i32>, mut aggression: Option<Rc<RefCell<Aggression>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(turnSpeed, trackPathSelectionSkill, aggression))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(turnSpeed, trackPathSelectionSkill, aggression);
+        this
     }
     
 
@@ -88,6 +92,25 @@ impl Driver {
 
     pub fn setAggression(&mut self, mut aggression: Option<Rc<RefCell<Aggression>>>) {
         self.aggression = aggression.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " Driver ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            turnSpeed: None,
+            trackPathSelectionSkill: None,
+            aggression: None,
+        }
     }
 }
 

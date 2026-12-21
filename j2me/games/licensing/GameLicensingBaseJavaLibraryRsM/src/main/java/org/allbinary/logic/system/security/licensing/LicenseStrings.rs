@@ -53,5 +53,12 @@ impl LicenseStrings {
     pub fn getInstance() -> Option<Rc<RefCell<LicenseStrings>>> {
         return LicenseStrings_instance.with(Clone::clone).clone();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            LOCKED: String::new(),
+        }
+    }
 }
 

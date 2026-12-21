@@ -29,7 +29,7 @@ macro_rules! jcall {
 pub struct TouchButtonsBuilderFactory {
 }
 
-pub static TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORY: crate::JavaStatic<Option<Rc<RefCell<TouchButtonsBuilderFactory>>>> = crate::JavaStatic::new(|| TouchButtonsBuilderFactory::new());
+pub static TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORY: crate::JavaStatic<Option<Rc<RefCell<dyn TouchButtonsBuilderFactoryDyn>>>> = crate::JavaStatic::new(|| TouchButtonsBuilderFactory::new().map(|reference| reference as Rc<RefCell<dyn TouchButtonsBuilderFactoryDyn>>));
 
 impl TouchButtonsBuilderFactory {
 
@@ -51,5 +51,21 @@ impl TouchButtonsBuilderFactory {
     pub fn getInstance(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::input::motion::button::BaseTouchInput::BaseTouchInputDyn>>> {
         return NoButtonsTouchInputFactory::NoButtonsTouchInputFactory::getInstance();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
+pub trait TouchButtonsBuilderFactoryDyn: std::any::Any {
+    fn as_TouchButtonsBuilderFactory(&self) -> &TouchButtonsBuilderFactory;
+    fn as_TouchButtonsBuilderFactory_mut(&mut self) -> &mut TouchButtonsBuilderFactory;
+    fn getInstance(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::input::motion::button::BaseTouchInput::BaseTouchInputDyn>>> { TouchButtonsBuilderFactory::getInstance(self.as_TouchButtonsBuilderFactory_mut()) }
+}
+impl TouchButtonsBuilderFactoryDyn for TouchButtonsBuilderFactory {
+    fn as_TouchButtonsBuilderFactory(&self) -> &TouchButtonsBuilderFactory { self }
+    fn as_TouchButtonsBuilderFactory_mut(&mut self) -> &mut TouchButtonsBuilderFactory { self }
+}
+
 

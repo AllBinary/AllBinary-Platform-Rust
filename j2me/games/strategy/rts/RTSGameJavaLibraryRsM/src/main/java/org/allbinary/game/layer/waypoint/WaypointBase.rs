@@ -46,7 +46,7 @@ pub struct WaypointBase {
     pub allBinaryGameLayerManagerP: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>>,
 }
 
-pub static mut WaypointBase_NULL_WAYPOINT_BASE: std::cell::LazyCell<Option<Rc<RefCell<dyn WaypointBaseDyn>>>> = std::cell::LazyCell::new(|| WaypointBase::new(NoSound::getInstance().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>)).map(|reference| reference as Rc<RefCell<dyn WaypointBaseDyn>>));
+pub static mut WaypointBase_NULL_WAYPOINT_BASE: std::cell::LazyCell<Option<Rc<RefCell<dyn WaypointBaseDyn>>>> = std::cell::LazyCell::new(|| WaypointBase::new({ let java_argument = NoSound::getInstance().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>); java_argument }).map(|reference| reference as Rc<RefCell<dyn WaypointBaseDyn>>));
 impl EventListenerInterface for WaypointBase {
     fn onEvent(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>) { Self::onEvent(self, eventObject) }
 }
@@ -71,7 +71,7 @@ impl WaypointBase {
     }
 
     pub fn new(mut sound: Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(sound))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(sound)))))
     }
     
 
@@ -131,6 +131,27 @@ impl WaypointBase {
 
     pub fn getType(&mut self) -> i32 {
         return 0;
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn EventListenerInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn EventListenerInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " WaypointBase ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::waypoint::WaypointBase::WaypointBaseDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::waypoint::WaypointBase::WaypointBaseDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            connectedWaypointList: None,
+            sound: None,
+            allBinaryGameLayerManagerP: None,
+        }
     }
 }
 pub trait WaypointBaseDyn: std::any::Any + crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface {

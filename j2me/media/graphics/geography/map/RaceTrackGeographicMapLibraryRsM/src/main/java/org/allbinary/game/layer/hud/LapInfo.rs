@@ -77,12 +77,20 @@ impl LapInfo {
     pub fn toString(&mut self) -> String {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
         jcall!(stringBuffer).append(String::from("isDone: "));
-        jcall!(stringBuffer).appendboolean(self.isDone());
+        { let java_receiver = stringBuffer.clone(); let java_arguments = (self.isDone(),); jcall!(java_receiver).appendboolean(java_arguments.0); };
         jcall!(stringBuffer).append(String::from(" CurrentLap: "));
-        jcall!(stringBuffer).appendint(self.getCurrentLap());
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = self.getCurrentLap(); java_argument },); jcall!(java_receiver).appendint(java_arguments.0); };
         jcall!(stringBuffer).append(String::from(" Total Laps: "));
-        jcall!(stringBuffer).appendint(self.getTotalLaps());
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = self.getTotalLaps(); java_argument },); jcall!(java_receiver).appendint(java_arguments.0); };
         return jcall!(stringBuffer).toString();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            numberOfLaps: 0,
+            totalLaps: 0,
+        }
     }
 }
 

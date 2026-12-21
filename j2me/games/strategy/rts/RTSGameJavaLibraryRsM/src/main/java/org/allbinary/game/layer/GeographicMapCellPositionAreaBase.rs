@@ -78,6 +78,12 @@ impl GeographicMapCellPositionAreaBase {
     pub fn update(&mut self, mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>>) {
         panic!("{:?}", format!("{}: {:?}", "RuntimeException", ()));
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 pub trait GeographicMapCellPositionAreaBaseDyn: std::any::Any + crate::org::allbinary::game::layer::GeographicMapCellPositionAreaInterface::GeographicMapCellPositionAreaInterface {
     fn as_GeographicMapCellPositionAreaBase(&self) -> &GeographicMapCellPositionAreaBase;

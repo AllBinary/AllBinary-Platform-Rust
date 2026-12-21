@@ -44,6 +44,19 @@ impl crate::org::allbinary::animation::AnimationInterface::AnimationInterface fo
     fn nextFrame(&mut self) { Self::nextFrame(self) }
     fn paintThreedXYZ(&mut self, p1: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, p2: i32, p3: i32, p4: i32) { crate::org::allbinary::animation::Animation::Animation::paintThreedXYZ(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self), p1, p2, p3, p4) }
 }
+impl crate::org::allbinary::animation::IndexedAnimationInterface::IndexedAnimationInterface for RightToLeftImageAnimation {
+    fn reset(&mut self) { crate::org::allbinary::animation::IndexedAnimation::IndexedAnimation::reset(crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::as_IndexedAnimation_mut(self)) }
+    fn setFrame(&mut self, mut index: i32) { Self::setFrame(self, index) }
+    fn getFrame(&mut self) -> i32 { crate::org::allbinary::animation::image::ImageSegmentAnimation::ImageSegmentAnimation::getFrame(crate::org::allbinary::animation::image::ImageSegmentAnimation::ImageSegmentAnimationDyn::as_ImageSegmentAnimation_mut(self)) }
+}
+impl crate::org::allbinary::animation::SequenceInterface::SequenceInterface for RightToLeftImageAnimation {
+    fn setSequence(&mut self, p1: Vec<i32>) { crate::org::allbinary::animation::image::ImageSegmentAnimation::ImageSegmentAnimation::setSequence(crate::org::allbinary::animation::image::ImageSegmentAnimation::ImageSegmentAnimationDyn::as_ImageSegmentAnimation_mut(self), p1) }
+    fn getSequence(&mut self) -> Vec<i32> { crate::org::allbinary::animation::image::ImageSegmentAnimation::ImageSegmentAnimation::getSequence(crate::org::allbinary::animation::image::ImageSegmentAnimation::ImageSegmentAnimationDyn::as_ImageSegmentAnimation_mut(self)) }
+}
+impl crate::org::allbinary::animation::SequentialAnimationInterface::SequentialAnimationInterface for RightToLeftImageAnimation {
+    fn getSize(&mut self) -> i32 { crate::org::allbinary::animation::image::ImageSegmentAnimation::ImageSegmentAnimation::getSize(crate::org::allbinary::animation::image::ImageSegmentAnimation::ImageSegmentAnimationDyn::as_ImageSegmentAnimation_mut(self)) }
+    fn previousFrame(&mut self) { Self::previousFrame(self) }
+}
 impl crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface for RightToLeftImageAnimation {
     fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) { Self::paintXY(self, graphics, x, y) }
 }
@@ -52,49 +65,98 @@ impl RightToLeftImageAnimation {
     
 
     pub fn new_struct(mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Self {
-        let mut this = Self {
-            base: ImageSegmentAnimation::new_struct(image.clone(), PrimitiveIntUtil::getArrayInstance(), animationBehavior.clone()),
-            startWidth: 0,
-            currentWidth: 0,
-            anchor: 0,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(image, animationBehavior);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) {
+        let this: &mut Self = self;
+    this.base.init_struct(image.clone(), { let java_argument = PrimitiveIntUtil::getArrayInstance(); java_argument }, animationBehavior.clone());
         this.anchor = unsafe { crate::org::allbinary::graphics::Anchor::Anchor_TOP_LEFT.clone() }.clone();
         // super(...) is in the struct literal above
-        { let java_arguments = (this.getSize() - 1,); this.setFrame(java_arguments.0) };
-        this
+        { let java_arguments = ({ let java_arguments = (); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::getSize(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::image::RightToLeftImageAnimation::RightToLeftImageAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this)) } - 1,); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::setFrame(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::image::RightToLeftImageAnimation::RightToLeftImageAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
     }
 
     pub fn new(mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(image, animationBehavior))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(image, animationBehavior);
+        this
     }
     
 
     pub fn nextFrame(&mut self) {
         self.base.previousFrame();
-        self.update();
+        { let java_arguments = (); crate::org::allbinary::animation::image::RightToLeftImageAnimation::RightToLeftImageAnimationDyn::update(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::image::RightToLeftImageAnimation::RightToLeftImageAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
     }
     
 
     pub fn previousFrame(&mut self) {
         self.base.nextFrame();
-        self.update();
+        { let java_arguments = (); crate::org::allbinary::animation::image::RightToLeftImageAnimation::RightToLeftImageAnimationDyn::update(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::image::RightToLeftImageAnimation::RightToLeftImageAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
     }
     
 
     pub fn setFrame(&mut self, mut index: i32) {
         { let java_arguments = (index.clone(),); self.base.setFrame(java_arguments.0) };
-        self.update();
+        { let java_arguments = (); crate::org::allbinary::animation::image::RightToLeftImageAnimation::RightToLeftImageAnimationDyn::update(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::image::RightToLeftImageAnimation::RightToLeftImageAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
     }
     
 
     pub fn update(&mut self) {
-        self.startWidth = self.getDrawWidth() * self.getFrame() / self.getSize();
-        self.currentWidth = self.getDrawWidth() - self.startWidth;
+        self.startWidth = ({ let java_value = ({ let java_value = { let java_arguments = (); crate::org::allbinary::animation::image::ImageSegmentAnimation::ImageSegmentAnimationDyn::getDrawWidth(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::image::RightToLeftImageAnimation::RightToLeftImageAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_value }) * { let java_arguments = (); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::getFrame(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::image::RightToLeftImageAnimation::RightToLeftImageAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_value }) / { let java_arguments = (); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::getSize(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::image::RightToLeftImageAnimation::RightToLeftImageAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
+        self.currentWidth = { let java_arguments = (); crate::org::allbinary::animation::image::ImageSegmentAnimation::ImageSegmentAnimationDyn::getDrawWidth(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::image::RightToLeftImageAnimation::RightToLeftImageAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } - self.startWidth;
     }
     
 
     pub fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) {
-        jcall!(graphics).drawRegion(self.getImage(), self.startWidth.clone(), self.getStartY(), self.currentWidth.clone(), self.getDrawHeight(), crate::javax::microedition::lcdui::game::Sprite::Sprite_TRANS_NONE.with(Clone::clone).clone(), x + self.startWidth, y.clone(), self.anchor.clone());
+        { let java_receiver = graphics.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::animation::image::ImageAnimation::ImageAnimationDyn::getImage(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::image::RightToLeftImageAnimation::RightToLeftImageAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument }, self.startWidth.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::animation::image::ImageSegmentAnimation::ImageSegmentAnimationDyn::getStartY(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::image::RightToLeftImageAnimation::RightToLeftImageAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument }, self.currentWidth.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::animation::image::ImageSegmentAnimation::ImageSegmentAnimationDyn::getDrawHeight(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::image::RightToLeftImageAnimation::RightToLeftImageAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument }, crate::javax::microedition::lcdui::game::Sprite::Sprite_TRANS_NONE.with(Clone::clone).clone(), x + self.startWidth, y.clone(), self.anchor.clone(),); jcall!(java_receiver).drawRegion(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5, java_arguments.6, java_arguments.7, java_arguments.8); };
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::AnimationInterface::AnimationInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::AnimationInterface::AnimationInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::IndexedAnimationInterface::IndexedAnimationInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimationInterface::IndexedAnimationInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::SequenceInterface::SequenceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::SequenceInterface::SequenceInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::SequentialAnimationInterface::SequentialAnimationInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::SequentialAnimationInterface::SequentialAnimationInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " RightToLeftImageAnimation ImageSegmentAnimation ImageAnimation IndexedAnimation Animation ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::image::RightToLeftImageAnimation::RightToLeftImageAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::image::RightToLeftImageAnimation::RightToLeftImageAnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::image::ImageSegmentAnimation::ImageSegmentAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::image::ImageSegmentAnimation::ImageSegmentAnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::image::ImageAnimation::ImageAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::image::ImageAnimation::ImageAnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::Animation::AnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " RightToLeftImageAnimation ImageSegmentAnimation ImageAnimation IndexedAnimation Animation ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::image::ImageSegmentAnimation::ImageSegmentAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::image::ImageSegmentAnimation::ImageSegmentAnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::image::ImageAnimation::ImageAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::image::ImageAnimation::ImageAnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::Animation::AnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " RightToLeftImageAnimation ImageSegmentAnimation ImageAnimation IndexedAnimation Animation ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::image::ImageAnimation::ImageAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::image::ImageAnimation::ImageAnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::Animation::AnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " RightToLeftImageAnimation ImageSegmentAnimation ImageAnimation IndexedAnimation Animation ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::Animation::AnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " RightToLeftImageAnimation ImageSegmentAnimation ImageAnimation IndexedAnimation Animation ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::Animation::AnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base.base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: ImageSegmentAnimation::default_struct(),
+            startWidth: 0,
+            currentWidth: 0,
+            anchor: 0,
+        }
     }
 }
 impl std::ops::Deref for RightToLeftImageAnimation {

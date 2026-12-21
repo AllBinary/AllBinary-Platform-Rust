@@ -47,13 +47,37 @@ impl RTSPlayerRightGameInputProcessor {
     }
 
     pub fn new(mut rtsPlayerGameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::RTSPlayerGameInput::RTSPlayerGameInputDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(rtsPlayerGameInput))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(rtsPlayerGameInput)))))
     }
     
 
     // throws Exception
     pub fn processEvent(&mut self, mut allbinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>, mut gameKeyEvent: Option<Rc<RefCell<GameKeyEvent>>>) {
-        jcall!(self.rtsPlayerGameInput).right();
+        { let java_arguments = (); crate::org::allbinary::game::input::RTSPlayerGameInput::RTSPlayerGameInputDyn::right(jcall!(self.rtsPlayerGameInput)) };
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " RTSPlayerRightGameInputProcessor RTSPlayerGameInputProcessor GameInputProcessor ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::RTSPlayerGameInputProcessor::RTSPlayerGameInputProcessorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::RTSPlayerGameInputProcessor::RTSPlayerGameInputProcessorDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " RTSPlayerRightGameInputProcessor RTSPlayerGameInputProcessor GameInputProcessor ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::RTSPlayerGameInputProcessor::RTSPlayerGameInputProcessorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::RTSPlayerGameInputProcessor::RTSPlayerGameInputProcessorDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " RTSPlayerRightGameInputProcessor RTSPlayerGameInputProcessor GameInputProcessor ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: RTSPlayerGameInputProcessor::default_struct(),
+        }
     }
 }
 impl std::ops::Deref for RTSPlayerRightGameInputProcessor {

@@ -44,39 +44,67 @@ impl LapWidget {
     
 
     pub fn new_struct(mut location: i32, mut direction: i32, mut basicColor: Option<Rc<RefCell<BasicColor>>>) -> Self {
-        let mut this = Self {
-            base: BasicHud::new_struct(location.clone(), direction.clone(), 2, basicColor.clone()),
-            LAP_STR: String::new(),
-            OF_STR: String::new(),
-            string: String::new(),
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(location, direction, basicColor);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut location: i32, mut direction: i32, mut basicColor: Option<Rc<RefCell<BasicColor>>>) {
+        let this: &mut Self = self;
+    this.base.init_struct(location.clone(), direction.clone(), 2, basicColor.clone());
         this.LAP_STR = String::from("Lap ");
         this.OF_STR = String::from(" of ");
         this.string = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
         // super(...) is in the struct literal above
         this.updateMaxHeight = 15;
         this.updateMaxWidth = 40;
-        this
     }
 
     pub fn new(mut location: i32, mut direction: i32, mut basicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(location, direction, basicColor))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(location, direction, basicColor);
+        this
     }
     
 
     pub fn update(&mut self, mut lapInfo: Option<Rc<RefCell<LapInfo>>>) {
         let mut stringBuffer: Option<Rc<RefCell<StringMaker>>> = StringMaker::new();
-        jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
+        { let java_receiver = stringBuffer.clone(); let java_arguments = (0, jcall!(stringBuffer).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
         jcall!(stringBuffer).append(self.LAP_STR.clone());
-        jcall!(stringBuffer).appendint(jcall!(lapInfo).getCurrentLap());
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(lapInfo).getCurrentLap(); java_argument },); jcall!(java_receiver).appendint(java_arguments.0); };
         jcall!(stringBuffer).append(self.OF_STR.clone());
-        jcall!(stringBuffer).appendint(jcall!(lapInfo).getTotalLaps());
+        { let java_receiver = stringBuffer.clone(); let java_arguments = ({ let java_argument = jcall!(lapInfo).getTotalLaps(); java_argument },); jcall!(java_receiver).appendint(java_arguments.0); };
         self.string = { let java_value = (jcall!(stringBuffer).toString()).clone(); java_value };
     }
     
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
         { let java_arguments = (graphics.clone(), self.string.clone(),); self.base.paintString(java_arguments.0, java_arguments.1) };
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " LapWidget BasicHud ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " LapWidget BasicHud ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::graphics::hud::BasicHud::BasicHudDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: BasicHud::default_struct(),
+            LAP_STR: String::new(),
+            OF_STR: String::new(),
+            string: String::new(),
+        }
     }
 }
 impl std::ops::Deref for LapWidget {

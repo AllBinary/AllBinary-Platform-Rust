@@ -62,6 +62,12 @@ impl GeographicMapCellHistoryProgressBase {
     pub fn isAnyProgress(&mut self) -> bool {
         panic!("{:?}", format!("{}: {:?}", "RuntimeException", ()));
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 pub trait GeographicMapCellHistoryProgressBaseDyn: std::any::Any {
     fn as_GeographicMapCellHistoryProgressBase(&self) -> &GeographicMapCellHistoryProgressBase;

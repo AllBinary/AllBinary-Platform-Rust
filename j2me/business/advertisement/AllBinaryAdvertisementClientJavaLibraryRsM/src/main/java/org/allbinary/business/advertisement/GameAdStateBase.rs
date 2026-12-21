@@ -59,7 +59,7 @@ impl GameAdStateBase {
     }
 
     pub fn new(mut adConfiguration: Option<Rc<RefCell<dyn crate::org::allbinary::business::advertisement::AdConfiguration::AdConfigurationDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(adConfiguration))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(adConfiguration)))))
     }
     
 
@@ -68,7 +68,7 @@ impl GameAdStateBase {
     
 
     pub fn onStart(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) {
-        self.init();
+        { let java_arguments = (); crate::org::allbinary::business::advertisement::GameAdStateBase::GameAdStateBaseDyn::init(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::business::advertisement::GameAdStateBase::GameAdStateBaseDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
     }
     
 
@@ -158,6 +158,26 @@ impl GameAdStateBase {
 
     pub fn isEnabled(&mut self) -> bool {
         return false;
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GameAdStateBase ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::business::advertisement::GameAdStateBase::GameAdStateBaseDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::business::advertisement::GameAdStateBase::GameAdStateBaseDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            adConfigurationP: None,
+            advertisementsP: None,
+            okayToShowAdsP: false,
+        }
     }
 }
 pub trait GameAdStateBaseDyn: std::any::Any {

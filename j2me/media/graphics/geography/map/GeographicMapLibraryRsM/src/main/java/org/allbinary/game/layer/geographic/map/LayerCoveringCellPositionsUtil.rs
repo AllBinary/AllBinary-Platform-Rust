@@ -63,16 +63,16 @@ impl LayerCoveringCellPositionsUtil {
 
     // throws Exception
     pub fn getAllXY(&mut self, mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>>, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut x: i32, mut y: i32, mut reusableList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
-        let mut topLeftGeographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = jcall!(geographicMapInterface).getCellPositionAtXY(x.clone(), y.clone());
+        let mut topLeftGeographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>> = { let java_arguments = (x.clone(), y.clone(),); crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn::getCellPositionAtXY(jcall!(geographicMapInterface), java_arguments.0, java_arguments.1) };
         return self.getAll(geographicMapInterface.clone(), topLeftGeographicMapCellPosition.clone(), layerInterface.clone(), reusableList.clone());
     }
     
 
     // throws Exception
     pub fn getAll(&mut self, mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>>, mut topLeftGeographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut reusableList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> {
-        jcall!(reusableList).clear();
-        let mut columns: i32 = jcall!(layerInterface).getWidth() / jcall!(jcall!(geographicMapInterface).getAllBinaryTiledLayer()).getCellWidth();
-        let mut rows: i32 = jcall!(layerInterface).getHeight() / jcall!(jcall!(geographicMapInterface).getAllBinaryTiledLayer()).getCellHeight();
+        { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::clear(jcall!(reusableList)) };
+        let mut columns: i32 = ({ let java_value = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getWidth(jcall!(layerInterface)) }; java_value }) / jcall!({ let java_arguments = (); crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn::getAllBinaryTiledLayer(jcall!(geographicMapInterface)) }).getCellWidth();
+        let mut rows: i32 = ({ let java_value = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getHeight(jcall!(layerInterface)) }; java_value }) / jcall!({ let java_arguments = (); crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn::getAllBinaryTiledLayer(jcall!(geographicMapInterface)) }).getCellHeight();
         if columns == 0 {
             columns = 1;
         }
@@ -80,6 +80,13 @@ impl LayerCoveringCellPositionsUtil {
             rows = 1;
         }
         return jcall!(self.cellPositionsUtil).getAll(geographicMapInterface.clone(), topLeftGeographicMapCellPosition.clone(), columns.clone(), rows.clone(), reusableList.clone());
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            cellPositionsUtil: None,
+        }
     }
 }
 

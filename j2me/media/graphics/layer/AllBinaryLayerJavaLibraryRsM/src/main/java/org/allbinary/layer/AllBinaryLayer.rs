@@ -147,7 +147,7 @@ impl AllBinaryLayer {
         { let java_arguments = (({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getWidth(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this)) } >> 1).clone(),); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::setHalfWidth(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
         { let java_arguments = (({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getHeight(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this)) } >> 1).clone(),); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::setHalfHeight(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
         this.viewPosition = viewPosition.clone();
-        jcall!(this.viewPosition).setAllbinaryLayer(crate::java_into_object(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this))));
+        jcall!(this.viewPosition).setAllbinaryLayer(crate::java::lang::JavaSelf::java_box_reference(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this))));
     }
 
     pub fn new(mut name: String, mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>>) -> Option<Rc<RefCell<Self>>> {
@@ -213,6 +213,11 @@ impl AllBinaryLayer {
     
 
     pub fn paintThreed(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
+    }
+    
+
+    // throws Exception
+    pub fn release(&mut self) {
     }
     
 
@@ -388,6 +393,7 @@ pub trait AllBinaryLayerDyn: crate::org::allbinary::layer::Layer::LayerDyn {
     fn as_AllBinaryLayer_mut(&mut self) -> &mut AllBinaryLayer;
     fn onChangeEvent(&mut self, mut layerManagerEvent: Option<Rc<RefCell<ViewPositionEvent>>>) { AllBinaryLayer::onChangeEvent(self.as_AllBinaryLayer_mut(), layerManagerEvent) }
     fn paintThreed(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { AllBinaryLayer::paintThreed(self.as_AllBinaryLayer_mut(), graphics) }
+    fn release(&mut self) { AllBinaryLayer::release(self.as_AllBinaryLayer_mut()) }
     fn getX2(&mut self) -> i32 { AllBinaryLayer::getX2(self.as_AllBinaryLayer_mut()) }
     fn getY2(&mut self) -> i32 { AllBinaryLayer::getY2(self.as_AllBinaryLayer_mut()) }
     fn getZ2(&mut self) -> i32 { AllBinaryLayer::getZ2(self.as_AllBinaryLayer_mut()) }

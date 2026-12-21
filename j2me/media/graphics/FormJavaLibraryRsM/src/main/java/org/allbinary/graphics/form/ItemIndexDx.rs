@@ -58,6 +58,12 @@ impl ItemIndexDx {
     pub fn getDx(&mut self, mut index: i32, mut item: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>, mut dx: i32, mut dy: i32) -> i32 {
         return 0;
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 pub trait ItemIndexDxDyn: std::any::Any {
     fn as_ItemIndexDx(&self) -> &ItemIndexDx;

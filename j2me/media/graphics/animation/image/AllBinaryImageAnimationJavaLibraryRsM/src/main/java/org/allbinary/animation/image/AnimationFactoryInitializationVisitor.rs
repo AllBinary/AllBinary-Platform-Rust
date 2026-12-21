@@ -75,5 +75,17 @@ impl AnimationFactoryInitializationVisitor {
         jcall!(stringBuffer).appendint(self.height.clone());
         return jcall!(stringBuffer).toString();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            width: 0,
+            height: 0,
+            dx: 0,
+            dy: 0,
+            originalDx: 0,
+            originalDy: 0,
+        }
+    }
 }
 

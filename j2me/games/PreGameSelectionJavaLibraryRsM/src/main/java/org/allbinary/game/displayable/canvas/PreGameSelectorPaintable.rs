@@ -59,31 +59,62 @@ impl PreGameSelectorPaintable {
         };
         this.title = title.clone();
         let mut displayInfo: Option<Rc<RefCell<DisplayInfoSingleton>>> = DisplayInfoSingleton::getInstance();
-        this.canvasDrawLineString = { let java_value = (CanvasDrawLineString::new(jcall!(displayInfo).getLastHalfWidth(), 0)).clone(); java_value };
+        this.canvasDrawLineString = { let java_value = (CanvasDrawLineString::new({ let java_argument = jcall!(displayInfo).getLastHalfWidth(); java_argument }, 0)).clone(); java_value };
         this.preGameScrollSelectionForm = preGameScrollSelectionForm.clone();
         this
     }
 
     pub fn new(mut title: String, mut preGameScrollSelectionForm: Option<Rc<RefCell<PreGameScrollSelectionForm>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(title, preGameScrollSelectionForm))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(title, preGameScrollSelectionForm)))))
     }
     
 
     pub fn update(&mut self) {
         let mut displayInfo: Option<Rc<RefCell<DisplayInfoSingleton>>> = DisplayInfoSingleton::getInstance();
-        self.canvasDrawLineString = { let java_value = (CanvasDrawLineString::new(jcall!(displayInfo).getLastHalfWidth(), 0)).clone(); java_value };
+        self.canvasDrawLineString = { let java_value = (CanvasDrawLineString::new({ let java_argument = jcall!(displayInfo).getLastHalfWidth(); java_argument }, 0)).clone(); java_value };
     }
     
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        jcall!(graphics).setColor(jcall!(({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field })).intValue());
+        { let java_receiver = graphics.clone(); let java_arguments = (jcall!(({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field })).intValue(),); jcall!(java_receiver).setColor(java_arguments.0); };
         jcall!(self.canvasDrawLineString).paint(graphics.clone(), self.title.clone(), 0);
-        jcall!(self.getPreGameSelectionForm()).paint(graphics.clone());
+        { let java_arguments = (graphics.clone(),); crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface::paint(jcall!(self.getPreGameSelectionForm()), java_arguments.0) };
     }
     
 
     pub fn getPreGameSelectionForm(&mut self) -> Option<Rc<RefCell<PreGameScrollSelectionForm>>> {
         return self.preGameScrollSelectionForm.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::InitUpdatePaintableInterface::InitUpdatePaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::InitUpdatePaintableInterface::InitUpdatePaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::init::InitInterface::InitInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::init::InitInterface::InitInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::init::UpdateInterface::UpdateInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::init::UpdateInterface::UpdateInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " PreGameSelectorPaintable InitUpdatePaintable Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::InitUpdatePaintable::InitUpdatePaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::InitUpdatePaintable::InitUpdatePaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " PreGameSelectorPaintable InitUpdatePaintable Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::InitUpdatePaintable::InitUpdatePaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::InitUpdatePaintable::InitUpdatePaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " PreGameSelectorPaintable InitUpdatePaintable Paintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: InitUpdatePaintable::new_struct(),
+            title: String::new(),
+            canvasDrawLineString: None,
+            preGameScrollSelectionForm: None,
+        }
     }
 }
 impl std::ops::Deref for PreGameSelectorPaintable {

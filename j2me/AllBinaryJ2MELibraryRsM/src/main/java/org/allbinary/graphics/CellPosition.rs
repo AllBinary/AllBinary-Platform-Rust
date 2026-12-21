@@ -53,7 +53,7 @@ impl CellPosition {
     }
 
     pub fn new(mut column: i32, mut row: i32, mut columns: i32, mut rows: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(column, row, columns, rows))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(column, row, columns, rows)))))
     }
     
 
@@ -68,12 +68,12 @@ impl CellPosition {
     
 
     pub fn toString(&mut self) -> String {
-        return CellPosition::toStringColRow(self.getColumn(), self.getRow());
+        return CellPosition::toStringColRow({ let java_argument = { let java_arguments = (); crate::org::allbinary::graphics::CellPosition::CellPositionDyn::getColumn(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::graphics::CellPosition::CellPositionDyn::getRow(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument });
     }
     
 
     pub fn toStringCellPosition(mut basicGeographicMapCellPosition: Option<Rc<RefCell<dyn CellPositionDyn>>>) -> String {
-        return CellPosition::toStringColRow(jcall!(basicGeographicMapCellPosition).getColumn(), jcall!(basicGeographicMapCellPosition).getRow());
+        return CellPosition::toStringColRow({ let java_argument = jcall!(basicGeographicMapCellPosition).getColumn(); java_argument }, { let java_argument = jcall!(basicGeographicMapCellPosition).getRow(); java_argument });
     }
     
 
@@ -91,6 +91,30 @@ impl CellPosition {
 
     pub fn getId(&mut self) -> i32 {
         return self.id.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " CellPosition V ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graph::V::VDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graph::V::VDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " CellPosition V ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graph::V::VDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graph::V::VDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: V::default_struct(),
+            id: 0,
+            column: 0,
+            row: 0,
+        }
     }
 }
 impl std::ops::Deref for CellPosition {

@@ -70,7 +70,7 @@ impl DestroyedLayerProcessor {
     // throws Exception
     pub fn process(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) {
         let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = self.getList();
-        let mut size: i32 = jcall!(list).size();
+        let mut size: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(list)) };
         let mut destroyedEventHandler: Option<Rc<RefCell<DestroyedEventHandler>>> = DestroyedEventHandler::getInstance();
         let mut destroyEventCircularStaticPool: Option<Rc<RefCell<DestroyEventCircularStaticPool>>> = DestroyEventCircularStaticPool::getInstance();
         let mut destroyedEvent: Option<Rc<RefCell<DestroyedEvent>>> = None;
@@ -82,18 +82,19 @@ impl DestroyedLayerProcessor {
                 jcall!(allBinaryLayerManager).remove(layerInterface.clone());
                 destroyedEvent = { let java_value = (jcall!(destroyEventCircularStaticPool).getInstanceForLayer(layerInterface.clone())).clone(); java_value };
                 crate::org::allbinary::game::combat::destroy::event::DestroyedEventHandler::DestroyedEventHandler::fireEventOnReference((destroyedEventHandler).clone(), destroyedEvent.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+                jcall!(layerInterface).release();
             } else {
                 let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
             }
         }
-        jcall!(list).clear();
+        { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::clear(jcall!(list)) };
     }
     
 
     // throws Exception
     pub fn processOnReference(mut sharedReceiver: Option<Rc<RefCell<DestroyedLayerProcessor>>>, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) {
-        let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(sharedReceiver).getList();
-        let mut size: i32 = jcall!(list).size();
+        let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_arguments = (); crate::org::allbinary::layer::BasicLayerProcessor::BasicLayerProcessorDyn::getList(jcall!(sharedReceiver)) };
+        let mut size: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(list)) };
         let mut destroyedEventHandler: Option<Rc<RefCell<DestroyedEventHandler>>> = DestroyedEventHandler::getInstance();
         let mut destroyEventCircularStaticPool: Option<Rc<RefCell<DestroyEventCircularStaticPool>>> = DestroyEventCircularStaticPool::getInstance();
         let mut destroyedEvent: Option<Rc<RefCell<DestroyedEvent>>> = None;
@@ -105,11 +106,12 @@ impl DestroyedLayerProcessor {
                 jcall!(allBinaryLayerManager).remove(layerInterface.clone());
                 destroyedEvent = { let java_value = (jcall!(destroyEventCircularStaticPool).getInstanceForLayer(layerInterface.clone())).clone(); java_value };
                 crate::org::allbinary::game::combat::destroy::event::DestroyedEventHandler::DestroyedEventHandler::fireEventOnReference((destroyedEventHandler).clone(), destroyedEvent.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>));
+                jcall!(layerInterface).release();
             } else {
                 let mut commonStrings: Option<Rc<RefCell<CommonStrings>>> = CommonStrings::getInstance();
             }
         }
-        jcall!(list).clear();
+        { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::clear(jcall!(list)) };
     }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)

@@ -37,6 +37,9 @@ pub struct TileLayerItem {
 }
 
 impl ABCustomItemInterface for TileLayerItem {
+}
+impl crate::org::microemu::graphics::form::item::CustomItemInterface::CustomItemInterface for TileLayerItem {
+    fn setOwner(&mut self, mut owner: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Screen::ScreenDyn>>>) { Self::setOwner(self, owner) }
     fn getMinimumWidth(&mut self) -> i32 { Self::getMinimumWidth(self) }
     fn getMinimumHeight(&mut self) -> i32 { Self::getMinimumHeight(self) }
     fn getLabel(&mut self) -> String { Self::getLabel(self) }
@@ -58,7 +61,7 @@ impl TileLayerItem {
     }
 
     pub fn new(mut label: String, mut tiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>>, mut layout: i32, mut altText: String, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(label, tiledLayer, layout, altText, backgroundBasicColor, foregroundBasicColor))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(label, tiledLayer, layout, altText, backgroundBasicColor, foregroundBasicColor)))))
     }
     
 
@@ -67,38 +70,38 @@ impl TileLayerItem {
     
 
     pub fn getMinimumWidth(&mut self) -> i32 {
-        return jcall!(self.tiledLayer).getWidth();
+        return { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getWidth(jcall!(self.tiledLayer)) };
     }
     
 
     pub fn getMinimumHeight(&mut self) -> i32 {
-        return jcall!(self.tiledLayer).getHeight();
+        return { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getHeight(jcall!(self.tiledLayer)) };
     }
     
 
     pub fn getMinContentHeight(&mut self) -> i32 {
-        return jcall!(self.tiledLayer).getHeight();
+        return { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getHeight(jcall!(self.tiledLayer)) };
     }
     
 
     pub fn getMinContentWidth(&mut self) -> i32 {
-        return jcall!(self.tiledLayer).getWidth();
+        return { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getWidth(jcall!(self.tiledLayer)) };
     }
     
 
     pub fn getPrefContentHeight(&mut self, mut width: i32) -> i32 {
-        return jcall!(self.tiledLayer).getHeight();
+        return { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getHeight(jcall!(self.tiledLayer)) };
     }
     
 
     pub fn getPrefContentWidth(&mut self, mut height: i32) -> i32 {
-        return jcall!(self.tiledLayer).getWidth();
+        return { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getWidth(jcall!(self.tiledLayer)) };
     }
     
 
     pub fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) {
-        { let java_receiver = self.tiledLayer.clone(); let java_arguments = (x.clone(), y.clone(), jcall!(self.tiledLayer).getZP(),); jcall!(java_receiver).setPosition(java_arguments.0, java_arguments.1, java_arguments.2); };
-        jcall!(self.tiledLayer).as_AllBinaryTiledLayer_mut().paint(graphics.clone());
+        { let java_arguments = (x.clone(), y.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getZP(jcall!(self.tiledLayer)) }; java_argument },); crate::org::allbinary::layer::Layer::LayerDyn::setPosition(jcall!(self.tiledLayer), java_arguments.0, java_arguments.1, java_arguments.2) };
+        { let java_arguments = (graphics.clone(),); crate::org::allbinary::layer::Layer::LayerDyn::paint(jcall!(self.tiledLayer), java_arguments.0) };
     }
     
 
@@ -108,6 +111,34 @@ impl TileLayerItem {
 
     pub fn getLabel(&mut self) -> String {
         return self.base.getLabel();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn ABCustomItemInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn ABCustomItemInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::item::CustomItemInterface::CustomItemInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::item::CustomItemInterface::CustomItemInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItemInterface::ABCustomItemInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " TileLayerItem ABCustomItem CustomItem ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::item::CustomItem::CustomItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::item::CustomItem::CustomItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " TileLayerItem ABCustomItem CustomItem ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::item::CustomItem::CustomItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::item::CustomItem::CustomItemDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " TileLayerItem ABCustomItem CustomItem ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::microemu::graphics::form::item::CustomItem::CustomItemDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::microemu::graphics::form::item::CustomItem::CustomItemDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: ABCustomItem::default_struct(),
+            tiledLayer: None,
+        }
     }
 }
 impl std::ops::Deref for TileLayerItem {
@@ -121,12 +152,16 @@ impl std::ops::DerefMut for TileLayerItem {
 impl crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn for TileLayerItem {
     fn as_ABCustomItem(&self) -> &crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItem { &self.base }
     fn as_ABCustomItem_mut(&mut self) -> &mut crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItem { &mut self.base }
-    fn setOwner(&mut self, mut owner: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Screen::ScreenDyn>>>) { Self::setOwner(self, owner) }
     fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) { Self::paintXY(self, graphics, x, y) }
     fn paintUnselected(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) { Self::paintUnselected(self, graphics, x, y) }
+}
+impl crate::org::microemu::graphics::form::item::CustomItem::CustomItemDyn for TileLayerItem {
+    fn as_CustomItem(&self) -> &crate::org::microemu::graphics::form::item::CustomItem::CustomItem { &self.base.base }
+    fn as_CustomItem_mut(&mut self) -> &mut crate::org::microemu::graphics::form::item::CustomItem::CustomItem { &mut self.base.base }
     fn getLabel(&mut self) -> String { Self::getLabel(self) }
-    fn getMinimumWidth(&mut self) -> i32 { Self::getMinimumWidth(self) }
     fn getMinimumHeight(&mut self) -> i32 { Self::getMinimumHeight(self) }
+    fn getMinimumWidth(&mut self) -> i32 { Self::getMinimumWidth(self) }
+    fn setOwner(&mut self, mut owner: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Screen::ScreenDyn>>>) { Self::setOwner(self, owner) }
 }
 
 

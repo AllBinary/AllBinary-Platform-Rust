@@ -56,11 +56,11 @@ impl crate::org::allbinary::layer::NamedInterface::NamedInterface for Collidable
 impl CollidableWeaponBehavior {
     
 
-    pub fn getNullInstance() -> Option<Rc<RefCell<CollidableWeaponBehavior>>> {
+    pub fn getNullInstance() -> Option<Rc<RefCell<dyn CollidableWeaponBehaviorDyn>>> {
         if match (&unsafe { CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIOR.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            unsafe { *CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIOR = crate::java_into_object(CollidableWeaponBehavior::new(false)) };
+            unsafe { *CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIOR = crate::java::lang::JavaSelf::java_box_reference(CollidableWeaponBehavior::new(false)) };
         }
-        return { let java_object = (unsafe { CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIOR.clone() }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(parent) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableBehavior::CollidableDestroyableDamageableBehaviorDyn>>>>() { return parent.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<CollidableWeaponBehavior, _>(parent).expect("ClassCastException: incompatible Java class")); } boxed.downcast_ref::<Option<Rc<RefCell<CollidableWeaponBehavior>>>>().expect("ClassCastException").clone() }) };
+        return { let erased = (unsafe { CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIOR.clone() }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn CollidableWeaponBehaviorDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::layer::weapon::CollidableWeaponBehavior::CollidableWeaponBehavior>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn CollidableWeaponBehaviorDyn>>) }) };
     }
     
 
@@ -75,8 +75,8 @@ impl CollidableWeaponBehavior {
         let this: &mut Self = self;
     this.base = CollidableDestroyableDamageableBehavior::new_struct(collidable.clone());
         // super(...) is in the struct literal above
-        { let java_arguments = (false,); this.setCollided(java_arguments.0) };
-        { let java_arguments = (true,); this.setCollidable(java_arguments.0) };
+        { let java_arguments = (false,); crate::org::allbinary::game::layer::weapon::CollidableWeaponBehavior::CollidableWeaponBehaviorDyn::setCollided(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::CollidableWeaponBehavior::CollidableWeaponBehaviorDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
+        { let java_arguments = (true,); crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn::setCollidable(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::CollidableWeaponBehavior::CollidableWeaponBehaviorDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
         this.collisionHelper = { let java_value = (CollidableHelperFactory::getInstance()).clone(); java_value };
     }
 
@@ -88,14 +88,14 @@ impl CollidableWeaponBehavior {
     
 
     pub fn init(&mut self, mut sourceLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) {
-        self.setCollided(false);
+        { let java_arguments = (false,); crate::org::allbinary::game::layer::weapon::CollidableWeaponBehavior::CollidableWeaponBehaviorDyn::setCollided(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::weapon::CollidableWeaponBehavior::CollidableWeaponBehaviorDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         jcall!(self.collisionHelper).setOwnerLayerInterface(sourceLayerInterface.clone());
     }
     
 
     pub fn isCollision(&mut self, mut ownerLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>, mut collisionLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>) -> bool {
-        if jcall!(self.collisionHelper).isCollidable(collisionLayer.clone()) {
-            if !match (&jcall!(ownerLayer).getGroupInterface()[(0) as usize], &jcall!(collisionLayer).getGroupInterface()[(0) as usize]) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if { let java_arguments = (collisionLayer.clone(),); crate::org::allbinary::game::collision::CollisionHelper::CollisionHelperDyn::isCollidable(jcall!(self.collisionHelper), java_arguments.0) } {
+            if !match (&{ let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getGroupInterface(jcall!(ownerLayer)) }[(0) as usize], &{ let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getGroupInterface(jcall!(collisionLayer)) }[(0) as usize]) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 return { let java_arguments = (ownerLayer.clone(), collisionLayer.clone(),); self.base.isCollision(java_arguments.0, java_arguments.1) };
             }
         }
@@ -111,9 +111,9 @@ impl CollidableWeaponBehavior {
     
 
     pub fn isCollisionInterface(&mut self, mut ownerLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>, mut collidableInterfaceCompositeInterface: Option<Rc<RefCell<dyn CollidableInterfaceCompositeInterface>>>) -> bool {
-        if jcall!(self.collisionHelper).isCollidable((collidableInterfaceCompositeInterface).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"))) {
+        if { let java_arguments = ((collidableInterfaceCompositeInterface).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class")),); crate::org::allbinary::game::collision::CollisionHelper::CollisionHelperDyn::isCollidable(jcall!(self.collisionHelper), java_arguments.0) } {
             let mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = (collidableInterfaceCompositeInterface).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"));
-            if !match (&jcall!(ownerLayer).getGroupInterface()[(0) as usize], &jcall!(layerInterface).getGroupInterface()[(0) as usize]) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if !match (&{ let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getGroupInterface(jcall!(ownerLayer)) }[(0) as usize], &{ let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getGroupInterface(jcall!(layerInterface)) }[(0) as usize]) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 if jcall!(self.layerCollisionUtil).isCollision(ownerLayer.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>), layerInterface.clone()) {
                     return true;
                 }
@@ -154,6 +154,7 @@ impl CollidableWeaponBehavior {
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::collision::CollidableInterface::CollidableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::collision::CollidableInterface::CollidableInterface>>));
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::NamedInterface::NamedInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::NamedInterface::NamedInterface>>));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " CollidableWeaponBehavior CollidableDestroyableDamageableBehavior CollidableBaseBehavior ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::weapon::CollidableWeaponBehavior::CollidableWeaponBehaviorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::weapon::CollidableWeaponBehavior::CollidableWeaponBehaviorDyn>>));
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableBehavior::CollidableDestroyableDamageableBehaviorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableBehavior::CollidableDestroyableDamageableBehaviorDyn>>));
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn>>));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " CollidableWeaponBehavior CollidableDestroyableDamageableBehavior CollidableBaseBehavior ");
@@ -180,6 +181,18 @@ impl std::ops::Deref for CollidableWeaponBehavior {
 }
 impl std::ops::DerefMut for CollidableWeaponBehavior {
     fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+pub trait CollidableWeaponBehaviorDyn: crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableBehavior::CollidableDestroyableDamageableBehaviorDyn {
+    fn as_CollidableWeaponBehavior(&self) -> &CollidableWeaponBehavior;
+    fn as_CollidableWeaponBehavior_mut(&mut self) -> &mut CollidableWeaponBehavior;
+    fn init(&mut self, mut sourceLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) { CollidableWeaponBehavior::init(self.as_CollidableWeaponBehavior_mut(), sourceLayerInterface) }
+    fn isCollided(&mut self) -> bool { CollidableWeaponBehavior::isCollided(self.as_CollidableWeaponBehavior_mut()) }
+    fn setCollided(&mut self, mut collided: bool) { CollidableWeaponBehavior::setCollided(self.as_CollidableWeaponBehavior_mut(), collided) }
+}
+impl CollidableWeaponBehaviorDyn for CollidableWeaponBehavior {
+    fn as_CollidableWeaponBehavior(&self) -> &CollidableWeaponBehavior { self }
+    fn as_CollidableWeaponBehavior_mut(&mut self) -> &mut CollidableWeaponBehavior { self }
 }
 
 impl crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn for CollidableWeaponBehavior {

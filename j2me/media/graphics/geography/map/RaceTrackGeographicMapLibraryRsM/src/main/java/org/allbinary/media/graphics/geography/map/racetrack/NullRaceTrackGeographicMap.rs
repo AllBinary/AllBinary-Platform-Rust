@@ -44,8 +44,8 @@ pub static NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAP: crate::Jav
 impl RaceTrackGeographicMapInterface for NullRaceTrackGeographicMap {
     fn getRaceTrackInfo(&mut self) -> Option<Rc<RefCell<RaceTrackInfo>>> { Self::getRaceTrackInfo(self) }
     fn setRaceTrackInfo(&mut self, mut aRaceTrackInfo: Option<Rc<RefCell<RaceTrackInfo>>>) { Self::setRaceTrackInfo(self, aRaceTrackInfo) }
-    fn getRaceTrackData(&mut self) -> Option<Rc<RefCell<RaceTrackData>>> { Self::getRaceTrackData(self) }
-    fn setRaceTrackData(&mut self, mut raceTrackData: Option<Rc<RefCell<RaceTrackData>>>) { Self::setRaceTrackData(self, raceTrackData) }
+    fn getRaceTrackData(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackData::RaceTrackDataDyn>>> { Self::getRaceTrackData(self) }
+    fn setRaceTrackData(&mut self, mut raceTrackData: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackData::RaceTrackDataDyn>>>) { Self::setRaceTrackData(self, raceTrackData) }
 }
 impl crate::org::allbinary::media::graphics::geography::map::GeographicMapInterface::GeographicMapInterface for NullRaceTrackGeographicMap {
     fn getId(&mut self) -> Option<i32> { Self::getId(self) }
@@ -77,7 +77,7 @@ impl NullRaceTrackGeographicMap {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -166,13 +166,32 @@ impl NullRaceTrackGeographicMap {
     }
     
 
-    pub fn getRaceTrackData(&mut self) -> Option<Rc<RefCell<RaceTrackData>>> {
+    pub fn getRaceTrackData(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackData::RaceTrackDataDyn>>> {
         panic!("{:?}", format!("{}: {:?}", "RuntimeException", ()));
     }
     
 
-    pub fn setRaceTrackData(&mut self, mut raceTrackData: Option<Rc<RefCell<RaceTrackData>>>) {
+    pub fn setRaceTrackData(&mut self, mut raceTrackData: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackData::RaceTrackDataDyn>>>) {
         panic!("{:?}", format!("{}: {:?}", "RuntimeException", ()));
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn RaceTrackGeographicMapInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn RaceTrackGeographicMapInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapInterface::GeographicMapInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapInterface::GeographicMapInterface>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapInterface::RaceTrackGeographicMapInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " NullRaceTrackGeographicMap ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 

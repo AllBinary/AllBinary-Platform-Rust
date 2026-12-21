@@ -94,10 +94,17 @@ impl AnimationFactoryImageScaleUtil {
             let mut scaleY: f32 = (((({ let java_field = jcall!(scaleProperties).scaleHeight.clone(); java_field })) as f32)) / (((({ let java_field = jcall!(animationFactoryInitializationVisitor).height.clone(); java_field })) as f32));
             if (scaleX == 1.0_f32 && scaleY == 1.0_f32) || (scaleX == 0.0_f32 || scaleY == 0.0_f32) {
             } else {
-                jcall!(animationFactoryInitializationVisitor).dx = (((((({ let java_field = jcall!(animationFactoryInitializationVisitor).originalDx.clone(); java_field })) as f32) * scaleX)) as i32);
-                jcall!(animationFactoryInitializationVisitor).dy = (((((({ let java_field = jcall!(animationFactoryInitializationVisitor).originalDy.clone(); java_field })) as f32) * scaleY)) as i32);
+                jcall!(animationFactoryInitializationVisitor).dx = { let assigned = (((((({ let java_field = jcall!(animationFactoryInitializationVisitor).originalDx.clone(); java_field })) as f32) * scaleX)) as i32); assigned };
+                jcall!(animationFactoryInitializationVisitor).dy = { let assigned = (((((({ let java_field = jcall!(animationFactoryInitializationVisitor).originalDy.clone(); java_field })) as f32) * scaleY)) as i32); assigned };
             }
         } else {
+        }
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            imageScaleUtil: None,
         }
     }
 }

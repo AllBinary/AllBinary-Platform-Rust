@@ -83,15 +83,15 @@ impl HorizontalScreenPatrolAI {
         this.timeDelayHelper = TimeDelayHelper::new(240).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>);
         this.secondaryPlayerQueue = SecondaryPlayerQueueFactory::getInstance();
         // super(...) is in the struct literal above
-        this.sound = { let java_value = ({ let java_object = (jcall!(hashtable).get(crate::java_into_object(HorizontalScreenPatrolAI_SOUND.with(Clone::clone).clone()))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
-        if this.sound.is_none() {
+        this.sound = { let java_value = ({ let erased = (jcall!(hashtable).get(crate::java_into_object(HorizontalScreenPatrolAI_SOUND.with(Clone::clone).clone()))).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::media::audio::Sound::Sound>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>) }) }).clone(); java_value };
+        if crate::java::lang::JavaSelf::java_is_null(&(this.sound)) {
             panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("No Sound Provided!!"))));
         }
         this
     }
 
     pub fn new(mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>, mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(hashtable, ownerLayerInterface, gameInput))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(hashtable, ownerLayerInterface, gameInput)))))
     }
     
 
@@ -100,18 +100,18 @@ impl HorizontalScreenPatrolAI {
         { let java_arguments = (self.keyDirection.clone(),); self.base.processKeyAI(java_arguments.0) };
         if jcall!(self.timeDelayHelper).isTimeTNT() {
             let mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = self.getOwnerLayerInterface();
-            let mut currentOwnerLayerX: i32 = jcall!(layerInterface).getXP();
-            if currentOwnerLayerX < -jcall!(layerInterface).getWidth() {
+            let mut currentOwnerLayerX: i32 = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(layerInterface)) };
+            if currentOwnerLayerX < -{ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getWidth(jcall!(layerInterface)) } {
                 let mut y: i32 = jcall!(MyRandomFactory::getInstance()).getAbsoluteNextIntAllowZero(50);
-                jcall!(layerInterface).setPosition(jcall!(self.displayInfoSingleton).getLastWidth() + jcall!(layerInterface).getWidth() + 50, y.clone(), jcall!(layerInterface).getZP());
+                { let java_arguments = ({ let java_argument = ({ let java_value = jcall!(self.displayInfoSingleton).getLastWidth(); java_value }) + { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getWidth(jcall!(layerInterface)) } + 50; java_argument }, y.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getZP(jcall!(layerInterface)) }; java_argument },); crate::org::allbinary::layer::Layer::LayerDyn::setPosition(jcall!(layerInterface), java_arguments.0, java_arguments.1, java_arguments.2) };
                 self.firedIndex = 0;
-                self.firingX = { let java_value = (jcall!(self.displayInfoSingleton).getLastHalfWidth() + jcall!(MyRandomFactory::getInstance()).getNextInt(jcall!(self.displayInfoSingleton).getLastHalfWidth())).clone(); java_value };
+                self.firingX = { let java_value = (({ let java_value = jcall!(self.displayInfoSingleton).getLastHalfWidth(); java_value }) + jcall!(MyRandomFactory::getInstance()).getNextInt({ let java_argument = jcall!(self.displayInfoSingleton).getLastHalfWidth(); java_argument })).clone(); java_value };
                 jcall!(self.secondaryPlayerQueue).add(self.sound.clone());
             }
-            if currentOwnerLayerX < self.firingX && currentOwnerLayerX > -jcall!(layerInterface).getWidth() {
+            if currentOwnerLayerX < self.firingX && currentOwnerLayerX > -{ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getWidth(jcall!(layerInterface)) } {
                 { let java_arguments = (crate::javax::microedition::lcdui::Canvas::Canvas_KEY_NUM1.with(Clone::clone).clone(),); self.base.processKeyAI(java_arguments.0) };
-                let mut gameLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>> = panic!("ClassCastException: a Rust dyn AllBinaryLayerManager cannot be cast to AllBinaryGameLayerManager");
-                let mut FIRE: i32 = (jcall!(jcall!(gameLayerManager).getGameInfo()).getCurrentLevel() + 12) >> 2;
+                let mut gameLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>> = (allBinaryLayerManager).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"));
+                let mut FIRE: i32 = (jcall!({ let receiver = jcall!(gameLayerManager).getGameInfo(); receiver }).getCurrentLevel() + 12) >> 2;
                 if FIRE > self.MAX_FIRE {
                     FIRE = self.MAX_FIRE.clone();
                 }
@@ -126,6 +126,41 @@ impl HorizontalScreenPatrolAI {
     
 
     pub fn nextDirection(&mut self) {
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligenceInterface::ArtificialIntelligenceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligenceInterface::ArtificialIntelligenceInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::IdentifierInterface::IdentifierInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::IdentifierInterface::IdentifierInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " HorizontalScreenPatrolAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " HorizontalScreenPatrolAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " HorizontalScreenPatrolAI BasicAI ArtificialIntelligence ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: BasicAI::default_struct(),
+            keyDirection: 0,
+            displayInfoSingleton: None,
+            firingX: 0,
+            firedIndex: 0,
+            MAX_FIRE: 0,
+            timeDelayHelper: None,
+            secondaryPlayerQueue: None,
+            sound: None,
+        }
     }
 }
 impl std::ops::Deref for HorizontalScreenPatrolAI {

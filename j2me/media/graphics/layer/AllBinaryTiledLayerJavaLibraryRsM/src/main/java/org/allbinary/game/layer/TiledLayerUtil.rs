@@ -55,7 +55,7 @@ impl TiledLayerUtil {
 
     pub fn keepOnBorderdMapX(&mut self, mut terrainTiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>>, mut x: i32, mut width: i32, mut mapBorderBufferWidth: i32) -> i32 {
         let mut newX: i32 = x.clone();
-        let mut maxRight: i32 = jcall!(terrainTiledLayer).getWidth() - width - mapBorderBufferWidth;
+        let mut maxRight: i32 = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getWidth(jcall!(terrainTiledLayer)) } - width - mapBorderBufferWidth;
         if x + width > maxRight {
             newX = maxRight.clone();
         }
@@ -68,7 +68,7 @@ impl TiledLayerUtil {
 
     pub fn keepOnBorderdMapY(&mut self, mut terrainTiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>>, mut y: i32, mut height: i32, mut mapBorderBufferHeight: i32) -> i32 {
         let mut newY: i32 = y.clone();
-        let mut maxBottom: i32 = jcall!(terrainTiledLayer).getHeight() - height - mapBorderBufferHeight;
+        let mut maxBottom: i32 = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getHeight(jcall!(terrainTiledLayer)) } - height - mapBorderBufferHeight;
         if y + height > maxBottom {
             newY = maxBottom.clone();
         }
@@ -81,7 +81,7 @@ impl TiledLayerUtil {
 
     pub fn keepOnMapX(&mut self, mut terrainTiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>>, mut x: i32, mut width: i32) -> i32 {
         let mut newX: i32 = x.clone();
-        let mut maxRight: i32 = jcall!(terrainTiledLayer).getWidth() - width;
+        let mut maxRight: i32 = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getWidth(jcall!(terrainTiledLayer)) } - width;
         if x >= maxRight {
             newX = maxRight.clone();
         }
@@ -94,7 +94,7 @@ impl TiledLayerUtil {
 
     pub fn keepOnMapY(&mut self, mut terrainTiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>>, mut y: i32, mut height: i32) -> i32 {
         let mut newY: i32 = y.clone();
-        let mut maxBottom: i32 = jcall!(terrainTiledLayer).getHeight() - height;
+        let mut maxBottom: i32 = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getHeight(jcall!(terrainTiledLayer)) } - height;
         if y >= maxBottom {
             newY = maxBottom.clone();
         }
@@ -102,6 +102,12 @@ impl TiledLayerUtil {
             newY = 0;
         }
         return newY.clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 

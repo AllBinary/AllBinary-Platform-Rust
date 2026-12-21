@@ -56,6 +56,13 @@ impl Angle {
     pub fn getValue(&mut self) -> i16 {
         return self.value.clone();
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            value: 0,
+        }
+    }
 }
 pub trait AngleDyn: std::any::Any {
     fn as_Angle(&self) -> &Angle;

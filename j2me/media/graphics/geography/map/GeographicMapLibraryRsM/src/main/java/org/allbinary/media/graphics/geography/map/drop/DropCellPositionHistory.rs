@@ -67,20 +67,20 @@ impl DropCellPositionHistory {
     
 
     pub fn add(&mut self, mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>>, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) {
-        jcall!(self.positionList).add(crate::java_into_object(cellPosition.clone()));
-        jcall!(self.layerList).add(crate::java_into_object(layerInterface.clone()));
+        { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(cellPosition.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(self.positionList), java_arguments.0) };
+        { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(layerInterface.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(self.layerList), java_arguments.0) };
     }
     
 
     pub fn addAll(&mut self, mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) {
-        for index in (0..={ let java_bound = jcall!(list).size() - 1; java_bound }).rev() {
-            { let java_arguments = ({ let java_object = (jcall!(list).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>>>().expect("ClassCastException").clone()) }, layerInterface.clone(),); self.add(java_arguments.0, java_arguments.1) };
+        for index in (0..={ let java_bound = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(list)) } - 1; java_bound }).rev() {
+            { let java_arguments = ({ let erased = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(list), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::graphics::CellPosition::CellPosition>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>) }) }, layerInterface.clone(),); self.add(java_arguments.0, java_arguments.1) };
         }
     }
     
 
     pub fn remove(&mut self, mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>>) {
-        let mut index: i32 = jcall!(self.positionList).indexOf(crate::java_into_object(cellPosition.clone()));
+        let mut index: i32 = jcall!(self.positionList).indexOf(crate::java::lang::JavaSelf::java_box_reference(cellPosition.clone()));
         if index >= 0 {
             jcall!(self.positionList).removeAt(index.clone());
             jcall!(self.layerList).removeAt(index.clone());
@@ -91,7 +91,7 @@ impl DropCellPositionHistory {
     pub fn removeAll(&mut self, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) {
         let mut index: i32 = 0;
         while index != -1 {
-            index = { let java_value = (jcall!(self.layerList).indexOf(crate::java_into_object(layerInterface.clone()))).clone(); java_value };
+            index = { let java_value = (jcall!(self.layerList).indexOf(crate::java::lang::JavaSelf::java_box_reference(layerInterface.clone()))).clone(); java_value };
             if index >= 0 {
                 jcall!(self.positionList).removeAt(index.clone());
                 jcall!(self.layerList).removeAt(index.clone());
@@ -101,19 +101,19 @@ impl DropCellPositionHistory {
     
 
     pub fn clear(&mut self) {
-        jcall!(self.positionList).clear();
-        jcall!(self.layerList).clear();
+        { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::clear(jcall!(self.positionList)) };
+        { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::clear(jcall!(self.layerList)) };
     }
     
 
     pub fn isCellPositionWithDrop(&mut self, mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>>) -> bool {
-        return jcall!(self.positionList).contains(crate::java_into_object(cellPosition.clone()));
+        return jcall!(self.positionList).contains(crate::java::lang::JavaSelf::java_box_reference(cellPosition.clone()));
     }
     
 
     pub fn anyCellPositionWithDrop(&mut self, mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) -> bool {
-        for index in (0..={ let java_bound = jcall!(list).size() - 1; java_bound }).rev() {
-            if { let java_arguments = ({ let java_object = (jcall!(list).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>>>().expect("ClassCastException").clone()) },); self.isCellPositionWithDrop(java_arguments.0) } {
+        for index in (0..={ let java_bound = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(list)) } - 1; java_bound }).rev() {
+            if { let java_arguments = ({ let erased = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(list), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::graphics::CellPosition::CellPosition>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>) }) },); self.isCellPositionWithDrop(java_arguments.0) } {
                 return true;
             }
         }
@@ -123,8 +123,8 @@ impl DropCellPositionHistory {
 
     pub fn getCellPositionWithDrop(&mut self, mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>> {
         let mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>> = None;
-        for index in (0..={ let java_bound = jcall!(list).size() - 1; java_bound }).rev() {
-            cellPosition = { let java_value = ({ let java_object = (jcall!(list).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
+        for index in (0..={ let java_bound = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(list)) } - 1; java_bound }).rev() {
+            cellPosition = { let java_value = ({ let erased = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(list), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::graphics::CellPosition::CellPosition>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>) }) }).clone(); java_value };
             if self.isCellPositionWithDrop(cellPosition.clone()) {
                 return cellPosition.clone();
             }
@@ -134,11 +134,20 @@ impl DropCellPositionHistory {
     
 
     pub fn getLayerInterface(&mut self, mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> {
-        let mut index: i32 = jcall!(self.positionList).indexOf(crate::java_into_object(cellPosition.clone()));
+        let mut index: i32 = jcall!(self.positionList).indexOf(crate::java::lang::JavaSelf::java_box_reference(cellPosition.clone()));
         if index >= 0 {
-            return { let java_object = (jcall!(self.layerList).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>>().expect("ClassCastException").clone()) };
+            return { let erased = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(self.layerList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>) }) };
         } else {
             return crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer_NULL_ALLBINARY_LAYER.with(Clone::clone).clone();
+        }
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            cellPositionFactory: None,
+            positionList: None,
+            layerList: None,
         }
     }
 }

@@ -31,11 +31,11 @@ pub trait RaceTrackGeographicMapInterfaceFactoryInterface: std::any::Any + crate
     
 
     // throws Exception
-    fn getLevelInstance(&mut self, id: Option<i32>) -> Option<Rc<RefCell<RaceTrackGeographicMap>>>;
+    fn getLevelInstance(&mut self, id: Option<i32>) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMap::RaceTrackGeographicMapDyn>>>;
     
 
     // throws Exception
-    fn getTrackInstance(&mut self, id: Option<i32>) -> Option<Rc<RefCell<RaceTrackGeographicMap>>>;
+    fn getTrackInstance(&mut self, id: Option<i32>) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMap::RaceTrackGeographicMapDyn>>>;
 }
 
 

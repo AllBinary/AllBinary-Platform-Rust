@@ -144,12 +144,12 @@ impl RotationAnimation {
     
 
     pub fn adjustFrameToAngle(&mut self, mut angle: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>>) {
-        { let java_arguments = ({ let java_argument = jcall!(angle).getValue(); java_argument },); crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn::adjustFrame(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+        { let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::math::Angle::AngleDyn::getValue(jcall!(angle)) }; java_argument },); crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn::adjustFrame(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
 
     pub fn adjustFrame(&mut self, mut angle: i16) {
-        { let java_arguments = ({ let java_argument = { let java_receiver = self.frameUtil.clone(); let java_arguments = (angle.clone(), ((jcall!(jcall!(self.angleInfo).getAngleIncrementInfo()).getAngleIncrement()) as i32),); let java_result = jcall!(java_receiver).getFrameForAngle(java_arguments.0, java_arguments.1); java_result }; java_argument },); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::setFrame(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+        { let java_arguments = ({ let java_argument = { let java_receiver = self.frameUtil.clone(); let java_arguments = (angle.clone(), ((jcall!({ let receiver = jcall!(self.angleInfo).getAngleIncrementInfo(); receiver }).getAngleIncrement()) as i32),); let java_result = jcall!(java_receiver).getFrameForAngle(java_arguments.0, java_arguments.1); java_result }; java_argument },); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::setFrame(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
 

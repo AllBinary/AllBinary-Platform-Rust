@@ -60,12 +60,12 @@ impl DisposalUtil {
     
 
     pub fn disposeImage(&mut self, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>) {
-        if image.is_none() {
+        if crate::java::lang::JavaSelf::java_is_null(&(image)) {
             return;
         }
         if jcall!(image).isMutable() {
             let mut mutableImage: Option<Rc<RefCell<SwtMutableImage>>> = (image).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtMutableImage>() }, "ClassCastException: not a SwtMutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtMutableImage>) } });
-            { let java_arguments = ({ let java_object = (jcall!(mutableImage).getImage()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Resource::ResourceDyn>>>>().expect("ClassCastException").clone()) },); self.disposeResource(java_arguments.0) };
+            { let java_arguments = ({ let erased = ({ let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getImage(jcall!(mutableImage)) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Resource::ResourceDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::eclipse::swt::graphics::Resource::Resource>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Resource::ResourceDyn>>) }) },); self.disposeResource(java_arguments.0) };
         } else {
         }
     }
@@ -75,6 +75,13 @@ impl DisposalUtil {
         if !jcall!(resource).isDisposed() {
             println!("{}", ({ let java_field = jcall!(self.commonStrings).CLOSE.clone(); java_field }).clone());
             jcall!(resource).dispose();
+        }
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            commonStrings: None,
         }
     }
 }

@@ -62,6 +62,12 @@ impl CustomMapGeneratorBase {
     pub fn getCustomType(&mut self, mut column: i32, mut row: i32, mut currentType: i32) -> i32 {
         return -1;
     }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
+    }
 }
 pub trait CustomMapGeneratorBaseDyn: std::any::Any {
     fn as_CustomMapGeneratorBase(&self) -> &CustomMapGeneratorBase;

@@ -30,7 +30,7 @@ macro_rules! jcall {
 pub trait SpriteFactoryInterface: std::any::Any + crate::java::lang::Object::JavaObjectToString {
     
 
-    fn createSprite(&mut self, image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, frameWidth: i32, frameHeight: i32) -> Option<Rc<RefCell<Sprite>>>;
+    fn createSprite(&mut self, image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, frameWidth: i32, frameHeight: i32) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::game::Sprite::SpriteDyn>>>;
 }
 
 

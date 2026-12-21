@@ -337,7 +337,7 @@ impl ScrollSelectionForm {
 
     // throws Exception
     pub fn paintItem(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut index: i32, mut item: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>, mut x: i32, mut y: i32) -> i32 {
-        jcall!(item).paintXY(graphics.clone(), x.clone(), y.clone());
+        { let java_arguments = (graphics.clone(), x.clone(), y.clone(),); crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn::paintXY(jcall!(item), java_arguments.0, java_arguments.1, java_arguments.2) };
         let mut width: i32 = jcall!(item).getMinimumWidth();
         let mut height: i32 = jcall!(item).getMinimumHeight();
         { let java_receiver = graphics.clone(); let java_arguments = ({ let java_argument = jcall!({ let java_arguments = (); crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn::getButtonBasicColor(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).intValue(); java_argument },); jcall!(java_receiver).setColor(java_arguments.0); };
@@ -356,7 +356,7 @@ impl ScrollSelectionForm {
     // throws Exception
     pub fn paintUnselectedItem(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut index: i32, mut item: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>, mut x: i32, mut y: i32) -> i32 {
         { let java_receiver = graphics.clone(); let java_arguments = ({ let java_argument = jcall!({ let java_arguments = (); crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn::getButtonBasicColor(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).intValue(); java_argument },); jcall!(java_receiver).setColor(java_arguments.0); };
-        jcall!(item).paintUnselected(graphics.clone(), x.clone(), y.clone());
+        { let java_arguments = (graphics.clone(), x.clone(), y.clone(),); crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn::paintUnselected(jcall!(item), java_arguments.0, java_arguments.1, java_arguments.2) };
         return 
 { let painter = self.scrollSelectionFormFormTypeItemIndexPaintable.clone(); let kind = std::any::Any::type_id(&*jcall!(painter));
   if kind == std::any::TypeId::of::<ScrollSelectionFormHorizontalPaintable>() { self.paintItemHorizontal(graphics.clone(), index.clone(), item.clone(), x.clone(), y.clone()) }

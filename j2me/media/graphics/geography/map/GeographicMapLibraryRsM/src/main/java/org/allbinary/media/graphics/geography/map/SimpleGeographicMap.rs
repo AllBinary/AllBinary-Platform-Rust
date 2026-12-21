@@ -53,16 +53,14 @@ impl SimpleGeographicMap {
     
 
     pub fn new_struct(mut id: Option<i32>, mut name: String, mut cellTypeIdToGeographicMapCellType: Vec<i32>, mut tiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Self {
-        let mut this = Self {
-            commonStrings: None,
-            id: None,
-            name: String::new(),
-            cellTypeIdToGeographicMapCellType: Vec::new(),
-            tiledLayer: None,
-            foregroundBasicColor: None,
-            backgroundBasicColor: None,
-            geographicMapCellTypeFactory: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut id: Option<i32>, mut name: String, mut cellTypeIdToGeographicMapCellType: Vec<i32>, mut tiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>) {
+        let this: &mut Self = self;
         this.commonStrings = CommonStrings::getInstance();
         this.foregroundBasicColor = ({ let java_field = jcall!(BasicColorFactory::getInstance()).NULL_COLOR.clone(); java_field }).clone();
         this.backgroundBasicColor = ({ let java_field = jcall!(BasicColorFactory::getInstance()).NULL_COLOR.clone(); java_field }).clone();
@@ -71,13 +69,14 @@ impl SimpleGeographicMap {
         this.name = name.clone();
         this.cellTypeIdToGeographicMapCellType = cellTypeIdToGeographicMapCellType.clone();
         this.tiledLayer = tiledLayer.clone();
-        this.setBackgroundBasicColor(backgroundBasicColor.clone());
-        this.setForegroundBasicColor(foregroundBasicColor.clone());
-        this
+        { let java_arguments = (backgroundBasicColor.clone(),); crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn::setBackgroundBasicColor(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
+        { let java_arguments = (foregroundBasicColor.clone(),); crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn::setForegroundBasicColor(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
     }
 
     pub fn new(mut id: Option<i32>, mut name: String, mut cellTypeIdToGeographicMapCellType: Vec<i32>, mut tiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor);
+        this
     }
     
 
@@ -108,7 +107,7 @@ impl SimpleGeographicMap {
         if cellTypeId < 0 {
             cellTypeId = { let java_value = (jcall!(self.tiledLayer).getAnimatedTile(cellTypeId.clone())).clone(); java_value };
         }
-        return jcall!(self.geographicMapCellTypeFactory).get(self.cellTypeIdToGeographicMapCellType[(cellTypeId) as usize].clone());
+        return { let java_arguments = (self.cellTypeIdToGeographicMapCellType[(cellTypeId) as usize].clone(),); crate::org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory::GeographicMapCellTypeFactoryDyn::get(jcall!(self.geographicMapCellTypeFactory), java_arguments.0) };
     }
     
 
@@ -134,6 +133,31 @@ impl SimpleGeographicMap {
 
     pub fn setBackgroundBasicColor(&mut self, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>) {
         self.backgroundBasicColor = backgroundBasicColor.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " SimpleGeographicMap ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            commonStrings: None,
+            id: None,
+            name: String::new(),
+            cellTypeIdToGeographicMapCellType: Vec::new(),
+            tiledLayer: None,
+            foregroundBasicColor: None,
+            backgroundBasicColor: None,
+            geographicMapCellTypeFactory: None,
+        }
     }
 }
 pub trait SimpleGeographicMapDyn: std::any::Any {

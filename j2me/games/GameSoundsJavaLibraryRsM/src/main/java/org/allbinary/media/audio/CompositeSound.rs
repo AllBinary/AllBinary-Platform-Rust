@@ -45,13 +45,36 @@ impl CompositeSound {
     }
 
     pub fn new(mut resource: String) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(resource))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(resource)))))
     }
     
 
     // throws Exception
     pub fn init(&mut self) {
-        { let java_arguments = (PlayerComposite::new({ let java_argument = AllBinaryMediaManager::AllBinaryMediaManager::createPlayer(self.getResource()); java_argument }, 570).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::media::Player::Player>>),); self.setPlayerP(java_arguments.0) };
+        { let java_arguments = (PlayerComposite::new({ let java_argument = AllBinaryMediaManager::AllBinaryMediaManager::createPlayer({ let java_argument = { let java_arguments = (); <dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn>::getResource(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument }); java_argument }, 570).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::media::Player::Player>>),); crate::org::allbinary::media::audio::Sound::SoundDyn::setPlayerP(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::media::audio::SoundInterface::SoundInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::media::audio::SoundInterface::SoundInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::Runnable>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::Runnable>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::media::audio::CompositeSound::CompositeSoundDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " CompositeSound Sound ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: Sound::default_struct(),
+        }
     }
 }
 impl std::ops::Deref for CompositeSound {

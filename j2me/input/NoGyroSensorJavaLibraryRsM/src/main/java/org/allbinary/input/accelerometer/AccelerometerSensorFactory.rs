@@ -57,19 +57,25 @@ impl AccelerometerSensorFactory {
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
         let mut sensorFeatureFactory: Option<Rc<RefCell<SensorFeatureFactory>>> = SensorFeatureFactory::getInstance();
         if jcall!(features).isFeature(({ let java_field = jcall!(sensorFeatureFactory).ORIENTATION_SENSORS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
-            panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("No Orientation Sensors"))));
+            { eprintln!("java.lang.Exception: {}", String::from("No Orientation Sensors")); return; }
         } else if jcall!(features).isFeature(({ let java_field = jcall!(sensorFeatureFactory).SIMULATED_ORIENTATION_SENSORS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
-            panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("No Simulation Sensors"))));
+            { eprintln!("java.lang.Exception: {}", String::from("No Simulation Sensors")); return; }
         } else if jcall!(features).isFeature(({ let java_field = jcall!(sensorFeatureFactory).NO_ORIENTATION.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
             unsafe { *AccelerometerSensorFactory_allBinaryAccelerometerSensor = NoAccelerometerSensor::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::input::gyro::AllBinaryOrientationSensor::AllBinaryOrientationSensorDyn>>) };
         } else {
-            panic!("{:?}", format!("{}: {:?}", "Exception", (String::from("Not Such SensorFeature"))));
+            { eprintln!("java.lang.Exception: {}", String::from("Not Such SensorFeature")); return; }
         }
     }
     
 
     pub fn getInstance() -> Option<Rc<RefCell<dyn crate::org::allbinary::input::gyro::AllBinaryOrientationSensor::AllBinaryOrientationSensorDyn>>> {
         return unsafe { AccelerometerSensorFactory_allBinaryAccelerometerSensor.clone() }.clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 

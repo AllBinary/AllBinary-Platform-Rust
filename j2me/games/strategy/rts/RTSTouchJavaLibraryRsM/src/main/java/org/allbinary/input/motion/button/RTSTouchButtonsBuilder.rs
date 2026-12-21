@@ -52,7 +52,7 @@ impl RTSTouchButtonsBuilder {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -60,9 +60,9 @@ impl RTSTouchButtonsBuilder {
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).CONSTRUCTOR.clone(); java_field }).clone());
             let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
-            jcall!(list).addAllList(jcall!(BasicTouchButtonsBuilder::new()).getList());
-            jcall!(list).addAllList(jcall!(BuildingScrollTouchButtonsBuilder::new()).getList());
-            jcall!(list).addAllList(jcall!(UpgradeDowngradeTouchButtonsBuilder::new()).getList());
+            { let java_receiver = list.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::input::motion::button::BaseTouchInput::BaseTouchInputDyn::getList(jcall!(BasicTouchButtonsBuilder::new())) }; java_argument },); jcall!(java_receiver).addAllList(java_arguments.0); };
+            { let java_receiver = list.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::input::motion::button::BaseTouchInput::BaseTouchInputDyn::getList(jcall!(BuildingScrollTouchButtonsBuilder::new())) }; java_argument },); jcall!(java_receiver).addAllList(java_arguments.0); };
+            { let java_receiver = list.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::input::motion::button::BaseTouchInput::BaseTouchInputDyn::getList(jcall!(UpgradeDowngradeTouchButtonsBuilder::new())) }; java_argument },); jcall!(java_receiver).addAllList(java_arguments.0); };
             return Some(list.clone());
         })) {
             Ok(java_return) => java_return,
@@ -74,6 +74,19 @@ impl RTSTouchButtonsBuilder {
             None
             }
         };if let Some(java_return) = java_try_result { return java_return; }unreachable!("try statement")
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " RTSTouchButtonsBuilder BaseTouchInput ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::input::motion::button::BaseTouchInput::BaseTouchInputDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::input::motion::button::BaseTouchInput::BaseTouchInputDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " RTSTouchButtonsBuilder BaseTouchInput ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::input::motion::button::BaseTouchInput::BaseTouchInputDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::input::motion::button::BaseTouchInput::BaseTouchInputDyn>>));
+        }
+        this
     }
 }
 impl std::ops::Deref for RTSTouchButtonsBuilder {

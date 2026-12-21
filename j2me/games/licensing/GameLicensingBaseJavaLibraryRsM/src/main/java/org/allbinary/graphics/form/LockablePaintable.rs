@@ -48,19 +48,19 @@ impl LockablePaintable {
             animation: None,
             lockedIndex: 0,
         };
-        this.animation = jcall!(jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).get(({ let java_field = jcall!(LockedResources::getInstance()).LOCKED_DEMO_GAME_FEATURE_RESOURCE.clone(); java_field }).clone())).getInstance(0);
+        this.animation = jcall!({ let receiver = jcall!(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()).get(({ let java_field = jcall!(LockedResources::getInstance()).LOCKED_DEMO_GAME_FEATURE_RESOURCE.clone(); java_field }).clone()); receiver }).getInstance(0);
         this.lockedIndex = lockedIndex.clone();
         this
     }
 
     pub fn new(mut lockedIndex: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(lockedIndex))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(lockedIndex)))))
     }
     
 
     pub fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut currentIndex: i32, mut x: i32, mut y: i32) {
-        if ({ let java_value = jcall!(LockedUtil::getInstance()).isLocked(); java_value }) && currentIndex >= self.getLockedIndex() {
-            jcall!(self.getAnimation()).paintXY(graphics.clone(), x.clone(), y.clone());
+        if ({ let java_value = jcall!(LockedUtil::getInstance()).isLocked(); java_value }) && currentIndex >= { let java_arguments = (); crate::org::allbinary::graphics::form::LockablePaintable::LockablePaintableDyn::getLockedIndex(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::LockablePaintable::LockablePaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } {
+            { let java_arguments = (graphics.clone(), x.clone(), y.clone(),); crate::org::allbinary::animation::Animation::AnimationDyn::paintXY(jcall!({ let java_arguments = (); crate::org::allbinary::graphics::form::LockablePaintable::LockablePaintableDyn::getAnimation(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::graphics::form::LockablePaintable::LockablePaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }), java_arguments.0, java_arguments.1, java_arguments.2) };
         }
     }
     
@@ -72,6 +72,29 @@ impl LockablePaintable {
 
     pub fn getAnimation(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> {
         return self.animation.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " LockablePaintable ItemPaintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::LockablePaintable::LockablePaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::LockablePaintable::LockablePaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::ItemPaintable::ItemPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::ItemPaintable::ItemPaintableDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " LockablePaintable ItemPaintable ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::form::ItemPaintable::ItemPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::form::ItemPaintable::ItemPaintableDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: ItemPaintable::default_struct(),
+            animation: None,
+            lockedIndex: 0,
+        }
     }
 }
 impl std::ops::Deref for LockablePaintable {

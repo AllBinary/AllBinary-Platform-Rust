@@ -57,14 +57,20 @@ impl CustomMapGeneratorBaseFactory {
     
 
     // throws Exception
-    pub fn create(&mut self, mut raceTrackGeographicMap: Option<Rc<RefCell<RaceTrackGeographicMap>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorBase::CustomMapGeneratorBaseDyn>>> {
+    pub fn create(&mut self, mut raceTrackGeographicMap: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMap::RaceTrackGeographicMapDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorBase::CustomMapGeneratorBaseDyn>>> {
         return CustomMapGeneratorBase::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorBase::CustomMapGeneratorBaseDyn>>);
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 pub trait CustomMapGeneratorBaseFactoryDyn: std::any::Any {
     fn as_CustomMapGeneratorBaseFactory(&self) -> &CustomMapGeneratorBaseFactory;
     fn as_CustomMapGeneratorBaseFactory_mut(&mut self) -> &mut CustomMapGeneratorBaseFactory;
-    fn create(&mut self, mut raceTrackGeographicMap: Option<Rc<RefCell<RaceTrackGeographicMap>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorBase::CustomMapGeneratorBaseDyn>>> { CustomMapGeneratorBaseFactory::create(self.as_CustomMapGeneratorBaseFactory_mut(), raceTrackGeographicMap) }
+    fn create(&mut self, mut raceTrackGeographicMap: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMap::RaceTrackGeographicMapDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorBase::CustomMapGeneratorBaseDyn>>> { CustomMapGeneratorBaseFactory::create(self.as_CustomMapGeneratorBaseFactory_mut(), raceTrackGeographicMap) }
 }
 impl CustomMapGeneratorBaseFactoryDyn for CustomMapGeneratorBaseFactory {
     fn as_CustomMapGeneratorBaseFactory(&self) -> &CustomMapGeneratorBaseFactory { self }

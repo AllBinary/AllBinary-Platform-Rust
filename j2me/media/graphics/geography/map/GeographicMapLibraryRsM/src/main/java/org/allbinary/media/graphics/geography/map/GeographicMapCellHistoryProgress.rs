@@ -39,20 +39,25 @@ impl GeographicMapCellHistoryProgress {
     
 
     pub fn new_struct(mut geographicMapCellHistoryArray: Vec<Option<Rc<RefCell<GeographicMapCellHistory>>>>) -> Self {
-        let mut this = Self {
-            base: GeographicMapCellHistoryProgressBase::new_struct(),
-            totalVisitedArray: Vec::new(),
-            geographicMapCellHistoryArray: Vec::new(),
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(geographicMapCellHistoryArray);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut geographicMapCellHistoryArray: Vec<Option<Rc<RefCell<GeographicMapCellHistory>>>>) {
+        let this: &mut Self = self;
+    this.base = GeographicMapCellHistoryProgressBase::new_struct();
         this.totalVisitedArray = ({ let java_field = jcall!(NullUtil::getInstance()).NULL_INT_ARRAY.clone(); java_field }).clone();
         this.geographicMapCellHistoryArray = crate::org::allbinary::media::graphics::geography::map::GeographicMapCellHistory::GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY.with(Clone::clone).clone();
         this.geographicMapCellHistoryArray = geographicMapCellHistoryArray.clone();
         this.init();
-        this
     }
 
     pub fn new(mut geographicMapCellHistoryArray: Vec<Option<Rc<RefCell<GeographicMapCellHistory>>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(geographicMapCellHistoryArray))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(geographicMapCellHistoryArray);
+        this
     }
     
 
@@ -75,6 +80,28 @@ impl GeographicMapCellHistoryProgress {
             }
         }
         return isProgressing.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GeographicMapCellHistoryProgress GeographicMapCellHistoryProgressBase ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellHistoryProgressBase::GeographicMapCellHistoryProgressBaseDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellHistoryProgressBase::GeographicMapCellHistoryProgressBaseDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GeographicMapCellHistoryProgress GeographicMapCellHistoryProgressBase ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellHistoryProgressBase::GeographicMapCellHistoryProgressBaseDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellHistoryProgressBase::GeographicMapCellHistoryProgressBaseDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: GeographicMapCellHistoryProgressBase::default_struct(),
+            totalVisitedArray: Vec::new(),
+            geographicMapCellHistoryArray: Vec::new(),
+        }
     }
 }
 impl std::ops::Deref for GeographicMapCellHistoryProgress {

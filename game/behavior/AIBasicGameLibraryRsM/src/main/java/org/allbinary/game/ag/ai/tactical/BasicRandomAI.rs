@@ -102,7 +102,7 @@ impl BasicRandomAI {
                     }
                 }
             }
-            { use crate::org::allbinary::game::ag::ai::{ThrustAIVisitor::ThrustAIVisitor, LastKeyAIVisitor::LastKeyAIVisitor}; let visitor = (self.visitor).clone(); let kind = std::any::Any::type_id(&*jcall!(visitor)); if kind == std::any::TypeId::of::<ThrustAIVisitor>() { ThrustAIVisitor::visit_current_ai(self); } else if kind == std::any::TypeId::of::<LastKeyAIVisitor>() { LastKeyAIVisitor::visit_current_ai(self); } else { crate::org::allbinary::logic::util::visitor::VisitorInterface::VisitorInterface::visit(&mut *jcall!(visitor), crate::java::lang::JavaSelf::java_box_reference(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::ai::BasicAI::BasicAIDyn>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self))))); } };
+            crate::org::allbinary::logic::util::visitor::VisitorInterface::VisitorInterface::visit(&mut *jcall!(self.visitor), crate::java::lang::JavaSelf::java_box_reference(crate::java::lang::JavaSelf::java_self::<crate::org::allbinary::game::ag::ai::tactical::BasicRandomAI::BasicRandomAI>(crate::java::lang::JavaSelf::java_self_address(&*self))));
         }
     }
 

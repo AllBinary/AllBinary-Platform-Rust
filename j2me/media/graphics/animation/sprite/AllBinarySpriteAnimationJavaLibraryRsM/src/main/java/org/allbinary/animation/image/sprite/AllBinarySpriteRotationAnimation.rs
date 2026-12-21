@@ -72,29 +72,29 @@ impl crate::org::allbinary::graphics::paint::LocationPaintableInterface::Locatio
 impl AllBinarySpriteRotationAnimation {
     
 
-    pub fn new_struct(mut sprite: Option<Rc<RefCell<Sprite>>>, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Self {
+    pub fn new_struct(mut sprite: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::game::Sprite::SpriteDyn>>>, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Self {
         let mut this = Self {
             base: HackRotationSpriteIndexedAnimation::new_struct(sprite.clone(), image.clone(), { let java_argument = AngleInfo::getInstance((((({ let java_value = ((({ let java_field = jcall!(AngleFactory::getInstance()).TOTAL_ANGLE.clone(); java_field })) as i32); java_value }) / jcall!(sprite).getRawFrameCount())) as i16)); java_argument }, animationBehavior.clone()),
         };
         // super(...) is in the struct literal above
-        { let java_receiver = this.angleInfo.clone(); let java_arguments = ({ let java_argument = jcall!(this.sprite).getFrame(); java_argument },); jcall!(java_receiver).adjustAngle(java_arguments.0); };
+        { let java_receiver = this.angleInfo.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::javax::microedition::lcdui::game::Sprite::SpriteDyn::getFrame(jcall!(this.sprite)) }; java_argument },); jcall!(java_receiver).adjustAngle(java_arguments.0); };
         this
     }
 
-    pub fn new(mut sprite: Option<Rc<RefCell<Sprite>>>, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Option<Rc<RefCell<Self>>> {
+    pub fn new(mut sprite: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::game::Sprite::SpriteDyn>>>, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Option<Rc<RefCell<Self>>> {
         Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(sprite, image, animationBehavior)))))
     }
     
 
     pub fn nextRotation(&mut self) {
-        jcall!(self.sprite).nextFrame();
-        { let java_receiver = self.angleInfo.clone(); let java_arguments = ({ let java_argument = jcall!(self.sprite).getFrame(); java_argument },); jcall!(java_receiver).adjustAngle(java_arguments.0); };
+        { let java_arguments = (); crate::javax::microedition::lcdui::game::Sprite::SpriteDyn::nextFrame(jcall!(self.sprite)) };
+        { let java_receiver = self.angleInfo.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::javax::microedition::lcdui::game::Sprite::SpriteDyn::getFrame(jcall!(self.sprite)) }; java_argument },); jcall!(java_receiver).adjustAngle(java_arguments.0); };
     }
     
 
     pub fn previousRotation(&mut self) {
         jcall!(self.sprite).prevFrame();
-        { let java_receiver = self.angleInfo.clone(); let java_arguments = ({ let java_argument = jcall!(self.sprite).getFrame(); java_argument },); jcall!(java_receiver).adjustAngle(java_arguments.0); };
+        { let java_receiver = self.angleInfo.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::javax::microedition::lcdui::game::Sprite::SpriteDyn::getFrame(jcall!(self.sprite)) }; java_argument },); jcall!(java_receiver).adjustAngle(java_arguments.0); };
     }
     
 
@@ -110,13 +110,13 @@ impl AllBinarySpriteRotationAnimation {
     
 
     pub fn setFrame(&mut self, mut index: i32) {
-        jcall!(self.sprite).setFrame(index.clone());
+        { let java_arguments = (index.clone(),); crate::javax::microedition::lcdui::game::Sprite::SpriteDyn::setFrame(jcall!(self.sprite), java_arguments.0) };
         { let java_receiver = self.angleInfo.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::getFrame(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::image::sprite::AllBinarySpriteRotationAnimation::AllBinarySpriteRotationAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }; java_argument },); jcall!(java_receiver).adjustAngle(java_arguments.0); };
     }
     
 
     pub fn adjustFrameToAngle(&mut self, mut angle: Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>>) {
-        { let java_arguments = ({ let java_argument = jcall!(angle).getValue(); java_argument },); crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn::adjustFrame(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::image::sprite::AllBinarySpriteRotationAnimation::AllBinarySpriteRotationAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+        { let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::math::Angle::AngleDyn::getValue(jcall!(angle)) }; java_argument },); crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn::adjustFrame(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::image::sprite::AllBinarySpriteRotationAnimation::AllBinarySpriteRotationAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
 

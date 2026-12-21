@@ -39,8 +39,8 @@ pub struct AllBinaryTiledLayerFactory {
 }
 
 impl AllBinaryTiledLayerFactoryInterface for AllBinaryTiledLayerFactory {
-    fn getInstance(&mut self, mut raceTrackInfo: Option<Rc<RefCell<RaceTrackInfo>>>, mut raceTrackData: Option<Rc<RefCell<RaceTrackData>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> { Self::getInstance(self, raceTrackInfo, raceTrackData) }
-    fn getMiniInstance(&mut self, mut raceTrackData: Option<Rc<RefCell<RaceTrackData>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> { Self::getMiniInstance(self, raceTrackData) }
+    fn getInstance(&mut self, mut raceTrackInfo: Option<Rc<RefCell<RaceTrackInfo>>>, mut raceTrackData: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackData::RaceTrackDataDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> { Self::getInstance(self, raceTrackInfo, raceTrackData) }
+    fn getMiniInstance(&mut self, mut raceTrackData: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackData::RaceTrackDataDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> { Self::getMiniInstance(self, raceTrackData) }
 }
 
 impl AllBinaryTiledLayerFactory {
@@ -61,22 +61,28 @@ impl AllBinaryTiledLayerFactory {
     
 
     // throws Exception
-    pub fn getInstance(&mut self, mut raceTrackInfo: Option<Rc<RefCell<RaceTrackInfo>>>, mut raceTrackData: Option<Rc<RefCell<RaceTrackData>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> {
+    pub fn getInstance(&mut self, mut raceTrackInfo: Option<Rc<RefCell<RaceTrackInfo>>>, mut raceTrackData: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackData::RaceTrackDataDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> {
         let mut allbinaryTiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = None;
         let mut tiledLayer: Option<Rc<RefCell<TiledLayer>>> = jcall!(TiledLayerFactory::new()).getInstance(raceTrackData.clone());
-        allbinaryTiledLayer = { let java_value = (AllBinaryJ2METiledLayer::new(jcall!(raceTrackData).getId(), tiledLayer.clone(), jcall!(raceTrackData).getMapArray(), jcall!(({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field })).intValue()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>)).clone(); java_value };
-        jcall!(allbinaryTiledLayer).setCells(jcall!(raceTrackData).getMapArray());
+        allbinaryTiledLayer = { let java_value = (AllBinaryJ2METiledLayer::new({ let java_argument = { let java_arguments = (); crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackData::RaceTrackDataDyn::getId(jcall!(raceTrackData)) }; java_argument }, tiledLayer.clone(), { let java_argument = jcall!(raceTrackData).getMapArray(); java_argument }, { let java_argument = jcall!(({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field })).intValue(); java_argument }).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>)).clone(); java_value };
+        { let java_receiver = allbinaryTiledLayer.clone(); let java_arguments = ({ let java_argument = jcall!(raceTrackData).getMapArray(); java_argument },); jcall!(java_receiver).setCells(java_arguments.0); };
         return allbinaryTiledLayer.clone();
     }
     
 
     // throws Exception
-    pub fn getMiniInstance(&mut self, mut raceTrackData: Option<Rc<RefCell<RaceTrackData>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> {
+    pub fn getMiniInstance(&mut self, mut raceTrackData: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackData::RaceTrackDataDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> {
         let mut smallIntegerSingletonFactory: Option<Rc<RefCell<SmallIntegerSingletonFactory>>> = SmallIntegerSingletonFactory::getInstance();
         let mut tiledLayer: Option<Rc<RefCell<TiledLayer>>> = jcall!(TiledLayerFactory::new()).getMiniInstance(raceTrackData.clone());
-        let mut allbinaryTiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = AllBinaryJ2METiledLayer::new(jcall!(smallIntegerSingletonFactory).getAt(((jcall!(raceTrackData).getId()).unwrap() as i32) + 100 + 1), tiledLayer.clone(), jcall!(raceTrackData).getMapArray(), jcall!(({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field })).intValue()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>);
-        jcall!(allbinaryTiledLayer).setCells(jcall!(raceTrackData).getMapArray());
+        let mut allbinaryTiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = AllBinaryJ2METiledLayer::new({ let java_argument = { let java_receiver = smallIntegerSingletonFactory.clone(); let java_arguments = ((({ let java_arguments = (); crate::org::allbinary::media::graphics::geography::map::racetrack::RaceTrackData::RaceTrackDataDyn::getId(jcall!(raceTrackData)) }).unwrap() as i32) + 100 + 1,); let java_result = jcall!(java_receiver).getAt(java_arguments.0); java_result }; java_argument }, tiledLayer.clone(), { let java_argument = jcall!(raceTrackData).getMapArray(); java_argument }, { let java_argument = jcall!(({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field })).intValue(); java_argument }).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>);
+        { let java_receiver = allbinaryTiledLayer.clone(); let java_arguments = ({ let java_argument = jcall!(raceTrackData).getMapArray(); java_argument },); jcall!(java_receiver).setCells(java_arguments.0); };
         return allbinaryTiledLayer.clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 

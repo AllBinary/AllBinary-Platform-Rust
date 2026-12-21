@@ -49,33 +49,33 @@ impl InGameFeatures {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
     pub fn init(&mut self) {
         let mut LABEL: String = String::from("Screen Buttons");
         let mut orientationData: Option<Rc<RefCell<OrientationData>>> = OrientationData::getInstance();
-        let mut exclusiveOrientationSensorVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_object = (jcall!(jcall!(GameFeatureChoiceGroups::getExclusiveInstance()).get()).get(crate::java_into_object(crate::java_into_object((({ let java_field = jcall!(orientationData).ORIENTATION_SENSOR_INPUT.clone(); java_field })).clone())))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>().expect("ClassCastException").clone()) };
+        let mut exclusiveOrientationSensorVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let erased = (jcall!({ let receiver = jcall!(GameFeatureChoiceGroups::getExclusiveInstance()).get(); receiver }).get(crate::java_into_object(crate::java_into_object((({ let java_field = jcall!(orientationData).ORIENTATION_SENSOR_INPUT.clone(); java_field })).clone())))).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::util::BasicArrayList::BasicArrayList>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>) }) };
         let mut inGameFeatureChoiceGroups: Option<Rc<RefCell<InGameFeatureChoiceGroups>>> = InGameFeatureChoiceGroups::getExclusiveInstance();
-        if exclusiveOrientationSensorVector.is_some() {
-            let mut inGameExclusiveOrientationSensorVectorCanBeNull: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(jcall!(inGameFeatureChoiceGroups).get()).get(crate::java_into_object(crate::java_into_object((({ let java_field = jcall!(orientationData).ORIENTATION_SENSOR_INPUT.clone(); java_field })).clone())));
-            if inGameExclusiveOrientationSensorVectorCanBeNull.is_none() {
+        if !crate::java::lang::JavaSelf::java_is_null(&(exclusiveOrientationSensorVector)) {
+            let mut inGameExclusiveOrientationSensorVectorCanBeNull: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!({ let receiver = jcall!(inGameFeatureChoiceGroups).get(); receiver }).get(crate::java_into_object(crate::java_into_object((({ let java_field = jcall!(orientationData).ORIENTATION_SENSOR_INPUT.clone(); java_field })).clone())));
+            if crate::java::lang::JavaSelf::java_is_null(&(inGameExclusiveOrientationSensorVectorCanBeNull)) {
                 self.addToInGameMenu();
             } else {
-                let mut inGameExclusiveOrientationSensorVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_object = (inGameExclusiveOrientationSensorVectorCanBeNull).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>().expect("ClassCastException").clone()) };
-                if jcall!(inGameExclusiveOrientationSensorVector).size() == 0 {
+                let mut inGameExclusiveOrientationSensorVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let erased = (inGameExclusiveOrientationSensorVectorCanBeNull).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::util::BasicArrayList::BasicArrayList>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>) }) };
+                if { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(inGameExclusiveOrientationSensorVector)) } == 0 {
                     self.addToInGameMenu();
                 }
             }
         }
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
-        if jcall!(features).isFeature(({ let java_field = jcall!(TouchFeatureFactory::getInstance()).SHOW_SCREEN_BUTTONS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) || jcall!(features).isFeature(({ let java_field = jcall!(TouchFeatureFactory::getInstance()).AUTO_HIDE_SHOW_SCREEN_BUTTONS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) || jcall!(features).isFeature(({ let java_field = jcall!(TouchFeatureFactory::getInstance()).HIDE_SCREEN_BUTTONS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+        if ({ let java_value = ({ let java_value = { let java_receiver = features.clone(); let java_arguments = (({ let java_field = jcall!(TouchFeatureFactory::getInstance()).SHOW_SCREEN_BUTTONS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>),); let java_result = jcall!(java_receiver).isFeature(java_arguments.0); java_result }; java_value }) || { let java_receiver = features.clone(); let java_arguments = (({ let java_field = jcall!(TouchFeatureFactory::getInstance()).AUTO_HIDE_SHOW_SCREEN_BUTTONS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>),); let java_result = jcall!(java_receiver).isFeature(java_arguments.0); java_result }; java_value }) || { let java_receiver = features.clone(); let java_arguments = (({ let java_field = jcall!(TouchFeatureFactory::getInstance()).HIDE_SCREEN_BUTTONS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>),); let java_result = jcall!(java_receiver).isFeature(java_arguments.0); java_result } {
             let mut exclusiveScreenButtonsVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
             let mut touchFeatureFactory: Option<Rc<RefCell<TouchFeatureFactory>>> = TouchFeatureFactory::getInstance();
-            jcall!(exclusiveScreenButtonsVector).add(crate::java_into_object(({ let java_field = jcall!(touchFeatureFactory).AUTO_HIDE_SHOW_SCREEN_BUTTONS.clone(); java_field }).clone()));
-            jcall!(exclusiveScreenButtonsVector).add(crate::java_into_object(({ let java_field = jcall!(touchFeatureFactory).SHOW_SCREEN_BUTTONS.clone(); java_field }).clone()));
-            jcall!(exclusiveScreenButtonsVector).add(crate::java_into_object(({ let java_field = jcall!(touchFeatureFactory).HIDE_SCREEN_BUTTONS.clone(); java_field }).clone()));
+            { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(touchFeatureFactory).AUTO_HIDE_SHOW_SCREEN_BUTTONS.clone(); java_field }).clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(exclusiveScreenButtonsVector), java_arguments.0) };
+            { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(touchFeatureFactory).SHOW_SCREEN_BUTTONS.clone(); java_field }).clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(exclusiveScreenButtonsVector), java_arguments.0) };
+            { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(touchFeatureFactory).HIDE_SCREEN_BUTTONS.clone(); java_field }).clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(exclusiveScreenButtonsVector), java_arguments.0) };
             jcall!(inGameFeatureChoiceGroups).add(LABEL.clone(), exclusiveScreenButtonsVector.clone());
         }
     }
@@ -84,8 +84,8 @@ impl InGameFeatures {
     pub fn addToInGameMenu(&mut self) {
         let mut orientationData: Option<Rc<RefCell<OrientationData>>> = OrientationData::getInstance();
         let mut inGameExclusiveOrientationSensorVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
-        jcall!(inGameExclusiveOrientationSensorVector).add(crate::java_into_object(({ let java_field = jcall!(SensorFeatureFactory::getInstance()).ORIENTATION_SENSORS.clone(); java_field }).clone()));
-        jcall!(inGameExclusiveOrientationSensorVector).add(crate::java_into_object(({ let java_field = jcall!(SensorFeatureFactory::getInstance()).NO_ORIENTATION.clone(); java_field }).clone()));
+        { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(SensorFeatureFactory::getInstance()).ORIENTATION_SENSORS.clone(); java_field }).clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(inGameExclusiveOrientationSensorVector), java_arguments.0) };
+        { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(SensorFeatureFactory::getInstance()).NO_ORIENTATION.clone(); java_field }).clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(inGameExclusiveOrientationSensorVector), java_arguments.0) };
         jcall!(InGameFeatureChoiceGroups::getExclusiveInstance()).add(({ let java_field = jcall!(orientationData).ORIENTATION_SENSOR_INPUT.clone(); java_field }).clone(), inGameExclusiveOrientationSensorVector.clone());
     }
     
@@ -93,14 +93,28 @@ impl InGameFeatures {
     pub fn isAny(&mut self) -> bool {
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
         let mut touchFeatureFactory: Option<Rc<RefCell<TouchFeatureFactory>>> = TouchFeatureFactory::getInstance();
-        if jcall!(features).isFeature(({ let java_field = jcall!(touchFeatureFactory).SHOW_SCREEN_BUTTONS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) || jcall!(features).isFeature(({ let java_field = jcall!(touchFeatureFactory).AUTO_HIDE_SHOW_SCREEN_BUTTONS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) || jcall!(features).isFeature(({ let java_field = jcall!(touchFeatureFactory).HIDE_SCREEN_BUTTONS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
+        if ({ let java_value = ({ let java_value = jcall!(features).isFeature(({ let java_field = jcall!(touchFeatureFactory).SHOW_SCREEN_BUTTONS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)); java_value }) || jcall!(features).isFeature(({ let java_field = jcall!(touchFeatureFactory).AUTO_HIDE_SHOW_SCREEN_BUTTONS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)); java_value }) || jcall!(features).isFeature(({ let java_field = jcall!(touchFeatureFactory).HIDE_SCREEN_BUTTONS.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>)) {
             return true;
         }
-        let mut exclusiveOrientationSensorVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let java_object = (jcall!(jcall!(GameFeatureChoiceGroups::getExclusiveInstance()).get()).get(crate::java_into_object(crate::java_into_object((({ let java_field = jcall!(OrientationData::getInstance()).ORIENTATION_SENSOR_INPUT.clone(); java_field })).clone())))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>().expect("ClassCastException").clone()) };
-        if exclusiveOrientationSensorVector.is_some() {
+        let mut exclusiveOrientationSensorVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = { let erased = (jcall!({ let receiver = jcall!(GameFeatureChoiceGroups::getExclusiveInstance()).get(); receiver }).get(crate::java_into_object(crate::java_into_object((({ let java_field = jcall!(OrientationData::getInstance()).ORIENTATION_SENSOR_INPUT.clone(); java_field })).clone())))).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::util::BasicArrayList::BasicArrayList>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>) }) };
+        if !crate::java::lang::JavaSelf::java_is_null(&(exclusiveOrientationSensorVector)) {
             return true;
         }
         return false;
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::init::InitInterface::InitInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::init::InitInterface::InitInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " InGameFeatures Init ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::init::Init::InitDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::init::Init::InitDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " InGameFeatures Init ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::init::Init::InitDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::init::Init::InitDyn>>));
+        }
+        this
     }
 }
 impl std::ops::Deref for InGameFeatures {
