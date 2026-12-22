@@ -54,27 +54,28 @@ impl BasicAIProcessor {
     
 
     pub fn new_struct(mut name: String, mut geographicMapCellHistory: Option<Rc<RefCell<GeographicMapCellHistory>>>, mut geographicMapCellPathHistoryInfo: Option<Rc<RefCell<GeographicMapCellPathHistoryInfo>>>, mut chosenPathList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut angleInfo: Option<Rc<RefCell<AngleInfo>>>, mut seed: i32) -> Self {
-        let mut this = Self {
-            name: String::new(),
-            geographicMapCellHistory: None,
-            geographicMapCellPositionBasicArrayList: None,
-            geographicMapCellPathHistoryInfo: None,
-            basicAI: None,
-            geographicMapDirectionUtil: None,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(name, geographicMapCellHistory, geographicMapCellPathHistoryInfo, chosenPathList, angleInfo, seed);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut name: String, mut geographicMapCellHistory: Option<Rc<RefCell<GeographicMapCellHistory>>>, mut geographicMapCellPathHistoryInfo: Option<Rc<RefCell<GeographicMapCellPathHistoryInfo>>>, mut chosenPathList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut angleInfo: Option<Rc<RefCell<AngleInfo>>>, mut seed: i32) {
+        let this: &mut Self = self;
         this.geographicMapDirectionUtil = GeographicMapDirectionUtil::getInstance();
         this.name = name.clone();
         this.geographicMapCellHistory = geographicMapCellHistory.clone();
         this.geographicMapCellPositionBasicArrayList = chosenPathList.clone();
         this.geographicMapCellPathHistoryInfo = geographicMapCellPathHistoryInfo.clone();
-        this.setName(name.clone());
-        this.setNewPath(geographicMapCellHistory.clone(), chosenPathList.clone());
-        this.basicAI = BasicDirectionAIHelper::new(this.getName(), angleInfo.clone());
-        this
+        { let java_arguments = (name.clone(),); this.setName(java_arguments.0) };
+        { let java_arguments = (geographicMapCellHistory.clone(), chosenPathList.clone(),); this.setNewPath(java_arguments.0, java_arguments.1) };
+        this.basicAI = BasicDirectionAIHelper::new({ let java_argument = this.getName(); java_argument }, angleInfo.clone());
     }
 
     pub fn new(mut name: String, mut geographicMapCellHistory: Option<Rc<RefCell<GeographicMapCellHistory>>>, mut geographicMapCellPathHistoryInfo: Option<Rc<RefCell<GeographicMapCellPathHistoryInfo>>>, mut chosenPathList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut angleInfo: Option<Rc<RefCell<AngleInfo>>>, mut seed: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(name, geographicMapCellHistory, geographicMapCellPathHistoryInfo, chosenPathList, angleInfo, seed))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(name, geographicMapCellHistory, geographicMapCellPathHistoryInfo, chosenPathList, angleInfo, seed);
+        this
     }
     
 
@@ -87,8 +88,8 @@ impl BasicAIProcessor {
 
     pub fn init(&mut self) {
         self.geographicMapCellPathHistoryInfo = GeographicMapCellPathHistoryInfo::new();
-        { let java_receiver = self.geographicMapCellPathHistoryInfo.clone(); let java_arguments = ({ let java_object = ({ let java_receiver = self.geographicMapCellPositionBasicArrayList.clone(); let java_arguments = (jcall!(self.geographicMapCellPositionBasicArrayList).size() - 1,); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>>().expect("ClassCastException").clone()) },); jcall!(java_receiver).setPreviousOnPathGeographicMapCellPosition(java_arguments.0); };
-        { let java_receiver = self.geographicMapCellPathHistoryInfo.clone(); let java_arguments = ({ let java_object = ({ let java_receiver = self.geographicMapCellPositionBasicArrayList.clone(); let java_arguments = (jcall!(self.geographicMapCellPositionBasicArrayList).size() - 1,); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>>().expect("ClassCastException").clone()) },); jcall!(java_receiver).setNextOnPathGeographicMapCellPosition(java_arguments.0); };
+        { let java_receiver = self.geographicMapCellPathHistoryInfo.clone(); let java_arguments = ({ let erased = ({ let java_arguments = ({ let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.geographicMapCellPositionBasicArrayList)) } - 1,); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(self.geographicMapCellPositionBasicArrayList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPosition>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>) }) },); jcall!(java_receiver).setPreviousOnPathGeographicMapCellPosition(java_arguments.0); };
+        { let java_receiver = self.geographicMapCellPathHistoryInfo.clone(); let java_arguments = ({ let erased = ({ let java_arguments = ({ let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.geographicMapCellPositionBasicArrayList)) } - 1,); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(self.geographicMapCellPositionBasicArrayList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPosition>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>) }) },); jcall!(java_receiver).setNextOnPathGeographicMapCellPosition(java_arguments.0); };
         self.update();
     }
     
@@ -108,14 +109,14 @@ impl BasicAIProcessor {
 
     pub fn update(&mut self) {
         { let java_receiver = self.geographicMapCellPathHistoryInfo.clone(); let java_arguments = ({ let java_argument = jcall!(self.getGeographicMapCellHistory()).getFirstUnvisited(); java_argument },); jcall!(java_receiver).setNextUnvisitedOnPathGeographicMapCellPosition(java_arguments.0); };
-        { let java_receiver = self.geographicMapCellPathHistoryInfo.clone(); let java_arguments = (jcall!(self.geographicMapCellPathHistoryInfo).getNextUnvisitedOnPathGeographicMapCellPosition(),); jcall!(java_receiver).setNextChosenOnPathGeographicMapCellPosition(java_arguments.0); };
+        { let java_receiver = self.geographicMapCellPathHistoryInfo.clone(); let java_arguments = ({ let java_argument = jcall!(self.geographicMapCellPathHistoryInfo).getNextUnvisitedOnPathGeographicMapCellPosition(); java_argument },); jcall!(java_receiver).setNextChosenOnPathGeographicMapCellPosition(java_arguments.0); };
     }
     
 
     // throws Exception
     pub fn processAI(&mut self, mut myManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>, mut currentGeographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>) -> i32 {
         let mut keyDirection: i32 = -1;
-        if jcall!(self.geographicMapCellPositionBasicArrayList).contains(crate::java_into_object(currentGeographicMapCellPosition.clone())) {
+        if jcall!(self.geographicMapCellPositionBasicArrayList).contains(crate::java::lang::JavaSelf::java_box_reference(currentGeographicMapCellPosition.clone())) {
             self.update();
             keyDirection = self.goTowardNextChosenOnPathPosition(currentGeographicMapCellPosition.clone());
             jcall!(self.geographicMapCellPathHistoryInfo).setPreviousOnPathGeographicMapCellPosition(currentGeographicMapCellPosition.clone());
@@ -153,6 +154,28 @@ impl BasicAIProcessor {
 
     pub fn setGeographicMapCellHistory(&mut self, mut geographicMapCellHistory: Option<Rc<RefCell<GeographicMapCellHistory>>>) {
         self.geographicMapCellHistory = geographicMapCellHistory.clone();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " BasicAIProcessor ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            name: String::new(),
+            geographicMapCellHistory: None,
+            geographicMapCellPositionBasicArrayList: None,
+            geographicMapCellPathHistoryInfo: None,
+            basicAI: None,
+            geographicMapDirectionUtil: None,
+        }
     }
 }
 

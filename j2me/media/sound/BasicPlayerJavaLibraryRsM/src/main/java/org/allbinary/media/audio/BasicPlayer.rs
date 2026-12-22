@@ -18,7 +18,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
 use crate::javax::microedition::media::Control::Control;
-use crate::javax::microedition::media::MediaException::MediaException;
+// use crate::javax::microedition::media::MediaException::MediaException;
 use crate::javax::microedition::media::Player::Player;
 use crate::javax::microedition::media::PlayerListener::PlayerListener;
 use crate::org::allbinary::logic::string::StringUtil::StringUtil;
@@ -76,21 +76,24 @@ impl BasicPlayer {
     
 
     pub fn new_struct() -> Self {
-        let mut this = Self {
-            commonStrings: None,
-            listenersList: None,
-            stateP: 0,
-            loopCountP: 0,
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct();
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self) {
+        let this: &mut Self = self;
         this.commonStrings = CommonStrings::getInstance();
         this.listenersList = BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>);
-        this.setLoopCount(0);
-        { let java_arguments = (crate::javax::microedition::media::Player::Player_UNREALIZED.with(Clone::clone).clone(),); this.setState(java_arguments.0) };
-        this
+        { let java_arguments = (0,); crate::org::allbinary::media::audio::BasicPlayer::BasicPlayerDyn::setLoopCount(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::media::audio::BasicPlayer::BasicPlayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
+        { let java_arguments = (crate::javax::microedition::media::Player::Player_UNREALIZED.with(Clone::clone).clone(),); crate::org::allbinary::media::audio::BasicPlayer::BasicPlayerDyn::setState(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::media::audio::BasicPlayer::BasicPlayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
+        this
     }
     
 
@@ -100,7 +103,7 @@ impl BasicPlayer {
     
 
     pub fn getControl(&mut self, mut controlType: String) -> Option<Rc<RefCell<dyn Control>>> {
-        return NullControl::new().map(|reference| reference as Rc<RefCell<dyn Control>>).map(|reference| reference as Rc<RefCell<dyn Control>>);
+        return NullControl::new().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::media::Control::Control>>).map(|reference| reference as Rc<RefCell<dyn Control>>);
     }
     
 
@@ -115,14 +118,14 @@ impl BasicPlayer {
 
     // synchronized
     pub fn addPlayerListener(&mut self, mut playerListener: Option<Rc<RefCell<dyn PlayerListener>>>) {
-        if !jcall!(self.listenersList).contains(crate::java_into_object(playerListener.clone())) {
-            jcall!(self.listenersList).add(crate::java_into_object(playerListener.clone()));
+        if !jcall!(self.listenersList).contains(crate::java::lang::JavaSelf::java_box_reference(playerListener.clone())) {
+            { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(playerListener.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(self.listenersList), java_arguments.0) };
         }
     }
     
 
     pub fn removePlayerListener(&mut self, mut playerListener: Option<Rc<RefCell<dyn PlayerListener>>>) {
-        jcall!(self.listenersList).remove(crate::java_into_object(playerListener.clone()));
+        jcall!(self.listenersList).remove(crate::java::lang::JavaSelf::java_box_reference(playerListener.clone()));
     }
     
 
@@ -182,18 +185,43 @@ impl BasicPlayer {
     // throws MediaException
     // synchronized
     pub fn start(&mut self) {
-        { let java_arguments = (crate::javax::microedition::media::Player::Player_STARTED.with(Clone::clone).clone(),); self.setState(java_arguments.0) };
+        { let java_arguments = (crate::javax::microedition::media::Player::Player_STARTED.with(Clone::clone).clone(),); crate::org::allbinary::media::audio::BasicPlayer::BasicPlayerDyn::setState(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::media::audio::BasicPlayer::BasicPlayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
 
     // throws MediaException
     // synchronized
     pub fn stop(&mut self) {
-        { let java_arguments = (crate::javax::microedition::media::Player::Player_PREFETCHED.with(Clone::clone).clone(),); self.setState(java_arguments.0) };
+        { let java_arguments = (crate::javax::microedition::media::Player::Player_PREFETCHED.with(Clone::clone).clone(),); crate::org::allbinary::media::audio::BasicPlayer::BasicPlayerDyn::setState(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::media::audio::BasicPlayer::BasicPlayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }
     
 
     pub fn setVolume(&mut self, mut leftVolume: i32, mut rightVolume: i32) {
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn Player>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn Player>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::javax::microedition::media::Controllable::Controllable>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::media::Controllable::Controllable>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn Controllable2>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn Controllable2>>));
+            crate::java::lang::JavaSelf::java_interface_register(&Some(reference.clone() as Rc<RefCell<dyn crate::javax::microedition::media::Player::Player>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " BasicPlayer ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::media::audio::BasicPlayer::BasicPlayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::media::audio::BasicPlayer::BasicPlayerDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            commonStrings: None,
+            listenersList: None,
+            stateP: 0,
+            loopCountP: 0,
+        }
     }
 }
 pub trait BasicPlayerDyn: std::any::Any + crate::org::allbinary::media::audio::Controllable2::Controllable2 {

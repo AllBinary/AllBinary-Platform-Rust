@@ -60,32 +60,39 @@ impl CurrentlyPressedTouchButtonSingleton {
     
 
     pub fn size(&mut self) -> i32 {
-        return jcall!(self.list).size();
+        return { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.list)) };
     }
     
 
     pub fn removeAt(&mut self, mut index: i32) -> Option<Rc<RefCell<TouchButtonInput>>> {
-        return { let java_object = (jcall!(self.list).removeAt(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<TouchButtonInput>>>>().expect("ClassCastException").clone()) };
+        return { let java_object = (jcall!(self.list).removeAt(index.clone())).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(parent) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>>() { return parent.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<TouchButtonInput, _>(parent).expect("ClassCastException: incompatible Java class")); } boxed.downcast_ref::<Option<Rc<RefCell<TouchButtonInput>>>>().expect("ClassCastException").clone() }) };
     }
     
 
     pub fn remove(&mut self, mut touchButtonInput: Option<Rc<RefCell<TouchButtonInput>>>) -> bool {
-        return jcall!(self.list).remove(crate::java_into_object(touchButtonInput.clone()));
+        return jcall!(self.list).remove(crate::java::lang::JavaSelf::java_box_reference(touchButtonInput.clone()));
     }
     
 
     pub fn get(&mut self, mut index: i32) -> Option<Rc<RefCell<TouchButtonInput>>> {
-        return { let java_object = (jcall!(self.list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<TouchButtonInput>>>>().expect("ClassCastException").clone()) };
+        return { let java_object = (jcall!(self.list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(parent) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>>() { return parent.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<TouchButtonInput, _>(parent).expect("ClassCastException: incompatible Java class")); } boxed.downcast_ref::<Option<Rc<RefCell<TouchButtonInput>>>>().expect("ClassCastException").clone() }) };
     }
     
 
     pub fn contains(&mut self, mut touchButtonInput: Option<Rc<RefCell<TouchButtonInput>>>) -> bool {
-        return jcall!(self.list).contains(crate::java_into_object(touchButtonInput.clone()));
+        return jcall!(self.list).contains(crate::java::lang::JavaSelf::java_box_reference(touchButtonInput.clone()));
     }
     
 
     pub fn add(&mut self, mut touchButtonInput: Option<Rc<RefCell<TouchButtonInput>>>) {
-        jcall!(self.list).add(crate::java_into_object(touchButtonInput.clone()));
+        { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(touchButtonInput.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(self.list), java_arguments.0) };
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            list: None,
+        }
     }
 }
 pub trait CurrentlyPressedTouchButtonSingletonDyn: std::any::Any {

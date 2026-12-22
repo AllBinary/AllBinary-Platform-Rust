@@ -61,7 +61,7 @@ impl PickedUpLayerTypeFactory {
             LIFE: None,
             POINTS: None,
         };
-        this.NONE = PickedUpLayerType::new(({ let java_field = jcall!(StringUtil::getInstance()).NULL_STRING.clone(); java_field }).clone());
+        this.NONE = PickedUpLayerType::new({ let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).NULL_STRING.clone(); java_field }).clone(); java_argument });
         this.BEAM = PickedUpLayerType::new(String::from("BEAM"));
         this.MINE = PickedUpLayerType::new(String::from("MINE"));
         this.PROJECTILE = PickedUpLayerType::new(String::from("PROJECTILE"));
@@ -81,6 +81,22 @@ impl PickedUpLayerTypeFactory {
 
     pub fn getInstance() -> Option<Rc<RefCell<PickedUpLayerTypeFactory>>> {
         return PickedUpLayerTypeFactory_instance.with(Clone::clone).clone();
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            NONE: None,
+            BEAM: None,
+            MINE: None,
+            PROJECTILE: None,
+            ENHANCEMENT: None,
+            MORPH: None,
+            PART: None,
+            HEAL: None,
+            LIFE: None,
+            POINTS: None,
+        }
     }
 }
 

@@ -53,7 +53,7 @@ impl GameProcessor {
 
     // throws Exception
     pub fn process(&mut self) {
-        { let canvas = self.gameCanvas.as_ref().expect("null game canvas"); let update = canvas.borrow().processPlayingGameOnReferenceFn(); update(canvas.as_ptr() as *const () as usize); };
+        { let canvas = self.gameCanvas.as_ref().expect("null game canvas"); let update = (unsafe { &*canvas.as_ptr() }).processPlayingGameOnReferenceFn(); update(canvas.as_ptr() as *const () as usize); };
     }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)

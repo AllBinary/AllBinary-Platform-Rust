@@ -70,8 +70,8 @@ impl CountedPickedUpLayerInterfaceFactory {
     this.base = PickedUpLayerInterfaceFactory::new_struct(pickeUpLayerType.clone(), iconLayer.clone(), animationInterface.clone());
         // super(...) is in the struct literal above
         let mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> = jcall!(CountedPickedUpLayerInterfaceFactoryPool::CountedPickedUpLayerInterfaceFactoryPool::getInstance()).getList();
-        this.id = { let java_value = (jcall!(list).size()).clone(); java_value };
-        jcall!(list).add(crate::java_into_object(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::CountedPickedUpLayerInterfaceFactoryDyn>(crate::java::lang::JavaSelf::java_self_address(&*this))));
+        this.id = { let java_value = ({ let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(list)) }).clone(); java_value };
+        { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::CountedPickedUpLayerInterfaceFactoryDyn>(crate::java::lang::JavaSelf::java_self_address(&*this))),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(list), java_arguments.0) };
     }
 
     pub fn new(mut pickeUpLayerType: Option<Rc<RefCell<PickedUpLayerType>>>, mut iconLayer: Option<Rc<RefCell<IconLayer>>>, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>) -> Option<Rc<RefCell<Self>>> {

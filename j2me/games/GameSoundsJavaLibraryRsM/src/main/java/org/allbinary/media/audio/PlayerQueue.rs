@@ -57,14 +57,14 @@ impl PlayerQueue {
     }
 
     pub fn new(mut max: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(max))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(max)))))
     }
     
 
     pub fn add(&mut self, mut sound: Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            if !jcall!(self.list).contains(crate::java_into_object(sound.clone())) {
-                jcall!(self.list).add(crate::java_into_object(sound.clone()));
+            if !jcall!(self.list).contains(crate::java::lang::JavaSelf::java_box_reference(sound.clone())) {
+                { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(sound.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(self.list), java_arguments.0) };
             }
         })) {
             Ok(_) => {}
@@ -81,12 +81,12 @@ impl PlayerQueue {
         let mut sound: Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>> = NoSound::NoSound::getInstance().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>);
         let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut played: bool = false;
-            if jcall!(self.list).size() > 0 {
-                sound = { let java_value = ({ let java_object = (jcall!(self.list).removeAt(0)).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
-                if sound.is_some() {
-                    jcall!(jcall!(sound).as_Sound_mut().getPlayerP()).start();
+            if { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.list)) } > 0 {
+                sound = { let java_value = ({ let erased = (jcall!(self.list).removeAt(0)).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::media::audio::Sound::Sound>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>) }) }).clone(); java_value };
+                if !crate::java::lang::JavaSelf::java_is_null(&(sound)) {
+                    jcall!({ let java_arguments = (); crate::org::allbinary::media::audio::SoundInterface::SoundInterface::getPlayerP(jcall!(sound)) }).start();
                 }
-                while jcall!(self.list).size() > self.max {
+                while { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.list)) } > self.max {
                     jcall!(self.list).removeAt(0);
                 }
                 played = true;
@@ -98,10 +98,10 @@ impl PlayerQueue {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
             let mut resource: String = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
-            if sound.is_some() {
-                resource = { let java_value = (jcall!(sound).as_Sound_mut().getResource()).clone(); java_value };
+            if !crate::java::lang::JavaSelf::java_is_null(&(sound)) {
+                resource = { let java_value = ({ let java_arguments = (); crate::org::allbinary::media::audio::SoundInterface::SoundInterface::getResource(jcall!(sound)) }).clone(); java_value };
             }
-            PreLogUtil::put(jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }).clone()).append(resource.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
+            PreLogUtil::put({ let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }).clone()).append(resource.clone()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
             return false;
             None
             }
@@ -110,12 +110,31 @@ impl PlayerQueue {
     
 
     pub fn clear(&mut self) {
-        jcall!(self.list).clear();
+        { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::clear(jcall!(self.list)) };
     }
     
 
     pub fn toString(&mut self) -> String {
-        return jcall!(StringMaker::new()).append(PlayerQueue_TOTAL.with(Clone::clone).clone()).appendint(jcall!(self.list).size()).toString();
+        return jcall!(StringMaker::new()).append(PlayerQueue_TOTAL.with(Clone::clone).clone()).appendint({ let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.list)) }).toString();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " PlayerQueue ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            commonStrings: None,
+            list: None,
+            max: 0,
+        }
     }
 }
 

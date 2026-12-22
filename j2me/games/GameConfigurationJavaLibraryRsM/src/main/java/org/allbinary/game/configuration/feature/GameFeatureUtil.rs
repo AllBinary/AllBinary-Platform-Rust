@@ -72,7 +72,7 @@ impl GameFeatureUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -87,28 +87,28 @@ impl GameFeatureUtil {
         let mut METHOD_NAME: String = String::from("setDefault");
         let mut SELECTED_ARRAY_RETURN: String = String::from("selectedArray_return[");
         let mut SELECTED_SEP: String = String::from("] = ");
-        let mut selectedArray_return: Vec<bool> = vec![false; (jcall!(choiceGroup).as_ChoiceGroup_mut().size()) as usize];
-        let mut total: i32 = jcall!(choiceGroup).as_ChoiceGroup_mut().getSelectedFlags(selectedArray_return.clone());
+        let mut selectedArray_return: Vec<bool> = vec![false; ({ let java_arguments = (); crate::javax::microedition::lcdui::Choice::Choice::size(jcall!(choiceGroup)) }) as usize];
+        let mut total: i32 = { let java_arguments = (selectedArray_return.clone(),); crate::javax::microedition::lcdui::Choice::Choice::getSelectedFlags(jcall!(choiceGroup), java_arguments.0) };
         jcall!(stringBuffer).append(String::from("Multiple Total Choices: "));
         jcall!(stringBuffer).appendint(total.clone());
         { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), METHOD_NAME.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
         for index in (0..(selectedArray_return.len() as i32)) {
             let mut isSelected: bool = selectedArray_return[(index) as usize].clone();
-            jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
+            { let java_receiver = stringBuffer.clone(); let java_arguments = (0, jcall!(stringBuffer).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
             jcall!(stringBuffer).append(SELECTED_ARRAY_RETURN.clone());
             jcall!(stringBuffer).appendint(index.clone());
             jcall!(stringBuffer).append(SELECTED_SEP.clone());
             jcall!(stringBuffer).appendboolean(isSelected.clone());
             { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), METHOD_NAME.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-            let mut selectedChoiceLabel: String = jcall!(choiceGroup).as_ChoiceGroup_mut().getString(index.clone());
+            let mut selectedChoiceLabel: String = { let java_arguments = (index.clone(),); crate::javax::microedition::lcdui::Choice::Choice::getString(jcall!(choiceGroup), java_arguments.0) };
             let mut gameFeature: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>> = Feature::getInstance(selectedChoiceLabel.clone());
             if jcall!(features).isDefault(gameFeature.clone()) {
                 jcall!(features).add(gameFeature.clone());
-                jcall!(choiceGroup).as_ChoiceGroup_mut().setSelectedIndex(index.clone(), true);
+                { let java_arguments = (index.clone(), true,); crate::javax::microedition::lcdui::Choice::Choice::setSelectedIndex(jcall!(choiceGroup), java_arguments.0, java_arguments.1) };
             } else {
                 jcall!(features).remove(gameFeature.clone());
-                jcall!(choiceGroup).as_ChoiceGroup_mut().setSelectedIndex(index.clone(), false);
+                { let java_arguments = (index.clone(), false,); crate::javax::microedition::lcdui::Choice::Choice::setSelectedIndex(jcall!(choiceGroup), java_arguments.0, java_arguments.1) };
             }
         }
     }
@@ -120,21 +120,21 @@ impl GameFeatureUtil {
         let mut METHOD_NAME: String = String::from("updateMultiple");
         let mut SELECTED_ARRAY_RETURN: String = String::from("selectedArray_return[");
         let mut SELECTED_SEP: String = String::from("] = ");
-        let mut selectedArray_return: Vec<bool> = vec![false; (jcall!(choiceGroup).as_ChoiceGroup_mut().size()) as usize];
-        let mut total: i32 = jcall!(choiceGroup).as_ChoiceGroup_mut().getSelectedFlags(selectedArray_return.clone());
+        let mut selectedArray_return: Vec<bool> = vec![false; ({ let java_arguments = (); crate::javax::microedition::lcdui::Choice::Choice::size(jcall!(choiceGroup)) }) as usize];
+        let mut total: i32 = { let java_arguments = (selectedArray_return.clone(),); crate::javax::microedition::lcdui::Choice::Choice::getSelectedFlags(jcall!(choiceGroup), java_arguments.0) };
         jcall!(stringBuffer).append(String::from("Multiple Total Choices: "));
         jcall!(stringBuffer).appendint(total.clone());
         { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), METHOD_NAME.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
         for index in (0..(selectedArray_return.len() as i32)) {
             let mut isSelected: bool = selectedArray_return[(index) as usize].clone();
-            jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
+            { let java_receiver = stringBuffer.clone(); let java_arguments = (0, jcall!(stringBuffer).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
             jcall!(stringBuffer).append(SELECTED_ARRAY_RETURN.clone());
             jcall!(stringBuffer).appendint(index.clone());
             jcall!(stringBuffer).append(SELECTED_SEP.clone());
             jcall!(stringBuffer).appendboolean(isSelected.clone());
             { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), METHOD_NAME.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
-            let mut selectedChoiceLabel: String = jcall!(choiceGroup).as_ChoiceGroup_mut().getString(index.clone());
+            let mut selectedChoiceLabel: String = { let java_arguments = (index.clone(),); crate::javax::microedition::lcdui::Choice::Choice::getString(jcall!(choiceGroup), java_arguments.0) };
             let mut gameFeature: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>> = Feature::getInstance(selectedChoiceLabel.clone());
             if !isSelected && jcall!(features).isFeature(gameFeature.clone()) {
                 jcall!(features).remove(gameFeature.clone());
@@ -151,21 +151,21 @@ impl GameFeatureUtil {
         let mut METHOD_NAME: String = String::from("updateExclusive");
         let mut SELECTED_ARRAY_RETURN: String = String::from("selectedArray_return[");
         let mut SELECTED_SEP: String = String::from("] = ");
-        let mut selectedArray_return: Vec<bool> = vec![false; (jcall!(choiceGroup).as_ChoiceGroup_mut().size()) as usize];
-        let mut total: i32 = jcall!(choiceGroup).as_ChoiceGroup_mut().getSelectedFlags(selectedArray_return.clone());
+        let mut selectedArray_return: Vec<bool> = vec![false; ({ let java_arguments = (); crate::javax::microedition::lcdui::Choice::Choice::size(jcall!(choiceGroup)) }) as usize];
+        let mut total: i32 = { let java_arguments = (selectedArray_return.clone(),); crate::javax::microedition::lcdui::Choice::Choice::getSelectedFlags(jcall!(choiceGroup), java_arguments.0) };
         jcall!(stringBuffer).append(String::from("Exclusive Total Choices: 1=="));
         jcall!(stringBuffer).appendint(total.clone());
         { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), METHOD_NAME.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         for index in (0..(selectedArray_return.len() as i32)) {
             let mut isSelected: bool = selectedArray_return[(index) as usize].clone();
-            jcall!(stringBuffer).delete(0, jcall!(stringBuffer).length());
+            { let java_receiver = stringBuffer.clone(); let java_arguments = (0, jcall!(stringBuffer).length(),); jcall!(java_receiver).delete(java_arguments.0, java_arguments.1); };
             jcall!(stringBuffer).append(SELECTED_ARRAY_RETURN.clone());
             jcall!(stringBuffer).appendint(index.clone());
             jcall!(stringBuffer).append(SELECTED_SEP.clone());
             jcall!(stringBuffer).appendboolean(isSelected.clone());
             { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(stringBuffer).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), METHOD_NAME.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
             if isSelected {
-                let mut selectedChoiceLabel: String = jcall!(choiceGroup).as_ChoiceGroup_mut().getString(index.clone());
+                let mut selectedChoiceLabel: String = { let java_arguments = (index.clone(),); crate::javax::microedition::lcdui::Choice::Choice::getString(jcall!(choiceGroup), java_arguments.0) };
                 self.updateExclusive(selectedChoiceLabel.clone());
             }
         }
@@ -173,7 +173,7 @@ impl GameFeatureUtil {
     
 
     pub fn isExclusive(&mut self, mut itemLabel: String) -> bool {
-        let mut enumeration: Option<Rc<RefCell<dyn Enumeration>>> = jcall!(jcall!(GameFeatureChoiceGroups::GameFeatureChoiceGroups::getExclusiveInstance()).get()).keys();
+        let mut enumeration: Option<Rc<RefCell<dyn Enumeration>>> = jcall!({ let receiver = jcall!(GameFeatureChoiceGroups::GameFeatureChoiceGroups::getExclusiveInstance()).get(); receiver }).keys();
         let mut name: String = String::new();
         while jcall!(self.enumerationUtil).hasMoreElements(enumeration.clone()) {
             name = { let java_value = ({ let java_object = (jcall!(self.enumerationUtil).nextElement(enumeration.clone())).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).clone(); java_value };
@@ -187,7 +187,7 @@ impl GameFeatureUtil {
 
     // throws Exception
     pub fn updateExclusive(&mut self, mut selectedChoiceLabel: String) {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonLabels::getInstance()).ITEM_LABEL.clone(); java_field }).clone()).append(selectedChoiceLabel.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updateExclusive"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(CommonLabels::getInstance()).ITEM_LABEL.clone(); java_field }).clone()).append(selectedChoiceLabel.clone()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("updateExclusive"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         let mut gameFeature: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>> = Feature::getInstance(selectedChoiceLabel.clone());
         let mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> = jcall!(GameFeatureChoiceGroups::GameFeatureChoiceGroups::getExclusiveInstance()).get();
         let mut objectArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = jcall!(HashtableUtil::getInstance()).getKeysAsArray(hashtable.clone());
@@ -196,7 +196,7 @@ impl GameFeatureUtil {
         let mut size: i32 = (objectArray.len() as i32).clone();
         for index in (0..size) {
             anyType = (objectArray[(index) as usize]).clone();
-            basicArrayList = { let java_value = ({ let java_object = (jcall!(hashtable).get(anyType.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>().expect("ClassCastException").clone()) }).clone(); java_value };
+            basicArrayList = { let java_value = ({ let erased = (jcall!(hashtable).get(anyType.clone())).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::util::BasicArrayList::BasicArrayList>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>) }) }).clone(); java_value };
             self.updateExclusiveList(gameFeature.clone(), basicArrayList.clone());
         }
     }
@@ -204,17 +204,38 @@ impl GameFeatureUtil {
 
     // throws Exception
     pub fn updateExclusiveList(&mut self, mut gameFeature: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>>, mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) {
-        if jcall!(list).contains(crate::java_into_object(gameFeature.clone())) {
+        if jcall!(list).contains(crate::java::lang::JavaSelf::java_box_reference(gameFeature.clone())) {
             let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();
-            let mut addIndex: i32 = jcall!(list).indexOf(crate::java_into_object(gameFeature.clone()));
-            let mut size: i32 = jcall!(list).size();
+            let mut addIndex: i32 = jcall!(list).indexOf(crate::java::lang::JavaSelf::java_box_reference(gameFeature.clone()));
+            let mut size: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(list)) };
             for index in (0..size) {
                 if addIndex != index {
-                    jcall!(features).remove({ let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>>>().expect("ClassCastException").clone()) });
+                    jcall!(features).remove({ let erased = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::configuration::feature::Feature::Feature>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>) }) });
                 } else {
-                    jcall!(features).add({ let java_object = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>>>().expect("ClassCastException").clone()) });
+                    jcall!(features).add({ let erased = (jcall!(list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::configuration::feature::Feature::Feature>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>) }) });
                 }
             }
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GameFeatureUtil ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            tsUtil: None,
+            enumerationUtil: None,
+            ON_GAME_FEATURE_CHANGE: String::new(),
+            GAME_FEATURE_CHANGED: String::new(),
         }
     }
 }

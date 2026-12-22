@@ -63,7 +63,7 @@ impl OptimizedGameInputLayerProcessorForCollidableLayer {
     // throws Exception
     pub fn processAt(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut index: i32) {
         let mut gameInputInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>>> = (layerInterface).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"));
-        { let layer = (gameInputInterface).clone().expect("null input layer"); let dispatch = layer.borrow().processInputOnReferenceFn(); dispatch(layer.as_ptr() as *const () as usize, allBinaryLayerManager.clone()); };
+        { let layer = (gameInputInterface).clone().expect("null input layer"); let dispatch = (unsafe { &*layer.as_ptr() }).processInputOnReferenceFn(); dispatch(layer.as_ptr() as *const () as usize, allBinaryLayerManager.clone()); };
     }
     
 
@@ -79,7 +79,7 @@ impl OptimizedGameInputLayerProcessorForCollidableLayer {
     // throws Exception
     pub fn processAtOnReference(mut sharedReceiver: Option<Rc<RefCell<OptimizedGameInputLayerProcessorForCollidableLayer>>>, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>, mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut index: i32) {
         let mut gameInputInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>>> = (layerInterface).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"));
-        { let layer = (gameInputInterface).clone().expect("null input layer"); let dispatch = layer.borrow().processInputOnReferenceFn(); dispatch(layer.as_ptr() as *const () as usize, allBinaryLayerManager.clone()); };
+        { let layer = (gameInputInterface).clone().expect("null input layer"); let dispatch = (unsafe { &*layer.as_ptr() }).processInputOnReferenceFn(); dispatch(layer.as_ptr() as *const () as usize, allBinaryLayerManager.clone()); };
     }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)

@@ -41,15 +41,22 @@ impl LifeLayerCircularStaticPool {
     
 
     pub fn new_struct(mut allbinaryLayerFactoryInterface: Option<Rc<RefCell<dyn AllBinaryLayerFactoryInterface>>>, mut total: i32) -> Self {
-        let mut this = Self {
-            base: AllBinaryLayerCircularPool::new_struct(),
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(allbinaryLayerFactoryInterface, total);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut allbinaryLayerFactoryInterface: Option<Rc<RefCell<dyn AllBinaryLayerFactoryInterface>>>, mut total: i32) {
+        let this: &mut Self = self;
+    this.base = AllBinaryLayerCircularPool::new_struct();
         { let java_arguments = (allbinaryLayerFactoryInterface.clone(), total.clone(),); this.base.initAllBinaryLayerCircularPool(java_arguments.0, java_arguments.1) };
-        this
     }
 
     pub fn new(mut allbinaryLayerFactoryInterface: Option<Rc<RefCell<dyn AllBinaryLayerFactoryInterface>>>, mut total: i32) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(allbinaryLayerFactoryInterface, total)))))
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(allbinaryLayerFactoryInterface, total);
+        this
     }
     
 

@@ -53,7 +53,7 @@ impl SpecialFireGameInputProcessor {
 
     // throws Exception
     pub fn processEvent(&mut self, mut allbinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>, mut gameKeyEvent: Option<Rc<RefCell<GameKeyEvent>>>) {
-        { let ship = (self.collidableDestroyableDamageableLayer).clone().expect("null firing layer"); let fire = ship.borrow().fireOnReferenceFn(); fire(ship.as_ptr() as *const () as usize, allbinaryLayerManager.clone(), gameKeyEvent.clone()); };
+        { let ship = (self.collidableDestroyableDamageableLayer).clone().expect("null firing layer"); let fire = (unsafe { &*ship.as_ptr() }).fireOnReferenceFn(); fire(ship.as_ptr() as *const () as usize, allbinaryLayerManager.clone(), gameKeyEvent.clone()); };
     }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)

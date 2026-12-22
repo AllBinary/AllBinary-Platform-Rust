@@ -1923,7 +1923,7 @@ impl AllBinaryGameCanvas {
                 crate::java::lang::Thread::Thread::sleep((({ let java_field = jcall!(sharedReceiver).as_AllBinaryGameCanvas_mut().YIELD_SLEEP.clone(); java_field }).clone()) as i64);
             }
             jcall!(sharedReceiver).shouldWait();
-            { let canvas = sharedReceiver.as_ref().expect("null canvas"); let init = canvas.borrow().threadInitOnReferenceFn(); init(canvas.as_ref().as_ptr() as *mut () as usize); };
+            { let canvas = sharedReceiver.as_ref().expect("null canvas"); let init = (unsafe { &*canvas.as_ptr() }).threadInitOnReferenceFn(); init(canvas.as_ref().as_ptr() as *mut () as usize); };
             if match (&jcall!(sharedReceiver).getCustomCommandListener(), &crate::javax::microedition::lcdui::NullCommandListener::NullCommandListener_NULL_COMMAND_LISTENER.with(Clone::clone)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                 crate::java::lang::Thread::Thread::sleep((({ let java_field = jcall!(sharedReceiver).as_AllBinaryGameCanvas_mut().YIELD_SLEEP.clone(); java_field }).clone()) as i64);
             }

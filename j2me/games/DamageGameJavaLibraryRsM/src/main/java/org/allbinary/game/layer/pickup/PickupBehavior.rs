@@ -64,7 +64,7 @@ impl PickupBehavior {
 
     pub fn getNullInstance() -> Option<Rc<RefCell<PickupBehavior>>> {
         if match (&unsafe { PickupBehavior_NULL_PICKUP_BEHAVIOR.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            unsafe { *PickupBehavior_NULL_PICKUP_BEHAVIOR = crate::java_into_object(PickupBehavior::new({ let java_argument = CollidableCompositeLayer::getNullInstance(); java_argument }, 0)) };
+            unsafe { *PickupBehavior_NULL_PICKUP_BEHAVIOR = crate::java::lang::JavaSelf::java_box_reference(PickupBehavior::new({ let java_argument = CollidableCompositeLayer::getNullInstance(); java_argument }, 0)) };
         }
         return { let java_object = (unsafe { PickupBehavior_NULL_PICKUP_BEHAVIOR.clone() }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::<Option<Rc<RefCell<PickupBehavior>>>>().expect("ClassCastException").clone() }) };
     }
@@ -90,7 +90,7 @@ impl PickupBehavior {
     pub fn doPickup(&mut self, mut pickupProcessorInterface: Option<Rc<RefCell<dyn PickupProcessorInterface>>>) {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let mut healthInterfaceCompositeInterface: Option<Rc<RefCell<dyn HealthInterfaceCompositeInterface>>> = { let reference = (self.ownerLayerInterface).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn HealthInterfaceCompositeInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) };
-            if jcall!(jcall!(healthInterfaceCompositeInterface).getHealthInterface()).isAlive() {
+            if jcall!({ let receiver = jcall!(healthInterfaceCompositeInterface).getHealthInterface(); receiver }).isAlive() {
                 jcall!(pickupProcessorInterface).process(self.ownerLayerInterface.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>));
             }
         })) {
@@ -158,7 +158,7 @@ impl PickupBehavior {
             {
                 let mut index2: i32 = (pickedUpLayerTypeArray.len() as i32).clone();
                 while { index2 -= 1; index2 } >= 0 {
-                if match (&jcall!(countedPickedUpLayerInterfaceFactory).as_CountedPickedUpLayerInterfaceFactory_mut().getPickedUpLayerType(), &pickedUpLayerTypeArray[(index2) as usize]) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+                if match (&{ let java_arguments = (); crate::org::allbinary::game::layer::pickup::PickedUpLayerInterfaceFactoryInterface::PickedUpLayerInterfaceFactoryInterface::getPickedUpLayerType(jcall!(countedPickedUpLayerInterfaceFactory)) }, &pickedUpLayerTypeArray[(index2) as usize]) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                     if jcall!(nextCountedLayerInterfaceFactory).getTotal() > 0 {
                         return nextCountedLayerInterfaceFactory.clone();
                     }
