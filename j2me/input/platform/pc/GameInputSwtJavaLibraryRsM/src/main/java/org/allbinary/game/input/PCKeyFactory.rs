@@ -26,7 +26,7 @@ use super::Input::Input;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -255,23 +255,23 @@ impl PCKeyFactory {
         this.u = PCGameKey::new(117, String::from("u"));
         this.v = PCGameKey::new(118, String::from("v"));
         this.w = PCGameKey::new(119, String::from("w"));
-        this.x = PCGameKey::new(120, ({ let java_field = jcall!(PositionStrings::getInstance()).X.clone(); java_field }).clone());
-        this.y = PCGameKey::new(121, ({ let java_field = jcall!(PositionStrings::getInstance()).Y.clone(); java_field }).clone());
+        this.x = PCGameKey::new(120, { let java_argument = ({ let java_field = jcall!(PositionStrings::getInstance()).X.clone(); java_field }).clone(); java_argument });
+        this.y = PCGameKey::new(121, { let java_argument = ({ let java_field = jcall!(PositionStrings::getInstance()).Y.clone(); java_field }).clone(); java_argument });
         this.z = PCGameKey::new(122, String::from("z"));
-        this.ZERO = PCGameKey::new(48, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).ZERO.clone(); java_field }).clone());
-        this.ONE = PCGameKey::new(49, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).ONE.clone(); java_field }).clone());
-        this.TWO = PCGameKey::new(50, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).TWO.clone(); java_field }).clone());
-        this.THREE = PCGameKey::new(51, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).THREE.clone(); java_field }).clone());
-        this.FOUR = PCGameKey::new(52, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).FOUR.clone(); java_field }).clone());
-        this.FIVE = PCGameKey::new(53, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).FIVE.clone(); java_field }).clone());
-        this.SIX = PCGameKey::new(54, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).SIX.clone(); java_field }).clone());
-        this.SEVEN = PCGameKey::new(55, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).SEVEN.clone(); java_field }).clone());
-        this.EIGHT = PCGameKey::new(56, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).EIGHT.clone(); java_field }).clone());
-        this.NINE = PCGameKey::new(57, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).NINE.clone(); java_field }).clone());
-        this.DPAD_UP = PCGameKey::new(38, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).UP.clone(); java_field }).clone());
-        this.DPAD_DOWN = PCGameKey::new(40, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).DOWN.clone(); java_field }).clone());
-        this.DPAD_LEFT = PCGameKey::new(37, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).LEFT.clone(); java_field }).clone());
-        this.DPAD_RIGHT = PCGameKey::new(39, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).RIGHT.clone(); java_field }).clone());
+        this.ZERO = PCGameKey::new(48, { let java_argument = ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).ZERO.clone(); java_field }).clone(); java_argument });
+        this.ONE = PCGameKey::new(49, { let java_argument = ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).ONE.clone(); java_field }).clone(); java_argument });
+        this.TWO = PCGameKey::new(50, { let java_argument = ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).TWO.clone(); java_field }).clone(); java_argument });
+        this.THREE = PCGameKey::new(51, { let java_argument = ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).THREE.clone(); java_field }).clone(); java_argument });
+        this.FOUR = PCGameKey::new(52, { let java_argument = ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).FOUR.clone(); java_field }).clone(); java_argument });
+        this.FIVE = PCGameKey::new(53, { let java_argument = ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).FIVE.clone(); java_field }).clone(); java_argument });
+        this.SIX = PCGameKey::new(54, { let java_argument = ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).SIX.clone(); java_field }).clone(); java_argument });
+        this.SEVEN = PCGameKey::new(55, { let java_argument = ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).SEVEN.clone(); java_field }).clone(); java_argument });
+        this.EIGHT = PCGameKey::new(56, { let java_argument = ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).EIGHT.clone(); java_field }).clone(); java_argument });
+        this.NINE = PCGameKey::new(57, { let java_argument = ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).NINE.clone(); java_field }).clone(); java_argument });
+        this.DPAD_UP = PCGameKey::new(38, { let java_argument = ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).UP.clone(); java_field }).clone(); java_argument });
+        this.DPAD_DOWN = PCGameKey::new(40, { let java_argument = ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).DOWN.clone(); java_field }).clone(); java_argument });
+        this.DPAD_LEFT = PCGameKey::new(37, { let java_argument = ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).LEFT.clone(); java_field }).clone(); java_argument });
+        this.DPAD_RIGHT = PCGameKey::new(39, { let java_argument = ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).RIGHT.clone(); java_field }).clone(); java_argument });
         this.DPAD_UP2 = this.DPAD_UP.clone();
         this.DPAD_DOWN2 = this.DPAD_DOWN.clone();
         this.DPAD_LEFT2 = this.DPAD_LEFT.clone();
@@ -279,9 +279,9 @@ impl PCKeyFactory {
         this.COMMA = PCGameKey::new(44, String::from("COMMA"));
         this.SPACE = PCGameKey::new(32, String::from("SPACE"));
         this.DEL = PCGameKey::new(46, String::from("DEL"));
-        this.STAR = PCGameKey::new(42, ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).STAR.clone(); java_field }).clone());
+        this.STAR = PCGameKey::new(42, { let java_argument = ({ let java_field = jcall!(CommonPhoneStrings::getInstance()).STAR.clone(); java_field }).clone(); java_argument });
         this.QUESTION = PCGameKey::new(47, String::from("?"));
-        this.PERIOD = PCGameKey::new(46, ({ let java_field = jcall!(CommonSeps::getInstance()).PERIOD.clone(); java_field }).clone());
+        this.PERIOD = PCGameKey::new(46, { let java_argument = ({ let java_field = jcall!(CommonSeps::getInstance()).PERIOD.clone(); java_field }).clone(); java_argument });
         this.ESCAPE = PCGameKey::new(27, String::from("Esc"));
         this.BACK_SPACE = PCGameKey::new(8, String::from("Backspace"));
         this
@@ -358,6 +358,92 @@ impl PCKeyFactory {
             return true;
         }
         return false;
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            UNKNOWN: None,
+            ENTER: None,
+            _A: None,
+            _B: None,
+            _C: None,
+            _D: None,
+            _E: None,
+            _F: None,
+            _G: None,
+            _H: None,
+            _I: None,
+            _J: None,
+            _K: None,
+            _L: None,
+            _M: None,
+            _N: None,
+            _O: None,
+            _P: None,
+            _Q: None,
+            _R: None,
+            _S: None,
+            _T: None,
+            _U: None,
+            _V: None,
+            _W: None,
+            _X: None,
+            _Y: None,
+            _Z: None,
+            a: None,
+            b: None,
+            c: None,
+            d: None,
+            e: None,
+            f: None,
+            g: None,
+            h: None,
+            i: None,
+            j: None,
+            k: None,
+            l: None,
+            m: None,
+            n: None,
+            o: None,
+            p: None,
+            q: None,
+            r: None,
+            s: None,
+            t: None,
+            u: None,
+            v: None,
+            w: None,
+            x: None,
+            y: None,
+            z: None,
+            ZERO: None,
+            ONE: None,
+            TWO: None,
+            THREE: None,
+            FOUR: None,
+            FIVE: None,
+            SIX: None,
+            SEVEN: None,
+            EIGHT: None,
+            NINE: None,
+            DPAD_UP: None,
+            DPAD_DOWN: None,
+            DPAD_LEFT: None,
+            DPAD_RIGHT: None,
+            DPAD_UP2: None,
+            DPAD_DOWN2: None,
+            DPAD_LEFT2: None,
+            DPAD_RIGHT2: None,
+            COMMA: None,
+            SPACE: None,
+            DEL: None,
+            STAR: None,
+            QUESTION: None,
+            PERIOD: None,
+            ESCAPE: None,
+            BACK_SPACE: None,
+        }
     }
 }
 

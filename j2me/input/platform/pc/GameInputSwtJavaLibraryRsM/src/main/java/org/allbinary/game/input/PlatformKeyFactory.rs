@@ -23,7 +23,7 @@ use super::Input::Input;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -51,9 +51,9 @@ impl PlatformKeyFactory {
 
     pub fn getInstance() -> Option<Rc<RefCell<PlatformKeyFactory>>> {
         if match (&unsafe { PlatformKeyFactory_instance.clone() }, &({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-            unsafe { *PlatformKeyFactory_instance = crate::java_into_object(PlatformKeyFactory::new()) };
+            unsafe { *PlatformKeyFactory_instance = crate::java::lang::JavaSelf::java_box_reference(PlatformKeyFactory::new()) };
         }
-        return { let java_object = (unsafe { PlatformKeyFactory_instance.clone() }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<PlatformKeyFactory>>>>().expect("ClassCastException").clone()) };
+        return { let java_object = (unsafe { PlatformKeyFactory_instance.clone() }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::<Option<Rc<RefCell<PlatformKeyFactory>>>>().expect("ClassCastException").clone() }) };
     }
     
 
@@ -99,6 +99,12 @@ impl PlatformKeyFactory {
 
     pub fn isRight(&mut self, mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) -> bool {
         return jcall!(PCKeyFactory::PCKeyFactory::getInstance()).isRight(input.clone());
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+        }
     }
 }
 

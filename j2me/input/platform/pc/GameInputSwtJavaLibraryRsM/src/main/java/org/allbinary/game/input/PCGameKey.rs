@@ -23,7 +23,7 @@ use super::Input::Input;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -36,20 +36,25 @@ impl PCGameKey {
     
 
     pub fn new_struct(mut keyCode: i32, mut name: String) -> Self {
-        let mut this = Self {
-            base: Input::new_struct(keyCode.clone(), name.clone()),
-        };
+        let mut java_value = Self::default_struct();
+        java_value.init_struct(keyCode, name);
+        java_value
+    }
+
+    // The Java constructor on the object (two-phase construction: this is registered)
+    pub fn init_struct(&mut self, mut keyCode: i32, mut name: String) {
+        let this: &mut Self = self;
+    this.base.init_struct(keyCode.clone(), name.clone());
         // super(...) is in the struct literal above
         let mut id: i32 = this.getId();
-        this
+        if id >= 0 {
+            jcall!(InputFactory::InputFactory::getInstance()).add(id.clone(), crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::input::Input::InputDyn>(crate::java::lang::JavaSelf::java_self_address(&*this)));
+        }
     }
 
     pub fn new(mut keyCode: i32, mut name: String) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(keyCode.clone(), name.clone()))));
-            let mut id: i32 = jcall!(this).getId();
-            if id >= 0 {
-            jcall!(InputFactory::InputFactory::getInstance()).add(id.clone(), this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>));
-        }
+        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(keyCode, name);
         this
     }
     
@@ -61,10 +66,30 @@ impl PCGameKey {
 
     pub fn getString(mut keyCode: i32) -> String {
         let mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>> = jcall!(InputFactory::InputFactory::getInstance()).getInstanceById(keyCode.clone());
-        if input.is_some() {
-            return jcall!(input).getName();
+        if !crate::java::lang::JavaSelf::java_is_null(&(input)) {
+            return { let java_arguments = (); crate::org::allbinary::game::input::Input::InputDyn::getName(jcall!(input)) };
         } else {
             return ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone();
+        }
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " PCGameKey Input ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::Input::InputDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " PCGameKey Input ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::input::Input::InputDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: Input::default_struct(),
         }
     }
 }

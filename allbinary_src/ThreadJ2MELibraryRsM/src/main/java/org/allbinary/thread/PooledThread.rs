@@ -82,6 +82,9 @@ impl PooledThread {
             let mut task2: Option<Rc<RefCell<dyn Runnable>>> = ({ let java_field = jcall!(self.threadObjectUtil).NULL_PRIORITY_RUNNABLE.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::Runnable>>);
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 task2 = { let java_value = ({ let pool = (self.threadPool).clone(); let standard = { let value = pool.as_ref().expect("null thread pool").borrow(); (&*value as &dyn std::any::Any).is::<crate::org::allbinary::thread::ThreadPool::ThreadPool>() }; if standard { crate::org::allbinary::thread::ThreadPool::ThreadPool::getTaskOnReference(pool.clone()) } else { let result = jcall!(pool).getTask(); result } }).clone(); java_value };
+                if match (&task2, &({ let java_field = jcall!(self.threadPool).as_ThreadPool_mut().NULL_RUNNABLE.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+                    return;
+                }
                 jcall!(self.threadPool).as_ThreadPool_mut().runningTask = true;
                 jcall!(self.threadPool).startTask(task2.clone());
             })) {
@@ -107,7 +110,7 @@ impl PooledThread {
             let e: String = crate::java::lang::Exception::java_panic_message(&e);
 
                 let mut logUtil: Option<Rc<RefCell<LogUtil>>> = LogUtil::getInstance();
-                jcall!(logUtil).put({ let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }).clone()).append({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java_into_object(task2.clone())); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
+                { let java_receiver = logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }).clone()).append({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java::lang::JavaSelf::java_box_reference(task2.clone())); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
                 }
             }
         }
