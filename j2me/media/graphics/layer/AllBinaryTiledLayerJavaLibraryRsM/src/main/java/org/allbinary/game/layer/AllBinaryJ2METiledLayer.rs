@@ -60,7 +60,7 @@ impl AllBinaryJ2METiledLayer {
         // super(...) is in the struct literal above
         this.tiledLayerP = tiledLayer.clone();
         this.debugColor = debugColor.clone();
-        { let java_arguments = (mapTwoDArray.clone(),); this.setCells(java_arguments.0) };
+        { let java_arguments = (mapTwoDArray.clone(),); crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn::setCells(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::AllBinaryJ2METiledLayer::AllBinaryJ2METiledLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*this), this), java_arguments.0) };
     }
 
     pub fn new(mut dataId: Option<i32>, mut tiledLayer: Option<Rc<RefCell<TiledLayer>>>, mut mapTwoDArray: Vec<Vec<i32>>, mut debugColor: i32) -> Option<Rc<RefCell<Self>>> {
@@ -181,6 +181,7 @@ impl AllBinaryJ2METiledLayer {
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface>>));
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::NamedInterface::NamedInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::NamedInterface::NamedInterface>>));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " AllBinaryJ2METiledLayer AllBinaryTiledLayer Layer ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::AllBinaryJ2METiledLayer::AllBinaryJ2METiledLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryJ2METiledLayer::AllBinaryJ2METiledLayerDyn>>));
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>));
             crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::layer::Layer::LayerDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::layer::Layer::LayerDyn>>));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " AllBinaryJ2METiledLayer AllBinaryTiledLayer Layer ");
@@ -208,6 +209,17 @@ impl std::ops::Deref for AllBinaryJ2METiledLayer {
 }
 impl std::ops::DerefMut for AllBinaryJ2METiledLayer {
     fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
+}
+
+pub trait AllBinaryJ2METiledLayerDyn: crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn {
+    fn as_AllBinaryJ2METiledLayer(&self) -> &AllBinaryJ2METiledLayer;
+    fn as_AllBinaryJ2METiledLayer_mut(&mut self) -> &mut AllBinaryJ2METiledLayer;
+    fn paintDebug(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { AllBinaryJ2METiledLayer::paintDebug(self.as_AllBinaryJ2METiledLayer_mut(), graphics) }
+    fn getTiledLayer(&mut self) -> Option<Rc<RefCell<TiledLayer>>> { AllBinaryJ2METiledLayer::getTiledLayer(self.as_AllBinaryJ2METiledLayer_mut()) }
+}
+impl AllBinaryJ2METiledLayerDyn for AllBinaryJ2METiledLayer {
+    fn as_AllBinaryJ2METiledLayer(&self) -> &AllBinaryJ2METiledLayer { self }
+    fn as_AllBinaryJ2METiledLayer_mut(&mut self) -> &mut AllBinaryJ2METiledLayer { self }
 }
 
 impl crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn for AllBinaryJ2METiledLayer {

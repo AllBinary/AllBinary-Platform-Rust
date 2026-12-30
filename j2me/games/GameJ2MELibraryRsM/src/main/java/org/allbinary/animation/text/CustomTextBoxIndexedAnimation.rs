@@ -41,7 +41,7 @@ pub struct CustomTextBoxIndexedAnimation {
     pub customTextBox: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::CustomTextBox::CustomTextBoxDyn>>>,
     pub lastText: String,
     pub hasChanged: bool,
-    pub textChangeListener: Option<Rc<RefCell<TextChangeListener>>>,
+    pub textChangeListener: Option<Rc<RefCell<dyn crate::org::allbinary::animation::text::TextChangeListener::TextChangeListenerDyn>>>,
 }
 
 impl RawKeyEventListener for CustomTextBoxIndexedAnimation {
@@ -51,7 +51,7 @@ impl UpdateMyFontInterface for CustomTextBoxIndexedAnimation {
     fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::updateMeasurement(self, graphics) }
 }
 impl TextInterface for CustomTextBoxIndexedAnimation {
-    fn setTextWithOnMeasure(&mut self, mut text: String, mut textChangeListener: Option<Rc<RefCell<TextChangeListener>>>) { Self::setTextWithOnMeasure(self, text, textChangeListener) }
+    fn setTextWithOnMeasure(&mut self, mut text: String, mut textChangeListener: Option<Rc<RefCell<dyn crate::org::allbinary::animation::text::TextChangeListener::TextChangeListenerDyn>>>) { Self::setTextWithOnMeasure(self, text, textChangeListener) }
     fn getText(&mut self) -> String { Self::getText(self) }
     fn setText(&mut self, mut text: String) { Self::setText(self, text) }
     fn getFontHeight(&mut self) -> i32 { Self::getFontHeight(self) }
@@ -60,6 +60,19 @@ impl TextInterface for CustomTextBoxIndexedAnimation {
 impl crate::org::allbinary::animation::AnimationInterface::AnimationInterface for CustomTextBoxIndexedAnimation {
     fn nextFrame(&mut self) { crate::org::allbinary::animation::Animation::Animation::nextFrame(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self)) }
     fn paintThreedXYZ(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32, mut z: i32) { Self::paintThreedXYZ(self, graphics, x, y, z) }
+}
+impl crate::org::allbinary::animation::IndexedAnimationInterface::IndexedAnimationInterface for CustomTextBoxIndexedAnimation {
+    fn reset(&mut self) { crate::org::allbinary::animation::IndexedAnimation::IndexedAnimation::reset(crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::as_IndexedAnimation_mut(self)) }
+    fn setFrame(&mut self, p1: i32) { crate::org::allbinary::animation::IndexedAnimation::IndexedAnimation::setFrame(crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::as_IndexedAnimation_mut(self), p1) }
+    fn getFrame(&mut self) -> i32 { crate::org::allbinary::animation::IndexedAnimation::IndexedAnimation::getFrame(crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::as_IndexedAnimation_mut(self)) }
+}
+impl crate::org::allbinary::animation::SequenceInterface::SequenceInterface for CustomTextBoxIndexedAnimation {
+    fn setSequence(&mut self, p1: Vec<i32>) { crate::org::allbinary::animation::IndexedAnimation::IndexedAnimation::setSequence(crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::as_IndexedAnimation_mut(self), p1) }
+    fn getSequence(&mut self) -> Vec<i32> { crate::org::allbinary::animation::IndexedAnimation::IndexedAnimation::getSequence(crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::as_IndexedAnimation_mut(self)) }
+}
+impl crate::org::allbinary::animation::SequentialAnimationInterface::SequentialAnimationInterface for CustomTextBoxIndexedAnimation {
+    fn getSize(&mut self) -> i32 { crate::org::allbinary::animation::IndexedAnimation::IndexedAnimation::getSize(crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::as_IndexedAnimation_mut(self)) }
+    fn previousFrame(&mut self) { crate::org::allbinary::animation::IndexedAnimation::IndexedAnimation::previousFrame(crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::as_IndexedAnimation_mut(self)) }
 }
 impl crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface for CustomTextBoxIndexedAnimation {
     fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) { Self::paintXY(self, graphics, x, y) }
@@ -70,7 +83,7 @@ impl CustomTextBoxIndexedAnimation {
 
     pub fn new_struct(mut customTextBox: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::CustomTextBox::CustomTextBoxDyn>>>) -> Self {
         let mut this = Self {
-            base: IndexedAnimation::new_struct(AnimationBehavior::getInstance()),
+            base: IndexedAnimation::new_struct({ let java_argument = AnimationBehavior::getInstance(); java_argument }),
             customTextBox: None,
             lastText: String::new(),
             hasChanged: false,
@@ -85,59 +98,59 @@ impl CustomTextBoxIndexedAnimation {
     }
 
     pub fn new(mut customTextBox: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::CustomTextBox::CustomTextBoxDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(customTextBox))))
+        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(customTextBox)))))
     }
     
 
     pub fn setBasicColorP(&mut self, mut basicColor: Option<Rc<RefCell<BasicColor>>>) {
-        jcall!(jcall!(self.customTextBox).getTextFieldItem()).setForegroundBasicColorP(basicColor.clone());
+        jcall!({ let receiver = jcall!(self.customTextBox).getTextFieldItem(); receiver }).setForegroundBasicColorP(basicColor.clone());
     }
     
 
     pub fn setBackgroundBasicColorP(&mut self, mut basicColor: Option<Rc<RefCell<BasicColor>>>) {
-        jcall!(jcall!(self.customTextBox).getTextFieldItem()).setBackgroundBasicColorP(basicColor.clone());
+        jcall!({ let receiver = jcall!(self.customTextBox).getTextFieldItem(); receiver }).setBackgroundBasicColorP(basicColor.clone());
     }
     
 
-    pub fn setTextWithOnMeasure(&mut self, mut text: String, mut textChangeListener: Option<Rc<RefCell<TextChangeListener>>>) {
+    pub fn setTextWithOnMeasure(&mut self, mut text: String, mut textChangeListener: Option<Rc<RefCell<dyn crate::org::allbinary::animation::text::TextChangeListener::TextChangeListenerDyn>>>) {
         self.setText(text.clone());
         self.textChangeListener = textChangeListener.clone();
     }
     
 
     pub fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) {
-        let mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = jcall!(graphics).getFont();
+        let mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>> = { let java_arguments = (); crate::javax::microedition::lcdui::Graphics::GraphicsDyn::getFont(jcall!(graphics)) };
         jcall!(self.textChangeListener).onMeasure();
         self.textChangeListener = { let java_value = (TextChangeListener::getInstance()).clone(); java_value };
     }
     
 
     pub fn setText(&mut self, mut text: String) {
-        if self.lastText != text {
+        if self.lastText != text || (!crate::java::lang::JavaSelf::java_is_null(&(text)) && !(text == { let java_argument = self.getText(); java_argument })) {
             self.hasChanged = true;
             self.lastText = text.clone();
-            jcall!(jcall!(self.customTextBox).getTextFieldItem()).setString(text.clone());
+            { let java_arguments = (text.clone(),); crate::org::microemu::graphics::form::item::TextFieldItem::TextFieldItemDyn::setString(jcall!({ let receiver = jcall!(self.customTextBox).getTextFieldItem(); receiver }), java_arguments.0) };
         }
     }
     
 
     pub fn getText(&mut self) -> String {
-        return jcall!(jcall!(self.customTextBox).getTextFieldItem()).getString();
+        return { let java_arguments = (); crate::org::microemu::graphics::form::item::TextFieldItem::TextFieldItemDyn::getString(jcall!({ let receiver = jcall!(self.customTextBox).getTextFieldItem(); receiver })) };
     }
     
 
     pub fn onEventRaw(&mut self, mut keyCode: i32, mut deviceId: i32, mut repeated: bool) {
-        jcall!(self.customTextBox).as_CustomTextBox_mut().onEventRaw(keyCode.clone(), deviceId.clone(), repeated.clone());
+        { let java_arguments = (keyCode.clone(), deviceId.clone(), repeated.clone(),); crate::org::allbinary::game::input::event::RawKeyEventListener::RawKeyEventListener::onEventRaw(jcall!(self.customTextBox), java_arguments.0, java_arguments.1, java_arguments.2) };
     }
     
 
     pub fn getFontHeight(&mut self) -> i32 {
-        return jcall!(jcall!(self.customTextBox).getTextFieldItem()).getFontHeight();
+        return { let java_arguments = (); crate::org::microemu::graphics::form::item::TextFieldItem::TextFieldItemDyn::getFontHeight(jcall!({ let receiver = jcall!(self.customTextBox).getTextFieldItem(); receiver })) };
     }
     
 
     pub fn paintXY(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut x: i32, mut y: i32) {
-        jcall!(self.customTextBox).paintXY(graphics.clone(), x.clone(), y.clone());
+        { let java_arguments = (graphics.clone(), x.clone(), y.clone(),); crate::org::allbinary::graphics::form::item::CustomTextBox::CustomTextBoxDyn::paintXY(jcall!(self.customTextBox), java_arguments.0, java_arguments.1, java_arguments.2) };
     }
     
 
@@ -147,6 +160,43 @@ impl CustomTextBoxIndexedAnimation {
 
     pub fn getWidth(&mut self) -> i32 {
         return self.base.getWidth();
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn RawKeyEventListener>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn RawKeyEventListener>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn UpdateMyFontInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn UpdateMyFontInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn TextInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn TextInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::AnimationInterface::AnimationInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::AnimationInterface::AnimationInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::IndexedAnimationInterface::IndexedAnimationInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimationInterface::IndexedAnimationInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::SequenceInterface::SequenceInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::SequenceInterface::SequenceInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::SequentialAnimationInterface::SequentialAnimationInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::SequentialAnimationInterface::SequentialAnimationInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " CustomTextBoxIndexedAnimation IndexedAnimation Animation ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::Animation::AnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value)), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " CustomTextBoxIndexedAnimation IndexedAnimation Animation ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::Animation::AnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), crate::java::lang::JavaSelf::java_self_address(value), " CustomTextBoxIndexedAnimation IndexedAnimation Animation ");
+            crate::java::lang::JavaSelf::java_self_register::<dyn crate::org::allbinary::animation::Animation::AnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&(*value).base.base), &(reference.clone() as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>));
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            base: IndexedAnimation::default_struct(),
+            customTextBox: None,
+            lastText: String::new(),
+            hasChanged: false,
+            textChangeListener: None,
+        }
     }
 }
 impl std::ops::Deref for CustomTextBoxIndexedAnimation {
