@@ -31,7 +31,7 @@ use super::LayerManagerEventListenerInterface::LayerManagerEventListenerInterfac
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -96,7 +96,7 @@ impl LayerManagerEventHandler {
             while { index -= 1; index } >= 0 {
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 let mut layerManagerEventListener: Option<Rc<RefCell<dyn crate::org::allbinary::layer::event::LayerManagerEventListener::LayerManagerEventListenerDyn>>> = { let erased = (jcall!(self.list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::layer::event::LayerManagerEventListener::LayerManagerEventListenerDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::layer::event::LayerManagerEventListener::LayerManagerEventListener>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::event::LayerManagerEventListener::LayerManagerEventListenerDyn>>) }) };
-                jcall!(layerManagerEventListener).onCreateLayerManagerEvent((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<LayerManagerEvent>() }, "ClassCastException: not a LayerManagerEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<LayerManagerEvent>) } }));
+                jcall!(layerManagerEventListener).onCreateLayerManagerEvent((eventObject).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<LayerManagerEvent>() }, "ClassCastException: not a LayerManagerEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<LayerManagerEvent>) } }));
             })) {
                 Ok(_) => {}
                 Err(e) => {
@@ -119,7 +119,7 @@ impl LayerManagerEventHandler {
             while { index -= 1; index } >= 0 {
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 let mut layerManagerEventListener: Option<Rc<RefCell<dyn crate::org::allbinary::layer::event::LayerManagerEventListener::LayerManagerEventListenerDyn>>> = { let erased = (jcall!(self.list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::layer::event::LayerManagerEventListener::LayerManagerEventListenerDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::layer::event::LayerManagerEventListener::LayerManagerEventListener>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::event::LayerManagerEventListener::LayerManagerEventListenerDyn>>) }) };
-                jcall!(layerManagerEventListener).onDeleteLayerManagerEvent((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<LayerManagerEvent>() }, "ClassCastException: not a LayerManagerEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<LayerManagerEvent>) } }));
+                jcall!(layerManagerEventListener).onDeleteLayerManagerEvent((eventObject).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<LayerManagerEvent>() }, "ClassCastException: not a LayerManagerEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<LayerManagerEvent>) } }));
             })) {
                 Ok(_) => {}
                 Err(e) => {
@@ -138,7 +138,7 @@ impl LayerManagerEventHandler {
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 eventListenerInterface = { let java_value = ({ let java_object = (jcall!(eventListenerInterfaceList).as_BasicArrayList_mut().objectArray[(listenerIndex) as usize]).clone(); java_object.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } object.borrow().downcast_ref::<Option<Rc<RefCell<dyn EventListenerInterface>>>>().expect("ClassCastException").clone() }) }).clone(); java_value };
                 layerManagerEventListenerInterface = ({ let source = (eventListenerInterface).clone(); source.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn LayerManagerEventListenerInterface, _>(&source).expect("ClassCastException: incompatible Java interface")) });
-                jcall!(layerManagerEventListenerInterface).onDeleteLayerManagerEvent((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<LayerManagerEvent>() }, "ClassCastException: not a LayerManagerEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<LayerManagerEvent>) } }));
+                jcall!(layerManagerEventListenerInterface).onDeleteLayerManagerEvent((eventObject).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<LayerManagerEvent>() }, "ClassCastException: not a LayerManagerEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<LayerManagerEvent>) } }));
             })) {
                 Ok(_) => {}
                 Err(e) => {
@@ -155,7 +155,7 @@ impl LayerManagerEventHandler {
     // throws Exception
     pub fn process(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
         let mut layerManagerEventListenerInterface: Option<Rc<RefCell<dyn LayerManagerEventListenerInterface>>> = ({ let source = (eventListenerInterface).clone(); source.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn LayerManagerEventListenerInterface, _>(&source).expect("ClassCastException: incompatible Java interface")) });
-        jcall!(layerManagerEventListenerInterface).onCreateLayerManagerEvent((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<LayerManagerEvent>() }, "ClassCastException: not a LayerManagerEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<LayerManagerEvent>) } }));
+        jcall!(layerManagerEventListenerInterface).onCreateLayerManagerEvent((eventObject).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<LayerManagerEvent>() }, "ClassCastException: not a LayerManagerEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<LayerManagerEvent>) } }));
     }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)

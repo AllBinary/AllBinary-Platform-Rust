@@ -33,7 +33,7 @@ use super::TerrainEventListenerInterface::TerrainEventListenerInterface;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -102,7 +102,7 @@ impl TerrainEventHandler {
             while { index -= 1; index } >= 0 {
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 let mut terrainEventListener: Option<Rc<RefCell<TerrainEventListener>>> = { let java_object = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(self.list), java_arguments.0) }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::<Option<Rc<RefCell<TerrainEventListener>>>>().expect("ClassCastException").clone() }) };
-                jcall!(terrainEventListener).onTerrainEvent((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<TerrainEvent>() }, "ClassCastException: not a TerrainEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<TerrainEvent>) } }));
+                jcall!(terrainEventListener).onTerrainEvent((eventObject).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<TerrainEvent>() }, "ClassCastException: not a TerrainEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<TerrainEvent>) } }));
             })) {
                 Ok(_) => {}
                 Err(e) => {
@@ -120,7 +120,7 @@ impl TerrainEventHandler {
     // throws Exception
     pub fn process(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
         let mut terrainEventListenerInterface: Option<Rc<RefCell<dyn TerrainEventListenerInterface>>> = { let source = (eventListenerInterface).clone(); source.as_ref().map(|reference| crate::java::lang::JavaSelf::java_interface_cast::<dyn TerrainEventListenerInterface, _>(&source).expect("ClassCastException: incompatible Java interface")) };
-        jcall!(terrainEventListenerInterface).onTerrainEvent((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<TerrainEvent>() }, "ClassCastException: not a TerrainEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<TerrainEvent>) } }));
+        jcall!(terrainEventListenerInterface).onTerrainEvent((eventObject).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<TerrainEvent>() }, "ClassCastException: not a TerrainEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<TerrainEvent>) } }));
     }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)

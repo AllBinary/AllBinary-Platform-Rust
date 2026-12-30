@@ -34,7 +34,7 @@ use super::RaceTrackDropCellPositionGenerator::RaceTrackDropCellPositionGenerato
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -103,7 +103,7 @@ impl RaceTrackRandomDropCellPositionGenerator {
         let mut y: i32 = jcall!(point).getY() + (column * self.cellHeight);
         let mut pickedUpLayerInterfaceFactory: Option<Rc<RefCell<dyn PickedUpLayerInterfaceFactoryInterface>>> = jcall!(DropLayerFactory::getInstance()).getRandomInstance();
         let mut tiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = jcall!(self.raceTrackGeographicMap).getAllBinaryTiledLayer();
-        let mut pickupLayer: Option<Rc<RefCell<RaceTrackPickupLayer>>> = (jcall!(PickupLayerCircularStaticPool::getInstance()).getInstanceXYZ(pickedUpLayerInterfaceFactory.clone(), x.clone(), y.clone(), { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getZP(jcall!(tiledLayer)) } + 3)).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<RaceTrackPickupLayer>() }, "ClassCastException: not a RaceTrackPickupLayer"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<RaceTrackPickupLayer>) } });
+        let mut pickupLayer: Option<Rc<RefCell<RaceTrackPickupLayer>>> = (jcall!(PickupLayerCircularStaticPool::getInstance()).getInstanceXYZ(pickedUpLayerInterfaceFactory.clone(), x.clone(), y.clone(), { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getZP(jcall!(tiledLayer)) } + 3)).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<RaceTrackPickupLayer>() }, "ClassCastException: not a RaceTrackPickupLayer"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<RaceTrackPickupLayer>) } });
         jcall!(pickupLayer).setTiledLayer(tiledLayer.clone());
         { let java_arguments = (pickupLayer.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>),); crate::org::allbinary::layer::LayerManager::LayerManagerDyn::append(jcall!(allBinaryLayerManager), java_arguments.0) };
     }

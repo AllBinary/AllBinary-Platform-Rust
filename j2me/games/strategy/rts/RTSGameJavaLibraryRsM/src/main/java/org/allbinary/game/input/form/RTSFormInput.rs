@@ -42,7 +42,7 @@ use crate::java::lang::Exception::*;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -171,7 +171,7 @@ impl RTSFormInput {
 
     // throws Exception
     pub fn getInstance(&mut self, mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>, mut aItem: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>, mut geographicMapCellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellPosition::GeographicMapCellPositionDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>> {
-        let mut item: Option<Rc<RefCell<LayerInterfaceFactoryImageItem>>> = (aItem).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<LayerInterfaceFactoryImageItem>() }, "ClassCastException: not a LayerInterfaceFactoryImageItem"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<LayerInterfaceFactoryImageItem>) } });
+        let mut item: Option<Rc<RefCell<LayerInterfaceFactoryImageItem>>> = (aItem).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<LayerInterfaceFactoryImageItem>() }, "ClassCastException: not a LayerInterfaceFactoryImageItem"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<LayerInterfaceFactoryImageItem>) } });
         let mut layerInterfaceFactoryInterface: Option<Rc<RefCell<dyn LayerInterfaceFactoryInterface>>> = jcall!(item).getLayerInterfaceFactoryInterface();
         let mut cellPoint: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>> = jcall!(geographicMapCellPosition).getPoint();
         if !crate::java::lang::JavaSelf::java_is_null(&(layerInterfaceFactoryInterface)) {

@@ -32,7 +32,7 @@ use super::CountedLayerInterfaceFactoryPart::CountedLayerInterfaceFactoryPart;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -114,7 +114,7 @@ impl CountedLayersHudPaintable {
         let mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = None;
         let mut charArray: Vec<char> = Vec::new();
         for index in (self.startIndex..size) {
-            countedLayerInterfaceFactory = (self.partInterfaceArray[(index) as usize]).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<CountedLayerInterfaceFactoryPart>() }, "ClassCastException: not a CountedLayerInterfaceFactoryPart"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<CountedLayerInterfaceFactoryPart>) } });
+            countedLayerInterfaceFactory = (self.partInterfaceArray[(index) as usize]).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<CountedLayerInterfaceFactoryPart>() }, "ClassCastException: not a CountedLayerInterfaceFactoryPart"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<CountedLayerInterfaceFactoryPart>) } });
             if jcall!(countedLayerInterfaceFactory).getTotal() > 0 {
                 pickedUpLayerInterfaceFactoryInterface = { let java_value = (jcall!(countedLayerInterfaceFactory).getCountedPickedUpLayerInterfaceFactory()).clone(); java_value }.map(|reference| reference as Rc<RefCell<dyn PickedUpLayerInterfaceFactoryInterface>>);
                 layerInterface = { let java_value = (jcall!(pickedUpLayerInterfaceFactoryInterface).getIconLayer()).clone(); java_value };

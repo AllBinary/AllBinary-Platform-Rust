@@ -72,6 +72,7 @@ fn write_tree(tree: &ModuleTree, indent: usize, output: &mut String) {
 }
 
 fn main() {
+    println!("cargo:rustc-check-cfg=cfg(allbinary_desktop)");
     let manifest_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR"));
     let mut source_dirs: Vec<PathBuf> = Vec::new();
 

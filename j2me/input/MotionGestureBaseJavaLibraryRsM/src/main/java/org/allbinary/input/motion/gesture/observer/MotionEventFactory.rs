@@ -28,7 +28,7 @@ use super::MotionGestureEvent::MotionGestureEvent;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -71,7 +71,7 @@ impl MotionEventFactory {
         if match (&input, &({ let java_field = jcall!(inputFactory).NO_INPUT.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             return MotionGestureEvent::new(crate::java_into_object(self.source.clone()), self.id.clone(), { let java_argument = (({ let java_field = jcall!(TouchMotionGestureFactory::getInstance()).NO_MOTION.clone(); java_field })).clone(); java_argument }).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>);
         } else {
-            return MotionGestureEvent::new(crate::java_into_object(self.source.clone()), self.id.clone(), (input).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<MotionGestureInput>() }, "ClassCastException: not a MotionGestureInput"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<MotionGestureInput>) } })).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>);
+            return MotionGestureEvent::new(crate::java_into_object(self.source.clone()), self.id.clone(), (input).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<MotionGestureInput>() }, "ClassCastException: not a MotionGestureInput"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<MotionGestureInput>) } })).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>);
         }
     }
 

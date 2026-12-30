@@ -38,7 +38,7 @@ use super::MotionGestureInput::MotionGestureInput;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -99,7 +99,7 @@ impl MotionGestureRecognizer {
             jcall!(this.logUtil).put(({ let java_field = jcall!(commonStrings).EXCEPTION.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::<Self>())), ({ let java_field = jcall!(commonStrings).CONSTRUCTOR.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
             }
         }
-        this.motionGesturesHandler = (motionGesturesHandler).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<BasicMotionGesturesHandler>() }, "ClassCastException: not a BasicMotionGesturesHandler"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<BasicMotionGesturesHandler>) } });
+        this.motionGesturesHandler = (motionGesturesHandler).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<BasicMotionGesturesHandler>() }, "ClassCastException: not a BasicMotionGesturesHandler"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<BasicMotionGesturesHandler>) } });
         this.movedMotionGesturesHandler = movedMotionGesturesHandler.clone();
         this.scrolledMotionGesturesHandler = scrolledMotionGesturesHandler.clone();
         this

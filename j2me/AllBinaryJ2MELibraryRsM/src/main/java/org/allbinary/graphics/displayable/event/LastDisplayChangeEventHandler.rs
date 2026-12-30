@@ -27,7 +27,7 @@ use super::DisplayChangeEvent::DisplayChangeEvent;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -60,7 +60,7 @@ impl LastDisplayChangeEventHandler {
     // throws Exception
     pub fn process(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
         let mut displayChangeEventListener: Option<Rc<RefCell<dyn DisplayChangeEventListener>>> = ({ let source = (eventListenerInterface).clone(); source.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn DisplayChangeEventListener, _>(&source).expect("ClassCastException: incompatible Java interface")) });
-        jcall!(displayChangeEventListener).onDisplayChangeEvent((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<DisplayChangeEvent>() }, "ClassCastException: not a DisplayChangeEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<DisplayChangeEvent>) } }));
+        jcall!(displayChangeEventListener).onDisplayChangeEvent((eventObject).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<DisplayChangeEvent>() }, "ClassCastException: not a DisplayChangeEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<DisplayChangeEvent>) } }));
     }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)

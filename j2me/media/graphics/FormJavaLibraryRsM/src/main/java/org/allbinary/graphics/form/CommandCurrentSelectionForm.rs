@@ -35,7 +35,7 @@ use super::ScrollCurrentSelectionForm::ScrollCurrentSelectionForm;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -155,14 +155,14 @@ impl CommandCurrentSelectionForm {
         let mut rectWidth: i32 = width + self.border - adjustedBorder;
         let mut rectHeight: i32 = height + self.border - adjustedBorder;
         if ({ let java_value = J2MEUtil::isJ2ME(); java_value }) || J2MEUtil::isHTML() {
-            let mut rectangleAdjustedAnimation: Option<Rc<RefCell<RectangleAdjustedAnimation>>> = (self.selectedAnimationArray[(index) as usize]).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<RectangleAdjustedAnimation>() }, "ClassCastException: not a RectangleAdjustedAnimation"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<RectangleAdjustedAnimation>) } });
+            let mut rectangleAdjustedAnimation: Option<Rc<RefCell<RectangleAdjustedAnimation>>> = (self.selectedAnimationArray[(index) as usize]).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<RectangleAdjustedAnimation>() }, "ClassCastException: not a RectangleAdjustedAnimation"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<RectangleAdjustedAnimation>) } });
             jcall!(rectangleAdjustedAnimation).setWidth(rectWidth.clone());
             jcall!(rectangleAdjustedAnimation).setHeight(rectHeight.clone());
             jcall!(rectangleAdjustedAnimation).setOffsetX(offset.clone());
             jcall!(rectangleAdjustedAnimation).setOffsetY(offset.clone());
             jcall!(rectangleAdjustedAnimation).setBasicColorP(selectedButtonColor.clone());
         } else {
-            let mut rectangleAdjustedAnimation: Option<Rc<RefCell<RectangleFilledAdjustedAnimation>>> = (self.selectedAnimationArray[(index) as usize]).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<RectangleFilledAdjustedAnimation>() }, "ClassCastException: not a RectangleFilledAdjustedAnimation"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<RectangleFilledAdjustedAnimation>) } });
+            let mut rectangleAdjustedAnimation: Option<Rc<RefCell<RectangleFilledAdjustedAnimation>>> = (self.selectedAnimationArray[(index) as usize]).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<RectangleFilledAdjustedAnimation>() }, "ClassCastException: not a RectangleFilledAdjustedAnimation"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<RectangleFilledAdjustedAnimation>) } });
             jcall!(rectangleAdjustedAnimation).setWidth(rectWidth.clone());
             jcall!(rectangleAdjustedAnimation).setHeight(rectHeight.clone());
             jcall!(rectangleAdjustedAnimation).setOffsetX(offset.clone());
@@ -171,14 +171,14 @@ impl CommandCurrentSelectionForm {
         }
         adjustedBorder = 4;
         if ({ let java_value = J2MEUtil::isJ2ME(); java_value }) || J2MEUtil::isHTML() {
-            let mut rectangleAdjustedAnimation: Option<Rc<RefCell<RectangleAdjustedAnimation>>> = (self.unSelectedAnimationArray[(index) as usize]).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<RectangleAdjustedAnimation>() }, "ClassCastException: not a RectangleAdjustedAnimation"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<RectangleAdjustedAnimation>) } });
+            let mut rectangleAdjustedAnimation: Option<Rc<RefCell<RectangleAdjustedAnimation>>> = (self.unSelectedAnimationArray[(index) as usize]).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<RectangleAdjustedAnimation>() }, "ClassCastException: not a RectangleAdjustedAnimation"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<RectangleAdjustedAnimation>) } });
             jcall!(rectangleAdjustedAnimation).setWidth(rectWidth.clone());
             jcall!(rectangleAdjustedAnimation).setHeight(rectHeight.clone());
             jcall!(rectangleAdjustedAnimation).setOffsetX(offset.clone());
             jcall!(rectangleAdjustedAnimation).setOffsetY(offset.clone());
             jcall!(rectangleAdjustedAnimation).setBasicColorP(buttonColor.clone());
         } else {
-            let mut rectangleAdjustedAnimation: Option<Rc<RefCell<RectangleFilledAdjustedAnimation>>> = (self.unSelectedAnimationArray[(index) as usize]).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<RectangleFilledAdjustedAnimation>() }, "ClassCastException: not a RectangleFilledAdjustedAnimation"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<RectangleFilledAdjustedAnimation>) } });
+            let mut rectangleAdjustedAnimation: Option<Rc<RefCell<RectangleFilledAdjustedAnimation>>> = (self.unSelectedAnimationArray[(index) as usize]).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<RectangleFilledAdjustedAnimation>() }, "ClassCastException: not a RectangleFilledAdjustedAnimation"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<RectangleFilledAdjustedAnimation>) } });
             jcall!(rectangleAdjustedAnimation).setWidth(rectWidth.clone());
             jcall!(rectangleAdjustedAnimation).setHeight(rectHeight.clone());
             jcall!(rectangleAdjustedAnimation).setOffsetX(offset.clone());
@@ -190,7 +190,7 @@ impl CommandCurrentSelectionForm {
 
     pub fn getSelectedCommand(&mut self) -> Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>> {
         let mut index: i32 = self.base.getSelectedIndex();
-        let mut commandTextItem: Option<Rc<RefCell<CommandTextItem>>> = (self.get(index.clone())).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<CommandTextItem>() }, "ClassCastException: not a CommandTextItem"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<CommandTextItem>) } });
+        let mut commandTextItem: Option<Rc<RefCell<CommandTextItem>>> = (self.get(index.clone())).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<CommandTextItem>() }, "ClassCastException: not a CommandTextItem"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<CommandTextItem>) } });
         return jcall!(commandTextItem).getCommand();
     }
     

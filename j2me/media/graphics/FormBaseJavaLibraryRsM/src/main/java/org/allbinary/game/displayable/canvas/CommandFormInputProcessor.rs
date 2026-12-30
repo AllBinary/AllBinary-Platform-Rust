@@ -46,7 +46,7 @@ use super::CommandRunnable::CommandRunnable;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -135,7 +135,7 @@ impl CommandFormInputProcessor {
     
 
     pub fn processCommand(&mut self) -> i32 {
-        let mut commandCurrentSelectionForm: Option<Rc<RefCell<CommandCurrentSelectionForm>>> = (self.form).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<CommandCurrentSelectionForm>() }, "ClassCastException: not a CommandCurrentSelectionForm"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<CommandCurrentSelectionForm>) } });
+        let mut commandCurrentSelectionForm: Option<Rc<RefCell<CommandCurrentSelectionForm>>> = (self.form).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<CommandCurrentSelectionForm>() }, "ClassCastException: not a CommandCurrentSelectionForm"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<CommandCurrentSelectionForm>) } });
         let mut command: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>> = jcall!(commandCurrentSelectionForm).getSelectedCommand();
         { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(command).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), self.PROCESS_COMMAND.clone(),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         let mut features: Option<Rc<RefCell<Features>>> = Features::getInstance();

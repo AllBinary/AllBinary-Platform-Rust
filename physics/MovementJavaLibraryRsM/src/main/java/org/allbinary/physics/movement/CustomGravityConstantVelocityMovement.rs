@@ -27,7 +27,7 @@ use super::BasicConstantVelocityMovement::BasicConstantVelocityMovement;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -62,7 +62,7 @@ impl CustomGravityConstantVelocityMovement {
     pub fn process(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn>>>) {
         { let java_arguments = (layer.clone(),); self.base.process(java_arguments.0) };
         { let java_receiver = self.gravityUtil.clone(); let java_arguments = (self.getVelocityProperties(), self.customGravity.clone(),); jcall!(java_receiver).process(java_arguments.0, java_arguments.1); };
-        let mut velocityProperties: Option<Rc<RefCell<VelocityProperties>>> = (self.getVelocityProperties()).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<VelocityProperties>() }, "ClassCastException: not a VelocityProperties"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<VelocityProperties>) } });
+        let mut velocityProperties: Option<Rc<RefCell<VelocityProperties>>> = (self.getVelocityProperties()).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<VelocityProperties>() }, "ClassCastException: not a VelocityProperties"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<VelocityProperties>) } });
         jcall!(velocityProperties).limitMaxYForwardVelocity();
     }
 }

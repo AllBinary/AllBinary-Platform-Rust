@@ -31,7 +31,7 @@ use super::DestroyedEventListenerInterface::DestroyedEventListenerInterface;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -93,7 +93,7 @@ impl DestroyedEventHandler {
             while { index -= 1; index } >= 0 {
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 let mut collidableDestroyableDamageableLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>> = { let erased = (jcall!(self.list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayer>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>) }) };
-                { let java_arguments = ((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<DestroyedEvent>() }, "ClassCastException: not a DestroyedEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<DestroyedEvent>) } }),); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::onDestroyed(jcall!(collidableDestroyableDamageableLayer), java_arguments.0) };
+                { let java_arguments = ((eventObject).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<DestroyedEvent>() }, "ClassCastException: not a DestroyedEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<DestroyedEvent>) } }),); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::onDestroyed(jcall!(collidableDestroyableDamageableLayer), java_arguments.0) };
             })) {
                 Ok(_) => {}
                 Err(e) => {
@@ -111,7 +111,7 @@ impl DestroyedEventHandler {
     // throws Exception
     pub fn process(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
         let mut destroyedEventListenerInterface: Option<Rc<RefCell<dyn DestroyedEventListenerInterface>>> = { let source = (eventListenerInterface).clone(); source.as_ref().map(|reference| crate::java::lang::JavaSelf::java_interface_cast::<dyn DestroyedEventListenerInterface, _>(&source).expect("ClassCastException: incompatible Java interface")) };
-        jcall!(destroyedEventListenerInterface).onDestroyed((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<DestroyedEvent>() }, "ClassCastException: not a DestroyedEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<DestroyedEvent>) } }));
+        jcall!(destroyedEventListenerInterface).onDestroyed((eventObject).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<DestroyedEvent>() }, "ClassCastException: not a DestroyedEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<DestroyedEvent>) } }));
     }
     
 
@@ -122,7 +122,7 @@ impl DestroyedEventHandler {
             while { index -= 1; index } >= 0 {
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 let mut collidableDestroyableDamageableLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>> = { let erased = (jcall!(({ let java_field = jcall!(sharedReceiver).list.clone(); java_field })).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayer>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>) }) };
-                { let java_arguments = ((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<DestroyedEvent>() }, "ClassCastException: not a DestroyedEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<DestroyedEvent>) } }),); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::onDestroyed(jcall!(collidableDestroyableDamageableLayer), java_arguments.0) };
+                { let java_arguments = ((eventObject).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<DestroyedEvent>() }, "ClassCastException: not a DestroyedEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<DestroyedEvent>) } }),); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::onDestroyed(jcall!(collidableDestroyableDamageableLayer), java_arguments.0) };
             })) {
                 Ok(_) => {}
                 Err(e) => {
@@ -140,7 +140,7 @@ impl DestroyedEventHandler {
     // throws Exception
     pub fn processOnReference(mut sharedReceiver: Option<Rc<RefCell<DestroyedEventHandler>>>, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
         let mut destroyedEventListenerInterface: Option<Rc<RefCell<dyn DestroyedEventListenerInterface>>> = { let source = (eventListenerInterface).clone(); source.as_ref().map(|reference| crate::java::lang::JavaSelf::java_interface_cast::<dyn DestroyedEventListenerInterface, _>(&source).expect("ClassCastException: incompatible Java interface")) };
-        jcall!(destroyedEventListenerInterface).onDestroyed((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<DestroyedEvent>() }, "ClassCastException: not a DestroyedEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<DestroyedEvent>) } }));
+        jcall!(destroyedEventListenerInterface).onDestroyed((eventObject).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<DestroyedEvent>() }, "ClassCastException: not a DestroyedEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<DestroyedEvent>) } }));
     }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)

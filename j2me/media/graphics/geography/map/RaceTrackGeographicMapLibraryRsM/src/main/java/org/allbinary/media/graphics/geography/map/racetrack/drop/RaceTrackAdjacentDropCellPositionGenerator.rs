@@ -47,7 +47,7 @@ use super::RaceTrackDropCellPositionGenerator::RaceTrackDropCellPositionGenerato
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -108,7 +108,7 @@ impl RaceTrackAdjacentDropCellPositionGenerator {
             let mut index: i32 = (self.surroundingCellPositions.len() as i32).clone();
             while { index -= 1; index } >= 0 {
             geographicMapCellPosition = { let java_value = (self.surroundingCellPositions[(index) as usize]).clone(); java_value }.clone();
-            raceTrackGeographicMapCellType = { let java_value = ((jcall!(self.raceTrackGeographicMap).getCellTypeAt(geographicMapCellPosition.clone())).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<RaceTrackGeographicMapCellType>() }, "ClassCastException: not a RaceTrackGeographicMapCellType"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<RaceTrackGeographicMapCellType>) } })).clone(); java_value };
+            raceTrackGeographicMapCellType = { let java_value = ((jcall!(self.raceTrackGeographicMap).getCellTypeAt(geographicMapCellPosition.clone())).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<RaceTrackGeographicMapCellType>() }, "ClassCastException: not a RaceTrackGeographicMapCellType"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<RaceTrackGeographicMapCellType>) } })).clone(); java_value };
             if !jcall!(raceTrackGeographicMapCellTypeFactory).isPath(raceTrackGeographicMapCellType.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::GeographicMapCellType::GeographicMapCellTypeDyn>>)) {
                 nonRoadGeographicMapCellPosition = geographicMapCellPosition.clone();
                 break;

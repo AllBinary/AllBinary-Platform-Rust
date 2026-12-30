@@ -37,7 +37,7 @@ use super::Feature::Feature;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -117,7 +117,7 @@ impl GameFeatureFormUtil {
         for index in (0..size) {
             let mut item: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Item::ItemDyn>>> = jcall!(form).get(index.clone());
             if crate::java::lang::JavaSelf::java_interface_cast::<crate::org::allbinary::game::configuration::GameConfigurationGauge::GameConfigurationGauge, _>(&(item)).is_some() {
-                jcall!(GameConfigurationUtil::getInstance()).setDefault((item).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<GameConfigurationGauge>() }, "ClassCastException: not a GameConfigurationGauge"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<GameConfigurationGauge>) } }));
+                jcall!(GameConfigurationUtil::getInstance()).setDefault((item).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<GameConfigurationGauge>() }, "ClassCastException: not a GameConfigurationGauge"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<GameConfigurationGauge>) } }));
             } else if crate::java::lang::JavaSelf::java_interface_cast::<dyn crate::javax::microedition::lcdui::ChoiceGroup::ChoiceGroupDyn, _>(&(item)).is_some() {
                 jcall!(GameFeatureUtil::GameFeatureUtil::getInstance()).setDefault((item).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::javax::microedition::lcdui::ChoiceGroup::ChoiceGroupDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class")));
             }

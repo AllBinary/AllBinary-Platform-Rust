@@ -29,7 +29,7 @@ use super::VirtualKeyboardEventListenerInterface::VirtualKeyboardEventListenerIn
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -68,7 +68,7 @@ impl VirtualKeyboardEventHandler {
     // throws Exception
     pub fn process(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
         let mut virtualKeyboardEventListenerInterface: Option<Rc<RefCell<dyn VirtualKeyboardEventListenerInterface>>> = { let source = (eventListenerInterface).clone(); source.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn VirtualKeyboardEventListenerInterface, _>(&source).expect("ClassCastException: incompatible Java interface")) };
-        jcall!(virtualKeyboardEventListenerInterface).onVirtualKeyboardEvent((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<VirtualKeyboardEvent>() }, "ClassCastException: not a VirtualKeyboardEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<VirtualKeyboardEvent>) } }));
+        jcall!(virtualKeyboardEventListenerInterface).onVirtualKeyboardEvent((eventObject).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<VirtualKeyboardEvent>() }, "ClassCastException: not a VirtualKeyboardEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<VirtualKeyboardEvent>) } }));
     }
     
 

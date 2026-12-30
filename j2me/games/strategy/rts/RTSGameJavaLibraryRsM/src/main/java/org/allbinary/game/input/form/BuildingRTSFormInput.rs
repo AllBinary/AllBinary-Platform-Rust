@@ -58,7 +58,7 @@ use super::RTSFormInput::RTSFormInput;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -144,7 +144,7 @@ impl BuildingRTSFormInput {
     
 
     pub fn isDemoLocked(&mut self, mut item: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>) -> bool {
-        let mut factoryItem: Option<Rc<RefCell<LayerInterfaceFactoryImageItem>>> = (item).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<LayerInterfaceFactoryImageItem>() }, "ClassCastException: not a LayerInterfaceFactoryImageItem"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<LayerInterfaceFactoryImageItem>) } });
+        let mut factoryItem: Option<Rc<RefCell<LayerInterfaceFactoryImageItem>>> = (item).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<LayerInterfaceFactoryImageItem>() }, "ClassCastException: not a LayerInterfaceFactoryImageItem"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<LayerInterfaceFactoryImageItem>) } });
         let mut layerInterfaceFactoryInterface: Option<Rc<RefCell<dyn DemoLockedWithCostLayerInterfaceFactoryInterface>>> = { let source = (jcall!(factoryItem).getLayerInterfaceFactoryInterface()).clone(); source.as_ref().map(|reference| crate::java::lang::JavaSelf::java_interface_cast::<dyn DemoLockedWithCostLayerInterfaceFactoryInterface, _>(&source).expect("ClassCastException: incompatible Java interface")) };
         if ({ let java_value = jcall!(LockedUtil::getInstance()).isLocked(); java_value }) && jcall!(layerInterfaceFactoryInterface).isDemoLocked() {
             return true;

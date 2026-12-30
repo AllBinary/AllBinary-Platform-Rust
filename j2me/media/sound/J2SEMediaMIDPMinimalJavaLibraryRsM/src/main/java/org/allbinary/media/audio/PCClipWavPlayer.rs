@@ -43,7 +43,7 @@ use super::NullControl::NullControl;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -189,7 +189,7 @@ impl PCClipWavPlayer {
     
 
     pub fn getVolume(&mut self) -> f32 {
-        let mut masterGainFloatControl: Option<Rc<RefCell<FloatControl>>> = (jcall!(self.clip).getControl(({ let java_field = jcall!(unsafe { crate::javax::sound::sampled::FloatControl::FloatControl_Type.clone() }).MASTER_GAIN.clone(); java_field }).clone())).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<FloatControl>() }, "ClassCastException: not a FloatControl"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<FloatControl>) } });
+        let mut masterGainFloatControl: Option<Rc<RefCell<FloatControl>>> = (jcall!(self.clip).getControl(({ let java_field = jcall!(unsafe { crate::javax::sound::sampled::FloatControl::FloatControl_Type.clone() }).MASTER_GAIN.clone(); java_field }).clone())).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<FloatControl>() }, "ClassCastException: not a FloatControl"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<FloatControl>) } });
         return ((((10.0_f32) as f64).powf((jcall!(masterGainFloatControl).getValue() / 20.0_f32) as f64)) as f32);
     }
     
@@ -198,7 +198,7 @@ impl PCClipWavPlayer {
         if volume < 0.0_f32 || volume > 1.0_f32 {
             panic!("{:?}", format!("{}: {:?}", "IllegalArgumentException", (format!("{}{}", String::from("Volume: "), volume))));
         }
-        let mut masterGainFloatControl: Option<Rc<RefCell<FloatControl>>> = (jcall!(self.clip).getControl(({ let java_field = jcall!(unsafe { crate::javax::sound::sampled::FloatControl::FloatControl_Type.clone() }).MASTER_GAIN.clone(); java_field }).clone())).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<FloatControl>() }, "ClassCastException: not a FloatControl"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<FloatControl>) } });
+        let mut masterGainFloatControl: Option<Rc<RefCell<FloatControl>>> = (jcall!(self.clip).getControl(({ let java_field = jcall!(unsafe { crate::javax::sound::sampled::FloatControl::FloatControl_Type.clone() }).MASTER_GAIN.clone(); java_field }).clone())).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<FloatControl>() }, "ClassCastException: not a FloatControl"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<FloatControl>) } });
         jcall!(masterGainFloatControl).setValue(20.0_f32 * ((((volume.clone()) as f64).log10()) as f32));
     }
     

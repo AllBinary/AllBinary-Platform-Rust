@@ -36,7 +36,7 @@ use super::InputMapping::InputMapping;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -133,7 +133,7 @@ impl InputToGameKeyMapping {
     pub fn set(&mut self, mut input: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>, mut mappedToInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>) {
         let mut id: i32 = jcall!(mappedToInput).getId();
         if id >= 0 && id < (self.platformToGameKeyMapping.len() as i32) {
-            { let java_index = (id) as usize; self.platformToGameKeyMapping[java_index] = (input).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<GameKey>() }, "ClassCastException: not a GameKey"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<GameKey>) } }); };
+            { let java_index = (id) as usize; self.platformToGameKeyMapping[java_index] = (input).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<GameKey>() }, "ClassCastException: not a GameKey"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<GameKey>) } }); };
         }
     }
     

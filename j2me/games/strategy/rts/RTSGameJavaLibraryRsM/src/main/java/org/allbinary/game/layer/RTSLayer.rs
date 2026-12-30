@@ -79,7 +79,7 @@ use super::SelectionHudPaintable::SelectionHudPaintable;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -321,7 +321,7 @@ impl RTSLayer {
         let mut geographicMapCompositeInterface: Option<Rc<RefCell<dyn GeographicMapCompositeInterface>>> = { let reference = (self.allBinaryGameLayerManagerP).clone(); reference.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn GeographicMapCompositeInterface, _>(&reference).expect("ClassCastException: unregistered Java interface")) };
         let mut geographicMapInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::graphics::geography::map::BasicGeographicMap::BasicGeographicMapDyn>>> = jcall!(geographicMapCompositeInterface).getGeographicMapInterface()[(0) as usize].clone();
         let mut tiledLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryTiledLayer::AllBinaryTiledLayerDyn>>> = { let java_arguments = (); crate::org::allbinary::media::graphics::geography::map::SimpleGeographicMap::SimpleGeographicMapDyn::getAllBinaryTiledLayer(jcall!(geographicMapInterface)) };
-        let mut viewPosition2: Option<Rc<RefCell<TileLayerPositionIntoViewPosition>>> = ({ let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getViewPosition(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<TileLayerPositionIntoViewPosition>() }, "ClassCastException: not a TileLayerPositionIntoViewPosition"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<TileLayerPositionIntoViewPosition>) } });
+        let mut viewPosition2: Option<Rc<RefCell<TileLayerPositionIntoViewPosition>>> = ({ let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getViewPosition(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<TileLayerPositionIntoViewPosition>() }, "ClassCastException: not a TileLayerPositionIntoViewPosition"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<TileLayerPositionIntoViewPosition>) } });
         jcall!(viewPosition2).setTiledLayer(tiledLayer.clone());
         { let java_arguments = (geographicMapInterface.clone(),); crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn::updateWaypointBehavior(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::RTSLayer::RTSLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
     }

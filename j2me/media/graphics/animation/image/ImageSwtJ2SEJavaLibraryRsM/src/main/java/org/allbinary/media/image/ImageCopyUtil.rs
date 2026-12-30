@@ -40,7 +40,7 @@ use crate::java::lang::Exception::*;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -132,10 +132,10 @@ impl ImageCopyUtil {
         }
         let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = None;
         if jcall!(originalImage2).isMutable() {
-            let mut originalMutableImage: Option<Rc<RefCell<SwtMutableImage>>> = (originalImage2).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtMutableImage>() }, "ClassCastException: not a SwtMutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtMutableImage>) } });
+            let mut originalMutableImage: Option<Rc<RefCell<SwtMutableImage>>> = (originalImage2).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtMutableImage>() }, "ClassCastException: not a SwtMutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtMutableImage>) } });
             image = { let java_value = (SwtMutableImage::new1_Image(SwtDeviceComponent::createImage_ImageData(jcall!(({ let java_field = jcall!(originalMutableImage).image.clone(); java_field })).getImageData())).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>)).clone(); java_value };
         } else {
-            let mut originalImmutableImage: Option<Rc<RefCell<SwtImmutableImage>>> = (originalImage2).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtImmutableImage>() }, "ClassCastException: not a SwtImmutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtImmutableImage>) } });
+            let mut originalImmutableImage: Option<Rc<RefCell<SwtImmutableImage>>> = (originalImage2).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtImmutableImage>() }, "ClassCastException: not a SwtImmutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtImmutableImage>) } });
             image = { let java_value = (SwtMutableImage::new1_Image(SwtDeviceComponent::createImage_ImageData(jcall!(({ let java_field = jcall!(originalImmutableImage).image.clone(); java_field })).getImageData())).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>)).clone(); java_value };
         }
         image = { let java_value = (SwtOpenGLESImageBridge::SwtOpenGLESImageBridge::addImage(self.openGLUtil.clone(), image.clone())).clone(); java_value };
@@ -161,7 +161,7 @@ impl ImageCopyUtil {
         }
         let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = None;
         if jcall!(originalImage2).isMutable() && mutable {
-            let mut originalMutableImage: Option<Rc<RefCell<SwtMutableImage>>> = (originalImage2).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtMutableImage>() }, "ClassCastException: not a SwtMutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtMutableImage>) } });
+            let mut originalMutableImage: Option<Rc<RefCell<SwtMutableImage>>> = (originalImage2).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtMutableImage>() }, "ClassCastException: not a SwtMutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtMutableImage>) } });
             if jcall!(originalMutableImage).getImage().is_some() {
                 let mut imageData2: Option<Rc<RefCell<ImageData>>> = jcall!(({ let java_field = jcall!(originalMutableImage).image.clone(); java_field })).getImageData();
                 let mut imageData: Option<Rc<RefCell<ImageData>>> = jcall!(imageData2).scaledTo(width.clone(), height.clone());
@@ -170,7 +170,7 @@ impl ImageCopyUtil {
                 image = { let java_value = (SwtMutableImage::new2(jcall!(originalMutableImage).getName(), PostLoadSwtMutableImageProcessor::new(originalMutableImage.clone()).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::PostLoadImageProcessor::PostLoadImageProcessorDyn>>)).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>)).clone(); java_value };
             }
         } else {
-            let mut originalImmutableImage: Option<Rc<RefCell<SwtImmutableImage>>> = (originalImage2).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtImmutableImage>() }, "ClassCastException: not a SwtImmutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtImmutableImage>) } });
+            let mut originalImmutableImage: Option<Rc<RefCell<SwtImmutableImage>>> = (originalImage2).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtImmutableImage>() }, "ClassCastException: not a SwtImmutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtImmutableImage>) } });
             if jcall!(originalImmutableImage).getImage().is_some() {
                 let mut imageData2: Option<Rc<RefCell<ImageData>>> = jcall!(({ let java_field = jcall!(originalImmutableImage).image.clone(); java_field })).getImageData();
                 if width > 0 && height > 0 {
@@ -225,7 +225,7 @@ impl ImageCopyUtil {
                 jcall!(openGLESImageProperties).scaleY = (jcall!(openGLESImageProperties).scaleY2).clone();
                 if jcall!(image).getName().starts_with(&self.INFORMATION.clone()) {
                     jcall!(openGLESImage).as_OpenGLESImage_mut().openGLESImageTranslate = OpenGLESDeviceImageTranslate::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImageTranslate::OpenGLESImageTranslateDyn>>);
-                    let mut openGLESDeviceImageTranslate: Option<Rc<RefCell<OpenGLESDeviceImageTranslate>>> = (({ let java_field = jcall!(openGLESImage).as_OpenGLESImage_mut().openGLESImageTranslate.clone(); java_field })).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<OpenGLESDeviceImageTranslate>() }, "ClassCastException: not a OpenGLESDeviceImageTranslate"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<OpenGLESDeviceImageTranslate>) } });
+                    let mut openGLESDeviceImageTranslate: Option<Rc<RefCell<OpenGLESDeviceImageTranslate>>> = (({ let java_field = jcall!(openGLESImage).as_OpenGLESImage_mut().openGLESImageTranslate.clone(); java_field })).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<OpenGLESDeviceImageTranslate>() }, "ClassCastException: not a OpenGLESDeviceImageTranslate"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<OpenGLESDeviceImageTranslate>) } });
                     jcall!(openGLESDeviceImageTranslate).translateX = ((jcall!(displayInfoSingleton).getLastWidth()) as f32) / 1.4_f32 / ({ let java_field = jcall!(openGLESImageProperties).scaleX.clone(); java_field });
                     jcall!(openGLESDeviceImageTranslate).translateY = ((jcall!(displayInfoSingleton).getLastHeight() / 4) as f32) / ({ let java_field = jcall!(openGLESImageProperties).scaleY.clone(); java_field });
                     jcall!(openGLESImageProperties).scaleX = ({ let java_field = jcall!(openGLESImageProperties).scaleX.clone(); java_field }) * 0.25_f32;
@@ -235,7 +235,7 @@ impl ImageCopyUtil {
                     jcall!(openGLESImageProperties).scaleY = ({ let java_field = jcall!(openGLESImageProperties).scaleY.clone(); java_field }) * 0.75_f32;
                     if jcall!(image).getName().starts_with(&self.LEADERBOARD.clone()) {
                         jcall!(openGLESImage).as_OpenGLESImage_mut().openGLESImageTranslate = OpenGLESDeviceImageTranslate::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImageTranslate::OpenGLESImageTranslateDyn>>);
-                        let mut openGLESDeviceImageTranslate: Option<Rc<RefCell<OpenGLESDeviceImageTranslate>>> = (({ let java_field = jcall!(openGLESImage).as_OpenGLESImage_mut().openGLESImageTranslate.clone(); java_field })).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<OpenGLESDeviceImageTranslate>() }, "ClassCastException: not a OpenGLESDeviceImageTranslate"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<OpenGLESDeviceImageTranslate>) } });
+                        let mut openGLESDeviceImageTranslate: Option<Rc<RefCell<OpenGLESDeviceImageTranslate>>> = (({ let java_field = jcall!(openGLESImage).as_OpenGLESImage_mut().openGLESImageTranslate.clone(); java_field })).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<OpenGLESDeviceImageTranslate>() }, "ClassCastException: not a OpenGLESDeviceImageTranslate"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<OpenGLESDeviceImageTranslate>) } });
                         jcall!(openGLESDeviceImageTranslate).translateX = ((-jcall!(displayInfoSingleton).getLastWidth() / 40) as f32) / ({ let java_field = jcall!(openGLESImageProperties).scaleX.clone(); java_field });
                     }
                     if jcall!(image).getName().starts_with(&self.LEADERBOARD.clone()) {
@@ -248,7 +248,7 @@ impl ImageCopyUtil {
             }
         } else {
             if jcall!(originalImage2).isMutable() && mutable {
-                let mut originalMutableImage: Option<Rc<RefCell<SwtMutableImage>>> = (originalImage2).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtMutableImage>() }, "ClassCastException: not a SwtMutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtMutableImage>) } });
+                let mut originalMutableImage: Option<Rc<RefCell<SwtMutableImage>>> = (originalImage2).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtMutableImage>() }, "ClassCastException: not a SwtMutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtMutableImage>) } });
                 if jcall!(originalMutableImage).getImage().is_some() {
                     let mut imageData2: Option<Rc<RefCell<ImageData>>> = jcall!(({ let java_field = jcall!(originalMutableImage).image.clone(); java_field })).getImageData();
                     let mut imageData: Option<Rc<RefCell<ImageData>>> = jcall!(imageData2).scaledTo(width.clone(), height.clone());
@@ -257,7 +257,7 @@ impl ImageCopyUtil {
                     image = { let java_value = (SwtMutableImage::new2(jcall!(originalMutableImage).getName(), PostLoadSwtMutableImageProcessor::new(originalMutableImage.clone()).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::PostLoadImageProcessor::PostLoadImageProcessorDyn>>)).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>)).clone(); java_value };
                 }
             } else {
-                let mut originalImmutableImage: Option<Rc<RefCell<SwtImmutableImage>>> = (originalImage2).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtImmutableImage>() }, "ClassCastException: not a SwtImmutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtImmutableImage>) } });
+                let mut originalImmutableImage: Option<Rc<RefCell<SwtImmutableImage>>> = (originalImage2).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtImmutableImage>() }, "ClassCastException: not a SwtImmutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtImmutableImage>) } });
                 if jcall!(originalImmutableImage).getImage().is_some() {
                     let mut imageData2: Option<Rc<RefCell<ImageData>>> = jcall!(({ let java_field = jcall!(originalImmutableImage).image.clone(); java_field })).getImageData();
                     let mut imageData: Option<Rc<RefCell<ImageData>>> = jcall!(imageData2).scaledTo(width.clone(), height.clone());
@@ -291,7 +291,7 @@ impl ImageCopyUtil {
         let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = self.createImageWH(originalImage.clone(), newWidth.clone(), newHeight.clone(), true);
         if jcall!(image).isMutable() {
             let mut originalImageData: Option<Rc<RefCell<ImageData>>> = jcall!(({ let java_object = (jcall!(originalImage).getImage()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>>().expect("ClassCastException").clone()) })).getImageData();
-            let mut mutableImage2: Option<Rc<RefCell<SwtMutableImage>>> = (image).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtMutableImage>() }, "ClassCastException: not a SwtMutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtMutableImage>) } });
+            let mut mutableImage2: Option<Rc<RefCell<SwtMutableImage>>> = (image).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtMutableImage>() }, "ClassCastException: not a SwtMutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtMutableImage>) } });
             let mut halfWidthDelta: i32 = (newWidth - jcall!(originalImage).getWidth()) / 2;
             let mut halfHeightDelta: i32 = (newHeight - jcall!(originalImage).getHeight()) / 2;
             let mut originalPixelArray: Vec<i32> = vec![0; (jcall!(originalImage).getWidth() * jcall!(originalImage).getHeight()) as usize];
@@ -309,7 +309,7 @@ impl ImageCopyUtil {
             jcall!(jcall!(({ let java_object = (jcall!(mutableImage2).getImage()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>>().expect("ClassCastException").clone()) })).getImageData()).setPixels_int_int_int_intArray_int(0, 0, jcall!(image).getWidth(), newPixelArray.clone(), 0);
             return image.clone();
         } else {
-            let mut originalImmutableImage: Option<Rc<RefCell<SwtImmutableImage>>> = (image).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtImmutableImage>() }, "ClassCastException: not a SwtImmutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtImmutableImage>) } });
+            let mut originalImmutableImage: Option<Rc<RefCell<SwtImmutableImage>>> = (image).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<SwtImmutableImage>() }, "ClassCastException: not a SwtImmutableImage"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<SwtImmutableImage>) } });
             let mut originalImageData: Option<Rc<RefCell<ImageData>>> = jcall!(({ let java_object = (jcall!(originalImage).getImage()).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>>().expect("ClassCastException").clone()) })).getImageData();
             let mut halfWidthDelta: i32 = (newWidth - jcall!(originalImage).getWidth()) / 2;
             let mut halfHeightDelta: i32 = (newHeight - jcall!(originalImage).getHeight()) / 2;

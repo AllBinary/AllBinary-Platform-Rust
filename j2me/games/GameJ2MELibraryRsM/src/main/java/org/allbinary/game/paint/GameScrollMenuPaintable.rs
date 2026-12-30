@@ -32,7 +32,7 @@ use super::MainGameDemoStatePaintable::MainGameDemoStatePaintable;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -81,8 +81,8 @@ impl GameScrollMenuPaintable {
     
 
     pub fn setColor(&mut self, mut basicColor: Option<Rc<RefCell<BasicColor>>>) {
-        let mut mainGameDemoStatePaintable: Option<Rc<RefCell<MainGameDemoStatePaintable>>> = ({ let java_arguments = (); crate::org::allbinary::game::paint::BasicGameDemoPaintable::BasicGameDemoPaintableDyn::getMainDemoStatePaintable(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::paint::GameScrollMenuPaintable::GameScrollMenuPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<MainGameDemoStatePaintable>() }, "ClassCastException: not a MainGameDemoStatePaintable"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<MainGameDemoStatePaintable>) } });
-        let mut formPaintable: Option<Rc<RefCell<FormPaintable>>> = (jcall!(mainGameDemoStatePaintable).getMenuPaintableInterface()).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<FormPaintable>() }, "ClassCastException: not a FormPaintable"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<FormPaintable>) } });
+        let mut mainGameDemoStatePaintable: Option<Rc<RefCell<MainGameDemoStatePaintable>>> = ({ let java_arguments = (); crate::org::allbinary::game::paint::BasicGameDemoPaintable::BasicGameDemoPaintableDyn::getMainDemoStatePaintable(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::paint::GameScrollMenuPaintable::GameScrollMenuPaintableDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<MainGameDemoStatePaintable>() }, "ClassCastException: not a MainGameDemoStatePaintable"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<MainGameDemoStatePaintable>) } });
+        let mut formPaintable: Option<Rc<RefCell<FormPaintable>>> = (jcall!(mainGameDemoStatePaintable).getMenuPaintableInterface()).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<FormPaintable>() }, "ClassCastException: not a FormPaintable"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<FormPaintable>) } });
         let mut scrollSelectionForm: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn>>> = (jcall!(formPaintable).getForm()).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"));
         jcall!(jcall!(mainGameDemoStatePaintable).getOwnershipPaintableInterface()).setBasicColorP(basicColor.clone());
         jcall!(scrollSelectionForm).setButtonBasicColor(basicColor.clone());

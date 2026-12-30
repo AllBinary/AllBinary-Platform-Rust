@@ -30,7 +30,7 @@ use super::AnalogControllerConfigurationEvent::AnalogControllerConfigurationEven
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -89,7 +89,7 @@ impl AnalogControllerConfigurationEventHandler {
             while { index -= 1; index } >= 0 {
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 let mut playerGameInput: Option<Rc<RefCell<dyn AnalogControllerConfigurationEventListenerInterface>>> = { let java_object = (jcall!(self.list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); java_object.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } object.borrow().downcast_ref::<Option<Rc<RefCell<dyn AnalogControllerConfigurationEventListenerInterface>>>>().expect("ClassCastException").clone() }) };
-                jcall!(playerGameInput).onAnalogControllerConfigurationEvent((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<AnalogControllerConfigurationEvent>() }, "ClassCastException: not a AnalogControllerConfigurationEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<AnalogControllerConfigurationEvent>) } }));
+                jcall!(playerGameInput).onAnalogControllerConfigurationEvent((eventObject).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<AnalogControllerConfigurationEvent>() }, "ClassCastException: not a AnalogControllerConfigurationEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<AnalogControllerConfigurationEvent>) } }));
             })) {
                 Ok(_) => {}
                 Err(e) => {
@@ -107,7 +107,7 @@ impl AnalogControllerConfigurationEventHandler {
     // throws Exception
     pub fn process(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
         let mut analogControllerConfigurationEventListenerInterface: Option<Rc<RefCell<dyn AnalogControllerConfigurationEventListenerInterface>>> = ({ let source = (eventListenerInterface).clone(); source.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn AnalogControllerConfigurationEventListenerInterface, _>(&source).expect("ClassCastException: incompatible Java interface")) });
-        jcall!(analogControllerConfigurationEventListenerInterface).onAnalogControllerConfigurationEvent((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<AnalogControllerConfigurationEvent>() }, "ClassCastException: not a AnalogControllerConfigurationEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<AnalogControllerConfigurationEvent>) } }));
+        jcall!(analogControllerConfigurationEventListenerInterface).onAnalogControllerConfigurationEvent((eventObject).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<AnalogControllerConfigurationEvent>() }, "ClassCastException: not a AnalogControllerConfigurationEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<AnalogControllerConfigurationEvent>) } }));
     }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)

@@ -27,7 +27,7 @@ use super::MotionGestureEvent::MotionGestureEvent;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -60,7 +60,7 @@ impl BasicMotionGesturesHandler {
     // throws Exception
     pub fn process(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
         let mut baseMotionGestureEventListener: Option<Rc<RefCell<dyn BaseMotionGestureEventListener>>> = { let source = (eventListenerInterface).clone(); source.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn BaseMotionGestureEventListener, _>(&source).expect("ClassCastException: incompatible Java interface")) };
-        jcall!(baseMotionGestureEventListener).onMotionGestureEvent((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<MotionGestureEvent>() }, "ClassCastException: not a MotionGestureEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<MotionGestureEvent>) } }));
+        jcall!(baseMotionGestureEventListener).onMotionGestureEvent((eventObject).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<MotionGestureEvent>() }, "ClassCastException: not a MotionGestureEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<MotionGestureEvent>) } }));
     }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)

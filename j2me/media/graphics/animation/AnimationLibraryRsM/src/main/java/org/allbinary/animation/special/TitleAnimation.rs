@@ -31,7 +31,7 @@ use super::SpecialAnimation::SpecialAnimation;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -121,7 +121,7 @@ impl TitleAnimation {
     pub fn nextFrame(&mut self) {
         let mut currentTime: i64 = jcall!(self.systemWrapper).currentTimeMillis();
         let mut totalTimeElapsed: i64 = currentTime - self.lastFrameStartTime;
-        let mut indexedAnimationBehavior: Option<Rc<RefCell<IndexedAnimationBehavior>>> = ({ let java_arguments = (); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::getAnimationBehavior(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::special::TitleAnimation::TitleAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<IndexedAnimationBehavior>() }, "ClassCastException: not a IndexedAnimationBehavior"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<IndexedAnimationBehavior>) } });
+        let mut indexedAnimationBehavior: Option<Rc<RefCell<IndexedAnimationBehavior>>> = ({ let java_arguments = (); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::getAnimationBehavior(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::special::TitleAnimation::TitleAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<IndexedAnimationBehavior>() }, "ClassCastException: not a IndexedAnimationBehavior"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<IndexedAnimationBehavior>) } });
         if totalTimeElapsed > ({ let java_field = jcall!(indexedAnimationBehavior).frameDelayTime.clone(); java_field }) {
             { let java_arguments = (); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::previousFrame(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::special::TitleAnimation::TitleAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
             self.lastFrameStartTime = currentTime.clone();
@@ -133,7 +133,7 @@ impl TitleAnimation {
     
 
     pub fn isComplete(&mut self) -> bool {
-        let mut indexedAnimationBehavior: Option<Rc<RefCell<IndexedAnimationBehavior>>> = ({ let java_arguments = (); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::getAnimationBehavior(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::special::TitleAnimation::TitleAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<IndexedAnimationBehavior>() }, "ClassCastException: not a IndexedAnimationBehavior"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<IndexedAnimationBehavior>) } });
+        let mut indexedAnimationBehavior: Option<Rc<RefCell<IndexedAnimationBehavior>>> = ({ let java_arguments = (); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::getAnimationBehavior(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::special::TitleAnimation::TitleAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<IndexedAnimationBehavior>() }, "ClassCastException: not a IndexedAnimationBehavior"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<IndexedAnimationBehavior>) } });
         if ({ let java_field = jcall!(indexedAnimationBehavior).loopTotal.clone(); java_field }) == -1 || ({ let java_field = jcall!(indexedAnimationBehavior).loopIndex.clone(); java_field }) < ({ let java_field = jcall!(indexedAnimationBehavior).loopTotal.clone(); java_field }) || { let java_arguments = (); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::getFrame(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::special::TitleAnimation::TitleAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) } != 0 {
             return false;
         } else {
@@ -175,7 +175,7 @@ impl TitleAnimation {
 
     pub fn reset(&mut self) {
         { let java_arguments = (); crate::org::allbinary::animation::special::SpecialAnimation::SpecialAnimationDyn::setLastFrame(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::special::TitleAnimation::TitleAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
-        let mut indexedAnimationBehavior: Option<Rc<RefCell<IndexedAnimationBehavior>>> = (({ let java_arguments = (); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::getAnimationBehavior(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::special::TitleAnimation::TitleAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<IndexedAnimationBehavior>() }, "ClassCastException: not a IndexedAnimationBehavior"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<IndexedAnimationBehavior>) } }));
+        let mut indexedAnimationBehavior: Option<Rc<RefCell<IndexedAnimationBehavior>>> = (({ let java_arguments = (); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::getAnimationBehavior(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::animation::special::TitleAnimation::TitleAnimationDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<IndexedAnimationBehavior>() }, "ClassCastException: not a IndexedAnimationBehavior"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<IndexedAnimationBehavior>) } }));
         { let java_arguments = (); crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn::reset(jcall!(indexedAnimationBehavior)) };
     }
     

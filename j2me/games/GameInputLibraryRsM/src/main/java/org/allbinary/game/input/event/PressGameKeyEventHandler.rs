@@ -32,7 +32,7 @@ use super::PressGameKeyEventListenerInterface::PressGameKeyEventListenerInterfac
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -91,7 +91,7 @@ impl PressGameKeyEventHandler {
             while { index -= 1; index } >= 0 {
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 let mut playerGameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>>> = { let erased = (jcall!(self.list).as_BasicArrayList_mut().objectArray[(index) as usize]).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInput>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>>) }) };
-                jcall!(playerGameInput).onPressGameKeyEvent((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<GameKeyEvent>() }, "ClassCastException: not a GameKeyEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<GameKeyEvent>) } }));
+                jcall!(playerGameInput).onPressGameKeyEvent((eventObject).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<GameKeyEvent>() }, "ClassCastException: not a GameKeyEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<GameKeyEvent>) } }));
             })) {
                 Ok(_) => {}
                 Err(e) => {
@@ -109,7 +109,7 @@ impl PressGameKeyEventHandler {
     // throws Exception
     pub fn process(&mut self, mut eventObject: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>>, mut eventListenerInterface: Option<Rc<RefCell<dyn EventListenerInterface>>>) {
         let mut pressGameKeyEventListenerInterface: Option<Rc<RefCell<dyn PressGameKeyEventListenerInterface>>> = ({ let source = (eventListenerInterface).clone(); source.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<dyn PressGameKeyEventListenerInterface, _>(&source).expect("ClassCastException: incompatible Java interface")) });
-        jcall!(pressGameKeyEventListenerInterface).onPressGameKeyEvent((eventObject).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<GameKeyEvent>() }, "ClassCastException: not a GameKeyEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<GameKeyEvent>) } }));
+        jcall!(pressGameKeyEventListenerInterface).onPressGameKeyEvent((eventObject).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<GameKeyEvent>() }, "ClassCastException: not a GameKeyEvent"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<GameKeyEvent>) } }));
     }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)

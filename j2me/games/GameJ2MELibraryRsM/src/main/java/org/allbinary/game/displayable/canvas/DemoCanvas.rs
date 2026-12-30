@@ -132,7 +132,7 @@ use super::DemoGameRunnable::DemoGameRunnable;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -707,7 +707,7 @@ impl DemoCanvas {
         jcall!({ let java_arguments = (); crate::org::allbinary::game::displayable::canvas::DemoCanvas::DemoCanvasDyn::getMenuInputProcessor(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::displayable::canvas::DemoCanvas::DemoCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).processInputList();
         { let java_arguments = (); crate::org::allbinary::game::displayable::canvas::DemoCanvas::DemoCanvasDyn::preDemoProcess(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::displayable::canvas::DemoCanvas::DemoCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
         if self.state == 0 {
-            let mut indexedAnimationBehavior: Option<Rc<RefCell<IndexedAnimationBehavior>>> = ((jcall!({ let java_arguments = (); crate::org::allbinary::game::displayable::canvas::DemoCanvas::DemoCanvasDyn::getSpecialAnimationInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::displayable::canvas::DemoCanvas::DemoCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).getAnimationBehavior()).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<IndexedAnimationBehavior>() }, "ClassCastException: not a IndexedAnimationBehavior"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<IndexedAnimationBehavior>) } }));
+            let mut indexedAnimationBehavior: Option<Rc<RefCell<IndexedAnimationBehavior>>> = ((jcall!({ let java_arguments = (); crate::org::allbinary::game::displayable::canvas::DemoCanvas::DemoCanvasDyn::getSpecialAnimationInterface(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::displayable::canvas::DemoCanvas::DemoCanvasDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) }).getAnimationBehavior()).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<IndexedAnimationBehavior>() }, "ClassCastException: not a IndexedAnimationBehavior"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<IndexedAnimationBehavior>) } }));
             if ({ let java_field = jcall!(indexedAnimationBehavior).loopIndex.clone(); java_field }) < 1 {
                 jcall!(self.timeDelayHelper).setStartTimeTNT();
             }
@@ -1091,7 +1091,7 @@ impl DemoCanvas {
         jcall!({ let receiver = jcall!(sharedReceiver).getMenuInputProcessor(); receiver }).processInputList();
         jcall!(sharedReceiver).preDemoProcess();
         if ({ let java_field = jcall!(sharedReceiver).as_DemoCanvas_mut().state.clone(); java_field }) == 0 {
-            let mut indexedAnimationBehavior: Option<Rc<RefCell<IndexedAnimationBehavior>>> = ((jcall!({ let receiver = jcall!(sharedReceiver).getSpecialAnimationInterface(); receiver }).getAnimationBehavior()).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<IndexedAnimationBehavior>() }, "ClassCastException: not a IndexedAnimationBehavior"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<IndexedAnimationBehavior>) } }));
+            let mut indexedAnimationBehavior: Option<Rc<RefCell<IndexedAnimationBehavior>>> = ((jcall!({ let receiver = jcall!(sharedReceiver).getSpecialAnimationInterface(); receiver }).getAnimationBehavior()).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<IndexedAnimationBehavior>() }, "ClassCastException: not a IndexedAnimationBehavior"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<IndexedAnimationBehavior>) } }));
             if ({ let java_field = jcall!(indexedAnimationBehavior).loopIndex.clone(); java_field }) < 1 {
                 jcall!(({ let java_field = jcall!(sharedReceiver).as_DemoCanvas_mut().timeDelayHelper.clone(); java_field })).setStartTimeTNT();
             }

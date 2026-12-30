@@ -50,7 +50,7 @@ use super::ScoreComparator::ScoreComparator;
 // Borrows the object of a Java reference
 macro_rules! jcall {
     ($value:expr) => {
-        $value.as_ref().expect("null reference").borrow_mut()
+        { #[cfg(allbinary_desktop)] { unsafe { &mut *$value.as_ref().expect("null reference").as_ptr() } } #[cfg(not(allbinary_desktop))] { $value.as_ref().expect("null reference").borrow_mut() } }
     };
 }
 
@@ -165,7 +165,7 @@ impl RecordStoreHighScores {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             recordStore = { let java_value = (RecordStore::openRecordStore({ let java_argument = { let java_arguments = (self.abeClientInformation.clone(),); self.getRecordId(java_arguments.0) }; java_argument }, true)).clone(); java_value };
             let mut recordEnum: Option<Rc<RefCell<dyn RecordEnumeration>>> = { use crate::org::microemu::util::RecordStoreImpl::RecordStoreImpl; let receiver = (recordStore).clone(); if let Some(store) = crate::java::lang::JavaSelf::java_interface_cast::<RecordStoreImpl, _>(&receiver) { RecordStoreImpl::enumerateRecordsOnReference(Some(store), unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordFilter::NullRecordFilter_NULL_RECORD_FILTER.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordFilter::RecordFilter>>), crate::org::allbinary::game::configuration::persistance::NullRecordComparator::NullRecordComparator_NULL_RECORD_COMPARATOR.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn RecordComparator>>), true) } else { jcall!(receiver).enumerateRecords(unsafe { crate::org::allbinary::game::configuration::persistance::NullRecordFilter::NullRecordFilter_NULL_RECORD_FILTER.clone() }.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::rms::RecordFilter::RecordFilter>>), crate::org::allbinary::game::configuration::persistance::NullRecordComparator::NullRecordComparator_NULL_RECORD_COMPARATOR.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn RecordComparator>>), true) } };
-            let mut scoreComparator: Option<Rc<RefCell<ScoreComparator>>> = ((self.recordComparatorInterface).clone().map(|reference| { assert!({ let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<ScoreComparator>() }, "ClassCastException: not a ScoreComparator"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<ScoreComparator>) } }));
+            let mut scoreComparator: Option<Rc<RefCell<ScoreComparator>>> = ((self.recordComparatorInterface).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<ScoreComparator>() }, "ClassCastException: not a ScoreComparator"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<ScoreComparator>) } }));
             let mut bestHighScore: Option<Rc<RefCell<HighScore>>> = HighScore::new(-1, String::from("none"), crate::org::allbinary::game::GameInfo::GameInfo_NONE.with(Clone::clone).clone(), { let java_argument = jcall!(scoreComparator).getBestScore(); java_argument });
             let mut recordAsBytes: Vec<i8> = Vec::new();
             let mut byteArrayInputStream: Option<Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>> = None;
