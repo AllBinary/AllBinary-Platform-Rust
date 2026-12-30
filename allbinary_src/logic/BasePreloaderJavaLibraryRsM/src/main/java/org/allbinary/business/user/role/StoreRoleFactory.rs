@@ -33,6 +33,19 @@ pub struct StoreRoleFactory {
     pub subscriberRoles: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
     pub wholesaleRoles: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of StoreRoleFactory
+impl crate::java::lang::JavaCycles::JavaTrace for StoreRoleFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.roles, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.subscriberRoles, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.wholesaleRoles, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.roles);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.subscriberRoles);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.wholesaleRoles);
+    }
+}
 
 pub static StoreRoleFactory_instance: crate::JavaStatic<Option<Rc<RefCell<StoreRoleFactory>>>> = crate::JavaStatic::new(|| StoreRoleFactory::new());
 
@@ -67,7 +80,7 @@ impl StoreRoleFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

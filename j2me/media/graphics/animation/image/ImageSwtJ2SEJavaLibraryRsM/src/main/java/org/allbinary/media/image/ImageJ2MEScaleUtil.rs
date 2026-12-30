@@ -29,6 +29,13 @@ macro_rules! jcall {
 
 pub struct ImageJ2MEScaleUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ImageJ2MEScaleUtil
+impl crate::java::lang::JavaCycles::JavaTrace for ImageJ2MEScaleUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ImageJ2MEScaleUtil_instance: crate::JavaStatic<Option<Rc<RefCell<ImageJ2MEScaleUtil>>>> = crate::JavaStatic::new(|| ImageJ2MEScaleUtil::new());
 

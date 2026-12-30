@@ -55,6 +55,61 @@ pub struct GameKeyFactory {
     pub LEVEL_DOWN: Option<Rc<RefCell<GameKey>>>,
     pub LEVEL_UP: Option<Rc<RefCell<GameKey>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameKeyFactory
+impl crate::java::lang::JavaCycles::JavaTrace for GameKeyFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NONE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.UP, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DOWN, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LEFT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.KEY_POUND, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.KEY_STAR, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.KEY_NUM0, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.KEY_NUM1, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.KEY_NUM2, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.KEY_NUM3, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.KEY_NUM4, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.KEY_NUM5, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.KEY_NUM6, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.KEY_NUM7, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.KEY_NUM8, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.KEY_NUM9, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.GAME_A, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.GAME_B, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.GAME_C, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.GAME_D, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.FIRE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LEVEL_DOWN, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LEVEL_UP, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NONE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.UP);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DOWN);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LEFT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.KEY_POUND);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.KEY_STAR);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.KEY_NUM0);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.KEY_NUM1);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.KEY_NUM2);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.KEY_NUM3);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.KEY_NUM4);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.KEY_NUM5);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.KEY_NUM6);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.KEY_NUM7);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.KEY_NUM8);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.KEY_NUM9);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.GAME_A);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.GAME_B);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.GAME_C);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.GAME_D);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.FIRE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LEVEL_DOWN);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LEVEL_UP);
+    }
+}
 
 pub static mut GameKeyFactory_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -119,7 +174,7 @@ impl GameKeyFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

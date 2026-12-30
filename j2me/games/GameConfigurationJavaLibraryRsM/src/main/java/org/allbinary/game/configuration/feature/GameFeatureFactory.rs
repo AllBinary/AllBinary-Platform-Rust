@@ -45,6 +45,45 @@ pub struct GameFeatureFactory {
     pub COLLISIONS_WITH_SOURCE: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::GameFeature::GameFeatureDyn>>>,
     pub COLLISIONS_FORCED_TWO_DIMENSIONAL: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::GameFeature::GameFeatureDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameFeatureFactory
+impl crate::java::lang::JavaCycles::JavaTrace for GameFeatureFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SOUND, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.MUSIC, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SCREEN_SHAKE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.POST_IMAGE_LOADING_MODIFICATION, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.HEALTH_BARS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DAMAGE_FLOATERS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.GAME_INPUT_LAYER_PROCESSOR, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ARTIFICIAL_INTELLEGENCE_PROCESSOR, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.COLLIDABLE_INTERFACE_LAYER_PROCESSOR, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.TICKABLE_LAYER_PROCESSOR, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.CHEATING, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DROPPED_ITEMS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DROPPED_ITEMS_FROM_DEATH, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.TEST_DESTROYED_LAYER_PROCESSOR, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.COLLISIONS_WITH_SOURCE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.COLLISIONS_FORCED_TWO_DIMENSIONAL, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SOUND);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.MUSIC);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SCREEN_SHAKE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.POST_IMAGE_LOADING_MODIFICATION);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.HEALTH_BARS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DAMAGE_FLOATERS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.GAME_INPUT_LAYER_PROCESSOR);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ARTIFICIAL_INTELLEGENCE_PROCESSOR);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.COLLIDABLE_INTERFACE_LAYER_PROCESSOR);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.TICKABLE_LAYER_PROCESSOR);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.CHEATING);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DROPPED_ITEMS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DROPPED_ITEMS_FROM_DEATH);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.TEST_DESTROYED_LAYER_PROCESSOR);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.COLLISIONS_WITH_SOURCE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.COLLISIONS_FORCED_TWO_DIMENSIONAL);
+    }
+}
 
 pub static GameFeatureFactory_instance: crate::JavaStatic<Option<Rc<RefCell<GameFeatureFactory>>>> = crate::JavaStatic::new(|| GameFeatureFactory::new());
 
@@ -99,7 +138,7 @@ impl GameFeatureFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
 }
 

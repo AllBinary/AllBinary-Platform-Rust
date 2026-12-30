@@ -42,6 +42,19 @@ pub struct VectorRotationGenerator {
     pub vectorAnimationUtil: Option<Rc<RefCell<VectorAnimationUtil>>>,
     pub angleFactory: Option<Rc<RefCell<AngleFactory>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of VectorRotationGenerator
+impl crate::java::lang::JavaCycles::JavaTrace for VectorRotationGenerator {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.vectorAnimationUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.angleFactory, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.vectorAnimationUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.angleFactory);
+    }
+}
 
 pub static VectorRotationGenerator_instance: crate::JavaStatic<Option<Rc<RefCell<VectorRotationGenerator>>>> = crate::JavaStatic::new(|| VectorRotationGenerator::new());
 
@@ -70,7 +83,7 @@ impl VectorRotationGenerator {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 

@@ -40,6 +40,15 @@ pub struct ImageRotationAnimationFactory {
     pub base: BaseImageAnimationFactory,
     pub angleIncrement: i16,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ImageRotationAnimationFactory
+impl crate::java::lang::JavaCycles::JavaTrace for ImageRotationAnimationFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 impl crate::org::allbinary::animation::AnimationInterfaceFactoryInterface::AnimationInterfaceFactoryInterface for ImageRotationAnimationFactory {
     fn getInstance(&mut self, mut instanceId: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> { Self::getInstance(self, instanceId) }
@@ -64,7 +73,7 @@ impl ImageRotationAnimationFactory {
     }
 
     pub fn new(mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut width: i32, mut height: i32, mut dx: i32, mut dy: i32, mut angleIncrement: i16, mut animationBehaviorFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehaviorFactory::AnimationBehaviorFactoryDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(image, width, height, dx, dy, angleIncrement, animationBehaviorFactory)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(image, width, height, dx, dy, angleIncrement, animationBehaviorFactory)))))
     }
     
 

@@ -33,6 +33,13 @@ macro_rules! jcall {
 
 pub struct MotionInputMappingEventListener {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MotionInputMappingEventListener
+impl crate::java::lang::JavaCycles::JavaTrace for MotionInputMappingEventListener {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl InputMappingEventListenerInterface for MotionInputMappingEventListener {
     fn onInputMappingEvent(&mut self, mut inputMappingEvent: Option<Rc<RefCell<InputMappingEvent>>>) { Self::onInputMappingEvent(self, inputMappingEvent) }

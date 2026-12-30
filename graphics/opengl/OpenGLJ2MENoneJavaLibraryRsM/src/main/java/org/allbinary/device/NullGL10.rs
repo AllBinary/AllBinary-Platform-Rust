@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct NullGL10 {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullGL10
+impl crate::java::lang::JavaCycles::JavaTrace for NullGL10 {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static NullGL10_NULL_GL10: crate::JavaStatic<Option<Rc<RefCell<NullGL10>>>> = crate::JavaStatic::new(|| NullGL10::new());
 impl GL10 for NullGL10 {

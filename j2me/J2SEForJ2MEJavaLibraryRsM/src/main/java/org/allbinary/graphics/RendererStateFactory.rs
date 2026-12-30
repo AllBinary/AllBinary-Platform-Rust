@@ -29,6 +29,13 @@ pub struct RendererStateFactory {
     pub loaded: bool,
     pub surfaceChanged: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of RendererStateFactory
+impl crate::java::lang::JavaCycles::JavaTrace for RendererStateFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static RendererStateFactory_instance: crate::JavaStatic<Option<Rc<RefCell<RendererStateFactory>>>> = crate::JavaStatic::new(|| RendererStateFactory::new());
 

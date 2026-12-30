@@ -50,6 +50,21 @@ pub struct PopupMenuInputProcessor {
     pub clickTimeHelper: Option<Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>>,
     pub rectangle: Option<Rc<RefCell<Rectangle>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PopupMenuInputProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for PopupMenuInputProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.rectangleCollisionUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.clickTimeHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.rectangle, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.rectangleCollisionUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.clickTimeHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.rectangle);
+    }
+}
 
 impl crate::org::allbinary::game::input::event::DownGameKeyEventListenerInterface::DownGameKeyEventListenerInterface for PopupMenuInputProcessor {
     fn onDownGameKeyEvent(&mut self, p1: Option<Rc<RefCell<crate::org::allbinary::game::input::event::GameKeyEvent::GameKeyEvent>>>) { crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInput::onDownGameKeyEvent(crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn::as_PlayerGameInput_mut(self), p1) }
@@ -90,7 +105,7 @@ impl PopupMenuInputProcessor {
     }
 
     pub fn new(mut gameKeyEventList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut playerInputId: i32, mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>>>, mut rectangle: Option<Rc<RefCell<Rectangle>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(gameKeyEventList, playerInputId, gameCanvas, rectangle)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(gameKeyEventList, playerInputId, gameCanvas, rectangle)))))
     }
     
 

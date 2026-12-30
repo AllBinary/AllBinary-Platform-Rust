@@ -46,6 +46,15 @@ macro_rules! jcall {
 pub struct TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory {
     pub base: BaseResourceAnimationInterfaceFactoryInterfaceFactory,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory
+impl crate::java::lang::JavaCycles::JavaTrace for TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 impl crate::org::allbinary::animation::resource::FeatureResourceAnimationInterfaceFactoryInterface::FeatureResourceAnimationInterfaceFactoryInterface for TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory {
     fn getHashtable(&mut self) -> Option<Rc<RefCell<crate::org::allbinary::util::ABHashtable::ABHashtable<crate::JavaObject, crate::JavaObject>>>> { crate::org::allbinary::animation::resource::BaseResourceAnimationInterfaceFactoryInterfaceFactory::BaseResourceAnimationInterfaceFactoryInterfaceFactory::getHashtable(crate::org::allbinary::animation::resource::BaseResourceAnimationInterfaceFactoryInterfaceFactory::BaseResourceAnimationInterfaceFactoryInterfaceFactoryDyn::as_BaseResourceAnimationInterfaceFactoryInterfaceFactory_mut(self)) }
@@ -80,7 +89,7 @@ impl TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory {
     }
 
     pub fn new(mut name: String) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(name)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(name)))))
     }
     
 

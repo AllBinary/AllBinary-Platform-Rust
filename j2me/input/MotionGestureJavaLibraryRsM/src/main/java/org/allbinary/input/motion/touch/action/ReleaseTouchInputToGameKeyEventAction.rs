@@ -38,6 +38,17 @@ pub struct ReleaseTouchInputToGameKeyEventAction {
     pub base: GameKeyCompleteMotionGestureInputEvent,
     pub NONE: Option<Rc<RefCell<GameKey>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ReleaseTouchInputToGameKeyEventAction
+impl crate::java::lang::JavaCycles::JavaTrace for ReleaseTouchInputToGameKeyEventAction {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NONE, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NONE);
+    }
+}
 
 pub static mut ReleaseTouchInputToGameKeyEventAction_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 impl crate::org::allbinary::game::input::CompleteMotionGestureInputInterface::CompleteMotionGestureInputInterface for ReleaseTouchInputToGameKeyEventAction {
@@ -84,7 +95,7 @@ impl ReleaseTouchInputToGameKeyEventAction {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
         this
     }

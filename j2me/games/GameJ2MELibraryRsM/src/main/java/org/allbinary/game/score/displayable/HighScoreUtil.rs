@@ -52,8 +52,31 @@ pub struct HighScoreUtil {
     pub highScoresHelper: Option<Rc<RefCell<dyn HighScoresHelperBaseInterface>>>,
     pub firstTime: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HighScoreUtil
+impl crate::java::lang::JavaCycles::JavaTrace for HighScoreUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.highScoresFactoryInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.highScoresArray, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.highScore, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.abeClientInformation, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameInfo, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.highScoresHelper, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.highScoresFactoryInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.highScoresArray);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.highScore);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.abeClientInformation);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameInfo);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.highScoresHelper);
+    }
+}
 
-pub static HighScoreUtil_SUBMIT_TEXTBOX_COMMAND: crate::JavaStatic<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>> = crate::JavaStatic::new(|| Command::new4(String::from("Submit"), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), crate::javax::microedition::lcdui::Command::Command_SCREEN.with(Clone::clone).clone(), 1).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>));
+pub static HighScoreUtil_SUBMIT_TEXTBOX_COMMAND: crate::JavaStatic<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>> = crate::JavaStatic::new(|| Command::new4(String::from("Submit"), { let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument }, crate::javax::microedition::lcdui::Command::Command_SCREEN.with(Clone::clone).clone(), 1).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>));
 impl HighScoresResultsListener for HighScoreUtil {
     fn setHighScoresArray(&mut self, mut highScoresArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::score::HighScores::HighScoresDyn>>>>) { Self::setHighScoresArray(self, highScoresArray) }
 }
@@ -90,7 +113,7 @@ impl HighScoreUtil {
     }
 
     pub fn new(mut highScoresFactoryInterface: Option<Rc<RefCell<dyn HighScoresFactoryInterface>>>, mut highScoresHelper: Option<Rc<RefCell<dyn HighScoresHelperBaseInterface>>>, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut gameInfo: Option<Rc<RefCell<GameInfo>>>, mut cmdListener: Option<Rc<RefCell<dyn CommandListener>>>, mut name: String, mut highScore: Option<Rc<RefCell<HighScore>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(highScoresFactoryInterface, highScoresHelper, abeClientInformation, gameInfo, cmdListener, name, highScore))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(highScoresFactoryInterface, highScoresHelper, abeClientInformation, gameInfo, cmdListener, name, highScore)))))
     }
     
 
@@ -108,20 +131,20 @@ impl HighScoreUtil {
     
 
     pub fn saveHighScore(&mut self) {
-        { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone()).append(jcall!(StringUtil::getInstance()).toString(crate::java_into_object(self.highScore.clone()))).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("saveHighScore"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+        { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(({ let java_field = jcall!(self.commonStrings).START.clone(); java_field }).clone()).append({ let java_argument = jcall!(StringUtil::getInstance()).toString(crate::java::lang::JavaSelf::java_box_reference(self.highScore.clone())); java_argument }).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("saveHighScore"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         let mut size: i32 = (self.highScoresArray.len() as i32).clone();
         if self.firstTime && size == 0 {
             jcall!(self.logUtil).putF(String::from("Games canvas did not give us any HighScores"), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("saveHighScore"));
-            jcall!(self.highScoresFactoryInterface).fetchHighScores(self.gameInfo.clone(), None /* Java this: a &mut self method has no Rc of itself */);
+            jcall!(self.highScoresFactoryInterface).fetchHighScores(self.gameInfo.clone(), crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::game::score::HighScoresResultsListener::HighScoresResultsListener>(crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self))));
             return;
         }
         let mut highScores: Option<Rc<RefCell<dyn crate::org::allbinary::game::score::HighScores::HighScoresDyn>>> = None;
         let mut highScoresAsString: String = String::new();
         for index in (0..size) {
             highScores = { let java_value = (self.highScoresArray[(index) as usize]).clone(); java_value }.clone();
-            jcall!(highScores).as_HighScores_mut().addHighScore(self.highScore.clone());
+            { let java_arguments = (self.highScore.clone(),); crate::org::allbinary::game::score::HighScoresInterface::HighScoresInterface::addHighScore(jcall!(highScores), java_arguments.0) };
             highScoresAsString = { let java_value = (jcall!(highScores).as_HighScores_mut().toString()).clone(); java_value };
-            { let java_receiver = self.logUtil.clone(); let java_arguments = (jcall!(StringMaker::new()).append(String::from("Added/Adding Score: ")).append(highScoresAsString.clone()).toString(), crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("saveHighScore"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
+            { let java_receiver = self.logUtil.clone(); let java_arguments = ({ let java_argument = jcall!(StringMaker::new()).append(String::from("Added/Adding Score: ")).append(highScoresAsString.clone()).toString(); java_argument }, crate::java_into_object(String::from(std::any::type_name::<Self>())), String::from("saveHighScore"),); jcall!(java_receiver).putF(java_arguments.0, java_arguments.1, java_arguments.2); };
         }
         jcall!(self.highScoresHelper).setHighScoresArray(self.highScoresArray.clone());
     }
@@ -130,6 +153,32 @@ impl HighScoreUtil {
     pub fn submit(&mut self, mut myCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>>>) {
         let mut commandListener: Option<Rc<RefCell<dyn CommandListener>>> = jcall!(myCanvas).getCustomCommandListener();
         jcall!(commandListener).commandAction(HighScoreUtil_SUBMIT_TEXTBOX_COMMAND.with(Clone::clone).clone(), myCanvas.clone().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>));
+    }
+
+    // Java this of the methods of a new object (java/lang/JavaSelf.rs)
+    pub fn java_self_new(this: Option<Rc<RefCell<Self>>>) -> Option<Rc<RefCell<Self>>> {
+        if let Some(reference) = &this {
+            let value: &Self = unsafe { &*reference.as_ptr() };
+            crate::java::lang::JavaSelf::java_self_register::<Self>(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::<dyn HighScoresResultsListener>(crate::java::lang::JavaSelf::java_self_address(value), &(reference.clone() as Rc<RefCell<dyn HighScoresResultsListener>>));
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&(*value)), crate::java::lang::JavaSelf::java_self_address(value), " HighScoreUtil ");
+        }
+        this
+    }
+
+    // The object before its constructor runs (two-phase construction, see new)
+    pub fn default_struct() -> Self {
+        Self {
+            logUtil: None,
+            commonStrings: None,
+            highScoresFactoryInterface: None,
+            highScoresArray: Vec::new(),
+            highScore: None,
+            abeClientInformation: None,
+            gameInfo: None,
+            highScoresHelper: None,
+            firstTime: false,
+        }
     }
 }
 

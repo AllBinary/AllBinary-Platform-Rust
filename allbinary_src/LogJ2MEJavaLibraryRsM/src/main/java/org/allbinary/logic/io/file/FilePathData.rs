@@ -29,6 +29,13 @@ pub struct FilePathData {
     pub SEPARATORCHAR: char,
     pub PATH_START: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of FilePathData
+impl crate::java::lang::JavaCycles::JavaTrace for FilePathData {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static FilePathData_instance: crate::JavaStatic<Option<Rc<RefCell<FilePathData>>>> = crate::JavaStatic::new(|| FilePathData::new());
 

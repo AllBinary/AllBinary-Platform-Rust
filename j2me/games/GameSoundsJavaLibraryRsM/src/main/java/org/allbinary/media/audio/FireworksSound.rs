@@ -31,6 +31,15 @@ macro_rules! jcall {
 pub struct FireworksSound {
     pub base: CompositeSound,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of FireworksSound
+impl crate::java::lang::JavaCycles::JavaTrace for FireworksSound {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 pub static mut FireworksSound_soundInterface: std::cell::LazyCell<Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>>> = std::cell::LazyCell::new(|| FireworksSound::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>));
 
@@ -46,7 +55,7 @@ impl FireworksSound {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

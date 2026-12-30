@@ -30,6 +30,13 @@ macro_rules! jcall {
 
 pub struct ThirdPartyInApplicationPurchase {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ThirdPartyInApplicationPurchase
+impl crate::java::lang::JavaCycles::JavaTrace for ThirdPartyInApplicationPurchase {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl ThirdPartyInApplicationPurchaseInterface for ThirdPartyInApplicationPurchase {
     fn isPurchased(&mut self, mut lockableFeature: Option<Rc<RefCell<LockableFeature>>>) -> bool { Self::isPurchased(self, lockableFeature) }

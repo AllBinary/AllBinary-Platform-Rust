@@ -30,6 +30,13 @@ macro_rules! jcall {
 //ActualPlatform
 pub struct PreLogUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PreLogUtil
+impl crate::java::lang::JavaCycles::JavaTrace for PreLogUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static PreLogUtil_LOG_SUCCESS: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("org.allbinary: "));
 

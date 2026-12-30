@@ -38,6 +38,15 @@ macro_rules! jcall {
 pub struct DemoCanvasBasicStartInputProcessor {
     pub base: BasicMenuInputProcessor,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DemoCanvasBasicStartInputProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for DemoCanvasBasicStartInputProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 impl crate::org::allbinary::game::input::event::DownGameKeyEventListenerInterface::DownGameKeyEventListenerInterface for DemoCanvasBasicStartInputProcessor {
     fn onDownGameKeyEvent(&mut self, p1: Option<Rc<RefCell<crate::org::allbinary::game::input::event::GameKeyEvent::GameKeyEvent>>>) { crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInput::onDownGameKeyEvent(crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn::as_PlayerGameInput_mut(self), p1) }
@@ -70,7 +79,7 @@ impl DemoCanvasBasicStartInputProcessor {
     }
 
     pub fn new(mut gameKeyEventList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(gameKeyEventList, gameCanvas))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(gameKeyEventList, gameCanvas))))
     }
     
 

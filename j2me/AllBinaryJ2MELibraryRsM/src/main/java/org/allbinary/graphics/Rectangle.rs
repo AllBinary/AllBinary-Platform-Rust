@@ -34,6 +34,15 @@ pub struct Rectangle {
     pub width: i32,
     pub height: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Rectangle
+impl crate::java::lang::JavaCycles::JavaTrace for Rectangle {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.point, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.point);
+    }
+}
 
 
 impl Rectangle {
@@ -52,7 +61,7 @@ impl Rectangle {
     }
 
     pub fn new(mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>, mut width: i32, mut height: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(point, width, height))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(point, width, height))))
     }
     
 

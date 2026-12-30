@@ -36,6 +36,15 @@ macro_rules! jcall {
 pub struct DamageWeaponLayer {
     pub base: WeaponLayer,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DamageWeaponLayer
+impl crate::java::lang::JavaCycles::JavaTrace for DamageWeaponLayer {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 impl crate::org::allbinary::game::combat::damage::DamageableInterface::DamageableInterface for DamageWeaponLayer {
     fn damage(&mut self, p1: i32, p2: i32) { crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayer::damage(crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn::as_WeaponLayer_mut(self), p1, p2) }
@@ -114,7 +123,7 @@ impl DamageWeaponLayer {
     }
 
     pub fn new(mut name: String, mut remoteInfo: Option<Rc<RefCell<RemoteInfo>>>, mut movement: Option<Rc<RefCell<dyn crate::org::allbinary::physics::movement::Movement::MovementDyn>>>, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut destroyedAnimationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>>, mut username: String, mut actorSessionId: i32, mut id: i32, mut multiPlayerType: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(name, remoteInfo, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition, username, actorSessionId, id, multiPlayerType))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(name, remoteInfo, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition, username, actorSessionId, id, multiPlayerType))))
     }
 }
 impl std::ops::Deref for DamageWeaponLayer {

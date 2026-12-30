@@ -34,6 +34,13 @@ macro_rules! jcall {
 
 pub struct ValidatorBase {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ValidatorBase
+impl crate::java::lang::JavaCycles::JavaTrace for ValidatorBase {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ValidatorBase_instance: crate::JavaStatic<Option<Rc<RefCell<dyn ValidatorBaseDyn>>>> = crate::JavaStatic::new(|| ValidatorBase::new().map(|reference| reference as Rc<RefCell<dyn ValidatorBaseDyn>>));
 impl ValidatorBaseInterface for ValidatorBase {

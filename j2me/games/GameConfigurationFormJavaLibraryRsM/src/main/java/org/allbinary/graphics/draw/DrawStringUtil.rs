@@ -40,6 +40,13 @@ pub struct DrawStringUtil {
     pub EMPTY_STRING: String,
     pub anchor: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DrawStringUtil
+impl crate::java::lang::JavaCycles::JavaTrace for DrawStringUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static DrawStringUtil_instance: crate::JavaStatic<Option<Rc<RefCell<DrawStringUtil>>>> = crate::JavaStatic::new(|| DrawStringUtil::new());
 

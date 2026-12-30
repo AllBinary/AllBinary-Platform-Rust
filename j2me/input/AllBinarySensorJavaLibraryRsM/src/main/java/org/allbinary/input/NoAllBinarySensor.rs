@@ -29,6 +29,15 @@ macro_rules! jcall {
 pub struct NoAllBinarySensor {
     pub base: AllBinarySensor,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NoAllBinarySensor
+impl crate::java::lang::JavaCycles::JavaTrace for NoAllBinarySensor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 pub static NoAllBinarySensor_instance: crate::JavaStatic<Option<Rc<RefCell<NoAllBinarySensor>>>> = crate::JavaStatic::new(|| NoAllBinarySensor::new());
 
@@ -48,7 +57,7 @@ impl NoAllBinarySensor {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)

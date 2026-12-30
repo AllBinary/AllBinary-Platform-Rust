@@ -29,6 +29,15 @@ macro_rules! jcall {
 pub struct ModifierOpenGLESImageProcessor {
     pub base: OpenGLESImageProcessor,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ModifierOpenGLESImageProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for ModifierOpenGLESImageProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 pub static ModifierOpenGLESImageProcessor_instanceC: crate::JavaStatic<Option<Rc<RefCell<ModifierOpenGLESImageProcessor>>>> = crate::JavaStatic::new(|| ModifierOpenGLESImageProcessor::new());
 
@@ -42,7 +51,7 @@ impl ModifierOpenGLESImageProcessor {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

@@ -60,6 +60,33 @@ pub struct GameInputMappingCanvas {
     pub selectedInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>,
     pub inputFactory: Option<Rc<RefCell<InputFactory>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameInputMappingCanvas
+impl crate::java::lang::JavaCycles::JavaTrace for GameInputMappingCanvas {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.paintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.helpPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.colorFillPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.inputMapping, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NONE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.abeClientInformation, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.selectedGameKey, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.selectedInput, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.inputFactory, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.paintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.helpPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.colorFillPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.inputMapping);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NONE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.abeClientInformation);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.selectedGameKey);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.selectedInput);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.inputFactory);
+    }
+}
 
 pub static GameInputMappingCanvas_NAME: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("GameInputMappingCanvas"));
 pub static GameInputMappingCanvas_DISPLAY: crate::JavaStatic<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>> = crate::JavaStatic::new(|| Command::new4(String::from("Controls"), { let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument }, crate::javax::microedition::lcdui::Command::Command_SCREEN.with(Clone::clone).clone(), 2).map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>));
@@ -111,7 +138,7 @@ impl GameInputMappingCanvas {
     }
 
     pub fn new(mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>, mut allBinaryGameLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>>, mut helpPaintable: Option<Rc<RefCell<dyn crate::org::allbinary::game::paint::help::HelpPaintable::HelpPaintableDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(abeClientInformation, commandListener, allBinaryGameLayerManager, helpPaintable);
         this
     }

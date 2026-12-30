@@ -29,6 +29,13 @@ macro_rules! jcall {
 
 pub struct ViewPositionFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ViewPositionFactory
+impl crate::java::lang::JavaCycles::JavaTrace for ViewPositionFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl ViewPositionFactoryInterface for ViewPositionFactory {
     fn getInstance(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>> { Self::getInstance(self) }

@@ -44,6 +44,17 @@ pub struct CollidableCompositeLayer {
     pub base: AllBinaryGameLayer,
     pub collidableInferface: Option<Rc<RefCell<dyn crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CollidableCompositeLayer
+impl crate::java::lang::JavaCycles::JavaTrace for CollidableCompositeLayer {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.collidableInferface, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.collidableInferface);
+    }
+}
 
 pub static mut CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYER: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 impl CollidableInterfaceCompositeInterface for CollidableCompositeLayer {
@@ -118,7 +129,7 @@ impl CollidableCompositeLayer {
     }
 
     pub fn new(mut name: String, mut layerInfo: Option<Rc<RefCell<Rectangle>>>, mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>>, mut collidableBaseBehaviorFactory: Option<Rc<RefCell<dyn crate::org::allbinary::game::collision::CollidableBaseBehaviorFactory::CollidableBaseBehaviorFactoryDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(name, layerInfo, viewPosition, collidableBaseBehaviorFactory);
         this
     }

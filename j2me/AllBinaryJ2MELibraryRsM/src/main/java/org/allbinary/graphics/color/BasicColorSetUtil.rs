@@ -29,6 +29,13 @@ macro_rules! jcall {
 
 pub struct BasicColorSetUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicColorSetUtil
+impl crate::java::lang::JavaCycles::JavaTrace for BasicColorSetUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static BasicColorSetUtil_instance: crate::JavaStatic<Option<Rc<RefCell<dyn BasicColorSetUtilDyn>>>> = crate::JavaStatic::new(|| BasicColorSetUtil::new().map(|reference| reference as Rc<RefCell<dyn BasicColorSetUtilDyn>>));
 

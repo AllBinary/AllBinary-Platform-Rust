@@ -38,6 +38,19 @@ pub struct CompositeGroup {
     pub groupInterface: Option<Rc<RefCell<Group>>>,
     pub list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CompositeGroup
+impl crate::java::lang::JavaCycles::JavaTrace for CompositeGroup {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.groupInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.list, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.groupInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.list);
+    }
+}
 
 
 impl CompositeGroup {
@@ -60,7 +73,7 @@ impl CompositeGroup {
     }
 
     pub fn new(mut groupInterface: Option<Rc<RefCell<Group>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(groupInterface))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(groupInterface))))
     }
     
 

@@ -33,6 +33,15 @@ macro_rules! jcall {
 pub struct PointFactory {
     pub ZERO_ZERO: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PointFactory
+impl crate::java::lang::JavaCycles::JavaTrace for PointFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ZERO_ZERO, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ZERO_ZERO);
+    }
+}
 
 pub static PointFactory_instance: crate::JavaStatic<Option<Rc<RefCell<PointFactory>>>> = crate::JavaStatic::new(|| PointFactory::new());
 
@@ -61,7 +70,7 @@ impl PointFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

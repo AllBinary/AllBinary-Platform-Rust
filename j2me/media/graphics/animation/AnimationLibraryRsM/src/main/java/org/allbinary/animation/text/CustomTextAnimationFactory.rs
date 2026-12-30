@@ -47,6 +47,23 @@ pub struct CustomTextAnimationFactory {
     pub font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>>,
     pub scaleProperties: Option<Rc<RefCell<ScaleProperties>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CustomTextAnimationFactory
+impl crate::java::lang::JavaCycles::JavaTrace for CustomTextAnimationFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.animationBehaviorFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicColor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.font, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.scaleProperties, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.animationBehaviorFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicColor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.font);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.scaleProperties);
+    }
+}
 
 impl AnimationInterfaceFactoryInterface for CustomTextAnimationFactory {
     fn getInstance(&mut self, mut instanceId: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> { Self::getInstance(self, instanceId) }
@@ -96,7 +113,7 @@ impl CustomTextAnimationFactory {
     }
 
     pub fn new(mut text: String, mut fontSize: i32, mut animationBehaviorFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehaviorFactory::AnimationBehaviorFactoryDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(text, fontSize, animationBehaviorFactory)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(text, fontSize, animationBehaviorFactory)))))
     }
     
 

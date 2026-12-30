@@ -50,6 +50,39 @@ pub struct BasicTouchInputFactory {
     pub initialized: bool,
     pub list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicTouchInputFactory
+impl crate::java::lang::JavaCycles::JavaTrace for BasicTouchInputFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SPECIAL_BUTTON_SIX, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SPECIAL_BUTTON_FIVE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SPECIAL_BUTTON_FOUR, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SPECIAL_BUTTON_THREE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SPECIAL_BUTTON_TWO, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SPECIAL_BUTTON_ONE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.UP, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LEFT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DOWN, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NONE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.list, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SPECIAL_BUTTON_SIX);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SPECIAL_BUTTON_FIVE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SPECIAL_BUTTON_FOUR);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SPECIAL_BUTTON_THREE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SPECIAL_BUTTON_TWO);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SPECIAL_BUTTON_ONE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.UP);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LEFT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DOWN);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NONE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.list);
+    }
+}
 
 pub static mut BasicTouchInputFactory_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -94,7 +127,7 @@ impl BasicTouchInputFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

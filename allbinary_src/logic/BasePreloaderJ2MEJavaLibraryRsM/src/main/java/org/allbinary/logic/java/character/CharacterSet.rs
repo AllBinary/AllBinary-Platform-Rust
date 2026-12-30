@@ -28,6 +28,13 @@ macro_rules! jcall {
 //import java.nio.charset.Charset;
 pub struct CharacterSet {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CharacterSet
+impl crate::java::lang::JavaCycles::JavaTrace for CharacterSet {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl CharacterSet {

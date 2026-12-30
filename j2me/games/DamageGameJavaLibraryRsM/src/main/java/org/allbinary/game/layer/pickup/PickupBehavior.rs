@@ -48,6 +48,17 @@ pub struct PickupBehavior {
     pub countedIndex: i32,
     pub ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PickupBehavior
+impl crate::java::lang::JavaCycles::JavaTrace for PickupBehavior {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ownerLayerInterface, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ownerLayerInterface);
+    }
+}
 
 pub static mut PickupBehavior_NULL_PICKUP_BEHAVIOR: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 impl PickupBehaviorInterface for PickupBehavior {
@@ -83,7 +94,7 @@ impl PickupBehavior {
     }
 
     pub fn new(mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>, mut countedIndex: i32) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(ownerLayerInterface, countedIndex)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(ownerLayerInterface, countedIndex)))))
     }
     
 

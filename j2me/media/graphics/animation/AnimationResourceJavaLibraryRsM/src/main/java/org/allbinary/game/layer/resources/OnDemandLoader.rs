@@ -43,6 +43,19 @@ pub struct OnDemandLoader {
     pub gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory: Option<Rc<RefCell<dyn GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory>>>,
     pub resourceAnimationInterfaceFactoryInterfaceFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::resource::BaseResourceAnimationInterfaceFactoryInterfaceFactory::BaseResourceAnimationInterfaceFactoryInterfaceFactoryDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OnDemandLoader
+impl crate::java::lang::JavaCycles::JavaTrace for OnDemandLoader {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.onDemandResourcesFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.resourceAnimationInterfaceFactoryInterfaceFactory, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.onDemandResourcesFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.resourceAnimationInterfaceFactoryInterfaceFactory);
+    }
+}
 
 
 impl OnDemandLoader {
@@ -65,7 +78,7 @@ impl OnDemandLoader {
     }
 
     pub fn new(mut onDemandResourcesFactory: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::resources::OnDemandResourcesFactory::OnDemandResourcesFactoryDyn>>>, mut gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory: Option<Rc<RefCell<dyn GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory>>>, mut resourceAnimationInterfaceFactoryInterfaceFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::resource::BaseResourceAnimationInterfaceFactoryInterfaceFactory::BaseResourceAnimationInterfaceFactoryInterfaceFactoryDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(onDemandResourcesFactory, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, resourceAnimationInterfaceFactoryInterfaceFactory)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(onDemandResourcesFactory, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, resourceAnimationInterfaceFactoryInterfaceFactory)))))
     }
     
 

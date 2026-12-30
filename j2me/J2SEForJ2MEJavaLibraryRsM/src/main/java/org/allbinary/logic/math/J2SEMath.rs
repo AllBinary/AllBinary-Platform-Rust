@@ -27,6 +27,13 @@ macro_rules! jcall {
 
 pub struct J2SEMath {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of J2SEMath
+impl crate::java::lang::JavaCycles::JavaTrace for J2SEMath {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static J2SEMath_instance: crate::JavaStatic<Option<Rc<RefCell<J2SEMath>>>> = crate::JavaStatic::new(|| J2SEMath::new());
 

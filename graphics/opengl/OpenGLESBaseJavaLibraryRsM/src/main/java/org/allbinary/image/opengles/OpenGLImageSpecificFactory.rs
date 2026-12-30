@@ -33,6 +33,15 @@ pub struct OpenGLImageSpecificFactory {
     pub imageFactory: Option<Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLImageFactory::OpenGLImageFactoryDyn>>>,
     pub updating: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLImageSpecificFactory
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLImageSpecificFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.imageFactory, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.imageFactory);
+    }
+}
 
 pub static OpenGLImageSpecificFactory_instance: crate::JavaStatic<Option<Rc<RefCell<OpenGLImageSpecificFactory>>>> = crate::JavaStatic::new(|| OpenGLImageSpecificFactory::new());
 
@@ -53,7 +62,7 @@ impl OpenGLImageSpecificFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

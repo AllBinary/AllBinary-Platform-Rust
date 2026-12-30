@@ -34,6 +34,21 @@ pub struct GameStateFactory {
     pub SHOW_END_RESULT_GAME_STATE: Option<Rc<RefCell<GameState>>>,
     pub SHOW_HIGH_SCORE_GAME_STATE: Option<Rc<RefCell<GameState>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameStateFactory
+impl crate::java::lang::JavaCycles::JavaTrace for GameStateFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NO_GAME_STATE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.PLAYING_GAME_STATE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SHOW_END_RESULT_GAME_STATE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SHOW_HIGH_SCORE_GAME_STATE, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NO_GAME_STATE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.PLAYING_GAME_STATE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SHOW_END_RESULT_GAME_STATE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SHOW_HIGH_SCORE_GAME_STATE);
+    }
+}
 
 pub static mut GameStateFactory_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -69,7 +84,7 @@ impl GameStateFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

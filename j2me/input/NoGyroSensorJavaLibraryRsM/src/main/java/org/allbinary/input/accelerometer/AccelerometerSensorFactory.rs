@@ -32,6 +32,13 @@ macro_rules! jcall {
 
 pub struct AccelerometerSensorFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AccelerometerSensorFactory
+impl crate::java::lang::JavaCycles::JavaTrace for AccelerometerSensorFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut AccelerometerSensorFactory_allBinaryAccelerometerSensor: std::cell::LazyCell<Option<Rc<RefCell<dyn crate::org::allbinary::input::gyro::AllBinaryOrientationSensor::AllBinaryOrientationSensorDyn>>>> = std::cell::LazyCell::new(|| crate::org::allbinary::input::gyro::AllBinaryOrientationSensor::AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSOR.with(Clone::clone).clone());
 

@@ -27,6 +27,13 @@ macro_rules! jcall {
 
 pub struct AvianUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AvianUtil
+impl crate::java::lang::JavaCycles::JavaTrace for AvianUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl AvianUtil {

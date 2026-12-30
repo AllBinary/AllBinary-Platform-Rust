@@ -30,6 +30,13 @@ macro_rules! jcall {
 
 pub struct LayerManagerLoggingBase {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LayerManagerLoggingBase
+impl crate::java::lang::JavaCycles::JavaTrace for LayerManagerLoggingBase {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl LayerManagerLoggingBase {

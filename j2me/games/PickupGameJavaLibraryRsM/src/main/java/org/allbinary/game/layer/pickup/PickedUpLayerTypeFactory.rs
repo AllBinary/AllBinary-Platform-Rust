@@ -39,6 +39,33 @@ pub struct PickedUpLayerTypeFactory {
     pub LIFE: Option<Rc<RefCell<PickedUpLayerType>>>,
     pub POINTS: Option<Rc<RefCell<PickedUpLayerType>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PickedUpLayerTypeFactory
+impl crate::java::lang::JavaCycles::JavaTrace for PickedUpLayerTypeFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NONE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.BEAM, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.MINE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.PROJECTILE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ENHANCEMENT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.MORPH, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.PART, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.HEAL, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LIFE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.POINTS, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NONE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.BEAM);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.MINE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.PROJECTILE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ENHANCEMENT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.MORPH);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.PART);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.HEAL);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LIFE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.POINTS);
+    }
+}
 
 pub static PickedUpLayerTypeFactory_instance: crate::JavaStatic<Option<Rc<RefCell<PickedUpLayerTypeFactory>>>> = crate::JavaStatic::new(|| PickedUpLayerTypeFactory::new());
 
@@ -75,7 +102,7 @@ impl PickedUpLayerTypeFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

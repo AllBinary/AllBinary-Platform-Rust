@@ -41,6 +41,17 @@ pub struct CommandTextItemArrayFactory {
     pub list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
     pub visitorInterface: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CommandTextItemArrayFactory
+impl crate::java::lang::JavaCycles::JavaTrace for CommandTextItemArrayFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.list, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.visitorInterface, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.list);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.visitorInterface);
+    }
+}
 
 
 impl CommandTextItemArrayFactory {
@@ -61,7 +72,7 @@ impl CommandTextItemArrayFactory {
     }
 
     pub fn new(mut visitorInterface: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(visitorInterface))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(visitorInterface))))
     }
     
 

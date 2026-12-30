@@ -22,6 +22,17 @@ pub struct OpenGLTextureFactory {
     pub base: PlatformTextureBaseFactory,
     pub gluUtils: Option<Rc<RefCell<OpenGLGLUUtils>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLTextureFactory
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLTextureFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gluUtils, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gluUtils);
+    }
+}
 
 pub static OpenGLTextureFactory_instance: crate::JavaStatic<Option<Rc<RefCell<OpenGLTextureFactory>>>> = crate::JavaStatic::new(|| OpenGLTextureFactory::new());
 
@@ -43,7 +54,7 @@ impl OpenGLTextureFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

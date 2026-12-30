@@ -40,6 +40,15 @@ pub struct CountedPickedUpLayerInterfaceFactory {
     pub base: PickedUpLayerInterfaceFactory,
     pub id: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CountedPickedUpLayerInterfaceFactory
+impl crate::java::lang::JavaCycles::JavaTrace for CountedPickedUpLayerInterfaceFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 pub static CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY: crate::JavaStatic<Option<Rc<RefCell<dyn CountedPickedUpLayerInterfaceFactoryDyn>>>> = crate::JavaStatic::new(|| CountedPickedUpLayerInterfaceFactory::new({ let java_argument = ({ let java_field = jcall!(PickedUpLayerTypeFactory::PickedUpLayerTypeFactory::getInstance()).NONE.clone(); java_field }).clone(); java_argument }, crate::org::allbinary::game::layer::pickup::IconLayer::IconLayer_NULL_ICON_LAYER.with(Clone::clone).clone(), { let java_argument = jcall!(NullAnimationFactory::getFactoryInstance()).getInstance(0); java_argument }).map(|reference| reference as Rc<RefCell<dyn CountedPickedUpLayerInterfaceFactoryDyn>>));
 impl CountedPickedUpLayerInterfaceFactoryInterface for CountedPickedUpLayerInterfaceFactory {
@@ -75,7 +84,7 @@ impl CountedPickedUpLayerInterfaceFactory {
     }
 
     pub fn new(mut pickeUpLayerType: Option<Rc<RefCell<PickedUpLayerType>>>, mut iconLayer: Option<Rc<RefCell<IconLayer>>>, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(pickeUpLayerType, iconLayer, animationInterface);
         this
     }

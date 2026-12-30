@@ -37,6 +37,13 @@ pub struct GameStrings {
     pub SET_GAME_STATE: String,
     pub STOP_GAME_CANVAS_RUNNABLE_INTERFACE: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameStrings
+impl crate::java::lang::JavaCycles::JavaTrace for GameStrings {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static GameStrings_instance: crate::JavaStatic<Option<Rc<RefCell<GameStrings>>>> = crate::JavaStatic::new(|| GameStrings::new());
 

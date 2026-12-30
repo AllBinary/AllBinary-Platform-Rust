@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct ScrollSelectionFormNoneFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ScrollSelectionFormNoneFactory
+impl crate::java::lang::JavaCycles::JavaTrace for ScrollSelectionFormNoneFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl ScrollSelectionFormNoneFactory {

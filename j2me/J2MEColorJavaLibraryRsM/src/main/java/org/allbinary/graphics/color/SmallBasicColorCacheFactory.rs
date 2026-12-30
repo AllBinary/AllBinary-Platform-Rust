@@ -33,6 +33,15 @@ pub struct SmallBasicColorCacheFactory {
     pub BASIC_COLOR_ARRAY: Vec<Option<Rc<RefCell<BasicColor>>>>,
     pub colorIndex: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SmallBasicColorCacheFactory
+impl crate::java::lang::JavaCycles::JavaTrace for SmallBasicColorCacheFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.BASIC_COLOR_ARRAY, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.BASIC_COLOR_ARRAY);
+    }
+}
 
 pub static SmallBasicColorCacheFactory_instance: crate::JavaStatic<Option<Rc<RefCell<SmallBasicColorCacheFactory>>>> = crate::JavaStatic::new(|| SmallBasicColorCacheFactory::new());
 
@@ -63,7 +72,7 @@ impl SmallBasicColorCacheFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

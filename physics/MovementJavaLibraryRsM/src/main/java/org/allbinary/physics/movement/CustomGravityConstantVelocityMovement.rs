@@ -36,6 +36,17 @@ pub struct CustomGravityConstantVelocityMovement {
     pub customGravity: i32,
     pub gravityUtil: Option<Rc<RefCell<GravityUtil>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CustomGravityConstantVelocityMovement
+impl crate::java::lang::JavaCycles::JavaTrace for CustomGravityConstantVelocityMovement {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gravityUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gravityUtil);
+    }
+}
 
 
 impl CustomGravityConstantVelocityMovement {
@@ -54,7 +65,7 @@ impl CustomGravityConstantVelocityMovement {
     }
 
     pub fn new(mut speedBasicDecimal: Option<Rc<RefCell<BasicDecimal>>>, mut customGravity: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(speedBasicDecimal, customGravity))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(speedBasicDecimal, customGravity))))
     }
     
 

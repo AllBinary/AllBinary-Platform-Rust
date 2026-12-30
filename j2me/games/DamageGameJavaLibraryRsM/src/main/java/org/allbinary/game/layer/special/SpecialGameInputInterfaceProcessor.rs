@@ -31,6 +31,17 @@ pub struct SpecialGameInputInterfaceProcessor {
     pub base: GameInputProcessor,
     pub specialGameInputInterface: Option<Rc<RefCell<dyn SpecialGameInputInterface>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SpecialGameInputInterfaceProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for SpecialGameInputInterfaceProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.specialGameInputInterface, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.specialGameInputInterface);
+    }
+}
 
 
 impl SpecialGameInputInterfaceProcessor {
@@ -46,7 +57,7 @@ impl SpecialGameInputInterfaceProcessor {
     }
 
     pub fn new(mut collidableDestroyableDamageableLayer: Option<Rc<RefCell<dyn SpecialGameInputInterface>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(collidableDestroyableDamageableLayer))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(collidableDestroyableDamageableLayer))))
     }
 }
 impl std::ops::Deref for SpecialGameInputInterfaceProcessor {

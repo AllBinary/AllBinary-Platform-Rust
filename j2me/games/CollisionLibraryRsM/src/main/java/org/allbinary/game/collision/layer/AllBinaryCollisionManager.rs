@@ -32,6 +32,13 @@ macro_rules! jcall {
 
 pub struct AllBinaryCollisionManager {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AllBinaryCollisionManager
+impl crate::java::lang::JavaCycles::JavaTrace for AllBinaryCollisionManager {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut AllBinaryCollisionManager_allBinaryCollisionManager: std::cell::LazyCell<Option<Rc<RefCell<AllBinaryCollisionManager>>>> = std::cell::LazyCell::new(|| AllBinaryCollisionManager::new());
 

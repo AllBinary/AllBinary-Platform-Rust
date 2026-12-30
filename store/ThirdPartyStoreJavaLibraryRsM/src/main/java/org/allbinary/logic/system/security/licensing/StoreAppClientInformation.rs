@@ -31,6 +31,15 @@ pub struct StoreAppClientInformation {
     pub base: AbeClientInformation,
     pub longArrayIdentifier: Vec<i64>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of StoreAppClientInformation
+impl crate::java::lang::JavaCycles::JavaTrace for StoreAppClientInformation {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 impl LongArrayIdentifierInterface for StoreAppClientInformation {
     fn getLongArrayIdentifier(&mut self) -> Vec<i64> { Self::getLongArrayIdentifier(self) }
@@ -54,7 +63,7 @@ impl StoreAppClientInformation {
     }
 
     pub fn new(mut name: String, mut version: String, mut specialName: String, mut shortName: String, mut longArrayIdentifier: Vec<i64>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(name, version, specialName, shortName, longArrayIdentifier);
         this
     }

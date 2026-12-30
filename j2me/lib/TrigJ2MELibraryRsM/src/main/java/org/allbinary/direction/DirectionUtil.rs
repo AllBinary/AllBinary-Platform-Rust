@@ -33,6 +33,17 @@ pub struct DirectionUtil {
     pub directionArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>>>,
     pub directionArray2: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::math::Angle::AngleDyn>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DirectionUtil
+impl crate::java::lang::JavaCycles::JavaTrace for DirectionUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.directionArray, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.directionArray2, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.directionArray);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.directionArray2);
+    }
+}
 
 pub static DirectionUtil_instance: crate::JavaStatic<Option<Rc<RefCell<DirectionUtil>>>> = crate::JavaStatic::new(|| DirectionUtil::new());
 
@@ -69,7 +80,7 @@ impl DirectionUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

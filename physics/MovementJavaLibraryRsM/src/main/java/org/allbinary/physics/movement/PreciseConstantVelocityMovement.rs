@@ -27,6 +27,15 @@ pub struct PreciseConstantVelocityMovement {
     pub accumulatedZ: i32,
     pub factorValue: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PreciseConstantVelocityMovement
+impl crate::java::lang::JavaCycles::JavaTrace for PreciseConstantVelocityMovement {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 
 impl PreciseConstantVelocityMovement {
@@ -46,7 +55,7 @@ impl PreciseConstantVelocityMovement {
     }
 
     pub fn new(mut basicDecimal: Option<Rc<RefCell<BasicDecimal>>>, mut velocityProperties: Option<Rc<RefCell<dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(basicDecimal, velocityProperties))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(basicDecimal, velocityProperties))))
     }
     
 

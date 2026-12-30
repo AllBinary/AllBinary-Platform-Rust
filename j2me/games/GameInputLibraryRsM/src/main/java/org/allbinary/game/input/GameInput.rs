@@ -38,6 +38,21 @@ pub struct GameInput {
     pub removalGameKeyEventList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
     pub isRemoveDuplicateKeyPresses: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameInput
+impl crate::java::lang::JavaCycles::JavaTrace for GameInput {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameKeyEventList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.removalGameKeyEventList, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameKeyEventList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.removalGameKeyEventList);
+    }
+}
 
 
 impl GameInput {
@@ -64,7 +79,7 @@ impl GameInput {
     }
 
     pub fn new(mut gameKeyEventList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut removalGameKeyEventList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(gameKeyEventList, removalGameKeyEventList)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(gameKeyEventList, removalGameKeyEventList)))))
     }
     
 

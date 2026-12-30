@@ -33,6 +33,13 @@ macro_rules! jcall {
 
 pub struct ColorFillPaintableFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ColorFillPaintableFactory
+impl crate::java::lang::JavaCycles::JavaTrace for ColorFillPaintableFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ColorFillPaintableFactory_instance: crate::JavaStatic<Option<Rc<RefCell<ColorFillPaintableFactory>>>> = crate::JavaStatic::new(|| ColorFillPaintableFactory::new());
 

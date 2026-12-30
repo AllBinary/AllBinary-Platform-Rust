@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct NullOpenGLTextureProcessor {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullOpenGLTextureProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for NullOpenGLTextureProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static NullOpenGLTextureProcessor_instance: crate::JavaStatic<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::opengles::shader::OpenGLObject3dProcessor::OpenGLObject3dProcessorDyn>>>> = crate::JavaStatic::new(|| OpenGLObject3dProcessor::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::opengles::shader::OpenGLObject3dProcessor::OpenGLObject3dProcessorDyn>>));
 

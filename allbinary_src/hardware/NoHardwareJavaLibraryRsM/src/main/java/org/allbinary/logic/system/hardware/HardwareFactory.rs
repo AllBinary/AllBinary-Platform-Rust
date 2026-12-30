@@ -31,6 +31,15 @@ macro_rules! jcall {
 pub struct HardwareFactory {
     pub SINGLETON: Option<Rc<RefCell<dyn HardwareInterface>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HardwareFactory
+impl crate::java::lang::JavaCycles::JavaTrace for HardwareFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SINGLETON, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SINGLETON);
+    }
+}
 
 pub static HardwareFactory_instance: crate::JavaStatic<Option<Rc<RefCell<HardwareFactory>>>> = crate::JavaStatic::new(|| HardwareFactory::new());
 
@@ -55,7 +64,7 @@ impl HardwareFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

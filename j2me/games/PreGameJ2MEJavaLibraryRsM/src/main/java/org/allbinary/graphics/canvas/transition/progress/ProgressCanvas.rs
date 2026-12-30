@@ -76,6 +76,35 @@ pub struct ProgressCanvas {
     pub ADD_PORTION: String,
     pub ADD_EARLY_PORTION: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ProgressCanvas
+impl crate::java::lang::JavaCycles::JavaTrace for ProgressCanvas {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.backgroundBasicColor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.GAUGE_PAINTABLE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gauge, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.updateMyFontProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.myFontProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.allbinaryMidlet, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.paintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.IN_GAME_PROCESSOR, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.inGameProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.progressEndListener, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.backgroundBasicColor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.GAUGE_PAINTABLE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gauge);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.updateMyFontProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.myFontProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.allbinaryMidlet);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.paintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.IN_GAME_PROCESSOR);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.inGameProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.progressEndListener);
+    }
+}
 
 impl PaintableInterface for ProgressCanvas {
     fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::paint(self, graphics) }
@@ -129,7 +158,7 @@ impl ProgressCanvas {
     }
 
     pub fn new(mut title: String, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(title, backgroundBasicColor, foregroundBasicColor);
         this
     }
@@ -479,6 +508,19 @@ pub struct ProgressCanvasAnonymous1 {
     pub jouter: *mut ProgressCanvas,
     pub jouter_rc: Option<Rc<RefCell<dyn ProgressCanvasDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ProgressCanvasAnonymous1
+impl crate::java::lang::JavaCycles::JavaTrace for ProgressCanvasAnonymous1 {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.pathFindingThreadPool, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.jouter_rc, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.pathFindingThreadPool);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.jouter_rc);
+    }
+}
 
 
 impl ProgressCanvasAnonymous1 {
@@ -495,7 +537,7 @@ impl ProgressCanvasAnonymous1 {
     }
 
     pub fn new(jouter: *mut ProgressCanvas, jouter_rc: Option<Rc<RefCell<dyn ProgressCanvasDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
     }
         
 

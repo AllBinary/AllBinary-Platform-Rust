@@ -30,6 +30,15 @@ macro_rules! jcall {
 pub struct MotionGestureInput {
     pub base: Input,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MotionGestureInput
+impl crate::java::lang::JavaCycles::JavaTrace for MotionGestureInput {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 
 impl MotionGestureInput {
@@ -45,7 +54,7 @@ impl MotionGestureInput {
     }
 
     pub fn new(mut id: i32, mut name: String) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(id.clone(), name.clone()))));
+        let this = Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(id.clone(), name.clone()))));
             let mut inputFactory: Option<Rc<RefCell<InputFactory>>> = InputFactory::getInstance();
             jcall!(inputFactory).add(jcall!(this).getId(), this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>));
         this

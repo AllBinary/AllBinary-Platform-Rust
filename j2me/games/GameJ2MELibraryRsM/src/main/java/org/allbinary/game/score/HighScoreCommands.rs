@@ -32,6 +32,19 @@ pub struct HighScoreCommands {
     pub PERSONAL: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>,
     pub WORLD: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HighScoreCommands
+impl crate::java::lang::JavaCycles::JavaTrace for HighScoreCommands {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DISPLAY, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.PERSONAL, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.WORLD, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DISPLAY);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.PERSONAL);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.WORLD);
+    }
+}
 
 pub static HighScoreCommands_instance: crate::JavaStatic<Option<Rc<RefCell<HighScoreCommands>>>> = crate::JavaStatic::new(|| HighScoreCommands::new());
 
@@ -54,7 +67,7 @@ impl HighScoreCommands {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

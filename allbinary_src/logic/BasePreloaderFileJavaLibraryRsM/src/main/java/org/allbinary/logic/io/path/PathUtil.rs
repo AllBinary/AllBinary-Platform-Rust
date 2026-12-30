@@ -37,6 +37,17 @@ pub struct PathUtil {
     pub abPathData: Option<Rc<RefCell<AbPathData>>>,
     pub filePathData: Option<Rc<RefCell<FilePathData>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PathUtil
+impl crate::java::lang::JavaCycles::JavaTrace for PathUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.abPathData, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.filePathData, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.abPathData);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.filePathData);
+    }
+}
 
 pub static PathUtil_instance: crate::JavaStatic<Option<Rc<RefCell<PathUtil>>>> = crate::JavaStatic::new(|| PathUtil::new());
 
@@ -63,7 +74,7 @@ impl PathUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

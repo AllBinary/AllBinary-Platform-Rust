@@ -31,6 +31,15 @@ macro_rules! jcall {
 pub struct UniformLightColorOpenGLProcessor {
     pub base: OpenGLObject3dProcessor,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of UniformLightColorOpenGLProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for UniformLightColorOpenGLProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 
 impl UniformLightColorOpenGLProcessor {
@@ -44,7 +53,7 @@ impl UniformLightColorOpenGLProcessor {
     }
 
     pub fn new(mut shaderComposite: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::opengles::shader::ShaderComposite::ShaderCompositeDyn>>>, mut handleIndex: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(shaderComposite, handleIndex))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(shaderComposite, handleIndex))))
     }
     
 

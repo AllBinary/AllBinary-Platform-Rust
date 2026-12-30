@@ -35,6 +35,15 @@ pub struct Sound {
     pub resource: String,
     pub player: Option<Rc<RefCell<dyn Player>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Sound
+impl crate::java::lang::JavaCycles::JavaTrace for Sound {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.player, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.player);
+    }
+}
 
 impl SoundInterface for Sound {
     fn getResource(&mut self) -> String { Self::getResource(self) }
@@ -63,7 +72,7 @@ impl Sound {
     }
 
     pub fn new(mut resource: String) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(resource)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(resource)))))
     }
     
 

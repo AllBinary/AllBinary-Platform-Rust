@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct GameTickTimeDelayHelperFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameTickTimeDelayHelperFactory
+impl crate::java::lang::JavaCycles::JavaTrace for GameTickTimeDelayHelperFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static GameTickTimeDelayHelperFactory_instance: crate::JavaStatic<Option<Rc<RefCell<GameTickTimeDelayHelper>>>> = crate::JavaStatic::new(|| GameTickTimeDelayHelper::new(((-1) as i64)));
 

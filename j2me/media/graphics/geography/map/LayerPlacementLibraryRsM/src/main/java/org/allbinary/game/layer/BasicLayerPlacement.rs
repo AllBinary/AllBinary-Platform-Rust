@@ -31,6 +31,15 @@ pub struct BasicLayerPlacement {
     pub width: i32,
     pub height: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicLayerPlacement
+impl crate::java::lang::JavaCycles::JavaTrace for BasicLayerPlacement {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.layerType, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.layerType);
+    }
+}
 
 
 impl BasicLayerPlacement {
@@ -53,7 +62,7 @@ impl BasicLayerPlacement {
     }
 
     pub fn new(mut layerType: Option<Rc<RefCell<LayerPlacementType>>>, mut width: i32, mut height: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(layerType, width, height))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(layerType, width, height))))
     }
     
 

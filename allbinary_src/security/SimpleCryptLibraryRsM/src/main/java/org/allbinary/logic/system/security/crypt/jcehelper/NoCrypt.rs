@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct NoCrypt {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NoCrypt
+impl crate::java::lang::JavaCycles::JavaTrace for NoCrypt {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl CryptInterface for NoCrypt {
     fn encrypt(&mut self, mut array: Vec<i8>) -> Vec<i8> { Self::encrypt(self, array) }

@@ -43,6 +43,33 @@ pub struct ChoiceGroupImageFactory {
     pub imgRadioOn: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>,
     pub imageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ChoiceGroupImageFactory
+impl crate::java::lang::JavaCycles::JavaTrace for ChoiceGroupImageFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.midpUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.imgMultiOffO, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.imgMultiOnO, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.imgRadioOffO, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.imgRadioOnO, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.imgMultiOff, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.imgMultiOn, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.imgRadioOff, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.imgRadioOn, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.imageArray, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.midpUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.imgMultiOffO);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.imgMultiOnO);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.imgRadioOffO);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.imgRadioOnO);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.imgMultiOff);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.imgMultiOn);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.imgRadioOff);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.imgRadioOn);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.imageArray);
+    }
+}
 
 pub static ChoiceGroupImageFactory_instance: crate::JavaStatic<Option<Rc<RefCell<ChoiceGroupImageFactory>>>> = crate::JavaStatic::new(|| ChoiceGroupImageFactory::new());
 
@@ -87,7 +114,7 @@ impl ChoiceGroupImageFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

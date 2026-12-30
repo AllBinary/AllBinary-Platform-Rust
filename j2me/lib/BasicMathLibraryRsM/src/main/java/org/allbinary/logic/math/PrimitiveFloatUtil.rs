@@ -27,6 +27,13 @@ macro_rules! jcall {
 
 pub struct PrimitiveFloatUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PrimitiveFloatUtil
+impl crate::java::lang::JavaCycles::JavaTrace for PrimitiveFloatUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl PrimitiveFloatUtil {

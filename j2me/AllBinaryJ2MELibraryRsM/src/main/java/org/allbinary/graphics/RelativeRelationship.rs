@@ -34,6 +34,15 @@ pub struct RelativeRelationship {
     pub y: i32,
     pub z: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of RelativeRelationship
+impl crate::java::lang::JavaCycles::JavaTrace for RelativeRelationship {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.typesAllowedList, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.typesAllowedList);
+    }
+}
 
 pub static RelativeRelationship_NULL_RELATIVE_RELATIONSHIP: crate::JavaStatic<Option<Rc<RefCell<dyn RelativeRelationshipDyn>>>> = crate::JavaStatic::new(|| RelativeRelationship::new({ let java_argument = ({ let java_field = jcall!(PointFactory::PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }).clone(); java_argument }, { let java_argument = jcall!(BasicArrayListUtil::getInstance()).getImmutableInstance(); java_argument }).map(|reference| reference as Rc<RefCell<dyn RelativeRelationshipDyn>>));
 
@@ -59,7 +68,7 @@ impl RelativeRelationship {
     }
 
     pub fn new(mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>, mut typesAllowedList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(point, typesAllowedList))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(point, typesAllowedList))))
     }
     
 

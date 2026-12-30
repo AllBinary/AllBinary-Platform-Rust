@@ -36,6 +36,15 @@ pub struct MotionEventFactory {
     pub source: Option<Rc<RefCell<Box<dyn std::any::Any>>>>,
     pub id: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MotionEventFactory
+impl crate::java::lang::JavaCycles::JavaTrace for MotionEventFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.source, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.source);
+    }
+}
 
 pub static mut MotionEventFactory_index: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
 impl AllBinaryEventObjectFactoryInterface for MotionEventFactory {
@@ -61,7 +70,7 @@ impl MotionEventFactory {
     }
 
     pub fn new(mut source: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut id: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(source, id))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(source, id))))
     }
     
 

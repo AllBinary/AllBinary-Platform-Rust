@@ -28,6 +28,13 @@ macro_rules! jcall {
 //TouchJ2MENone
 pub struct TouchJ2ME {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TouchJ2ME
+impl crate::java::lang::JavaCycles::JavaTrace for TouchJ2ME {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl TouchJ2ME {

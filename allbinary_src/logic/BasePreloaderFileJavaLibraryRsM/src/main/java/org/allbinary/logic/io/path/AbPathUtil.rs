@@ -29,6 +29,15 @@ macro_rules! jcall {
 pub struct AbPathUtil {
     pub NO_ABPATH: Option<Rc<RefCell<dyn crate::org::allbinary::logic::io::path::AbPath::AbPathDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AbPathUtil
+impl crate::java::lang::JavaCycles::JavaTrace for AbPathUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NO_ABPATH, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NO_ABPATH);
+    }
+}
 
 pub static AbPathUtil_instance: crate::JavaStatic<Option<Rc<RefCell<AbPathUtil>>>> = crate::JavaStatic::new(|| AbPathUtil::new());
 
@@ -47,7 +56,7 @@ impl AbPathUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

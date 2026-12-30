@@ -31,6 +31,15 @@ pub struct HudGraphicsPosition {
     pub anchor: i32,
     pub point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HudGraphicsPosition
+impl crate::java::lang::JavaCycles::JavaTrace for HudGraphicsPosition {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.point, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.point);
+    }
+}
 
 pub static HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITION: crate::JavaStatic<Option<Rc<RefCell<HudGraphicsPosition>>>> = crate::JavaStatic::new(|| HudGraphicsPosition::new(({ let java_field = jcall!(PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }).clone(), 9));
 
@@ -53,7 +62,7 @@ impl HudGraphicsPosition {
     }
 
     pub fn new(mut point: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>, mut anchor: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(point, anchor))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(point, anchor))))
     }
     
 

@@ -56,6 +56,19 @@ pub struct InputPersistance {
     pub tsUtil: Option<Rc<RefCell<TsUtil>>>,
     pub hashtableUtil: Option<Rc<RefCell<HashtableUtil>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of InputPersistance
+impl crate::java::lang::JavaCycles::JavaTrace for InputPersistance {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.tsUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.hashtableUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.tsUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.hashtableUtil);
+    }
+}
 
 
 impl InputPersistance {
@@ -74,7 +87,7 @@ impl InputPersistance {
     }
 
     pub fn new(mut name: String) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(name)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(name)))))
     }
     
 

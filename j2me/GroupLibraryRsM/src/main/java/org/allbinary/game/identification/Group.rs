@@ -34,6 +34,13 @@ pub struct Group {
     pub teamId: i16,
     pub string: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Group
+impl crate::java::lang::JavaCycles::JavaTrace for Group {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl GroupInterface for Group {
     fn getGroupName(&mut self) -> String { Self::getGroupName(self) }

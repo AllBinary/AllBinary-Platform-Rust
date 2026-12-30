@@ -103,6 +103,45 @@ pub struct GameCommandCanvas {
     pub isSingleKeyRepeatableProcessing: bool,
     pub fontHeight: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameCommandCanvas
+impl crate::java::lang::JavaCycles::JavaTrace for GameCommandCanvas {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.repaintProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameInputStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.foregroundBasicColor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.backgroundBasicColor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.inputToGameKeyMapping, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameKeyFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameKeyEventFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.downGameKeyEventHandler, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.upGameKeyEventHandler, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.repaintBehavior, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.updateMyFontProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.myFontProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.menuInputProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.menuPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.menuForm, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.repaintProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameInputStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.foregroundBasicColor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.backgroundBasicColor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.inputToGameKeyMapping);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameKeyFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameKeyEventFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.downGameKeyEventHandler);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.upGameKeyEventHandler);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.repaintBehavior);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.updateMyFontProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.myFontProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.menuInputProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.menuPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.menuForm);
+    }
+}
 
 pub static GameCommandCanvas_id: crate::JavaStatic<i32> = crate::JavaStatic::new(|| 0);
 impl MenuListener for GameCommandCanvas {
@@ -172,7 +211,7 @@ impl GameCommandCanvas {
     }
 
     pub fn new(mut cmdListener: Option<Rc<RefCell<dyn CommandListener>>>, mut name: String, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(cmdListener, name, backgroundBasicColor, foregroundBasicColor);
         this
     }

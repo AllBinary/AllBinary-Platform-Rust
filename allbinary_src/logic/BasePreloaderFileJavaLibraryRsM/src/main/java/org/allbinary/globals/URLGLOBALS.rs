@@ -29,6 +29,13 @@ macro_rules! jcall {
 
 pub struct URLGLOBALS {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of URLGLOBALS
+impl crate::java::lang::JavaCycles::JavaTrace for URLGLOBALS {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut URLGLOBALS_urlGlobalsInterface: std::cell::LazyCell<Option<Rc<RefCell<dyn crate::org::allbinary::globals::UrlGlobalsInterface::UrlGlobalsInterfaceDyn>>>> = std::cell::LazyCell::new(|| crate::org::allbinary::globals::AppUrlGlobals::AppUrlGlobals_NULL_APP_URL_GLOBALS.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::globals::UrlGlobalsInterface::UrlGlobalsInterfaceDyn>>));
 

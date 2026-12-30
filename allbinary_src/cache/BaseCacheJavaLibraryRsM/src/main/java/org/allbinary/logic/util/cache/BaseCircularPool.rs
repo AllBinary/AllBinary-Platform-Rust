@@ -36,6 +36,17 @@ pub struct BaseCircularPool {
     pub circularIndexUtil: Option<Rc<RefCell<CircularIndexUtil>>>,
     pub OBJECT_ARRAY: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BaseCircularPool
+impl crate::java::lang::JavaCycles::JavaTrace for BaseCircularPool {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.circularIndexUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.OBJECT_ARRAY, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.circularIndexUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.OBJECT_ARRAY);
+    }
+}
 
 
 impl BaseCircularPool {
@@ -55,7 +66,7 @@ impl BaseCircularPool {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

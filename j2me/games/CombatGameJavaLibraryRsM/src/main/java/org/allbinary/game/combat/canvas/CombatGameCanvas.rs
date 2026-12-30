@@ -44,6 +44,15 @@ macro_rules! jcall {
 pub struct CombatGameCanvas {
     pub base: AllBinaryGameCanvas,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CombatGameCanvas
+impl crate::java::lang::JavaCycles::JavaTrace for CombatGameCanvas {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 pub static mut CombatGameCanvas_basicLayerProcessor: std::cell::LazyCell<Vec<Option<Rc<RefCell<dyn crate::org::allbinary::layer::BasicLayerProcessor::BasicLayerProcessorDyn>>>>> = std::cell::LazyCell::new(|| vec![None; (0) as usize]);
 impl crate::javax::microedition::lcdui::ItemStateListener::ItemStateListener for CombatGameCanvas {
@@ -115,7 +124,7 @@ impl CombatGameCanvas {
     }
 
     pub fn new(mut cmdListener: Option<Rc<RefCell<dyn CommandListener>>>, mut gameLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>>, mut highScoresFactoryInterface: Option<Rc<RefCell<dyn HighScoresFactoryInterface>>>, mut gameInitializationInterfaceFactoryInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::init::BasicBuildGameInitializerFactory::BasicBuildGameInitializerFactoryDyn>>>, mut buffered: bool) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(cmdListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered);
         this
     }

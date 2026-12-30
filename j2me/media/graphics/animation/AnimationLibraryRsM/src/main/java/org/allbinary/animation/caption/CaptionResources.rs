@@ -27,6 +27,13 @@ macro_rules! jcall {
 
 pub struct CaptionResources {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CaptionResources
+impl crate::java::lang::JavaCycles::JavaTrace for CaptionResources {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static CaptionResources_RESOURCE: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("/character_message_bubbled_box.png"));
 

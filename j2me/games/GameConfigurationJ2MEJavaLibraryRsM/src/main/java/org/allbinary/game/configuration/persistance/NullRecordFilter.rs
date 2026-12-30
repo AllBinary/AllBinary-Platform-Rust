@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct NullRecordFilter {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullRecordFilter
+impl crate::java::lang::JavaCycles::JavaTrace for NullRecordFilter {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut NullRecordFilter_NULL_RECORD_FILTER: std::cell::LazyCell<Option<Rc<RefCell<NullRecordFilter>>>> = std::cell::LazyCell::new(|| NullRecordFilter::new());
 impl RecordFilter for NullRecordFilter {

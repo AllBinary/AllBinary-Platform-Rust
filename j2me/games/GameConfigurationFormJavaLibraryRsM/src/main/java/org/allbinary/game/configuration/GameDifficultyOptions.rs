@@ -43,6 +43,19 @@ pub struct GameDifficultyOptions {
     pub meUtil: Option<Rc<RefCell<MIDPUtil>>>,
     pub list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameDifficultyOptions
+impl crate::java::lang::JavaCycles::JavaTrace for GameDifficultyOptions {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.meUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.list, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.meUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.list);
+    }
+}
 
 impl crate::org::allbinary::game::displayable::canvas::MenuListener::MenuListener for GameDifficultyOptions {
     fn open(&mut self) { Self::open(self) }
@@ -73,7 +86,7 @@ impl GameDifficultyOptions {
     }
 
     pub fn new(mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>, mut title: String, mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut backgrounBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(commandListener, title, list, backgrounBasicColor, foregroundBasicColor))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(commandListener, title, list, backgrounBasicColor, foregroundBasicColor))))
     }
     
 

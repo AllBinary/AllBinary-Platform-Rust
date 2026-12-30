@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct NullDemoPaintable {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullDemoPaintable
+impl crate::java::lang::JavaCycles::JavaTrace for NullDemoPaintable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static NullDemoPaintable_NULL_DEMO_PAINTABLE: crate::JavaStatic<Option<Rc<RefCell<NullDemoPaintable>>>> = crate::JavaStatic::new(|| NullDemoPaintable::new());
 impl DemoPaintableInterface for NullDemoPaintable {

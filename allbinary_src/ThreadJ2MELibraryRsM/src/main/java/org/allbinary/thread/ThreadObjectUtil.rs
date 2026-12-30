@@ -22,6 +22,15 @@ macro_rules! jcall {
 pub struct ThreadObjectUtil {
     pub NULL_PRIORITY_RUNNABLE: Option<Rc<RefCell<dyn PriorityRunnable>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ThreadObjectUtil
+impl crate::java::lang::JavaCycles::JavaTrace for ThreadObjectUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NULL_PRIORITY_RUNNABLE, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NULL_PRIORITY_RUNNABLE);
+    }
+}
 
 pub static ThreadObjectUtil_instance: crate::JavaStatic<Option<Rc<RefCell<ThreadObjectUtil>>>> = crate::JavaStatic::new(|| ThreadObjectUtil::new());
 
@@ -40,7 +49,7 @@ impl ThreadObjectUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

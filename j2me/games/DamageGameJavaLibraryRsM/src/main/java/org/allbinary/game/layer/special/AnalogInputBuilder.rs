@@ -42,6 +42,13 @@ macro_rules! jcall {
 
 pub struct AnalogInputBuilder {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AnalogInputBuilder
+impl crate::java::lang::JavaCycles::JavaTrace for AnalogInputBuilder {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static AnalogInputBuilder_instance: crate::JavaStatic<Option<Rc<RefCell<AnalogInputBuilder>>>> = crate::JavaStatic::new(|| AnalogInputBuilder::new());
 

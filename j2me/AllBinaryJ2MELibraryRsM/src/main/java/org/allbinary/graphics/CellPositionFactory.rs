@@ -37,6 +37,19 @@ pub struct CellPositionFactory {
     pub columns: i32,
     pub rows: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CellPositionFactory
+impl crate::java::lang::JavaCycles::JavaTrace for CellPositionFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NONE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.cellPositionArray, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NONE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.cellPositionArray);
+    }
+}
 
 pub static mut CellPositionFactory_SINGLETON: std::cell::LazyCell<Option<Rc<RefCell<CellPositionFactory>>>> = std::cell::LazyCell::new(|| CellPositionFactory::new());
 
@@ -67,7 +80,7 @@ impl CellPositionFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

@@ -33,6 +33,13 @@ pub struct GameConfigurationTextInput {
     pub label: String,
     pub text: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameConfigurationTextInput
+impl crate::java::lang::JavaCycles::JavaTrace for GameConfigurationTextInput {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut GameConfigurationTextInput_hashtable: std::cell::LazyCell<Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>> = std::cell::LazyCell::new(|| jcall!(StdUtil::getInstance()).createHashtable());
 pub static mut GameConfigurationTextInput_SIMULATOR_IP: std::cell::LazyCell<Option<Rc<RefCell<GameConfigurationTextInput>>>> = std::cell::LazyCell::new(|| GameConfigurationTextInput::new(String::from("IP: "), String::from("192.168.1.3")));

@@ -36,6 +36,21 @@ pub struct WeaponLayerArrayLayerCircularStaticPool {
     pub TWO_WEAPONLAYER_ARRAY: Vec<Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>>>>>,
     pub THREE_WEAPONLAYER_ARRAY: Vec<Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn>>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of WeaponLayerArrayLayerCircularStaticPool
+impl crate::java::lang::JavaCycles::JavaTrace for WeaponLayerArrayLayerCircularStaticPool {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.circularIndexUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.WEAPONLAYER_ARRAY, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.TWO_WEAPONLAYER_ARRAY, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.THREE_WEAPONLAYER_ARRAY, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.circularIndexUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.WEAPONLAYER_ARRAY);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.TWO_WEAPONLAYER_ARRAY);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.THREE_WEAPONLAYER_ARRAY);
+    }
+}
 
 pub static WeaponLayerArrayLayerCircularStaticPool_instance: crate::JavaStatic<Option<Rc<RefCell<WeaponLayerArrayLayerCircularStaticPool>>>> = crate::JavaStatic::new(|| WeaponLayerArrayLayerCircularStaticPool::new());
 
@@ -62,7 +77,7 @@ impl WeaponLayerArrayLayerCircularStaticPool {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

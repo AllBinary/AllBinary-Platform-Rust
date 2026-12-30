@@ -36,6 +36,15 @@ pub struct BasicCrypt {
     pub byteUtil: Option<Rc<RefCell<ByteUtil>>>,
     pub key: Vec<i8>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicCrypt
+impl crate::java::lang::JavaCycles::JavaTrace for BasicCrypt {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.byteUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.byteUtil);
+    }
+}
 
 impl CryptInterface for BasicCrypt {
     fn encrypt(&mut self, mut array: Vec<i8>) -> Vec<i8> { Self::encrypt(self, array) }
@@ -72,7 +81,7 @@ impl BasicCrypt {
     }
 
     pub fn new(mut keyAsString: String) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(keyAsString))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(keyAsString))))
     }
     
 

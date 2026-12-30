@@ -41,6 +41,17 @@ pub struct LayerInterfaceFactory {
     pub list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
     pub HASHTABLE_LABEL: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LayerInterfaceFactory
+impl crate::java::lang::JavaCycles::JavaTrace for LayerInterfaceFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.list, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.list);
+    }
+}
 
 pub static LayerInterfaceFactory_SINGLETON: crate::JavaStatic<Option<Rc<RefCell<LayerInterfaceFactory>>>> = crate::JavaStatic::new(|| LayerInterfaceFactory::new());
 
@@ -63,7 +74,7 @@ impl LayerInterfaceFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

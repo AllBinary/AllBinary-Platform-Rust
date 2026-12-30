@@ -17,6 +17,13 @@ pub struct OpenGLStrings {
     pub GL_ERROR_LABEL: String,
     pub SET: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLStrings
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLStrings {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static OpenGLStrings_instance: crate::JavaStatic<Option<Rc<RefCell<OpenGLStrings>>>> = crate::JavaStatic::new(|| OpenGLStrings::new());
 

@@ -43,6 +43,21 @@ pub struct BasicRandomAI {
     pub keyArray: Vec<i32>,
     pub myRandomFactory: Option<Rc<RefCell<MyRandomFactory>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicRandomAI
+impl crate::java::lang::JavaCycles::JavaTrace for BasicRandomAI {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.inputProbability, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.visitor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.myRandomFactory, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.inputProbability);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.visitor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.myRandomFactory);
+    }
+}
 
 impl crate::org::allbinary::ai::ArtificialIntelligenceInterface::ArtificialIntelligenceInterface for BasicRandomAI {
     fn processAI(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) { Self::processAI(self, allBinaryLayerManager) }
@@ -73,7 +88,7 @@ impl BasicRandomAI {
     }
 
     pub fn new(mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>, mut inputProbability: Option<Rc<RefCell<InputProbability>>>, mut visitor: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(ownerLayerInterface, gameInput, inputProbability, visitor)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(ownerLayerInterface, gameInput, inputProbability, visitor)))))
     }
     
 

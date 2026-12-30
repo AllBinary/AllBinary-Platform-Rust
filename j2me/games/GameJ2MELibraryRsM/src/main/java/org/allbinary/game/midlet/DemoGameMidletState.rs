@@ -27,6 +27,13 @@ macro_rules! jcall {
 
 pub struct DemoGameMidletState {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DemoGameMidletState
+impl crate::java::lang::JavaCycles::JavaTrace for DemoGameMidletState {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl DemoGameMidletState {

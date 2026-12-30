@@ -31,6 +31,13 @@ macro_rules! jcall {
 pub struct ABRunnable {
     pub running: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ABRunnable
+impl crate::java::lang::JavaCycles::JavaTrace for ABRunnable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl RunnableInterface for ABRunnable {
     fn isRunning(&mut self) -> bool { Self::isRunning(self) }

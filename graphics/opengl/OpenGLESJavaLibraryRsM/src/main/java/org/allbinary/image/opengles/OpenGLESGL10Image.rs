@@ -46,6 +46,21 @@ pub struct OpenGLESGL10Image {
     pub realOpenGLESImageDraw: Option<Rc<RefCell<OpenGLESImageDraw>>>,
     pub openGLESImageDraw: Option<Rc<RefCell<OpenGLESImageDraw>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLESGL10Image
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLESGL10Image {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.textureVertexFloatBuffer, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.realOpenGLESImageDraw, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.openGLESImageDraw, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.textureVertexFloatBuffer);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.realOpenGLESImageDraw);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.openGLESImageDraw);
+    }
+}
 
 
 impl OpenGLESGL10Image {
@@ -66,7 +81,7 @@ impl OpenGLESGL10Image {
     }
 
     pub fn new(mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut bitmapFactory: Option<Rc<RefCell<dyn crate::org::allbinary::platform::graphics::PlatformBitmapBaseFactory::PlatformBitmapBaseFactoryDyn>>>, mut textureFactory: Option<Rc<RefCell<dyn crate::org::allbinary::platform::opengles::PlatformTextureBaseFactory::PlatformTextureBaseFactoryDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(image.clone(), bitmapFactory.clone(), textureFactory.clone()))));
+        let this = Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(image.clone(), bitmapFactory.clone(), textureFactory.clone()))));
         jcall!(this).realOpenGLESImageDraw = OpenGLESGL10ImageAnonymous1::new(Option::as_ref(&this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
         this
     }
@@ -142,6 +157,29 @@ pub struct OpenGLESGL10ImageAnonymous1 {
     pub jouter: *mut OpenGLESGL10Image,
     pub jouter_rc: Option<Rc<RefCell<OpenGLESGL10Image>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLESGL10ImageAnonymous1
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLESGL10ImageAnonymous1 {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.glUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.displayInfoSingleton, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.textureVertexFloatBuffer, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.regionTextureVertexFloatBuffer, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.regionRectangleVertexFloatBuffer, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.openGLESImageProperties, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.jouter_rc, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.glUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.displayInfoSingleton);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.textureVertexFloatBuffer);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.regionTextureVertexFloatBuffer);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.regionRectangleVertexFloatBuffer);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.openGLESImageProperties);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.jouter_rc);
+    }
+}
 
 
 impl OpenGLESGL10ImageAnonymous1 {
@@ -172,7 +210,7 @@ impl OpenGLESGL10ImageAnonymous1 {
     }
 
     pub fn new(jouter: *mut OpenGLESGL10Image, jouter_rc: Option<Rc<RefCell<OpenGLESGL10Image>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
     }
         
 

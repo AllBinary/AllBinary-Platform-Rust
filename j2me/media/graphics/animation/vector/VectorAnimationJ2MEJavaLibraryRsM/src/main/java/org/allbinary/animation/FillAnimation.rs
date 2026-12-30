@@ -23,6 +23,15 @@ pub struct FillAnimation {
     pub width: i32,
     pub height: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of FillAnimation
+impl crate::java::lang::JavaCycles::JavaTrace for FillAnimation {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 impl crate::org::allbinary::animation::AnimationInterface::AnimationInterface for FillAnimation {
     fn nextFrame(&mut self) { crate::org::allbinary::animation::Animation::Animation::nextFrame(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self)) }
@@ -50,7 +59,7 @@ impl FillAnimation {
     }
 
     pub fn new(mut pixelBuffer: Vec<i32>, mut width: i32, mut height: i32, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(pixelBuffer, width, height, animationBehavior))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(pixelBuffer, width, height, animationBehavior))))
     }
     
 

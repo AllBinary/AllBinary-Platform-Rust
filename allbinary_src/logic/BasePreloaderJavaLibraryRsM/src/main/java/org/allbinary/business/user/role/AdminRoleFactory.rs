@@ -41,6 +41,35 @@ pub struct AdminRoleFactory {
     pub shippingManagementRoles: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
     pub webManagementRoles: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AdminRoleFactory
+impl crate::java::lang::JavaCycles::JavaTrace for AdminRoleFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.adminRoles, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.storeAdminRoles, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.storeManagementRoles, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.productManagementRoles, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.reviewManagementRoles, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.customerManagementRoles, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.workflowManagementRoles, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.orderManagementRoles, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.adjusterManagementRoles, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.shippingManagementRoles, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.webManagementRoles, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.adminRoles);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.storeAdminRoles);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.storeManagementRoles);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.productManagementRoles);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.reviewManagementRoles);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.customerManagementRoles);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.workflowManagementRoles);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.orderManagementRoles);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.adjusterManagementRoles);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.shippingManagementRoles);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.webManagementRoles);
+    }
+}
 
 pub static AdminRoleFactory_instance: crate::JavaStatic<Option<Rc<RefCell<AdminRoleFactory>>>> = crate::JavaStatic::new(|| AdminRoleFactory::new());
 
@@ -121,7 +150,7 @@ impl AdminRoleFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

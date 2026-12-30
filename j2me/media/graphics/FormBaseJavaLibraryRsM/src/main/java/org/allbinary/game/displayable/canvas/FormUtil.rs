@@ -31,6 +31,13 @@ macro_rules! jcall {
 
 pub struct FormUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of FormUtil
+impl crate::java::lang::JavaCycles::JavaTrace for FormUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static FormUtil_instance: crate::JavaStatic<Option<Rc<RefCell<FormUtil>>>> = crate::JavaStatic::new(|| FormUtil::new());
 

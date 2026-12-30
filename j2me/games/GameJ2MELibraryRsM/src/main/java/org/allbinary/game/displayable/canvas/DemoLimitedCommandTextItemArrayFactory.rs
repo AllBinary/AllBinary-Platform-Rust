@@ -30,6 +30,15 @@ macro_rules! jcall {
 pub struct DemoLimitedCommandTextItemArrayFactory {
     pub commandTextItemArrayFactory: Option<Rc<RefCell<CommandTextItemArrayFactory>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DemoLimitedCommandTextItemArrayFactory
+impl crate::java::lang::JavaCycles::JavaTrace for DemoLimitedCommandTextItemArrayFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commandTextItemArrayFactory, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commandTextItemArrayFactory);
+    }
+}
 
 pub static DemoLimitedCommandTextItemArrayFactory_instance: crate::JavaStatic<Option<Rc<RefCell<DemoLimitedCommandTextItemArrayFactory>>>> = crate::JavaStatic::new(|| DemoLimitedCommandTextItemArrayFactory::new());
 
@@ -48,7 +57,7 @@ impl DemoLimitedCommandTextItemArrayFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct OpenGLESImageDraw {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLESImageDraw
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLESImageDraw {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static OpenGLESImageDraw_instance: crate::JavaStatic<Option<Rc<RefCell<OpenGLESImageDraw>>>> = crate::JavaStatic::new(|| OpenGLESImageDraw::new());
 

@@ -51,6 +51,23 @@ pub struct ImageCacheBase {
     pub volume: i32,
     pub nextIndex: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ImageCacheBase
+impl crate::java::lang::JavaCycles::JavaTrace for ImageCacheBase {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.imageFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.hashtable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.listOfList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.availableListOfList, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.imageFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.hashtable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.listOfList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.availableListOfList);
+    }
+}
 
 
 impl ImageCacheBase {
@@ -89,7 +106,7 @@ impl ImageCacheBase {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

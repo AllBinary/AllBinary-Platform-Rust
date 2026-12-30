@@ -30,6 +30,13 @@ pub struct GameTickTimeDelayHelper {
     pub startTime: i64,
     pub lastStartTime: i64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameTickTimeDelayHelper
+impl crate::java::lang::JavaCycles::JavaTrace for GameTickTimeDelayHelper {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl GameTickTimeDelayHelper {

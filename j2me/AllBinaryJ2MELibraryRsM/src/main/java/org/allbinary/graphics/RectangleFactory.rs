@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct RectangleFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of RectangleFactory
+impl crate::java::lang::JavaCycles::JavaTrace for RectangleFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static RectangleFactory_SINGLETON: crate::JavaStatic<Option<Rc<RefCell<Rectangle>>>> = crate::JavaStatic::new(|| Rectangle::new(({ let java_field = jcall!(PointFactory::PointFactory::getInstance()).ZERO_ZERO.clone(); java_field }).clone(), 0, 0));
 pub static RectangleFactory_ARRAY_OF_ARRAYS: crate::JavaStatic<Vec<Vec<Option<Rc<RefCell<Rectangle>>>>>> = crate::JavaStatic::new(|| vec![vec![None; (0) as usize]; (0) as usize]);

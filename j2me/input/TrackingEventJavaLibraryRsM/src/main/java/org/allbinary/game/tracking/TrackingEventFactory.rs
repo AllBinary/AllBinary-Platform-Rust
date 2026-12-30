@@ -30,6 +30,13 @@ macro_rules! jcall {
 
 pub struct TrackingEventFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TrackingEventFactory
+impl crate::java::lang::JavaCycles::JavaTrace for TrackingEventFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl AllBinaryEventObjectFactoryInterface for TrackingEventFactory {
     fn getInstance(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>> { Self::getInstance(self) }

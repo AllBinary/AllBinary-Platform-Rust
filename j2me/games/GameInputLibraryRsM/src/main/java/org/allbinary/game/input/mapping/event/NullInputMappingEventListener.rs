@@ -31,6 +31,13 @@ macro_rules! jcall {
 
 pub struct NullInputMappingEventListener {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullInputMappingEventListener
+impl crate::java::lang::JavaCycles::JavaTrace for NullInputMappingEventListener {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENER: crate::JavaStatic<Option<Rc<RefCell<NullInputMappingEventListener>>>> = crate::JavaStatic::new(|| NullInputMappingEventListener::new());
 impl InputMappingEventListenerInterface for NullInputMappingEventListener {

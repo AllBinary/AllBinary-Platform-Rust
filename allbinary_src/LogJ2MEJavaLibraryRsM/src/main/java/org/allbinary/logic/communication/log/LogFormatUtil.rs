@@ -48,6 +48,23 @@ pub struct LogFormatUtil {
     pub exceptionUtil: Option<Rc<RefCell<ExceptionUtil>>>,
     pub nullUtil: Option<Rc<RefCell<NullUtil>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LogFormatUtil
+impl crate::java::lang::JavaCycles::JavaTrace for LogFormatUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.timeStampUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonSeps, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.stringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.exceptionUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.nullUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.timeStampUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonSeps);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.stringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.exceptionUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.nullUtil);
+    }
+}
 
 pub static LogFormatUtil_instance: crate::JavaStatic<Option<Rc<RefCell<LogFormatUtil>>>> = crate::JavaStatic::new(|| LogFormatUtil::new());
 
@@ -96,7 +113,7 @@ impl LogFormatUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

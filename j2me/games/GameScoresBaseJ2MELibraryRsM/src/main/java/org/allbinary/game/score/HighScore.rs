@@ -38,6 +38,15 @@ pub struct HighScore {
     pub score: i64,
     pub scoreString: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HighScore
+impl crate::java::lang::JavaCycles::JavaTrace for HighScore {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameInfo, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameInfo);
+    }
+}
 
 
 impl HighScore {
@@ -60,7 +69,7 @@ impl HighScore {
     }
 
     pub fn new(mut id: i32, mut name: String, mut gameInfo: Option<Rc<RefCell<GameInfo>>>, mut score: i64) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(id, name, gameInfo, score))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(id, name, gameInfo, score))))
     }
     
 

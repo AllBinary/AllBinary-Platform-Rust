@@ -29,6 +29,19 @@ pub struct TempExplosionWeaponLayer {
     pub weaponProperties: Option<Rc<RefCell<WeaponProperties>>>,
     pub timeDelayHelper: Option<Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TempExplosionWeaponLayer
+impl crate::java::lang::JavaCycles::JavaTrace for TempExplosionWeaponLayer {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.weaponProperties, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.timeDelayHelper, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.weaponProperties);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.timeDelayHelper);
+    }
+}
 
 impl crate::org::allbinary::game::combat::damage::DamageableInterface::DamageableInterface for TempExplosionWeaponLayer {
     fn damage(&mut self, p1: i32, p2: i32) { crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayer::damage(crate::org::allbinary::game::layer::weapon::WeaponLayer::WeaponLayerDyn::as_WeaponLayer_mut(self), p1, p2) }
@@ -111,7 +124,7 @@ impl TempExplosionWeaponLayer {
     }
 
     pub fn new(mut name: String, mut movement: Option<Rc<RefCell<dyn crate::org::allbinary::physics::movement::Movement::MovementDyn>>>, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>>, mut timeDelay: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(name, movement, animationInterface, rectangle, viewPosition, timeDelay))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(name, movement, animationInterface, rectangle, viewPosition, timeDelay))))
     }
     
 

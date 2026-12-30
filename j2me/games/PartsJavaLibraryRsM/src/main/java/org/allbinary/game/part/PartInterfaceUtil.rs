@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct PartInterfaceUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PartInterfaceUtil
+impl crate::java::lang::JavaCycles::JavaTrace for PartInterfaceUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static PartInterfaceUtil_SINGLETON: crate::JavaStatic<Vec<Option<Rc<RefCell<dyn PartInterface>>>>> = crate::JavaStatic::new(|| vec![None; (0) as usize]);
 

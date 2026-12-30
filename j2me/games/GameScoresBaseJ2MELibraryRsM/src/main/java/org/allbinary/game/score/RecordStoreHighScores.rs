@@ -66,6 +66,29 @@ pub struct RecordStoreHighScores {
     pub abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>,
     pub recordComparatorInterface: Option<Rc<RefCell<dyn RecordComparator>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of RecordStoreHighScores
+impl crate::java::lang::JavaCycles::JavaTrace for RecordStoreHighScores {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.platformRecordIdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.tsUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameInfo, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.abeClientInformation, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.recordComparatorInterface, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.platformRecordIdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.tsUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameInfo);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.abeClientInformation);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.recordComparatorInterface);
+    }
+}
 
 pub static RecordStoreHighScores_hashTable: crate::JavaStatic<Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>> = crate::JavaStatic::new(|| jcall!(StdUtil::getInstance()).createHashtable());
 
@@ -100,7 +123,7 @@ impl RecordStoreHighScores {
     }
 
     pub fn new(mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut gameInfo: Option<Rc<RefCell<GameInfo>>>, mut name: String, mut heading: String, mut columnTwoHeading: String, mut recordComparatorInterface: Option<Rc<RefCell<dyn RecordComparator>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(abeClientInformation, gameInfo, name, heading, columnTwoHeading, recordComparatorInterface)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(abeClientInformation, gameInfo, name, heading, columnTwoHeading, recordComparatorInterface)))))
     }
     
 

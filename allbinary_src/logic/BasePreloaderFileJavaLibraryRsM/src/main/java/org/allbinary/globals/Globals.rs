@@ -36,6 +36,15 @@ macro_rules! jcall {
 pub struct Globals {
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Globals
+impl crate::java::lang::JavaCycles::JavaTrace for Globals {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+    }
+}
 
 pub static Globals_instance: crate::JavaStatic<Option<Rc<RefCell<Globals>>>> = crate::JavaStatic::new(|| Globals::new());
 
@@ -60,7 +69,7 @@ impl Globals {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

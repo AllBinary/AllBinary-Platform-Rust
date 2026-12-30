@@ -40,6 +40,13 @@ pub struct OpenGLCapabilities {
     pub glInstanceVersion: String,
     pub maxTextureSize: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLCapabilities
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLCapabilities {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static OpenGLCapabilities_instance: crate::JavaStatic<Option<Rc<RefCell<OpenGLCapabilities>>>> = crate::JavaStatic::new(|| OpenGLCapabilities::new());
 

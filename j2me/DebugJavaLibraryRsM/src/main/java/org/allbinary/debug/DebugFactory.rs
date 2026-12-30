@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct DebugFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DebugFactory
+impl crate::java::lang::JavaCycles::JavaTrace for DebugFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl DebugFactory {

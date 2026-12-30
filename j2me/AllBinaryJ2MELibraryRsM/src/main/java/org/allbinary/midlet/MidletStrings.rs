@@ -28,6 +28,13 @@ macro_rules! jcall {
 pub struct MidletStrings {
     pub COMMAND_ACTION: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MidletStrings
+impl crate::java::lang::JavaCycles::JavaTrace for MidletStrings {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static MidletStrings_instance: crate::JavaStatic<Option<Rc<RefCell<MidletStrings>>>> = crate::JavaStatic::new(|| MidletStrings::new());
 

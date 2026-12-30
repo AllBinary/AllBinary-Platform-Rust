@@ -34,6 +34,15 @@ pub struct CellPosition {
     pub column: i32,
     pub row: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CellPosition
+impl crate::java::lang::JavaCycles::JavaTrace for CellPosition {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 
 impl CellPosition {
@@ -53,7 +62,7 @@ impl CellPosition {
     }
 
     pub fn new(mut column: i32, mut row: i32, mut columns: i32, mut rows: i32) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(column, row, columns, rows)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(column, row, columns, rows)))))
     }
     
 

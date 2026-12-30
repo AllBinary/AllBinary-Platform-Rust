@@ -40,6 +40,19 @@ pub struct BasicArrayListUtil {
     pub myRandomFactory: Option<Rc<RefCell<MyRandomFactory>>>,
     pub immutableInstance: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicArrayListUtil
+impl crate::java::lang::JavaCycles::JavaTrace for BasicArrayListUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NULL_ARRAY_OF_ARRAY, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.myRandomFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.immutableInstance, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NULL_ARRAY_OF_ARRAY);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.myRandomFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.immutableInstance);
+    }
+}
 
 pub static BasicArrayListUtil_instance: crate::JavaStatic<Option<Rc<RefCell<BasicArrayListUtil>>>> = crate::JavaStatic::new(|| BasicArrayListUtil::new());
 
@@ -62,7 +75,7 @@ impl BasicArrayListUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

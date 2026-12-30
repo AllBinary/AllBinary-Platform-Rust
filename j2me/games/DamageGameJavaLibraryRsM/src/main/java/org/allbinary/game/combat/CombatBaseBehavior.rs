@@ -32,6 +32,17 @@ pub struct CombatBaseBehavior {
     pub destroyableBaseBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::game::combat::destroy::DestroyableBaseBehavior::DestroyableBaseBehaviorDyn>>>,
     pub readyForExplosion: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CombatBaseBehavior
+impl crate::java::lang::JavaCycles::JavaTrace for CombatBaseBehavior {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.damageableBaseBehavior, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.destroyableBaseBehavior, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.damageableBaseBehavior);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.destroyableBaseBehavior);
+    }
+}
 
 pub static CombatBaseBehavior_NULL_COMBAT_BEHAVIOR: crate::JavaStatic<Option<Rc<RefCell<CombatBaseBehavior>>>> = crate::JavaStatic::new(|| CombatBaseBehavior::new(DamageableBaseBehavior::getInstance(), DestroyableBaseBehavior::getInstance()));
 
@@ -54,7 +65,7 @@ impl CombatBaseBehavior {
     }
 
     pub fn new(mut damageableBaseBehavior: Option<Rc<RefCell<DamageableBaseBehavior>>>, mut destroyableBaseBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::game::combat::destroy::DestroyableBaseBehavior::DestroyableBaseBehaviorDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(damageableBaseBehavior, destroyableBaseBehavior))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(damageableBaseBehavior, destroyableBaseBehavior))))
     }
     
 

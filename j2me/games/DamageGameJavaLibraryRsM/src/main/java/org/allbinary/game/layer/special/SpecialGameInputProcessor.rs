@@ -31,6 +31,17 @@ pub struct SpecialGameInputProcessor {
     pub base: GameInputProcessor,
     pub collidableDestroyableDamageableLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SpecialGameInputProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for SpecialGameInputProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.collidableDestroyableDamageableLayer, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.collidableDestroyableDamageableLayer);
+    }
+}
 
 
 impl SpecialGameInputProcessor {
@@ -46,7 +57,7 @@ impl SpecialGameInputProcessor {
     }
 
     pub fn new(mut collidableDestroyableDamageableLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(collidableDestroyableDamageableLayer)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(collidableDestroyableDamageableLayer)))))
     }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)

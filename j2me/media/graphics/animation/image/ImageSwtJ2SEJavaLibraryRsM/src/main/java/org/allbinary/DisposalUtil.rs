@@ -32,6 +32,15 @@ macro_rules! jcall {
 pub struct DisposalUtil {
     pub commonStrings: Option<Rc<RefCell<CommonStrings>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DisposalUtil
+impl crate::java::lang::JavaCycles::JavaTrace for DisposalUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+    }
+}
 
 pub static DisposalUtil_instance: crate::JavaStatic<Option<Rc<RefCell<DisposalUtil>>>> = crate::JavaStatic::new(|| DisposalUtil::new());
 
@@ -50,7 +59,7 @@ impl DisposalUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

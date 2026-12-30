@@ -30,6 +30,13 @@ macro_rules! jcall {
 
 pub struct ImageSwtUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ImageSwtUtil
+impl crate::java::lang::JavaCycles::JavaTrace for ImageSwtUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ImageSwtUtil_instance: crate::JavaStatic<Option<Rc<RefCell<ImageSwtUtil>>>> = crate::JavaStatic::new(|| ImageSwtUtil::new());
 

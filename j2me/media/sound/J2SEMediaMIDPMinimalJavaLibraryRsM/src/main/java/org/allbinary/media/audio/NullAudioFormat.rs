@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct NullAudioFormat {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullAudioFormat
+impl crate::java::lang::JavaCycles::JavaTrace for NullAudioFormat {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static NullAudioFormat_NULL_AUDIO_FORMAT: crate::JavaStatic<Option<Rc<RefCell<AudioFormat>>>> = crate::JavaStatic::new(|| AudioFormat::new(({ let java_field = jcall!(unsafe { crate::javax::sound::sampled::AudioFormat::AudioFormat_Encoding.clone() }).PCM_UNSIGNED.clone(); java_field }).clone(), 0.0_f32, 0, 0, 0, 0.0_f32, false));
 

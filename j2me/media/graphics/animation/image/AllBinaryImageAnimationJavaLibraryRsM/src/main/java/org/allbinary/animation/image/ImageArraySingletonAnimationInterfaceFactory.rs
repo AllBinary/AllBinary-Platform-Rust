@@ -36,6 +36,15 @@ macro_rules! jcall {
 pub struct ImageArraySingletonAnimationInterfaceFactory {
     pub base: SingletonAnimationInterfaceFactory,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ImageArraySingletonAnimationInterfaceFactory
+impl crate::java::lang::JavaCycles::JavaTrace for ImageArraySingletonAnimationInterfaceFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 impl crate::org::allbinary::animation::AnimationInterfaceFactoryInterface::AnimationInterfaceFactoryInterface for ImageArraySingletonAnimationInterfaceFactory {
     fn getInstance(&mut self, p1: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> { crate::org::allbinary::animation::SingletonAnimationInterfaceFactory::SingletonAnimationInterfaceFactory::getInstance(crate::org::allbinary::animation::SingletonAnimationInterfaceFactory::SingletonAnimationInterfaceFactoryDyn::as_SingletonAnimationInterfaceFactory_mut(self), p1) }
@@ -59,7 +68,7 @@ impl ImageArraySingletonAnimationInterfaceFactory {
     }
 
     pub fn new(mut imageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(imageArray)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(imageArray)))))
     }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)

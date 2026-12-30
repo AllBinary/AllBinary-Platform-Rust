@@ -50,6 +50,27 @@ pub struct OpenGLESImage {
     pub imageProcessor: Option<Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImageProcessor::OpenGLESImageProcessorDyn>>>,
     pub openGLESImageTranslate: Option<Rc<RefCell<dyn crate::org::allbinary::image::opengles::OpenGLESImageTranslate::OpenGLESImageTranslateDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLESImage
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLESImage {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.textureFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.openGLBitmap, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.openGLESImageProperties, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.imageProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.openGLESImageTranslate, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.textureFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.openGLBitmap);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.openGLESImageProperties);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.imageProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.openGLESImageTranslate);
+    }
+}
 
 pub static OpenGLESImage_NULL_OPENGL_IMAGE: crate::JavaStatic<Option<Rc<RefCell<dyn OpenGLESImageDyn>>>> = crate::JavaStatic::new(|| OpenGLESImage::new(crate::javax::microedition::lcdui::NullImage::NullImage_NULL_IMAGE.with(Clone::clone).clone(), crate::org::allbinary::platform::graphics::PlatformBitmapBaseFactory::PlatformBitmapBaseFactory_NULL_PLATFORM_BITMAP_BASE_FACTORY.with(Clone::clone).clone(), crate::org::allbinary::platform::opengles::PlatformTextureBaseFactory::PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORY.with(Clone::clone).clone()).map(|reference| reference as Rc<RefCell<dyn OpenGLESImageDyn>>));
 pub static OpenGLESImage_texture2dList: crate::JavaStatic<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>> = crate::JavaStatic::new(|| BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>));
@@ -81,7 +102,7 @@ impl OpenGLESImage {
     }
 
     pub fn new(mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut bitmapFactory: Option<Rc<RefCell<dyn crate::org::allbinary::platform::graphics::PlatformBitmapBaseFactory::PlatformBitmapBaseFactoryDyn>>>, mut textureFactory: Option<Rc<RefCell<dyn crate::org::allbinary::platform::opengles::PlatformTextureBaseFactory::PlatformTextureBaseFactoryDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(image, bitmapFactory, textureFactory)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(image, bitmapFactory, textureFactory)))))
     }
     
 

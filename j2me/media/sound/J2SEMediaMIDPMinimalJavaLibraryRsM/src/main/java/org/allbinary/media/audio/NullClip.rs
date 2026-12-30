@@ -38,6 +38,13 @@ macro_rules! jcall {
 
 pub struct NullClip {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullClip
+impl crate::java::lang::JavaCycles::JavaTrace for NullClip {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static NullClip_NULL_CONTROL: crate::JavaStatic<Option<Rc<RefCell<NullJ2SEControl>>>> = crate::JavaStatic::new(|| NullJ2SEControl::new(({ let java_field = jcall!(unsafe { crate::javax::sound::sampled::BooleanControl::BooleanControl_Type.clone() }).MUTE.clone(); java_field }).clone()));
 impl Clip for NullClip {

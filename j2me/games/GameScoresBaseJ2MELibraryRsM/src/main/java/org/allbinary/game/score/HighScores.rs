@@ -40,6 +40,15 @@ pub struct HighScores {
     pub columnOneHeading: String,
     pub columnTwoHeading: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HighScores
+impl crate::java::lang::JavaCycles::JavaTrace for HighScores {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.orderedHighScoresList, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.orderedHighScoresList);
+    }
+}
 
 impl HighScoresInterface for HighScores {
     fn getList(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>> { Self::getList(self) }
@@ -68,7 +77,7 @@ impl HighScores {
     }
 
     pub fn new(mut name: String, mut heading: String, mut columnTwoHeading: String) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(name, heading, columnTwoHeading))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(name, heading, columnTwoHeading))))
     }
     
 

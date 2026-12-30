@@ -33,6 +33,15 @@ macro_rules! jcall {
 pub struct TrackingEventCircularStaticPool {
     pub EVENT_POOL: Option<Rc<RefCell<AllBinaryEventCircularPool>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TrackingEventCircularStaticPool
+impl crate::java::lang::JavaCycles::JavaTrace for TrackingEventCircularStaticPool {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.EVENT_POOL, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.EVENT_POOL);
+    }
+}
 
 pub static mut TrackingEventCircularStaticPool_instance: std::cell::LazyCell<Option<Rc<RefCell<TrackingEventCircularStaticPool>>>> = std::cell::LazyCell::new(|| TrackingEventCircularStaticPool::new());
 
@@ -51,7 +60,7 @@ impl TrackingEventCircularStaticPool {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

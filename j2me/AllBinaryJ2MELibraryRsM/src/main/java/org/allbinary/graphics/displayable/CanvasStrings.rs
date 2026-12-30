@@ -47,6 +47,15 @@ pub struct CanvasStrings {
     pub MD2_MODEL: String,
     pub _PNG: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CanvasStrings
+impl crate::java::lang::JavaCycles::JavaTrace for CanvasStrings {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.EMPTY_CHILD_NAME_LIST, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.EMPTY_CHILD_NAME_LIST);
+    }
+}
 
 pub static CanvasStrings_instance: crate::JavaStatic<Option<Rc<RefCell<CanvasStrings>>>> = crate::JavaStatic::new(|| CanvasStrings::new());
 
@@ -99,7 +108,7 @@ impl CanvasStrings {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

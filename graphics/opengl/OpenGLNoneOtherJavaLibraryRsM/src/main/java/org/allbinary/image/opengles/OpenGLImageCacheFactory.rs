@@ -29,6 +29,13 @@ macro_rules! jcall {
 //OpenGLNoneOtherJavaLibrary
 pub struct OpenGLImageCacheFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLImageCacheFactory
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLImageCacheFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut OpenGLImageCacheFactory_IMAGE_CACHE: std::cell::LazyCell<Option<Rc<RefCell<dyn crate::org::allbinary::image::ImageCache::ImageCacheDyn>>>> = std::cell::LazyCell::new(|| crate::org::allbinary::image::ImageCache::ImageCache_NULL_IMAGE_CACHE.with(Clone::clone).clone());
 

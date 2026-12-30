@@ -20,6 +20,13 @@ macro_rules! jcall {
 
 pub struct RemoteInfo {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of RemoteInfo
+impl crate::java::lang::JavaCycles::JavaTrace for RemoteInfo {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static RemoteInfo_NEW_PLAYER_ID: crate::JavaStatic<i32> = crate::JavaStatic::new(|| 0);
 pub static RemoteInfo_REMOTE_INFO: crate::JavaStatic<Option<Rc<RefCell<RemoteInfo>>>> = crate::JavaStatic::new(|| RemoteInfo::new(({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), -1, -1, RemoteInfo_NEW_PLAYER_ID.with(Clone::clone).clone()));

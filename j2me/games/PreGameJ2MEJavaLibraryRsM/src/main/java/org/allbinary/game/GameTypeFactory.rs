@@ -34,6 +34,23 @@ pub struct GameTypeFactory {
     pub MULTI_PLAYER: Option<Rc<RefCell<GameType>>>,
     pub BOT: Option<Rc<RefCell<GameType>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameTypeFactory
+impl crate::java::lang::JavaCycles::JavaTrace for GameTypeFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NULL_GAME_TYPE_ARRAY, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NONE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SINGLE_PLAYER, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.MULTI_PLAYER, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.BOT, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NULL_GAME_TYPE_ARRAY);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NONE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SINGLE_PLAYER);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.MULTI_PLAYER);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.BOT);
+    }
+}
 
 pub static GameTypeFactory_instance: crate::JavaStatic<Option<Rc<RefCell<GameTypeFactory>>>> = crate::JavaStatic::new(|| GameTypeFactory::new());
 
@@ -60,7 +77,7 @@ impl GameTypeFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

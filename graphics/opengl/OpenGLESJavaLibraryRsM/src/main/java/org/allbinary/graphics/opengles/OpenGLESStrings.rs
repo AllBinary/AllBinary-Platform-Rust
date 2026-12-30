@@ -32,6 +32,13 @@ macro_rules! jcall {
 
 pub struct OpenGLESStrings {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLESStrings
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLESStrings {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl OpenGLESStrings {

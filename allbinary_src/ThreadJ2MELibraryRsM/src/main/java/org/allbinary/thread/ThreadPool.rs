@@ -55,6 +55,27 @@ pub struct ThreadPool {
     pub numThreads: i32,
     pub runningTask: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ThreadPool
+impl crate::java::lang::JavaCycles::JavaTrace for ThreadPool {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.lockObject, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NULL_RUNNABLE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.threadPoolStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.threadObjectUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.taskQueue, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.lockObject);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NULL_RUNNABLE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.threadPoolStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.threadObjectUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.taskQueue);
+    }
+}
 
 pub static ThreadPool_ROOT_NAME: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("-PooledThread-"));
 pub static ThreadPool_NORMAL_PRIORITY: crate::JavaStatic<i32> = crate::JavaStatic::new(|| unsafe { crate::java::lang::Thread::Thread_NORM_PRIORITY.clone() }.clone());
@@ -97,7 +118,7 @@ impl ThreadPool {
     }
 
     pub fn new(mut poolName: String, mut numThreads: i32, mut priority: i32) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(poolName, numThreads, priority)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(poolName, numThreads, priority)))))
     }
     
 

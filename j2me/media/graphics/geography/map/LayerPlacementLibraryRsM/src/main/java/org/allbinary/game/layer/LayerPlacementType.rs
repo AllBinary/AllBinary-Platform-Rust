@@ -28,6 +28,13 @@ macro_rules! jcall {
 pub struct LayerPlacementType {
     pub r#type: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LayerPlacementType
+impl crate::java::lang::JavaCycles::JavaTrace for LayerPlacementType {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl LayerPlacementType {

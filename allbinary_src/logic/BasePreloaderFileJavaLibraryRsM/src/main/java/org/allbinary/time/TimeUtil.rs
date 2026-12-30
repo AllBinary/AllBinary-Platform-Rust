@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct TimeUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TimeUtil
+impl crate::java::lang::JavaCycles::JavaTrace for TimeUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static TimeUtil_instance: crate::JavaStatic<Option<Rc<RefCell<TimeUtil>>>> = crate::JavaStatic::new(|| TimeUtil::new());
 pub static TimeUtil_calendar: crate::JavaStatic<Option<Rc<RefCell<Calendar>>>> = crate::JavaStatic::new(|| Calendar::getInstance());

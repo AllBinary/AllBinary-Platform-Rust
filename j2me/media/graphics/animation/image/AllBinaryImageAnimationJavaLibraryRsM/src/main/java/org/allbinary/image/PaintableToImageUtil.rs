@@ -31,6 +31,13 @@ macro_rules! jcall {
 
 pub struct PaintableToImageUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PaintableToImageUtil
+impl crate::java::lang::JavaCycles::JavaTrace for PaintableToImageUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static PaintableToImageUtil_instance: crate::JavaStatic<Option<Rc<RefCell<PaintableToImageUtil>>>> = crate::JavaStatic::new(|| PaintableToImageUtil::new());
 

@@ -44,6 +44,17 @@ pub struct GameConfigurationUtil {
     pub TO: String,
     pub COMPETITION_VALUE: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameConfigurationUtil
+impl crate::java::lang::JavaCycles::JavaTrace for GameConfigurationUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+    }
+}
 
 pub static GameConfigurationUtil_instance: crate::JavaStatic<Option<Rc<RefCell<GameConfigurationUtil>>>> = crate::JavaStatic::new(|| GameConfigurationUtil::new());
 
@@ -72,7 +83,7 @@ impl GameConfigurationUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 

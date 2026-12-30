@@ -37,6 +37,21 @@ pub struct SecretComposite {
     pub secretKey: Option<Rc<RefCell<dyn SecretKey>>>,
     pub key: Vec<i8>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SecretComposite
+impl crate::java::lang::JavaCycles::JavaTrace for SecretComposite {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.byteUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.cipher, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.secretKey, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.byteUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.cipher);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.secretKey);
+    }
+}
 
 
 impl SecretComposite {
@@ -58,7 +73,7 @@ impl SecretComposite {
     }
 
     pub fn new(mut secretKey: Option<Rc<RefCell<dyn SecretKey>>>, mut cipher: Option<Rc<RefCell<Cipher>>>, mut key: Vec<i8>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(secretKey, cipher, key))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(secretKey, cipher, key))))
     }
     
 

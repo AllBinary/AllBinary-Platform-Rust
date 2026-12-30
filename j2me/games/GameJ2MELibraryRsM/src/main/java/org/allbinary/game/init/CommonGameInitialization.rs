@@ -41,6 +41,17 @@ pub struct CommonGameInitialization {
     pub base: BaseGameInitialization,
     pub commonStrings: Option<Rc<RefCell<CommonStrings>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CommonGameInitialization
+impl crate::java::lang::JavaCycles::JavaTrace for CommonGameInitialization {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+    }
+}
 
 
 impl CommonGameInitialization {
@@ -57,7 +68,7 @@ impl CommonGameInitialization {
     }
 
     pub fn new(mut resourceInitializationArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::resource::ResourceInitialization::ResourceInitializationDyn>>>>, mut portion: i32) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(resourceInitializationArray, portion)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(resourceInitializationArray, portion)))))
     }
     
 

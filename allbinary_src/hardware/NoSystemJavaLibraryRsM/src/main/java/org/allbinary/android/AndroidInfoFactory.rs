@@ -28,6 +28,13 @@ macro_rules! jcall {
 pub struct AndroidInfoFactory {
     pub version: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AndroidInfoFactory
+impl crate::java::lang::JavaCycles::JavaTrace for AndroidInfoFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static AndroidInfoFactory_instance: crate::JavaStatic<Option<Rc<RefCell<AndroidInfoFactory>>>> = crate::JavaStatic::new(|| AndroidInfoFactory::new());
 

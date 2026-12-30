@@ -30,6 +30,13 @@ macro_rules! jcall {
 //ActualPlatform
 pub struct Memory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Memory
+impl crate::java::lang::JavaCycles::JavaTrace for Memory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl Memory {

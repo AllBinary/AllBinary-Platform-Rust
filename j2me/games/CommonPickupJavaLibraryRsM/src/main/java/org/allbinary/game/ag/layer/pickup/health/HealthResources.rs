@@ -28,6 +28,13 @@ macro_rules! jcall {
 pub struct HealthResources {
     pub RESOURCE: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HealthResources
+impl crate::java::lang::JavaCycles::JavaTrace for HealthResources {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static HealthResources_SINGLETON: crate::JavaStatic<Option<Rc<RefCell<HealthResources>>>> = crate::JavaStatic::new(|| HealthResources::new());
 

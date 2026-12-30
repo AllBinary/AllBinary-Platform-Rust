@@ -34,6 +34,17 @@ pub struct AllBinaryOrientationSensor {
     pub base: AllBinarySensor,
     pub listener: Option<Rc<RefCell<dyn CompleteMotionGestureInputEventListenerInterface>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AllBinaryOrientationSensor
+impl crate::java::lang::JavaCycles::JavaTrace for AllBinaryOrientationSensor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.listener, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.listener);
+    }
+}
 
 pub static AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSOR: crate::JavaStatic<Option<Rc<RefCell<dyn AllBinaryOrientationSensorDyn>>>> = crate::JavaStatic::new(|| AllBinaryOrientationSensor::new().map(|reference| reference as Rc<RefCell<dyn AllBinaryOrientationSensorDyn>>));
 
@@ -55,7 +66,7 @@ impl AllBinaryOrientationSensor {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

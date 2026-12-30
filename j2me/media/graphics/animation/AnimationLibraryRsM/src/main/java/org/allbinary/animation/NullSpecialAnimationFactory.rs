@@ -33,6 +33,13 @@ macro_rules! jcall {
 
 pub struct NullSpecialAnimationFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullSpecialAnimationFactory
+impl crate::java::lang::JavaCycles::JavaTrace for NullSpecialAnimationFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORY: std::cell::LazyCell<Option<Rc<RefCell<NullSpecialAnimationFactory>>>> = std::cell::LazyCell::new(|| NullSpecialAnimationFactory::new());
 impl AnimationInterfaceFactoryInterface for NullSpecialAnimationFactory {

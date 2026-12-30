@@ -36,6 +36,17 @@ pub struct NoGameNotificationHudSingleton {
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
     pub gameNotificationHud: Option<Rc<RefCell<dyn crate::org::allbinary::game::ag::layer::hud::basic::notification::GameNotificationHud::GameNotificationHudDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NoGameNotificationHudSingleton
+impl crate::java::lang::JavaCycles::JavaTrace for NoGameNotificationHudSingleton {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameNotificationHud, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameNotificationHud);
+    }
+}
 
 pub static NoGameNotificationHudSingleton_instance: crate::JavaStatic<Option<Rc<RefCell<NoGameNotificationHudSingleton>>>> = crate::JavaStatic::new(|| NoGameNotificationHudSingleton::new());
 
@@ -74,7 +85,7 @@ impl NoGameNotificationHudSingleton {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

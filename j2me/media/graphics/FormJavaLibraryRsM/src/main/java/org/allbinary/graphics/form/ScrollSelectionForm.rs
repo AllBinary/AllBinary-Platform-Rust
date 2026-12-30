@@ -65,6 +65,25 @@ pub struct ScrollSelectionForm {
     pub paintable: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::ItemPaintable::ItemPaintableDyn>>>,
     pub adjustedExtraBorder: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ScrollSelectionForm
+impl crate::java::lang::JavaCycles::JavaTrace for ScrollSelectionForm {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.rectangleCollisionUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.buttonBasicColor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.scrollSelectionFormFormTypeItemIndexPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.formTypeItemIndexDx, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.paintable, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.rectangleCollisionUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.buttonBasicColor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.scrollSelectionFormFormTypeItemIndexPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.formTypeItemIndexDx);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.paintable);
+    }
+}
 
 pub static mut ScrollSelectionForm_NULL_SCROLL_SELECTION_FORM: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 pub static mut ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORM: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
@@ -139,7 +158,7 @@ impl ScrollSelectionForm {
     }
 
     pub fn new(mut title: String, mut items: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>>, mut formPaintableFactory: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::ItemPaintableFactory::ItemPaintableFactoryDyn>>>, mut border: i32, mut adjustedExtraBorder: i32, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(title, items, formPaintableFactory, border, adjustedExtraBorder, backgroundBasicColor, foregroundBasicColor);
         this
     }

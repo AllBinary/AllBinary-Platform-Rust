@@ -32,6 +32,15 @@ macro_rules! jcall {
 pub struct BasicUserRoles {
     pub roleVector: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicUserRoles
+impl crate::java::lang::JavaCycles::JavaTrace for BasicUserRoles {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.roleVector, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.roleVector);
+    }
+}
 
 pub static BasicUserRoles_instance: crate::JavaStatic<Option<Rc<RefCell<BasicUserRoles>>>> = crate::JavaStatic::new(|| BasicUserRoles::new());
 
@@ -50,7 +59,7 @@ impl BasicUserRoles {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

@@ -31,6 +31,13 @@ macro_rules! jcall {
 
 pub struct MineLayerCircularStaticPool {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MineLayerCircularStaticPool
+impl crate::java::lang::JavaCycles::JavaTrace for MineLayerCircularStaticPool {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOL: std::cell::LazyCell<Option<Rc<RefCell<WeaponLayerCircularPool>>>> = std::cell::LazyCell::new(|| WeaponLayerCircularPool::new());
 

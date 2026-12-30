@@ -42,6 +42,17 @@ pub struct TimeHudWidget {
     pub totalDigits: i32,
     pub timer: Option<Rc<RefCell<HudTimer>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TimeHudWidget
+impl crate::java::lang::JavaCycles::JavaTrace for TimeHudWidget {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.timer, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.timer);
+    }
+}
 
 
 impl TimeHudWidget {
@@ -74,7 +85,7 @@ impl TimeHudWidget {
     }
 
     pub fn new(mut location: i32, mut direction: i32, mut bufferZone: i32, mut basicColor: Option<Rc<RefCell<BasicColor>>>, mut timer: Option<Rc<RefCell<HudTimer>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(location, direction, bufferZone, basicColor, timer);
         this
     }

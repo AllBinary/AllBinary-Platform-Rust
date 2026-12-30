@@ -56,6 +56,15 @@ pub struct BaseGameInitialization {
     pub gameInitialized: bool,
     pub allLoaded: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BaseGameInitialization
+impl crate::java::lang::JavaCycles::JavaTrace for BaseGameInitialization {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.resourceInitializationArray, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.resourceInitializationArray);
+    }
+}
 
 pub static BaseGameInitialization_NULL_BASE_GAME_INITIALIZATION: crate::JavaStatic<Option<Rc<RefCell<dyn BaseGameInitializationDyn>>>> = crate::JavaStatic::new(|| BaseGameInitialization::new(vec![None; (0) as usize], 0).map(|reference| reference as Rc<RefCell<dyn BaseGameInitializationDyn>>));
 impl GameInitializationInterface for BaseGameInitialization {
@@ -91,7 +100,7 @@ impl BaseGameInitialization {
     }
 
     pub fn new(mut resourceInitializationArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::resource::ResourceInitialization::ResourceInitializationDyn>>>>, mut portion: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(resourceInitializationArray, portion))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(resourceInitializationArray, portion))))
     }
     
 

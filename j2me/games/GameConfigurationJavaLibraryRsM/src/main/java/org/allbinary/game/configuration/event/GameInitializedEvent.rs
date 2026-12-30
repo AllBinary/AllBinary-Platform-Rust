@@ -33,6 +33,17 @@ pub struct GameInitializedEvent {
     pub resourceLoadingLevel: Option<Rc<RefCell<ResourceLoadingLevel>>>,
     pub level: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameInitializedEvent
+impl crate::java::lang::JavaCycles::JavaTrace for GameInitializedEvent {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.resourceLoadingLevel, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.resourceLoadingLevel);
+    }
+}
 
 
 impl GameInitializedEvent {
@@ -50,7 +61,7 @@ impl GameInitializedEvent {
     }
 
     pub fn new(mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(anyType))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(anyType))))
     }
     
 

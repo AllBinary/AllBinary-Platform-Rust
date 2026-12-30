@@ -30,6 +30,13 @@ macro_rules! jcall {
 
 pub struct VectorAnimationFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of VectorAnimationFactory
+impl crate::java::lang::JavaCycles::JavaTrace for VectorAnimationFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl VectorAnimationFactoryInterface for VectorAnimationFactory {
     fn getInstance(&mut self, mut points: Vec<Vec<Vec<i32>>>, mut basicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::VectorAnimation::VectorAnimationDyn>>> { Self::getInstance(self, points, basicColor) }

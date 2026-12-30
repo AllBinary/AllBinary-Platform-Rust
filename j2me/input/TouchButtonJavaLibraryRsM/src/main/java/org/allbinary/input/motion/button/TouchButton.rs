@@ -57,6 +57,31 @@ pub struct TouchButton {
     pub animationY: i32,
     pub hintAnimationY: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TouchButton
+impl crate::java::lang::JavaCycles::JavaTrace for TouchButton {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.touchButtonInput, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.animationInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.hintAnimationInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.rawRectangle, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.rectangleP, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.cellPositionP, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.touchButtonInput);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.animationInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.hintAnimationInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.rawRectangle);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.rectangleP);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.cellPositionP);
+    }
+}
 
 
 impl TouchButton {
@@ -93,7 +118,7 @@ impl TouchButton {
     }
 
     pub fn new(mut touchButtonInput: Option<Rc<RefCell<TouchButtonInput>>>, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut hintAnimationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut rawRectangle: Option<Rc<RefCell<Rectangle>>>, mut cellPosition: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>>, mut xBorder: i32, mut yBorder: i32) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(touchButtonInput, animationInterface, hintAnimationInterface, rawRectangle, cellPosition, xBorder, yBorder);
         this
     }

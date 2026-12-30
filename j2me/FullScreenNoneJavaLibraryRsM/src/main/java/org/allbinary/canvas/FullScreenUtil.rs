@@ -32,6 +32,13 @@ macro_rules! jcall {
 
 pub struct FullScreenUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of FullScreenUtil
+impl crate::java::lang::JavaCycles::JavaTrace for FullScreenUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static FullScreenUtil_instance: crate::JavaStatic<Option<Rc<RefCell<FullScreenUtil>>>> = crate::JavaStatic::new(|| FullScreenUtil::new());
 

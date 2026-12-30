@@ -36,6 +36,13 @@ macro_rules! jcall {
 
 pub struct CommandCurrentSelectionFormFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CommandCurrentSelectionFormFactory
+impl crate::java::lang::JavaCycles::JavaTrace for CommandCurrentSelectionFormFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl CommandCurrentSelectionFormFactory {

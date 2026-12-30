@@ -35,6 +35,13 @@ pub struct PATH_GLOBALS {
     pub LOG_PATH: String,
     pub BACKUP_PATH: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PATH_GLOBALS
+impl crate::java::lang::JavaCycles::JavaTrace for PATH_GLOBALS {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static PATH_GLOBALS_instance: crate::JavaStatic<Option<Rc<RefCell<PATH_GLOBALS>>>> = crate::JavaStatic::new(|| PATH_GLOBALS::new());
 

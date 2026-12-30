@@ -30,6 +30,13 @@ macro_rules! jcall {
 
 pub struct ImageCreationUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ImageCreationUtil
+impl crate::java::lang::JavaCycles::JavaTrace for ImageCreationUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ImageCreationUtil_instance: crate::JavaStatic<Option<Rc<RefCell<ImageCreationUtil>>>> = crate::JavaStatic::new(|| ImageCreationUtil::new());
 

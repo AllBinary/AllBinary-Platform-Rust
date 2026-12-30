@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct AllBinaryRenderer {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AllBinaryRenderer
+impl crate::java::lang::JavaCycles::JavaTrace for AllBinaryRenderer {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static AllBinaryRenderer_instance: crate::JavaStatic<Option<Rc<RefCell<AllBinaryRenderer>>>> = crate::JavaStatic::new(|| AllBinaryRenderer::new());
 

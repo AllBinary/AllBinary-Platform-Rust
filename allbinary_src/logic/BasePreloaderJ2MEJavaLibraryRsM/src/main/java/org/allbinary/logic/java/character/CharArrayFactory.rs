@@ -28,6 +28,13 @@ macro_rules! jcall {
 pub struct CharArrayFactory {
     pub zeroCharArray: Vec<char>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CharArrayFactory
+impl crate::java::lang::JavaCycles::JavaTrace for CharArrayFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static CharArrayFactory_instance: crate::JavaStatic<Option<Rc<RefCell<CharArrayFactory>>>> = crate::JavaStatic::new(|| CharArrayFactory::new());
 

@@ -32,6 +32,15 @@ pub struct ThreadUtil {
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
     pub JOIN: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ThreadUtil
+impl crate::java::lang::JavaCycles::JavaTrace for ThreadUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+    }
+}
 
 pub static ThreadUtil_instance: crate::JavaStatic<Option<Rc<RefCell<ThreadUtil>>>> = crate::JavaStatic::new(|| ThreadUtil::new());
 
@@ -63,7 +72,7 @@ impl ThreadUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 

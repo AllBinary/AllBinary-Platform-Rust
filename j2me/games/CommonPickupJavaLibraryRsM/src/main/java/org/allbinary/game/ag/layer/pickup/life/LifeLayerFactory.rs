@@ -31,6 +31,13 @@ macro_rules! jcall {
 
 pub struct LifeLayerFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LifeLayerFactory
+impl crate::java::lang::JavaCycles::JavaTrace for LifeLayerFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl AllBinaryLayerFactoryInterface for LifeLayerFactory {
     fn getInstance(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> { Self::getInstance(self) }

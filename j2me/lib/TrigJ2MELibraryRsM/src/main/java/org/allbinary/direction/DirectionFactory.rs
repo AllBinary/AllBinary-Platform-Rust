@@ -45,6 +45,39 @@ pub struct DirectionFactory {
     pub BOTTOM: Option<Rc<RefCell<Direction>>>,
     pub ALL_DIRECTION: Option<Rc<RefCell<Direction>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DirectionFactory
+impl crate::java::lang::JavaCycles::JavaTrace for DirectionFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LEFT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DOWN, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.UP, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.UP_LEFT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.UP_RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DOWN_LEFT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DOWN_RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NOT_BORDERED_WITH, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NO_DIRECTION, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.TOP, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.BOTTOM, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ALL_DIRECTION, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LEFT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DOWN);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.UP);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.UP_LEFT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.UP_RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DOWN_LEFT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DOWN_RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NOT_BORDERED_WITH);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NO_DIRECTION);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.TOP);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.BOTTOM);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ALL_DIRECTION);
+    }
+}
 
 pub static DirectionFactory_instance: crate::JavaStatic<Option<Rc<RefCell<DirectionFactory>>>> = crate::JavaStatic::new(|| DirectionFactory::new());
 
@@ -100,7 +133,7 @@ impl DirectionFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
 
     // The object before its constructor runs (two-phase construction, see new)

@@ -38,6 +38,23 @@ pub struct AllBinaryLayerManager {
     pub deleteLayerManagerEvent: Option<Rc<RefCell<LayerManagerEvent>>>,
     pub basicLayerProcessorArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::layer::LayerProcessor::LayerProcessorDyn>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AllBinaryLayerManager
+impl crate::java::lang::JavaCycles::JavaTrace for AllBinaryLayerManager {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.layerManagerEventHandler, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.createLayerManagerEvent, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.deleteLayerManagerEvent, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicLayerProcessorArray, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.layerManagerEventHandler);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.createLayerManagerEvent);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.deleteLayerManagerEvent);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicLayerProcessorArray);
+    }
+}
 
 
 impl AllBinaryLayerManager {
@@ -61,7 +78,7 @@ impl AllBinaryLayerManager {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
         this
     }

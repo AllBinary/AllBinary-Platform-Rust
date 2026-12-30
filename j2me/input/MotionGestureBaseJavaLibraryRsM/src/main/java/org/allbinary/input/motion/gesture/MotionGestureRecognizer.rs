@@ -54,6 +54,33 @@ pub struct MotionGestureRecognizer {
     pub scrolledMotionGesturesHandler: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::handler::BasicEventHandler::BasicEventHandlerDyn>>>,
     pub motionEventCircularPool: Option<Rc<RefCell<MotionEventCircularPool>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MotionGestureRecognizer
+impl crate::java::lang::JavaCycles::JavaTrace for MotionGestureRecognizer {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.j2seMath, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.origin, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.previous, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.intermediate, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.line, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.motionGesturesHandler, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.movedMotionGesturesHandler, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.scrolledMotionGesturesHandler, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.motionEventCircularPool, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.j2seMath);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.origin);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.previous);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.intermediate);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.line);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.motionGesturesHandler);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.movedMotionGesturesHandler);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.scrolledMotionGesturesHandler);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.motionEventCircularPool);
+    }
+}
 
 
 impl MotionGestureRecognizer {
@@ -106,7 +133,7 @@ impl MotionGestureRecognizer {
     }
 
     pub fn new(mut id: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(id))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(id))))
     }
     
 

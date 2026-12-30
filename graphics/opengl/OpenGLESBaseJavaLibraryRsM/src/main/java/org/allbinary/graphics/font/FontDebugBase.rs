@@ -19,6 +19,13 @@ macro_rules! jcall {
 pub struct FontDebugBase {
     pub SET_FONT: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of FontDebugBase
+impl crate::java::lang::JavaCycles::JavaTrace for FontDebugBase {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static FontDebugBase_instanceBase: crate::JavaStatic<Option<Rc<RefCell<dyn FontDebugBaseDyn>>>> = crate::JavaStatic::new(|| FontDebugBase::new().map(|reference| reference as Rc<RefCell<dyn FontDebugBaseDyn>>));
 

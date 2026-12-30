@@ -29,6 +29,13 @@ macro_rules! jcall {
 
 pub struct NullCloseable {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullCloseable
+impl crate::java::lang::JavaCycles::JavaTrace for NullCloseable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static NullCloseable_NULL_CLOSEABLE: crate::JavaStatic<Option<Rc<RefCell<NullCloseable>>>> = crate::JavaStatic::new(|| NullCloseable::new());
 impl Closeable for NullCloseable {

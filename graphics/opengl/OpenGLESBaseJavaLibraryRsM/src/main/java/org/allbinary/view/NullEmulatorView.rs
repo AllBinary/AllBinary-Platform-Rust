@@ -30,6 +30,13 @@ macro_rules! jcall {
 
 pub struct NullEmulatorView {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullEmulatorView
+impl crate::java::lang::JavaCycles::JavaTrace for NullEmulatorView {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static NullEmulatorView_NULL_EMULATOR_VIEW: crate::JavaStatic<Option<Rc<RefCell<NullEmulatorView>>>> = crate::JavaStatic::new(|| NullEmulatorView::new());
 impl EmulatorViewInterface for NullEmulatorView {

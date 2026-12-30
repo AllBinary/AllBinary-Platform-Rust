@@ -48,6 +48,23 @@ pub struct GameInfo {
     pub SET_CURRENT_LEVEL: String,
     pub NEXT_GAME_LEVEL: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameInfo
+impl crate::java::lang::JavaCycles::JavaTrace for GameInfo {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameInfoData, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameType, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameMode, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.playerType, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameInfoData);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameType);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameMode);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.playerType);
+    }
+}
 
 pub static GameInfo_NONE: crate::JavaStatic<Option<Rc<RefCell<GameInfo>>>> = crate::JavaStatic::new(|| GameInfo::new(({ let java_field = jcall!(GameTypeFactory::GameTypeFactory::getInstance()).NONE.clone(); java_field }).clone(), unsafe { crate::org::allbinary::game::GameMode::GameMode_NONE.clone() }.clone(), ({ let java_field = jcall!(PlayerTypesFactory::PlayerTypesFactory::getInstance()).PLAYER_TYPE_ONE.clone(); java_field }).clone(), -1, -1));
 pub static GameInfo_LEVEL_NAME: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("LEVEL"));
@@ -82,7 +99,7 @@ impl GameInfo {
     }
 
     pub fn new(mut gameType: Option<Rc<RefCell<GameType>>>, mut gameMode: Option<Rc<RefCell<GameMode>>>, mut playerType: Option<Rc<RefCell<PlayerType>>>, mut highestLevel: i32, mut currentLevel: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(gameType, gameMode, playerType, highestLevel, currentLevel))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(gameType, gameMode, playerType, highestLevel, currentLevel))))
     }
     
 

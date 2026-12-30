@@ -29,6 +29,13 @@ pub struct HudResources {
     pub RESOURCE_LIFE: String,
     pub RESOURCE_HEALTH: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HudResources
+impl crate::java::lang::JavaCycles::JavaTrace for HudResources {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static HudResources_instance: crate::JavaStatic<Option<Rc<RefCell<HudResources>>>> = crate::JavaStatic::new(|| HudResources::new());
 

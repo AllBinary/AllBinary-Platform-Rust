@@ -33,6 +33,15 @@ macro_rules! jcall {
 pub struct SingletonAnimationInterfaceFactory {
     pub animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SingletonAnimationInterfaceFactory
+impl crate::java::lang::JavaCycles::JavaTrace for SingletonAnimationInterfaceFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.animationInterface, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.animationInterface);
+    }
+}
 
 impl AnimationInterfaceFactoryInterface for SingletonAnimationInterfaceFactory {
     fn getInstance(&mut self, mut instanceId: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> { Self::getInstance(self, instanceId) }
@@ -60,7 +69,7 @@ impl SingletonAnimationInterfaceFactory {
     }
 
     pub fn new(mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(animationInterface)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(animationInterface)))))
     }
     
 

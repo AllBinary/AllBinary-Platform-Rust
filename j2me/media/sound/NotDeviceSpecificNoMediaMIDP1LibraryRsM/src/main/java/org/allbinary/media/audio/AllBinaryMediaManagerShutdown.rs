@@ -31,6 +31,13 @@ macro_rules! jcall {
 
 pub struct AllBinaryMediaManagerShutdown {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AllBinaryMediaManagerShutdown
+impl crate::java::lang::JavaCycles::JavaTrace for AllBinaryMediaManagerShutdown {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static AllBinaryMediaManagerShutdown_instance: crate::JavaStatic<Option<Rc<RefCell<AllBinaryMediaManagerShutdown>>>> = crate::JavaStatic::new(|| AllBinaryMediaManagerShutdown::new());
 

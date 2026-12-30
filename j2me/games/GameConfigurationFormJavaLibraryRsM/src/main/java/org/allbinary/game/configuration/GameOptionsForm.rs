@@ -57,6 +57,17 @@ pub struct GameOptionsForm {
     pub base: CommandForm,
     pub meUtil: Option<Rc<RefCell<MIDPUtil>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameOptionsForm
+impl crate::java::lang::JavaCycles::JavaTrace for GameOptionsForm {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.meUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.meUtil);
+    }
+}
 
 impl crate::org::allbinary::game::displayable::canvas::MenuListener::MenuListener for GameOptionsForm {
     fn open(&mut self) { crate::org::allbinary::graphics::displayable::screen::CommandForm::CommandForm::open(crate::org::allbinary::graphics::displayable::screen::CommandForm::CommandFormDyn::as_CommandForm_mut(self)) }
@@ -92,7 +103,7 @@ impl GameOptionsForm {
     }
 
     pub fn new(mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>, mut title: String, mut backgrounBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(commandListener, title, backgrounBasicColor, foregroundBasicColor);
         this
     }

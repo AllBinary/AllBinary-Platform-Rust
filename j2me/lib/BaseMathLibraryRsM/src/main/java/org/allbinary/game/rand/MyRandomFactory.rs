@@ -59,6 +59,17 @@ pub struct MyRandomFactory {
     pub mathUtil: Option<Rc<RefCell<MathUtil>>>,
     pub rand: Option<Rc<RefCell<Random>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MyRandomFactory
+impl crate::java::lang::JavaCycles::JavaTrace for MyRandomFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.mathUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.rand, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.mathUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.rand);
+    }
+}
 
 pub static MyRandomFactory_instance: crate::JavaStatic<Option<Rc<RefCell<MyRandomFactory>>>> = crate::JavaStatic::new(|| MyRandomFactory::new());
 
@@ -85,7 +96,7 @@ impl MyRandomFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

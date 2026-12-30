@@ -37,6 +37,15 @@ macro_rules! jcall {
 pub struct CollidableCharacterBehavior {
     pub base: CollidableDestroyableDamageableBehavior,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CollidableCharacterBehavior
+impl crate::java::lang::JavaCycles::JavaTrace for CollidableCharacterBehavior {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 impl crate::org::allbinary::game::collision::CollidableInterface::CollidableInterface for CollidableCharacterBehavior {
     fn isCollidable(&mut self, p1: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn>>>) -> bool { crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehavior::isCollidable(crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn::as_CollidableBaseBehavior_mut(self), p1) }
@@ -60,7 +69,7 @@ impl CollidableCharacterBehavior {
     }
 
     pub fn new(mut collidable: bool) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(collidable))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(collidable))))
     }
     
 

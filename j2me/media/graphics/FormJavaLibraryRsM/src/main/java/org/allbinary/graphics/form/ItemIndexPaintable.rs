@@ -30,6 +30,13 @@ macro_rules! jcall {
 
 pub struct ItemIndexPaintable {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ItemIndexPaintable
+impl crate::java::lang::JavaCycles::JavaTrace for ItemIndexPaintable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ItemIndexPaintable_instance: crate::JavaStatic<Option<Rc<RefCell<dyn ItemIndexPaintableDyn>>>> = crate::JavaStatic::new(|| ItemIndexPaintable::new().map(|reference| reference as Rc<RefCell<dyn ItemIndexPaintableDyn>>));
 

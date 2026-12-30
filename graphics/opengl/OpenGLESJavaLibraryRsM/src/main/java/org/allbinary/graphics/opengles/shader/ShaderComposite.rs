@@ -58,6 +58,55 @@ pub struct ShaderComposite {
     pub uniformTextureUnitOpenGLProcessor: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::opengles::shader::OpenGLObject3dProcessor::OpenGLObject3dProcessorDyn>>>,
     pub programHandle: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ShaderComposite
+impl crate::java::lang::JavaCycles::JavaTrace for ShaderComposite {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.disableProgramShaderOpenGLProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.shaderArray, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.shaderInitializer, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.compositeShaderUpdater, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.modelViewProjection, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.colorOpenGLProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.vertexOpenGLProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.useProgramShaderOpenGLProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.shaderMatrixOpenGLProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.colorEnableVertexAttribArrayOpenGLProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.normalEnableVertexAttribArrayOpenGLProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.vertexEnableVertexAttribArrayOpenGLProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.textureEnableVertexAttribArrayOpenGLProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.colorDisableVertexAttribArrayOpenGLProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.normalDisableVertexAttribArrayOpenGLProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.vertexDisableVertexAttribArrayOpenGLProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.textureDisableVertexAttribArrayOpenGLProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.uniformLightPositionOpenGLProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.uniformLightColorOpenGLProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.uniformCameraPositionOpenGLProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.uniformTextureUnitOpenGLProcessor, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.disableProgramShaderOpenGLProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.shaderArray);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.shaderInitializer);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.compositeShaderUpdater);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.modelViewProjection);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.colorOpenGLProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.vertexOpenGLProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.useProgramShaderOpenGLProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.shaderMatrixOpenGLProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.colorEnableVertexAttribArrayOpenGLProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.normalEnableVertexAttribArrayOpenGLProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.vertexEnableVertexAttribArrayOpenGLProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.textureEnableVertexAttribArrayOpenGLProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.colorDisableVertexAttribArrayOpenGLProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.normalDisableVertexAttribArrayOpenGLProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.vertexDisableVertexAttribArrayOpenGLProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.textureDisableVertexAttribArrayOpenGLProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.uniformLightPositionOpenGLProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.uniformLightColorOpenGLProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.uniformCameraPositionOpenGLProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.uniformTextureUnitOpenGLProcessor);
+    }
+}
 
 
 impl ShaderComposite {
@@ -119,7 +168,7 @@ impl ShaderComposite {
     }
 
     pub fn new(mut requiresOpenGLVersion: String, mut shaderArray: Vec<Option<Rc<RefCell<Shader>>>>, mut compositeShaderUpdater: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::opengles::shader::CompositeShaderUpdater::CompositeShaderUpdaterDyn>>>, mut shaderInitializer: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::opengles::shader::ShaderInitializer::ShaderInitializerDyn>>>, mut modelViewProjection: Option<Rc<RefCell<ModelViewProjection>>>, mut colorOpenGLProcessor: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::opengles::OpenGLProcessor::OpenGLProcessorDyn>>>, mut vertexOpenGLProcessor: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::opengles::OpenGLProcessor::OpenGLProcessorDyn>>>, mut disableProgramShaderOpenGLProcessor: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::opengles::OpenGLProcessor::OpenGLProcessorDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor))))
     }
     
 

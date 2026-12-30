@@ -36,6 +36,19 @@ pub struct KeylessBasicArrayListCache {
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
     pub basicArrayListUtil: Option<Rc<RefCell<BasicArrayListUtil>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of KeylessBasicArrayListCache
+impl crate::java::lang::JavaCycles::JavaTrace for KeylessBasicArrayListCache {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicArrayListUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicArrayListUtil);
+    }
+}
 
 
 impl KeylessBasicArrayListCache {
@@ -53,7 +66,7 @@ impl KeylessBasicArrayListCache {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

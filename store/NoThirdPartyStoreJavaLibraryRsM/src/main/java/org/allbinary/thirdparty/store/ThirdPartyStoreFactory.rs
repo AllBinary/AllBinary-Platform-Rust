@@ -29,6 +29,13 @@ macro_rules! jcall {
 
 pub struct ThirdPartyStoreFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ThirdPartyStoreFactory
+impl crate::java::lang::JavaCycles::JavaTrace for ThirdPartyStoreFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ThirdPartyStoreFactory_instance: crate::JavaStatic<Option<Rc<RefCell<NoThirdPartyStore>>>> = crate::JavaStatic::new(|| NoThirdPartyStore::new());
 

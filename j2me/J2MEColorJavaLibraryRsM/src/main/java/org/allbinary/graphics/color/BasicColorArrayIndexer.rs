@@ -34,6 +34,17 @@ pub struct BasicColorArrayIndexer {
     pub basicColorArray: Vec<Option<Rc<RefCell<BasicColor>>>>,
     pub circularIndexUtil: Option<Rc<RefCell<CircularIndexUtil>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicColorArrayIndexer
+impl crate::java::lang::JavaCycles::JavaTrace for BasicColorArrayIndexer {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicColorArray, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.circularIndexUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicColorArray);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.circularIndexUtil);
+    }
+}
 
 
 impl BasicColorArrayIndexer {
@@ -54,7 +65,7 @@ impl BasicColorArrayIndexer {
     }
 
     pub fn new(mut basicColorArray: Vec<Option<Rc<RefCell<BasicColor>>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(basicColorArray))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(basicColorArray))))
     }
     
 

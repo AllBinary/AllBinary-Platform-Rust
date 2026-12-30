@@ -57,6 +57,45 @@ pub struct GameConfigurationCentral {
     pub MAX_LAYERS: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::GameConfiguration::GameConfigurationDyn>>>,
     pub gameControlFidelity: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameConfigurationCentral
+impl crate::java::lang::JavaCycles::JavaTrace for GameConfigurationCentral {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SCALE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ORIENTATION, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SENSOR_UPDATE_RATE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.VIBRATION, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.CHALLENGE_LEVEL, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.COLLIDE_DAMAGE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DURABILITY_CHALLENGE_LEVEL, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SPEED_CHALLENGE_LEVEL, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ATTACK_CHALLENGE_LEVEL, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.CONTROL_LEVEL, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.PLAYER_INPUT_WAIT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SPEED, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SOUND_VOLUME, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.MAX_GAME_OBJECTS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.MAX_LAYERS, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SCALE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ORIENTATION);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SENSOR_UPDATE_RATE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.VIBRATION);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.CHALLENGE_LEVEL);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.COLLIDE_DAMAGE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DURABILITY_CHALLENGE_LEVEL);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SPEED_CHALLENGE_LEVEL);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ATTACK_CHALLENGE_LEVEL);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.CONTROL_LEVEL);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.PLAYER_INPUT_WAIT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SPEED);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SOUND_VOLUME);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.MAX_GAME_OBJECTS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.MAX_LAYERS);
+    }
+}
 
 pub static mut GameConfigurationCentral_SINGLETON: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -113,7 +152,7 @@ impl GameConfigurationCentral {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

@@ -18,6 +18,13 @@ macro_rules! jcall {
 
 pub struct OpenGLResources {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLResources
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLResources {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static OpenGLResources_instance: crate::JavaStatic<Option<Rc<RefCell<OpenGLResources>>>> = crate::JavaStatic::new(|| OpenGLResources::new());
 

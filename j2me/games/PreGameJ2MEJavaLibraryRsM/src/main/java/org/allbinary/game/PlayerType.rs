@@ -30,6 +30,13 @@ pub struct PlayerType {
     pub id: i32,
     pub name: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PlayerType
+impl crate::java::lang::JavaCycles::JavaTrace for PlayerType {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl PlayerType {

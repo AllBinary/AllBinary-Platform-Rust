@@ -28,6 +28,13 @@ macro_rules! jcall {
 pub struct FormType {
     pub name: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of FormType
+impl crate::java::lang::JavaCycles::JavaTrace for FormType {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl FormType {

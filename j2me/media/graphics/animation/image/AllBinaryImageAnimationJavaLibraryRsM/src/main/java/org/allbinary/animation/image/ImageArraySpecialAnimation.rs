@@ -40,6 +40,17 @@ pub struct ImageArraySpecialAnimation {
     pub loopCount: i32,
     pub loopCountTotal: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ImageArraySpecialAnimation
+impl crate::java::lang::JavaCycles::JavaTrace for ImageArraySpecialAnimation {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.timeDelayHelper, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.timeDelayHelper);
+    }
+}
 
 impl SpecialAnimationInterface for ImageArraySpecialAnimation {
     fn setLastFrame(&mut self) { Self::setLastFrame(self) }
@@ -87,7 +98,7 @@ impl ImageArraySpecialAnimation {
     }
 
     pub fn new(mut imageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(imageArray, animationBehavior);
         this
     }

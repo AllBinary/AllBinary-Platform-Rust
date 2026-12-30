@@ -43,6 +43,19 @@ pub struct LayerPlacer {
     pub layerInterfaceVisitor: Option<Rc<RefCell<dyn LayerInterfaceVisitor>>>,
     pub dimension: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LayerPlacer
+impl crate::java::lang::JavaCycles::JavaTrace for LayerPlacer {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.enumerationUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.layerInterfaceVisitor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.dimension, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.enumerationUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.layerInterfaceVisitor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.dimension);
+    }
+}
 
 
 impl LayerPlacer {
@@ -65,7 +78,7 @@ impl LayerPlacer {
     }
 
     pub fn new(mut layerInterfaceVisitor: Option<Rc<RefCell<dyn LayerInterfaceVisitor>>>, mut dimension: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(layerInterfaceVisitor, dimension))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(layerInterfaceVisitor, dimension))))
     }
     
 

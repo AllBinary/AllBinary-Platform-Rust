@@ -50,6 +50,29 @@ pub struct HealthHudWidget {
     pub mediumBeatTimeDelayHelper: Option<Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>>,
     pub fastBeatTimeDelayHelper: Option<Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HealthHudWidget
+impl crate::java::lang::JavaCycles::JavaTrace for HealthHudWidget {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.animationInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.healthInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameTickTimeDelayHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.timeDelayHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.slowBeatTimeDelayHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.mediumBeatTimeDelayHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.fastBeatTimeDelayHelper, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.animationInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.healthInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameTickTimeDelayHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.timeDelayHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.slowBeatTimeDelayHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.mediumBeatTimeDelayHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.fastBeatTimeDelayHelper);
+    }
+}
 
 impl PaintableInterface for HealthHudWidget {
     fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::paint(self, graphics) }
@@ -90,7 +113,7 @@ impl HealthHudWidget {
     }
 
     pub fn new(mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut healthInterface: Option<Rc<RefCell<Health>>>, mut location: i32, mut direction: i32) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(animationInterface, healthInterface, location, direction);
         this
     }

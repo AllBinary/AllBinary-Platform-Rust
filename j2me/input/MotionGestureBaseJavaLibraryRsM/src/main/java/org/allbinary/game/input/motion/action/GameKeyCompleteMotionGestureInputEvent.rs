@@ -42,6 +42,23 @@ pub struct GameKeyCompleteMotionGestureInputEvent {
     pub gameKeyEvent: Option<Rc<RefCell<GameKeyEvent>>>,
     pub inputToGameKeyMapping: Option<Rc<RefCell<InputToGameKeyMapping>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameKeyCompleteMotionGestureInputEvent
+impl crate::java::lang::JavaCycles::JavaTrace for GameKeyCompleteMotionGestureInputEvent {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameKeyEventFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameKey, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameKeyEvent, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.inputToGameKeyMapping, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameKeyEventFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameKey);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameKeyEvent);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.inputToGameKeyMapping);
+    }
+}
 
 impl GameKeyEventSourceInterface for GameKeyCompleteMotionGestureInputEvent {
     fn getSourceId(&mut self) -> i32 { Self::getSourceId(self) }
@@ -76,7 +93,7 @@ impl GameKeyCompleteMotionGestureInputEvent {
     }
 
     pub fn new(mut name: String, mut motionGestureInput: Option<Rc<RefCell<MotionGestureInput>>>, mut inputToGameKeyMapping: Option<Rc<RefCell<InputToGameKeyMapping>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(name, motionGestureInput, inputToGameKeyMapping);
         this
     }

@@ -35,6 +35,15 @@ pub struct AnalogControllerConfigurationFactory {
     pub available: bool,
     pub analogControllerConfigurationEvent: Option<Rc<RefCell<AnalogControllerConfigurationEvent>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AnalogControllerConfigurationFactory
+impl crate::java::lang::JavaCycles::JavaTrace for AnalogControllerConfigurationFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.analogControllerConfigurationEvent, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.analogControllerConfigurationEvent);
+    }
+}
 
 pub static AnalogControllerConfigurationFactory_instance: crate::JavaStatic<Option<Rc<RefCell<AnalogControllerConfigurationFactory>>>> = crate::JavaStatic::new(|| AnalogControllerConfigurationFactory::new());
 
@@ -63,7 +72,7 @@ impl AnalogControllerConfigurationFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct())));
+        let this = Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())));
         jcall!(this).analogControllerConfigurationEvent = AnalogControllerConfigurationEvent::new((|java_value: Option<Rc<RefCell<_>>>| java_value.map(|reference| Rc::new(RefCell::new(Box::new(Some(reference)) as Box<dyn std::any::Any>))))(this.clone()));
         this
     }

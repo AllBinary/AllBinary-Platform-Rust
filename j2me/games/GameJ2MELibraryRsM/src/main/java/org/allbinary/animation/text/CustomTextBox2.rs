@@ -33,6 +33,15 @@ macro_rules! jcall {
 pub struct CustomTextBox2 {
     pub base: CustomTextBox,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CustomTextBox2
+impl crate::java::lang::JavaCycles::JavaTrace for CustomTextBox2 {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 impl crate::org::allbinary::game::displayable::canvas::MenuListener::MenuListener for CustomTextBox2 {
     fn open(&mut self) { crate::org::allbinary::game::displayable::canvas::GameCommandCanvas::GameCommandCanvas::open(crate::org::allbinary::game::displayable::canvas::GameCommandCanvas::GameCommandCanvasDyn::as_GameCommandCanvas_mut(self)) }
@@ -61,7 +70,7 @@ impl CustomTextBox2 {
     }
 
     pub fn new(mut cmdListener: Option<Rc<RefCell<dyn CommandListener>>>, mut label: String, mut text: String, mut maxSize: i32, mut constraints: i32, mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>>, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor))))
     }
 }
 impl std::ops::Deref for CustomTextBox2 {

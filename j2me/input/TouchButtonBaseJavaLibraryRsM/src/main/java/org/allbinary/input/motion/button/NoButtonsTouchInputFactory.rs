@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct NoButtonsTouchInputFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NoButtonsTouchInputFactory
+impl crate::java::lang::JavaCycles::JavaTrace for NoButtonsTouchInputFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static NoButtonsTouchInputFactory_instance: crate::JavaStatic<Option<Rc<RefCell<dyn crate::org::allbinary::input::motion::button::BaseTouchInput::BaseTouchInputDyn>>>> = crate::JavaStatic::new(|| BaseTouchInput::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::input::motion::button::BaseTouchInput::BaseTouchInputDyn>>));
 

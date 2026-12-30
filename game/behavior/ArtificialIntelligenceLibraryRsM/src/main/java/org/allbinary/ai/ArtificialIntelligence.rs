@@ -30,6 +30,13 @@ macro_rules! jcall {
 
 pub struct ArtificialIntelligence {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ArtificialIntelligence
+impl crate::java::lang::JavaCycles::JavaTrace for ArtificialIntelligence {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ArtificialIntelligence_AI_ID: crate::JavaStatic<i32> = crate::JavaStatic::new(|| 2);
 pub static ArtificialIntelligence_instance: crate::JavaStatic<Option<Rc<RefCell<dyn ArtificialIntelligenceDyn>>>> = crate::JavaStatic::new(|| ArtificialIntelligence::new().map(|reference| reference as Rc<RefCell<dyn ArtificialIntelligenceDyn>>));

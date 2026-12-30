@@ -44,6 +44,15 @@ pub struct NoDecimalTrigTable {
     pub noDecimalTan: Vec<i64>,
     pub SCALE: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NoDecimalTrigTable
+impl crate::java::lang::JavaCycles::JavaTrace for NoDecimalTrigTable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.mathUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.mathUtil);
+    }
+}
 
 pub static NoDecimalTrigTable_instance: crate::JavaStatic<Option<Rc<RefCell<NoDecimalTrigTable>>>> = crate::JavaStatic::new(|| NoDecimalTrigTable::new());
 
@@ -1159,7 +1168,7 @@ impl NoDecimalTrigTable {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

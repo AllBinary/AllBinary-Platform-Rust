@@ -32,6 +32,21 @@ pub struct TouchScreenTypesFactory {
     pub STYLUS: Option<Rc<RefCell<TouchScreenType>>>,
     pub UNDEFINED: Option<Rc<RefCell<TouchScreenType>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TouchScreenTypesFactory
+impl crate::java::lang::JavaCycles::JavaTrace for TouchScreenTypesFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.FINGER, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NOTOUCH, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.STYLUS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.UNDEFINED, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.FINGER);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NOTOUCH);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.STYLUS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.UNDEFINED);
+    }
+}
 
 pub static TouchScreenTypesFactory_instance: crate::JavaStatic<Option<Rc<RefCell<TouchScreenTypesFactory>>>> = crate::JavaStatic::new(|| TouchScreenTypesFactory::new());
 
@@ -56,7 +71,7 @@ impl TouchScreenTypesFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

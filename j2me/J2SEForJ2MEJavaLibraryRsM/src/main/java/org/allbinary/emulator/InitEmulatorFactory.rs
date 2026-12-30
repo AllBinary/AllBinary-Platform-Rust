@@ -28,6 +28,13 @@ macro_rules! jcall {
 pub struct InitEmulatorFactory {
     pub initEmulator: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of InitEmulatorFactory
+impl crate::java::lang::JavaCycles::JavaTrace for InitEmulatorFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static InitEmulatorFactory_instance: crate::JavaStatic<Option<Rc<RefCell<InitEmulatorFactory>>>> = crate::JavaStatic::new(|| InitEmulatorFactory::new());
 

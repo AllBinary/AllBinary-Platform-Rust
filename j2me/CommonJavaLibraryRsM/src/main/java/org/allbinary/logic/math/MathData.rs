@@ -35,6 +35,13 @@ pub struct MathData {
     pub DIVIDE: String,
     pub MULTIPLY: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MathData
+impl crate::java::lang::JavaCycles::JavaTrace for MathData {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static MathData_instance: crate::JavaStatic<Option<Rc<RefCell<MathData>>>> = crate::JavaStatic::new(|| MathData::new());
 

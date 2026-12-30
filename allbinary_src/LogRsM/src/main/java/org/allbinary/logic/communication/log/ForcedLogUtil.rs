@@ -30,6 +30,13 @@ macro_rules! jcall {
 
 pub struct ForcedLogUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ForcedLogUtil
+impl crate::java::lang::JavaCycles::JavaTrace for ForcedLogUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl ForcedLogUtil {

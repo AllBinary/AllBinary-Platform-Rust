@@ -32,6 +32,13 @@ pub struct Direction {
     pub value: i32,
     pub frameFactor: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Direction
+impl crate::java::lang::JavaCycles::JavaTrace for Direction {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut Direction_directionArray: std::cell::LazyCell<Vec<Option<Rc<RefCell<Direction>>>>> = std::cell::LazyCell::new(|| vec![None; (13) as usize]);
 

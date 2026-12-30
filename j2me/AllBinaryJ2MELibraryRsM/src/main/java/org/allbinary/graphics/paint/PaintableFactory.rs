@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct PaintableFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PaintableFactory
+impl crate::java::lang::JavaCycles::JavaTrace for PaintableFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl PaintableFactory {

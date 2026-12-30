@@ -31,6 +31,15 @@ macro_rules! jcall {
 pub struct GameFeatureChoiceGroups {
     pub hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameFeatureChoiceGroups
+impl crate::java::lang::JavaCycles::JavaTrace for GameFeatureChoiceGroups {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.hashtable, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.hashtable);
+    }
+}
 
 pub static mut GameFeatureChoiceGroups_gameFeatureChoiceGroupsExclusive: std::cell::LazyCell<Option<Rc<RefCell<GameFeatureChoiceGroups>>>> = std::cell::LazyCell::new(|| GameFeatureChoiceGroups::new());
 pub static mut GameFeatureChoiceGroups_gameFeatureChoiceGroupsMultiple: std::cell::LazyCell<Option<Rc<RefCell<GameFeatureChoiceGroups>>>> = std::cell::LazyCell::new(|| GameFeatureChoiceGroups::new());
@@ -51,7 +60,7 @@ impl GameFeatureChoiceGroups {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

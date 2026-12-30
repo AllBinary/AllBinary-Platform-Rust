@@ -33,6 +33,15 @@ pub struct AdjustCustomTextAnimation {
     pub dx: i32,
     pub dy: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AdjustCustomTextAnimation
+impl crate::java::lang::JavaCycles::JavaTrace for AdjustCustomTextAnimation {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 impl crate::org::allbinary::animation::text::TextInterface::TextInterface for AdjustCustomTextAnimation {
     fn setTextWithOnMeasure(&mut self, p1: String, p2: Option<Rc<RefCell<dyn crate::org::allbinary::animation::text::TextChangeListener::TextChangeListenerDyn>>>) { crate::org::allbinary::animation::text::CustomTextAnimation::CustomTextAnimation::setTextWithOnMeasure(crate::org::allbinary::animation::text::CustomTextAnimation::CustomTextAnimationDyn::as_CustomTextAnimation_mut(self), p1, p2) }
@@ -81,7 +90,7 @@ impl AdjustCustomTextAnimation {
     }
 
     pub fn new(mut text: String, mut fontSize: i32, mut dx: i32, mut dy: i32, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(text, fontSize, dx, dy, animationBehavior);
         this
     }

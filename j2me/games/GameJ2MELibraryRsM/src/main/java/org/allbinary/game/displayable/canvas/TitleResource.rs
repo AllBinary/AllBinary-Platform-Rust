@@ -27,6 +27,13 @@ macro_rules! jcall {
 
 pub struct TitleResource {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TitleResource
+impl crate::java::lang::JavaCycles::JavaTrace for TitleResource {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static TitleResource_RESOURCE_TITLE: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("/title_sprite_100_by_100.png"));
 

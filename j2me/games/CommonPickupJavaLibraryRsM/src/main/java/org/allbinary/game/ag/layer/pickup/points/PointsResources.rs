@@ -31,6 +31,13 @@ pub struct PointsResources {
     pub RESOURCE_3: String,
     pub RESOURCE_4: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PointsResources
+impl crate::java::lang::JavaCycles::JavaTrace for PointsResources {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static PointsResources_SINGLETON: crate::JavaStatic<Option<Rc<RefCell<PointsResources>>>> = crate::JavaStatic::new(|| PointsResources::new());
 

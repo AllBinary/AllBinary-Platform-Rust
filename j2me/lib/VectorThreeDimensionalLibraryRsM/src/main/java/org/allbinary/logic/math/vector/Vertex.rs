@@ -34,6 +34,19 @@ pub struct Vertex {
     pub y: Option<Rc<RefCell<BasicDecimal>>>,
     pub z: Option<Rc<RefCell<BasicDecimal>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Vertex
+impl crate::java::lang::JavaCycles::JavaTrace for Vertex {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.x, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.y, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.z, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.x);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.y);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.z);
+    }
+}
 
 
 impl Vertex {
@@ -52,7 +65,7 @@ impl Vertex {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

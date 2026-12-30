@@ -34,6 +34,13 @@ pub struct PrimitiveLongSingleton {
     pub NUMBER_CHAR_ARRAYS: Vec<Vec<char>>,
     pub ZERO: Vec<char>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PrimitiveLongSingleton
+impl crate::java::lang::JavaCycles::JavaTrace for PrimitiveLongSingleton {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static PrimitiveLongSingleton_instance: crate::JavaStatic<Option<Rc<RefCell<PrimitiveLongSingleton>>>> = crate::JavaStatic::new(|| PrimitiveLongSingleton::new());
 

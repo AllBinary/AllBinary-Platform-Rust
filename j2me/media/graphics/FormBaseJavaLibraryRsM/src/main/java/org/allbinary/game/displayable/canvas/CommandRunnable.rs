@@ -39,6 +39,21 @@ pub struct CommandRunnable {
     pub commandFormInputProcessor: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::CommandFormInputProcessor::CommandFormInputProcessorDyn>>>,
     pub command: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CommandRunnable
+impl crate::java::lang::JavaCycles::JavaTrace for CommandRunnable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commandFormInputProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.command, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commandFormInputProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.command);
+    }
+}
 
 impl Runnable for CommandRunnable {
     fn run(&mut self) { Self::run(self) }
@@ -66,7 +81,7 @@ impl CommandRunnable {
     }
 
     pub fn new(mut commandFormInputProcessor: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::CommandFormInputProcessor::CommandFormInputProcessorDyn>>>, mut command: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(commandFormInputProcessor, command)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(commandFormInputProcessor, command)))))
     }
     
 

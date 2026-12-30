@@ -32,6 +32,13 @@ pub struct HttpData {
     pub URL_PARAM_SEP: String,
     pub URL_LABEL: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HttpData
+impl crate::java::lang::JavaCycles::JavaTrace for HttpData {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static HttpData_instance: crate::JavaStatic<Option<Rc<RefCell<HttpData>>>> = crate::JavaStatic::new(|| HttpData::new());
 

@@ -50,6 +50,23 @@ pub struct HighScoresPaintable {
     pub anchor: i32,
     pub charHeight: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HighScoresPaintable
+impl crate::java::lang::JavaCycles::JavaTrace for HighScoresPaintable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.displayInfoSingleton, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.myFontProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicColor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.highScores, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.displayInfoSingleton);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.myFontProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicColor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.highScores);
+    }
+}
 
 impl ColorChangeListener for HighScoresPaintable {
 }
@@ -81,7 +98,7 @@ impl HighScoresPaintable {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
         this
     }

@@ -49,6 +49,33 @@ pub struct OpenGLUtil {
     pub created: bool,
     pub surfaceCreatedAndInitialized: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLUtil
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.renderStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.canvasStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.displayInfoSingleton, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.preResourceImageUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.lockObject, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.anyType, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.list, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.runnableList, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.renderStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.canvasStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.displayInfoSingleton);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.preResourceImageUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.lockObject);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.anyType);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.list);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.runnableList);
+    }
+}
 
 pub static OpenGLUtil_instance: crate::JavaStatic<Option<Rc<RefCell<OpenGLUtil>>>> = crate::JavaStatic::new(|| OpenGLUtil::new());
 
@@ -89,7 +116,7 @@ impl OpenGLUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

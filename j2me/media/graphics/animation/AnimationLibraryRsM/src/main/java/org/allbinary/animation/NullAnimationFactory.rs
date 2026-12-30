@@ -35,6 +35,17 @@ pub struct NullAnimationFactory {
     pub NULL_ANIMATION: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>,
     pub EMPTY_ARRAY: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullAnimationFactory
+impl crate::java::lang::JavaCycles::JavaTrace for NullAnimationFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NULL_ANIMATION, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.EMPTY_ARRAY, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NULL_ANIMATION);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.EMPTY_ARRAY);
+    }
+}
 
 pub static mut NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORY: std::cell::LazyCell<Option<Rc<RefCell<NullAnimationFactory>>>> = std::cell::LazyCell::new(|| NullAnimationFactory::new());
 pub static mut NullAnimationFactory_NULL_ANIMATION_FACTORY: std::cell::LazyCell<Option<Rc<RefCell<NullAnimationFactory>>>> = std::cell::LazyCell::new(|| NullAnimationFactory::new());
@@ -65,7 +76,7 @@ impl NullAnimationFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))));
         jcall!(this).NULL_ANIMATION = NullAnimationFactoryAnonymous1::new(Option::as_ref(&this).expect("outer object").as_ptr(), this.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
         this
     }
@@ -119,6 +130,17 @@ pub struct NullAnimationFactoryAnonymous1 {
     pub jouter: *mut NullAnimationFactory,
     pub jouter_rc: Option<Rc<RefCell<NullAnimationFactory>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullAnimationFactoryAnonymous1
+impl crate::java::lang::JavaCycles::JavaTrace for NullAnimationFactoryAnonymous1 {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.jouter_rc, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.jouter_rc);
+    }
+}
 
 impl crate::org::allbinary::animation::AnimationInterface::AnimationInterface for NullAnimationFactoryAnonymous1 {
     fn nextFrame(&mut self) { crate::org::allbinary::animation::Animation::Animation::nextFrame(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self)) }
@@ -140,7 +162,7 @@ impl NullAnimationFactoryAnonymous1 {
     }
 
     pub fn new(jouter: *mut NullAnimationFactory, jouter_rc: Option<Rc<RefCell<NullAnimationFactory>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 

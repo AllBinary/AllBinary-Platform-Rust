@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct LoadedShaderManager {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LoadedShaderManager
+impl crate::java::lang::JavaCycles::JavaTrace for LoadedShaderManager {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static LoadedShaderManager_instance: crate::JavaStatic<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::opengles::shader::ShaderManager::ShaderManagerDyn>>>> = crate::JavaStatic::new(|| ShaderManager::new(-1, -1).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::opengles::shader::ShaderManager::ShaderManagerDyn>>));
 

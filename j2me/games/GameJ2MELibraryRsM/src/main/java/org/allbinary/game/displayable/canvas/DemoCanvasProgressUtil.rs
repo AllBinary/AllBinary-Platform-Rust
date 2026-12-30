@@ -32,6 +32,13 @@ macro_rules! jcall {
 
 pub struct DemoCanvasProgressUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DemoCanvasProgressUtil
+impl crate::java::lang::JavaCycles::JavaTrace for DemoCanvasProgressUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl DemoCanvasProgressUtil {

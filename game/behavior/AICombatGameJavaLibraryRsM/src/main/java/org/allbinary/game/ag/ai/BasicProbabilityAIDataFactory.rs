@@ -32,6 +32,13 @@ macro_rules! jcall {
 
 pub struct BasicProbabilityAIDataFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicProbabilityAIDataFactory
+impl crate::java::lang::JavaCycles::JavaTrace for BasicProbabilityAIDataFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl BasicProbabilityAIDataFactory {

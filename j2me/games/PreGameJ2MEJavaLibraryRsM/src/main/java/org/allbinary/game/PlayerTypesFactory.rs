@@ -31,6 +31,19 @@ pub struct PlayerTypesFactory {
     pub PLAYER_TYPE_TWO: Option<Rc<RefCell<PlayerType>>>,
     pub PLAYER_TYPE_THREE: Option<Rc<RefCell<PlayerType>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PlayerTypesFactory
+impl crate::java::lang::JavaCycles::JavaTrace for PlayerTypesFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.PLAYER_TYPE_ONE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.PLAYER_TYPE_TWO, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.PLAYER_TYPE_THREE, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.PLAYER_TYPE_ONE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.PLAYER_TYPE_TWO);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.PLAYER_TYPE_THREE);
+    }
+}
 
 pub static PlayerTypesFactory_SINGLETON: crate::JavaStatic<Option<Rc<RefCell<PlayerTypesFactory>>>> = crate::JavaStatic::new(|| PlayerTypesFactory::new());
 
@@ -53,7 +66,7 @@ impl PlayerTypesFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

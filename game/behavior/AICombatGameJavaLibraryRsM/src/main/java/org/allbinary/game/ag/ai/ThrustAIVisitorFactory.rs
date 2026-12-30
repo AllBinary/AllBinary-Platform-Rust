@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct ThrustAIVisitorFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ThrustAIVisitorFactory
+impl crate::java::lang::JavaCycles::JavaTrace for ThrustAIVisitorFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ThrustAIVisitorFactory_instance: crate::JavaStatic<Option<Rc<RefCell<ThrustAIVisitor>>>> = crate::JavaStatic::new(|| ThrustAIVisitor::new());
 

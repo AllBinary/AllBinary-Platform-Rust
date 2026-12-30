@@ -27,6 +27,13 @@ macro_rules! jcall {
 
 pub struct ProgressEndListener {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ProgressEndListener
+impl crate::java::lang::JavaCycles::JavaTrace for ProgressEndListener {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ProgressEndListener_instance: crate::JavaStatic<Option<Rc<RefCell<ProgressEndListener>>>> = crate::JavaStatic::new(|| ProgressEndListener::new());
 

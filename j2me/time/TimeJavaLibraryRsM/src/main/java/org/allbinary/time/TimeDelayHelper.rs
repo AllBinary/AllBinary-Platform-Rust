@@ -33,6 +33,13 @@ pub struct TimeDelayHelper {
     pub elapsedTimeAtPause: i64,
     pub delay: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TimeDelayHelper
+impl crate::java::lang::JavaCycles::JavaTrace for TimeDelayHelper {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl TimeDelayHelper {

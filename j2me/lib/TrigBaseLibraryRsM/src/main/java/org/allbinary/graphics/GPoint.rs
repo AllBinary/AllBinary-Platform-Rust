@@ -36,6 +36,13 @@ pub struct GPoint {
     pub y: i32,
     pub z: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GPoint
+impl crate::java::lang::JavaCycles::JavaTrace for GPoint {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static GPoint_POINT_LABEL: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("Point: "));
 

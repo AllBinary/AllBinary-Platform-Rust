@@ -34,6 +34,15 @@ macro_rules! jcall {
 pub struct ComboSequenceAI {
     pub base: SequenceAI,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ComboSequenceAI
+impl crate::java::lang::JavaCycles::JavaTrace for ComboSequenceAI {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 impl ArtificialIntelligenceInterface for ComboSequenceAI {
     fn processAI(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) { Self::processAI(self, allBinaryLayerManager) }
@@ -54,7 +63,7 @@ impl ComboSequenceAI {
     }
 
     pub fn new(mut artificialIntelligenceInterface: Vec<Option<Rc<RefCell<dyn ArtificialIntelligenceInterface>>>>, mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(artificialIntelligenceInterface, ownerLayerInterface, gameInput)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(artificialIntelligenceInterface, ownerLayerInterface, gameInput)))))
     }
     
 

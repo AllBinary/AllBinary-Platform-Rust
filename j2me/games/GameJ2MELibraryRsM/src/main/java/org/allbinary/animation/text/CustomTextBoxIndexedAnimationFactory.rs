@@ -44,6 +44,17 @@ pub struct CustomTextBoxIndexedAnimationFactory {
     pub scaleProperties: Option<Rc<RefCell<ScaleProperties>>>,
     pub maxLength: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CustomTextBoxIndexedAnimationFactory
+impl crate::java::lang::JavaCycles::JavaTrace for CustomTextBoxIndexedAnimationFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.scaleProperties, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.scaleProperties);
+    }
+}
 
 impl AnimationInterfaceFactoryInterface for CustomTextBoxIndexedAnimationFactory {
     fn getInstance(&mut self, mut instanceId: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> { Self::getInstance(self, instanceId) }
@@ -73,7 +84,7 @@ impl CustomTextBoxIndexedAnimationFactory {
     }
 
     pub fn new(mut fontSize: i32, mut maxLength: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(fontSize, maxLength))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(fontSize, maxLength))))
     }
     
 

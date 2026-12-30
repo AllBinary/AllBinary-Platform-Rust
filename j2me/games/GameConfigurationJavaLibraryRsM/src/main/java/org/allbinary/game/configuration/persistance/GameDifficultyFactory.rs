@@ -28,6 +28,13 @@ macro_rules! jcall {
 pub struct GameDifficultyFactory {
     pub level: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameDifficultyFactory
+impl crate::java::lang::JavaCycles::JavaTrace for GameDifficultyFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static GameDifficultyFactory_instance: crate::JavaStatic<Option<Rc<RefCell<GameDifficultyFactory>>>> = crate::JavaStatic::new(|| GameDifficultyFactory::new());
 

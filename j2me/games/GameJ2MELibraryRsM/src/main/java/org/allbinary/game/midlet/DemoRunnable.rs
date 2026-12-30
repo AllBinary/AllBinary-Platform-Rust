@@ -41,6 +41,21 @@ pub struct DemoRunnable {
     pub demoGameMidlet: Option<Rc<RefCell<dyn crate::org::allbinary::game::midlet::DemoGameMidlet::DemoGameMidletDyn>>>,
     pub startDemoGameMidletEvent: Option<Rc<RefCell<DemoGameMidletEvent>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DemoRunnable
+impl crate::java::lang::JavaCycles::JavaTrace for DemoRunnable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.demoGameMidlet, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.startDemoGameMidletEvent, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.demoGameMidlet);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.startDemoGameMidletEvent);
+    }
+}
 
 impl Runnable for DemoRunnable {
     fn run(&mut self) { Self::run(self) }
@@ -68,7 +83,7 @@ impl DemoRunnable {
     }
 
     pub fn new(mut demoGameMidlet: Option<Rc<RefCell<dyn crate::org::allbinary::game::midlet::DemoGameMidlet::DemoGameMidletDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(demoGameMidlet)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(demoGameMidlet)))))
     }
     
 

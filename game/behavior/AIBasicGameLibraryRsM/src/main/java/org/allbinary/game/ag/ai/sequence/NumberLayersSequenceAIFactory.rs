@@ -31,6 +31,13 @@ macro_rules! jcall {
 
 pub struct NumberLayersSequenceAIFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NumberLayersSequenceAIFactory
+impl crate::java::lang::JavaCycles::JavaTrace for NumberLayersSequenceAIFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl NumberLayersSequenceAIFactory {

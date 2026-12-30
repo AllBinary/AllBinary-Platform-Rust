@@ -32,6 +32,21 @@ pub struct TouchFeatureFactory {
     pub AUTO_HIDE_SHOW_SCREEN_BUTTONS: Option<Rc<RefCell<TouchFeature>>>,
     pub HIDE_SCREEN_BUTTONS: Option<Rc<RefCell<TouchFeature>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TouchFeatureFactory
+impl crate::java::lang::JavaCycles::JavaTrace for TouchFeatureFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.TOUCH_ENABLED, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SHOW_SCREEN_BUTTONS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.AUTO_HIDE_SHOW_SCREEN_BUTTONS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.HIDE_SCREEN_BUTTONS, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.TOUCH_ENABLED);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SHOW_SCREEN_BUTTONS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.AUTO_HIDE_SHOW_SCREEN_BUTTONS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.HIDE_SCREEN_BUTTONS);
+    }
+}
 
 pub static TouchFeatureFactory_instance: crate::JavaStatic<Option<Rc<RefCell<TouchFeatureFactory>>>> = crate::JavaStatic::new(|| TouchFeatureFactory::new());
 
@@ -62,7 +77,7 @@ impl TouchFeatureFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
 }
 

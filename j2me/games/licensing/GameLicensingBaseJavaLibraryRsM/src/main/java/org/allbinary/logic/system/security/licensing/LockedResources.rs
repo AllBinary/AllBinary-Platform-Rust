@@ -28,6 +28,13 @@ macro_rules! jcall {
 pub struct LockedResources {
     pub LOCKED_DEMO_GAME_FEATURE_RESOURCE: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LockedResources
+impl crate::java::lang::JavaCycles::JavaTrace for LockedResources {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static LockedResources_instance: crate::JavaStatic<Option<Rc<RefCell<LockedResources>>>> = crate::JavaStatic::new(|| LockedResources::new());
 

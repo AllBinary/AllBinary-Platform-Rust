@@ -38,6 +38,17 @@ pub struct PlayerQueue {
     pub list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
     pub max: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PlayerQueue
+impl crate::java::lang::JavaCycles::JavaTrace for PlayerQueue {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.list, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.list);
+    }
+}
 
 pub static PlayerQueue_TOTAL: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("Sounds In Queue: "));
 
@@ -57,7 +68,7 @@ impl PlayerQueue {
     }
 
     pub fn new(mut max: i32) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(max)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(max)))))
     }
     
 

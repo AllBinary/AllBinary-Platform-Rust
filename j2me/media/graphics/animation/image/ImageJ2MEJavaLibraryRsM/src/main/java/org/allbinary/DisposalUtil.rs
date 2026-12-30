@@ -29,6 +29,13 @@ macro_rules! jcall {
 
 pub struct DisposalUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DisposalUtil
+impl crate::java::lang::JavaCycles::JavaTrace for DisposalUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static DisposalUtil_instance: crate::JavaStatic<Option<Rc<RefCell<DisposalUtil>>>> = crate::JavaStatic::new(|| DisposalUtil::new());
 

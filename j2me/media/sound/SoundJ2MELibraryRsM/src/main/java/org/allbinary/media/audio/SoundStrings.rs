@@ -33,6 +33,13 @@ pub struct SoundStrings {
     pub STOPPING_SOUND: String,
     pub CLOSING_SOUND: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SoundStrings
+impl crate::java::lang::JavaCycles::JavaTrace for SoundStrings {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static SoundStrings_instance: crate::JavaStatic<Option<Rc<RefCell<SoundStrings>>>> = crate::JavaStatic::new(|| SoundStrings::new());
 

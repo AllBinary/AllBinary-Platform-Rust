@@ -33,6 +33,13 @@ macro_rules! jcall {
 
 pub struct NullAIFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullAIFactory
+impl crate::java::lang::JavaCycles::JavaTrace for NullAIFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut NullAIFactory_NULL_AI: std::cell::LazyCell<Option<Rc<RefCell<NullAI>>>> = std::cell::LazyCell::new(|| NullAI::new());
 impl ArtificialIntelligenceInterfaceFactoryInterface for NullAIFactory {

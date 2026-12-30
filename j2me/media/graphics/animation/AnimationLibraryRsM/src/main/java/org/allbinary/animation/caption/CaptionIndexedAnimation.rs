@@ -49,6 +49,25 @@ pub struct CaptionIndexedAnimation {
     pub timeDelayHelper: Option<Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>>,
     pub player: Option<Rc<RefCell<dyn Player>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CaptionIndexedAnimation
+impl crate::java::lang::JavaCycles::JavaTrace for CaptionIndexedAnimation {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.animationInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.movieIndexedAnimationInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.END_EVENT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.timeDelayHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.player, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.animationInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.movieIndexedAnimationInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.END_EVENT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.timeDelayHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.player);
+    }
+}
 
 impl crate::org::allbinary::animation::AnimationInterface::AnimationInterface for CaptionIndexedAnimation {
     fn nextFrame(&mut self) { Self::nextFrame(self) }
@@ -100,7 +119,7 @@ impl CaptionIndexedAnimation {
     }
 
     pub fn new(mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut movieIndexedAnimationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>>, mut player: Option<Rc<RefCell<dyn Player>>>, mut captionDx: i32, mut captionDy: i32, mut dx: i32, mut dy: i32, mut time: i32, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(animationInterface, movieIndexedAnimationInterface, player, captionDx, captionDy, dx, dy, time, animationBehavior);
         this
     }

@@ -34,6 +34,27 @@ pub struct LayerManager {
     pub list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
     pub anyType: Option<Rc<RefCell<SynchObject>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LayerManager
+impl crate::java::lang::JavaCycles::JavaTrace for LayerManager {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.systemWrapper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.tsUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.layerManagerLogging, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.list, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.anyType, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.systemWrapper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.tsUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.layerManagerLogging);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.list);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.anyType);
+    }
+}
 
 
 impl LayerManager {
@@ -63,7 +84,7 @@ impl LayerManager {
     }
 
     pub fn new(mut layerManagerLogging: Option<Rc<RefCell<dyn crate::org::allbinary::layer::LayerManagerLoggingBase::LayerManagerLoggingBaseDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(layerManagerLogging);
         this
     }

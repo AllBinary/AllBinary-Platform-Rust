@@ -46,6 +46,23 @@ pub struct GameMotionGestureListener {
     pub touchGestureCollection: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
     pub signed: Option<Rc<RefCell<dyn CompleteMotionGestureListenerInterface>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameMotionGestureListener
+impl crate::java::lang::JavaCycles::JavaTrace for GameMotionGestureListener {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.motionGestureCollection, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.touchGestureCollection, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.signed, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.motionGestureCollection);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.touchGestureCollection);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.signed);
+    }
+}
 
 impl MotionGestureEventListener for GameMotionGestureListener {
     fn onPressedMotionGestureEvent(&mut self, mut ev: Option<Rc<RefCell<MotionGestureEvent>>>) { Self::onPressedMotionGestureEvent(self, ev) }
@@ -92,7 +109,7 @@ impl GameMotionGestureListener {
     }
 
     pub fn new(mut signed: Option<Rc<RefCell<dyn CompleteMotionGestureListenerInterface>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(signed);
         this
     }

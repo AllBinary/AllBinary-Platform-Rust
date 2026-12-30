@@ -70,6 +70,35 @@ pub struct RunnableCanvas {
     pub pauseWait: i64,
     pub notified: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of RunnableCanvas
+impl crate::java::lang::JavaCycles::JavaTrace for RunnableCanvas {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.stdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.systemWrapper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.tsUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.thread, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.currentThread, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.loopTimeHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.runnableCanvasRefreshHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonLabels, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.threadObjectUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.stdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.systemWrapper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.tsUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.thread);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.currentThread);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.loopTimeHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.runnableCanvasRefreshHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonLabels);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.threadObjectUtil);
+    }
+}
 
 impl RunnableInterface for RunnableCanvas {
     fn isRunning(&mut self) -> bool { Self::isRunning(self) }
@@ -124,7 +153,7 @@ impl RunnableCanvas {
     }
 
     pub fn new(mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>, mut childNameList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut hasParam: bool) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(commandListener, childNameList, hasParam);
         this
     }

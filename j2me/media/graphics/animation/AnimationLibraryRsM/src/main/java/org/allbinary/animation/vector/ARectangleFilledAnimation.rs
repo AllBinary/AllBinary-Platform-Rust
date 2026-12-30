@@ -21,6 +21,15 @@ pub struct ARectangleFilledAnimation {
     pub x: i32,
     pub y: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ARectangleFilledAnimation
+impl crate::java::lang::JavaCycles::JavaTrace for ARectangleFilledAnimation {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 impl crate::org::allbinary::graphics::color::BasicColorCompositeSetterInterface::BasicColorCompositeSetterInterface for ARectangleFilledAnimation {
     fn setBasicColorP(&mut self, p1: Option<Rc<RefCell<crate::org::allbinary::graphics::color::BasicColor::BasicColor>>>) { crate::org::allbinary::animation::vector::RectangleFilledAnimation::RectangleFilledAnimation::setBasicColorP(crate::org::allbinary::animation::vector::RectangleFilledAnimation::RectangleFilledAnimationDyn::as_RectangleFilledAnimation_mut(self), p1) }
@@ -53,7 +62,7 @@ impl ARectangleFilledAnimation {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
         this
     }

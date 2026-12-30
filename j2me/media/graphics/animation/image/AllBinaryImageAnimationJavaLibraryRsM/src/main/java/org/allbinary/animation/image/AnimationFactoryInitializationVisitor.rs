@@ -37,6 +37,13 @@ pub struct AnimationFactoryInitializationVisitor {
     pub originalDx: i32,
     pub originalDy: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AnimationFactoryInitializationVisitor
+impl crate::java::lang::JavaCycles::JavaTrace for AnimationFactoryInitializationVisitor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl AnimationFactoryInitializationVisitor {

@@ -36,6 +36,13 @@ macro_rules! jcall {
 //like microemu-playn, so the languages without overloading can be generated. J2ME uses the MIDP overloads.
 pub struct MIDPUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MIDPUtil
+impl crate::java::lang::JavaCycles::JavaTrace for MIDPUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static MIDPUtil_instance: crate::JavaStatic<Option<Rc<RefCell<MIDPUtil>>>> = crate::JavaStatic::new(|| MIDPUtil::new());
 

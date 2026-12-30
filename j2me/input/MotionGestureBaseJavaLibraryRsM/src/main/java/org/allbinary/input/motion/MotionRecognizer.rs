@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct MotionRecognizer {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MotionRecognizer
+impl crate::java::lang::JavaCycles::JavaTrace for MotionRecognizer {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl MotionRecognizer {

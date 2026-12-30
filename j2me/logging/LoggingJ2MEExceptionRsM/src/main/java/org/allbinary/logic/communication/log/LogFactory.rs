@@ -31,6 +31,13 @@ macro_rules! jcall {
 //ActualPlatform
 pub struct LogFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LogFactory
+impl crate::java::lang::JavaCycles::JavaTrace for LogFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static LogFactory_LOG: crate::JavaStatic<Option<Rc<RefCell<Log>>>> = crate::JavaStatic::new(|| Log::new(({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), crate::java_into_object(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone()), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), crate::java_into_object(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone())));
 

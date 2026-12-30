@@ -49,6 +49,47 @@ pub struct BasicUserRoleFactory {
     pub WIZARD: Option<Rc<RefCell<BasicUserRole>>>,
     pub VIEWEDITOR: Option<Rc<RefCell<BasicUserRole>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicUserRoleFactory
+impl crate::java::lang::JavaCycles::JavaTrace for BasicUserRoleFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.INSTALLER, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ADMINISTRATOR, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.CUSTOMER, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SUBSCRIBERCUSTOMER, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.WHOLESALECUSTOMER, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.STOREMANAGER, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.PRODUCTMANAGER, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.CUSTOMERMANAGER, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.PAYMENTMANAGER, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ORDERMANAGER, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.WEBMANAGER, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.REVIEWER, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SHIPPING, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ADJUSTER, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.WORKFLOWEDITOR, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.WIZARD, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.VIEWEDITOR, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.INSTALLER);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ADMINISTRATOR);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.CUSTOMER);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SUBSCRIBERCUSTOMER);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.WHOLESALECUSTOMER);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.STOREMANAGER);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.PRODUCTMANAGER);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.CUSTOMERMANAGER);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.PAYMENTMANAGER);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ORDERMANAGER);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.WEBMANAGER);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.REVIEWER);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SHIPPING);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ADJUSTER);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.WORKFLOWEDITOR);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.WIZARD);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.VIEWEDITOR);
+    }
+}
 
 pub static BasicUserRoleFactory_instance: crate::JavaStatic<Option<Rc<RefCell<BasicUserRoleFactory>>>> = crate::JavaStatic::new(|| BasicUserRoleFactory::new());
 
@@ -107,7 +148,7 @@ impl BasicUserRoleFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

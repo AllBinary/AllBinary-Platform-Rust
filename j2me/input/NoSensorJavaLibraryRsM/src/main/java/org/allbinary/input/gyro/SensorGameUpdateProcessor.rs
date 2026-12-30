@@ -31,6 +31,15 @@ macro_rules! jcall {
 pub struct SensorGameUpdateProcessor {
     pub inputSensor: Option<Rc<RefCell<dyn crate::org::allbinary::input::AllBinarySensor::AllBinarySensorDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SensorGameUpdateProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for SensorGameUpdateProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.inputSensor, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.inputSensor);
+    }
+}
 
 
 impl SensorGameUpdateProcessor {
@@ -48,7 +57,7 @@ impl SensorGameUpdateProcessor {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

@@ -36,6 +36,17 @@ pub struct BasicLayerProcessor {
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
     pub list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicLayerProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for BasicLayerProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.list, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.list);
+    }
+}
 
 pub static BasicLayerProcessor_NULL_LAYER_PROCESSOR: crate::JavaStatic<Option<Rc<RefCell<dyn BasicLayerProcessorDyn>>>> = crate::JavaStatic::new(|| BasicLayerProcessor::new().map(|reference| reference as Rc<RefCell<dyn BasicLayerProcessorDyn>>));
 
@@ -57,7 +68,7 @@ impl BasicLayerProcessor {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

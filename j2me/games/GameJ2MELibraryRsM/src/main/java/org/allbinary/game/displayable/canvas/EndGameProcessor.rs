@@ -39,6 +39,19 @@ pub struct EndGameProcessor {
     pub gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>,
     pub WAIT: i64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of EndGameProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for EndGameProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameStateFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameCanvas, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameStateFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameCanvas);
+    }
+}
 
 
 impl EndGameProcessor {
@@ -58,7 +71,7 @@ impl EndGameProcessor {
     }
 
     pub fn new(mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(gameCanvas)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(gameCanvas)))))
     }
     
 

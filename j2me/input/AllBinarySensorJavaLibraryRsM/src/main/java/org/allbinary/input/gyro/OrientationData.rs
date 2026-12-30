@@ -29,6 +29,13 @@ pub struct OrientationData {
     pub ORIENTATION_SENSOR_INPUT: String,
     pub ORIENTATION_TYPE: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OrientationData
+impl crate::java::lang::JavaCycles::JavaTrace for OrientationData {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static OrientationData_SINGLETON: crate::JavaStatic<Option<Rc<RefCell<OrientationData>>>> = crate::JavaStatic::new(|| OrientationData::new());
 

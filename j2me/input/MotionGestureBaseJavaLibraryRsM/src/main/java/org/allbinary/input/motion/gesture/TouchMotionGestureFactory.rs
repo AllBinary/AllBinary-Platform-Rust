@@ -44,6 +44,41 @@ pub struct TouchMotionGestureFactory {
     pub NO_MOTION: Option<Rc<RefCell<MotionGestureInput>>>,
     pub LAST_MOTION: Option<Rc<RefCell<MotionGestureInput>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TouchMotionGestureFactory
+impl crate::java::lang::JavaCycles::JavaTrace for TouchMotionGestureFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LEFT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.UP, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DOWN, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.PRESSED, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.RELEASED, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DIAGONAL_DOWN_RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DIAGONAL_DOWN_LEFT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DIAGONAL_UP_RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DIAGONAL_UP_LEFT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SCROLL_UP, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SCROLL_DOWN, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NO_MOTION, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LAST_MOTION, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LEFT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.UP);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DOWN);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.PRESSED);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.RELEASED);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DIAGONAL_DOWN_RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DIAGONAL_DOWN_LEFT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DIAGONAL_UP_RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DIAGONAL_UP_LEFT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SCROLL_UP);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SCROLL_DOWN);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NO_MOTION);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LAST_MOTION);
+    }
+}
 
 pub static mut TouchMotionGestureFactory_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -98,7 +133,7 @@ impl TouchMotionGestureFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
 }
 

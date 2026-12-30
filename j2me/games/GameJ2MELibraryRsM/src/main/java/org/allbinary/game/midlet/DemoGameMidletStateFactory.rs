@@ -32,6 +32,21 @@ pub struct DemoGameMidletStateFactory {
     pub START_GAME: Option<Rc<RefCell<DemoGameMidletState>>>,
     pub START_INPUT_MAPPING: Option<Rc<RefCell<DemoGameMidletState>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DemoGameMidletStateFactory
+impl crate::java::lang::JavaCycles::JavaTrace for DemoGameMidletStateFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NONE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.START_DEMO, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.START_GAME, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.START_INPUT_MAPPING, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NONE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.START_DEMO);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.START_GAME);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.START_INPUT_MAPPING);
+    }
+}
 
 pub static mut DemoGameMidletStateFactory_STATE: std::cell::LazyCell<Option<Rc<RefCell<DemoGameMidletStateFactory>>>> = std::cell::LazyCell::new(|| DemoGameMidletStateFactory::new());
 
@@ -57,7 +72,7 @@ impl DemoGameMidletStateFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

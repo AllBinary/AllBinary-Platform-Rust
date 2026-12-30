@@ -28,6 +28,19 @@ pub struct OpenGLESGraphics {
     pub commonStrings: Option<Rc<RefCell<CommonStrings>>>,
     pub gl: Option<Rc<RefCell<dyn GL10>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLESGraphics
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLESGraphics {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gl, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gl);
+    }
+}
 
 impl OpenGLSurfaceChangedInterface for OpenGLESGraphics {
     fn set(&mut self, mut gl: Option<Rc<RefCell<dyn GL>>>) { Self::set(self, gl) }
@@ -51,7 +64,7 @@ impl OpenGLESGraphics {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

@@ -34,6 +34,23 @@ pub struct LayerPlacementTypeFactory {
     pub UP: Option<Rc<RefCell<LayerPlacementType>>>,
     pub RIGHT: Option<Rc<RefCell<LayerPlacementType>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LayerPlacementTypeFactory
+impl crate::java::lang::JavaCycles::JavaTrace for LayerPlacementTypeFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.MAP, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LEFT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DOWN, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.UP, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.RIGHT, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.MAP);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LEFT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DOWN);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.UP);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.RIGHT);
+    }
+}
 
 pub static LayerPlacementTypeFactory_instance: crate::JavaStatic<Option<Rc<RefCell<LayerPlacementTypeFactory>>>> = crate::JavaStatic::new(|| LayerPlacementTypeFactory::new());
 
@@ -60,7 +77,7 @@ impl LayerPlacementTypeFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

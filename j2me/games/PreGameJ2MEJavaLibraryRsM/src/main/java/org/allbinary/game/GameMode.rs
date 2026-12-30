@@ -29,6 +29,13 @@ macro_rules! jcall {
 pub struct GameMode {
     pub name: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameMode
+impl crate::java::lang::JavaCycles::JavaTrace for GameMode {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut GameMode_NONE: std::cell::LazyCell<Option<Rc<RefCell<GameMode>>>> = std::cell::LazyCell::new(|| GameMode::new(({ let java_field = jcall!(StringUtil::getInstance()).NULL_STRING.clone(); java_field }).clone()));
 pub static mut GameMode_SERVER: std::cell::LazyCell<Option<Rc<RefCell<GameMode>>>> = std::cell::LazyCell::new(|| GameMode::new(String::from("Server")));

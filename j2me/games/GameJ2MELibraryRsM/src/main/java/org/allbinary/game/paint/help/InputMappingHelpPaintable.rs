@@ -62,6 +62,39 @@ pub struct InputMappingHelpPaintable {
     pub selectedBasicColor: Option<Rc<RefCell<BasicColor>>>,
     pub updateMyFontProperties: Option<Rc<RefCell<UpdateMyFontProperties>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of InputMappingHelpPaintable
+impl crate::java::lang::JavaCycles::JavaTrace for InputMappingHelpPaintable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonSeps, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.stringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicColorFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NONE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameInputMappingArray, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.keyMappingArray, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.actionBasicColor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.inputBasicColorArray, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.selectedBasicColor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.updateMyFontProperties, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonSeps);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.stringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicColorFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NONE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameInputMappingArray);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.keyMappingArray);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.actionBasicColor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.inputBasicColorArray);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.selectedBasicColor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.updateMyFontProperties);
+    }
+}
 
 pub static InputMappingHelpPaintable_AND: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from(" and "));
 pub static InputMappingHelpPaintable_SEP: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from(", "));
@@ -102,7 +135,7 @@ impl InputMappingHelpPaintable {
     }
 
     pub fn new(mut gameInputMappingArray: Vec<Option<Rc<RefCell<GameInputMapping>>>>, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut basicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(gameInputMappingArray, backgroundBasicColor, basicColor);
         this
     }

@@ -32,6 +32,19 @@ pub struct Orientation {
     pub pitch: Option<Rc<RefCell<BasicDecimal>>>,
     pub roll: Option<Rc<RefCell<BasicDecimal>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Orientation
+impl crate::java::lang::JavaCycles::JavaTrace for Orientation {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.yaw, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.pitch, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.roll, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.yaw);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.pitch);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.roll);
+    }
+}
 
 pub static mut Orientation_NONE: std::cell::LazyCell<Option<Rc<RefCell<Orientation>>>> = std::cell::LazyCell::new(|| Orientation::new(0, 0, 0));
 pub static mut Orientation_SINGLETON: std::cell::LazyCell<Option<Rc<RefCell<Orientation>>>> = std::cell::LazyCell::new(|| Orientation::new(0, 0, 0));
@@ -63,7 +76,7 @@ impl Orientation {
     }
 
     pub fn new(mut yaw: i32, mut pitch: i32, mut roll: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(yaw, pitch, roll))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(yaw, pitch, roll))))
     }
     
 

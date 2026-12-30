@@ -35,6 +35,15 @@ pub struct InputProbability {
     pub max: i32,
     pub timeDelayHelper: Option<Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of InputProbability
+impl crate::java::lang::JavaCycles::JavaTrace for InputProbability {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.timeDelayHelper, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.timeDelayHelper);
+    }
+}
 
 pub static mut InputProbability_INPUT_PROBABILITY: std::cell::LazyCell<Option<i32>> = std::cell::LazyCell::new(|| jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(0));
 
@@ -60,7 +69,7 @@ impl InputProbability {
     }
 
     pub fn new(mut likelyhoodIntegerArray: Vec<Vec<Option<i32>>>, mut repeatLikelyhoodIntegerArray: Vec<Option<i32>>, mut max: i32, mut timeDelayHelper: Option<Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(likelyhoodIntegerArray, repeatLikelyhoodIntegerArray, max, timeDelayHelper)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(likelyhoodIntegerArray, repeatLikelyhoodIntegerArray, max, timeDelayHelper)))))
     }
     
 

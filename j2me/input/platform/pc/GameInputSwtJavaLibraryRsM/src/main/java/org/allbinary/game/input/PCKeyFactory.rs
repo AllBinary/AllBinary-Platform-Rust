@@ -112,6 +112,173 @@ pub struct PCKeyFactory {
     pub ESCAPE: Option<Rc<RefCell<PCGameKey>>>,
     pub BACK_SPACE: Option<Rc<RefCell<PCGameKey>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PCKeyFactory
+impl crate::java::lang::JavaCycles::JavaTrace for PCKeyFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.UNKNOWN, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ENTER, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._A, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._B, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._C, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._D, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._E, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._F, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._G, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._H, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._I, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._J, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._K, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._L, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._M, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._N, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._O, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._P, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._Q, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._R, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._S, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._T, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._U, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._V, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._W, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._X, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._Y, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self._Z, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.a, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.b, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.c, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.d, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.e, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.f, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.g, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.h, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.i, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.j, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.k, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.l, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.m, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.n, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.o, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.p, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.q, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.r, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.s, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.t, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.u, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.v, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.w, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.x, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.y, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.z, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ZERO, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ONE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.TWO, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.THREE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.FOUR, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.FIVE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SIX, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SEVEN, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.EIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NINE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DPAD_UP, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DPAD_DOWN, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DPAD_LEFT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DPAD_RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DPAD_UP2, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DPAD_DOWN2, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DPAD_LEFT2, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DPAD_RIGHT2, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.COMMA, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SPACE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DEL, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.STAR, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.QUESTION, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.PERIOD, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ESCAPE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.BACK_SPACE, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.UNKNOWN);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ENTER);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._A);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._B);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._C);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._D);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._E);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._F);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._G);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._H);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._I);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._J);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._K);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._L);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._M);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._N);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._O);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._P);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._Q);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._R);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._S);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._T);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._U);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._V);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._W);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._X);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._Y);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self._Z);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.a);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.b);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.c);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.d);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.e);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.f);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.g);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.h);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.i);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.j);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.k);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.l);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.m);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.n);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.o);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.p);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.q);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.r);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.s);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.t);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.u);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.v);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.w);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.x);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.y);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.z);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ZERO);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ONE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.TWO);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.THREE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.FOUR);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.FIVE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SIX);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SEVEN);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.EIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NINE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DPAD_UP);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DPAD_DOWN);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DPAD_LEFT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DPAD_RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DPAD_UP2);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DPAD_DOWN2);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DPAD_LEFT2);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DPAD_RIGHT2);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.COMMA);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SPACE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DEL);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.STAR);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.QUESTION);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.PERIOD);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ESCAPE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.BACK_SPACE);
+    }
+}
 
 pub static PCKeyFactory_SINGLETON: crate::JavaStatic<Option<Rc<RefCell<PCKeyFactory>>>> = crate::JavaStatic::new(|| PCKeyFactory::new());
 
@@ -288,7 +455,7 @@ impl PCKeyFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

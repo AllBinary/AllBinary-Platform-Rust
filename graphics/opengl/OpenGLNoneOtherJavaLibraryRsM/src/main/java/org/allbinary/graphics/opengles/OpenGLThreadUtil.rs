@@ -15,6 +15,13 @@ macro_rules! jcall {
 
 pub struct OpenGLThreadUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLThreadUtil
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLThreadUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static OpenGLThreadUtil_instance: crate::JavaStatic<Option<Rc<RefCell<OpenGLThreadUtil>>>> = crate::JavaStatic::new(|| OpenGLThreadUtil::new());
 

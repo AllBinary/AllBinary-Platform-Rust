@@ -32,6 +32,13 @@ macro_rules! jcall {
 
 pub struct NullXmlRpcHandler {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullXmlRpcHandler
+impl crate::java::lang::JavaCycles::JavaTrace for NullXmlRpcHandler {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static NullXmlRpcHandler_NULL_XML_RPC_HANDLER: crate::JavaStatic<Option<Rc<RefCell<NullXmlRpcHandler>>>> = crate::JavaStatic::new(|| NullXmlRpcHandler::new());
 impl XmlRpcHandler for NullXmlRpcHandler {

@@ -27,6 +27,13 @@ macro_rules! jcall {
 
 pub struct MineVectorData {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MineVectorData
+impl crate::java::lang::JavaCycles::JavaTrace for MineVectorData {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut MineVectorData_points: std::cell::LazyCell<Vec<Vec<Vec<i32>>>> = std::cell::LazyCell::new(|| vec![vec![vec![10, 5], vec![2, 6], vec![1000, 1000], vec![2, 2], vec![10, 9], vec![1000, 1000], vec![10, 2], vec![2, 9], vec![1000, 1000], vec![2, 5], vec![10, 6], vec![1000, 1000], vec![7, 9], vec![5, 2], vec![1000, 1000], vec![7, 2], vec![5, 9], vec![1000, 1000]]]);
 

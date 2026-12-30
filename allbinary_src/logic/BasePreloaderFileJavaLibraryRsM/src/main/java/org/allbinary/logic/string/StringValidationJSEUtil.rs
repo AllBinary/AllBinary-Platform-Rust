@@ -27,6 +27,13 @@ macro_rules! jcall {
 
 pub struct StringValidationJSEUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of StringValidationJSEUtil
+impl crate::java::lang::JavaCycles::JavaTrace for StringValidationJSEUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl StringValidationJSEUtil {

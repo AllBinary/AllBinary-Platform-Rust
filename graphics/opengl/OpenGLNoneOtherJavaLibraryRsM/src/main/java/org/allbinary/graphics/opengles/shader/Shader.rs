@@ -34,6 +34,15 @@ pub struct Shader {
     pub shaderAsString: String,
     pub shaderHandle: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Shader
+impl crate::java::lang::JavaCycles::JavaTrace for Shader {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.shaderStringList, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.shaderStringList);
+    }
+}
 
 
 impl Shader {
@@ -56,7 +65,7 @@ impl Shader {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
 }
 

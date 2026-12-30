@@ -32,6 +32,15 @@ macro_rules! jcall {
 pub struct DestroyEventFactory {
     pub combatGameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DestroyEventFactory
+impl crate::java::lang::JavaCycles::JavaTrace for DestroyEventFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.combatGameCanvas, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.combatGameCanvas);
+    }
+}
 
 impl AllBinaryEventObjectFactoryInterface for DestroyEventFactory {
     fn getInstance(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::event::AllBinaryEventObject::AllBinaryEventObjectDyn>>> { Self::getInstance(self) }
@@ -53,7 +62,7 @@ impl DestroyEventFactory {
     }
 
     pub fn new(mut combatGameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(combatGameCanvas))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(combatGameCanvas))))
     }
     
 

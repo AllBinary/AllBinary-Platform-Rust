@@ -29,6 +29,15 @@ macro_rules! jcall {
 pub struct VirtualKeyboardEvent {
     pub base: AllBinaryEventObject,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of VirtualKeyboardEvent
+impl crate::java::lang::JavaCycles::JavaTrace for VirtualKeyboardEvent {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 
 impl VirtualKeyboardEvent {
@@ -43,7 +52,7 @@ impl VirtualKeyboardEvent {
     }
 
     pub fn new(mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(anyType))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(anyType))))
     }
 }
 impl std::ops::Deref for VirtualKeyboardEvent {

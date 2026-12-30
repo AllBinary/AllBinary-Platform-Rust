@@ -48,6 +48,27 @@ pub struct TouchButtonRecognizer {
     pub currentlyPressedTouchButtonSingleton: Option<Rc<RefCell<dyn crate::org::allbinary::input::motion::button::CurrentlyPressedTouchButtonSingleton::CurrentlyPressedTouchButtonSingletonDyn>>>,
     pub releaseHelper: Option<Rc<RefCell<dyn crate::org::allbinary::input::motion::button::ReleaseHelper::ReleaseHelperDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TouchButtonRecognizer
+impl crate::java::lang::JavaCycles::JavaTrace for TouchButtonRecognizer {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.rectangleCollisionUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.upGameKeyEventHandler, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.downGameKeyEventHandler, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.lastPressedTouchButtonInput, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.currentlyPressedTouchButtonSingleton, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.releaseHelper, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.rectangleCollisionUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.upGameKeyEventHandler);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.downGameKeyEventHandler);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.lastPressedTouchButtonInput);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.currentlyPressedTouchButtonSingleton);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.releaseHelper);
+    }
+}
 
 
 impl TouchButtonRecognizer {
@@ -77,7 +98,7 @@ impl TouchButtonRecognizer {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct())));
+        let this = Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())));
             if jcall!(TouchScreenFactory::TouchScreenFactory::getInstance()).isMultiTouch() {
             jcall!(this).releaseHelper = MultitouchReleaseHelper::new(this.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::input::motion::button::ReleaseHelper::ReleaseHelperDyn>>);
         } else {

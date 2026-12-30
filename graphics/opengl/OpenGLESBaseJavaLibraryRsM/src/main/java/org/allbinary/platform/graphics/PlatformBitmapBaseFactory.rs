@@ -29,6 +29,13 @@ macro_rules! jcall {
 
 pub struct PlatformBitmapBaseFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PlatformBitmapBaseFactory
+impl crate::java::lang::JavaCycles::JavaTrace for PlatformBitmapBaseFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static PlatformBitmapBaseFactory_NULL_PLATFORM_BITMAP_BASE_FACTORY: crate::JavaStatic<Option<Rc<RefCell<dyn PlatformBitmapBaseFactoryDyn>>>> = crate::JavaStatic::new(|| PlatformBitmapBaseFactory::new().map(|reference| reference as Rc<RefCell<dyn PlatformBitmapBaseFactoryDyn>>));
 

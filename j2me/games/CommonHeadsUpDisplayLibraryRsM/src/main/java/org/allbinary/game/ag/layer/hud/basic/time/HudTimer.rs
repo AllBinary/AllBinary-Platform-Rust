@@ -40,6 +40,17 @@ pub struct HudTimer {
     pub MAX: Vec<char>,
     pub gameTickTimeDelayHelper: Option<Rc<RefCell<GameTickTimeDelayHelper>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HudTimer
+impl crate::java::lang::JavaCycles::JavaTrace for HudTimer {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.primitiveLongUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameTickTimeDelayHelper, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.primitiveLongUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameTickTimeDelayHelper);
+    }
+}
 
 
 impl HudTimer {
@@ -72,7 +83,7 @@ impl HudTimer {
     }
 
     pub fn new(mut maxTime: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(maxTime))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(maxTime))))
     }
     
 

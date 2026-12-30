@@ -58,6 +58,27 @@ pub struct ImageCaptionIndexedAnimationFactory {
     pub scaleProperties: Option<Rc<RefCell<ScaleProperties>>>,
     pub animationBehaviorFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehaviorFactory::AnimationBehaviorFactoryDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ImageCaptionIndexedAnimationFactory
+impl crate::java::lang::JavaCycles::JavaTrace for ImageCaptionIndexedAnimationFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.animationFactoryImageScaleUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.animationFactorySpriteScaleUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.captionImage, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.spriteMovieImage, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.soundInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.scaleProperties, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.animationBehaviorFactory, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.animationFactoryImageScaleUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.animationFactorySpriteScaleUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.captionImage);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.spriteMovieImage);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.soundInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.scaleProperties);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.animationBehaviorFactory);
+    }
+}
 
 impl AnimationInterfaceFactoryInterface for ImageCaptionIndexedAnimationFactory {
     fn getInstance(&mut self, mut instanceId: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> { Self::getInstance(self, instanceId) }
@@ -102,7 +123,7 @@ impl ImageCaptionIndexedAnimationFactory {
     }
 
     pub fn new(mut captionImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut spriteMovieImage: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut soundInterface: Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>>, mut frameWidth: i32, mut frameHeight: i32, mut captionDx: i32, mut captionDy: i32, mut dx: i32, mut dy: i32, mut time: i32, mut animationBehaviorFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehaviorFactory::AnimationBehaviorFactoryDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(captionImage, spriteMovieImage, soundInterface, frameWidth, frameHeight, captionDx, captionDy, dx, dy, time, animationBehaviorFactory);
         this
     }

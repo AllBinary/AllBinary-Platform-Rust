@@ -35,6 +35,15 @@ pub struct Health {
     pub maxHealth: i32,
     pub healthListenerInterface: Option<Rc<RefCell<dyn HealthListenerInterface>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Health
+impl crate::java::lang::JavaCycles::JavaTrace for Health {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.healthListenerInterface, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.healthListenerInterface);
+    }
+}
 
 pub static Health_NULL_HEALTH: crate::JavaStatic<Option<Rc<RefCell<Health>>>> = crate::JavaStatic::new(|| Health::new(0));
 pub static Health_NAME: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("Health Resource"));
@@ -85,7 +94,7 @@ impl Health {
     }
 
     pub fn new(mut maxHealth: i32) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(maxHealth);
         this
     }

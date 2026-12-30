@@ -34,6 +34,19 @@ pub struct TouchButtonFactory {
     pub savedList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
     pub saved: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TouchButtonFactory
+impl crate::java::lang::JavaCycles::JavaTrace for TouchButtonFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LIST, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.list, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.savedList, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LIST);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.list);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.savedList);
+    }
+}
 
 pub static TouchButtonFactory_SINGLETON: crate::JavaStatic<Option<Rc<RefCell<TouchButtonFactory>>>> = crate::JavaStatic::new(|| TouchButtonFactory::new());
 
@@ -64,7 +77,7 @@ impl TouchButtonFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

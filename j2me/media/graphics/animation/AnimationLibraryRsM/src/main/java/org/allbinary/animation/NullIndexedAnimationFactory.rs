@@ -35,6 +35,15 @@ macro_rules! jcall {
 pub struct NullIndexedAnimationFactory {
     pub NULL_ANIMATION: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullIndexedAnimationFactory
+impl crate::java::lang::JavaCycles::JavaTrace for NullIndexedAnimationFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NULL_ANIMATION, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NULL_ANIMATION);
+    }
+}
 
 pub static NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAY: crate::JavaStatic<Vec<Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>>>> = crate::JavaStatic::new(|| vec![None; (0) as usize]);
 pub static mut NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORY: std::cell::LazyCell<Option<Rc<RefCell<NullIndexedAnimationFactory>>>> = std::cell::LazyCell::new(|| NullIndexedAnimationFactory::new());
@@ -64,7 +73,7 @@ impl NullIndexedAnimationFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 

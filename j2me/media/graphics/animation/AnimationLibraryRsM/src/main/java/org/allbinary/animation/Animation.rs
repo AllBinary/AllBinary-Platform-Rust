@@ -41,6 +41,19 @@ pub struct Animation {
     pub changeColorP: i32,
     pub alphaP: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Animation
+impl crate::java::lang::JavaCycles::JavaTrace for Animation {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicSetColorUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicColor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.changeBasicColorP, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicSetColorUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicColor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.changeBasicColorP);
+    }
+}
 
 impl AnimationInterface for Animation {
     fn nextFrame(&mut self) { Self::nextFrame(self) }
@@ -76,7 +89,7 @@ impl Animation {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 

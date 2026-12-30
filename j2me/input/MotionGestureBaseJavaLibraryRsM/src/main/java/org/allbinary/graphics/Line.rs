@@ -32,6 +32,17 @@ pub struct Line {
     pub deltaX: f64,
     pub deltaY: f64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Line
+impl crate::java::lang::JavaCycles::JavaTrace for Line {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.p1, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.p2, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.p1);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.p2);
+    }
+}
 
 
 impl Line {
@@ -56,7 +67,7 @@ impl Line {
     }
 
     pub fn new(mut p1: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>, mut p2: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(p1, p2))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(p1, p2))))
     }
     
 

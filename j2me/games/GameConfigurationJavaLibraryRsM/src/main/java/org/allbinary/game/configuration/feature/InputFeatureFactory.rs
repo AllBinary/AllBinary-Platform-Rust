@@ -34,6 +34,23 @@ pub struct InputFeatureFactory {
     pub SINGLE_KEY_REPEAT_PRESS: Option<Rc<RefCell<InputFeature>>>,
     pub SINGLE_KEY_PRESS: Option<Rc<RefCell<InputFeature>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of InputFeatureFactory
+impl crate::java::lang::JavaCycles::JavaTrace for InputFeatureFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.REMOVE_DUPLICATE_KEY_PRESSES, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.INPUT_MAPPING, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.MULTI_KEY_PRESS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SINGLE_KEY_REPEAT_PRESS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SINGLE_KEY_PRESS, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.REMOVE_DUPLICATE_KEY_PRESSES);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.INPUT_MAPPING);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.MULTI_KEY_PRESS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SINGLE_KEY_REPEAT_PRESS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SINGLE_KEY_PRESS);
+    }
+}
 
 pub static InputFeatureFactory_instance: crate::JavaStatic<Option<Rc<RefCell<InputFeatureFactory>>>> = crate::JavaStatic::new(|| InputFeatureFactory::new());
 
@@ -66,7 +83,7 @@ impl InputFeatureFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

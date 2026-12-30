@@ -30,6 +30,13 @@ pub struct MultipassState {
     pub iteration: i32,
     pub iteration2: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MultipassState
+impl crate::java::lang::JavaCycles::JavaTrace for MultipassState {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl MultipassState {

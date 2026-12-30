@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct ScreenCaptureFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ScreenCaptureFactory
+impl crate::java::lang::JavaCycles::JavaTrace for ScreenCaptureFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ScreenCaptureFactory_instance: crate::JavaStatic<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::ScreenCapture::ScreenCaptureDyn>>>> = crate::JavaStatic::new(|| ScreenCaptureNoneFactory::ScreenCaptureNoneFactory::getInstance());
 

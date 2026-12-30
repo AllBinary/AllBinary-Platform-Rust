@@ -34,6 +34,13 @@ pub struct ScaleProperties {
     pub scaleHeight: i32,
     pub shouldScale: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ScaleProperties
+impl crate::java::lang::JavaCycles::JavaTrace for ScaleProperties {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ScaleProperties_instance: crate::JavaStatic<Option<Rc<RefCell<ScaleProperties>>>> = crate::JavaStatic::new(|| ScaleProperties::new());
 

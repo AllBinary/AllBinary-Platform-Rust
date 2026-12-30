@@ -43,6 +43,13 @@ pub struct BasicColor {
     pub blue: i16,
     pub alpha: i16,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicColor
+impl crate::java::lang::JavaCycles::JavaTrace for BasicColor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl BasicColor {

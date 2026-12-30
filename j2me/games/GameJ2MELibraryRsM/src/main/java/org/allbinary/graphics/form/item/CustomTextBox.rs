@@ -46,6 +46,19 @@ pub struct CustomTextBox {
     pub textFieldItem: Option<Rc<RefCell<ABTextFieldItem>>>,
     pub inputFactory: Option<Rc<RefCell<InputFactory>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CustomTextBox
+impl crate::java::lang::JavaCycles::JavaTrace for CustomTextBox {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.textFieldItem, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.inputFactory, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.textFieldItem);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.inputFactory);
+    }
+}
 
 impl RawKeyEventListener for CustomTextBox {
     fn onEventRaw(&mut self, mut keyCode: i32, mut deviceId: i32, mut repeated: bool) { Self::onEventRaw(self, keyCode, deviceId, repeated) }
@@ -87,7 +100,7 @@ impl CustomTextBox {
     }
 
     pub fn new(mut cmdListener: Option<Rc<RefCell<dyn CommandListener>>>, mut label: String, mut text: String, mut maxSize: i32, mut constraints: i32, mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>>, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor);
         this
     }

@@ -33,6 +33,13 @@ macro_rules! jcall {
 
 pub struct HardwareFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HardwareFactory
+impl crate::java::lang::JavaCycles::JavaTrace for HardwareFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static HardwareFactory_instance: crate::JavaStatic<Option<Rc<RefCell<HardwareFactory>>>> = crate::JavaStatic::new(|| HardwareFactory::new());
 

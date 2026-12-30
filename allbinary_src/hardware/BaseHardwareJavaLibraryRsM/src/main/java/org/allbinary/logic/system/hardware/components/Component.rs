@@ -28,6 +28,13 @@ macro_rules! jcall {
 pub struct Component {
     pub name: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Component
+impl crate::java::lang::JavaCycles::JavaTrace for Component {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl Component {

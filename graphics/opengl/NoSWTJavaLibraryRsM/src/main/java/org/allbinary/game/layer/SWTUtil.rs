@@ -27,6 +27,13 @@ macro_rules! jcall {
 
 pub struct SWTUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SWTUtil
+impl crate::java::lang::JavaCycles::JavaTrace for SWTUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut SWTUtil_isSWT: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| false);
 pub static mut SWTUtil_SWT: std::cell::LazyCell<String> = std::cell::LazyCell::new(|| String::from("SWT"));

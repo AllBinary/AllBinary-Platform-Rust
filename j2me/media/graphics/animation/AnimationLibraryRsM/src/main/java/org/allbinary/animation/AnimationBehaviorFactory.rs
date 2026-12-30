@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct AnimationBehaviorFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AnimationBehaviorFactory
+impl crate::java::lang::JavaCycles::JavaTrace for AnimationBehaviorFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static AnimationBehaviorFactory_instance: crate::JavaStatic<Option<Rc<RefCell<dyn AnimationBehaviorFactoryDyn>>>> = crate::JavaStatic::new(|| AnimationBehaviorFactory::new().map(|reference| reference as Rc<RefCell<dyn AnimationBehaviorFactoryDyn>>));
 

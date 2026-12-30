@@ -29,6 +29,13 @@ macro_rules! jcall {
 
 pub struct NullHighScoresSingletonFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullHighScoresSingletonFactory
+impl crate::java::lang::JavaCycles::JavaTrace for NullHighScoresSingletonFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static NullHighScoresSingletonFactory_SINGLETON: crate::JavaStatic<Option<Rc<RefCell<dyn crate::org::allbinary::game::score::HighScores::HighScoresDyn>>>> = crate::JavaStatic::new(|| HighScores::new(({ let java_field = jcall!(CommonStrings::getInstance()).LOADING.clone(); java_field }).clone(), String::from("High Scores Not Loaded"), ({ let java_field = jcall!(CommonStrings::getInstance()).PERIODS.clone(); java_field }).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::score::HighScores::HighScoresDyn>>));
 

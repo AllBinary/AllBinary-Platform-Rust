@@ -31,6 +31,13 @@ macro_rules! jcall {
 
 pub struct ScreenRepaintProcessorFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ScreenRepaintProcessorFactory
+impl crate::java::lang::JavaCycles::JavaTrace for ScreenRepaintProcessorFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ScreenRepaintProcessorFactory_instance: crate::JavaStatic<Option<Rc<RefCell<ScreenRepaintProcessorFactory>>>> = crate::JavaStatic::new(|| ScreenRepaintProcessorFactory::new());
 

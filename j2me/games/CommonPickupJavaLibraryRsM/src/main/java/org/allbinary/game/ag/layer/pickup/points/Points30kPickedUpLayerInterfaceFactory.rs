@@ -41,6 +41,17 @@ pub struct Points30kPickedUpLayerInterfaceFactory {
     pub base: PickedUpLayerInterfaceFactory,
     pub pool: Option<Rc<RefCell<PointsLayerCircularStaticPool>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Points30kPickedUpLayerInterfaceFactory
+impl crate::java::lang::JavaCycles::JavaTrace for Points30kPickedUpLayerInterfaceFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.pool, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.pool);
+    }
+}
 
 pub static mut Points30kPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterface: std::cell::LazyCell<Option<Rc<RefCell<dyn PickedUpLayerInterfaceFactoryInterface>>>> = std::cell::LazyCell::new(|| crate::org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY.with(Clone::clone).clone().map(|reference| reference as Rc<RefCell<dyn PickedUpLayerInterfaceFactoryInterface>>));
 impl PickupProcessorInterface for Points30kPickedUpLayerInterfaceFactory {
@@ -67,7 +78,7 @@ impl Points30kPickedUpLayerInterfaceFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

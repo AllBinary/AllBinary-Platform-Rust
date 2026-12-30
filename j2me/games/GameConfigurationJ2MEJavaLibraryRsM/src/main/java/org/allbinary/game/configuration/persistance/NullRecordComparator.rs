@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct NullRecordComparator {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullRecordComparator
+impl crate::java::lang::JavaCycles::JavaTrace for NullRecordComparator {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static NullRecordComparator_NULL_RECORD_COMPARATOR: crate::JavaStatic<Option<Rc<RefCell<NullRecordComparator>>>> = crate::JavaStatic::new(|| NullRecordComparator::new());
 impl RecordComparator for NullRecordComparator {

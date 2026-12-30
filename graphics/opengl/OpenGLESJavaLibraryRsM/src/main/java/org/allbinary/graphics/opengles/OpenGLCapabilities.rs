@@ -76,6 +76,17 @@ pub struct OpenGLCapabilities {
     pub glExtensionGPUShader100: bool,
     pub vertexBufferObjectSupport: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLCapabilities
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLCapabilities {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.stringUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.stringUtil);
+    }
+}
 
 pub static OpenGLCapabilities_instance: crate::JavaStatic<Option<Rc<RefCell<OpenGLCapabilities>>>> = crate::JavaStatic::new(|| OpenGLCapabilities::new());
 
@@ -148,7 +159,7 @@ impl OpenGLCapabilities {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

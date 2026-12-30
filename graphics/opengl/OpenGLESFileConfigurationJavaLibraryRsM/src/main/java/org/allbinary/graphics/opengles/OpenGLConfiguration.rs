@@ -59,6 +59,27 @@ pub struct OpenGLConfiguration {
     pub color: Option<Rc<RefCell<OpenGLFeature>>>,
     pub versionSelector: Option<Rc<RefCell<OpenGLFeature>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLConfiguration
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLConfiguration {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.tsUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.r#type, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.imageColor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.color, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.versionSelector, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.tsUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.r#type);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.imageColor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.color);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.versionSelector);
+    }
+}
 
 pub static mut OpenGLConfiguration_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -112,7 +133,7 @@ impl OpenGLConfiguration {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

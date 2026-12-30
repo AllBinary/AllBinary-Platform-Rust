@@ -29,6 +29,13 @@ pub struct ScaleFactorFactory {
     pub DEFAULT_SCALE_FACTOR: i32,
     pub DEFAULT_SCALE_VALUE: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ScaleFactorFactory
+impl crate::java::lang::JavaCycles::JavaTrace for ScaleFactorFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ScaleFactorFactory_instance: crate::JavaStatic<Option<Rc<RefCell<ScaleFactorFactory>>>> = crate::JavaStatic::new(|| ScaleFactorFactory::new());
 

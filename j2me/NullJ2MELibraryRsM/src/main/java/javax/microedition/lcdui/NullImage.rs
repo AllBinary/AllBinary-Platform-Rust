@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct NullImage {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullImage
+impl crate::java::lang::JavaCycles::JavaTrace for NullImage {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static NullImage_NULL_IMAGE_ARRAY: crate::JavaStatic<Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>> = crate::JavaStatic::new(|| vec![None; (0) as usize]);
 pub static NullImage_NULL_IMAGE: crate::JavaStatic<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>> = crate::JavaStatic::new(|| Image::new().map(|reference| reference as Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>));

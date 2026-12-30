@@ -218,6 +218,13 @@ pub struct ABKeyEventWrapper {
     pub VK_BEGIN: i32,
     pub VK_UNDEFINED: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ABKeyEventWrapper
+impl crate::java::lang::JavaCycles::JavaTrace for ABKeyEventWrapper {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ABKeyEventWrapper_instance: crate::JavaStatic<Option<Rc<RefCell<ABKeyEventWrapper>>>> = crate::JavaStatic::new(|| ABKeyEventWrapper::new());
 

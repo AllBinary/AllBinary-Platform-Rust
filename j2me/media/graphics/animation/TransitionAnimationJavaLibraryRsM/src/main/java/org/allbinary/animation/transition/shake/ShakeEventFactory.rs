@@ -32,6 +32,21 @@ pub struct ShakeEventFactory {
     pub MEDIUM: Option<Rc<RefCell<ShakeEvent>>>,
     pub LARGE: Option<Rc<RefCell<ShakeEvent>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ShakeEventFactory
+impl crate::java::lang::JavaCycles::JavaTrace for ShakeEventFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.MICRO, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SMALL, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.MEDIUM, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LARGE, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.MICRO);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SMALL);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.MEDIUM);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LARGE);
+    }
+}
 
 pub static ShakeEventFactory_instance: crate::JavaStatic<Option<Rc<RefCell<ShakeEventFactory>>>> = crate::JavaStatic::new(|| ShakeEventFactory::new());
 
@@ -56,7 +71,7 @@ impl ShakeEventFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

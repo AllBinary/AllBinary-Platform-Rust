@@ -33,6 +33,23 @@ pub struct MainFeatureFactory {
     pub LOAD_ONDEMAND: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>>,
     pub LOAD_ALL: Option<Rc<RefCell<dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MainFeatureFactory
+impl crate::java::lang::JavaCycles::JavaTrace for MainFeatureFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.FULL_SCREEN, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.TITLE_BAR, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.STATIC, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LOAD_ONDEMAND, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LOAD_ALL, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.FULL_SCREEN);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.TITLE_BAR);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.STATIC);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LOAD_ONDEMAND);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LOAD_ALL);
+    }
+}
 
 pub static MainFeatureFactory_instance: crate::JavaStatic<Option<Rc<RefCell<MainFeatureFactory>>>> = crate::JavaStatic::new(|| MainFeatureFactory::new());
 
@@ -59,7 +76,7 @@ impl MainFeatureFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

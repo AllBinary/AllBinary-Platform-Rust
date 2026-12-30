@@ -27,6 +27,13 @@ macro_rules! jcall {
 
 pub struct DomData {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DomData
+impl crate::java::lang::JavaCycles::JavaTrace for DomData {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static DomData_ID: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("id"));
 pub static DomData_CHILD: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("child"));

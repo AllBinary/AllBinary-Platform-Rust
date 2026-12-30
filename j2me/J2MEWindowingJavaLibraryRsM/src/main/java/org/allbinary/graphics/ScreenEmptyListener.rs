@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct ScreenEmptyListener {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ScreenEmptyListener
+impl crate::java::lang::JavaCycles::JavaTrace for ScreenEmptyListener {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl ScreenListenerInterface for ScreenEmptyListener {
     fn onFullScreen(&mut self, mut isFullScreen: bool) { Self::onFullScreen(self, isFullScreen) }

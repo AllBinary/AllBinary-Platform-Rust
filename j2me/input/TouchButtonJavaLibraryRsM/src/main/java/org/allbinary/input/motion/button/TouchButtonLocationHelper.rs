@@ -35,6 +35,13 @@ pub struct TouchButtonLocationHelper {
     pub columnsRemainderHalf: i32,
     pub rowsRemainderHalf: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TouchButtonLocationHelper
+impl crate::java::lang::JavaCycles::JavaTrace for TouchButtonLocationHelper {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl TouchButtonLocationHelper {

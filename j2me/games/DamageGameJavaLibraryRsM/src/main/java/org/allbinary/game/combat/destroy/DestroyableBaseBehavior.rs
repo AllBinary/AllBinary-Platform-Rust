@@ -30,6 +30,13 @@ macro_rules! jcall {
 
 pub struct DestroyableBaseBehavior {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DestroyableBaseBehavior
+impl crate::java::lang::JavaCycles::JavaTrace for DestroyableBaseBehavior {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static DestroyableBaseBehavior_instance: crate::JavaStatic<Option<Rc<RefCell<dyn DestroyableBaseBehaviorDyn>>>> = crate::JavaStatic::new(|| DestroyableBaseBehavior::new().map(|reference| reference as Rc<RefCell<dyn DestroyableBaseBehaviorDyn>>));
 impl DestroyableInterface for DestroyableBaseBehavior {

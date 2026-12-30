@@ -39,6 +39,15 @@ pub struct TextNotificationUtil {
     pub FALSE: Option<bool>,
     pub gameNotificationEventHandler: Option<Rc<RefCell<GameNotificationEventHandler>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TextNotificationUtil
+impl crate::java::lang::JavaCycles::JavaTrace for TextNotificationUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameNotificationEventHandler, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameNotificationEventHandler);
+    }
+}
 
 pub static TextNotificationUtil_instance: crate::JavaStatic<Option<Rc<RefCell<TextNotificationUtil>>>> = crate::JavaStatic::new(|| TextNotificationUtil::new());
 
@@ -61,7 +70,7 @@ impl TextNotificationUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

@@ -29,6 +29,13 @@ macro_rules! jcall {
 
 pub struct ImageCompleteUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ImageCompleteUtil
+impl crate::java::lang::JavaCycles::JavaTrace for ImageCompleteUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ImageCompleteUtil_instance: crate::JavaStatic<Option<Rc<RefCell<dyn ImageCompleteUtilDyn>>>> = crate::JavaStatic::new(|| ImageCompleteUtil::new().map(|reference| reference as Rc<RefCell<dyn ImageCompleteUtilDyn>>));
 

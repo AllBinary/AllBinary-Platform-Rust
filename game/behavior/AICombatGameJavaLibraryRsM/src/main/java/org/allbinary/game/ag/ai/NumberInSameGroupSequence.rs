@@ -39,6 +39,13 @@ pub struct NumberInSameGroupSequence {
     pub NUMBER_ON_SAME_TEAM_SEQUENCE_NINE: Option<i32>,
     pub NUMBER_ON_SAME_TEAM_SEQUENCE: Vec<Option<i32>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NumberInSameGroupSequence
+impl crate::java::lang::JavaCycles::JavaTrace for NumberInSameGroupSequence {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl NumberInSameGroupSequence {

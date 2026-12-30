@@ -46,6 +46,23 @@ pub struct AnimationFactorySpriteScaleUtil {
     pub j2seMath: Option<Rc<RefCell<J2SEMath>>>,
     pub openGLESImageExclusionUtil: Option<Rc<RefCell<OpenGLESImageExclusionUtil>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AnimationFactorySpriteScaleUtil
+impl crate::java::lang::JavaCycles::JavaTrace for AnimationFactorySpriteScaleUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.imageCache, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.imageScaleUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.openGLUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.j2seMath, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.openGLESImageExclusionUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.imageCache);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.imageScaleUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.openGLUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.j2seMath);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.openGLESImageExclusionUtil);
+    }
+}
 
 pub static AnimationFactorySpriteScaleUtil_instance: crate::JavaStatic<Option<Rc<RefCell<AnimationFactorySpriteScaleUtil>>>> = crate::JavaStatic::new(|| AnimationFactorySpriteScaleUtil::new());
 
@@ -72,7 +89,7 @@ impl AnimationFactorySpriteScaleUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

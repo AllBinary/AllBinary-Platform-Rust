@@ -37,6 +37,13 @@ macro_rules! jcall {
 
 pub struct DatabaseEncoder {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DatabaseEncoder
+impl crate::java::lang::JavaCycles::JavaTrace for DatabaseEncoder {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl DatabaseEncoder {

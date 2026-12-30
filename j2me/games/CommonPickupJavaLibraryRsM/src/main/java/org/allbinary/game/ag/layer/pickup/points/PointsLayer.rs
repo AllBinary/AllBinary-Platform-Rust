@@ -37,6 +37,15 @@ pub struct PointsLayer {
     pub base: AllBinaryLayer,
     pub points: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PointsLayer
+impl crate::java::lang::JavaCycles::JavaTrace for PointsLayer {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 impl crate::org::allbinary::layer::LayerInterface::LayerInterface for PointsLayer {
     fn getHeight(&mut self) -> i32 { crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayer::getHeight(crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::as_AllBinaryLayer_mut(self)) }
@@ -86,7 +95,7 @@ impl PointsLayer {
     }
 
     pub fn new(mut points: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(points))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(points))))
     }
     
 

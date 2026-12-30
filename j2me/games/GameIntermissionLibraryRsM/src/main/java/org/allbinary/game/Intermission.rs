@@ -33,6 +33,17 @@ pub struct Intermission {
     pub timeElapsedHelper: Option<Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>>,
     pub intermissionEnableListener: Option<Rc<RefCell<dyn IntermissionEnableListenerInterface>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Intermission
+impl crate::java::lang::JavaCycles::JavaTrace for Intermission {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.timeElapsedHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.intermissionEnableListener, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.timeElapsedHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.intermissionEnableListener);
+    }
+}
 
 impl IntermissionInterface for Intermission {
     fn getTimeDelayHelper(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>> { Self::getTimeDelayHelper(self) }
@@ -60,7 +71,7 @@ impl Intermission {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

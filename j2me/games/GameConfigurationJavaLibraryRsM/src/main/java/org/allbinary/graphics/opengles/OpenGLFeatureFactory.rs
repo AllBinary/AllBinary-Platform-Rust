@@ -50,6 +50,57 @@ pub struct OpenGLFeatureFactory {
     pub OPENGL_SIMPLE_TEXTURE_PROCESSOR: Option<Rc<RefCell<OpenGLFeature>>>,
     pub OPENGL_COMPLEX_TEXTURE_PROCESSOR: Option<Rc<RefCell<OpenGLFeature>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLFeatureFactory
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLFeatureFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.OPENGL_OPTIONS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.OPENGL, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.OPENGL_SURFACE_VIEW, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.OPENGL_2D, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.OPENGL_3D, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.OPENGL_2D_AND_3D, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.OPENGL_AUTO_SELECT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.OPENGL_MINIMUM, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.OPENGL_AS_GAME_THREAD, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.IMAGE_COLOR_DEPTH_4444, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.IMAGE_COLOR_DEPTH_8888, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.IMAGE_COLOR_DEPTH_565, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.OPENGL_COLOR_DEPTH_4444, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.OPENGL_COLOR_DEPTH_8888, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.OPENGL_COLOR_DEPTH_565, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.OPENGL_DRAW_TEXTURE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.OPENGL_VERTEX_BUFFER_OBJECT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.OPENGL_SIMPLE_OBJECT3D_PROCESSOR, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.OPENGL_COMPLEX_OBJECT3D_PROCESSOR, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.OPENGL_SIMPLE_TEXTURE_PROCESSOR, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.OPENGL_COMPLEX_TEXTURE_PROCESSOR, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.OPENGL_OPTIONS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.OPENGL);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.OPENGL_SURFACE_VIEW);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.OPENGL_2D);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.OPENGL_3D);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.OPENGL_2D_AND_3D);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.OPENGL_AUTO_SELECT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.OPENGL_MINIMUM);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.OPENGL_AS_GAME_THREAD);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.IMAGE_COLOR_DEPTH_4444);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.IMAGE_COLOR_DEPTH_8888);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.IMAGE_COLOR_DEPTH_565);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.OPENGL_COLOR_DEPTH_4444);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.OPENGL_COLOR_DEPTH_8888);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.OPENGL_COLOR_DEPTH_565);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.OPENGL_DRAW_TEXTURE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.OPENGL_VERTEX_BUFFER_OBJECT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.OPENGL_SIMPLE_OBJECT3D_PROCESSOR);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.OPENGL_COMPLEX_OBJECT3D_PROCESSOR);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.OPENGL_SIMPLE_TEXTURE_PROCESSOR);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.OPENGL_COMPLEX_TEXTURE_PROCESSOR);
+    }
+}
 
 pub static OpenGLFeatureFactory_instance: crate::JavaStatic<Option<Rc<RefCell<OpenGLFeatureFactory>>>> = crate::JavaStatic::new(|| OpenGLFeatureFactory::new());
 
@@ -116,7 +167,7 @@ impl OpenGLFeatureFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
 }
 

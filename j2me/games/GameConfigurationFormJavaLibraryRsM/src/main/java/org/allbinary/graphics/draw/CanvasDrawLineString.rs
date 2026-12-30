@@ -38,6 +38,17 @@ pub struct CanvasDrawLineString {
     pub y: i32,
     pub fontHeight: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CanvasDrawLineString
+impl crate::java::lang::JavaCycles::JavaTrace for CanvasDrawLineString {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.drawStringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.myFontProcessor, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.drawStringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.myFontProcessor);
+    }
+}
 
 pub static CanvasDrawLineString_NULL_CANVAS_DRAW_LINE_STRING: crate::JavaStatic<Option<Rc<RefCell<CanvasDrawLineString>>>> = crate::JavaStatic::new(|| CanvasDrawLineString::new(0, 0));
 impl UpdateMyFontInterface for CanvasDrawLineString {
@@ -67,7 +78,7 @@ impl CanvasDrawLineString {
     }
 
     pub fn new(mut x: i32, mut y: i32) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(x.clone(), y.clone()))));
+        let this = Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(x.clone(), y.clone()))));
         jcall!(this).myFontProcessor = UpdateMyFontProcessor::new(this.clone().map(|reference| reference as Rc<RefCell<dyn UpdateMyFontInterface>>)).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>);
         this
     }

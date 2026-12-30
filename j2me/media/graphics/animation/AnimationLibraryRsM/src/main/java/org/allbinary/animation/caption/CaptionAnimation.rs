@@ -37,6 +37,19 @@ pub struct CaptionAnimation {
     pub dx: i32,
     pub dy: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CaptionAnimation
+impl crate::java::lang::JavaCycles::JavaTrace for CaptionAnimation {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.animationInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.overlayAnimationInterface, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.animationInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.overlayAnimationInterface);
+    }
+}
 
 impl crate::org::allbinary::animation::AnimationInterface::AnimationInterface for CaptionAnimation {
     fn nextFrame(&mut self) { Self::nextFrame(self) }
@@ -69,7 +82,7 @@ impl CaptionAnimation {
     }
 
     pub fn new(mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut overlayAnimationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut captionDx: i32, mut captionDy: i32, mut dx: i32, mut dy: i32) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(animationInterface, overlayAnimationInterface, captionDx, captionDy, dx, dy)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(animationInterface, overlayAnimationInterface, captionDx, captionDy, dx, dy)))))
     }
     
 

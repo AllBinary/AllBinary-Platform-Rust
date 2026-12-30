@@ -37,6 +37,15 @@ macro_rules! jcall {
 pub struct NullShaderComposite {
     pub base: ShaderComposite,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullShaderComposite
+impl crate::java::lang::JavaCycles::JavaTrace for NullShaderComposite {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 pub static NullShaderComposite_instance: crate::JavaStatic<Option<Rc<RefCell<NullShaderComposite>>>> = crate::JavaStatic::new(|| NullShaderCompositeAnonymous1::new().map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base))));
 
@@ -58,7 +67,7 @@ impl NullShaderComposite {
     }
 
     pub fn new(mut requiresOpenGLVersion: String, mut shaderArray: Vec<Option<Rc<RefCell<Shader>>>>, mut compositeShaderUpdater: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::opengles::shader::CompositeShaderUpdater::CompositeShaderUpdaterDyn>>>, mut shaderInitializer: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::opengles::shader::ShaderInitializer::ShaderInitializerDyn>>>, mut modelViewProjection: Option<Rc<RefCell<ModelViewProjection>>>, mut colorOpenGLProcessor: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::opengles::OpenGLProcessor::OpenGLProcessorDyn>>>, mut vertexOpenGLProcessor: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::opengles::OpenGLProcessor::OpenGLProcessorDyn>>>, mut disableProgramShaderOpenGLProcessor: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::opengles::OpenGLProcessor::OpenGLProcessorDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor))))
     }
 }
 impl std::ops::Deref for NullShaderComposite {
@@ -78,6 +87,15 @@ impl crate::org::allbinary::graphics::opengles::shader::ShaderComposite::ShaderC
 pub struct NullShaderCompositeAnonymous1 {
     pub base: NullShaderComposite,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullShaderCompositeAnonymous1
+impl crate::java::lang::JavaCycles::JavaTrace for NullShaderCompositeAnonymous1 {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 
 impl NullShaderCompositeAnonymous1 {
@@ -92,7 +110,7 @@ impl NullShaderCompositeAnonymous1 {
         }
 
         pub fn new() -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct())))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
         }
         
 

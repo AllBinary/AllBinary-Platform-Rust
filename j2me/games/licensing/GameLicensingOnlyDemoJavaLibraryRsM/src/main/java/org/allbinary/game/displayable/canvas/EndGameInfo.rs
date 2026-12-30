@@ -35,6 +35,13 @@ pub struct EndGameInfo {
     pub gameOverStr: String,
     pub winStr: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of EndGameInfo
+impl crate::java::lang::JavaCycles::JavaTrace for EndGameInfo {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl EndGameInfo {

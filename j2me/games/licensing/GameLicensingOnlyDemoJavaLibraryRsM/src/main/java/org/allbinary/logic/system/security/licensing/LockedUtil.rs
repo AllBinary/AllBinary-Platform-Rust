@@ -29,6 +29,13 @@ macro_rules! jcall {
 
 pub struct LockedUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LockedUtil
+impl crate::java::lang::JavaCycles::JavaTrace for LockedUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static LockedUtil_instance: crate::JavaStatic<Option<Rc<RefCell<LockedUtil>>>> = crate::JavaStatic::new(|| LockedUtil::new());
 impl LockedUtilInterface for LockedUtil {

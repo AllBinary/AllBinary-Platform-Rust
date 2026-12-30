@@ -15,6 +15,13 @@ macro_rules! jcall {
 
 pub struct V {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of V
+impl crate::java::lang::JavaCycles::JavaTrace for V {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl V {

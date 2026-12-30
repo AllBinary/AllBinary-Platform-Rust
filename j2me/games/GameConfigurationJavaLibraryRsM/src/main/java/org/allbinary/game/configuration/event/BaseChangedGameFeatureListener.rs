@@ -44,6 +44,19 @@ pub struct BaseChangedGameFeatureListener {
     pub list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
     pub changed: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BaseChangedGameFeatureListener
+impl crate::java::lang::JavaCycles::JavaTrace for BaseChangedGameFeatureListener {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameFeatureUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.list, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameFeatureUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.list);
+    }
+}
 
 impl GameFeatureListenerInterface for BaseChangedGameFeatureListener {
     fn onGameFeatureChange(&mut self, mut gameFeatureEvent: Option<Rc<RefCell<GameFeatureEvent>>>) { Self::onGameFeatureChange(self, gameFeatureEvent) }
@@ -73,7 +86,7 @@ impl BaseChangedGameFeatureListener {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 

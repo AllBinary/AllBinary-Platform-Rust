@@ -31,6 +31,13 @@ pub struct BasicDecimal {
     pub factor: i32,
     pub factorValue: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicDecimal
+impl crate::java::lang::JavaCycles::JavaTrace for BasicDecimal {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static BasicDecimal_ZERO_BIGDECIMAL: crate::JavaStatic<Option<Rc<RefCell<BasicDecimal>>>> = crate::JavaStatic::new(|| BasicDecimal::new(0_i64.clone()));
 

@@ -27,6 +27,13 @@ macro_rules! jcall {
 
 pub struct HealthVectorData {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HealthVectorData
+impl crate::java::lang::JavaCycles::JavaTrace for HealthVectorData {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut HealthVectorData_points: std::cell::LazyCell<Vec<Vec<Vec<i32>>>> = std::cell::LazyCell::new(|| vec![vec![vec![2, 1], vec![3, 2], vec![3, 2], vec![4, 1], vec![4, 1], vec![5, 1], vec![5, 1], vec![6, 2], vec![6, 2], vec![6, 3], vec![6, 3], vec![3, 6], vec![3, 6], vec![0, 3], vec![0, 3], vec![0, 2], vec![0, 2], vec![1, 1], vec![1, 1], vec![2, 1], vec![1000, 1000]]]);
 

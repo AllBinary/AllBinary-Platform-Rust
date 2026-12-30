@@ -33,6 +33,15 @@ macro_rules! jcall {
 pub struct BaseAnimationInterfaceFactoryInterfaceComposite {
     pub basicAnimationInterfaceFactoryInterfaceArray: Vec<Option<Rc<RefCell<dyn BasicAnimationInterfaceFactoryInterface>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BaseAnimationInterfaceFactoryInterfaceComposite
+impl crate::java::lang::JavaCycles::JavaTrace for BaseAnimationInterfaceFactoryInterfaceComposite {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicAnimationInterfaceFactoryInterfaceArray, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicAnimationInterfaceFactoryInterfaceArray);
+    }
+}
 
 impl AnimationInterfaceFactoryInterface for BaseAnimationInterfaceFactoryInterfaceComposite {
     fn getInstance(&mut self, mut instanceId: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> { Self::getInstance(self, instanceId) }
@@ -57,7 +66,7 @@ impl BaseAnimationInterfaceFactoryInterfaceComposite {
     }
 
     pub fn new(mut basicAnimationInterfaceFactoryInterfaceArray: Vec<Option<Rc<RefCell<dyn BasicAnimationInterfaceFactoryInterface>>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(basicAnimationInterfaceFactoryInterfaceArray)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(basicAnimationInterfaceFactoryInterfaceArray)))))
     }
     
 

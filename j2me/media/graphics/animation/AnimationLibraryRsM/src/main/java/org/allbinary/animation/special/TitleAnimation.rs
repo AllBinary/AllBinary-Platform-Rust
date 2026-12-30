@@ -52,6 +52,25 @@ pub struct TitleAnimation {
     pub displayInfoSingleton: Option<Rc<RefCell<DisplayInfoSingleton>>>,
     pub CLEAR_COLOR: Option<Rc<RefCell<BasicColor>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TitleAnimation
+impl crate::java::lang::JavaCycles::JavaTrace for TitleAnimation {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.systemWrapper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicColorArray, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.animationInterfaceArray, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.displayInfoSingleton, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.CLEAR_COLOR, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.systemWrapper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicColorArray);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.animationInterfaceArray);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.displayInfoSingleton);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.CLEAR_COLOR);
+    }
+}
 
 impl crate::org::allbinary::animation::special::SpecialAnimationInterface::SpecialAnimationInterface for TitleAnimation {
     fn setLastFrame(&mut self) { Self::setLastFrame(self) }
@@ -112,7 +131,7 @@ impl TitleAnimation {
     }
 
     pub fn new(mut animationInterfaceArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn>>>>, mut basicColorArray: Vec<Option<Rc<RefCell<BasicColor>>>>, mut dxArray: Vec<i32>, mut dyArray: Vec<i32>, mut y: i32, mut width: i32, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width, animationBehavior);
         this
     }

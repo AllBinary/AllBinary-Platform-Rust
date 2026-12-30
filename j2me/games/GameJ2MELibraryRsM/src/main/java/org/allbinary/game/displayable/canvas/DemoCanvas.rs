@@ -179,6 +179,83 @@ pub struct DemoCanvas {
     pub SET_STATE: String,
     pub baseGameStatistics: Option<Rc<RefCell<dyn crate::org::allbinary::canvas::BaseGameStatistics::BaseGameStatisticsDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DemoCanvas
+impl crate::java::lang::JavaCycles::JavaTrace for DemoCanvas {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicColorFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.myCommandsFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameAdStateFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameInputStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameStateFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.threadFactoryUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.formUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.fullscreenPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicGameDemoPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.specialAnimationInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.paintedSpecialAnimationInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.fullScreenUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameCanvas, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.highScoresHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.realHighScoresPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.highScoresPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.canvasThread, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.timeDelayHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicColor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.abeClientInformation, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.highScoresFactoryInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.menuInputProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.menuForm, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameInitializationInterfaceFactoryInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.demoGameRunnable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.defaultPaintableInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.paintableInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.overlayPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.progressPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.inputToGameKeyMapping, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameRunnable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NONE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameKeyEventFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.baseGameStatistics, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicColorFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.myCommandsFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameAdStateFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameInputStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameStateFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.threadFactoryUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.formUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.fullscreenPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicGameDemoPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.specialAnimationInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.paintedSpecialAnimationInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.fullScreenUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameCanvas);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.highScoresHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.realHighScoresPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.highScoresPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.canvasThread);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.timeDelayHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicColor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.abeClientInformation);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.highScoresFactoryInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.menuInputProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.menuForm);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameInitializationInterfaceFactoryInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.demoGameRunnable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.defaultPaintableInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.paintableInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.overlayPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.progressPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.inputToGameKeyMapping);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameRunnable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NONE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameKeyEventFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.baseGameStatistics);
+    }
+}
 
 pub static DemoCanvas_id: crate::JavaStatic<i32> = crate::JavaStatic::new(|| 0);
 pub static DemoCanvas_BOT_GAME_STATS: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("Bot Game Statistics: "));
@@ -313,7 +390,7 @@ impl DemoCanvas {
     }
 
     pub fn new(mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>, mut highScoresFactoryInterface: Option<Rc<RefCell<dyn HighScoresFactoryInterface>>>, mut paintable: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>>, mut overlayPaintable: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::paint::InitUpdatePaintable::InitUpdatePaintableDyn>>>, mut gameInitializationInterfaceFactoryInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::init::BasicBuildGameInitializerFactory::BasicBuildGameInitializerFactoryDyn>>>, mut isContinue: bool) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(abeClientInformation, commandListener, highScoresFactoryInterface, paintable, overlayPaintable, gameInitializationInterfaceFactoryInterface, isContinue);
         this
     }

@@ -31,6 +31,13 @@ pub struct ShaderStrings {
     pub UNIFORM_HANDLE: String,
     pub UNIFORM_ATTRIBUTE_HANDLE: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ShaderStrings
+impl crate::java::lang::JavaCycles::JavaTrace for ShaderStrings {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ShaderStrings_instance: crate::JavaStatic<Option<Rc<RefCell<ShaderStrings>>>> = crate::JavaStatic::new(|| ShaderStrings::new());
 

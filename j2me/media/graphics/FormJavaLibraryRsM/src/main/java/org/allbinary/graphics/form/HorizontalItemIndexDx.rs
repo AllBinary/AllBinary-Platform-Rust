@@ -33,6 +33,17 @@ pub struct HorizontalItemIndexDx {
     pub base: ItemIndexDx,
     pub scrollCurrentSelectionForm: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HorizontalItemIndexDx
+impl crate::java::lang::JavaCycles::JavaTrace for HorizontalItemIndexDx {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.scrollCurrentSelectionForm, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.scrollCurrentSelectionForm);
+    }
+}
 
 
 impl HorizontalItemIndexDx {
@@ -48,7 +59,7 @@ impl HorizontalItemIndexDx {
     }
 
     pub fn new(mut scrollCurrentSelectionForm: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::ScrollCurrentSelectionForm::ScrollCurrentSelectionFormDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(scrollCurrentSelectionForm)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(scrollCurrentSelectionForm)))))
     }
     
 

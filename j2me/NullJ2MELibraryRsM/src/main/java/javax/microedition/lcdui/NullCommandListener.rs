@@ -18,6 +18,13 @@ macro_rules! jcall {
 
 pub struct NullCommandListener {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullCommandListener
+impl crate::java::lang::JavaCycles::JavaTrace for NullCommandListener {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static NullCommandListener_NULL_COMMAND_LISTENER: crate::JavaStatic<Option<Rc<RefCell<dyn NullCommandListenerDyn>>>> = crate::JavaStatic::new(|| NullCommandListener::new().map(|reference| reference as Rc<RefCell<dyn NullCommandListenerDyn>>));
 impl CommandListener for NullCommandListener {

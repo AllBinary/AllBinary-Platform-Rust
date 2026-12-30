@@ -53,6 +53,21 @@ pub struct PCClipWavPlayer {
     pub audioInputStream: Option<Rc<RefCell<AudioInputStream>>>,
     pub clip: Option<Rc<RefCell<dyn Clip>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PCClipWavPlayer
+impl crate::java::lang::JavaCycles::JavaTrace for PCClipWavPlayer {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.audioInputStream, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.clip, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.audioInputStream);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.clip);
+    }
+}
 
 impl LineListener for PCClipWavPlayer {
     fn update(&mut self, mut event: Option<Rc<RefCell<LineEvent>>>) { Self::update(self, event) }
@@ -112,7 +127,7 @@ impl PCClipWavPlayer {
     }
 
     pub fn new(mut inputStream: Option<Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(inputStream))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(inputStream))))
     }
     
 
@@ -247,6 +262,17 @@ pub struct PCClipWavPlayerAnonymous1 {
     pub jouter: *mut PCClipWavPlayer,
     pub jouter_rc: Option<Rc<RefCell<PCClipWavPlayer>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PCClipWavPlayerAnonymous1
+impl crate::java::lang::JavaCycles::JavaTrace for PCClipWavPlayerAnonymous1 {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.jouter_rc, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.jouter_rc);
+    }
+}
 
 
 impl PCClipWavPlayerAnonymous1 {
@@ -261,7 +287,7 @@ impl PCClipWavPlayerAnonymous1 {
     }
 
     pub fn new(jouter: *mut PCClipWavPlayer, jouter_rc: Option<Rc<RefCell<PCClipWavPlayer>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
     }
         
 
@@ -300,6 +326,17 @@ pub struct PCClipWavPlayerAnonymous2 {
     pub jouter: *mut PCClipWavPlayer,
     pub jouter_rc: Option<Rc<RefCell<PCClipWavPlayer>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PCClipWavPlayerAnonymous2
+impl crate::java::lang::JavaCycles::JavaTrace for PCClipWavPlayerAnonymous2 {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.jouter_rc, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.jouter_rc);
+    }
+}
 
 
 impl PCClipWavPlayerAnonymous2 {
@@ -314,7 +351,7 @@ impl PCClipWavPlayerAnonymous2 {
     }
 
     pub fn new(jouter: *mut PCClipWavPlayer, jouter_rc: Option<Rc<RefCell<PCClipWavPlayer>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
     }
         
 
@@ -353,6 +390,17 @@ pub struct PCClipWavPlayerAnonymous3 {
     pub jouter: *mut PCClipWavPlayer,
     pub jouter_rc: Option<Rc<RefCell<PCClipWavPlayer>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PCClipWavPlayerAnonymous3
+impl crate::java::lang::JavaCycles::JavaTrace for PCClipWavPlayerAnonymous3 {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.jouter_rc, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.jouter_rc);
+    }
+}
 
 
 impl PCClipWavPlayerAnonymous3 {
@@ -367,7 +415,7 @@ impl PCClipWavPlayerAnonymous3 {
     }
 
     pub fn new(jouter: *mut PCClipWavPlayer, jouter_rc: Option<Rc<RefCell<PCClipWavPlayer>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
     }
         
 

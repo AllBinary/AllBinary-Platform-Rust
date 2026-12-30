@@ -31,6 +31,13 @@ pub struct EventStrings {
     pub LISTENER_LABEL: String,
     pub FIRE_EVENT: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of EventStrings
+impl crate::java::lang::JavaCycles::JavaTrace for EventStrings {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static EventStrings_instance: crate::JavaStatic<Option<Rc<RefCell<EventStrings>>>> = crate::JavaStatic::new(|| EventStrings::new());
 

@@ -37,6 +37,13 @@ pub struct RotationAnimationFactory {
     pub totalAngle: i16,
     pub angleIncrement: i16,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of RotationAnimationFactory
+impl crate::java::lang::JavaCycles::JavaTrace for RotationAnimationFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl AnimationInterfaceFactoryInterface for RotationAnimationFactory {
     fn getInstance(&mut self, mut instanceId: i32) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> { Self::getInstance(self, instanceId) }

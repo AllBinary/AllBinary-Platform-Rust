@@ -40,6 +40,17 @@ pub struct SimultaneousCompoundRotationAnimation {
     pub base: RotationAnimation,
     pub animationInterfaceArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SimultaneousCompoundRotationAnimation
+impl crate::java::lang::JavaCycles::JavaTrace for SimultaneousCompoundRotationAnimation {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.animationInterfaceArray, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.animationInterfaceArray);
+    }
+}
 
 impl crate::org::allbinary::animation::AnimationInterface::AnimationInterface for SimultaneousCompoundRotationAnimation {
     fn nextFrame(&mut self) { Self::nextFrame(self) }
@@ -87,7 +98,7 @@ impl SimultaneousCompoundRotationAnimation {
     }
 
     pub fn new(mut animationInterfaceArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn>>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(animationInterfaceArray, animationBehavior)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(animationInterfaceArray, animationBehavior)))))
     }
     
 

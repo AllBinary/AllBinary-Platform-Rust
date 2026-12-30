@@ -27,6 +27,13 @@ macro_rules! jcall {
 
 pub struct ModelViewProjection {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ModelViewProjection
+impl crate::java::lang::JavaCycles::JavaTrace for ModelViewProjection {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ModelViewProjection_instance: crate::JavaStatic<Option<Rc<RefCell<ModelViewProjection>>>> = crate::JavaStatic::new(|| ModelViewProjection::new());
 

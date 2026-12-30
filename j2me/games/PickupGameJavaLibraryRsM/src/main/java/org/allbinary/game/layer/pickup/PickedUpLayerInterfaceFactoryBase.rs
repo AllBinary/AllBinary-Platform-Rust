@@ -32,6 +32,13 @@ macro_rules! jcall {
 
 pub struct PickedUpLayerInterfaceFactoryBase {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PickedUpLayerInterfaceFactoryBase
+impl crate::java::lang::JavaCycles::JavaTrace for PickedUpLayerInterfaceFactoryBase {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASE: crate::JavaStatic<Option<Rc<RefCell<dyn PickedUpLayerInterfaceFactoryBaseDyn>>>> = crate::JavaStatic::new(|| PickedUpLayerInterfaceFactoryBase::new().map(|reference| reference as Rc<RefCell<dyn PickedUpLayerInterfaceFactoryBaseDyn>>));
 impl PickedUpLayerInterfaceFactoryInterface for PickedUpLayerInterfaceFactoryBase {

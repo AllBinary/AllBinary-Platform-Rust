@@ -39,6 +39,29 @@ pub struct BasicGroupFactory {
     pub ENEMY_ON_LEVEL_ARRAY: Vec<Option<Rc<RefCell<Group>>>>,
     pub NONE_ARRAY: Vec<Option<Rc<RefCell<Group>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicGroupFactory
+impl crate::java::lang::JavaCycles::JavaTrace for BasicGroupFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.GOOD, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ENEMY, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ENEMY_ON_LEVEL, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NONE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.GOOD_ARRAY, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ENEMY_ARRAY, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ENEMY_ON_LEVEL_ARRAY, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NONE_ARRAY, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.GOOD);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ENEMY);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ENEMY_ON_LEVEL);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NONE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.GOOD_ARRAY);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ENEMY_ARRAY);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ENEMY_ON_LEVEL_ARRAY);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NONE_ARRAY);
+    }
+}
 
 pub static mut BasicGroupFactory_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -75,7 +98,7 @@ impl BasicGroupFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

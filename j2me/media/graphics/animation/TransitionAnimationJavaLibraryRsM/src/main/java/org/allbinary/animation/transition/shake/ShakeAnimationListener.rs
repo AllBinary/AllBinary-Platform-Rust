@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct ShakeAnimationListener {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ShakeAnimationListener
+impl crate::java::lang::JavaCycles::JavaTrace for ShakeAnimationListener {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl ShakeAnimationListener {

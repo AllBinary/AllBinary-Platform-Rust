@@ -58,6 +58,23 @@ pub struct HighScoreNamePersistanceSingleton {
     pub name: String,
     pub nameBasicArrayList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HighScoreNamePersistanceSingleton
+impl crate::java::lang::JavaCycles::JavaTrace for HighScoreNamePersistanceSingleton {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.tsUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.platformRecordIdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.nameBasicArrayList, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.tsUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.platformRecordIdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.nameBasicArrayList);
+    }
+}
 
 pub static mut HighScoreNamePersistanceSingleton_SINGLETON: std::cell::LazyCell<Option<Rc<RefCell<HighScoreNamePersistanceSingleton>>>> = std::cell::LazyCell::new(|| HighScoreNamePersistanceSingleton::new());
 
@@ -88,7 +105,7 @@ impl HighScoreNamePersistanceSingleton {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 

@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct DisplayPointScalar {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DisplayPointScalar
+impl crate::java::lang::JavaCycles::JavaTrace for DisplayPointScalar {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static DisplayPointScalar_instance: crate::JavaStatic<Option<Rc<RefCell<DisplayPointScalar>>>> = crate::JavaStatic::new(|| DisplayPointScalar::new());
 

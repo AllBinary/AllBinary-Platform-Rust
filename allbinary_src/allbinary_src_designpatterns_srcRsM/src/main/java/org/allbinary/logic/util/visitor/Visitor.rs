@@ -30,6 +30,15 @@ macro_rules! jcall {
 pub struct Visitor {
     pub nullUtil: Option<Rc<RefCell<NullUtil>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Visitor
+impl crate::java::lang::JavaCycles::JavaTrace for Visitor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.nullUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.nullUtil);
+    }
+}
 
 pub static Visitor_instance: crate::JavaStatic<Option<Rc<RefCell<dyn VisitorDyn>>>> = crate::JavaStatic::new(|| Visitor::new().map(|reference| reference as Rc<RefCell<dyn VisitorDyn>>));
 impl VisitorInterface for Visitor {
@@ -51,7 +60,7 @@ impl Visitor {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

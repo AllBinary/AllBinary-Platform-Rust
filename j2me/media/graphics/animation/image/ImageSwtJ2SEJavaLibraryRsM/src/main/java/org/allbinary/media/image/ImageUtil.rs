@@ -49,6 +49,19 @@ pub struct ImageUtil {
     pub IIOIMAGE_POOL_NAME: String,
     pub CREATE_BUFFERED_IMAGE: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ImageUtil
+impl crate::java::lang::JavaCycles::JavaTrace for ImageUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonSeps, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonSeps);
+    }
+}
 
 pub static ImageUtil_instance: crate::JavaStatic<Option<Rc<RefCell<ImageUtil>>>> = crate::JavaStatic::new(|| ImageUtil::new());
 
@@ -87,7 +100,7 @@ impl ImageUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -222,6 +235,17 @@ pub struct ImageUtilAnonymous1 {
     pub jouter: *mut ImageUtil,
     pub jouter_rc: Option<Rc<RefCell<ImageUtil>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ImageUtilAnonymous1
+impl crate::java::lang::JavaCycles::JavaTrace for ImageUtilAnonymous1 {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.image, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.jouter_rc, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.image);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.jouter_rc);
+    }
+}
 
 impl PaintListener for ImageUtilAnonymous1 {
     fn paintControl(&mut self, mut event: Option<Rc<RefCell<PaintEvent>>>) { Self::paintControl(self, event) }
@@ -255,7 +279,7 @@ impl ImageUtilAnonymous1 {
         }
 
         pub fn new(jouter: *mut ImageUtil, jouter_rc: Option<Rc<RefCell<ImageUtil>>>, mut dx: i32, mut dy: i32, mut image: Option<Rc<RefCell<dyn crate::org::eclipse::swt::graphics::Image::ImageDyn>>>, mut width: i32, mut height: i32) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), dx, dy, image, width, height))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), dx, dy, image, width, height))))
         }
         
 

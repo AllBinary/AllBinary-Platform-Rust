@@ -28,6 +28,17 @@ pub struct BasicArrayList {
     pub objectArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>>,
     pub currentIndex: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicArrayList
+impl crate::java::lang::JavaCycles::JavaTrace for BasicArrayList {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.arrayUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.objectArray, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.arrayUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.objectArray);
+    }
+}
 
 pub static BasicArrayList_SIZE: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from(", Size: "));
 
@@ -47,7 +58,7 @@ impl BasicArrayList {
     }
 
     pub fn new(mut objectArray: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(objectArray))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(objectArray))))
     }
     
 

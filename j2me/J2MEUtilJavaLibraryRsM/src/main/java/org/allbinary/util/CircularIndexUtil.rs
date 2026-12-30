@@ -36,6 +36,13 @@ pub struct CircularIndexUtil {
     pub lastIndex: i32,
     pub size: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CircularIndexUtil
+impl crate::java::lang::JavaCycles::JavaTrace for CircularIndexUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static CircularIndexUtil_NULL_CIRCULAR_INDEX_UTIL: crate::JavaStatic<Option<Rc<RefCell<CircularIndexUtil>>>> = crate::JavaStatic::new(|| CircularIndexUtil::new(0, 0));
 

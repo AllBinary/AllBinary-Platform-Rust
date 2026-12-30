@@ -39,6 +39,19 @@ pub struct VectorExplosionAnimationFactory {
     pub basicColor: Option<Rc<RefCell<BasicColor>>>,
     pub animationBehaviorFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehaviorFactory::AnimationBehaviorFactoryDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of VectorExplosionAnimationFactory
+impl crate::java::lang::JavaCycles::JavaTrace for VectorExplosionAnimationFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.vectorExplosionGenerator, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicColor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.animationBehaviorFactory, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.vectorExplosionGenerator);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicColor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.animationBehaviorFactory);
+    }
+}
 
 impl ProceduralAnimationInterfaceFactoryInterface for VectorExplosionAnimationFactory {
     fn getInstanceAnimation(&mut self, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> { Self::getInstanceAnimation(self, animationInterface) }
@@ -67,7 +80,7 @@ impl VectorExplosionAnimationFactory {
     }
 
     pub fn new(mut basicColor: Option<Rc<RefCell<BasicColor>>>, mut animationBehaviorFactory: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehaviorFactory::AnimationBehaviorFactoryDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(basicColor, animationBehaviorFactory)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(basicColor, animationBehaviorFactory)))))
     }
     
 

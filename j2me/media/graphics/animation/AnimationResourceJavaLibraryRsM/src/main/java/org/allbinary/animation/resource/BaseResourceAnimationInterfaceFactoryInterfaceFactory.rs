@@ -47,6 +47,23 @@ pub struct BaseResourceAnimationInterfaceFactoryInterfaceFactory {
     pub name: String,
     pub initialized: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BaseResourceAnimationInterfaceFactoryInterfaceFactory
+impl crate::java::lang::JavaCycles::JavaTrace for BaseResourceAnimationInterfaceFactoryInterfaceFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.hashtable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.rectangleHashtable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.rectangleArrayOfArraysHashtable, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.hashtable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.rectangleHashtable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.rectangleArrayOfArraysHashtable);
+    }
+}
 
 impl FeatureResourceAnimationInterfaceFactoryInterface for BaseResourceAnimationInterfaceFactoryInterfaceFactory {
     fn getHashtable(&mut self) -> Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>> { Self::getHashtable(self) }
@@ -87,7 +104,7 @@ impl BaseResourceAnimationInterfaceFactoryInterfaceFactory {
     }
 
     pub fn new(mut name: String, mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>, mut rectangleHashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>, mut rectangleArrayHashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(name, hashtable, rectangleHashtable, rectangleArrayHashtable)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(name, hashtable, rectangleHashtable, rectangleArrayHashtable)))))
     }
     
 

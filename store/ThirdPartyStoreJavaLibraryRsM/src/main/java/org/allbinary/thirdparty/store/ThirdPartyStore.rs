@@ -30,6 +30,13 @@ pub struct ThirdPartyStore {
     pub authorized: bool,
     pub name: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ThirdPartyStore
+impl crate::java::lang::JavaCycles::JavaTrace for ThirdPartyStore {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl ThirdPartyStore {

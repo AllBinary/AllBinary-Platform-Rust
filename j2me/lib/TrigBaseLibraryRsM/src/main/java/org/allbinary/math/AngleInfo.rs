@@ -38,6 +38,17 @@ pub struct AngleInfo {
     pub angle: i16,
     pub frameUtil: Option<Rc<RefCell<FrameUtil>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AngleInfo
+impl crate::java::lang::JavaCycles::JavaTrace for AngleInfo {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.angleIncrementInfo, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.frameUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.angleIncrementInfo);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.frameUtil);
+    }
+}
 
 pub static AngleInfo_ANGLE: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("Angle: "));
 
@@ -62,7 +73,7 @@ impl AngleInfo {
     }
 
     pub fn new(mut angleIncrementInfo: Option<Rc<RefCell<AngleIncrementInfo>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(angleIncrementInfo))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(angleIncrementInfo))))
     }
     
 

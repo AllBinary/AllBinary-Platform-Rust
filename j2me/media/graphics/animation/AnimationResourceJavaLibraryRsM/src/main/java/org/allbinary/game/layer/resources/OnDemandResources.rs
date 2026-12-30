@@ -32,6 +32,15 @@ macro_rules! jcall {
 pub struct OnDemandResources {
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OnDemandResources
+impl crate::java::lang::JavaCycles::JavaTrace for OnDemandResources {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+    }
+}
 
 pub static OnDemandResources_NULL_ON_DEMAND_RESOURCES: crate::JavaStatic<Option<Rc<RefCell<dyn OnDemandResourcesDyn>>>> = crate::JavaStatic::new(|| OnDemandResources::new().map(|reference| reference as Rc<RefCell<dyn OnDemandResourcesDyn>>));
 
@@ -51,7 +60,7 @@ impl OnDemandResources {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

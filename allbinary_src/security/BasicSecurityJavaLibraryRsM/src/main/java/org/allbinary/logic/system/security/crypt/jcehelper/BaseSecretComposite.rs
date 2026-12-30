@@ -29,6 +29,13 @@ macro_rules! jcall {
 
 pub struct BaseSecretComposite {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BaseSecretComposite
+impl crate::java::lang::JavaCycles::JavaTrace for BaseSecretComposite {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static BaseSecretComposite_NULL_SECRET_COMPOSITE: crate::JavaStatic<Option<Rc<RefCell<dyn BaseSecretCompositeDyn>>>> = crate::JavaStatic::new(|| BaseSecretComposite::new().map(|reference| reference as Rc<RefCell<dyn BaseSecretCompositeDyn>>));
 

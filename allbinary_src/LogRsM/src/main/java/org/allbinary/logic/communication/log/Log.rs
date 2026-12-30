@@ -34,6 +34,19 @@ pub struct Log {
     pub functionName: String,
     pub exception: Option<Rc<RefCell<Box<dyn std::any::Any>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Log
+impl crate::java::lang::JavaCycles::JavaTrace for Log {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logFormatUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.anyType, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.exception, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logFormatUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.anyType);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.exception);
+    }
+}
 
 
 impl Log {
@@ -56,7 +69,7 @@ impl Log {
     }
 
     pub fn new(mut specialMessage: String, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut functionName: String, mut exception: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(specialMessage, anyType, functionName, exception))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(specialMessage, anyType, functionName, exception))))
     }
     
 

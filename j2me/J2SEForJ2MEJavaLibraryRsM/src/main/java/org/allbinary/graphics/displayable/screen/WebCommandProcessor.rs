@@ -41,6 +41,19 @@ pub struct WebCommandProcessor {
     pub aboutCommandProcessor: Option<Rc<RefCell<AboutCommandProcessor>>>,
     pub list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of WebCommandProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for WebCommandProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.aboutCommandProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.list, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.aboutCommandProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.list);
+    }
+}
 
 pub static WebCommandProcessor_instance: crate::JavaStatic<Option<Rc<RefCell<WebCommandProcessor>>>> = crate::JavaStatic::new(|| WebCommandProcessor::new());
 
@@ -63,7 +76,7 @@ impl WebCommandProcessor {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

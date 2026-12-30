@@ -29,6 +29,13 @@ macro_rules! jcall {
 
 pub struct FileFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of FileFactory
+impl crate::java::lang::JavaCycles::JavaTrace for FileFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static FileFactory_instance: crate::JavaStatic<Option<Rc<RefCell<FileFactory>>>> = crate::JavaStatic::new(|| FileFactory::new());
 

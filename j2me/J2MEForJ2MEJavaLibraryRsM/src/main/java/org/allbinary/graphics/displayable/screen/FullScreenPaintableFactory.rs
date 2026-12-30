@@ -30,6 +30,15 @@ macro_rules! jcall {
 pub struct FullScreenPaintableFactory {
     pub paintable: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of FullScreenPaintableFactory
+impl crate::java::lang::JavaCycles::JavaTrace for FullScreenPaintableFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.paintable, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.paintable);
+    }
+}
 
 pub static FullScreenPaintableFactory_instance: crate::JavaStatic<Option<Rc<RefCell<FullScreenPaintableFactory>>>> = crate::JavaStatic::new(|| FullScreenPaintableFactory::new());
 
@@ -48,7 +57,7 @@ impl FullScreenPaintableFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

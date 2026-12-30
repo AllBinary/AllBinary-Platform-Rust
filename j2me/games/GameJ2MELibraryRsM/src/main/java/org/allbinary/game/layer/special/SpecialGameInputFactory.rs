@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct SpecialGameInputFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SpecialGameInputFactory
+impl crate::java::lang::JavaCycles::JavaTrace for SpecialGameInputFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static SpecialGameInputFactory_NO_SPECIAL_GAME_INPUT: crate::JavaStatic<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::SpecialGameInput::SpecialGameInputDyn>>>> = crate::JavaStatic::new(|| SpecialGameInput::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::special::SpecialGameInput::SpecialGameInputDyn>>));
 

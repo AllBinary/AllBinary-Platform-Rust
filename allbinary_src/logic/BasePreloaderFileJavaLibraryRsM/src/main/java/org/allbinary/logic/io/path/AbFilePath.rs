@@ -33,6 +33,15 @@ macro_rules! jcall {
 pub struct AbFilePath {
     pub base: AbPath,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AbFilePath
+impl crate::java::lang::JavaCycles::JavaTrace for AbFilePath {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 
 impl AbFilePath {
@@ -52,7 +61,7 @@ impl AbFilePath {
     }
 
     pub fn new(mut aPath: String) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(aPath))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(aPath))))
     }
 }
 impl std::ops::Deref for AbFilePath {

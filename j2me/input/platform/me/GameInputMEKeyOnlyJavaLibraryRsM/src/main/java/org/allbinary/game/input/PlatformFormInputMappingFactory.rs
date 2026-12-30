@@ -35,6 +35,17 @@ pub struct PlatformFormInputMappingFactory {
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
     pub inputToGameKeyMapping: Option<Rc<RefCell<InputToGameKeyMapping>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PlatformFormInputMappingFactory
+impl crate::java::lang::JavaCycles::JavaTrace for PlatformFormInputMappingFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.inputToGameKeyMapping, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.inputToGameKeyMapping);
+    }
+}
 
 pub static mut PlatformFormInputMappingFactory_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -55,7 +66,7 @@ impl PlatformFormInputMappingFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

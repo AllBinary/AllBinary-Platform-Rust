@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct ResizableEmptyListener {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ResizableEmptyListener
+impl crate::java::lang::JavaCycles::JavaTrace for ResizableEmptyListener {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl ResizableListenerInterface for ResizableEmptyListener {
     fn onResizable(&mut self, mut isResizable: bool) { Self::onResizable(self, isResizable) }

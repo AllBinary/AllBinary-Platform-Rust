@@ -30,6 +30,13 @@ macro_rules! jcall {
 
 pub struct PropertyInitUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PropertyInitUtil
+impl crate::java::lang::JavaCycles::JavaTrace for PropertyInitUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static PropertyInitUtil_instance: crate::JavaStatic<Option<Rc<RefCell<PropertyInitUtil>>>> = crate::JavaStatic::new(|| PropertyInitUtil::new());
 

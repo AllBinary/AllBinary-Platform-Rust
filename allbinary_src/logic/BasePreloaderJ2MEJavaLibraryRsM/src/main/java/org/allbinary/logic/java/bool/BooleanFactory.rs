@@ -33,6 +33,13 @@ pub struct BooleanFactory {
     pub YES: String,
     pub NO: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BooleanFactory
+impl crate::java::lang::JavaCycles::JavaTrace for BooleanFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static BooleanFactory_instance: crate::JavaStatic<Option<Rc<RefCell<BooleanFactory>>>> = crate::JavaStatic::new(|| BooleanFactory::new());
 

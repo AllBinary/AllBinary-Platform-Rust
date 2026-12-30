@@ -31,6 +31,13 @@ macro_rules! jcall {
 
 pub struct HighScoresCanvasChangeLevelInputProcessorFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HighScoresCanvasChangeLevelInputProcessorFactory
+impl crate::java::lang::JavaCycles::JavaTrace for HighScoresCanvasChangeLevelInputProcessorFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl HighScoresCanvasInputProcessorFactoryInterface for HighScoresCanvasChangeLevelInputProcessorFactory {
     fn getInstance(&mut self, mut highScoresCanvas: Option<Rc<RefCell<HighScoresCanvas>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::score::HighScoresCanvasInputProcessor::HighScoresCanvasInputProcessorDyn>>> { Self::getInstance(self, highScoresCanvas) }

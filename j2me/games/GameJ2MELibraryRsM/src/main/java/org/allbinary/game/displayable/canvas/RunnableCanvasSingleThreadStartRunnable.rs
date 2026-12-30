@@ -35,6 +35,19 @@ pub struct RunnableCanvasSingleThreadStartRunnable {
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
     pub runnableCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of RunnableCanvasSingleThreadStartRunnable
+impl crate::java::lang::JavaCycles::JavaTrace for RunnableCanvasSingleThreadStartRunnable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.runnableCanvas, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.runnableCanvas);
+    }
+}
 
 
 impl RunnableCanvasSingleThreadStartRunnable {
@@ -52,7 +65,7 @@ impl RunnableCanvasSingleThreadStartRunnable {
     }
 
     pub fn new(mut demoCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(demoCanvas))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(demoCanvas))))
     }
     
 

@@ -42,6 +42,23 @@ pub struct ImageSwtRotationUtil {
     pub features: Option<Rc<RefCell<Features>>>,
     pub NO_COPY: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ImageSwtRotationUtil
+impl crate::java::lang::JavaCycles::JavaTrace for ImageSwtRotationUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.imageUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameFeatureFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.features, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.imageUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameFeatureFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.features);
+    }
+}
 
 pub static ImageSwtRotationUtil_instance: crate::JavaStatic<Option<Rc<RefCell<ImageSwtRotationUtil>>>> = crate::JavaStatic::new(|| ImageSwtRotationUtil::new());
 
@@ -76,7 +93,7 @@ impl ImageSwtRotationUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

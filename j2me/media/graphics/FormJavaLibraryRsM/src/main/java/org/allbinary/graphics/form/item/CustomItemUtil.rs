@@ -29,6 +29,15 @@ macro_rules! jcall {
 pub struct CustomItemUtil {
     pub CUSTOM_ITEM_ARRAY: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CustomItemUtil
+impl crate::java::lang::JavaCycles::JavaTrace for CustomItemUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.CUSTOM_ITEM_ARRAY, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.CUSTOM_ITEM_ARRAY);
+    }
+}
 
 pub static CustomItemUtil_instance: crate::JavaStatic<Option<Rc<RefCell<CustomItemUtil>>>> = crate::JavaStatic::new(|| CustomItemUtil::new());
 
@@ -47,7 +56,7 @@ impl CustomItemUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

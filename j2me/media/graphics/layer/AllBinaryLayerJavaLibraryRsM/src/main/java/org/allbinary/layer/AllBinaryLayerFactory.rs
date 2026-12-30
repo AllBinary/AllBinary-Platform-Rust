@@ -33,6 +33,15 @@ macro_rules! jcall {
 pub struct AllBinaryLayerFactory {
     pub rectangle: Option<Rc<RefCell<Rectangle>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AllBinaryLayerFactory
+impl crate::java::lang::JavaCycles::JavaTrace for AllBinaryLayerFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.rectangle, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.rectangle);
+    }
+}
 
 impl AllBinaryLayerFactoryInterface for AllBinaryLayerFactory {
     fn getInstance(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> { Self::getInstance(self) }
@@ -54,7 +63,7 @@ impl AllBinaryLayerFactory {
     }
 
     pub fn new(mut rectangle: Option<Rc<RefCell<Rectangle>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(rectangle))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(rectangle))))
     }
     
 

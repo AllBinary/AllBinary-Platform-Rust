@@ -29,6 +29,15 @@ macro_rules! jcall {
 pub struct DamageFloaters {
     pub base: Paintable,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DamageFloaters
+impl crate::java::lang::JavaCycles::JavaTrace for DamageFloaters {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 pub static DamageFloaters_SINGLETON: crate::JavaStatic<Option<Rc<RefCell<dyn DamageFloatersDyn>>>> = crate::JavaStatic::new(|| DamageFloaters::new().map(|reference| reference as Rc<RefCell<dyn DamageFloatersDyn>>));
 
@@ -42,7 +51,7 @@ impl DamageFloaters {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 

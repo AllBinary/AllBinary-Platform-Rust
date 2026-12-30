@@ -30,6 +30,13 @@ pub struct ThreadPoolStrings {
     pub START_TASK: String,
     pub COMPLETE_TASK: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ThreadPoolStrings
+impl crate::java::lang::JavaCycles::JavaTrace for ThreadPoolStrings {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ThreadPoolStrings_instance: crate::JavaStatic<Option<Rc<RefCell<ThreadPoolStrings>>>> = crate::JavaStatic::new(|| ThreadPoolStrings::new());
 

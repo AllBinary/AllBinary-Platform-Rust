@@ -31,6 +31,13 @@ macro_rules! jcall {
 
 pub struct ArtificialIntelligenceFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ArtificialIntelligenceFactory
+impl crate::java::lang::JavaCycles::JavaTrace for ArtificialIntelligenceFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl ArtificialIntelligenceFactoryInterface for ArtificialIntelligenceFactory {
     fn getInstance(&mut self, mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::ai::ArtificialIntelligence::ArtificialIntelligenceDyn>>> { Self::getInstance(self, anyType) }

@@ -30,6 +30,13 @@ macro_rules! jcall {
 
 pub struct PreResourceImageUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PreResourceImageUtil
+impl crate::java::lang::JavaCycles::JavaTrace for PreResourceImageUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static PreResourceImageUtil_instance: crate::JavaStatic<Option<Rc<RefCell<PreResourceImageUtil>>>> = crate::JavaStatic::new(|| PreResourceImageUtil::new());
 

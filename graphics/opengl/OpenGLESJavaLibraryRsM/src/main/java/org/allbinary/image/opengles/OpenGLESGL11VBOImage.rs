@@ -47,6 +47,23 @@ pub struct OpenGLESGL11VBOImage {
     pub regionTextureRectangleFloatArray: Vec<f32>,
     pub regionTextureVertexFloatBuffer: Option<Rc<RefCell<FloatBuffer>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLESGL11VBOImage
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLESGL11VBOImage {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.glUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.textureVertexFloatBuffer, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.regionRectangleVertexFloatBuffer, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.regionTextureVertexFloatBuffer, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.glUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.textureVertexFloatBuffer);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.regionRectangleVertexFloatBuffer);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.regionTextureVertexFloatBuffer);
+    }
+}
 
 
 impl OpenGLESGL11VBOImage {
@@ -76,7 +93,7 @@ impl OpenGLESGL11VBOImage {
     }
 
     pub fn new(mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut bitmapFactory: Option<Rc<RefCell<dyn crate::org::allbinary::platform::graphics::PlatformBitmapBaseFactory::PlatformBitmapBaseFactoryDyn>>>, mut textureFactory: Option<Rc<RefCell<dyn crate::org::allbinary::platform::opengles::PlatformTextureBaseFactory::PlatformTextureBaseFactoryDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(image, bitmapFactory, textureFactory))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(image, bitmapFactory, textureFactory))))
     }
     
 

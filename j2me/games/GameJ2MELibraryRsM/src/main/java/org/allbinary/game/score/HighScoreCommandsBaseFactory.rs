@@ -33,6 +33,17 @@ pub struct HighScoreCommandsBaseFactory {
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
     pub HIGH_SCORE_COMMANDS: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HighScoreCommandsBaseFactory
+impl crate::java::lang::JavaCycles::JavaTrace for HighScoreCommandsBaseFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.HIGH_SCORE_COMMANDS, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.HIGH_SCORE_COMMANDS);
+    }
+}
 
 
 impl HighScoreCommandsBaseFactory {
@@ -53,7 +64,7 @@ impl HighScoreCommandsBaseFactory {
     }
 
     pub fn new(mut HIGH_SCORE_COMMANDS: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(HIGH_SCORE_COMMANDS))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(HIGH_SCORE_COMMANDS))))
     }
     
 

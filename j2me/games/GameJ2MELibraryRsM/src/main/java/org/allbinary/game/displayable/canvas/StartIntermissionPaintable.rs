@@ -61,6 +61,29 @@ pub struct StartIntermissionPaintable {
     pub BEGIN_LEVEL: String,
     pub EMPTY_STRING: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of StartIntermissionPaintable
+impl crate::java::lang::JavaCycles::JavaTrace for StartIntermissionPaintable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.fontDebugFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicSetColorUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameCanvas, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.font, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.updateMyFontProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.myFontProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicColor, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.fontDebugFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicSetColorUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameCanvas);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.font);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.updateMyFontProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.myFontProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicColor);
+    }
+}
 
 impl UpdateMyFontInterface for StartIntermissionPaintable {
     fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::updateMeasurement(self, graphics) }
@@ -107,7 +130,7 @@ impl StartIntermissionPaintable {
     }
 
     pub fn new(mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>, mut stringArray: Vec<String>, mut basicColor: Option<Rc<RefCell<BasicColor>>>, mut font: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Font::FontDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(gameCanvas, stringArray, basicColor, font);
         this
     }

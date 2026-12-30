@@ -63,6 +63,31 @@ pub struct WeaponLayer {
     pub multiPlayerType: i32,
     pub collidableWeaponBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::weapon::CollidableWeaponBehavior::CollidableWeaponBehaviorDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of WeaponLayer
+impl crate::java::lang::JavaCycles::JavaTrace for WeaponLayer {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.animationInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.initAnimationInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.destroyedAnimationInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.sourceLayerInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.scoreableInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.movement, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.weaponProperties, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.collidableWeaponBehavior, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.animationInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.initAnimationInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.destroyedAnimationInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.sourceLayerInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.scoreableInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.movement);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.weaponProperties);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.collidableWeaponBehavior);
+    }
+}
 
 impl TickableInterface for WeaponLayer {
     fn processTick(&mut self, mut allBinaryLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn>>>) { Self::processTick(self, allBinaryLayerManager) }
@@ -156,7 +181,7 @@ impl WeaponLayer {
     }
 
     pub fn new(mut name: String, mut remoteInfo: Option<Rc<RefCell<RemoteInfo>>>, mut multiPlayerType: i32, mut movement: Option<Rc<RefCell<dyn crate::org::allbinary::physics::movement::Movement::MovementDyn>>>, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut destroyedAnimationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition);
         this
     }

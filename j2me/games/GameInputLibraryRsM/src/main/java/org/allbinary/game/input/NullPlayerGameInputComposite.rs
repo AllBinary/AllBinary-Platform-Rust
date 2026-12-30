@@ -32,6 +32,13 @@ macro_rules! jcall {
 
 pub struct NullPlayerGameInputComposite {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullPlayerGameInputComposite
+impl crate::java::lang::JavaCycles::JavaTrace for NullPlayerGameInputComposite {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITE: crate::JavaStatic<Option<Rc<RefCell<NullPlayerGameInputComposite>>>> = crate::JavaStatic::new(|| NullPlayerGameInputComposite::new());
 impl PlayerGameInputCompositeInterface for NullPlayerGameInputComposite {

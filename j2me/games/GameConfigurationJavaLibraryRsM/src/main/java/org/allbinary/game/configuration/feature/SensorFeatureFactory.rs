@@ -36,6 +36,29 @@ pub struct SensorFeatureFactory {
     pub PITCH: Option<Rc<RefCell<SensorFeature>>>,
     pub ROLL: Option<Rc<RefCell<SensorFeature>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SensorFeatureFactory
+impl crate::java::lang::JavaCycles::JavaTrace for SensorFeatureFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NO_ORIENTATION, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ORIENTATION_SENSORS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SIMULATED_ORIENTATION_SENSORS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.YAW, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.YAW_MINUS_RIGHT_PLUS_LEFT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.YAW_MINUS_LEFT_PLUS_RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.PITCH, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ROLL, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NO_ORIENTATION);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ORIENTATION_SENSORS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SIMULATED_ORIENTATION_SENSORS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.YAW);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.YAW_MINUS_RIGHT_PLUS_LEFT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.YAW_MINUS_LEFT_PLUS_RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.PITCH);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ROLL);
+    }
+}
 
 pub static SensorFeatureFactory_instance: crate::JavaStatic<Option<Rc<RefCell<SensorFeatureFactory>>>> = crate::JavaStatic::new(|| SensorFeatureFactory::new());
 
@@ -74,7 +97,7 @@ impl SensorFeatureFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
 }
 

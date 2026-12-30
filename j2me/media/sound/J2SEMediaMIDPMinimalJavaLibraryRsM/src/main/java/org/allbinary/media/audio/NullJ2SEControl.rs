@@ -30,6 +30,15 @@ macro_rules! jcall {
 pub struct NullJ2SEControl {
     pub base: Control,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullJ2SEControl
+impl crate::java::lang::JavaCycles::JavaTrace for NullJ2SEControl {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 
 impl NullJ2SEControl {
@@ -44,7 +53,7 @@ impl NullJ2SEControl {
     }
 
     pub fn new(mut r#type: Option<Rc<RefCell<Type>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(r#type))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(r#type))))
     }
 }
 impl std::ops::Deref for NullJ2SEControl {

@@ -37,6 +37,13 @@ pub struct OpenGLESImageProperties {
     pub bluef: f32,
     pub alphaf: f32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLESImageProperties
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLESImageProperties {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl OpenGLESImageProperties {

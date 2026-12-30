@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct LastKeyAIVisitorFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LastKeyAIVisitorFactory
+impl crate::java::lang::JavaCycles::JavaTrace for LastKeyAIVisitorFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static LastKeyAIVisitorFactory_instance: crate::JavaStatic<Option<Rc<RefCell<LastKeyAIVisitor>>>> = crate::JavaStatic::new(|| LastKeyAIVisitor::new());
 

@@ -42,6 +42,19 @@ pub struct BasicInputMappingHelpPaintable {
     pub gameInputMappingArray: Vec<Option<Rc<RefCell<GameInputMapping>>>>,
     pub NONE: Option<Rc<RefCell<GameKey>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicInputMappingHelpPaintable
+impl crate::java::lang::JavaCycles::JavaTrace for BasicInputMappingHelpPaintable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameInputMappingArray, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NONE, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameInputMappingArray);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NONE);
+    }
+}
 
 
 impl BasicInputMappingHelpPaintable {
@@ -61,7 +74,7 @@ impl BasicInputMappingHelpPaintable {
     }
 
     pub fn new(mut gameInputMappingArray: Vec<Option<Rc<RefCell<GameInputMapping>>>>, mut basicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(gameInputMappingArray, basicColor))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(gameInputMappingArray, basicColor))))
     }
     
 

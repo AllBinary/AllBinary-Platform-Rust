@@ -15,6 +15,13 @@ macro_rules! jcall {
 
 pub struct E {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of E
+impl crate::java::lang::JavaCycles::JavaTrace for E {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static E_e: crate::JavaStatic<Option<Rc<RefCell<dyn EDyn>>>> = crate::JavaStatic::new(|| E::new().map(|reference| reference as Rc<RefCell<dyn EDyn>>));
 

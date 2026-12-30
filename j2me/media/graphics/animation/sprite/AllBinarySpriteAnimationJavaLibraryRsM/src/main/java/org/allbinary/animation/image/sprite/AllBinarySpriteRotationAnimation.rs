@@ -36,6 +36,15 @@ macro_rules! jcall {
 pub struct AllBinarySpriteRotationAnimation {
     pub base: HackRotationSpriteIndexedAnimation,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AllBinarySpriteRotationAnimation
+impl crate::java::lang::JavaCycles::JavaTrace for AllBinarySpriteRotationAnimation {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 impl crate::org::allbinary::animation::AnimationInterface::AnimationInterface for AllBinarySpriteRotationAnimation {
     fn nextFrame(&mut self) { crate::org::allbinary::animation::Animation::Animation::nextFrame(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self)) }
@@ -82,7 +91,7 @@ impl AllBinarySpriteRotationAnimation {
     }
 
     pub fn new(mut sprite: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::game::Sprite::SpriteDyn>>>, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(sprite, image, animationBehavior)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(sprite, image, animationBehavior)))))
     }
     
 

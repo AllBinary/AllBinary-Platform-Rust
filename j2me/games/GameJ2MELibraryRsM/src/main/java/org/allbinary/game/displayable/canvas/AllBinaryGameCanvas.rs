@@ -262,6 +262,155 @@ pub struct AllBinaryGameCanvas {
     pub inputProcessor: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::InputProcessor::InputProcessorDyn>>>,
     pub YIELD_SLEEP: i64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AllBinaryGameCanvas
+impl crate::java::lang::JavaCycles::JavaTrace for AllBinaryGameCanvas {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicColorFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicSetColorUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.touchFeatureFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.openGLFeatureFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.touchButtonFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameAdStateFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameInputStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameStateFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameTickTimeDelayHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameTickDisplayInfoSingleton, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameRunnable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gamePauseRunnable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.formUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.myFormUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.updateMyFontProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.myFontProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameSpecificPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.sensorGameUpdateProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.endGameInfo, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.startIntermissionInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.endLevelIntermissionInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameLayerManager, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameState, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameStateTimeHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.highScoresHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.realHighScoresPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.highScoresPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.localPlayerGameInputList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.hashtable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameInitializationInterfaceFactoryInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.touchButtonsPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.touchPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.cheatProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameInputProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.endGameProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.realEndGameProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.startIntermissionProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.realStartIntermissionProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.endGamePaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.endGameStatePaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.nonBotPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.intermissionPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.startIntermissionPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.mainStateProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.processGameProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.highScoresFactoryInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.mainMenuInputProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.popupMenuInputProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.menuInputProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.menuForm, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.formPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.openMenuPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.menuPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.currentTouchInputFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.colorFillPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.baseGameStatistics, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.primaryPlayerQueue, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.secondaryPlayerQueue, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameTypeFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.screenCapture, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicMotionGesturesHandler, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameKeyEventHandler, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameBehavior, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.menuBehavior, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.progressPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameCanvasStartListener, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.rawGameInputProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.rawInputProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.inputProcessor, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicColorFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicSetColorUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.touchFeatureFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.openGLFeatureFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.touchButtonFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameAdStateFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameInputStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameStateFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameTickTimeDelayHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameTickDisplayInfoSingleton);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameRunnable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gamePauseRunnable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.formUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.myFormUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.updateMyFontProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.myFontProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameSpecificPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.sensorGameUpdateProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.endGameInfo);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.startIntermissionInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.endLevelIntermissionInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameLayerManager);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameState);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameStateTimeHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.highScoresHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.realHighScoresPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.highScoresPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.localPlayerGameInputList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.hashtable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameInitializationInterfaceFactoryInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.touchButtonsPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.touchPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.cheatProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameInputProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.endGameProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.realEndGameProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.startIntermissionProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.realStartIntermissionProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.endGamePaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.endGameStatePaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.nonBotPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.intermissionPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.startIntermissionPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.mainStateProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.processGameProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.highScoresFactoryInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.mainMenuInputProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.popupMenuInputProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.menuInputProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.menuForm);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.formPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.openMenuPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.menuPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.currentTouchInputFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.colorFillPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.baseGameStatistics);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.primaryPlayerQueue);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.secondaryPlayerQueue);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameTypeFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.screenCapture);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicMotionGesturesHandler);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameKeyEventHandler);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameBehavior);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.menuBehavior);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.progressPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameCanvasStartListener);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.rawGameInputProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.rawInputProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.inputProcessor);
+    }
+}
 
 pub static AllBinaryGameCanvas_id: crate::JavaStatic<i32> = crate::JavaStatic::new(|| 0);
 pub static AllBinaryGameCanvas_TYPE: crate::JavaStatic<i32> = crate::JavaStatic::new(|| 2);
@@ -449,7 +598,7 @@ impl AllBinaryGameCanvas {
     }
 
     pub fn new(mut commandListener: Option<Rc<RefCell<dyn CommandListener>>>, mut gameLayerManager: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn>>>, mut highScoresFactoryInterface: Option<Rc<RefCell<dyn HighScoresFactoryInterface>>>, mut gameInitializationInterfaceFactoryInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::init::BasicBuildGameInitializerFactory::BasicBuildGameInitializerFactoryDyn>>>, mut buffered: bool) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(commandListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered);
         this
     }

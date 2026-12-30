@@ -40,6 +40,21 @@ pub struct InputFactory {
     pub inputIntegerArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>>,
     pub NO_INPUT: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of InputFactory
+impl crate::java::lang::JavaCycles::JavaTrace for InputFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.inputIntegerArray, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NO_INPUT, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.inputIntegerArray);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NO_INPUT);
+    }
+}
 
 pub static mut InputFactory_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -83,7 +98,7 @@ impl InputFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

@@ -64,6 +64,21 @@ pub struct CommandFormInputProcessor {
     pub PROCESS_COMMAND: String,
     pub NAME_LABEL: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CommandFormInputProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for CommandFormInputProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.clickTimeHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.doubleClickTimeHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.form, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.clickTimeHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.doubleClickTimeHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.form);
+    }
+}
 
 impl crate::org::allbinary::input::motion::gesture::observer::BaseMotionGestureEventListener::BaseMotionGestureEventListener for CommandFormInputProcessor {
     fn onMotionGestureEvent(&mut self, p1: Option<Rc<RefCell<crate::org::allbinary::input::motion::gesture::observer::MotionGestureEvent::MotionGestureEvent>>>) { crate::org::allbinary::game::displayable::canvas::BasicMenuInputProcessor::BasicMenuInputProcessor::onMotionGestureEvent(crate::org::allbinary::game::displayable::canvas::BasicMenuInputProcessor::BasicMenuInputProcessorDyn::as_BasicMenuInputProcessor_mut(self), p1) }
@@ -116,7 +131,7 @@ impl CommandFormInputProcessor {
     }
 
     pub fn new(mut gameKeyEventList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut playerInputId: i32, mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn>>>, mut form: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::ScrollSelectionForm::ScrollSelectionFormDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(gameKeyEventList, playerInputId, gameCanvas, form)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(gameKeyEventList, playerInputId, gameCanvas, form)))))
     }
     
 

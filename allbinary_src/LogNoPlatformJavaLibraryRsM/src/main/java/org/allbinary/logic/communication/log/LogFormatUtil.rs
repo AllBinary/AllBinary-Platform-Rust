@@ -36,6 +36,13 @@ macro_rules! jcall {
 //NoPlatform
 pub struct LogFormatUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LogFormatUtil
+impl crate::java::lang::JavaCycles::JavaTrace for LogFormatUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static LogFormatUtil_instance: crate::JavaStatic<Option<Rc<RefCell<LogFormatUtil>>>> = crate::JavaStatic::new(|| LogFormatUtil::new());
 

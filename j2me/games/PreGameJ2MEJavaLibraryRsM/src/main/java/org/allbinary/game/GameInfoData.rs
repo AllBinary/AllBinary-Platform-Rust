@@ -33,6 +33,13 @@ pub struct GameInfoData {
     pub CURRENT_LEVEL: String,
     pub SOFTWARE_INFORMATION: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameInfoData
+impl crate::java::lang::JavaCycles::JavaTrace for GameInfoData {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static GameInfoData_instance: crate::JavaStatic<Option<Rc<RefCell<GameInfoData>>>> = crate::JavaStatic::new(|| GameInfoData::new());
 

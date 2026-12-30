@@ -33,6 +33,21 @@ pub struct IntermissionFactory {
     pub SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE: Option<Rc<RefCell<GameState>>>,
     pub SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE: Option<Rc<RefCell<GameState>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of IntermissionFactory
+impl crate::java::lang::JavaCycles::JavaTrace for IntermissionFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.START_LEVEL_INTERMISSION_GAME_STATE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.WAIT_LEVEL_INTERMISSION_GAME_STATE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.START_LEVEL_INTERMISSION_GAME_STATE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.WAIT_LEVEL_INTERMISSION_GAME_STATE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE);
+    }
+}
 
 pub static IntermissionFactory_instance: crate::JavaStatic<Option<Rc<RefCell<IntermissionFactory>>>> = crate::JavaStatic::new(|| IntermissionFactory::new());
 
@@ -57,7 +72,7 @@ impl IntermissionFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

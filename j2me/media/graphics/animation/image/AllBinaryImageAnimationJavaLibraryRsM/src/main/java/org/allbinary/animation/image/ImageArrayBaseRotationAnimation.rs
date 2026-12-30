@@ -46,6 +46,23 @@ pub struct ImageArrayBaseRotationAnimation {
     pub totalFrames: i32,
     pub anchor: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ImageArrayBaseRotationAnimation
+impl crate::java::lang::JavaCycles::JavaTrace for ImageArrayBaseRotationAnimation {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.imageModifierUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.originalImageArray, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.imageArray, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.currentImage, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.imageModifierUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.originalImageArray);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.imageArray);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.currentImage);
+    }
+}
 
 impl crate::org::allbinary::animation::AnimationInterface::AnimationInterface for ImageArrayBaseRotationAnimation {
     fn nextFrame(&mut self) { crate::org::allbinary::animation::Animation::Animation::nextFrame(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self)) }
@@ -102,7 +119,7 @@ impl ImageArrayBaseRotationAnimation {
     }
 
     pub fn new(mut originalImageArray: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>, mut angleInfo: Option<Rc<RefCell<AngleInfo>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(originalImageArray, angleInfo, animationBehavior);
         this
     }

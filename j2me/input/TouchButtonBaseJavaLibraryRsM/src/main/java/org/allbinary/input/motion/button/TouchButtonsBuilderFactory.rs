@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct TouchButtonsBuilderFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TouchButtonsBuilderFactory
+impl crate::java::lang::JavaCycles::JavaTrace for TouchButtonsBuilderFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORY: crate::JavaStatic<Option<Rc<RefCell<dyn TouchButtonsBuilderFactoryDyn>>>> = crate::JavaStatic::new(|| TouchButtonsBuilderFactory::new().map(|reference| reference as Rc<RefCell<dyn TouchButtonsBuilderFactoryDyn>>));
 

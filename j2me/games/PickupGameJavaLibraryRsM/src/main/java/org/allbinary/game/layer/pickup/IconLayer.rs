@@ -37,6 +37,17 @@ pub struct IconLayer {
     pub base: AllBinaryLayer,
     pub animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of IconLayer
+impl crate::java::lang::JavaCycles::JavaTrace for IconLayer {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.animationInterface, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.animationInterface);
+    }
+}
 
 pub static IconLayer_NULL_ICON_LAYER: crate::JavaStatic<Option<Rc<RefCell<IconLayer>>>> = crate::JavaStatic::new(|| IconLayer::new({ let java_argument = jcall!(NullAnimationFactory::getFactoryInstance()).getInstance(0); java_argument }, 0, 0));
 impl crate::org::allbinary::layer::LayerInterface::LayerInterface for IconLayer {
@@ -91,7 +102,7 @@ impl IconLayer {
     }
 
     pub fn new(mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut width: i32, mut height: i32) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(animationInterface, width, height);
         this
     }

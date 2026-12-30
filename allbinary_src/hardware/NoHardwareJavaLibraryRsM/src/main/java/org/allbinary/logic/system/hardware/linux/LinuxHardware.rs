@@ -45,6 +45,13 @@ macro_rules! jcall {
 
 pub struct LinuxHardware {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LinuxHardware
+impl crate::java::lang::JavaCycles::JavaTrace for LinuxHardware {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl HardwareInterface for LinuxHardware {
     fn getComponent(&mut self, mut index: i32) -> Option<Rc<RefCell<dyn HardwareComponentInterface>>> { Self::getComponent(self, index) }

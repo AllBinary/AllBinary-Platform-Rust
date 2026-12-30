@@ -31,6 +31,13 @@ macro_rules! jcall {
 
 pub struct OpenGLImageFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLImageFactory
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLImageFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut OpenGLImageFactory_NULL_OPENGL_IMAGE_FACTORY: std::cell::LazyCell<Option<Rc<RefCell<dyn OpenGLImageFactoryDyn>>>> = std::cell::LazyCell::new(|| OpenGLImageFactory::new().map(|reference| reference as Rc<RefCell<dyn OpenGLImageFactoryDyn>>));
 

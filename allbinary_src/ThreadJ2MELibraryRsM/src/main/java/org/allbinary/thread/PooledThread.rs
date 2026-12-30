@@ -42,6 +42,23 @@ pub struct PooledThread {
     pub threadPool: Option<Rc<RefCell<dyn crate::org::allbinary::thread::ThreadPool::ThreadPoolDyn>>>,
     pub INTERRUPT_EXCEPTION: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PooledThread
+impl crate::java::lang::JavaCycles::JavaTrace for PooledThread {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.threadObjectUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.threadPool, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.threadObjectUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.threadPool);
+    }
+}
 
 impl Runnable for PooledThread {
     fn run(&mut self) { Self::run(self) }
@@ -70,7 +87,7 @@ impl PooledThread {
     }
 
     pub fn new(mut threadPool: Option<Rc<RefCell<dyn crate::org::allbinary::thread::ThreadPool::ThreadPoolDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(threadPool);
         crate::java::lang::Thread::Thread::subclass(this)
     }

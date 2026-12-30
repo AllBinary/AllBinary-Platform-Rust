@@ -39,6 +39,17 @@ pub struct WeaponProperties {
     pub MAX: i64,
     pub ZERO: i16,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of WeaponProperties
+impl crate::java::lang::JavaCycles::JavaTrace for WeaponProperties {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.speed, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.speed);
+    }
+}
 
 pub static WeaponProperties_NULL_WEAPON_PROPERTIES: crate::JavaStatic<Option<Rc<RefCell<WeaponProperties>>>> = crate::JavaStatic::new(|| WeaponProperties::new(0_i64, 0_i64, 0_i64, 0, ((0) as i16)));
 pub static mut WeaponProperties_messageSent: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| false);
@@ -82,7 +93,7 @@ impl WeaponProperties {
     }
 
     pub fn new(mut reloadTime: i64, mut targetingTime: i64, mut speed: i64, mut damage: i32, mut dissipation: i16) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(reloadTime, targetingTime, speed, damage, dissipation))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(reloadTime, targetingTime, speed, damage, dissipation))))
     }
     
 

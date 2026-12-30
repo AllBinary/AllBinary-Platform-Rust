@@ -55,6 +55,23 @@ pub struct HighScoreTextBox {
     pub paintable: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>>,
     pub submitted: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HighScoreTextBox
+impl crate::java::lang::JavaCycles::JavaTrace for HighScoreTextBox {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.virtualKeyboardEventHandler, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.highScoreUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.pleaseWait, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.paintable, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.virtualKeyboardEventHandler);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.highScoreUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.pleaseWait);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.paintable);
+    }
+}
 
 impl crate::org::allbinary::game::displayable::canvas::MenuListener::MenuListener for HighScoreTextBox {
     fn open(&mut self) { Self::open(self) }
@@ -97,7 +114,7 @@ impl HighScoreTextBox {
     }
 
     pub fn new(mut highScoresFactoryInterface: Option<Rc<RefCell<dyn HighScoresFactoryInterface>>>, mut highScoresHelper: Option<Rc<RefCell<dyn HighScoresHelperBaseInterface>>>, mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut gameInfo: Option<Rc<RefCell<GameInfo>>>, mut cmdListener: Option<Rc<RefCell<dyn CommandListener>>>, mut name: String, mut highScore: Option<Rc<RefCell<HighScore>>>, mut backgrounBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(highScoresFactoryInterface, highScoresHelper, abeClientInformation, gameInfo, cmdListener, name, highScore, backgrounBasicColor, foregroundBasicColor);
         this
     }

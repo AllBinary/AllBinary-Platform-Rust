@@ -21,6 +21,13 @@ pub struct TouchButtonResource {
     pub RESOURCE: String,
     pub HINT: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TouchButtonResource
+impl crate::java::lang::JavaCycles::JavaTrace for TouchButtonResource {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl TouchButtonResource {

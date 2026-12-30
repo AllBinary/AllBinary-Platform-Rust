@@ -31,6 +31,15 @@ macro_rules! jcall {
 pub struct LayerDistanceUtil {
     pub mathUtil: Option<Rc<RefCell<MathUtil>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LayerDistanceUtil
+impl crate::java::lang::JavaCycles::JavaTrace for LayerDistanceUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.mathUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.mathUtil);
+    }
+}
 
 pub static LayerDistanceUtil_instance: crate::JavaStatic<Option<Rc<RefCell<LayerDistanceUtil>>>> = crate::JavaStatic::new(|| LayerDistanceUtil::new());
 
@@ -49,7 +58,7 @@ impl LayerDistanceUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

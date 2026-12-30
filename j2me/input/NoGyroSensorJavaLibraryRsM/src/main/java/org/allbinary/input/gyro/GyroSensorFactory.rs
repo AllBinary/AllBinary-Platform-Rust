@@ -30,6 +30,13 @@ macro_rules! jcall {
 
 pub struct GyroSensorFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GyroSensorFactory
+impl crate::java::lang::JavaCycles::JavaTrace for GyroSensorFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut GyroSensorFactory_allBinaryGyroSensor: std::cell::LazyCell<Option<Rc<RefCell<dyn crate::org::allbinary::input::gyro::AllBinaryOrientationSensor::AllBinaryOrientationSensorDyn>>>> = std::cell::LazyCell::new(|| crate::org::allbinary::input::gyro::AllBinaryOrientationSensor::AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSOR.with(Clone::clone).clone());
 

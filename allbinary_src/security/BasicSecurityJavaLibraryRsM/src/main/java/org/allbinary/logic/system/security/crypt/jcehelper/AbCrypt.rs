@@ -44,6 +44,17 @@ pub struct AbCrypt {
     pub secretComposite: Option<Rc<RefCell<dyn crate::org::allbinary::logic::system::security::crypt::jcehelper::BaseSecretComposite::BaseSecretCompositeDyn>>>,
     pub algorithm: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AbCrypt
+impl crate::java::lang::JavaCycles::JavaTrace for AbCrypt {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.tsUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.secretComposite, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.tsUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.secretComposite);
+    }
+}
 
 impl CryptInterface for AbCrypt {
     fn encrypt(&mut self, mut array: Vec<i8>) -> Vec<i8> { Self::encrypt(self, array) }
@@ -70,7 +81,7 @@ impl AbCrypt {
     }
 
     pub fn new(mut algorithm: String) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(algorithm))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(algorithm))))
     }
     
 

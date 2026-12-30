@@ -32,6 +32,15 @@ macro_rules! jcall {
 pub struct ReleaseHelper {
     pub touchButtonRecognizer: Option<Rc<RefCell<TouchButtonRecognizer>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ReleaseHelper
+impl crate::java::lang::JavaCycles::JavaTrace for ReleaseHelper {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.touchButtonRecognizer, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.touchButtonRecognizer);
+    }
+}
 
 
 impl ReleaseHelper {
@@ -50,7 +59,7 @@ impl ReleaseHelper {
     }
 
     pub fn new(mut touchButtonRecognizer: Option<Rc<RefCell<TouchButtonRecognizer>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(touchButtonRecognizer))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(touchButtonRecognizer))))
     }
     
 

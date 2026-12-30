@@ -39,6 +39,15 @@ pub struct GenericOperatingSystem {
     pub characterSet: Option<Rc<RefCell<CharacterSet>>>,
     pub scalable: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GenericOperatingSystem
+impl crate::java::lang::JavaCycles::JavaTrace for GenericOperatingSystem {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.characterSet, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.characterSet);
+    }
+}
 
 impl OperatingSystemInterface for GenericOperatingSystem {
     fn getName(&mut self) -> String { Self::getName(self) }
@@ -88,7 +97,7 @@ impl GenericOperatingSystem {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

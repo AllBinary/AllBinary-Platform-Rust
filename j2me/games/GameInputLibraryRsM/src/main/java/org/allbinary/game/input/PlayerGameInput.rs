@@ -41,6 +41,17 @@ pub struct PlayerGameInput {
     pub gameInputStrings: Option<Rc<RefCell<GameInputStrings>>>,
     pub playerInputId: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PlayerGameInput
+impl crate::java::lang::JavaCycles::JavaTrace for PlayerGameInput {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameInputStrings, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameInputStrings);
+    }
+}
 
 impl GameKeyEventListenerInterface for PlayerGameInput {
 }
@@ -73,7 +84,7 @@ impl PlayerGameInput {
     }
 
     pub fn new(mut gameKeyEventList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut removalGameKeyEventList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut playerInputId: i32) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(gameKeyEventList, removalGameKeyEventList, playerInputId)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(gameKeyEventList, removalGameKeyEventList, playerInputId)))))
     }
     
 

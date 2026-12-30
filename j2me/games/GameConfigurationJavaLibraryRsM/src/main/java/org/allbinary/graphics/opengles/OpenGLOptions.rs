@@ -32,6 +32,13 @@ macro_rules! jcall {
 
 pub struct OpenGLOptions {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLOptions
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLOptions {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl OpenGLOptions {

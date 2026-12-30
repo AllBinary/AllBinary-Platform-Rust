@@ -31,6 +31,13 @@ macro_rules! jcall {
 pub struct ImageRotationUtil {
     pub anchor: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ImageRotationUtil
+impl crate::java::lang::JavaCycles::JavaTrace for ImageRotationUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ImageRotationUtil_instance: crate::JavaStatic<Option<Rc<RefCell<ImageRotationUtil>>>> = crate::JavaStatic::new(|| ImageRotationUtil::new());
 

@@ -40,6 +40,21 @@ pub struct NoZBasicConstantVelocityMovement {
     pub speedBasicDecimal: Option<Rc<RefCell<BasicDecimal>>>,
     pub axisMathVectorUtil: Option<Rc<RefCell<AxisMathVectorUtil>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NoZBasicConstantVelocityMovement
+impl crate::java::lang::JavaCycles::JavaTrace for NoZBasicConstantVelocityMovement {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.velocityProperties, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.speedBasicDecimal, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.axisMathVectorUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.velocityProperties);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.speedBasicDecimal);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.axisMathVectorUtil);
+    }
+}
 
 impl VelocityInterfaceCompositeInterface for NoZBasicConstantVelocityMovement {
     fn getVelocityProperties(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>>> { Self::getVelocityProperties(self) }
@@ -63,7 +78,7 @@ impl NoZBasicConstantVelocityMovement {
     }
 
     pub fn new(mut basicDecimal: Option<Rc<RefCell<BasicDecimal>>>, mut velocityProperties: Option<Rc<RefCell<dyn crate::org::allbinary::game::physics::velocity::BasicVelocityProperties::BasicVelocityPropertiesDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(basicDecimal, velocityProperties))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(basicDecimal, velocityProperties))))
     }
     
 

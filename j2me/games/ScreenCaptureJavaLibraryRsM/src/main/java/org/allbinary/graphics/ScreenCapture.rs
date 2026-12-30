@@ -27,6 +27,13 @@ macro_rules! jcall {
 
 pub struct ScreenCapture {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ScreenCapture
+impl crate::java::lang::JavaCycles::JavaTrace for ScreenCapture {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl ScreenCapture {

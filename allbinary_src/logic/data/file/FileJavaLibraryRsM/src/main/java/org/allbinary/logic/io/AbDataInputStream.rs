@@ -30,6 +30,15 @@ macro_rules! jcall {
 pub struct AbDataInputStream {
     pub base: DataInputStream,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AbDataInputStream
+impl crate::java::lang::JavaCycles::JavaTrace for AbDataInputStream {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 impl crate::java::io::Closeable::Closeable for AbDataInputStream {
     fn close(&mut self) { self.base.close() }
@@ -47,7 +56,7 @@ impl AbDataInputStream {
     }
 
     pub fn new(mut out: Option<Rc<RefCell<dyn crate::java::io::InputStream::InputStreamDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(out))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(out))))
     }
 }
 impl std::ops::Deref for AbDataInputStream {

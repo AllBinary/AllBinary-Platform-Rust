@@ -40,6 +40,17 @@ pub struct DownGameKeyEventHandlerBase {
     pub base: BasicEventHandler,
     pub list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DownGameKeyEventHandlerBase
+impl crate::java::lang::JavaCycles::JavaTrace for DownGameKeyEventHandlerBase {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.list, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.list);
+    }
+}
 
 pub static DownGameKeyEventHandlerBase_TOTAL_LISTENERS: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from(" Total PlayerGameInput Listeners: "));
 pub static DownGameKeyEventHandlerBase_LISTENER_LABEL: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from(" PlayerGameInput Listener: "));
@@ -57,7 +68,7 @@ impl DownGameKeyEventHandlerBase {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 

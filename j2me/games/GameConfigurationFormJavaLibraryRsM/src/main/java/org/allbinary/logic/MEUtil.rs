@@ -31,6 +31,13 @@ macro_rules! jcall {
 //Handle the differences in the public platform vs the raw JS build
 pub struct MEUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MEUtil
+impl crate::java::lang::JavaCycles::JavaTrace for MEUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static MEUtil_instance: crate::JavaStatic<Option<Rc<RefCell<MEUtil>>>> = crate::JavaStatic::new(|| MEUtil::new());
 

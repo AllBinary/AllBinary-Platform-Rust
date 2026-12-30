@@ -33,6 +33,13 @@ pub struct BasicUserRole {
     pub sessionTimeout: i64,
     pub sessionInactivityTimeout: i64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicUserRole
+impl crate::java::lang::JavaCycles::JavaTrace for BasicUserRole {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 // impl Serializable for BasicUserRole with the methods of the trait
 

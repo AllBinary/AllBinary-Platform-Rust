@@ -36,6 +36,25 @@ pub struct OrientationMotionGestureFactory {
     pub ROLL_LEFT: Option<Rc<RefCell<MotionGestureInput>>>,
     pub ROLL_RIGHT: Option<Rc<RefCell<MotionGestureInput>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OrientationMotionGestureFactory
+impl crate::java::lang::JavaCycles::JavaTrace for OrientationMotionGestureFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LEFT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.UP, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DOWN, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ROLL_LEFT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ROLL_RIGHT, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LEFT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.UP);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DOWN);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ROLL_LEFT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ROLL_RIGHT);
+    }
+}
 
 pub static mut OrientationMotionGestureFactory_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -74,7 +93,7 @@ impl OrientationMotionGestureFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
 }
 

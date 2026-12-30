@@ -32,6 +32,21 @@ pub struct LicenseLoadingTypeFactory {
     pub LOGIN: Option<Rc<RefCell<LicenseLoadingType>>>,
     pub OTHER: Option<Rc<RefCell<LicenseLoadingType>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LicenseLoadingTypeFactory
+impl crate::java::lang::JavaCycles::JavaTrace for LicenseLoadingTypeFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.INITIAL_LOADING, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.GAME_START, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LOGIN, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.OTHER, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.INITIAL_LOADING);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.GAME_START);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LOGIN);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.OTHER);
+    }
+}
 
 pub static LicenseLoadingTypeFactory_instance: crate::JavaStatic<Option<Rc<RefCell<LicenseLoadingTypeFactory>>>> = crate::JavaStatic::new(|| LicenseLoadingTypeFactory::new());
 
@@ -56,7 +71,7 @@ impl LicenseLoadingTypeFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

@@ -28,6 +28,13 @@ macro_rules! jcall {
 pub struct GLHolder {
     pub isCreated: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GLHolder
+impl crate::java::lang::JavaCycles::JavaTrace for GLHolder {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl GLHolder {

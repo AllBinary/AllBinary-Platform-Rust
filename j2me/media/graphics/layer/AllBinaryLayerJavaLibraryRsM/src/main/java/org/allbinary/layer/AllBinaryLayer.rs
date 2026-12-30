@@ -55,6 +55,19 @@ pub struct AllBinaryLayer {
     pub name: String,
     pub viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AllBinaryLayer
+impl crate::java::lang::JavaCycles::JavaTrace for AllBinaryLayer {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.viewPositionEvent, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.viewPosition, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.viewPositionEvent);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.viewPosition);
+    }
+}
 
 pub static AllBinaryLayer_NULL_ALLBINARY_LAYER: crate::JavaStatic<Option<Rc<RefCell<dyn AllBinaryLayerDyn>>>> = crate::JavaStatic::new(|| AllBinaryLayer::new({ let java_argument = ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(); java_argument }, crate::org::allbinary::graphics::RectangleFactory::RectangleFactory_SINGLETON.with(Clone::clone).clone(), crate::org::allbinary::view::ViewPositionBase::ViewPositionBase_NULL_VIEW_POSITION.with(Clone::clone).clone()).map(|reference| reference as Rc<RefCell<dyn AllBinaryLayerDyn>>));
 pub static AllBinaryLayer_TYPE: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("Type: "));
@@ -151,7 +164,7 @@ impl AllBinaryLayer {
     }
 
     pub fn new(mut name: String, mut rectangle: Option<Rc<RefCell<Rectangle>>>, mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPositionBase::ViewPositionBaseDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(name, rectangle, viewPosition);
         this
     }

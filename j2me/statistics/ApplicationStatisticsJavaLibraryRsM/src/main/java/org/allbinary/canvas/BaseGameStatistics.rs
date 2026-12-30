@@ -49,6 +49,21 @@ pub struct BaseGameStatistics {
     pub CHAR_ARRAY: Vec<Vec<char>>,
     pub primitiveLongSingleton: Option<Rc<RefCell<PrimitiveLongSingleton>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BaseGameStatistics
+impl crate::java::lang::JavaCycles::JavaTrace for BaseGameStatistics {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.timeDelayHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.updateDelayHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameTickTimeDelayHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.primitiveLongSingleton, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.timeDelayHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.updateDelayHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameTickTimeDelayHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.primitiveLongSingleton);
+    }
+}
 
 
 impl BaseGameStatistics {
@@ -87,7 +102,7 @@ impl BaseGameStatistics {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

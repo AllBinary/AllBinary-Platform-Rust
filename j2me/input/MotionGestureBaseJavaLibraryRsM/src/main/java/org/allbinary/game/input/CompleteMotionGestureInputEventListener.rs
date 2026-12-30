@@ -18,6 +18,13 @@ macro_rules! jcall {
 
 pub struct CompleteMotionGestureInputEventListener {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CompleteMotionGestureInputEventListener
+impl crate::java::lang::JavaCycles::JavaTrace for CompleteMotionGestureInputEventListener {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl CompleteMotionGestureInputEventListenerInterface for CompleteMotionGestureInputEventListener {
     fn onCompleteMotionGestureInputEvent(&mut self, mut completeMotionGestureInputEvent: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::CompleteMotionGestureInputEvent::CompleteMotionGestureInputEventDyn>>>) { Self::onCompleteMotionGestureInputEvent(self, completeMotionGestureInputEvent) }

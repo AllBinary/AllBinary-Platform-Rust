@@ -46,6 +46,23 @@ pub struct MotionGestureEvent {
     pub currentPoint: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::GPoint::GPointDyn>>>,
     pub commonLabels: Option<Rc<RefCell<CommonLabels>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MotionGestureEvent
+impl crate::java::lang::JavaCycles::JavaTrace for MotionGestureEvent {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.motionGesture, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.previousPoint, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.currentPoint, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonLabels, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.motionGesture);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.previousPoint);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.currentPoint);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonLabels);
+    }
+}
 
 pub static MotionGestureEvent_PREVIOUS: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from(" Previous: "));
 pub static MotionGestureEvent_HASHCODE: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from(" hashcode: "));
@@ -73,7 +90,7 @@ impl MotionGestureEvent {
     }
 
     pub fn new(mut source: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut id: i32, mut motionGesture: Option<Rc<RefCell<MotionGestureInput>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(source, id, motionGesture))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(source, id, motionGesture))))
     }
     
 

@@ -32,6 +32,17 @@ pub struct CommandTextItem {
     pub base: ABTextItem,
     pub command: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CommandTextItem
+impl crate::java::lang::JavaCycles::JavaTrace for CommandTextItem {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.command, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.command);
+    }
+}
 
 impl crate::org::allbinary::graphics::form::item::ABCustomItemInterface::ABCustomItemInterface for CommandTextItem {
 }
@@ -62,7 +73,7 @@ impl CommandTextItem {
     }
 
     pub fn new(mut command: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>, mut layout: i32, mut altText: String, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(command, layout, altText, backgroundBasicColor, foregroundBasicColor);
         this
     }

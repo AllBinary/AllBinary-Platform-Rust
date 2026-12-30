@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct ImageCacheFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ImageCacheFactory
+impl crate::java::lang::JavaCycles::JavaTrace for ImageCacheFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ImageCacheFactory_IMAGE_CACHE: crate::JavaStatic<Option<Rc<RefCell<dyn crate::org::allbinary::image::ImageCache::ImageCacheDyn>>>> = crate::JavaStatic::new(|| ImageCache::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::image::ImageCache::ImageCacheDyn>>));
 

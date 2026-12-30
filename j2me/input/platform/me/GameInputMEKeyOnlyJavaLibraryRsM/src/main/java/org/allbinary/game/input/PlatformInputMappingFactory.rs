@@ -34,6 +34,17 @@ pub struct PlatformInputMappingFactory {
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
     pub inputToGameKeyMapping: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::mapping::PersistentInputMapping::PersistentInputMappingDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PlatformInputMappingFactory
+impl crate::java::lang::JavaCycles::JavaTrace for PlatformInputMappingFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.inputToGameKeyMapping, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.inputToGameKeyMapping);
+    }
+}
 
 pub static PlatformInputMappingFactory_instance: crate::JavaStatic<Option<Rc<RefCell<PlatformInputMappingFactory>>>> = crate::JavaStatic::new(|| PlatformInputMappingFactory::new());
 
@@ -54,7 +65,7 @@ impl PlatformInputMappingFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

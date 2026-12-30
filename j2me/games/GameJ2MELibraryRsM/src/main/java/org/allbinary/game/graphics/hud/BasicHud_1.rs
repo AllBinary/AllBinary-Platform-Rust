@@ -67,6 +67,31 @@ pub struct BasicHud_1 {
     pub updateMaxHeight: i32,
     pub offsetY: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicHud_1
+impl crate::java::lang::JavaCycles::JavaTrace for BasicHud_1 {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.canvasStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicSetColorUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.displayInfo, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.updateMyFontProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.myFontProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.hudGraphicsPosition, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicColor, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.canvasStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicSetColorUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.displayInfo);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.updateMyFontProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.myFontProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.hudGraphicsPosition);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicColor);
+    }
+}
 
 impl UpdateMyFontInterface for BasicHud_1 {
     fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::updateMeasurement(self, graphics) }
@@ -118,7 +143,7 @@ impl BasicHud_1 {
     }
 
     pub fn new(mut location: i32, mut direction: i32, mut bufferZone: i32, mut basicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(location.clone(), direction.clone(), bufferZone.clone(), basicColor.clone()))));
+        let this = Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(location.clone(), direction.clone(), bufferZone.clone(), basicColor.clone()))));
         jcall!(this).updateMyFontProcessor = UpdateMyFontProcessor::new(this.clone().map(|reference| reference as Rc<RefCell<dyn UpdateMyFontInterface>>)).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>);
         this
     }

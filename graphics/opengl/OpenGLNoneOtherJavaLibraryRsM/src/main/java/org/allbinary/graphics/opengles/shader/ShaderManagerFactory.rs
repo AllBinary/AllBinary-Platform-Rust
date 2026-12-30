@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct ShaderManagerFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ShaderManagerFactory
+impl crate::java::lang::JavaCycles::JavaTrace for ShaderManagerFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ShaderManagerFactory_instance: crate::JavaStatic<Option<Rc<RefCell<ShaderManagerFactory>>>> = crate::JavaStatic::new(|| ShaderManagerFactory::new());
 

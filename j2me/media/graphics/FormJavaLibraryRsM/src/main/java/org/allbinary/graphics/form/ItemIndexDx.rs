@@ -29,6 +29,13 @@ macro_rules! jcall {
 
 pub struct ItemIndexDx {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ItemIndexDx
+impl crate::java::lang::JavaCycles::JavaTrace for ItemIndexDx {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ItemIndexDx_instance: crate::JavaStatic<Option<Rc<RefCell<dyn ItemIndexDxDyn>>>> = crate::JavaStatic::new(|| ItemIndexDx::new().map(|reference| reference as Rc<RefCell<dyn ItemIndexDxDyn>>));
 

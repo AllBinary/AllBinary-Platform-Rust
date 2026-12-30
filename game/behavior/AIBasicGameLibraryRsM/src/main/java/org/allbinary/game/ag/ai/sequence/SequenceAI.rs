@@ -39,6 +39,15 @@ pub struct SequenceAI {
     pub base: ArrayAI,
     pub index: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SequenceAI
+impl crate::java::lang::JavaCycles::JavaTrace for SequenceAI {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 pub static SequenceAI_SEQUENCE_AI: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("Sequence AI"));
 impl ArtificialIntelligenceInterface for SequenceAI {
@@ -61,7 +70,7 @@ impl SequenceAI {
     }
 
     pub fn new(mut artificialIntelligenceInterfaceArray: Vec<Option<Rc<RefCell<dyn ArtificialIntelligenceInterface>>>>, mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput)))))
     }
     
 

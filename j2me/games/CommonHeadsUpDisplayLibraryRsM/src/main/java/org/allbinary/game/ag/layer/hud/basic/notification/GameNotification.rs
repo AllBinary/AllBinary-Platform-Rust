@@ -38,6 +38,19 @@ pub struct GameNotification {
     pub timeList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
     pub colorList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameNotification
+impl crate::java::lang::JavaCycles::JavaTrace for GameNotification {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.stringList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.timeList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.colorList, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.stringList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.timeList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.colorList);
+    }
+}
 
 pub static GameNotification_NULL_GAME_NOTIFICATION_EVENT: crate::JavaStatic<Option<Rc<RefCell<GameNotificationEvent>>>> = crate::JavaStatic::new(|| GameNotificationEvent::new(crate::java_into_object(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone()), ({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), Some((0) as i32), ({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field }).clone(), ({ let java_field = jcall!(BooleanFactory::getInstance()).FALSE.clone(); java_field }).clone()));
 
@@ -60,7 +73,7 @@ impl GameNotification {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

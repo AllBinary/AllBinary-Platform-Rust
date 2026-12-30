@@ -38,6 +38,31 @@ pub struct GraphicsFeatureFactory {
     pub VECTOR_GRAPHICS: Option<Rc<RefCell<GraphicsFeature>>>,
     pub VECTOR_TO_IMAGE_GRAPHICS: Option<Rc<RefCell<GraphicsFeature>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GraphicsFeatureFactory
+impl crate::java::lang::JavaCycles::JavaTrace for GraphicsFeatureFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NONE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.TRANSPARENT_IMAGE_CREATION, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.IMAGE_GRAPHICS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.IMAGE_ROTATION_ON_THE_FLY, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.IMAGE_TO_ARRAY_GRAPHICS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SPRITE_QUARTER_ROTATION_GRAPHICS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SPRITE_FULL_GRAPHICS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.VECTOR_GRAPHICS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.VECTOR_TO_IMAGE_GRAPHICS, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NONE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.TRANSPARENT_IMAGE_CREATION);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.IMAGE_GRAPHICS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.IMAGE_ROTATION_ON_THE_FLY);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.IMAGE_TO_ARRAY_GRAPHICS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SPRITE_QUARTER_ROTATION_GRAPHICS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SPRITE_FULL_GRAPHICS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.VECTOR_GRAPHICS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.VECTOR_TO_IMAGE_GRAPHICS);
+    }
+}
 
 pub static GraphicsFeatureFactory_instance: crate::JavaStatic<Option<Rc<RefCell<GraphicsFeatureFactory>>>> = crate::JavaStatic::new(|| GraphicsFeatureFactory::new());
 
@@ -78,7 +103,7 @@ impl GraphicsFeatureFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
 }
 

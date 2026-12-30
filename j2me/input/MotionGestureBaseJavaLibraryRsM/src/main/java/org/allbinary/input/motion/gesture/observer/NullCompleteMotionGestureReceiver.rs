@@ -33,6 +33,15 @@ macro_rules! jcall {
 pub struct NullCompleteMotionGestureReceiver {
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullCompleteMotionGestureReceiver
+impl crate::java::lang::JavaCycles::JavaTrace for NullCompleteMotionGestureReceiver {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+    }
+}
 
 impl CompleteMotionGestureListenerInterface for NullCompleteMotionGestureReceiver {
     fn onMotionGestureCompleted(&mut self, mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) { Self::onMotionGestureCompleted(self, list) }
@@ -56,7 +65,7 @@ impl NullCompleteMotionGestureReceiver {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

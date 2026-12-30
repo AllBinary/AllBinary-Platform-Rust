@@ -33,6 +33,17 @@ pub struct CommonButtons {
     pub NORMAL_BUTTON: Option<Rc<RefCell<Rectangle>>>,
     pub LARGE_BUTTON: Option<Rc<RefCell<Rectangle>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CommonButtons
+impl crate::java::lang::JavaCycles::JavaTrace for CommonButtons {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NORMAL_BUTTON, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LARGE_BUTTON, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NORMAL_BUTTON);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LARGE_BUTTON);
+    }
+}
 
 pub static CommonButtons_instance: crate::JavaStatic<Option<Rc<RefCell<CommonButtons>>>> = crate::JavaStatic::new(|| CommonButtons::new());
 
@@ -75,7 +86,7 @@ impl CommonButtons {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
 }
 

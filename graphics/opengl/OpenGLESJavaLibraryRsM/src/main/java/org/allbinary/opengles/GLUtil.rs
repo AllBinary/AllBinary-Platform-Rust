@@ -33,6 +33,15 @@ pub struct GLUtil {
     pub BYTES_PER_FLOAT: i32,
     pub NULL_FLOAT_BUFFER: Option<Rc<RefCell<FloatBuffer>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GLUtil
+impl crate::java::lang::JavaCycles::JavaTrace for GLUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NULL_FLOAT_BUFFER, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NULL_FLOAT_BUFFER);
+    }
+}
 
 pub static GLUtil_instance: crate::JavaStatic<Option<Rc<RefCell<GLUtil>>>> = crate::JavaStatic::new(|| GLUtil::new());
 
@@ -53,7 +62,7 @@ impl GLUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

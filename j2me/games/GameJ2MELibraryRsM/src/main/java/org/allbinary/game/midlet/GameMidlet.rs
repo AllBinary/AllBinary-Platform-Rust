@@ -150,6 +150,51 @@ pub struct GameMidlet {
     pub resized: bool,
     pub startedBefore: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameMidlet
+impl crate::java::lang::JavaCycles::JavaTrace for GameMidlet {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.enumerationUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicColorFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.features, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.midletStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.myCommandsFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameAdStateFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameStateFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.tsUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.aboutCommandProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.webCommandProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameMidletStateFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameStartTimeHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.fullScreenUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.debugInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.allbinaryGameCanvasRunnableInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.thread, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.loadGameForm, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.enumerationUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicColorFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.features);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.midletStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.myCommandsFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameAdStateFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameStateFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.tsUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.aboutCommandProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.webCommandProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameMidletStateFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameStartTimeHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.fullScreenUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.debugInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.allbinaryGameCanvasRunnableInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.thread);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.loadGameForm);
+    }
+}
 
 impl CommandListener for GameMidlet {
     fn commandAction(&mut self, mut command: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>, mut displayable: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn>>>) { Self::commandAction(self, command, displayable) }
@@ -204,7 +249,7 @@ impl GameMidlet {
     }
 
     pub fn new(mut clientInformationFactory: Option<Rc<RefCell<dyn crate::org::allbinary::logic::system::security::licensing::ClientInformationFactory::ClientInformationFactoryDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(clientInformationFactory);
         this
     }

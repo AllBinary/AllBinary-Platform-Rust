@@ -29,6 +29,13 @@ macro_rules! jcall {
 
 pub struct PlatformKeyFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PlatformKeyFactory
+impl crate::java::lang::JavaCycles::JavaTrace for PlatformKeyFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut PlatformKeyFactory_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 

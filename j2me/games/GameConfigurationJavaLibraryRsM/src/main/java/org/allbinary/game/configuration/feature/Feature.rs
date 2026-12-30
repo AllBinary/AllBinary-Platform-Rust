@@ -31,6 +31,13 @@ macro_rules! jcall {
 pub struct Feature {
     pub name: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Feature
+impl crate::java::lang::JavaCycles::JavaTrace for Feature {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut Feature_hashtable: std::cell::LazyCell<Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>> = std::cell::LazyCell::new(|| jcall!(StdUtil::getInstance()).createHashtable());
 

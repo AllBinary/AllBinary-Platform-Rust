@@ -42,6 +42,17 @@ pub struct DefaultGameInitializationListener {
     pub swtJOGLProcessor: Option<Rc<RefCell<SWTJOGLProcessor>>>,
     pub firstTime: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DefaultGameInitializationListener
+impl crate::java::lang::JavaCycles::JavaTrace for DefaultGameInitializationListener {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.swtJOGLProcessor, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.swtJOGLProcessor);
+    }
+}
 
 impl GameInitializedListenerInterface for DefaultGameInitializationListener {
     fn onGameInitialized(&mut self, mut gameInitializedEvent: Option<Rc<RefCell<GameInitializedEvent>>>) { Self::onGameInitialized(self, gameInitializedEvent) }
@@ -72,7 +83,7 @@ impl DefaultGameInitializationListener {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))));
             let mut gameInitializedEventHandler: Option<Rc<RefCell<GameInitializedEventHandler>>> = GameInitializedEventHandler::getInstance();
             jcall!(gameInitializedEventHandler).addListenerInterface(this.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface>>));
         this

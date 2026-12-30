@@ -29,6 +29,13 @@ pub struct GDResources {
     pub resourceStringArray: Vec<String>,
     pub currentLayoutRequiredTotal: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDResources
+impl crate::java::lang::JavaCycles::JavaTrace for GDResources {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static GDResources_instance: crate::JavaStatic<Option<Rc<RefCell<GDResources>>>> = crate::JavaStatic::new(|| GDResources::new());
 

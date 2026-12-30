@@ -45,6 +45,17 @@ pub struct OpenGLESGL11ExtImage {
     pub a: i32,
     pub rectangle: Vec<i32>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLESGL11ExtImage
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLESGL11ExtImage {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+    }
+}
 
 
 impl OpenGLESGL11ExtImage {
@@ -65,7 +76,7 @@ impl OpenGLESGL11ExtImage {
     }
 
     pub fn new(mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut bitmapFactory: Option<Rc<RefCell<dyn crate::org::allbinary::platform::graphics::PlatformBitmapBaseFactory::PlatformBitmapBaseFactoryDyn>>>, mut textureFactory: Option<Rc<RefCell<dyn crate::org::allbinary::platform::opengles::PlatformTextureBaseFactory::PlatformTextureBaseFactoryDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(image, bitmapFactory, textureFactory))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(image, bitmapFactory, textureFactory))))
     }
     
 

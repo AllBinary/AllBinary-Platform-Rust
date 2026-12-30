@@ -33,6 +33,15 @@ macro_rules! jcall {
 pub struct AllBinaryEventObject {
     pub source: Option<Rc<RefCell<Box<dyn std::any::Any>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AllBinaryEventObject
+impl crate::java::lang::JavaCycles::JavaTrace for AllBinaryEventObject {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.source, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.source);
+    }
+}
 
 pub static AllBinaryEventObject_NULL_EVENT: crate::JavaStatic<Option<Rc<RefCell<dyn AllBinaryEventObjectDyn>>>> = crate::JavaStatic::new(|| AllBinaryEventObject::new({ let java_argument = crate::java_into_object(({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone()); java_argument }).map(|reference| reference as Rc<RefCell<dyn AllBinaryEventObjectDyn>>));
 
@@ -52,7 +61,7 @@ impl AllBinaryEventObject {
     }
 
     pub fn new(mut anyType: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(anyType))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(anyType))))
     }
     
 

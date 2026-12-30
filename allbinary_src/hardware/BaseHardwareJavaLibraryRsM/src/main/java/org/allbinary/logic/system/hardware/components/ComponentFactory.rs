@@ -42,6 +42,39 @@ pub struct ComponentFactory {
     pub Class: Option<Rc<RefCell<Component>>>,
     pub UNKNOWN: Option<Rc<RefCell<Component>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ComponentFactory
+impl crate::java::lang::JavaCycles::JavaTrace for ComponentFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.VGA, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.IDE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SCSI, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.BRIDGE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ETHERNET, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.USB, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.MULTIMEDIA, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.PCI, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.RAID, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SMBUS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.PIC, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.Class, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.UNKNOWN, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.VGA);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.IDE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SCSI);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.BRIDGE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ETHERNET);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.USB);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.MULTIMEDIA);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.PCI);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.RAID);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SMBUS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.PIC);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.Class);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.UNKNOWN);
+    }
+}
 
 pub static ComponentFactory_instance: crate::JavaStatic<Option<Rc<RefCell<ComponentFactory>>>> = crate::JavaStatic::new(|| ComponentFactory::new());
 
@@ -84,7 +117,7 @@ impl ComponentFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

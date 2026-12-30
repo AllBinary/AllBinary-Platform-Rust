@@ -45,6 +45,19 @@ pub struct TestingInputSingleton {
     pub inputProcessorArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>>>,
     pub testInputPaintable: Option<Rc<RefCell<dyn PaintableInterface>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TestingInputSingleton
+impl crate::java::lang::JavaCycles::JavaTrace for TestingInputSingleton {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.inputProcessorArray, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.testInputPaintable, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.inputProcessorArray);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.testInputPaintable);
+    }
+}
 
 pub static TestingInputSingleton_instance: crate::JavaStatic<Option<Rc<RefCell<TestingInputSingleton>>>> = crate::JavaStatic::new(|| TestingInputSingleton::new());
 impl GameInputInterface for TestingInputSingleton {
@@ -113,7 +126,7 @@ impl TestingInputSingleton {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -210,6 +223,19 @@ pub struct TestingInputSingletonAnonymous1 {
     pub jouter: *mut TestingInputSingleton,
     pub jouter_rc: Option<Rc<RefCell<TestingInputSingleton>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TestingInputSingletonAnonymous1
+impl crate::java::lang::JavaCycles::JavaTrace for TestingInputSingletonAnonymous1 {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.testInputInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.jouter_rc, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.testInputInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.jouter_rc);
+    }
+}
 
 
 impl TestingInputSingletonAnonymous1 {
@@ -227,7 +253,7 @@ impl TestingInputSingletonAnonymous1 {
         }
 
         pub fn new(jouter: *mut TestingInputSingleton, jouter_rc: Option<Rc<RefCell<TestingInputSingleton>>>, mut testInputInterface: Option<Rc<RefCell<dyn TestInputInterface>>>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), testInputInterface))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), testInputInterface))))
         }
         
 
@@ -257,6 +283,19 @@ pub struct TestingInputSingletonAnonymous2 {
     pub jouter: *mut TestingInputSingleton,
     pub jouter_rc: Option<Rc<RefCell<TestingInputSingleton>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TestingInputSingletonAnonymous2
+impl crate::java::lang::JavaCycles::JavaTrace for TestingInputSingletonAnonymous2 {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.testInputInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.jouter_rc, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.testInputInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.jouter_rc);
+    }
+}
 
 
 impl TestingInputSingletonAnonymous2 {
@@ -274,7 +313,7 @@ impl TestingInputSingletonAnonymous2 {
         }
 
         pub fn new(jouter: *mut TestingInputSingleton, jouter_rc: Option<Rc<RefCell<TestingInputSingleton>>>, mut testInputInterface: Option<Rc<RefCell<dyn TestInputInterface>>>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), testInputInterface))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), testInputInterface))))
         }
         
 
@@ -304,6 +343,19 @@ pub struct TestingInputSingletonAnonymous3 {
     pub jouter: *mut TestingInputSingleton,
     pub jouter_rc: Option<Rc<RefCell<TestingInputSingleton>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TestingInputSingletonAnonymous3
+impl crate::java::lang::JavaCycles::JavaTrace for TestingInputSingletonAnonymous3 {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.testInputInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.jouter_rc, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.testInputInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.jouter_rc);
+    }
+}
 
 
 impl TestingInputSingletonAnonymous3 {
@@ -321,7 +373,7 @@ impl TestingInputSingletonAnonymous3 {
         }
 
         pub fn new(jouter: *mut TestingInputSingleton, jouter_rc: Option<Rc<RefCell<TestingInputSingleton>>>, mut testInputInterface: Option<Rc<RefCell<dyn TestInputInterface>>>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), testInputInterface))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), testInputInterface))))
         }
         
 
@@ -351,6 +403,19 @@ pub struct TestingInputSingletonAnonymous4 {
     pub jouter: *mut TestingInputSingleton,
     pub jouter_rc: Option<Rc<RefCell<TestingInputSingleton>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TestingInputSingletonAnonymous4
+impl crate::java::lang::JavaCycles::JavaTrace for TestingInputSingletonAnonymous4 {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.testInputInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.jouter_rc, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.testInputInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.jouter_rc);
+    }
+}
 
 
 impl TestingInputSingletonAnonymous4 {
@@ -368,7 +433,7 @@ impl TestingInputSingletonAnonymous4 {
         }
 
         pub fn new(jouter: *mut TestingInputSingleton, jouter_rc: Option<Rc<RefCell<TestingInputSingleton>>>, mut testInputInterface: Option<Rc<RefCell<dyn TestInputInterface>>>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), testInputInterface))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), testInputInterface))))
         }
         
 
@@ -398,6 +463,19 @@ pub struct TestingInputSingletonAnonymous5 {
     pub jouter: *mut TestingInputSingleton,
     pub jouter_rc: Option<Rc<RefCell<TestingInputSingleton>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TestingInputSingletonAnonymous5
+impl crate::java::lang::JavaCycles::JavaTrace for TestingInputSingletonAnonymous5 {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.testInputInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.jouter_rc, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.testInputInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.jouter_rc);
+    }
+}
 
 
 impl TestingInputSingletonAnonymous5 {
@@ -415,7 +493,7 @@ impl TestingInputSingletonAnonymous5 {
         }
 
         pub fn new(jouter: *mut TestingInputSingleton, jouter_rc: Option<Rc<RefCell<TestingInputSingleton>>>, mut testInputInterface: Option<Rc<RefCell<dyn TestInputInterface>>>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), testInputInterface))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), testInputInterface))))
         }
         
 
@@ -445,6 +523,19 @@ pub struct TestingInputSingletonAnonymous6 {
     pub jouter: *mut TestingInputSingleton,
     pub jouter_rc: Option<Rc<RefCell<TestingInputSingleton>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TestingInputSingletonAnonymous6
+impl crate::java::lang::JavaCycles::JavaTrace for TestingInputSingletonAnonymous6 {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.testInputInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.jouter_rc, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.testInputInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.jouter_rc);
+    }
+}
 
 
 impl TestingInputSingletonAnonymous6 {
@@ -462,7 +553,7 @@ impl TestingInputSingletonAnonymous6 {
         }
 
         pub fn new(jouter: *mut TestingInputSingleton, jouter_rc: Option<Rc<RefCell<TestingInputSingleton>>>, mut testInputInterface: Option<Rc<RefCell<dyn TestInputInterface>>>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), testInputInterface))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), testInputInterface))))
         }
         
 

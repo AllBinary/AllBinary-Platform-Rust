@@ -41,6 +41,21 @@ pub struct IndependentVectorExplosionRotationAnimationFactory {
     pub vectorAnimationFactoryInterface: Option<Rc<RefCell<dyn VectorAnimationFactoryInterface>>>,
     pub vectorExplosionGenerator: Option<Rc<RefCell<VectorExplosionGenerator>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of IndependentVectorExplosionRotationAnimationFactory
+impl crate::java::lang::JavaCycles::JavaTrace for IndependentVectorExplosionRotationAnimationFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.vectorInfo, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicColor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.vectorAnimationFactoryInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.vectorExplosionGenerator, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.vectorInfo);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicColor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.vectorAnimationFactoryInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.vectorExplosionGenerator);
+    }
+}
 
 impl ProceduralAnimationInterfaceFactoryInterface for IndependentVectorExplosionRotationAnimationFactory {
     fn getInstanceAnimation(&mut self, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> { Self::getInstanceAnimation(self, animationInterface) }
@@ -73,7 +88,7 @@ impl IndependentVectorExplosionRotationAnimationFactory {
     }
 
     pub fn new(mut vectorInfo: Option<Rc<RefCell<VectorInfo>>>, mut basicColor: Option<Rc<RefCell<BasicColor>>>, mut vectorAnimationFactoryInterface: Option<Rc<RefCell<dyn VectorAnimationFactoryInterface>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(vectorInfo, basicColor, vectorAnimationFactoryInterface)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(vectorInfo, basicColor, vectorAnimationFactoryInterface)))))
     }
     
 

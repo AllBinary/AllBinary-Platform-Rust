@@ -44,6 +44,25 @@ pub struct BasicVelocityProperties {
     pub axisMathVectorUtil: Option<Rc<RefCell<AxisMathVectorUtil>>>,
     pub directionUtil: Option<Rc<RefCell<DirectionUtil>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicVelocityProperties
+impl crate::java::lang::JavaCycles::JavaTrace for BasicVelocityProperties {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.velocityXBasicDecimal, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.velocityYBasicDecimal, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.velocityZBasicDecimal, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.axisMathVectorUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.directionUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.velocityXBasicDecimal);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.velocityYBasicDecimal);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.velocityZBasicDecimal);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.axisMathVectorUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.directionUtil);
+    }
+}
 
 impl BasicVelocityInterface for BasicVelocityProperties {
     fn getVelocityXBasicDecimalP(&mut self) -> Option<Rc<RefCell<BasicDecimal>>> { Self::getVelocityXBasicDecimalP(self) }
@@ -82,7 +101,7 @@ impl BasicVelocityProperties {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

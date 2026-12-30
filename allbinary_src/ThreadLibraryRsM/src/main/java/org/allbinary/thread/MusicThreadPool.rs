@@ -33,6 +33,15 @@ macro_rules! jcall {
 pub struct MusicThreadPool {
     pub base: ThreadPool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MusicThreadPool
+impl crate::java::lang::JavaCycles::JavaTrace for MusicThreadPool {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 pub static MusicThreadPool_THREAD_POOL: crate::JavaStatic<Option<Rc<RefCell<dyn crate::org::allbinary::thread::ThreadPool::ThreadPoolDyn>>>> = crate::JavaStatic::new(|| ThreadPool::new(String::from("Music"), 2, crate::org::allbinary::thread::ThreadPool::ThreadPool_NORMAL_PRIORITY.with(Clone::clone).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::thread::ThreadPool::ThreadPoolDyn>>));
 
@@ -53,7 +62,7 @@ impl MusicThreadPool {
     }
 
     pub fn new(mut poolName: String, mut numThreads: i32, mut priority: i32) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(poolName, numThreads, priority)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(poolName, numThreads, priority)))))
     }
     
 

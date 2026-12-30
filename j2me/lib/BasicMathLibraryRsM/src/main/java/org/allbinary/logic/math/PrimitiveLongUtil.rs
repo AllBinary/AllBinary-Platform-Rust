@@ -39,6 +39,17 @@ pub struct PrimitiveLongUtil {
     pub currentTotalDigits: i32,
     pub primitiveLongSingleton: Option<Rc<RefCell<PrimitiveLongSingleton>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PrimitiveLongUtil
+impl crate::java::lang::JavaCycles::JavaTrace for PrimitiveLongUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.primitiveLongSingleton, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.primitiveLongSingleton);
+    }
+}
 
 
 impl PrimitiveLongUtil {
@@ -79,7 +90,7 @@ impl PrimitiveLongUtil {
     }
 
     pub fn new(mut powerOfTen: i32, mut unused: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(powerOfTen, unused))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(powerOfTen, unused))))
     }
     
 

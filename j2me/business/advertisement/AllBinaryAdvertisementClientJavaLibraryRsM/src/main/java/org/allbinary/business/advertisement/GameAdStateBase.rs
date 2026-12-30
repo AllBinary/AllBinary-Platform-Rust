@@ -38,6 +38,17 @@ pub struct GameAdStateBase {
     pub advertisementsP: Option<Rc<RefCell<Advertisements>>>,
     pub okayToShowAdsP: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameAdStateBase
+impl crate::java::lang::JavaCycles::JavaTrace for GameAdStateBase {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.adConfigurationP, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.advertisementsP, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.adConfigurationP);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.advertisementsP);
+    }
+}
 
 
 impl GameAdStateBase {
@@ -59,7 +70,7 @@ impl GameAdStateBase {
     }
 
     pub fn new(mut adConfiguration: Option<Rc<RefCell<dyn crate::org::allbinary::business::advertisement::AdConfiguration::AdConfigurationDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(adConfiguration)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(adConfiguration)))))
     }
     
 

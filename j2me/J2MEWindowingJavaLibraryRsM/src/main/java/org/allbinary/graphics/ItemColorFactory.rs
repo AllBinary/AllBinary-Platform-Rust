@@ -30,6 +30,13 @@ pub struct ItemColorFactory {
     pub PAINT: i32,
     pub TEXT_FIELD_NO_FOCUS: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ItemColorFactory
+impl crate::java::lang::JavaCycles::JavaTrace for ItemColorFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ItemColorFactory_instance: crate::JavaStatic<Option<Rc<RefCell<ItemColorFactory>>>> = crate::JavaStatic::new(|| ItemColorFactory::new());
 

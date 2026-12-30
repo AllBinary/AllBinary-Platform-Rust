@@ -29,6 +29,13 @@ macro_rules! jcall {
 
 pub struct CanvasUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CanvasUtil
+impl crate::java::lang::JavaCycles::JavaTrace for CanvasUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl CanvasUtil {

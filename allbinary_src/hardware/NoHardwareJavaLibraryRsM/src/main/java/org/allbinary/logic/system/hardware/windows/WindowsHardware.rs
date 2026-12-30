@@ -45,6 +45,13 @@ macro_rules! jcall {
 
 pub struct WindowsHardware {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of WindowsHardware
+impl crate::java::lang::JavaCycles::JavaTrace for WindowsHardware {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl HardwareInterface for WindowsHardware {
     fn getComponent(&mut self, mut index: i32) -> Option<Rc<RefCell<dyn HardwareComponentInterface>>> { Self::getComponent(self, index) }

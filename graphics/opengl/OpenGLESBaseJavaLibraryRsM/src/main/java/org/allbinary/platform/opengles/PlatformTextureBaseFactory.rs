@@ -31,6 +31,15 @@ macro_rules! jcall {
 pub struct PlatformTextureBaseFactory {
     pub commonStrings: Option<Rc<RefCell<CommonStrings>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PlatformTextureBaseFactory
+impl crate::java::lang::JavaCycles::JavaTrace for PlatformTextureBaseFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+    }
+}
 
 pub static PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORY: crate::JavaStatic<Option<Rc<RefCell<dyn PlatformTextureBaseFactoryDyn>>>> = crate::JavaStatic::new(|| PlatformTextureBaseFactory::new().map(|reference| reference as Rc<RefCell<dyn PlatformTextureBaseFactoryDyn>>));
 
@@ -49,7 +58,7 @@ impl PlatformTextureBaseFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

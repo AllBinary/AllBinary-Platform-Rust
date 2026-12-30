@@ -29,6 +29,13 @@ macro_rules! jcall {
 
 pub struct NullPriorityRunnable {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullPriorityRunnable
+impl crate::java::lang::JavaCycles::JavaTrace for NullPriorityRunnable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl PriorityRunnable for NullPriorityRunnable {
     fn getPriority(&mut self) -> i32 { Self::getPriority(self) }

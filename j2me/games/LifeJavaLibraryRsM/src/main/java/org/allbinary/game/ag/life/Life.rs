@@ -33,6 +33,13 @@ pub struct Life {
     pub startLives: i16,
     pub maxlives: i16,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Life
+impl crate::java::lang::JavaCycles::JavaTrace for Life {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static Life_NO_LIFE: crate::JavaStatic<Option<Rc<RefCell<Life>>>> = crate::JavaStatic::new(|| Life::createLife());
 impl LifeInterface for Life {

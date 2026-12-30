@@ -31,6 +31,15 @@ macro_rules! jcall {
 pub struct CurrentlyPressedTouchButtonSingleton {
     pub list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CurrentlyPressedTouchButtonSingleton
+impl crate::java::lang::JavaCycles::JavaTrace for CurrentlyPressedTouchButtonSingleton {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.list, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.list);
+    }
+}
 
 pub static CurrentlyPressedTouchButtonSingleton_instance: crate::JavaStatic<Option<Rc<RefCell<dyn CurrentlyPressedTouchButtonSingletonDyn>>>> = crate::JavaStatic::new(|| CurrentlyPressedTouchButtonSingleton::new().map(|reference| reference as Rc<RefCell<dyn CurrentlyPressedTouchButtonSingletonDyn>>));
 
@@ -55,7 +64,7 @@ impl CurrentlyPressedTouchButtonSingleton {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

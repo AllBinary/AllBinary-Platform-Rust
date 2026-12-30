@@ -30,6 +30,13 @@ macro_rules! jcall {
 
 pub struct PlatformAssetManager {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PlatformAssetManager
+impl crate::java::lang::JavaCycles::JavaTrace for PlatformAssetManager {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static PlatformAssetManager_instance: crate::JavaStatic<Option<Rc<RefCell<PlatformAssetManager>>>> = crate::JavaStatic::new(|| PlatformAssetManager::new());
 

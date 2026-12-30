@@ -33,6 +33,13 @@ macro_rules! jcall {
 //OpenGLNone
 pub struct SWTJOGLProcessor {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SWTJOGLProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for SWTJOGLProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static SWTJOGLProcessor_instance: crate::JavaStatic<Option<Rc<RefCell<SWTJOGLProcessor>>>> = crate::JavaStatic::new(|| SWTJOGLProcessor::new());
 impl Runnable for SWTJOGLProcessor {

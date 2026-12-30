@@ -19,6 +19,13 @@ pub struct ScreenInfo {
     pub MEDIUM_WIDTH: i32,
     pub MEDIUM_HEIGHT: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ScreenInfo
+impl crate::java::lang::JavaCycles::JavaTrace for ScreenInfo {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ScreenInfo_instance: crate::JavaStatic<Option<Rc<RefCell<ScreenInfo>>>> = crate::JavaStatic::new(|| ScreenInfo::new());
 

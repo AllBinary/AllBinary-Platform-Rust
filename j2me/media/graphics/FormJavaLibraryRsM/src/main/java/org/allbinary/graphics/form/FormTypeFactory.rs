@@ -35,6 +35,21 @@ pub struct FormTypeFactory {
     pub HORIZONTAL_FORM: Option<Rc<RefCell<FormType>>>,
     pub VERTICAL_CENTER_FORM: Option<Rc<RefCell<FormType>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of FormTypeFactory
+impl crate::java::lang::JavaCycles::JavaTrace for FormTypeFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NULL_FORM_TYPE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.TEMP_HORIZONTAL_FORM, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.HORIZONTAL_FORM, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.VERTICAL_CENTER_FORM, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NULL_FORM_TYPE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.TEMP_HORIZONTAL_FORM);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.HORIZONTAL_FORM);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.VERTICAL_CENTER_FORM);
+    }
+}
 
 pub static FormTypeFactory_instance: crate::JavaStatic<Option<Rc<RefCell<FormTypeFactory>>>> = crate::JavaStatic::new(|| FormTypeFactory::new());
 
@@ -61,7 +76,7 @@ impl FormTypeFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

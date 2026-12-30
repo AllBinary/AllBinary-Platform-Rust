@@ -37,6 +37,17 @@ pub struct SaveHighScoreRunnable {
     pub isLast: bool,
     pub textBox: Option<Rc<RefCell<HighScoreTextBox>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SaveHighScoreRunnable
+impl crate::java::lang::JavaCycles::JavaTrace for SaveHighScoreRunnable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.progressCanvas, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.textBox, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.progressCanvas);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.textBox);
+    }
+}
 
 impl Runnable for SaveHighScoreRunnable {
     fn run(&mut self) { Self::run(self) }
@@ -62,7 +73,7 @@ impl SaveHighScoreRunnable {
     }
 
     pub fn new(mut isLast: bool, mut textBox: Option<Rc<RefCell<HighScoreTextBox>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(isLast, textBox))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(isLast, textBox))))
     }
     
 

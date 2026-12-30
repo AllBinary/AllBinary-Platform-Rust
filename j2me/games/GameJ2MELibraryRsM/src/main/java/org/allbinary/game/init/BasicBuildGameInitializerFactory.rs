@@ -29,6 +29,13 @@ macro_rules! jcall {
 
 pub struct BasicBuildGameInitializerFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicBuildGameInitializerFactory
+impl crate::java::lang::JavaCycles::JavaTrace for BasicBuildGameInitializerFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY: std::cell::LazyCell<Option<Rc<RefCell<dyn BasicBuildGameInitializerFactoryDyn>>>> = std::cell::LazyCell::new(|| BasicBuildGameInitializerFactory::new().map(|reference| reference as Rc<RefCell<dyn BasicBuildGameInitializerFactoryDyn>>));
 impl GameInitializationInterfaceFactoryInterface for BasicBuildGameInitializerFactory {

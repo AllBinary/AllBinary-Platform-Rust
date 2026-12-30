@@ -39,6 +39,19 @@ pub struct CompleteMotionGestureInputEvent {
     pub name: String,
     pub motionGestureInput: Option<Rc<RefCell<MotionGestureInput>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CompleteMotionGestureInputEvent
+impl crate::java::lang::JavaCycles::JavaTrace for CompleteMotionGestureInputEvent {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.motionGestureInput, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.motionGestureInput);
+    }
+}
 
 impl CompleteMotionGestureInputInterface for CompleteMotionGestureInputEvent {
 }
@@ -76,7 +89,7 @@ impl CompleteMotionGestureInputEvent {
     }
 
     pub fn new(mut name: String, mut motionGestureInput: Option<Rc<RefCell<MotionGestureInput>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(name, motionGestureInput))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(name, motionGestureInput))))
     }
     
 

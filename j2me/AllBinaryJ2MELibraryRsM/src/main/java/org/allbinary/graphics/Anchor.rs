@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct Anchor {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Anchor
+impl crate::java::lang::JavaCycles::JavaTrace for Anchor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut Anchor_TOP_LEFT: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| crate::javax::microedition::lcdui::Graphics::Graphics_TOP.with(Clone::clone) & crate::javax::microedition::lcdui::Graphics::Graphics_LEFT.with(Clone::clone));
 

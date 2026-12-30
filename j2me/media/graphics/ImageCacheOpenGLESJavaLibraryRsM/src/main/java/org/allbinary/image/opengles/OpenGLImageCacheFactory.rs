@@ -30,6 +30,13 @@ macro_rules! jcall {
 //ImageCacheOpenGLESJavaLibrary
 pub struct OpenGLImageCacheFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLImageCacheFactory
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLImageCacheFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static OpenGLImageCacheFactory_IMAGE_CACHE: crate::JavaStatic<Option<Rc<RefCell<dyn crate::org::allbinary::image::ImageCache::ImageCacheDyn>>>> = crate::JavaStatic::new(|| OpenGLImageCache::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::image::ImageCache::ImageCacheDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::image::ImageCache::ImageCacheDyn>>));
 

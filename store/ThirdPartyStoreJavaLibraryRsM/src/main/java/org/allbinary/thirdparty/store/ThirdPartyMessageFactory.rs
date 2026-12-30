@@ -30,6 +30,13 @@ pub struct ThirdPartyMessageFactory {
     pub NOT_AUTHORIZED: String,
     pub LINKAGE_ERROR: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ThirdPartyMessageFactory
+impl crate::java::lang::JavaCycles::JavaTrace for ThirdPartyMessageFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ThirdPartyMessageFactory_instance: crate::JavaStatic<Option<Rc<RefCell<ThirdPartyMessageFactory>>>> = crate::JavaStatic::new(|| ThirdPartyMessageFactory::new());
 

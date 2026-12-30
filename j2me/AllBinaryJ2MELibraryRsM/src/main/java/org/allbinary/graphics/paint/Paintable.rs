@@ -30,6 +30,13 @@ macro_rules! jcall {
 
 pub struct Paintable {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Paintable
+impl crate::java::lang::JavaCycles::JavaTrace for Paintable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl PaintableInterface for Paintable {
     fn paint(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::paint(self, graphics) }

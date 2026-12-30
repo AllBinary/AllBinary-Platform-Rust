@@ -29,6 +29,13 @@ pub struct FileExtensionData {
     pub DOT_JAVA_SOURCE: String,
     pub JAVA_SOURCE: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of FileExtensionData
+impl crate::java::lang::JavaCycles::JavaTrace for FileExtensionData {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static FileExtensionData_instance: crate::JavaStatic<Option<Rc<RefCell<FileExtensionData>>>> = crate::JavaStatic::new(|| FileExtensionData::new());
 

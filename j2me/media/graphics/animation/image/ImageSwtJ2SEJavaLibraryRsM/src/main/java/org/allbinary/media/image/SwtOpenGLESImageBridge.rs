@@ -20,6 +20,13 @@ macro_rules! jcall {
 // Shares image operations between the SWT and OpenGL implementations. 
 pub struct SwtOpenGLESImageBridge {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SwtOpenGLESImageBridge
+impl crate::java::lang::JavaCycles::JavaTrace for SwtOpenGLESImageBridge {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl SwtOpenGLESImageBridge {

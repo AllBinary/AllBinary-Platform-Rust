@@ -29,6 +29,13 @@ macro_rules! jcall {
 
 pub struct VectorUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of VectorUtil
+impl crate::java::lang::JavaCycles::JavaTrace for VectorUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static VectorUtil_instance: crate::JavaStatic<Option<Rc<RefCell<VectorUtil>>>> = crate::JavaStatic::new(|| VectorUtil::new());
 

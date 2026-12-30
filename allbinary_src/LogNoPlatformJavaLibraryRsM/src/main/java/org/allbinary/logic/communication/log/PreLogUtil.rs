@@ -30,6 +30,13 @@ macro_rules! jcall {
 //NoPlatform
 pub struct PreLogUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PreLogUtil
+impl crate::java::lang::JavaCycles::JavaTrace for PreLogUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl PreLogUtil {

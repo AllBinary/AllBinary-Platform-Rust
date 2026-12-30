@@ -37,6 +37,17 @@ pub struct BasicCryptUtil {
     pub tsUtil: Option<Rc<RefCell<TsUtil>>>,
     pub XML_START: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicCryptUtil
+impl crate::java::lang::JavaCycles::JavaTrace for BasicCryptUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.tsUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.tsUtil);
+    }
+}
 
 pub static BasicCryptUtil_instance: crate::JavaStatic<Option<Rc<RefCell<BasicCryptUtil>>>> = crate::JavaStatic::new(|| BasicCryptUtil::new());
 
@@ -59,7 +70,7 @@ impl BasicCryptUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

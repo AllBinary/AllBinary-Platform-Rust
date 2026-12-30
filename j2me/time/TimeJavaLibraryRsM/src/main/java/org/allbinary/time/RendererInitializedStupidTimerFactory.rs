@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct RendererInitializedStupidTimerFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of RendererInitializedStupidTimerFactory
+impl crate::java::lang::JavaCycles::JavaTrace for RendererInitializedStupidTimerFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static RendererInitializedStupidTimerFactory_instance: crate::JavaStatic<Option<Rc<RefCell<StupidTimer>>>> = crate::JavaStatic::new(|| StupidTimer::new());
 

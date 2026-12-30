@@ -31,6 +31,13 @@ pub struct VectorInfo {
     pub points: Vec<Vec<i32>>,
     pub totalFrames: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of VectorInfo
+impl crate::java::lang::JavaCycles::JavaTrace for VectorInfo {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl VectorInfo {

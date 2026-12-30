@@ -46,6 +46,23 @@ pub struct BasicWeaponPart {
     pub scoreableInterface: Option<Rc<RefCell<dyn ScoreableInterface>>>,
     pub relativeRelationship: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::RelativeRelationship::RelativeRelationshipDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicWeaponPart
+impl crate::java::lang::JavaCycles::JavaTrace for BasicWeaponPart {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.animationInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ownerLayerInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.weaponProperties, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.scoreableInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.relativeRelationship, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.animationInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ownerLayerInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.weaponProperties);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.scoreableInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.relativeRelationship);
+    }
+}
 
 pub static BasicWeaponPart_NULL_BASIC_WEAPON_PART: crate::JavaStatic<Option<Rc<RefCell<dyn BasicWeaponPartDyn>>>> = crate::JavaStatic::new(|| BasicWeaponPart::createBasicWeaponPart({ let java_argument = jcall!(NullAnimationFactory::getFactoryInstance()).getInstance(0); java_argument }));
 impl PartInterface for BasicWeaponPart {
@@ -93,7 +110,7 @@ impl BasicWeaponPart {
     }
 
     pub fn new(mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut sourceLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut weaponProperties: Option<Rc<RefCell<WeaponProperties>>>, mut scoreableInterface: Option<Rc<RefCell<dyn ScoreableInterface>>>, mut relativeRelationship: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::RelativeRelationship::RelativeRelationshipDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(animationInterface, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship);
         this
     }

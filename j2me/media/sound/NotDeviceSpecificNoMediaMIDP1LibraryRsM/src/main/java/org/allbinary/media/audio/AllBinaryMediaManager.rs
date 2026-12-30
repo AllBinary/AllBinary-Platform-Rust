@@ -38,6 +38,13 @@ macro_rules! jcall {
 //NotDeviceSpecificNoMediaMIDP1Library
 pub struct AllBinaryMediaManager {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AllBinaryMediaManager
+impl crate::java::lang::JavaCycles::JavaTrace for AllBinaryMediaManager {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static AllBinaryMediaManager_THIS: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("AllBinaryMediaManagerNoMediaMIDP1"));
 

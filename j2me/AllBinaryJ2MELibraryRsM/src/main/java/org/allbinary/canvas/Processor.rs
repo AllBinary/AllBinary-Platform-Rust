@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct Processor {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Processor
+impl crate::java::lang::JavaCycles::JavaTrace for Processor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static Processor_SINGLETON: crate::JavaStatic<Option<Rc<RefCell<dyn ProcessorDyn>>>> = crate::JavaStatic::new(|| Processor::new().map(|reference| reference as Rc<RefCell<dyn ProcessorDyn>>));
 

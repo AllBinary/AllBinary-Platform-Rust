@@ -32,6 +32,13 @@ pub struct ExceptionUtil {
     pub PRETEND_EXCEPTION: String,
     pub NONE: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ExceptionUtil
+impl crate::java::lang::JavaCycles::JavaTrace for ExceptionUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ExceptionUtil_instance: crate::JavaStatic<Option<Rc<RefCell<ExceptionUtil>>>> = crate::JavaStatic::new(|| ExceptionUtil::new());
 

@@ -34,6 +34,13 @@ macro_rules! jcall {
 //ArkTs does not have this.  So this is for the ArkTs build.
 pub struct EnumerationUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of EnumerationUtil
+impl crate::java::lang::JavaCycles::JavaTrace for EnumerationUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static EnumerationUtil_instance: crate::JavaStatic<Option<Rc<RefCell<EnumerationUtil>>>> = crate::JavaStatic::new(|| EnumerationUtil::new());
 

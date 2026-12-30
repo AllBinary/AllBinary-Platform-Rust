@@ -37,6 +37,15 @@ macro_rules! jcall {
 pub struct LifeLayer {
     pub base: AllBinaryLayer,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LifeLayer
+impl crate::java::lang::JavaCycles::JavaTrace for LifeLayer {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 impl LifeVisitorInterface for LifeLayer {
     fn visit(&mut self, mut lifeInterface: Option<Rc<RefCell<Life>>>) { Self::visit(self, lifeInterface) }
@@ -92,7 +101,7 @@ impl LifeLayer {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
         this
     }

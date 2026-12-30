@@ -27,6 +27,13 @@ macro_rules! jcall {
 
 pub struct J2MEUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of J2MEUtil
+impl crate::java::lang::JavaCycles::JavaTrace for J2MEUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl J2MEUtil {

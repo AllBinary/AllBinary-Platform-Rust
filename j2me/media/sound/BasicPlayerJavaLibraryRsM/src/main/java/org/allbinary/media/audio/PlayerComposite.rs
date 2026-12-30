@@ -45,6 +45,23 @@ pub struct PlayerComposite {
     pub timeElapsedHelper: Option<Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>>,
     pub gameTickTimeDelayHelper: Option<Rc<RefCell<GameTickTimeDelayHelper>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PlayerComposite
+impl crate::java::lang::JavaCycles::JavaTrace for PlayerComposite {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.player, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.timeElapsedHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameTickTimeDelayHelper, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.player);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.timeElapsedHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameTickTimeDelayHelper);
+    }
+}
 
 impl Controllable for PlayerComposite {
     fn getControls(&mut self) -> Vec<Option<Rc<RefCell<dyn Control>>>> { Self::getControls(self) }
@@ -92,7 +109,7 @@ impl PlayerComposite {
     }
 
     pub fn new(mut player: Option<Rc<RefCell<dyn Player>>>, mut repeatTime: i32) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(player, repeatTime)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(player, repeatTime)))))
     }
     
 

@@ -17,6 +17,13 @@ macro_rules! jcall {
 
 pub struct OpenGLUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLUtil
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static OpenGLUtil_instance: crate::JavaStatic<Option<Rc<RefCell<OpenGLUtil>>>> = crate::JavaStatic::new(|| OpenGLUtil::new());
 

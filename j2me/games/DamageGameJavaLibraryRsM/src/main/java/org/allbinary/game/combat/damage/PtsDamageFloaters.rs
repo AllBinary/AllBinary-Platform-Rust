@@ -49,6 +49,25 @@ pub struct PtsDamageFloaters {
     pub primitiveLongUtil: Option<Rc<RefCell<PrimitiveLongUtil>>>,
     pub myRandomFactory: Option<Rc<RefCell<MyRandomFactory>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PtsDamageFloaters
+impl crate::java::lang::JavaCycles::JavaTrace for PtsDamageFloaters {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicSetColorUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.layerInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.circularIndexUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.primitiveLongUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.myRandomFactory, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicSetColorUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.layerInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.circularIndexUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.primitiveLongUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.myRandomFactory);
+    }
+}
 
 pub static PtsDamageFloaters_basicColorArrayIndexer: crate::JavaStatic<Option<Rc<RefCell<BasicColorArrayIndexer>>>> = crate::JavaStatic::new(|| BasicColorArrayIndexer::new({ let java_argument = vec![({ let java_field = jcall!(BasicColorFactory::getInstance()).WHITE.clone(); java_field }).clone(), ({ let java_field = jcall!(BasicColorFactory::getInstance()).RED.clone(); java_field }).clone(), ({ let java_field = jcall!(BasicColorFactory::getInstance()).YELLOW.clone(); java_field }).clone(), ({ let java_field = jcall!(BasicColorFactory::getInstance()).BLUE.clone(); java_field }).clone()]; java_argument }));
 
@@ -83,7 +102,7 @@ impl PtsDamageFloaters {
     }
 
     pub fn new(mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(layerInterface)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(layerInterface)))))
     }
     
 

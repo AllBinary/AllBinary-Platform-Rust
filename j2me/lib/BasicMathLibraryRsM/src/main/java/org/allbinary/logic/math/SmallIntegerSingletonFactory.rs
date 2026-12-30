@@ -39,6 +39,13 @@ pub struct SmallIntegerSingletonFactory {
     pub lastMin: i32,
     pub lastNegativeMin: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SmallIntegerSingletonFactory
+impl crate::java::lang::JavaCycles::JavaTrace for SmallIntegerSingletonFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static SmallIntegerSingletonFactory_instance: crate::JavaStatic<Option<Rc<RefCell<SmallIntegerSingletonFactory>>>> = crate::JavaStatic::new(|| SmallIntegerSingletonFactory::new());
 

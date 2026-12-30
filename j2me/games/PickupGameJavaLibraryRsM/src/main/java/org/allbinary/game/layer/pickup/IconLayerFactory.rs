@@ -30,6 +30,13 @@ macro_rules! jcall {
 
 pub struct IconLayerFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of IconLayerFactory
+impl crate::java::lang::JavaCycles::JavaTrace for IconLayerFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl IconLayerFactory {

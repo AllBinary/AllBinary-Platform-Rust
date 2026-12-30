@@ -37,6 +37,13 @@ pub struct StringUtil {
     pub ONE_EMPTY_STRING_ARRAY_OF_ARRAYS: Vec<Vec<String>>,
     pub stringArray: Vec<String>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of StringUtil
+impl crate::java::lang::JavaCycles::JavaTrace for StringUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static StringUtil_instance: crate::JavaStatic<Option<Rc<RefCell<StringUtil>>>> = crate::JavaStatic::new(|| StringUtil::new());
 

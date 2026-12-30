@@ -33,6 +33,17 @@ pub struct DropLayerFactory {
     pub list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
     pub basicArrayListUtil: Option<Rc<RefCell<BasicArrayListUtil>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DropLayerFactory
+impl crate::java::lang::JavaCycles::JavaTrace for DropLayerFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.list, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicArrayListUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.list);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicArrayListUtil);
+    }
+}
 
 pub static DropLayerFactory_DROP_LAYER_FACTORY: crate::JavaStatic<Option<Rc<RefCell<DropLayerFactory>>>> = crate::JavaStatic::new(|| DropLayerFactory::new());
 
@@ -54,7 +65,7 @@ impl DropLayerFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

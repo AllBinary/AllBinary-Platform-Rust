@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct NoDebug {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NoDebug
+impl crate::java::lang::JavaCycles::JavaTrace for NoDebug {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut NoDebug_SINGLETON: std::cell::LazyCell<Option<Rc<RefCell<dyn DebugInterface>>>> = std::cell::LazyCell::new(|| NoDebug::new().map(|reference| reference as Rc<RefCell<dyn DebugInterface>>).map(|reference| reference as Rc<RefCell<dyn DebugInterface>>));
 impl DebugInterface for NoDebug {

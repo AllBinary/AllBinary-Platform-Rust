@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct SoundThreadPool {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SoundThreadPool
+impl crate::java::lang::JavaCycles::JavaTrace for SoundThreadPool {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static SoundThreadPool_instance: crate::JavaStatic<Option<Rc<RefCell<dyn crate::org::allbinary::thread::ThreadPool::ThreadPoolDyn>>>> = crate::JavaStatic::new(|| ThreadPool::new(String::from("Sound"), 1, crate::org::allbinary::thread::ThreadPool::ThreadPool_NORMAL_PRIORITY.with(Clone::clone).clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::thread::ThreadPool::ThreadPoolDyn>>));
 

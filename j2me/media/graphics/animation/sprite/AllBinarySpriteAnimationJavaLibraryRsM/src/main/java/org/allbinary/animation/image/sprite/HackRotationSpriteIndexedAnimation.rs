@@ -39,6 +39,19 @@ pub struct HackRotationSpriteIndexedAnimation {
     pub sprite: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::game::Sprite::SpriteDyn>>>,
     pub image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HackRotationSpriteIndexedAnimation
+impl crate::java::lang::JavaCycles::JavaTrace for HackRotationSpriteIndexedAnimation {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.sprite, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.image, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.sprite);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.image);
+    }
+}
 
 impl crate::org::allbinary::animation::AnimationInterface::AnimationInterface for HackRotationSpriteIndexedAnimation {
     fn nextFrame(&mut self) { crate::org::allbinary::animation::Animation::Animation::nextFrame(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self)) }
@@ -88,7 +101,7 @@ impl HackRotationSpriteIndexedAnimation {
     }
 
     pub fn new(mut sprite: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::game::Sprite::SpriteDyn>>>, mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>, mut angleInfo: Option<Rc<RefCell<AngleInfo>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::animation::AnimationBehavior::AnimationBehaviorDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(sprite, image, angleInfo, animationBehavior)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(sprite, image, angleInfo, animationBehavior)))))
     }
     
 

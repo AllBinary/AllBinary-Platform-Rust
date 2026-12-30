@@ -59,6 +59,67 @@ pub struct GameCommandsFactory {
     pub FEATURE_UPDATE: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>,
     pub BUY_COMMAND: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameCommandsFactory
+impl crate::java::lang::JavaCycles::JavaTrace for GameCommandsFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.TOGGLE_FULLSCREEN, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.TOGGLE_KEYBOARD, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SET_MENU_DISPLAYABLE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.APPLICATION_UPDATE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DISPLAY_ABOUT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.OPEN_WEB_URL, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.CLOSE_OPTIONS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DISPLAY_OPTIONS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.START_TRACE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.STOP_TRACE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DEFAULT_OPTIONS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SHOW_GAME_CANVAS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.CLOSE_AND_SHOW_GAME_CANVAS, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.QUIT_COMMAND, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.RESTART_COMMAND, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DISPLAY_SAVE_FORM, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SAVE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DISPLAY_LOAD_FORM, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LOAD_FILE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DELETE_FILE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.EXIT_COMMAND, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.EXIT_WITHOUT_PROGRESS_COMMAND, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.START_COMMAND, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.CONTINUE_COMMAND, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SELECT_COMMAND, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.FEATURE_UPDATE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.BUY_COMMAND, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.TOGGLE_FULLSCREEN);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.TOGGLE_KEYBOARD);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SET_MENU_DISPLAYABLE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.APPLICATION_UPDATE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DISPLAY_ABOUT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.OPEN_WEB_URL);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.CLOSE_OPTIONS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DISPLAY_OPTIONS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.START_TRACE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.STOP_TRACE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DEFAULT_OPTIONS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SHOW_GAME_CANVAS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.CLOSE_AND_SHOW_GAME_CANVAS);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.QUIT_COMMAND);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.RESTART_COMMAND);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DISPLAY_SAVE_FORM);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SAVE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DISPLAY_LOAD_FORM);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LOAD_FILE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DELETE_FILE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.EXIT_COMMAND);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.EXIT_WITHOUT_PROGRESS_COMMAND);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.START_COMMAND);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.CONTINUE_COMMAND);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SELECT_COMMAND);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.FEATURE_UPDATE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.BUY_COMMAND);
+    }
+}
 
 pub static mut GameCommandsFactory_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -138,7 +199,7 @@ impl GameCommandsFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
 }
 

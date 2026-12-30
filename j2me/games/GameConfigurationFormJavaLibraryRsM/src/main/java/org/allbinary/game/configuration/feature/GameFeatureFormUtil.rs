@@ -45,6 +45,17 @@ pub struct GameFeatureFormUtil {
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
     pub meUtil: Option<Rc<RefCell<MIDPUtil>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameFeatureFormUtil
+impl crate::java::lang::JavaCycles::JavaTrace for GameFeatureFormUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.meUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.meUtil);
+    }
+}
 
 pub static GameFeatureFormUtil_instance: crate::JavaStatic<Option<Rc<RefCell<GameFeatureFormUtil>>>> = crate::JavaStatic::new(|| GameFeatureFormUtil::new());
 
@@ -65,7 +76,7 @@ impl GameFeatureFormUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 

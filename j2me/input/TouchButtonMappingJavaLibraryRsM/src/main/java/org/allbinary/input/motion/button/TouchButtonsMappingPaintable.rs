@@ -41,6 +41,21 @@ pub struct TouchButtonsMappingPaintable {
     pub paintableTable: Vec<Vec<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn>>>>>,
     pub touchButtonLocationHelper: Option<Rc<RefCell<TouchButtonLocationHelper>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TouchButtonsMappingPaintable
+impl crate::java::lang::JavaCycles::JavaTrace for TouchButtonsMappingPaintable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.paintableTable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.touchButtonLocationHelper, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.paintableTable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.touchButtonLocationHelper);
+    }
+}
 
 
 impl TouchButtonsMappingPaintable {
@@ -63,7 +78,7 @@ impl TouchButtonsMappingPaintable {
     }
 
     pub fn new(mut basicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(basicColor))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(basicColor))))
     }
     
 

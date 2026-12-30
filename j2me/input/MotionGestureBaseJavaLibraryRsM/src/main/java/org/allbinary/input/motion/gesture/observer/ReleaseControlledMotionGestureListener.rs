@@ -47,6 +47,23 @@ pub struct ReleaseControlledMotionGestureListener {
     pub motionGestureCollection: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
     pub signed: Option<Rc<RefCell<dyn CompleteMotionGestureListenerInterface>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ReleaseControlledMotionGestureListener
+impl crate::java::lang::JavaCycles::JavaTrace for ReleaseControlledMotionGestureListener {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.currentMotionGesture, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.motionGestureCollection, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.signed, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.currentMotionGesture);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.motionGestureCollection);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.signed);
+    }
+}
 
 impl MotionGestureEventListener for ReleaseControlledMotionGestureListener {
     fn onPressedMotionGestureEvent(&mut self, mut ev: Option<Rc<RefCell<MotionGestureEvent>>>) { Self::onPressedMotionGestureEvent(self, ev) }
@@ -95,7 +112,7 @@ impl ReleaseControlledMotionGestureListener {
     }
 
     pub fn new(mut signed: Option<Rc<RefCell<dyn CompleteMotionGestureListenerInterface>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(signed))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(signed))))
     }
     
 

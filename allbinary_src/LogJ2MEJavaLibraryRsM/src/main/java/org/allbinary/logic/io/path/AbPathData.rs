@@ -33,6 +33,13 @@ pub struct AbPathData {
     pub SEPARATORCHAR: char,
     pub SEPARATOR: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AbPathData
+impl crate::java::lang::JavaCycles::JavaTrace for AbPathData {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static AbPathData_instance: crate::JavaStatic<Option<Rc<RefCell<AbPathData>>>> = crate::JavaStatic::new(|| AbPathData::new());
 

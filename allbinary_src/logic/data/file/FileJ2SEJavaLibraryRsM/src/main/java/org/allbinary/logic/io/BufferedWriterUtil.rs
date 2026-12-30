@@ -41,6 +41,19 @@ pub struct BufferedWriterUtil {
     pub commonLabels: Option<Rc<RefCell<CommonLabels>>>,
     pub REMOVING_OLD: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BufferedWriterUtil
+impl crate::java::lang::JavaCycles::JavaTrace for BufferedWriterUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonLabels, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonLabels);
+    }
+}
 
 pub static BufferedWriterUtil_instance: crate::JavaStatic<Option<Rc<RefCell<BufferedWriterUtil>>>> = crate::JavaStatic::new(|| BufferedWriterUtil::new());
 
@@ -65,7 +78,7 @@ impl BufferedWriterUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

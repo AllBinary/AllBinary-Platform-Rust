@@ -17,6 +17,13 @@ macro_rules! jcall {
 
 pub struct OpenGLGLU {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLGLU
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLGLU {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static OpenGLGLU_instance: crate::JavaStatic<Option<Rc<RefCell<OpenGLGLU>>>> = crate::JavaStatic::new(|| OpenGLGLU::new());
 

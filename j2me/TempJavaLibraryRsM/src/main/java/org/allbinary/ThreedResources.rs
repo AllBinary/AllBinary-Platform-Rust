@@ -27,6 +27,13 @@ macro_rules! jcall {
 
 pub struct ThreedResources {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ThreedResources
+impl crate::java::lang::JavaCycles::JavaTrace for ThreedResources {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ThreedResources_threedResources: crate::JavaStatic<Option<Rc<RefCell<ThreedResources>>>> = crate::JavaStatic::new(|| ThreedResources::new());
 

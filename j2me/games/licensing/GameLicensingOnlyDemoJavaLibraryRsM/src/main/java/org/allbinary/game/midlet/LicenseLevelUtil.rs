@@ -27,6 +27,13 @@ macro_rules! jcall {
 
 pub struct LicenseLevelUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LicenseLevelUtil
+impl crate::java::lang::JavaCycles::JavaTrace for LicenseLevelUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static LicenseLevelUtil_instance: crate::JavaStatic<Option<Rc<RefCell<LicenseLevelUtil>>>> = crate::JavaStatic::new(|| LicenseLevelUtil::new());
 

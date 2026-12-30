@@ -33,6 +33,15 @@ macro_rules! jcall {
 pub struct BufferedLineReader {
     pub tmpIn: Option<Rc<RefCell<BufferedReader>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BufferedLineReader
+impl crate::java::lang::JavaCycles::JavaTrace for BufferedLineReader {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.tmpIn, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.tmpIn);
+    }
+}
 
 
 impl BufferedLineReader {
@@ -51,7 +60,7 @@ impl BufferedLineReader {
     }
 
     pub fn new(mut file: Option<Rc<RefCell<AbFile>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(file))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(file))))
     }
     
 

@@ -31,6 +31,13 @@ macro_rules! jcall {
 
 pub struct Movement {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Movement
+impl crate::java::lang::JavaCycles::JavaTrace for Movement {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl MovementInterface for Movement {
     fn init(&mut self, mut speedBasicDecimal: Option<Rc<RefCell<BasicDecimal>>>, mut angle: i32, mut otherAngle: i32) { Self::init(self, speedBasicDecimal, angle, otherAngle) }

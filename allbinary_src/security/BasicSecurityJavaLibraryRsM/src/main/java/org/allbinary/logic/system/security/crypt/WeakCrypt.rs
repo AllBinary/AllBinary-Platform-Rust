@@ -36,6 +36,17 @@ pub struct WeakCrypt {
     pub tsUtil: Option<Rc<RefCell<TsUtil>>>,
     pub abCrypt: Option<Rc<RefCell<AbCrypt>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of WeakCrypt
+impl crate::java::lang::JavaCycles::JavaTrace for WeakCrypt {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.tsUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.abCrypt, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.tsUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.abCrypt);
+    }
+}
 
 pub static mut WeakCrypt_keys: std::cell::LazyCell<Vec<String>> = std::cell::LazyCell::new(|| vec![String::from("qwres6qewrupoi1132790jfahleavi89398"), String::from("143uk32lngf8675gt1tv9214uvt924ut9u9"), String::from("12kvjlvlkv11445v12951v512v9m51295v1"), String::from("gampipoiupg4g43y5u238tu2485u20u0932"), String::from("a93u5uu02s2d2g3259u4395u409u093u9vu"), String::from("nlkxzj90je3mln9l8l89qjf0j3v50j23r9j"), String::from("2lk5fn5j23nr8f0233vq35n23jn58vhy843"), String::from("9q24334m598t092tkn2iv0982456n425j9g"), String::from("5m9uvmt9436243m5v34g09d43i52ki35g99"), String::from("n123lr1iubiu2br32lv32rbu23b32ub2rlb"), String::from("va0u0iovji2ojpvj2oij22poiu4ov2uv28v"), String::from("bkk80gn2v9uc902340ut209pcup0u09utc9"), String::from("mn32m32neee23c42fn32nf3mf2n3fn2m3fm"), String::from("zcxpozo3423voizupovsijevnv3n33o33n3"), String::from("v0345324thv93h03893893vh893v8h3vhzz"), String::from("v8na898v8wyef9ty39yv98yaw39yeeyf8ye"), String::from("45zd36d34jg09434hfshp8uj9sy8s7cyr78"), String::from("b098yy0908vdvh983b2lb327980a76s5e5e"), String::from("v90y9v9p8y3r98pagsdgsagyr6y3985yhfh"), String::from("vblkzhhzp8yvzi8u4t9856456zy3rv8a388"), String::from("da7696023rgf28dssfa98asd879hg32hewe"), String::from("afo7d6ffkjb3jr3i34gb24ytuvu3jr3uryf"), String::from("4gijvqo8vq984hv984hj5j3511h832hf833")]);
 pub static mut WeakCrypt_KEYMAX: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| (unsafe { WeakCrypt_keys.clone() }.len() as i32).clone());
@@ -69,7 +80,7 @@ impl WeakCrypt {
     }
 
     pub fn new(mut key: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(key))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(key))))
     }
     
 

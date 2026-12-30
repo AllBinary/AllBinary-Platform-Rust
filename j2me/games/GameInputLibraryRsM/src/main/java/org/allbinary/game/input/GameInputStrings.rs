@@ -43,6 +43,13 @@ pub struct GameInputStrings {
     pub ENABLE_PLAYER_GAME_INPUTS: String,
     pub ENABLE_PLAYER_GAME_INPUT: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameInputStrings
+impl crate::java::lang::JavaCycles::JavaTrace for GameInputStrings {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static GameInputStrings_instance: crate::JavaStatic<Option<Rc<RefCell<GameInputStrings>>>> = crate::JavaStatic::new(|| GameInputStrings::new());
 

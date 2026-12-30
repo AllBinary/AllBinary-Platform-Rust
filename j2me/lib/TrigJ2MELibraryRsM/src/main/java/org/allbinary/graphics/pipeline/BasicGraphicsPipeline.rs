@@ -36,6 +36,17 @@ pub struct BasicGraphicsPipeline {
     pub pointBasicArrayList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
     pub noDecimalTrigTable: Option<Rc<RefCell<NoDecimalTrigTable>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicGraphicsPipeline
+impl crate::java::lang::JavaCycles::JavaTrace for BasicGraphicsPipeline {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.pointBasicArrayList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.noDecimalTrigTable, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.pointBasicArrayList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.noDecimalTrigTable);
+    }
+}
 
 
 impl BasicGraphicsPipeline {
@@ -56,7 +67,7 @@ impl BasicGraphicsPipeline {
     }
 
     pub fn new(mut points: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(points))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(points))))
     }
     
 

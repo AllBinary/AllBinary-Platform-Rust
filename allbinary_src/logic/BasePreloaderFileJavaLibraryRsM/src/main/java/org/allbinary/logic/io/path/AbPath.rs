@@ -46,6 +46,19 @@ pub struct AbPath {
     pub hasSchemaP: bool,
     pub numberOfSeps: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AbPath
+impl crate::java::lang::JavaCycles::JavaTrace for AbPath {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonSeps, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.abPathData, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.abPathUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonSeps);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.abPathData);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.abPathUtil);
+    }
+}
 
 pub static AbPath_NETWORK_SEP: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from(":/"));
 
@@ -104,7 +117,7 @@ impl AbPath {
     }
 
     pub fn new(mut aPath: String, mut name: String) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(aPath, name))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(aPath, name))))
     }
     
 

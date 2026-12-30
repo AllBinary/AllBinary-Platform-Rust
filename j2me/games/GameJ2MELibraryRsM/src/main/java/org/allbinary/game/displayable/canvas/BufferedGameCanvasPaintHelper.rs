@@ -45,6 +45,25 @@ pub struct BufferedGameCanvasPaintHelper {
     pub drawCircularIndexUtil: Option<Rc<RefCell<CircularIndexUtil>>>,
     pub anchor: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BufferedGameCanvasPaintHelper
+impl crate::java::lang::JavaCycles::JavaTrace for BufferedGameCanvasPaintHelper {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameCanvas, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.offScreenImage, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.previousImage, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.circularIndexUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.drawCircularIndexUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameCanvas);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.offScreenImage);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.previousImage);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.circularIndexUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.drawCircularIndexUtil);
+    }
+}
 
 pub static BufferedGameCanvasPaintHelper_MAX_IMAGES: crate::JavaStatic<i32> = crate::JavaStatic::new(|| 4);
 
@@ -72,7 +91,7 @@ impl BufferedGameCanvasPaintHelper {
     }
 
     pub fn new(mut gameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(gameCanvas))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(gameCanvas))))
     }
     
 

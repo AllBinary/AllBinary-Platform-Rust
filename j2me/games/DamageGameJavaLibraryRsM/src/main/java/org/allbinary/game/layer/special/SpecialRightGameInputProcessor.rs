@@ -33,6 +33,15 @@ macro_rules! jcall {
 pub struct SpecialRightGameInputProcessor {
     pub base: SpecialGameInputProcessor,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SpecialRightGameInputProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for SpecialRightGameInputProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 
 impl SpecialRightGameInputProcessor {
@@ -47,7 +56,7 @@ impl SpecialRightGameInputProcessor {
     }
 
     pub fn new(mut collidableDestroyableDamageableLayer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(collidableDestroyableDamageableLayer))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(collidableDestroyableDamageableLayer))))
     }
     
 

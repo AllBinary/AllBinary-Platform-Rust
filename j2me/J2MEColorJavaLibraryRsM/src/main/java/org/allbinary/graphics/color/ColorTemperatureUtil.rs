@@ -30,6 +30,15 @@ macro_rules! jcall {
 pub struct ColorTemperatureUtil {
     pub basicColorFactory: Option<Rc<RefCell<BasicColorFactory>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ColorTemperatureUtil
+impl crate::java::lang::JavaCycles::JavaTrace for ColorTemperatureUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicColorFactory, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicColorFactory);
+    }
+}
 
 pub static ColorTemperatureUtil_instance: crate::JavaStatic<Option<Rc<RefCell<ColorTemperatureUtil>>>> = crate::JavaStatic::new(|| ColorTemperatureUtil::new());
 
@@ -48,7 +57,7 @@ impl ColorTemperatureUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

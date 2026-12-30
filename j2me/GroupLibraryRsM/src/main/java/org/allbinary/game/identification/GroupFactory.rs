@@ -37,6 +37,19 @@ pub struct GroupFactory {
     pub list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
     pub index: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GroupFactory
+impl crate::java::lang::JavaCycles::JavaTrace for GroupFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NULL_GROUP_ARRAY, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.list, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NULL_GROUP_ARRAY);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.list);
+    }
+}
 
 pub static GroupFactory_instance: crate::JavaStatic<Option<Rc<RefCell<GroupFactory>>>> = crate::JavaStatic::new(|| GroupFactory::new());
 
@@ -61,7 +74,7 @@ impl GroupFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

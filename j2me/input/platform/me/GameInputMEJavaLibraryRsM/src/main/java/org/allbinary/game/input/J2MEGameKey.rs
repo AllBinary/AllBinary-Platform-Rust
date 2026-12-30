@@ -32,6 +32,15 @@ macro_rules! jcall {
 pub struct J2MEGameKey {
     pub base: Input,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of J2MEGameKey
+impl crate::java::lang::JavaCycles::JavaTrace for J2MEGameKey {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 
 impl J2MEGameKey {
@@ -47,7 +56,7 @@ impl J2MEGameKey {
     }
 
     pub fn new(mut key: i32, mut keyName: String) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(key.clone(), keyName.clone()))));
+        let this = Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(key.clone(), keyName.clone()))));
             let mut id: i32 = jcall!(this).getId();
             if id >= 0 {
             let mut inputFactory: Option<Rc<RefCell<InputFactory>>> = InputFactory::getInstance();

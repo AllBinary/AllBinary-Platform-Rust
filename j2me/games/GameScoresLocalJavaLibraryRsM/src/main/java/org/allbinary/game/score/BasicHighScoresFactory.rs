@@ -34,6 +34,21 @@ pub struct BasicHighScoresFactory {
     pub PERSONAL_HIGH_SCORES: String,
     pub FETCH: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicHighScoresFactory
+impl crate::java::lang::JavaCycles::JavaTrace for BasicHighScoresFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.abeClientInformation, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.highScoresArray, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.abeClientInformation);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.highScoresArray);
+    }
+}
 
 
 impl BasicHighScoresFactory {
@@ -61,7 +76,7 @@ impl BasicHighScoresFactory {
     }
 
     pub fn new(mut abeClientInformation: Option<Rc<RefCell<dyn AbeClientInformationInterface>>>, mut softwareInformation: Option<Rc<RefCell<SoftwareInformation>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(abeClientInformation, softwareInformation)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(abeClientInformation, softwareInformation)))))
     }
     
 

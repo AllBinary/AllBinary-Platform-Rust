@@ -36,6 +36,21 @@ pub struct AnalogControllerHelper {
     pub downTimeElapsedHelper: Option<Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>>,
     pub upTimeElapsedHelper: Option<Rc<RefCell<dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AnalogControllerHelper
+impl crate::java::lang::JavaCycles::JavaTrace for AnalogControllerHelper {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.rightTimeElapsedHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.leftTimeElapsedHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.downTimeElapsedHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.upTimeElapsedHelper, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.rightTimeElapsedHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.leftTimeElapsedHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.downTimeElapsedHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.upTimeElapsedHelper);
+    }
+}
 
 
 impl AnalogControllerHelper {
@@ -64,7 +79,7 @@ impl AnalogControllerHelper {
     }
 
     pub fn new(mut reduceTimeFactor: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(reduceTimeFactor))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(reduceTimeFactor))))
     }
     
 

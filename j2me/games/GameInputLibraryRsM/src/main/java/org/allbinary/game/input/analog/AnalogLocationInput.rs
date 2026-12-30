@@ -21,6 +21,15 @@ pub struct AnalogLocationInput {
     pub rightTrigger: i32,
     pub leftTrigger: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AnalogLocationInput
+impl crate::java::lang::JavaCycles::JavaTrace for AnalogLocationInput {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.customGPoint, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.customGPoint);
+    }
+}
 
 pub static AnalogLocationInput_NULL_ANALOG_LOCATION_INPUT: crate::JavaStatic<Option<Rc<RefCell<AnalogLocationInput>>>> = crate::JavaStatic::new(|| AnalogLocationInput::new(-1));
 
@@ -45,7 +54,7 @@ impl AnalogLocationInput {
     }
 
     pub fn new(mut playerId: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(playerId))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(playerId))))
     }
     
 

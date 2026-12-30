@@ -30,6 +30,15 @@ macro_rules! jcall {
 pub struct GPointCircularPool {
     pub base: BaseCircularPool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GPointCircularPool
+impl crate::java::lang::JavaCycles::JavaTrace for GPointCircularPool {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 
 impl GPointCircularPool {
@@ -48,7 +57,7 @@ impl GPointCircularPool {
     }
 
     pub fn new(mut size: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(size))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(size))))
     }
 }
 impl std::ops::Deref for GPointCircularPool {

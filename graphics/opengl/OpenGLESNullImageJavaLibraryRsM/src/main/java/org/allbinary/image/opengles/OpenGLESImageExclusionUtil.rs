@@ -31,6 +31,15 @@ macro_rules! jcall {
 pub struct OpenGLESImageExclusionUtil {
     pub list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLESImageExclusionUtil
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLESImageExclusionUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.list, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.list);
+    }
+}
 
 pub static OpenGLESImageExclusionUtil_instance: crate::JavaStatic<Option<Rc<RefCell<OpenGLESImageExclusionUtil>>>> = crate::JavaStatic::new(|| OpenGLESImageExclusionUtil::new());
 
@@ -49,7 +58,7 @@ impl OpenGLESImageExclusionUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

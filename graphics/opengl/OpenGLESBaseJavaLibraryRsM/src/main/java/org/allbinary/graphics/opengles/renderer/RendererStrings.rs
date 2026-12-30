@@ -32,6 +32,13 @@ pub struct RendererStrings {
     pub ON_DRAW_FRAME_THREED: String,
     pub ON_DRAW_FRAME_2D: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of RendererStrings
+impl crate::java::lang::JavaCycles::JavaTrace for RendererStrings {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static RendererStrings_instance: crate::JavaStatic<Option<Rc<RefCell<RendererStrings>>>> = crate::JavaStatic::new(|| RendererStrings::new());
 

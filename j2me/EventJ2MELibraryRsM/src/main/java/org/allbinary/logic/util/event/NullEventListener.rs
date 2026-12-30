@@ -29,6 +29,13 @@ macro_rules! jcall {
 
 pub struct NullEventListener {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullEventListener
+impl crate::java::lang::JavaCycles::JavaTrace for NullEventListener {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static NullEventListener_NULL_EVENT_LISTENER: crate::JavaStatic<Option<Rc<RefCell<NullEventListener>>>> = crate::JavaStatic::new(|| NullEventListener::new());
 impl EventListenerInterface for NullEventListener {

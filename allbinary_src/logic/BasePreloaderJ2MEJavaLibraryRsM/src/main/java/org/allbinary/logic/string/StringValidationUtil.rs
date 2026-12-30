@@ -31,6 +31,17 @@ pub struct StringValidationUtil {
     pub stringUtil: Option<Rc<RefCell<StringUtil>>>,
     pub tsUtil: Option<Rc<RefCell<TsUtil>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of StringValidationUtil
+impl crate::java::lang::JavaCycles::JavaTrace for StringValidationUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.stringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.tsUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.stringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.tsUtil);
+    }
+}
 
 pub static StringValidationUtil_instance: crate::JavaStatic<Option<Rc<RefCell<StringValidationUtil>>>> = crate::JavaStatic::new(|| StringValidationUtil::new());
 
@@ -57,7 +68,7 @@ impl StringValidationUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

@@ -16,6 +16,13 @@ macro_rules! jcall {
 
 pub struct KotlinUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of KotlinUtil
+impl crate::java::lang::JavaCycles::JavaTrace for KotlinUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl KotlinUtil {

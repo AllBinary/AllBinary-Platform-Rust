@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct MidletFactoryInterface {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MidletFactoryInterface
+impl crate::java::lang::JavaCycles::JavaTrace for MidletFactoryInterface {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl MidletFactoryInterface {

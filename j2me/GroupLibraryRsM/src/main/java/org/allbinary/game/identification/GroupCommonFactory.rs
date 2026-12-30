@@ -34,6 +34,13 @@ pub struct GroupCommonFactory {
     pub ADDING_LABEL: String,
     pub TO_LABEL: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GroupCommonFactory
+impl crate::java::lang::JavaCycles::JavaTrace for GroupCommonFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut GroupCommonFactory_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 

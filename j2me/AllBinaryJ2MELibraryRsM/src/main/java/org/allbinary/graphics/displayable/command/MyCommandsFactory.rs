@@ -34,6 +34,23 @@ pub struct MyCommandsFactory {
     pub PAUSE_COMMAND: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>,
     pub RESUME_COMMAND: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Command::CommandDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MyCommandsFactory
+impl crate::java::lang::JavaCycles::JavaTrace for MyCommandsFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NO_COMMAND, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.GAUGE_CHANGE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SET_DISPLAYABLE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.PAUSE_COMMAND, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.RESUME_COMMAND, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NO_COMMAND);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.GAUGE_CHANGE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SET_DISPLAYABLE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.PAUSE_COMMAND);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.RESUME_COMMAND);
+    }
+}
 
 pub static MyCommandsFactory_instance: crate::JavaStatic<Option<Rc<RefCell<MyCommandsFactory>>>> = crate::JavaStatic::new(|| MyCommandsFactory::new());
 
@@ -66,7 +83,7 @@ impl MyCommandsFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
 }
 

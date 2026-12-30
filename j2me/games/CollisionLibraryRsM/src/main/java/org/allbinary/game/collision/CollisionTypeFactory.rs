@@ -32,6 +32,21 @@ pub struct CollisionTypeFactory {
     pub PICKUP: Option<Rc<RefCell<CollisionType>>>,
     pub COLLISION: Option<Rc<RefCell<CollisionType>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CollisionTypeFactory
+impl crate::java::lang::JavaCycles::JavaTrace for CollisionTypeFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NONE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DAMAGE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.PICKUP, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.COLLISION, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NONE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DAMAGE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.PICKUP);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.COLLISION);
+    }
+}
 
 pub static mut CollisionTypeFactory_SINGLETON: std::cell::LazyCell<Option<Rc<RefCell<CollisionTypeFactory>>>> = std::cell::LazyCell::new(|| CollisionTypeFactory::new());
 
@@ -56,7 +71,7 @@ impl CollisionTypeFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

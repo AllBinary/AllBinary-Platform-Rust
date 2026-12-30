@@ -31,6 +31,13 @@ pub struct ExplosionResources {
     pub HALF_EXPLOSION_RESOURCE: String,
     pub THIRD_EXPLOSION_RESOURCE: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ExplosionResources
+impl crate::java::lang::JavaCycles::JavaTrace for ExplosionResources {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ExplosionResources_instance: crate::JavaStatic<Option<Rc<RefCell<ExplosionResources>>>> = crate::JavaStatic::new(|| ExplosionResources::new());
 

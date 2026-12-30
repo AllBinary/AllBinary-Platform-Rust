@@ -27,6 +27,13 @@ macro_rules! jcall {
 
 pub struct PointsUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PointsUtil
+impl crate::java::lang::JavaCycles::JavaTrace for PointsUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static PointsUtil_instance: crate::JavaStatic<Option<Rc<RefCell<PointsUtil>>>> = crate::JavaStatic::new(|| PointsUtil::new());
 

@@ -39,6 +39,21 @@ pub struct ExitRunnable {
     pub processor: Option<Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>>,
     pub isProgress: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ExitRunnable
+impl crate::java::lang::JavaCycles::JavaTrace for ExitRunnable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.midlet, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.processor, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.midlet);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.processor);
+    }
+}
 
 impl Runnable for ExitRunnable {
     fn run(&mut self) { Self::run(self) }
@@ -68,7 +83,7 @@ impl ExitRunnable {
     }
 
     pub fn new(mut midlet: Option<Rc<RefCell<dyn crate::org::allbinary::midlet::AllBinaryMidlet::AllBinaryMidletDyn>>>, mut processor: Option<Rc<RefCell<dyn crate::org::allbinary::canvas::Processor::ProcessorDyn>>>, mut isProgress: bool) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(midlet, processor, isProgress)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(midlet, processor, isProgress)))))
     }
     
 

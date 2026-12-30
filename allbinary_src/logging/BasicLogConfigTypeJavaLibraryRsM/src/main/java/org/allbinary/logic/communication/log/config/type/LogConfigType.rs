@@ -29,6 +29,13 @@ pub struct LogConfigType {
     pub name: String,
     pub description: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LogConfigType
+impl crate::java::lang::JavaCycles::JavaTrace for LogConfigType {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl LogConfigType {

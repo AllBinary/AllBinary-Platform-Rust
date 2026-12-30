@@ -30,6 +30,13 @@ pub struct GravityUtil {
     pub GAME_GRAVITY_VELOCITY: i32,
     pub MAX_GAME_VELOCITY: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GravityUtil
+impl crate::java::lang::JavaCycles::JavaTrace for GravityUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static GravityUtil_instance: crate::JavaStatic<Option<Rc<RefCell<GravityUtil>>>> = crate::JavaStatic::new(|| GravityUtil::new());
 

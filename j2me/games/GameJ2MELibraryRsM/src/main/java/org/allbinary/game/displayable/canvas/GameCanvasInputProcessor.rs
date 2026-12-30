@@ -54,6 +54,33 @@ pub struct GameCanvasInputProcessor {
     pub NONE: Option<Rc<RefCell<GameKey>>>,
     pub gameKeyEventFactory: Option<Rc<RefCell<GameKeyEventFactory>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameCanvasInputProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for GameCanvasInputProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.allBinaryGameCanvas, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.downGameKeyEventHandler, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.upGameKeyEventHandler, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.downKeyEventHandler, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.smallIntegerSingletonFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.inputToGameKeyMapping, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NONE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameKeyEventFactory, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.allBinaryGameCanvas);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.downGameKeyEventHandler);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.upGameKeyEventHandler);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.downKeyEventHandler);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.smallIntegerSingletonFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.inputToGameKeyMapping);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NONE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameKeyEventFactory);
+    }
+}
 
 
 impl GameCanvasInputProcessor {
@@ -86,7 +113,7 @@ impl GameCanvasInputProcessor {
     }
 
     pub fn new(mut allBinaryGameCanvas: Option<Rc<RefCell<dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(allBinaryGameCanvas)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(allBinaryGameCanvas)))))
     }
     
 

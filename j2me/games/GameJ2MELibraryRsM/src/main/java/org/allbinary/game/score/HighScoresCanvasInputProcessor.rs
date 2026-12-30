@@ -35,6 +35,17 @@ pub struct HighScoresCanvasInputProcessor {
     pub base: PlayerGameInput,
     pub highScoresCanvas: Option<Rc<RefCell<HighScoresCanvas>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HighScoresCanvasInputProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for HighScoresCanvasInputProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.highScoresCanvas, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.highScoresCanvas);
+    }
+}
 
 
 impl HighScoresCanvasInputProcessor {
@@ -51,7 +62,7 @@ impl HighScoresCanvasInputProcessor {
     }
 
     pub fn new(mut highScoresCanvas: Option<Rc<RefCell<HighScoresCanvas>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(highScoresCanvas))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(highScoresCanvas))))
     }
     
 

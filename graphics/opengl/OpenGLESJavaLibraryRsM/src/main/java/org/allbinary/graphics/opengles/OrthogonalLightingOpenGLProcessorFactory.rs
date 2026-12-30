@@ -30,6 +30,17 @@ pub struct OrthogonalLightingOpenGLProcessorFactory {
     pub sceneLightingOrthogonalModeOpenGLProcessor: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::opengles::OpenGLProcessor::OpenGLProcessorDyn>>>,
     pub sceneLightsOrthogonalModeOpenGLProcessor: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::opengles::OpenGLProcessor::OpenGLProcessorDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OrthogonalLightingOpenGLProcessorFactory
+impl crate::java::lang::JavaCycles::JavaTrace for OrthogonalLightingOpenGLProcessorFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.sceneLightingOrthogonalModeOpenGLProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.sceneLightsOrthogonalModeOpenGLProcessor, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.sceneLightingOrthogonalModeOpenGLProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.sceneLightsOrthogonalModeOpenGLProcessor);
+    }
+}
 
 pub static OrthogonalLightingOpenGLProcessorFactory_instance: crate::JavaStatic<Option<Rc<RefCell<OrthogonalLightingOpenGLProcessorFactory>>>> = crate::JavaStatic::new(|| OrthogonalLightingOpenGLProcessorFactory::new());
 
@@ -50,7 +61,7 @@ impl OrthogonalLightingOpenGLProcessorFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

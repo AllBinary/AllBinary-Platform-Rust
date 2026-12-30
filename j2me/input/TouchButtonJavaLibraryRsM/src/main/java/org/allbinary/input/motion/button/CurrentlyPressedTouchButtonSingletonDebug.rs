@@ -43,6 +43,15 @@ pub struct CurrentlyPressedTouchButtonSingletonDebug {
     pub RELEASED_AND_FIRED_2: String,
     pub RELEASED_AND_NOT_FIRED: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CurrentlyPressedTouchButtonSingletonDebug
+impl crate::java::lang::JavaCycles::JavaTrace for CurrentlyPressedTouchButtonSingletonDebug {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 pub static CurrentlyPressedTouchButtonSingletonDebug_instanceC: crate::JavaStatic<Option<Rc<RefCell<CurrentlyPressedTouchButtonSingletonDebug>>>> = crate::JavaStatic::new(|| CurrentlyPressedTouchButtonSingletonDebug::new());
 
@@ -74,7 +83,7 @@ impl CurrentlyPressedTouchButtonSingletonDebug {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

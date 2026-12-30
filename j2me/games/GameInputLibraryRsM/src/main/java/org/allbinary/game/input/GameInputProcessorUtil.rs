@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct GameInputProcessorUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameInputProcessorUtil
+impl crate::java::lang::JavaCycles::JavaTrace for GameInputProcessorUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl GameInputProcessorUtil {

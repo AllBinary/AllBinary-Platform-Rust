@@ -34,6 +34,25 @@ pub struct AudioContentTypeDataFactory {
     pub MIME_AUDIO_MIDI: Option<Rc<RefCell<AudioContentTypeData>>>,
     pub MIME_AUDIO_SP_MIDI: Option<Rc<RefCell<AudioContentTypeData>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AudioContentTypeDataFactory
+impl crate::java::lang::JavaCycles::JavaTrace for AudioContentTypeDataFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.MIME_AUDIO_TONE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.MIME_AUDIO_AMR, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.MIME_AUDIO_AMR_WB, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.MIME_AUDIO_WAV, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.MIME_AUDIO_MIDI, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.MIME_AUDIO_SP_MIDI, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.MIME_AUDIO_TONE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.MIME_AUDIO_AMR);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.MIME_AUDIO_AMR_WB);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.MIME_AUDIO_WAV);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.MIME_AUDIO_MIDI);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.MIME_AUDIO_SP_MIDI);
+    }
+}
 
 pub static AudioContentTypeDataFactory_instance: crate::JavaStatic<Option<Rc<RefCell<AudioContentTypeDataFactory>>>> = crate::JavaStatic::new(|| AudioContentTypeDataFactory::new());
 
@@ -68,7 +87,7 @@ impl AudioContentTypeDataFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
 }
 

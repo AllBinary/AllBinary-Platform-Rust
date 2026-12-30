@@ -38,6 +38,13 @@ macro_rules! jcall {
 
 pub struct DiveAndDirectionalTrackingAIFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DiveAndDirectionalTrackingAIFactory
+impl crate::java::lang::JavaCycles::JavaTrace for DiveAndDirectionalTrackingAIFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl ArtificialIntelligenceInterfaceFactoryInterface for DiveAndDirectionalTrackingAIFactory {
     fn getInstance(&mut self, mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>, mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>) -> Option<Rc<RefCell<dyn ArtificialIntelligenceInterface>>> { Self::getInstance(self, hashtable, ownerLayerInterface, gameInput) }

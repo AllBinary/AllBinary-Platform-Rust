@@ -34,6 +34,15 @@ macro_rules! jcall {
 pub struct MovedMotionGesturesHandler {
     pub base: BasicEventHandler,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MovedMotionGesturesHandler
+impl crate::java::lang::JavaCycles::JavaTrace for MovedMotionGesturesHandler {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 pub static MovedMotionGesturesHandler_SINGLETON: crate::JavaStatic<Option<Rc<RefCell<MovedMotionGesturesHandler>>>> = crate::JavaStatic::new(|| MovedMotionGesturesHandler::new());
 
@@ -53,7 +62,7 @@ impl MovedMotionGesturesHandler {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 

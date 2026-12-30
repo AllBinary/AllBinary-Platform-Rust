@@ -49,6 +49,33 @@ pub struct DirectionalAnalogLocationInputProcessor {
     pub leftTriggerGameKeyEvent: Option<Rc<RefCell<GameKeyEvent>>>,
     pub rightTriggerGameKeyEvent: Option<Rc<RefCell<GameKeyEvent>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DirectionalAnalogLocationInputProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for DirectionalAnalogLocationInputProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.inputProcessorArray, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameKeyFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.leftGameKeyEvent, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.rightGameKeyEvent, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.upGameKeyEvent, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.downGameKeyEvent, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.leftTriggerGameKeyEvent, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.rightTriggerGameKeyEvent, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.inputProcessorArray);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameKeyFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.leftGameKeyEvent);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.rightGameKeyEvent);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.upGameKeyEvent);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.downGameKeyEvent);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.leftTriggerGameKeyEvent);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.rightTriggerGameKeyEvent);
+    }
+}
 
 impl GameKeyEventSourceInterface for DirectionalAnalogLocationInputProcessor {
     fn getSourceId(&mut self) -> i32 { Self::getSourceId(self) }
@@ -83,7 +110,7 @@ impl DirectionalAnalogLocationInputProcessor {
     }
 
     pub fn new(mut inputProcessorArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(inputProcessorArray.clone()))));
+        let this = Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(inputProcessorArray.clone()))));
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             jcall!(this).leftGameKeyEvent = { let java_value = (jcall!(GameKeyEventFactory::getInstance()).getInstanceForInput(this.clone().map(|reference| reference as Rc<RefCell<dyn GameKeyEventSourceInterface>>), ({ let java_field = jcall!(jcall!(this).gameKeyFactory).LEFT.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>))).clone(); java_value };
             jcall!(this).rightGameKeyEvent = { let java_value = (jcall!(GameKeyEventFactory::getInstance()).getInstanceForInput(this.clone().map(|reference| reference as Rc<RefCell<dyn GameKeyEventSourceInterface>>), ({ let java_field = jcall!(jcall!(this).gameKeyFactory).RIGHT.clone(); java_field }).clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::input::Input::InputDyn>>))).clone(); java_value };

@@ -32,6 +32,13 @@ pub struct AdConfiguration {
     pub LEADBOLT: String,
     pub ADMOB: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AdConfiguration
+impl crate::java::lang::JavaCycles::JavaTrace for AdConfiguration {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl AdConfiguration {

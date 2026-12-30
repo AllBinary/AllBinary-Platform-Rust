@@ -39,6 +39,13 @@ pub struct CommonStateStrings {
     pub ON_SAVE_INSTANCE_STATE: String,
     pub ON_START_COMMAND: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CommonStateStrings
+impl crate::java::lang::JavaCycles::JavaTrace for CommonStateStrings {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static CommonStateStrings_instance: crate::JavaStatic<Option<Rc<RefCell<CommonStateStrings>>>> = crate::JavaStatic::new(|| CommonStateStrings::new());
 

@@ -35,6 +35,15 @@ pub struct ShaderManager {
     pub GL_VERTEX_SHADER: i32,
     pub GL_FRAGMENT_SHADER: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ShaderManager
+impl crate::java::lang::JavaCycles::JavaTrace for ShaderManager {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+    }
+}
 
 pub static ShaderManager_instance: crate::JavaStatic<Option<Rc<RefCell<dyn ShaderManagerDyn>>>> = crate::JavaStatic::new(|| ShaderManager::new(-1, -1).map(|reference| reference as Rc<RefCell<dyn ShaderManagerDyn>>));
 
@@ -67,7 +76,7 @@ impl ShaderManager {
     }
 
     pub fn new(mut GL_VERTEX_SHADER: i32, mut GL_FRAGMENT_SHADER: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(GL_VERTEX_SHADER, GL_FRAGMENT_SHADER))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(GL_VERTEX_SHADER, GL_FRAGMENT_SHADER))))
     }
     
 

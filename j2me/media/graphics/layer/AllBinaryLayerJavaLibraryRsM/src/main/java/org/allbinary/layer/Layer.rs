@@ -40,6 +40,15 @@ pub struct Layer {
     pub height: i32,
     pub visible: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Layer
+impl crate::java::lang::JavaCycles::JavaTrace for Layer {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+    }
+}
 
 pub static Layer_ID: crate::JavaStatic<Option<i32>> = crate::JavaStatic::new(|| jcall!(SmallIntegerSingletonFactory::getInstance()).getAt(0));
 
@@ -67,7 +76,7 @@ impl Layer {
     }
 
     pub fn new(mut width: i32, mut height: i32) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height);
         this
     }

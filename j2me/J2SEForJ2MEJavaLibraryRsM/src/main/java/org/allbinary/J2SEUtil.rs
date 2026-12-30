@@ -31,6 +31,13 @@ macro_rules! jcall {
 //J2SEForJ2ME
 pub struct J2SEUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of J2SEUtil
+impl crate::java::lang::JavaCycles::JavaTrace for J2SEUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static J2SEUtil_instance: crate::JavaStatic<Option<Rc<RefCell<J2SEUtil>>>> = crate::JavaStatic::new(|| J2SEUtil::new());
 

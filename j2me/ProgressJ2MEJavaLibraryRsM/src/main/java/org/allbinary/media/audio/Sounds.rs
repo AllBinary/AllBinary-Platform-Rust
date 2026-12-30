@@ -43,6 +43,21 @@ pub struct Sounds {
     pub soundStrings: Option<Rc<RefCell<SoundStrings>>>,
     pub soundsFactoryInterface: Option<Rc<RefCell<dyn SoundsFactoryInterface>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Sounds
+impl crate::java::lang::JavaCycles::JavaTrace for Sounds {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.soundStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.soundsFactoryInterface, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.soundStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.soundsFactoryInterface);
+    }
+}
 
 
 impl Sounds {
@@ -67,7 +82,7 @@ impl Sounds {
     }
 
     pub fn new(mut soundsFactoryInterface: Option<Rc<RefCell<dyn SoundsFactoryInterface>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(soundsFactoryInterface)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(soundsFactoryInterface)))))
     }
     
 

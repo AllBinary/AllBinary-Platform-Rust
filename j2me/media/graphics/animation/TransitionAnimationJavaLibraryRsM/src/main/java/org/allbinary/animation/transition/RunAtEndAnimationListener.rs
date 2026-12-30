@@ -30,6 +30,15 @@ macro_rules! jcall {
 pub struct RunAtEndAnimationListener {
     pub runnable: Option<Rc<RefCell<dyn Runnable>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of RunAtEndAnimationListener
+impl crate::java::lang::JavaCycles::JavaTrace for RunAtEndAnimationListener {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.runnable, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.runnable);
+    }
+}
 
 impl AnimationListenerInterface for RunAtEndAnimationListener {
     fn onPlatformAnimationStart(&mut self) { Self::onPlatformAnimationStart(self) }
@@ -53,7 +62,7 @@ impl RunAtEndAnimationListener {
     }
 
     pub fn new(mut runnable: Option<Rc<RefCell<dyn Runnable>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(runnable))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(runnable))))
     }
     
 

@@ -34,6 +34,13 @@ pub struct SmallLongFactory {
     pub lastMin: i32,
     pub lastNegativeMin: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SmallLongFactory
+impl crate::java::lang::JavaCycles::JavaTrace for SmallLongFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static SmallLongFactory_instance: crate::JavaStatic<Option<Rc<RefCell<SmallLongFactory>>>> = crate::JavaStatic::new(|| SmallLongFactory::new());
 

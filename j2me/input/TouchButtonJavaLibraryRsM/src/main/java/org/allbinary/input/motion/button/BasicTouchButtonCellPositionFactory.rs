@@ -55,6 +55,59 @@ pub struct BasicTouchButtonCellPositionFactory {
     pub BOTTOM_LEFT: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>>,
     pub SECOND_FROM_BOTTOM_SECOND_FROM_LEFT: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::CellPosition::CellPositionDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicTouchButtonCellPositionFactory
+impl crate::java::lang::JavaCycles::JavaTrace for BasicTouchButtonCellPositionFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.TOP_RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.TOP_LEFT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SECOND_FROM_TOP_LEFT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SECOND_FROM_TOP_RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.TOP_SECOND_FROM_LEFT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.TOP_SECOND_FROM_RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.BOTTOM_RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.BOTTOM_SECOND_FROM_RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SECOND_FROM_BOTTOM_RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.THIRD_FROM_BOTTOM_RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.FOURTH_FROM_BOTTOM_RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.BOTTOM_THIRD_FROM_RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.BOTTOM_FOURTH_FROM_RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.BOTTOM_SECOND_FROM_LEFT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SECOND_FROM_BOTTOM_LEFT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.THIRD_FROM_BOTTOM_LEFT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.BOTTOM_LEFT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SECOND_FROM_BOTTOM_SECOND_FROM_LEFT, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.TOP_RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.TOP_LEFT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SECOND_FROM_TOP_LEFT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SECOND_FROM_TOP_RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.TOP_SECOND_FROM_LEFT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.TOP_SECOND_FROM_RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.BOTTOM_RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.BOTTOM_SECOND_FROM_RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SECOND_FROM_BOTTOM_RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.THIRD_FROM_BOTTOM_RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.FOURTH_FROM_BOTTOM_RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.BOTTOM_THIRD_FROM_RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.BOTTOM_FOURTH_FROM_RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.BOTTOM_SECOND_FROM_LEFT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SECOND_FROM_BOTTOM_LEFT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.THIRD_FROM_BOTTOM_LEFT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.BOTTOM_LEFT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SECOND_FROM_BOTTOM_SECOND_FROM_LEFT);
+    }
+}
 
 
 impl BasicTouchButtonCellPositionFactory {
@@ -123,7 +176,7 @@ impl BasicTouchButtonCellPositionFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
         this
     }

@@ -29,6 +29,15 @@ macro_rules! jcall {
 pub struct AxisMathVectorUtil {
     pub noDecimalTrigTable: Option<Rc<RefCell<NoDecimalTrigTable>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AxisMathVectorUtil
+impl crate::java::lang::JavaCycles::JavaTrace for AxisMathVectorUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.noDecimalTrigTable, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.noDecimalTrigTable);
+    }
+}
 
 pub static AxisMathVectorUtil_instance: crate::JavaStatic<Option<Rc<RefCell<AxisMathVectorUtil>>>> = crate::JavaStatic::new(|| AxisMathVectorUtil::new());
 
@@ -47,7 +56,7 @@ impl AxisMathVectorUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

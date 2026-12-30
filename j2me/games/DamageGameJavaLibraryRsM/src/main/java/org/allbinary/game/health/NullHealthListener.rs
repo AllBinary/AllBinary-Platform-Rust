@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct NullHealthListener {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullHealthListener
+impl crate::java::lang::JavaCycles::JavaTrace for NullHealthListener {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static NullHealthListener_NULL_HEALTH_LISTENER: crate::JavaStatic<Option<Rc<RefCell<NullHealthListener>>>> = crate::JavaStatic::new(|| NullHealthListener::new());
 impl HealthListenerInterface for NullHealthListener {

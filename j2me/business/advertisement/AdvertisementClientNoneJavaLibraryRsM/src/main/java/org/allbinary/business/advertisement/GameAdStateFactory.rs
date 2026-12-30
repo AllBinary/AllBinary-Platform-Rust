@@ -23,6 +23,17 @@ pub struct GameAdStateFactory {
     pub gameAdStateArray: Vec<Option<Rc<RefCell<GameAdState>>>>,
     pub gameAdState: Option<Rc<RefCell<GameAdState>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameAdStateFactory
+impl crate::java::lang::JavaCycles::JavaTrace for GameAdStateFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameAdStateArray, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameAdState, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameAdStateArray);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameAdState);
+    }
+}
 
 pub static GameAdStateFactory_instance: crate::JavaStatic<Option<Rc<RefCell<GameAdStateFactory>>>> = crate::JavaStatic::new(|| GameAdStateFactory::new());
 impl GameAdStateFactoryInterface for GameAdStateFactory {
@@ -46,7 +57,7 @@ impl GameAdStateFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

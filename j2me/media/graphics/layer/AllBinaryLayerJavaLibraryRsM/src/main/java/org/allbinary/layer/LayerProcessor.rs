@@ -35,6 +35,17 @@ pub struct LayerProcessor {
     pub commonStrings: Option<Rc<RefCell<CommonStrings>>>,
     pub layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LayerProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for LayerProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.layerManager, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.layerManager);
+    }
+}
 
 impl LayerProcessorInterface for LayerProcessor {
     fn getLayerManager(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>> { Self::getLayerManager(self) }
@@ -63,7 +74,7 @@ impl LayerProcessor {
     }
 
     pub fn new(mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(layerManager)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(layerManager)))))
     }
     
 

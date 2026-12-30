@@ -32,6 +32,13 @@ macro_rules! jcall {
 
 pub struct NullAllBinaryGameCanvas {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullAllBinaryGameCanvas
+impl crate::java::lang::JavaCycles::JavaTrace for NullAllBinaryGameCanvas {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVAS: crate::JavaStatic<Option<Rc<RefCell<NullAllBinaryGameCanvas>>>> = crate::JavaStatic::new(|| NullAllBinaryGameCanvas::new());
 impl AllBinaryGameCanvasInterface for NullAllBinaryGameCanvas {

@@ -35,6 +35,17 @@ pub struct GestureOnlyMotionRecognizer {
     pub motionGestureRecognizer: Option<Rc<RefCell<MotionGestureRecognizer>>>,
     pub id: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GestureOnlyMotionRecognizer
+impl crate::java::lang::JavaCycles::JavaTrace for GestureOnlyMotionRecognizer {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.motionGestureRecognizer, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.motionGestureRecognizer);
+    }
+}
 
 pub static mut GestureOnlyMotionRecognizer_index: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
 pub static GestureOnlyMotionRecognizer_pointCircularPool: crate::JavaStatic<Option<Rc<RefCell<GPointCircularPool>>>> = crate::JavaStatic::new(|| GPointCircularPool::new(40));
@@ -54,7 +65,7 @@ impl GestureOnlyMotionRecognizer {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

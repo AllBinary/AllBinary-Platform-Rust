@@ -45,6 +45,17 @@ pub struct GameFeatureItemStateListener {
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
     pub gameOptionsForm: Option<Rc<RefCell<GameOptionsForm>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameFeatureItemStateListener
+impl crate::java::lang::JavaCycles::JavaTrace for GameFeatureItemStateListener {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameOptionsForm, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameOptionsForm);
+    }
+}
 
 pub static mut GameFeatureItemStateListener_toggleList: std::cell::LazyCell<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>> = std::cell::LazyCell::new(|| BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>));
 impl ItemStateListener for GameFeatureItemStateListener {
@@ -78,7 +89,7 @@ impl GameFeatureItemStateListener {
     }
 
     pub fn new(mut gameOptionsForm: Option<Rc<RefCell<GameOptionsForm>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(gameOptionsForm)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(gameOptionsForm)))))
     }
     
 

@@ -31,6 +31,17 @@ pub struct MotionGestureToMotionGestureActionAssociation {
     pub list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
     pub motionGestureAction: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::CompleteMotionGestureInputEvent::CompleteMotionGestureInputEventDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MotionGestureToMotionGestureActionAssociation
+impl crate::java::lang::JavaCycles::JavaTrace for MotionGestureToMotionGestureActionAssociation {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.list, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.motionGestureAction, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.list);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.motionGestureAction);
+    }
+}
 
 
 impl MotionGestureToMotionGestureActionAssociation {
@@ -51,7 +62,7 @@ impl MotionGestureToMotionGestureActionAssociation {
     }
 
     pub fn new(mut list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut commandAction: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::CompleteMotionGestureInputEvent::CompleteMotionGestureInputEventDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(list, commandAction))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(list, commandAction))))
     }
     
 

@@ -35,6 +35,17 @@ pub struct HighScoresHelperBase {
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
     pub highScoresArrayP: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::score::HighScores::HighScoresDyn>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HighScoresHelperBase
+impl crate::java::lang::JavaCycles::JavaTrace for HighScoresHelperBase {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.highScoresArrayP, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.highScoresArrayP);
+    }
+}
 
 impl HighScoresHelperBaseInterface for HighScoresHelperBase {
     fn setSelectedHighScores(&mut self, mut selectedHighScores: Option<Rc<RefCell<dyn crate::org::allbinary::game::score::HighScores::HighScoresDyn>>>) { Self::setSelectedHighScores(self, selectedHighScores) }
@@ -62,7 +73,7 @@ impl HighScoresHelperBase {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 

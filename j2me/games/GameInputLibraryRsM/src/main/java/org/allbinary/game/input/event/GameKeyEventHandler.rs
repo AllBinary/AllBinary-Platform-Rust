@@ -38,6 +38,23 @@ pub struct GameKeyEventHandler {
     pub upGameKeyEventHandler: Option<Rc<RefCell<UpGameKeyEventHandler>>>,
     pub downGameKeyEventHandler: Option<Rc<RefCell<DownGameKeyEventHandler>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameKeyEventHandler
+impl crate::java::lang::JavaCycles::JavaTrace for GameKeyEventHandler {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.pressGameKeyEventHandler, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.upGameKeyEventHandler, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.downGameKeyEventHandler, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.pressGameKeyEventHandler);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.upGameKeyEventHandler);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.downGameKeyEventHandler);
+    }
+}
 
 pub static GameKeyEventHandler_instance: crate::JavaStatic<Option<Rc<RefCell<GameKeyEventHandler>>>> = crate::JavaStatic::new(|| GameKeyEventHandler::new());
 
@@ -64,7 +81,7 @@ impl GameKeyEventHandler {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 

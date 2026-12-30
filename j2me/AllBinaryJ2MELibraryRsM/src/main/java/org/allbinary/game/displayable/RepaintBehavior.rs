@@ -38,6 +38,15 @@ pub struct RepaintBehavior {
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
     pub NAME: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of RepaintBehavior
+impl crate::java::lang::JavaCycles::JavaTrace for RepaintBehavior {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+    }
+}
 
 pub static RepaintBehavior_instance: crate::JavaStatic<Option<Rc<RefCell<dyn RepaintBehaviorDyn>>>> = crate::JavaStatic::new(|| RepaintBehavior::new().map(|reference| reference as Rc<RefCell<dyn RepaintBehaviorDyn>>));
 
@@ -58,7 +67,7 @@ impl RepaintBehavior {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

@@ -35,6 +35,15 @@ pub struct PlayerStateUtil {
     pub STARTED: String,
     pub CLOSED: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PlayerStateUtil
+impl crate::java::lang::JavaCycles::JavaTrace for PlayerStateUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+    }
+}
 
 pub static PlayerStateUtil_instance: crate::JavaStatic<Option<Rc<RefCell<PlayerStateUtil>>>> = crate::JavaStatic::new(|| PlayerStateUtil::new());
 
@@ -63,7 +72,7 @@ impl PlayerStateUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

@@ -35,6 +35,27 @@ pub struct ResourceLoadingLevelFactory {
     pub LOAD_ALL: Option<Rc<RefCell<ResourceLoadingLevel>>>,
     pub RESOURCE_LOADING_LEVEL_ARRAY: Vec<Option<Rc<RefCell<ResourceLoadingLevel>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ResourceLoadingLevelFactory
+impl crate::java::lang::JavaCycles::JavaTrace for ResourceLoadingLevelFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LOAD_EARLY, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LOAD_TOUCH, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LOAD_GAME, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LEVEL, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.MAX_LEVEL, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LOAD_ALL, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.RESOURCE_LOADING_LEVEL_ARRAY, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LOAD_EARLY);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LOAD_TOUCH);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LOAD_GAME);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LEVEL);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.MAX_LEVEL);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LOAD_ALL);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.RESOURCE_LOADING_LEVEL_ARRAY);
+    }
+}
 
 pub static ResourceLoadingLevelFactory_instance: crate::JavaStatic<Option<Rc<RefCell<ResourceLoadingLevelFactory>>>> = crate::JavaStatic::new(|| ResourceLoadingLevelFactory::new());
 
@@ -65,7 +86,7 @@ impl ResourceLoadingLevelFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

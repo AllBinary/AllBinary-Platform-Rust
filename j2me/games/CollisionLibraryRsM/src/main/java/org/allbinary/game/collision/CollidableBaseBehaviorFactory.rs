@@ -30,6 +30,13 @@ macro_rules! jcall {
 
 pub struct CollidableBaseBehaviorFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CollidableBaseBehaviorFactory
+impl crate::java::lang::JavaCycles::JavaTrace for CollidableBaseBehaviorFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl CollidableBaseBehaviorFactoryInterface for CollidableBaseBehaviorFactory {
     fn createBehavior(&mut self) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn>>> { Self::createBehavior(self) }

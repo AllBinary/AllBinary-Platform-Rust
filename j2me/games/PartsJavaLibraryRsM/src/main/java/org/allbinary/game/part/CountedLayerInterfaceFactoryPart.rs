@@ -49,6 +49,23 @@ pub struct CountedLayerInterfaceFactoryPart {
     pub countedPickedUpLayerInterfaceFactory: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::CountedPickedUpLayerInterfaceFactoryDyn>>>,
     pub primitiveLongUtil: Option<Rc<RefCell<PrimitiveLongUtil>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CountedLayerInterfaceFactoryPart
+impl crate::java::lang::JavaCycles::JavaTrace for CountedLayerInterfaceFactoryPart {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.updateMyFontProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.myFontProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.animationInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.countedPickedUpLayerInterfaceFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.primitiveLongUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.updateMyFontProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.myFontProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.animationInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.countedPickedUpLayerInterfaceFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.primitiveLongUtil);
+    }
+}
 
 pub static CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORY: crate::JavaStatic<Option<Rc<RefCell<CountedLayerInterfaceFactoryPart>>>> = crate::JavaStatic::new(|| CountedLayerInterfaceFactoryPart::new(0, crate::org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY.with(Clone::clone).clone()));
 impl PartInterface for CountedLayerInterfaceFactoryPart {
@@ -90,7 +107,7 @@ impl CountedLayerInterfaceFactoryPart {
     }
 
     pub fn new(mut total: i32, mut countedPickedUpLayerInterfaceFactory: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::CountedPickedUpLayerInterfaceFactoryDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(total, countedPickedUpLayerInterfaceFactory);
         this
     }

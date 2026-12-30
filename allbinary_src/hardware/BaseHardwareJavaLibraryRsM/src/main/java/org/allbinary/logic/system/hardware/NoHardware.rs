@@ -32,6 +32,13 @@ macro_rules! jcall {
 
 pub struct NoHardware {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NoHardware
+impl crate::java::lang::JavaCycles::JavaTrace for NoHardware {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static NoHardware_instance: crate::JavaStatic<Option<Rc<RefCell<dyn HardwareInterface>>>> = crate::JavaStatic::new(|| NoHardware::new().map(|reference| reference as Rc<RefCell<dyn HardwareInterface>>).map(|reference| reference as Rc<RefCell<dyn HardwareInterface>>));
 impl HardwareInterface for NoHardware {

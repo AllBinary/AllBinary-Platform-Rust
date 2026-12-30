@@ -32,6 +32,13 @@ macro_rules! jcall {
 
 pub struct NoCompleteMotionGestureInputEventListener {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NoCompleteMotionGestureInputEventListener
+impl crate::java::lang::JavaCycles::JavaTrace for NoCompleteMotionGestureInputEventListener {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static NoCompleteMotionGestureInputEventListener_instance: crate::JavaStatic<Option<Rc<RefCell<NoCompleteMotionGestureInputEventListener>>>> = crate::JavaStatic::new(|| NoCompleteMotionGestureInputEventListener::new());
 impl CompleteMotionGestureInputEventListenerInterface for NoCompleteMotionGestureInputEventListener {

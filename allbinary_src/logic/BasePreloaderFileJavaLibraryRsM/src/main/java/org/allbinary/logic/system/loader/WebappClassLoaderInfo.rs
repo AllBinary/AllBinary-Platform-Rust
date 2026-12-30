@@ -29,6 +29,13 @@ macro_rules! jcall {
 
 pub struct WebappClassLoaderInfo {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of WebappClassLoaderInfo
+impl crate::java::lang::JavaCycles::JavaTrace for WebappClassLoaderInfo {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static mut WebappClassLoaderInfo_classLoader: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 

@@ -43,6 +43,13 @@ pub struct DrawVerticalStringUtil {
     pub offsetY: i32,
     pub offsetXArray: Vec<i32>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DrawVerticalStringUtil
+impl crate::java::lang::JavaCycles::JavaTrace for DrawVerticalStringUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static DrawVerticalStringUtil_instance: crate::JavaStatic<Option<Rc<RefCell<DrawVerticalStringUtil>>>> = crate::JavaStatic::new(|| DrawVerticalStringUtil::new());
 

@@ -17,6 +17,13 @@ macro_rules! jcall {
 
 pub struct ScreenRelationalUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ScreenRelationalUtil
+impl crate::java::lang::JavaCycles::JavaTrace for ScreenRelationalUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static ScreenRelationalUtil_instance: crate::JavaStatic<Option<Rc<RefCell<ScreenRelationalUtil>>>> = crate::JavaStatic::new(|| ScreenRelationalUtil::new());
 

@@ -28,6 +28,13 @@ macro_rules! jcall {
 pub struct GameState {
     pub name: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameState
+impl crate::java::lang::JavaCycles::JavaTrace for GameState {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl GameState {

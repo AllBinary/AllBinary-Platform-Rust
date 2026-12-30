@@ -30,6 +30,13 @@ macro_rules! jcall {
 pub struct TestInputExample {
     pub testValue: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TestInputExample
+impl crate::java::lang::JavaCycles::JavaTrace for TestInputExample {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl TestInputInterface for TestInputExample {
     fn up(&mut self) { Self::up(self) }

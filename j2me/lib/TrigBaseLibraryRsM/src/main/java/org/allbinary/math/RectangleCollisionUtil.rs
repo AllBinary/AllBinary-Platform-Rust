@@ -30,6 +30,13 @@ macro_rules! jcall {
 
 pub struct RectangleCollisionUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of RectangleCollisionUtil
+impl crate::java::lang::JavaCycles::JavaTrace for RectangleCollisionUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static RectangleCollisionUtil_instance: crate::JavaStatic<Option<Rc<RefCell<RectangleCollisionUtil>>>> = crate::JavaStatic::new(|| RectangleCollisionUtil::new());
 

@@ -31,6 +31,15 @@ pub struct GameInputMapping {
     pub name: String,
     pub gameKey: Option<Rc<RefCell<GameKey>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameInputMapping
+impl crate::java::lang::JavaCycles::JavaTrace for GameInputMapping {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameKey, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameKey);
+    }
+}
 
 
 impl GameInputMapping {
@@ -53,7 +62,7 @@ impl GameInputMapping {
     }
 
     pub fn new(mut name: String, mut gameKey: Option<Rc<RefCell<GameKey>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(name, gameKey))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(name, gameKey))))
     }
     
 

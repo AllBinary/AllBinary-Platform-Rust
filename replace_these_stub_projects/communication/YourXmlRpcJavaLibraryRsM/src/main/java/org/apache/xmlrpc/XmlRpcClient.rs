@@ -25,6 +25,15 @@ macro_rules! jcall {
 pub struct XmlRpcClient {
     pub url: Option<Rc<RefCell<URL>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of XmlRpcClient
+impl crate::java::lang::JavaCycles::JavaTrace for XmlRpcClient {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.url, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.url);
+    }
+}
 
 impl XmlRpcHandler for XmlRpcClient {
     fn execute(&mut self, mut method: String, mut params: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> { Self::execute(self, method, params) }
@@ -46,7 +55,7 @@ impl XmlRpcClient {
     }
 
     pub fn new(mut url: String) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(url))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(url))))
     }
     
 

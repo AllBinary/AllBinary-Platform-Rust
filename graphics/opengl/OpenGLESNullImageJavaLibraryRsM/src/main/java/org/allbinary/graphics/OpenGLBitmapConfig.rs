@@ -28,6 +28,15 @@ macro_rules! jcall {
 pub struct OpenGLBitmapConfig {
     pub bitmapConfig: Option<Rc<RefCell<Box<dyn std::any::Any>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLBitmapConfig
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLBitmapConfig {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.bitmapConfig, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.bitmapConfig);
+    }
+}
 
 
 impl OpenGLBitmapConfig {
@@ -46,7 +55,7 @@ impl OpenGLBitmapConfig {
     }
 
     pub fn new(mut bitmapConfig: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(bitmapConfig))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(bitmapConfig))))
     }
 }
 

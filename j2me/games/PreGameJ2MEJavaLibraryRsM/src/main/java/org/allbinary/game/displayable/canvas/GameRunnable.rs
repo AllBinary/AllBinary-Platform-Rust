@@ -34,6 +34,13 @@ pub struct GameRunnable {
     pub FAST: i32,
     pub waitInMillis: i64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameRunnable
+impl crate::java::lang::JavaCycles::JavaTrace for GameRunnable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl Runnable for GameRunnable {
     fn run(&mut self) { Self::run(self) }

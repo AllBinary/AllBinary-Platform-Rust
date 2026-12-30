@@ -34,6 +34,17 @@ pub struct LayerManagerEvent {
     pub layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>,
     pub crud: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LayerManagerEvent
+impl crate::java::lang::JavaCycles::JavaTrace for LayerManagerEvent {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.layerInterface, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.layerInterface);
+    }
+}
 
 
 impl LayerManagerEvent {
@@ -52,7 +63,7 @@ impl LayerManagerEvent {
     }
 
     pub fn new(mut layerManager: Option<Rc<RefCell<dyn crate::org::allbinary::layer::LayerManager::LayerManagerDyn>>>, mut crud: String) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(layerManager, crud))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(layerManager, crud))))
     }
     
 

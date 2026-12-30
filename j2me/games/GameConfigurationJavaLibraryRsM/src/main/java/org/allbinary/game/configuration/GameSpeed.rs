@@ -28,6 +28,13 @@ macro_rules! jcall {
 
 pub struct GameSpeed {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GameSpeed
+impl crate::java::lang::JavaCycles::JavaTrace for GameSpeed {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static GameSpeed_instance: crate::JavaStatic<Option<Rc<RefCell<GameSpeed>>>> = crate::JavaStatic::new(|| GameSpeed::new());
 

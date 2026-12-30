@@ -31,6 +31,13 @@ macro_rules! jcall {
 
 pub struct FrameUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of FrameUtil
+impl crate::java::lang::JavaCycles::JavaTrace for FrameUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static FrameUtil_instance: crate::JavaStatic<Option<Rc<RefCell<FrameUtil>>>> = crate::JavaStatic::new(|| FrameUtil::new());
 

@@ -30,6 +30,17 @@ pub struct BasicHighScoresGameInfoFactory {
     pub MULTI_PLAYER_SERVER: Option<Rc<RefCell<GameInfo>>>,
     pub SINGLE_PLAYER_SERVER: Option<Rc<RefCell<GameInfo>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BasicHighScoresGameInfoFactory
+impl crate::java::lang::JavaCycles::JavaTrace for BasicHighScoresGameInfoFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.MULTI_PLAYER_SERVER, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.SINGLE_PLAYER_SERVER, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.MULTI_PLAYER_SERVER);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.SINGLE_PLAYER_SERVER);
+    }
+}
 
 pub static BasicHighScoresGameInfoFactory_SINGLETON: crate::JavaStatic<Option<Rc<RefCell<BasicHighScoresGameInfoFactory>>>> = crate::JavaStatic::new(|| BasicHighScoresGameInfoFactory::new());
 
@@ -50,7 +61,7 @@ impl BasicHighScoresGameInfoFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

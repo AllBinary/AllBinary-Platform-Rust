@@ -34,6 +34,17 @@ pub struct MultipleScrollSelectionFormHorizontalPaintable {
     pub base: ItemIndexPaintable,
     pub multipleScrollSelectionForm: Option<Rc<RefCell<MultipleScrollSelectionHorizontalForm>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MultipleScrollSelectionFormHorizontalPaintable
+impl crate::java::lang::JavaCycles::JavaTrace for MultipleScrollSelectionFormHorizontalPaintable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.multipleScrollSelectionForm, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.multipleScrollSelectionForm);
+    }
+}
 
 
 impl MultipleScrollSelectionFormHorizontalPaintable {
@@ -49,7 +60,7 @@ impl MultipleScrollSelectionFormHorizontalPaintable {
     }
 
     pub fn new(mut multipleScrollSelectionForm: Option<Rc<RefCell<MultipleScrollSelectionHorizontalForm>>>) -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(multipleScrollSelectionForm)))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(multipleScrollSelectionForm)))))
     }
     
 

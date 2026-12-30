@@ -35,6 +35,15 @@ macro_rules! jcall {
 pub struct SpriteFactory {
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SpriteFactory
+impl crate::java::lang::JavaCycles::JavaTrace for SpriteFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+    }
+}
 
 pub static SpriteFactory_instance: crate::JavaStatic<Option<Rc<RefCell<SpriteFactory>>>> = crate::JavaStatic::new(|| SpriteFactory::new());
 impl SpriteFactoryInterface for SpriteFactory {
@@ -56,7 +65,7 @@ impl SpriteFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

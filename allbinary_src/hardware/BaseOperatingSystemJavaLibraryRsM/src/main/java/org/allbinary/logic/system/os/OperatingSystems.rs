@@ -39,6 +39,13 @@ pub struct OperatingSystems {
     pub HARMONY: String,
     pub unknownSpecificOSAllowed: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OperatingSystems
+impl crate::java::lang::JavaCycles::JavaTrace for OperatingSystems {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static OperatingSystems_instance: crate::JavaStatic<Option<Rc<RefCell<OperatingSystems>>>> = crate::JavaStatic::new(|| OperatingSystems::new());
 

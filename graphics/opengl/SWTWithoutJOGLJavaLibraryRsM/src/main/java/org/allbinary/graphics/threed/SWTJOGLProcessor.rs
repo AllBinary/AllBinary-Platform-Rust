@@ -35,6 +35,15 @@ macro_rules! jcall {
 pub struct SWTJOGLProcessor {
     pub glHolder: Option<Rc<RefCell<GLHolder>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SWTJOGLProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for SWTJOGLProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.glHolder, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.glHolder);
+    }
+}
 
 pub static SWTJOGLProcessor_instance: crate::JavaStatic<Option<Rc<RefCell<SWTJOGLProcessor>>>> = crate::JavaStatic::new(|| SWTJOGLProcessor::new());
 impl Runnable for SWTJOGLProcessor {
@@ -55,7 +64,7 @@ impl SWTJOGLProcessor {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        { let this = Some(Rc::new(RefCell::new(Self::new_struct())));
+        { let this = Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())));
         jcall!(this).glHolder = SWTJOGLProcessorAnonymous1::new(Option::as_ref(&this).expect("outer object").as_ptr(), this.clone()).map(|reference| Rc::new(RefCell::new(Rc::try_unwrap(reference).ok().expect("new object is not shared").into_inner().base)));
         this }
     }
@@ -153,6 +162,17 @@ pub struct SWTJOGLProcessorAnonymous1 {
     pub jouter: *mut SWTJOGLProcessor,
     pub jouter_rc: Option<Rc<RefCell<SWTJOGLProcessor>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SWTJOGLProcessorAnonymous1
+impl crate::java::lang::JavaCycles::JavaTrace for SWTJOGLProcessorAnonymous1 {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.jouter_rc, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.jouter_rc);
+    }
+}
 
 
 impl SWTJOGLProcessorAnonymous1 {
@@ -167,7 +187,7 @@ impl SWTJOGLProcessorAnonymous1 {
     }
 
     pub fn new(jouter: *mut SWTJOGLProcessor, jouter_rc: Option<Rc<RefCell<SWTJOGLProcessor>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
     }
         
 

@@ -30,6 +30,13 @@ macro_rules! jcall {
 
 pub struct ARunnable {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ARunnable
+impl crate::java::lang::JavaCycles::JavaTrace for ARunnable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl Runnable for ARunnable {
     fn run(&mut self) { Self::run(self) }

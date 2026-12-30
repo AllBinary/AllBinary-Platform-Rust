@@ -31,6 +31,15 @@ macro_rules! jcall {
 pub struct SWTProcessor {
     pub runnable: Option<Rc<RefCell<dyn Runnable>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SWTProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for SWTProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.runnable, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.runnable);
+    }
+}
 
 pub static SWTProcessor_instance: crate::JavaStatic<Option<Rc<RefCell<dyn SWTProcessorDyn>>>> = crate::JavaStatic::new(|| SWTProcessor::new().map(|reference| reference as Rc<RefCell<dyn SWTProcessorDyn>>));
 
@@ -55,7 +64,7 @@ impl SWTProcessor {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

@@ -39,6 +39,13 @@ fn java_string_hash(text: &str) -> i32 {
 //J2ME
 pub struct TsUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of TsUtil
+impl crate::java::lang::JavaCycles::JavaTrace for TsUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static TsUtil_instance: crate::JavaStatic<Option<Rc<RefCell<TsUtil>>>> = crate::JavaStatic::new(|| TsUtil::new());
 

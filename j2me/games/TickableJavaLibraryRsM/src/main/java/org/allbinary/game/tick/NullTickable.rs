@@ -31,6 +31,13 @@ macro_rules! jcall {
 pub struct NullTickable {
     pub NAME: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullTickable
+impl crate::java::lang::JavaCycles::JavaTrace for NullTickable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static NullTickable_SINGLETON: crate::JavaStatic<Option<Rc<RefCell<NullTickable>>>> = crate::JavaStatic::new(|| NullTickable::new());
 impl TickableInterface for NullTickable {

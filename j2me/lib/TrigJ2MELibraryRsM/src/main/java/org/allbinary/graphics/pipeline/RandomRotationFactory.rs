@@ -34,6 +34,17 @@ pub struct RandomRotationFactory {
     pub myRandomFactory: Option<Rc<RefCell<MyRandomFactory>>>,
     pub angleFactory: Option<Rc<RefCell<AngleFactory>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of RandomRotationFactory
+impl crate::java::lang::JavaCycles::JavaTrace for RandomRotationFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.myRandomFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.angleFactory, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.myRandomFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.angleFactory);
+    }
+}
 
 pub static RandomRotationFactory_instance: crate::JavaStatic<Option<Rc<RefCell<RandomRotationFactory>>>> = crate::JavaStatic::new(|| RandomRotationFactory::new());
 
@@ -54,7 +65,7 @@ impl RandomRotationFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

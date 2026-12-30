@@ -76,6 +76,39 @@ pub struct DiveAndDirectionalTrackingAI {
     pub aiVistor: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>>>,
     pub lastDirection: Option<Rc<RefCell<Direction>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of DiveAndDirectionalTrackingAI
+impl crate::java::lang::JavaCycles::JavaTrace for DiveAndDirectionalTrackingAI {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.mathUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.directionFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameTickTimeDelayHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.timeDelayHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.list, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.directionalInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.velocityInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.directionOfTarget, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.lastTrackingLayerInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.artificialIntelligenceInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.aiVistor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.lastDirection, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.mathUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.directionFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameTickTimeDelayHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.timeDelayHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.list);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.directionalInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.velocityInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.directionOfTarget);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.lastTrackingLayerInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.artificialIntelligenceInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.aiVistor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.lastDirection);
+    }
+}
 
 impl TrackingEventListenerInterface for DiveAndDirectionalTrackingAI {
     fn onMovement(&mut self, mut trackingEvent: Option<Rc<RefCell<TrackingEvent>>>) { Self::onMovement(self, trackingEvent) }
@@ -128,7 +161,7 @@ impl DiveAndDirectionalTrackingAI {
     }
 
     pub fn new(mut ownerLayerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut artificialIntelligenceInterface: Option<Rc<RefCell<dyn ArtificialIntelligenceInterface>>>, mut gameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInput::GameInputDyn>>>, mut visitor: Option<Rc<RefCell<dyn crate::org::allbinary::logic::util::visitor::Visitor::VisitorDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(ownerLayerInterface, artificialIntelligenceInterface, gameInput, visitor);
         this
     }

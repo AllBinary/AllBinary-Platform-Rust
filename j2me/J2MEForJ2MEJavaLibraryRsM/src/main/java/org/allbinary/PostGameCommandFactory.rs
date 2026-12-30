@@ -29,6 +29,13 @@ macro_rules! jcall {
 
 pub struct PostGameCommandFactory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PostGameCommandFactory
+impl crate::java::lang::JavaCycles::JavaTrace for PostGameCommandFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static PostGameCommandFactory_instance: crate::JavaStatic<Option<Rc<RefCell<PostGameCommandFactory>>>> = crate::JavaStatic::new(|| PostGameCommandFactory::new());
 

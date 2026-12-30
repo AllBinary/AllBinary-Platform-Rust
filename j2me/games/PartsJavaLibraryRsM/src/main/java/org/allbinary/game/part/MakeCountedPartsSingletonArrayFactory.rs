@@ -40,6 +40,17 @@ pub struct MakeCountedPartsSingletonArrayFactory {
     pub logUtil: Option<Rc<RefCell<LogUtil>>>,
     pub list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MakeCountedPartsSingletonArrayFactory
+impl crate::java::lang::JavaCycles::JavaTrace for MakeCountedPartsSingletonArrayFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.list, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.list);
+    }
+}
 
 pub static MakeCountedPartsSingletonArrayFactory_instance: crate::JavaStatic<Option<Rc<RefCell<MakeCountedPartsSingletonArrayFactory>>>> = crate::JavaStatic::new(|| MakeCountedPartsSingletonArrayFactory::new());
 
@@ -60,7 +71,7 @@ impl MakeCountedPartsSingletonArrayFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 

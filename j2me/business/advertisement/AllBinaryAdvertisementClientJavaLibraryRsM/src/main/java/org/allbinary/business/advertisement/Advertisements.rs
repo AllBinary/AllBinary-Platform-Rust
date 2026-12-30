@@ -35,6 +35,19 @@ pub struct Advertisements {
     pub pageList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
     pub myRandomFactory: Option<Rc<RefCell<MyRandomFactory>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Advertisements
+impl crate::java::lang::JavaCycles::JavaTrace for Advertisements {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.bannerList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.pageList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.myRandomFactory, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.bannerList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.pageList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.myRandomFactory);
+    }
+}
 
 
 impl Advertisements {
@@ -56,7 +69,7 @@ impl Advertisements {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

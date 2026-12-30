@@ -42,6 +42,23 @@ pub struct CreateGameRunnable {
     pub hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>,
     pub startGameMidletEvent: Option<Rc<RefCell<DemoGameMidletEvent>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CreateGameRunnable
+impl crate::java::lang::JavaCycles::JavaTrace for CreateGameRunnable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.demoGameMidlet, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.hashtable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.startGameMidletEvent, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.demoGameMidlet);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.hashtable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.startGameMidletEvent);
+    }
+}
 
 impl Runnable for CreateGameRunnable {
     fn run(&mut self) { Self::run(self) }
@@ -71,7 +88,7 @@ impl CreateGameRunnable {
     }
 
     pub fn new(mut demoGameMidlet: Option<Rc<RefCell<dyn crate::org::allbinary::game::midlet::DemoGameMidlet::DemoGameMidletDyn>>>, mut hashtable: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(demoGameMidlet, hashtable);
         this
     }

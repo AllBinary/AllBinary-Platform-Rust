@@ -35,6 +35,19 @@ pub struct StdUtil {
     pub NULL_TABLE: Option<Rc<RefCell<ABHashtable<crate::JavaObject, crate::JavaObject>>>>,
     pub NULL_MAP: Option<Rc<RefCell<ABHashMap<crate::JavaObject, crate::JavaObject>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of StdUtil
+impl crate::java::lang::JavaCycles::JavaTrace for StdUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.EMPTY_VECTOR, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NULL_TABLE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NULL_MAP, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.EMPTY_VECTOR);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NULL_TABLE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NULL_MAP);
+    }
+}
 
 pub static StdUtil_instance: crate::JavaStatic<Option<Rc<RefCell<StdUtil>>>> = crate::JavaStatic::new(|| StdUtil::new());
 
@@ -57,7 +70,7 @@ impl StdUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

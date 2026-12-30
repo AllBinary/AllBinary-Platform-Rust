@@ -33,6 +33,13 @@ pub struct LicenseInitInfoUtil {
     pub PRIVACY_POLICY: String,
     pub OFFICIAL_ALLBINARY_SERVICES_SERVER: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of LicenseInitInfoUtil
+impl crate::java::lang::JavaCycles::JavaTrace for LicenseInitInfoUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static LicenseInitInfoUtil_instance: crate::JavaStatic<Option<Rc<RefCell<LicenseInitInfoUtil>>>> = crate::JavaStatic::new(|| LicenseInitInfoUtil::new());
 

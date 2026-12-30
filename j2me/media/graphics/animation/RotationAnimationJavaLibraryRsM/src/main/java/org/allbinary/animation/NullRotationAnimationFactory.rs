@@ -36,6 +36,17 @@ pub struct NullRotationAnimationFactory {
     pub NULL_ROTATION_ANIMATION_ARRAY: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::animation::RotationAnimation::RotationAnimationDyn>>>>,
     pub NULL_ANIMATION: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of NullRotationAnimationFactory
+impl crate::java::lang::JavaCycles::JavaTrace for NullRotationAnimationFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NULL_ROTATION_ANIMATION_ARRAY, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NULL_ANIMATION, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NULL_ROTATION_ANIMATION_ARRAY);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NULL_ANIMATION);
+    }
+}
 
 pub static mut NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORY: std::cell::LazyCell<Option<Rc<RefCell<NullRotationAnimationFactory>>>> = std::cell::LazyCell::new(|| NullRotationAnimationFactory::new());
 impl AnimationInterfaceFactoryInterface for NullRotationAnimationFactory {
@@ -66,7 +77,7 @@ impl NullRotationAnimationFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 

@@ -42,6 +42,23 @@ pub struct HealthIncludingLifeBar {
     pub healthInterface: Option<Rc<RefCell<dyn HealthInterface>>>,
     pub allbinaryLayer: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of HealthIncludingLifeBar
+impl crate::java::lang::JavaCycles::JavaTrace for HealthIncludingLifeBar {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.animationInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.life, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.healthInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.allbinaryLayer, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.animationInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.life);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.healthInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.allbinaryLayer);
+    }
+}
 
 impl HealthListenerInterface for HealthIncludingLifeBar {
     fn onHealthChange(&mut self) { Self::onHealthChange(self) }
@@ -72,7 +89,7 @@ impl HealthIncludingLifeBar {
     }
 
     pub fn new(mut layerInterface: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>>, mut life: Option<Rc<RefCell<Life>>>, mut healthInterface: Option<Rc<RefCell<Health>>>, mut animationInterface: Option<Rc<RefCell<dyn crate::org::allbinary::game::health::HealthBarAnimation::HealthBarAnimationDyn>>>, mut direction: i32) -> Option<Rc<RefCell<Self>>> {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct(layerInterface.clone(), life.clone(), healthInterface.clone(), animationInterface.clone(), direction.clone()))));
+        let this = Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(layerInterface.clone(), life.clone(), healthInterface.clone(), animationInterface.clone(), direction.clone()))));
             jcall!(jcall!(this).healthInterface).addListener(this.clone().map(|reference| reference as Rc<RefCell<dyn HealthListenerInterface>>));
             jcall!(this).onHealthChange();
         this

@@ -54,6 +54,27 @@ pub struct PersistentInputMapping {
     pub inputPersistance: Option<Rc<RefCell<InputPersistance>>>,
     pub inputMappingEvent: Option<Rc<RefCell<InputMappingEvent>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PersistentInputMapping
+impl crate::java::lang::JavaCycles::JavaTrace for PersistentInputMapping {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.enumerationUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.inputMapping, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.inputMappingEventListenerInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.inputPersistance, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.inputMappingEvent, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.enumerationUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.inputMapping);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.inputMappingEventListenerInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.inputPersistance);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.inputMappingEvent);
+    }
+}
 
 pub static mut PersistentInputMapping_instance: std::cell::LazyCell<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -91,7 +112,7 @@ impl PersistentInputMapping {
     }
 
     pub fn new(mut name: String) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(name);
         this
     }

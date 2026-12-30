@@ -31,6 +31,13 @@ macro_rules! jcall {
 pub struct BaseSoundsFactory {
     pub initialized: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of BaseSoundsFactory
+impl crate::java::lang::JavaCycles::JavaTrace for BaseSoundsFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 impl SoundsFactoryInterface for BaseSoundsFactory {
     fn init(&mut self) { Self::init(self) }

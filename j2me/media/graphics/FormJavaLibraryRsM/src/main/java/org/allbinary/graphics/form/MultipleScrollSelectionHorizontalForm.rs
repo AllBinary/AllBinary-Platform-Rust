@@ -45,6 +45,21 @@ pub struct MultipleScrollSelectionHorizontalForm {
     pub logged: bool,
     pub fontHeight: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MultipleScrollSelectionHorizontalForm
+impl crate::java::lang::JavaCycles::JavaTrace for MultipleScrollSelectionHorizontalForm {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.rectPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.multipleScrollSelectionHorizontalFormTypeItemIndexPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.myFontProcessor, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.rectPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.multipleScrollSelectionHorizontalFormTypeItemIndexPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.myFontProcessor);
+    }
+}
 
 impl UpdateMyFontInterface for MultipleScrollSelectionHorizontalForm {
     fn updateMeasurement(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::updateMeasurement(self, graphics) }
@@ -85,7 +100,7 @@ impl MultipleScrollSelectionHorizontalForm {
     }
 
     pub fn new(mut title: String, mut items: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::item::ABCustomItem::ABCustomItemDyn>>>>, mut formPaintableFactory: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::form::ItemPaintableFactory::ItemPaintableFactoryDyn>>>, mut border: i32, mut backgroundBasicColor: Option<Rc<RefCell<BasicColor>>>, mut foregroundBasicColor: Option<Rc<RefCell<BasicColor>>>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(title, items, formPaintableFactory, border, backgroundBasicColor, foregroundBasicColor);
         this
     }

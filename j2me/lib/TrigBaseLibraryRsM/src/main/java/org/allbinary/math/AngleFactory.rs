@@ -51,6 +51,29 @@ pub struct AngleFactory {
     pub RIGHT: Option<Rc<RefCell<NamedAngle>>>,
     pub frameUtil: Option<Rc<RefCell<FrameUtil>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of AngleFactory
+impl crate::java::lang::JavaCycles::JavaTrace for AngleFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.angleArray, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NOT_ANGLE, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.DOWN, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.UP, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.LEFT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.RIGHT, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.frameUtil, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.angleArray);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NOT_ANGLE);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.DOWN);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.UP);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.LEFT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.RIGHT);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.frameUtil);
+    }
+}
 
 pub static AngleFactory_instance: crate::JavaStatic<Option<Rc<RefCell<AngleFactory>>>> = crate::JavaStatic::new(|| AngleFactory::new());
 
@@ -113,7 +136,7 @@ impl AngleFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

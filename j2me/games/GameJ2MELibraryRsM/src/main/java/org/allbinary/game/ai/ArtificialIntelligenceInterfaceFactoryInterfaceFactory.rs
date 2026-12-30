@@ -33,6 +33,15 @@ macro_rules! jcall {
 pub struct ArtificialIntelligenceInterfaceFactoryInterfaceFactory {
     pub list: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of ArtificialIntelligenceInterfaceFactoryInterfaceFactory
+impl crate::java::lang::JavaCycles::JavaTrace for ArtificialIntelligenceInterfaceFactoryInterfaceFactory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.list, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.list);
+    }
+}
 
 pub static mut ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETON: std::cell::LazyCell<Option<Rc<RefCell<ArtificialIntelligenceInterfaceFactoryInterfaceFactory>>>> = std::cell::LazyCell::new(|| ArtificialIntelligenceInterfaceFactoryInterfaceFactory::new());
 
@@ -51,7 +60,7 @@ impl ArtificialIntelligenceInterfaceFactoryInterfaceFactory {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

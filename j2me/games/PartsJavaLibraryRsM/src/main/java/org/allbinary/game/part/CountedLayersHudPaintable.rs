@@ -46,6 +46,19 @@ pub struct CountedLayersHudPaintable {
     pub myFontProcessor: Option<Rc<RefCell<dyn crate::org::allbinary::graphics::font::MyFontProcessor::MyFontProcessorDyn>>>,
     pub height: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CountedLayersHudPaintable
+impl crate::java::lang::JavaCycles::JavaTrace for CountedLayersHudPaintable {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.displayInfoSingleton, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.partInterfaceArray, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.myFontProcessor, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.displayInfoSingleton);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.partInterfaceArray);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.myFontProcessor);
+    }
+}
 
 pub static mut CountedLayersHudPaintable_XXStringWidth: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
 impl PaintableInterface for CountedLayersHudPaintable {
@@ -82,7 +95,7 @@ impl CountedLayersHudPaintable {
     }
 
     pub fn new(mut partInterfaceArray: Vec<Option<Rc<RefCell<dyn PartInterface>>>>, mut dropSize: i32, mut startIndex: i32, mut countedTotalStringColor: i32, mut countedPartsBorder: i32) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(partInterfaceArray, dropSize, startIndex, countedTotalStringColor, countedPartsBorder);
         this
     }

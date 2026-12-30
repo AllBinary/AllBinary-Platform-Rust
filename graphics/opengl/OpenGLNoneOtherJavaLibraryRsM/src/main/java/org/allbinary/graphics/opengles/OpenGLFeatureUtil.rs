@@ -27,6 +27,13 @@ macro_rules! jcall {
 
 pub struct OpenGLFeatureUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of OpenGLFeatureUtil
+impl crate::java::lang::JavaCycles::JavaTrace for OpenGLFeatureUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static OpenGLFeatureUtil_instance: crate::JavaStatic<Option<Rc<RefCell<OpenGLFeatureUtil>>>> = crate::JavaStatic::new(|| OpenGLFeatureUtil::new());
 

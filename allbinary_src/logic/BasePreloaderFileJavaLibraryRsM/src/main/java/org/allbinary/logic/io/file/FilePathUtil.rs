@@ -31,6 +31,13 @@ macro_rules! jcall {
 //Used to correct user input for paths
 pub struct FilePathUtil {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of FilePathUtil
+impl crate::java::lang::JavaCycles::JavaTrace for FilePathUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl FilePathUtil {
